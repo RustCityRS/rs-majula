@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "86650b278e"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 7: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "dfd882cb96"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d861c8060c"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 17: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "323447b00a"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 18: |immune to poison = Yes (the engine gap noted in the spec is not a source issue)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9e3d537235"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 11: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f2bc1bde0f"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 14: |max hit = Varies (the spec's note says the formula is not compared here)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "10407dc3ea"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 13: |weakness = Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "d4cef82ab1"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 12: |attack speed = 5"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "59c5f4219b"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 16: |examine = A dark behemoth that feeds on hope."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8ae3bdc1a2"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 8: '|slaylvl = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e35817b3c6"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 9: '|members = Yes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8612ea71d2"
-result = "ok"
-detail = "wiki Hope devourer revid 537310 (2011-04-20), line 15: '|always drops = Tier 1-11 leatherbody'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "fb3c9a983f"
-result = "ok"
-detail = "Wiki Hope devourer revid 537310 (2011-04-20, before build date 2011-05-23), line 6: '|level = (351, 372, 392, 412, 433, 454, 478)'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_warp_devourer_01-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -222,10 +118,115 @@ detail = "cache all.npc line 269790-269792: [rand_warp_devourer_15] name=Hope de
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "fb3c9a983f"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 6: |level = (351, 372, 392, 412, 433, 454, 478). Numbers checked: 351, 372, 392, 412, 433, 454, 478, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "86650b278e"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 7: |LP = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "dfd882cb96"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d861c8060c"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 17: |poisonous = No. Number checked: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "323447b00a"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 18: |immune to poison = Yes. Full file read; not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9e3d537235"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 11: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f2bc1bde0f"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 14: |max hit = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "10407dc3ea"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 13: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "d4cef82ab1"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 12: |attack speed = 5. Number checked: 5, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "59c5f4219b"
+result = "ok"
+detail = "wiki Hope devourer revid 537310 (2011-04-20), line 16: |examine = A dark behemoth that feeds on hope."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8ae3bdc1a2"
+result = "ok"
+detail = "wiki Hope devourer, revid 537310, 2011-04-20 (before build 2011-05-23). Infobox line 8: |slaylvl = No. Claim has no numbers beyond 'No', which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e35817b3c6"
+result = "ok"
+detail = "wiki Hope devourer, revid 537310, 2011-04-20 (before build 2011-05-23). Infobox line 9: |members = Yes. Claim has no numbers, and the value matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8612ea71d2"
+result = "ok"
+detail = "wiki Hope devourer, revid 537310, 2011-04-20 (before build 2011-05-23). Infobox line 15: |always drops = Tier 1-11 leatherbody. Numbers in claim: 1 and 11, both present in the source line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "1a1459dffe"
 result = "ok"
-detail = "wiki-hope-devourer, revid 537310 (2011-04-20, before the 2011-05-23 build). Wikitext lines 32-43 list the 12 DropsLine rows in the claimed order: Protoleather, Subleather, Paraleather, Archleather, Dromoleather, Spinoleather, Gallileather, Stegoleather, Megaleather, Tyrannoleather, Sagittarian body (each Quantity=1, Rarity=Random), then Dungeoneering journals (Quantity=Various parts, Rarity=Common). No other note on the page (intro, trivia, infobox) limits any row to a place, level or quest."
+detail = "wiki Hope devourer, revid 537310, 2011-04-20 (before build 2011-05-23). Drops section lines 32-43: eleven DropsLine rows Quantity=1 Rarity=Random (Protoleather, Subleather, Paraleather, Archleather, Dromoleather, Spinoleather, Gallileather, Stegoleather, Megaleather, Tyrannoleather, Sagittarian body), and line 43 Dungeoneering journals Quantity=Various parts Rarity=Common. All twelve rows match the claim's names, x1 counts and rarities. The page has no notes limiting any row to places, levels or quests. Numbers in claim: x1 (eleven rows) and the Dungeoneering journals row, all matched."
 checked = "2026-12-07"
 by = "haiku-5.5"

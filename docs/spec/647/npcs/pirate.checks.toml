@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "7fd3b75ce3"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 9: |LP = 200/230/520."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e5b92ed672"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 12: |aggressive = No/Yes/Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "421236657a"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 13: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8c9614e3d5"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 14: |immune to poison = No. (Line 10 is |slaylvl = no, a separate field.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0804f4f546"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 15: |attack style = Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "97a4e16fb9"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 16: |max hit = 20 (approx)/40/60. Our computed max hit from [proc,npc_melee_maxhit] was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6c1433e95b"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 17: |weakness = Slash."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0005a58a1f"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox examine lines 19-23: '*This one's had too much to drink! (level 23)', '*Avast ye scurvy land lubbers! (level 26)', '*An enemy pirate. (level 57)', '*A pirate from Mos Le'Harmless. (NPC)'. All four match the claim in order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f3178f6e94"
-result = "ok"
-detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 10: |slaylvl = no."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "83e29073f0"
-result = "ok"
-detail = "wiki Pirate revid 547261 (2011-05-18, before build 2011-05-23): line 11 '|members = No' in Infobox Monster. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "594350e484"
-result = "ok"
-detail = "wiki Pirate revid 547261 (2011-05-18, before build 2011-05-23): line 18 '|always drops = [[Bones]]' in Infobox Monster. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "24fa1e3e50"
-result = "ok"
-detail = "Wiki Pirate revid 547261 (2011-05-18, before build date 2011-05-23), Infobox Monster line 8: '|level = 23/26/57'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "pirate1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -296,10 +198,107 @@ detail = "cache npc:pirate_aggressive7 (all.npc line 158498): op2=Attack. wiki G
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "24fa1e3e50"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 8: |level = 23/26/57. Numbers 23, 26, 57 all match. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7fd3b75ce3"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 9: |LP = 200/230/520. Numbers 200, 230, 520 all match. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e5b92ed672"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 12: |aggressive = No/Yes/Yes. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "421236657a"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 13: |poisonous = No. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8c9614e3d5"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 14: |immune to poison = No. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0804f4f546"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 15: |attack style = Melee. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "97a4e16fb9"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 16: |max hit = 20 (approx)/40/60. Numbers 20, 40, 60 all match. Source date is before build 2011-05-23. Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6c1433e95b"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 17: |weakness = Slash. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0005a58a1f"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox lines 19-23: |examine = then '*This one's had too much to drink! (level 23)', '*Avast ye scurvy land lubbers! (level 26)', '*An enemy pirate. (level 57)', '*A pirate from Mos Le'Harmless. (NPC)'. Numbers 23, 26, 57 all match. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f3178f6e94"
+result = "ok"
+detail = "wiki Pirate revid 547261, 2011-05-18. Infobox line 10: |slaylvl = no. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "83e29073f0"
+result = "ok"
+detail = "wiki Pirate revid 547261 (2011-05-18): line 11 '|members = No' in the Infobox Monster. Revid date is before the 2011-05-23 build date. No other numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "594350e484"
+result = "ok"
+detail = "wiki Pirate revid 547261 (2011-05-18): line 18 '|always drops = [[Bones]]' in the Infobox Monster. Revid date is before the 2011-05-23 build date. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-pirate1"
 claim_hash = "0dcc892500"
 result = "ok"
-detail = "wiki Pirate revid 547261 (2011-05-18), Drops section, lines 35-82. Section headers match: Runes (lines 37-43), Weapons & Armour (48-56), Gems (61-64), Other (69-81), in page order. Every row matches name, quantity, rarity and note: Blood rune has blank quantity, 'Very rare', ref 'Dropped by level 26 Pirates'. The (m) notes match where the wiki has them, and the wiki notes on Staff of air and Limpwurt root are refs without (m)."
+detail = "wiki Pirate revid 547261 (2011-05-18), full text read. Drops sections in the same order as the claim, all 35 rows match on name, quantity, rarity and (m) notes: Runes lines 37-43 (Air 10, Earth 9, Fire 5, Chaos 2, Nature 2, Law 2 Uncommon, Blood rune blank quantity Very rare with 'Dropped by level 26 Pirates'); Weapons & Armour lines 48-56 (Bronze scimitar 1, Bronze arrow 9-12, Iron dagger 1, Iron platebody 1 Rare, Iron bolts 2-10 Unknown, Steel spear 1 (m), Rune javelin 5 (m), Staff of air 1 Unknown, Bronze bolts 2-10 Unknown); Gems lines 61-64 (Uncut sapphire, emerald, ruby 1 Rare, Uncut diamond 1 Very rare); Other lines 69-81 (Bones 1 Always, Coins 4-55 Common, Eye patch 1 Common (m), Iron bar 2 Rare, Rare drop table Varies Rare, Chef's hat 1 Very rare, Loop and Tooth half of a key 1 Very rare (m), Limpwurt root 1 Very rare, Nature talisman 1 (m) Unknown, Chaos talisman 1 (m) Unknown, Tinderbox 1 Unknown, Knife 1 Unknown). Revid date is before the build date. Numbers checked: 10, 9, 5, 2, 2, 2, 1, 1, 9-12, 1, 1, 2-10, 1, 5, 1, 2-10, 1, 1, 1, 1, 1, 4-55, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 26; all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

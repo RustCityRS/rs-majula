@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cd93f56760"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 7 '|LP = 2220'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "85f77e58dd"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 12 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "cae06529df"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 13 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5e26419f9b"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 14 '|immune to poison = No'. The lines shown did not contain this field; confirmed in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e099bbd093"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 16 '|attack style = Melee and Magic'. Line 35 prose ('magic-based melee attack') is consistent."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e99fb9f457"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 10 '|max hit = 140 (approx)'. Formula comparison against [proc,npc_melee_maxhit] not done here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "bff47278d4"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 15 '|weakness = Slash'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "35ace54bc3"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 19 '|examine = A howling banshee.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b72e9999fc"
-result = "ok"
-detail = "wiki revid 520714 (2011-05-08): infobox line 8 '|slaylvl = 35'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "7b74cad47b"
-result = "ok"
-detail = "wiki Banshee Mistress revid 520714 (2011-05-08), line 11: '|members = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "00ee985311"
-result = "ok"
-detail = "wiki Banshee Mistress revid 520714 (2011-05-08), line 17: '|always drops = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "8a180bbee1"
-result = "ok"
-detail = "wiki Banshee Mistress revid 520714, timestamp 2011-05-08 (before build 2011-05-23): '|level = 111' in the Infobox Monster template."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "smki_boss_banshee-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +11,101 @@ fact = "smki_boss_banshee_passive-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:smki_boss_banshee_passive (all.npc line 186199): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8a180bbee1"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 6 '|level = 111'. Numbers: 111 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cd93f56760"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 7 '|LP = 2220'. Numbers: 2220 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "85f77e58dd"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 12 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "cae06529df"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5e26419f9b"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 14 '|immune to poison = No'. The shown line 22 did not settle it; the full text was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e099bbd093"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 16 '|attack style = Melee and Magic'. Line 35 also says 'the Mistress uses a magic-based melee attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e99fb9f457"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 10 '|max hit = 140 (approx)'. Numbers: 140 matches. Our max hit formula is not compared here (per the generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "bff47278d4"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 15 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "35ace54bc3"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 19 '|examine = A howling banshee.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b72e9999fc"
+result = "ok"
+detail = "wiki-520714 (revid 520714, 2011-05-08, before build 2011-05-23): infobox line 8 '|slaylvl = 35'. Numbers: 35 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7b74cad47b"
+result = "ok"
+detail = "wiki-banshee-mistress, revid 520714 (2011-05-08), raw wikitext line 11: '|members = Yes'. Claim has no other numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "00ee985311"
+result = "ok"
+detail = "wiki-banshee-mistress, revid 520714 (2011-05-08), raw wikitext line 17: '|always drops = No'. Claim has no other numbers. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

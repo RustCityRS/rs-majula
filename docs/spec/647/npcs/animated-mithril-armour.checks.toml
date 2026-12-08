@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "37251eec49"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 7 '|LP = 800'. Not in the excerpt lines; found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b1dc01eac4"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 10 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "25acdb3b78"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 11 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a40e4267cb"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 12 '|immune to poison = Yes'. The IMPL GAP note is about our cache and scripts, not this source claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "fbd71874d7"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 13 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "3200824b64"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 14 '|max hit = 100 (approx)'. The source value only; the formula comparison is out of scope."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b47917d3f8"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 16 '|weakness = Crush and Magic attacks'; line 22 says the armour is weak against Crush and Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "2d61bb68e7"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 15 '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ed8511f7cf"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20): line 18 '|examine = Animated Mithril armour}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f8500e596e"
-result = "ok"
-detail = "wiki Animated Mithril Armour revid 518980 (2011-05-20), infobox line 8: '|slaylvl = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "929a827066"
-result = "ok"
-detail = "wiki Animated Mithril Armour revid 518980 (2011-05-20), infobox line 9: '|members = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "42d3f93b6a"
-result = "ok"
-detail = "wiki Animated Mithril Armour revid 518980 (2011-05-20), infobox line 17: '|always drops = 50 [[Warrior guild token]]s and the armour used to create the monster (mithril armour)'. Matches the claim. Body line 24 repeats 'still drops 50 tokens'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "86e2e25ee3"
-result = "ok"
-detail = "wiki-animated-mithril-armour, revid 518980 (2011-05-20, before build 2011-05-23): line 6 '|level = 92'. The cache c-warguild_mithril_armour line 111397 'vislevel=92' also agrees, but it is not cited for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "warguild_mithril_armour-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +6,115 @@ detail = "Cache npc:warguild_mithril_armour (content/647/scripts/_unpack/all.npc
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "86e2e25ee3"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20 (before build 2011-05-23): line 6 '|level = 92'. Number 92 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "37251eec49"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 7 '|LP = 800'. Number 800 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b1dc01eac4"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "25acdb3b78"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a40e4267cb"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 12 '|immune to poison = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fbd71874d7"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3200824b64"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 14 '|max hit = 100 (approx)'. Number 100 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b47917d3f8"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 16 '|weakness = Crush and Magic attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "2d61bb68e7"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 15 '|attack speed = 6'. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ed8511f7cf"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980, 2011-05-20: line 18 '|examine = Animated Mithril armour}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f8500e596e"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980 (2011-05-20), infobox line 8: '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "929a827066"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980 (2011-05-20), infobox line 9: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "42d3f93b6a"
+result = "ok"
+detail = "wiki Animated Mithril Armour, revid 518980 (2011-05-20), infobox line 17: '|always drops = 50 [[Warrior guild token]]s and the armour used to create the monster (mithril armour)'. Number in claim: 50; source: 50. Line 24 also says 'drops 50 tokens'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "80cf5e03f8"
 result = "ok"
-detail = "Wiki Animated Mithril Armour revid 518980, dated 2011-05-20 (before build 2011-05-23), Drops > Very likely: DropsLine rows in page order: Mithril full helm Quantity=1 Rarity=Common; Mithril platebody Quantity=1 Rarity=Common; Mithril platelegs Quantity=1 Rarity=Common. The note under the table ('You will almost always get all three armour pieces back.') does not restrict these rows. The 'no drop script' gap in the fact's note is an implementation matter and is not part of this wiki claim."
+detail = "wiki Animated Mithril Armour, revid 518980 (2011-05-20), Drops section lines 27-31 under '===Very likely===': {{DropsLine|Name=Mithril full helm|Quantity=1|Rarity=Common}}, {{DropsLine|Name=Mithril platebody|Quantity=1|Rarity=Common}}, {{DropsLine|Name=Mithril platelegs|Quantity=1|Rarity=Common}}, in that page order. Numbers in claim: x1 ×3; source Quantity=1 ×3. Line 33 note ('almost always get all three armour pieces back') does not limit the rows. The 'IMPL GAP' note is a code observation, not a source fact, and is not part of this check."
 checked = "2026-12-07"
 by = "haiku-5.5"

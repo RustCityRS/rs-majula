@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b0718035d5"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 7: '|LP = 1000 (level 25), 400 (level 51)'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c998e58db0"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 10: '|aggressive = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "7c5f879211"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 11: '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "45e6631b07"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 12: '|immune to poison = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "21dfdd2c99"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 13: '|attack style = Melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "012307c565"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 15: '|max hit = 18 (level 25, possibly higher), 70 (approx) (level 51)'. Only the wiki text is compared here; our max hit formula is not checked by this entry."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "ac4c3dacdc"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 16: '|weakness = Fire spells, crush attacks, slash attacks'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "f73f9a4f2f"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 14: '|attack speed = 6'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0d18f550af"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox lines 18-19: 'Sheepdog/Spiderman: One of Fenkenstrain's failed experiments.' and 'Horsewoman: One of Fenkenstrain's failed experiments; It has a key hanging from it's collar.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e61541c91c"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 8: '|slaylvl = Not assigned'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1c6ca7facc"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c55adf7ef2"
-result = "ok"
-detail = "wiki Experiment revid 531319 (2011-05-20), infobox line 17: '|always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "22227944f6"
-result = "ok"
-detail = "Wiki Experiment revid 531319 (2011-05-20), line 6: '|level = 25, 51'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "fenk_experiment_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -128,10 +22,115 @@ detail = "Cache all.npc:53227 [fenk_experiment_3] has op2=Attack. Wiki Game cont
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "22227944f6"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 6: |level = 25, 51. Numbers 25 and 51 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b0718035d5"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 7: |LP = 1000 (level 25), 400 (level 51). Numbers 1000, 25, 400 and 51 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c998e58db0"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7c5f879211"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "45e6631b07"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 12: |immune to poison = No. The shown lines did not include line 12; confirmed in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "21dfdd2c99"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "012307c565"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 15: |max hit = 18 (level 25, possibly higher), 70 (approx) (level 51). Numbers 18, 25, 70 and 51 match. Formula output is not checked here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ac4c3dacdc"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 16: |weakness = Fire spells, crush attacks, slash attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "f73f9a4f2f"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), line 14: |attack speed = 6. The shown lines did not include line 14; confirmed in the full text. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0d18f550af"
+result = "ok"
+detail = "wiki Experiment revid 531319 (2011-05-20), lines 18-19: |examine = Sheepdog/Spiderman: One of Fenkenstrain's failed experiments. Horsewoman: One of Fenkenstrain's failed experiments; It has a key hanging from it's collar."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e61541c91c"
+result = "ok"
+detail = "wiki Experiment, revid 531319, 2011-05-20 (before build 2011-05-23): full text line 8 '|slaylvl = Not assigned'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1c6ca7facc"
+result = "ok"
+detail = "wiki Experiment, revid 531319, 2011-05-20 (before build 2011-05-23): full text line 9 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c55adf7ef2"
+result = "ok"
+detail = "wiki Experiment, revid 531319, 2011-05-20 (before build 2011-05-23): full text line 17 '|always drops = Bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e8013ae40f"
 result = "ok"
-detail = "Wiki Experiment revid 531319 (2011-05-20): line 35 under '100% drops' is DropsLine Bones, Quantity=1, Rarity=Always. Under 'Other drops', line 40 is Experiment bone, Quantity=1, Rarity=Common, note 'only in [[Rag and Bone man]]'. Line 41 is Cavern key, Quantity=1, Rarity=Common, note 'only in a certain stage in [[Creature of Fenkenstrain]]'. Row order and notes match the claim. Source date precedes build 2011-05-23."
+detail = "wiki Experiment, revid 531319, 2011-05-20 (before build 2011-05-23): full text line 33 '====100% drops====', line 35 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'; line 38 '====Other drops====', line 40 '{{DropsLine|Name=Experiment bone|Quantity=1|Rarity=Common|Raritynotes=<ref>only in [[Rag and Bone man]]</ref>...}}', line 41 '{{DropsLine|Name=Cavern key|Quantity=1|Rarity=Common|Raritynotes=<ref>only in a certain stage in [[Creature of Fenkenstrain]]</ref>...}}'. Rows are in the claimed order. Numbers: quantity 1 for all three rows, matching the claim's x1 each."
 checked = "2026-12-07"
 by = "haiku-5.5"

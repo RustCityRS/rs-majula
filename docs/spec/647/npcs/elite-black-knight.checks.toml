@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "66d1be23d7"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 9: '|LP = 1150'. Line 94 also says 'the knights have 1150 life points'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1a9751849b"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 13: '|aggressive = If not wearing elite black armour or full Dagon'hai robes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3ecbb23187"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 14: '|poisonous = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ac4c094c26"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 15: '|immune to poison = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ade2e0d36e"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 16: '|attack style = Melee'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "9c62dcd638"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 17: '|max hit = 130 (approx)'. Date is before build 2011-05-23. Only the infobox text was checked; the formula is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c01bc22f89"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 18: '|weakness = Crush, Magic'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f22fbb96d3"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 20: '|examine = A Black Knight with lots of combat experience.'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0e3b8588a7"
-result = "ok"
-detail = "wiki revid 530620 (2011-05-18), line 10: '|slaylvl = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6cbaf78e5c"
-result = "ok"
-detail = "wiki Elite Black Knight revid 530620 (2011-05-18), line 12: '|members = Yes'. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f92bfc1d9c"
-result = "ok"
-detail = "wiki Elite Black Knight revid 530620 (2011-05-18), line 19: '|always drops = Bones'. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b90de61d6b"
-result = "ok"
-detail = "wiki Elite Black Knight revid 530620 (2011-05-18) line 8: '|level = 138' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "luc2_elite_black_knight_pray_none-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -128,10 +32,107 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b90de61d6b"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 8 '|level = 138'. Numbers in claim: 138 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "66d1be23d7"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 9 '|LP = 1150'; line 94 'the knights have 1150 life points instead of 990'. Numbers in claim: 1150 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1a9751849b"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 13 '|aggressive = If not wearing elite black armour or full Dagon'hai robes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3ecbb23187"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 14 '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ac4c094c26"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 15 '|immune to poison = No' (line not among the shown lines, found in full text). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ade2e0d36e"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 16 '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9c62dcd638"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 17 '|max hit = 130 (approx)'. Numbers in claim: 130 (matches). Formula comparison not made by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c01bc22f89"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 18 '|weakness = Crush, Magic'; line 23 'They are weaker to crush attacks'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f22fbb96d3"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 20 '|examine = A Black Knight with lots of combat experience.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0e3b8588a7"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620, 2011-05-18: line 10 '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6cbaf78e5c"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620 (2011-05-18): line 12 '|members = Yes'. Numbers in claim: none besides the build-date context. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f92bfc1d9c"
+result = "ok"
+detail = "wiki Elite Black Knight revid 530620 (2011-05-18): line 19 '|always drops = Bones'. Numbers in claim: none. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a57acf65ff"
 result = "ok"
-detail = "wiki Elite Black Knight revid 530620 (2011-05-18, date from the source header; the dump file has no timestamp of its own), full text lines 33-82. All 24 rows match in page order and section: Weapons and armour (lines 36-55): Elite black full helm 1 Rare, Elite black platebody 1 Very rare, Elite black platelegs 1 Rare, Steel battleaxe 1, Black platelegs 1, Black 2h sword 1, Black kiteshield 1, Rune mace 1, all with empty rarity. Food and Potions (lines 58-68): Chilli potato 1, Potato with butter 1, Super restore (1) 1, Super restore (2) 1, Lobster 1-3, Prayer mix (1) 1, Prayer potion (1) 1, empty rarity. Other (lines 70-82): Gold bar noted 1-4, Mithril bar noted 1-2, Steel bar noted 1-3, Uncut ruby 1, Death rune 1-3, Chaos rune 1-3, Blood rune 1-4, Coins 406-2372 (empty rarity), Clue scroll (hard) 1 Rare. Charms are the template {{Charm:Elite_Black_Knight}} at line 31 and are excluded, as the claim says. Numbers checked: quantities 1, 1-3, 1-4, 1-2, 406-2372 all found; 24 rows in claim and in source."
+detail = "wiki Elite Black Knight revid 530620 (2011-05-18), Drops section lines 33-82. Weapons and armour (lines 36-56): Elite black full helm x1 Rare (37-39), Elite black platebody x1 Very rare (42-44), Elite black platelegs x1 Rare (47-49), Steel battleaxe x1 blank rarity (51), Black platelegs x1 (52), Black 2h sword x1 (53), Black kiteshield x1 (54), Rune mace x1 (55). Food and Potions (60-68): Chilli potato x1 (61), Potato with butter x1 (62), Super restore (1) x1 (63), Super restore (2) x1 (64), Lobster x1-3 (65), Prayer mix (1) x1 (66), Prayer potion (1) x1 (67). Other (72-82): Gold bar noted x1-4 (73), Mithril bar noted x1-2 (74), Steel bar noted x1-3 (75), Uncut ruby x1 (76), Death rune x1-3 (77), Chaos rune x1-3 (78), Blood rune x1-4 (79), Coins x406-2372 (80), Clue scroll (hard) x1 Rare (81). Numbers in claim: all quantities (1, 1-3, 1-4, 1-2, 1-3, 1-3, 1-4, 406-2372), rarity-free rows, and the (1)/(2) suffixes all match the source lines. Row count matches (8 weapons, 7 food, 9 other)."
 checked = "2026-12-07"
 by = "haiku-5.5"

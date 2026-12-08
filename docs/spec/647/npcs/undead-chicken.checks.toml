@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "dc0af24daa"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 9 '|LP = 300'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1baee70236"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 11 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "469df595d4"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 12 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5b3738acd1"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 13 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "eda19e0f26"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 14 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2bdce5bc08"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 15 '|max hit = 15'. Source states the wiki value only; the max-hit formula comparison was not made here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e329534426"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 16 '|weakness = Crumble Undead'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "dde3e109ef"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 18 '|examine = Yup, definitely a chicken...an undead chicken.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a8c647bb06"
-result = "ok"
-detail = "wiki Undead chicken revid 559621, 2011-05-18: line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "09628dabf0"
-result = "ok"
-detail = "wiki Undead chicken revid 559621 (2011-05-18, before build 2011-05-23): infobox line 17 'always drops = [[Bones]], [[raw chicken (undead)]]'; 100% Drops table line 34 Bones Quantity 1 Always and line 35 Raw chicken (undead) Quantity 1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "eec5e5dafc"
-result = "ok"
-detail = "wiki Undead chicken revid 559621 (2011-05-18, before build 2011-05-23): Locations section line 29 '*West of [[Port Phasmatys]], near the shipwreck and [[Ectofuntus]].'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "bca3067c16"
-result = "ok"
-detail = "Wiki Undead chicken revid 559621 (2011-05-18, before build 2011-05-23) line 8: '|level = 1' inside {{Infobox Monster}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ahoy_undead_chicken-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc, [ahoy_undead_chicken] block
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bca3067c16"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 8: |level = 1. Numbers in claim: 1; found in source: 1. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dc0af24daa"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 9: |LP = 300. Numbers in claim: 300; found in source: 300. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1baee70236"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 11: |aggressive = No. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "469df595d4"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 12: |poisonous = No. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5b3738acd1"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 13: |immune to poison = No. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "eda19e0f26"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 14: |attack style = Melee. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2bdce5bc08"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 15: |max hit = 15. Numbers in claim: 15; found in source: 15. Source date is before build date 2011-05-23. Note: the max-hit formula in [proc,npc_melee_maxhit] is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e329534426"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 16: |weakness = Crumble Undead. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dde3e109ef"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 18: |examine = Yup, definitely a chicken...an undead chicken. Exact match. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a8c647bb06"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621 (2011-05-18), line 10: |members = Yes. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "09628dabf0"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621, 2011-05-18 (before build 2011-05-23). Line 17: '|always drops = [[Bones]], [[raw chicken (undead)]]' matches the claim. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "eec5e5dafc"
+result = "ok"
+detail = "wiki Undead chicken, revid 559621, 2011-05-18 (before build 2011-05-23). Line 29: '*West of [[Port Phasmatys]], near the shipwreck and [[Ectofuntus]].' matches the claim word for word. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "b784bb19a7"
 result = "ok"
-detail = "Wiki Undead chicken revid 559621 (2011-05-18), before the 2011-05-23 build. Under '===100% Drops===': Bones Quantity=1 Rarity=Always (line 34); Raw chicken (undead) Quantity=1 Rarity=Always (line 35). Under '===Other===': Feather Quantity=5, 10, 15 Rarity=Common (line 40). Rows are in the claimed page order. No limiting notes on these rows; the infobox 'always drops' line (line 17) agrees."
+detail = "wiki Undead chicken, revid 559621, 2011-05-18 (before build 2011-05-23). Under '===100% Drops===' (line 32): line 34 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' and line 35 '{{DropsLine|Name=Raw chicken (undead)|Quantity=1|Rarity=Always}}'. Under '===Other===' (line 38): line 40 '{{DropsLine|Name=Feather|Quantity=5, 10, 15|Rarity=Common}}'. Numbers checked: Bones 1, raw chicken 1, feather 5/10/15, all match. The IMPL GAP note is not a 2011 claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

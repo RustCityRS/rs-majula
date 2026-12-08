@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "03cd4e6ba4"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 7: '|LP = 1240'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "73289aa5d2"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 10: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4e888bd719"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ac71966966"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 12: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0ef768ea0b"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 13: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "78b2672e4a"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 14: '|max hit = 210 (approx)'. Comparison with the generator's computed max hit was not made, per the note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "66b7c7cb7d"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 15: '|weakness = Crush'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2f87117d53"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 17: '|examine = He looks about, blankly}}' (the '}}' is template closing syntax)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "32c125cedb"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), full text line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c03412889f"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 9: '|members = Yes'. Source is dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5c8dd9508b"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 16: '|always drops = [[Mangled bones]]'. Line 19 also says 'he will drop only mangled bones'. Source is dated before the build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c62fd0eeac"
-result = "ok"
-detail = "wiki Confused barbarian revid 526325 (2011-05-21), infobox line 6: '|level = 132'. Date is before build 2011-05-23. Status 'single' still needs a second dated 2011 source; this check only covers the wiki value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_barbarian1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc, [brut_barbarian1] (line 155
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c62fd0eeac"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 6: '|level = 132'. Number 132 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "03cd4e6ba4"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 7: '|LP = 1240'. Number 1240 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "73289aa5d2"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 10: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4e888bd719"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ac71966966"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 12 of the full text (not among the shown lines, found by opening the source): '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0ef768ea0b"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "78b2672e4a"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 14: '|max hit = 210 (approx)'. Numbers 210 matches. Our computed max hit from the npc stats is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "66b7c7cb7d"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 15: '|weakness = Crush'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2f87117d53"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 17: '|examine = He looks about, blankly}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "32c125cedb"
+result = "ok"
+detail = "wiki Confused barbarian revid 526325 (2011-05-21), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c03412889f"
+result = "ok"
+detail = "wiki Confused barbarian, revid 526325 (2011-05-21, before build 2011-05-23), line 9: '|members = Yes'. Full text confirms the infobox. No numbers in the claim beyond none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5c8dd9508b"
+result = "ok"
+detail = "wiki Confused barbarian, revid 526325 (2011-05-21, before build 2011-05-23), line 16: '|always drops = [[Mangled bones]]'. Full text confirms it. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "0db9f656db"
 result = "ok"
-detail = "Wiki Confused barbarian revid 526325 (2011-05-21, before build 2011-05-23), Drops section line 25: {{DropsLine|Name=Mangled bones|Quantity=1|Rarity=Always}}, the only row in the table (lines 24-26). Line 19 says he 'will drop only mangled bones'. Single wiki source, so the fact is not second-sourced; the claim itself matches."
+detail = "wiki Confused barbarian, revid 526325 (2011-05-21, before build 2011-05-23), line 25: '{{DropsLine|Name=Mangled bones|Quantity=1|Rarity=Always|...}}'. Full text shows this is the only DropsLine row in the Drops section, so the claimed row list is complete. Numbers: x1 matches Quantity=1. Line 19 says he 'will drop only mangled bones'. The IMPL GAP note is not part of the claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

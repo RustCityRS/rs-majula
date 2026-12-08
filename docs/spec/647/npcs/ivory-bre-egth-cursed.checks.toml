@@ -1,84 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b870f1a5b1"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 7: |LP = 1000. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3cce37f514"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 11: |aggressive = Yes. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8efca8d405"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 12: |poisonous = No. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e7142cde11"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 13: |attack style = Magic. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "58416886cc"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 14: |max hit = 114. Source date is before build date 2011-05-23. Only the wiki value is checked here; the formula output from the npc stat strength and strengthbonus params is not compared, as noted in the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "e09d297cf0"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 16: |examine = A cursed ivory version of General Bre'eth. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "50aa825a2d"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 8: |slaylvl = No. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "840db3ba77"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 10: |members = Yes. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "105363bf2f"
-result = "ok"
-detail = "wiki revid 538480 (2011-05-22), infobox line 15: |always drops = Bone. Source date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "91300d3b9e"
-result = "ok"
-detail = "Wiki Ivory Bre'egth (cursed) revid 538480 (2011-05-22, before build date 2011-05-23) line 6: '|level = 108'. Cache vislevel=108 at all.npc:246266 also agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ft3_tooth_breegth_enemy-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -88,10 +8,91 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "91300d3b9e"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 6: |level = 108. Numbers: 108 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b870f1a5b1"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 7: |LP = 1000. Numbers: 1000 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3cce37f514"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8efca8d405"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e7142cde11"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 13: |attack style = Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "58416886cc"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 14: |max hit = 114. Numbers: 114 found. Formula-derived max hit is not checked here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e09d297cf0"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 16: |examine = A cursed ivory version of General Bre'eth. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "50aa825a2d"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "840db3ba77"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "105363bf2f"
+result = "ok"
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date). Line 15: |always drops = Bone."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "30a9d5c249"
 result = "ok"
-detail = "wiki revid 538480, dated 2011-05-22 (before build 2011-05-23). Full wikitext lines 21-77 match the claim's 29 rows in the same order: Weapons lines 24-27 (Dragon dagger 1 Common, Dragon longsword 1 Common, Rune dagger 1 Uncommon, Rune longsword 1 Uncommon); Seeds lines 32-37 (Irit 6 Common, Ranarr blank qty Common, Snapdragon blank qty Common, Sweetcorn 3 Common, Strawberry 3 Common, Watermelon 3 Common); Runes/Talismans lines 42-46 (Death 4 Uncommon, Mud 6 Uncommon, Cosmic rune 6 Uncommon, Cosmic talisman blank qty Very Common, Earth talisman blank qty Very Common); Gems lines 51-55 (Sapphire, Emerald, Ruby, Diamond, Dragonstone, each 1-5 (noted) Common); Ore lines 60-62 (Adamantite blank qty and blank rarity, Silver 5, Pure essence 10, both no rarity); Other lines 70-75 (Coins 2,000, Nothing 0, Magic essence potion (1) 1, Molten glass 2 (noted), Chocolate bar 12 (noted), Clue scroll (medium) 1 Rare, no rarity for the first five). Line 66 is the unexpanded {{Charm:Ivory Bre'egth (cursed)}} template, as the claim says. Numbers in the claim, all found in the source: 1, 6, 3, 4, 6, 1-5, 5, 10, 2,000, 0, 1, 2, 12. None differ."
+detail = "wiki Ivory Bre'egth (cursed), revid 538480, 2011-05-22 (before build date 2011-05-23). Every row matches its DropsLine in the wikitext (lines 24-75): Dragon dagger 1 Common (l.24); Dragon longsword 1 Common (l.25); Rune dagger 1 Uncommon (l.26); Rune longsword 1 Uncommon (l.27); Irit seed 6 Common (l.32); Ranarr seed blank qty Common (l.33); Snapdragon seed blank qty Common (l.34); Sweetcorn seed 3 Common (l.35); Strawberry seed 3 Common (l.36); Watermelon seed 3 Common (l.37); Death rune 4 Uncommon (l.42); Mud rune 6 Uncommon (l.43); Cosmic rune 6 Uncommon (l.44); Cosmic talisman blank qty Very Common (l.45); Earth talisman blank qty Very Common (l.46); Sapphire, Emerald, Ruby, Diamond, Dragonstone 1-5 (noted) Common (l.51-55); Adamantite ore blank qty, no rarity (l.60); Silver ore 5, no rarity (l.61); Pure essence 10, no rarity (l.62); Coins 2,000, no rarity (l.70); Nothing 0, no rarity (l.71); Magic essence potion (1) 1, no rarity (l.72); Molten glass 2 (noted), no rarity (l.73); Chocolate bar 12 (noted), no rarity (l.74); Clue scroll (medium) 1 Rare (l.75). Section headings Weapons, Seeds, Runes/Talismans, Gems, Ore, Other match (l.22-74). Numbers checked: 1, 1, 1, 1, 6, 3, 3, 3, 4, 6, 6, 1-5, 5, 10, 2000, 0, 1, 2, 12, 1, revid 538480 all present in source; no differences. Charms template not listed, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"

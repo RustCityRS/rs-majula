@@ -1,93 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2270b62c1d"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 8: |LP = 450. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7f7811d334"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 12: |aggressive = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "574896e778"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 13: |poisonous = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "77fc5e9386"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 14: |immune to poison = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "11298d7ce7"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 15: |attack style = Melee. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2f69e0b6af"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 16: |max hit = 40 (approx). Matches the claim, including the 'approx' qualifier. The max-hit formula in [proc,npc_melee_maxhit] was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "fb387dee3c"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 18: |examine = Yuck! It's all slimy!. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b20de766f4"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 10: |slaylvl = 1. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "80fa938da1"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 11: |members = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "69f2ed0738"
-result = "ok"
-detail = "wiki Leech revid 540467 (2011-05-18), line 17: '|always drops = Nothing' in Infobox Monster. Revid is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "594ccaf364"
-result = "ok"
-detail = "wiki Leech revid 540467, dated 2011-05-18 in the spec source record (before build 2011-05-23): Infobox Monster line 7 reads '|level = 52'. Matches the claim. Date is from the spec's source record, not from the page text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "vampire_leech-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -96,10 +7,99 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "594ccaf364"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 7: |level = 52. Numbers: 52 = 52."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2270b62c1d"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 8: |LP = 450. Numbers: 450 = 450."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7f7811d334"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "574896e778"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "77fc5e9386"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "11298d7ce7"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 15: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2f69e0b6af"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 16: |max hit = 40 (approx). Numbers: 40 = 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fb387dee3c"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 18: |examine = Yuck! It's all slimy!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b20de766f4"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 10: |slaylvl = 1. Numbers: 1 = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "80fa938da1"
+result = "ok"
+detail = "wiki Leech revid 540467 (2011-05-18), full text line 11: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "69f2ed0738"
+result = "ok"
+detail = "wiki Leech, revid 540467, 2011-05-18 (before build date 2011-05-23). Line 17 of the infobox: '|always drops = Nothing'. The claim's only value, 'Nothing', matches exactly. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "f08c611f01"
 result = "ok"
-detail = "wiki-leech revid 540467 (2011-05-18, before build 2011-05-23). Under '===Other===' (line 32) the table has line 34 '{{DropsLine|Name=Starved ancient effigy|Quantity=1|Rarity=Very rare|...}}' then line 35 '{{DropsLine|Name=Clue scroll (medium)|Quantity=1|Rarity=Rare|...}}', in that order. Charms (line 30) is only '{{Charm:Leech}}'. Numbers in claim: x1 and x1 (effigy and clue), both match Quantity=1. No other numbers in the claim."
+detail = "wiki Leech, revid 540467, 2011-05-18 (before build date 2011-05-23). Under '===Other===' (line 32): line 34 is DropsLine Name=Starved ancient effigy, Quantity=1, Rarity=Very rare; line 35 is DropsLine Name=Clue scroll (medium), Quantity=1, Rarity=Rare. Line 30 is the unexpanded '{{Charm:Leech}}' under Charms. Numbers in the claim: x1 and x1 for the two rows, both match the source's Quantity=1. No other numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

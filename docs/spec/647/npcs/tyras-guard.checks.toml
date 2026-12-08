@@ -31,118 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "40c3cd4ba6"
-result = "ok"
-detail = "Wiki Tyras guard revid 559387 (2011-05-18) Infobox line 9: |LP = 1120."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d069857cc1"
-result = "ok"
-detail = "Wiki Tyras guard revid 559387 (2011-05-18) Infobox line 15: |aggressive = No, except the one fought during [[Regicide]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e78a8bffed"
-result = "ok"
-detail = "Wiki Tyras guard revid 559387 (2011-05-18) Infobox line 16: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6f5635c0d0"
-result = "ok"
-detail = "Wiki Tyras guard revid 559387 (2011-05-18) Infobox line 17: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c44e9d5b46"
-result = "ok"
-detail = "Wiki Tyras guard revid 559387 (2011-05-18) Infobox line 12: |attack style = [[Melee]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7d8c8d1fad"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 18: '|max hit = 157'; Strategy line 28: 'A Tyras Guard can hit up to 157'. The code-side max hit (npc_melee_maxhit) was not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "d6d7296512"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 19: '|weakness = [[Magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0ac3502913"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 13: '|attack speed = 5' (seen in full text, not in the matched-line excerpts)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "582e091fb9"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 21: '|examine = One of King Tyras's men.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d26fbe011c"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 10: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6464ea2bf1"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 11: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a840e9fc65"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), infobox line 20: '|always drops = [[Bones]]'; Drops section line 36: 'Bones, Quantity=1, Rarity=Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "c4be08f16e"
-result = "ok"
-detail = "wiki-tyras-guard revid 559387 (2011-05-18), Locations section line 31: '* [[Tyras camp]] ([[Tirannwn]])'; line 25 also says Tyras guards are found at the Tyras camp in Tirannwn."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1e6208a9e4"
-result = "ok"
-detail = "wiki Tyras guard revid 559387 (2011-05-18), infobox line 8: '|level = 110'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "regicide_old_camp_guard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -166,10 +54,123 @@ detail = "cache all.npc:40575 [regicide_tyras_guard] op2=Attack. wiki Game contr
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1e6208a9e4"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 8 '|level = 110'. Numbers: 110 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "40c3cd4ba6"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 9 '|LP = 1120'. Numbers: 1120 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d069857cc1"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 15 '|aggressive = No, except the one fought during [[Regicide]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e78a8bffed"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 16 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6f5635c0d0"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 17 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c44e9d5b46"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 12 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7d8c8d1fad"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 18 '|max hit = 157'; Strategy line 28 'can hit up to 157'. Numbers: 157 matches. Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d6d7296512"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 19 '|weakness = [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0ac3502913"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 13 '|attack speed = 5'. Numbers: 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "582e091fb9"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 21 '|examine = One of King Tyras's men.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d26fbe011c"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18 (before build 2011-05-23): Infobox Monster line 10 '|slaylvl = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6464ea2bf1"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 11 '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a840e9fc65"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Infobox Monster line 20 '|always drops = [[Bones]]'; Drops '100%' section line 36 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "c4be08f16e"
+result = "ok"
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Locations section line 31 '* [[Tyras camp]] ([[Tirannwn]])'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "42e202b8b9"
 result = "ok"
-detail = "wiki Tyras guard revid 559387 (2011-05-18, before build 2011-05-23) Drops section, full text lines 33-87. Every row in the claim is on the page, in the same order and under the same heading: 100% (Bones, Always); Weapons (Steel 2h sword, Steel battleaxe, Steel hatchet); Armour (Mithril kiteshield, Rune full helm, Adamant platelegs, Green d'hide body, vambraces, chaps); Herbs (11 grimy herbs, guam through dwarf weed); Other (Coins 1-220 Common, Fire rune 75, Gold bar, Tuna, Chaos rune 15, Thread 10, four uncut gems, Loop/Tooth half of a key, Shield left half, Clue scroll (hard)). Rows with no rarity have an empty Rarity field, which matches 'no rarity given'. The page adds no place, level or quest limits to these rows."
+detail = "wiki Tyras guard revid 559387, 2011-05-18: Drops sections 100% (line 36 Bones, Always), Weapons (lines 41-43: Steel 2h sword, Steel battleaxe, Steel hatchet), Armour (lines 48-53: Mithril kiteshield, Rune full helm, Adamant platelegs, Green d'hide body/vambraces/chaps), Herbs (lines 58-68: 11 Grimy herbs, guam through dwarf weed), Other (lines 73-86: Coins 1-220 Common, Fire rune 75, Gold bar, Tuna, Chaos rune 15, Thread 10, four Uncut gems, Loop/Tooth half of a key, Shield left half, Clue scroll (hard)). All rows are in the claim's order and under the claim's headings; all rarities are empty except Bones (Always) and Coins (Common). Numbers in claim: 1, 1-220, 75, 15, 10, and 'x1' quantities; all found in the source with the same values."
 checked = "2026-12-07"
 by = "haiku-5.5"

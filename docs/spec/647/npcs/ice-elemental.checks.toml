@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "00da7f5d6e"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 7: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "047a0fcd9f"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9812cf2793"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "776b87ec98"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 12: |immune to poison = Yes. Generator note (not a source finding): npc cache has no poison-immunity param and the poison scripts do not check one."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8c7e62aa1e"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 13: |attack style = Melee, Ranged, Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "09599d46ff"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 15: |max hit = Varies. Generator note: our max hit is computed in [proc,npc_melee_maxhit]; formula output not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "4707faebda"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 16: |weakness = Crush (and possibly fire spells)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "7671b0bf0d"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 14: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "80e01c1ea1"
-result = "ok"
-detail = "wiki Ice elemental revid 537637 (2011-05-18), line 18: |examine = It's made out of blocks of ice."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3d060207dd"
-result = "ok"
-detail = "wiki Ice elemental, revid 537637, 2011-05-18 (before build 2011-05-23): line 8 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "7554e61056"
-result = "ok"
-detail = "wiki Ice elemental, revid 537637, 2011-05-18 (before build 2011-05-23): line 9 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5fdfd9f293"
-result = "ok"
-detail = "wiki Ice elemental, revid 537637, 2011-05-18 (before build 2011-05-23): line 17 '|always drops = [[Bones]]'. Full source opened; the lines shown did not include line 17."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "fb41330e33"
-result = "ok"
-detail = "Wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23), line 6: '|level = 20, 36, 61, 119, 140, 215'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_ice_golem_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -172,5 +67,109 @@ fact = "rand_ice_golem_9-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build date 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:231466-231470 [rand_ice_golem_9]: op2=Attack, op3=Mark."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "fb41330e33"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 6 of wiki-537637.txt: '|level = 20, 36, 61, 119, 140, 215'. Numbers checked: 20, 36, 61, 119, 140, 215 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "00da7f5d6e"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 7 of wiki-537637.txt: '|LP = Varies'. Line 32 says the monster has exceptionally high lifepoints, which is consistent but not the infobox field. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "047a0fcd9f"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 10 of wiki-537637.txt: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9812cf2793"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 11 of wiki-537637.txt: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "776b87ec98"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 12 of wiki-537637.txt: '|immune to poison = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8c7e62aa1e"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 13 of wiki-537637.txt: '|attack style = Melee, Ranged, Magic'. Line 21 also says it uses melee, ranged and magic attacks. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "09599d46ff"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 15 of wiki-537637.txt: '|max hit = Varies'. Line 21 says max hits are fairly low. The claim is the infobox value only; the generator notes that the formula output is not compared here. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4707faebda"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 16 of wiki-537637.txt: '|weakness = Crush (and possibly fire spells)'. Line 23 says crush attacks work very well and ice elementals do not seem to have a weakness to fire spells. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "7671b0bf0d"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 14 of wiki-537637.txt: '|attack speed = 6'. Numbers checked: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "80e01c1ea1"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18, before build 2011-05-23). Line 18 of wiki-537637.txt: '|examine = It's made out of blocks of ice.' No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3d060207dd"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18), Infobox Monster line 8: '|slaylvl = No'. Claim 'Slayer level: No' matches. No numbers in claim other than 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7554e61056"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18), Infobox Monster line 9: '|members = No'. Claim 'members: No' matches. No numbers in claim other than 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5fdfd9f293"
+result = "ok"
+detail = "wiki Ice elemental revid 537637 (2011-05-18), Infobox Monster line 17: '|always drops = [[Bones]]'. Claim 'always drops: Bones' matches. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

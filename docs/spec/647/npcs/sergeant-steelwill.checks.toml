@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "33307dcc5d"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 7: |LP = 1270"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c81c0b9198"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 12: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3386b1deb5"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e33e882057"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 14: |immune to poison = No (not in the shown lines; found in the full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "bd7ce22b70"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 15: |attack style = [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "21d2b8355f"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 16: |max hit = 170 (approx). Our max hit is not compared here (see generator note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3991b5b2d0"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 17: |weakness = Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7156f70ed2"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 19: |examine = A battle-honed goblin."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d163fde073"
-result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), raw wikitext line 9: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e6c8eff0e6"
-result = "ok"
-detail = "wiki Sergeant Steelwill, revid 552942, 2011-04-17 (before build 2011-05-23): line 11 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4f170e199d"
-result = "ok"
-detail = "wiki Sergeant Steelwill, revid 552942, 2011-04-17: line 18 '|always drops = [[Bones]]'; line 33 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0001f87f25"
-result = "ok"
-detail = "Wiki Sergeant Steelwill revid 552942 (2011-04-17), before the 2011-05-23 build: line 6 '|level = 142' in {{Infobox Monster}} with '|name = Sergeant Steelwill' (line 2). Cache all.npc:156612 also has vislevel=142."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "sergeant_steelwill-void"
-claim_hash = "d5279fa362"
-result = "ok"
-detail = "Void data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml:48, inside the [sergeant_steelwill] block (starts line 36): drop_table = \"bandos_bodyguard\". Later code, checked only for whether it states the claim; it does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "sergeant_steelwill-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0001f87f25"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 6: |level = 142. Numbers in claim: 142, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "33307dcc5d"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 7: |LP = 1270. Numbers in claim: 1270, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c81c0b9198"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3386b1deb5"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e33e882057"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bd7ce22b70"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 15: |attack style = [[Magic]]; prose line 22: 'Sergeant Steelwill uses magic attacks when fighting.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "21d2b8355f"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 16: |max hit = 170 (approx). Numbers in claim: 170, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3991b5b2d0"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 17: |weakness = Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7156f70ed2"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 19: |examine = A battle-honed goblin."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d163fde073"
+result = "ok"
+detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), infobox line 9: |slaylvl = 1. Numbers in claim: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e6c8eff0e6"
+result = "ok"
+detail = "wiki Sergeant Steelwill, revid 552942 (2011-04-17), wikitext line 11: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4f170e199d"
+result = "ok"
+detail = "wiki Sergeant Steelwill, revid 552942 (2011-04-17), wikitext line 18: '|always drops = [[Bones]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "78da631c5f"
 result = "ok"
-detail = "wiki Sergeant Steelwill revid 552942 (2011-04-17), Drops section, in page order: line 33 '100% drop' Bones x1 Always; lines 38-41 'Armour/Weapons' Bandos chestplate, Bandos tassets, Bandos boots x1 Very rare and Steel dart 95-100 Common; lines 47-49 'Godsword shards' shards 1-3 x1 Uncommon; lines 54-55 'Runes/Arrows' Cosmic rune 25-30 Common and Steel arrow 95-100 Common; lines 60-68 'Other' Coins 1300-1500 Common, Limpwurt root 5 (Noted) Common, Beer x1 Common, Kebab x1 Common, Combat potion (3) x1 Common, Eye patch x1 Common, Chilli potato x3 Common, Clue scroll (hard) x1 Uncommon, Clue scroll (elite) x1 Rare. All 19 rows, quantities, rarities and section headings match the claim. The page note at line 24 about obtaining items from the sergeants does not limit any row. Date note: revid 552942 is dated 2011-04-17 while revid 533770 is dated 2011-04-29, so the revid order and dates disagree; both dates are before the 2011-05-23 build, so the result does not change."
+detail = "wiki Sergeant Steelwill, revid 552942 (2011-04-17), Drops section lines 29-69. All 19 rows match in page order under the stated headings: '100% drop' line 33 Bones Quantity=1 Always; 'Armour/Weapons' lines 38-41 Bandos chestplate 1 Very rare, Bandos tassets 1 Very rare, Bandos boots 1 Very rare, Steel dart 95-100 Common; 'Godsword shards' lines 47-49 Godsword shard 1/2/3 1 Uncommon; 'Runes/Arrows' lines 54-55 Cosmic rune 25-30 Common, Steel arrow 95-100 Common; 'Other' lines 60-68 Coins 1300-1500 Common, Limpwurt root 5 (Noted) Common, Beer 1 Common, Kebab 1 Common, Combat potion (3) quantity 1 Common, Eye patch 1 Common, Chilli potato 3 Common, Clue scroll (hard) 1 Uncommon, Clue scroll (elite) 1 Rare. Numbers checked: 1, 1, 1, 95-100, 1, 1, 1, 25-30, 95-100, 1300-1500, 5, 1, 1, 1, 3, 1, 3, 1, 1; all present and equal (the '(3)' in 'Combat potion (3)' is the item name, same in source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sergeant_steelwill-void"
+claim_hash = "d5279fa362"
+result = "ok"
+detail = "void ~/src/void/data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml: [sergeant_steelwill] section (line 36) has line 48 'drop_table = \"bandos_bodyguard\"'. Void code, not dated; not source-late."
 checked = "2026-12-07"
 by = "haiku-5.5"

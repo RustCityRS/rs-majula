@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "931cb62de0"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 7: '|LP = 1300' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "19e644fac9"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 11: '|aggressive = Yes' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d976c19112"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 12: '|poisonous = No' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dc1f02d323"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 13: '|immune to poison = No' in Infobox Monster (the best-matching line shown was line 8 '|slaylvl = No', which does not settle it; the full text does)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ade49ec65f"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 14: '|attack style = Magic' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "037b2c473f"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 16: '|max hit = 300 (approx)' in Infobox Monster. Wiki-level comparison only; the [proc,npc_melee_maxhit] formula output was not checked here"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "2aa1059a92"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 17: '|weakness = Ranged' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "1930bfb1eb"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 15: '|attack speed = 5' in Infobox Monster (the best-matching line shown was line 49, a Charm template, which does not settle it; the full text does)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ff07ee63c5"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 19: '|examine = A fearsome magical creature from the deep.' in Infobox Monster"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "fb21aa207f"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f052d17c8a"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 10: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b9bca0154a"
-result = "ok"
-detail = "wiki Wallasalki revid 560649 (2011-05-19), line 18: |always drops = [[Bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "299820a616"
-result = "ok"
-detail = "Wiki Wallasalki revid 560649 (2011-05-19), line 6: '|level = 98' inside {{Infobox Monster}} (line 1). Dated before the 2011-05-23 build. Cache vislevel=98 also matches (all.npc line 71462), but it is not the cited source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dungeon_dagganoth_magic_monster-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -127,10 +23,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "299820a616"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 6: |level = 98. Numbers checked: 98 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "931cb62de0"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 7: |LP = 1300. Numbers checked: 1300 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "19e644fac9"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d976c19112"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dc1f02d323"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 13: |immune to poison = No. The shown best-match line was line 8 (|slaylvl = No), which does not settle it; the full text does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ade49ec65f"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 14: |attack style = Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "037b2c473f"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 16: |max hit = 300 (approx). Numbers checked: 300 (matches). The claim's max hit is not compared against the formula output in our code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2aa1059a92"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 17: |weakness = Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "1930bfb1eb"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 15: |attack speed = 5. Numbers checked: 5 (matches). The shown best-match line was line 49 (a Charm template), which does not settle it; the full text does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ff07ee63c5"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19), raw wikitext line 19: |examine = A fearsome magical creature from the deep."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "fb21aa207f"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19, before build 2011-05-23), wikitext line 8: '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f052d17c8a"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19, before build 2011-05-23), wikitext line 10: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b9bca0154a"
+result = "ok"
+detail = "wiki Wallasalki revid 560649 (2011-05-19, before build 2011-05-23), wikitext line 18: '|always drops = [[Bones]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "b6bbe11b70"
 result = "ok"
-detail = "wiki-wallasalki revid 560649, 2011-05-19 (before build date 2011-05-23). Full text read, Drops section lines 42-117. Every row matches the claim in page order: '100%' heading with Bones x1 Always (line 45); 'Runes/Talisman' with 11 runes Unknown x Unknown (lines 53-63) and 6 talismans x1 Unknown (lines 64-69); 'Herbs/Seeds' with 11 Grimy herbs x1 Unknown (lines 74-84) and 14 seeds x1 Unknown (lines 85-98); 'Other' with Coins Unknown (line 103), Pure essence 9 (noted) Common (line 104), Fibula piece, Ribcage piece, Skeletal gloves, Skeletal boots, Skull piece x1 Uncommon (lines 105-109), Steel arrow x1 Common (line 110), four uncut gems x1 Unknown (lines 111-114), Starved ancient effigy x1 Rare (line 115), Clue scroll (medium) x1 Rare (line 116). Numbers checked: 1 (all x1 rows), 9 (noted, Pure essence), 100% (section heading). All match. Charms template is excluded, as the claim says."
+detail = "wiki Wallasalki revid 560649 (2011-05-19, before build 2011-05-23), full wikitext. Every row checked against Drops section: Bones x1 Always (line 45); 11 runes Quantity=Unknown Rarity=Unknown (lines 53-63: Air, Mind, Water, Earth, Fire, Chaos, Cosmic, Nature, Death, Blood, Law); 6 talismans Air/Mind/Water/Earth/Fire/Cosmic x1 Unknown (lines 64-69); 11 grimy herbs x1 Unknown (lines 74-84: guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed); 14 seeds x1 Unknown (lines 85-98, incl. Snapdragon, Toadflax, Torstol, Dwarf weed seed); Coins Unknown Unknown (line 103); Pure essence 9 (noted) Common (line 104); Fibula/Ribcage piece, Skeletal gloves/boots, Skull piece x1 Uncommon (lines 105-109); Steel arrow x1 Common (line 110); uncut sapphire/emerald/ruby/diamond x1 Unknown (lines 111-114); Starved ancient effigy x1 Rare (line 115); Clue scroll (medium) x1 Rare (line 116). Numbers in claim (1, 9, Unknown) all match the source. The IMPL GAP note is not a fact and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

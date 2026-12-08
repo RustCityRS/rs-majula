@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "70ca8e758a"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 7: |LP = Varies. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e884c87735"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 10: |aggressive = Yes. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "bc6bbb64a1"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 11: |poisonous = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "232ec5c0ed"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 12: |immune to poison = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "55d0158d03"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 13: |attack style = Ranged, Melee. Exact match. Prose (line 27) says Ranged, switching to melee under Protect from Ranged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "4708610ffb"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 14: |max hit = 40 (approx). Line 27: Rock Golems use purely Ranged, which hits up to 40. Exact match. Formula comparison against [proc,npc_melee_maxhit] not made here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a347c8734b"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 15: |weakness = Pickaxe attacks. Line 29: Rock golems are vulnerable to pickaxe attacks. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "383636e0e8"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 17: |examine = Rock with attitude. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "47ce3ec730"
-result = "ok"
-detail = "wiki Rock Golem revid 550369, 2011-05-21. Line 8: |slaylvl = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "deac889ac0"
-result = "ok"
-detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 9: '|members = Yes'. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a784c1bcc9"
-result = "ok"
-detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 16: '|always drops = [[Big Bones]]'. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c72a165083"
-result = "ok"
-detail = "Wiki Rock Golem revid 550369, dated 2011-05-21 (before the 2011-05-23 build), Infobox Monster line 6: '|level = 14, 49, 79, 120, 159'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "macro_golemguardian-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "cache content/647/scripts/_unpack/all.npc:200740 in [macro_golemguardi
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c72a165083"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 6: '|level = 14, 49, 79, 120, 159'. Numbers 14, 49, 79, 120, 159 all match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "70ca8e758a"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 7: '|LP = Varies'. Matches 'Varies'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e884c87735"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 10: '|aggressive = Yes'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bc6bbb64a1"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 11: '|poisonous = No'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "232ec5c0ed"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 12: '|immune to poison = No'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "55d0158d03"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 13: '|attack style = Ranged, Melee'. Line 27 also says Rock Golems use purely Ranged, and line 29 describes the earlier melee-only form. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4708610ffb"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 14: '|max hit = 40 (approx)'. Line 27: 'hits up to 40'. Number 40 matches. Revid date is before build date 2011-05-23. The formula output is not compared here; the note on [proc,npc_melee_maxhit] is a separate check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a347c8734b"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 15: '|weakness = Pickaxe attacks'. Line 29: 'Rock golems are vulnerable to pickaxe attacks.' Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "383636e0e8"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 17: '|examine = Rock with attitude.'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "47ce3ec730"
+result = "ok"
+detail = "wiki Rock Golem revid 550369 (2011-05-21), infobox line 8: '|slaylvl = No'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "deac889ac0"
+result = "ok"
+detail = "wiki Rock Golem, revid 550369 (2011-05-21, before build 2011-05-23): line 9 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a784c1bcc9"
+result = "ok"
+detail = "wiki Rock Golem, revid 550369 (2011-05-21, before build 2011-05-23): line 16 '|always drops = [[Big Bones]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "521dbff41c"
 result = "ok"
-detail = "Wiki Rock Golem revid 550369 (2011-05-21), Drops section lines 34-35, in page order: '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Uncommon}}' then '{{DropsLine|Name=Long bone|Quantity=1|Rarity=Rare|...}}'. Both rows match the claim."
+detail = "wiki Rock Golem, revid 550369 (2011-05-21, before build 2011-05-23): line 34 '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Uncommon}}' and line 35 '{{DropsLine|Name=Long bone|Quantity=1|Rarity=Rare|gemw=no|Image=Long bone.png}}', in that page order. Numbers: quantity 1 for both rows, matches the claim's x1."
 checked = "2026-12-07"
 by = "haiku-5.5"

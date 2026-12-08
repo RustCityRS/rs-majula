@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "efbfbd3b3a"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 7: |LP = 1250"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "933c79fc43"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 15: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c4065f6937"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 16: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "1fa21f9e7d"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 17: |immune to poison = No (found in full text; not in the shown lines)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "71b68ec52d"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 18: |attack style = [[Magic]] (found in full text; not in the shown lines)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "63661c3733"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 20: |max hit = 134 with normal magic attack, 250 with special \"prayer negating\" attack; line 37 matches the same figures. Comparison with the computed max hit is not made here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "275721e75c"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 21: |weakness = [[Ranged]], [[stab]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "e069018b88"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 19: |attack speed = 5 (found in full text; not in the shown lines)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "110805800c"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29), line 23: |examine = It has a light on its forehead. What a pretty light... So shiny!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6db50baf21"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29, before build 2011-05-23). Infobox line 8: |slaylvl = 78. Line 27: 'requires a Slayer level of 78 to kill'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "fb31d26cbd"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29, before build 2011-05-23). Infobox line 14: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f382353b80"
-result = "ok"
-detail = "wiki Aquanite revid 519269 (2011-04-29, before build 2011-05-23). Infobox line 22: |always drops = [[Big bones]]. Drops section line 65: {{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "db10ce36eb"
-result = "ok"
-detail = "wiki Aquanite revid 519269, dated 2011-04-29 (before build 2011-05-23), line 6: '|level = 114' in {{Infobox Monster}}. Matches the claim of 114. (The cache's vislevel=114 at all.npc line 210065 agrees but is not the cited source.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "slayer_aquanite-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -113,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "db10ce36eb"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29 (before build 2011-05-23). Full text line 6: '|level = 114'. Numbers: 114 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "efbfbd3b3a"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 7: '|LP = 1250'. Numbers: 1250 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "933c79fc43"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 15: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c4065f6937"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 16: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1fa21f9e7d"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 17: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "71b68ec52d"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 18: '|attack style = [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "63661c3733"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 20: '|max hit = 134 with normal magic attack, 250 with special \"prayer negating\" attack'. Numbers: 134 and 250 both match. Line 37 gives the same 134 and 250. Max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "275721e75c"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 21: '|weakness = [[Ranged]], [[stab]]'. Line 44 also lists ranged and stab as weaknesses."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e069018b88"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 19: '|attack speed = 5'. Numbers: 5 matches. The cited lines did not show this line; it was found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "110805800c"
+result = "ok"
+detail = "wiki Aquanite revid 519269, 2011-04-29. Full text line 23: '|examine = It has a light on its forehead. What a pretty light... So shiny!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6db50baf21"
+result = "ok"
+detail = "wiki revid 519269 (2011-04-29), dump line 8: '|slaylvl = 78'; line 27 prose also says a Slayer level of 78. Numbers: 78 in claim, 78 in source. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "fb31d26cbd"
+result = "ok"
+detail = "wiki revid 519269 (2011-04-29), dump line 14: '|members = Yes'. Revid is before build date 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f382353b80"
+result = "ok"
+detail = "wiki revid 519269 (2011-04-29), dump line 22: '|always drops = [[Big bones]]'. Revid is before build date 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "709c9b9255"
 result = "ok"
-detail = "wiki-aquanite revid 519269 (2011-04-29, before build 2011-05-23), full text read. Every row matches the wikitext in order: 100% drops line 65 Big bones x1 Always; Runes lines 70-75 Water rune 30-49,100 Common, Air rune 40 Uncommon, Nature rune 4 Uncommon, Death rune 3 Uncommon, Blood rune 3 Uncommon, Soul rune 3-6 Uncommon; Weapons and armour lines 80-82 Air battlestaff 1 Uncommon, Water battlestaff 1 Rare, Amulet of ranging 1 Rare; Ranged lines 87-89 Adamant bolts 10 Common, Runite bolts 5 Common, Rune dart 10 Common; Seeds lines 94-106 (8 Uncommon x1, 5 Rare x1 as claimed); Herbs lines 111-120 (10 Grimy herbs, Uncommon x1); Seafood lines 125-127 Raw lobster 1-3, Raw swordfish 1-2, Raw shark 1, all Common; Others lines 136-143 Coins 500 Common, Seaweed 3-6 (noted) Common, Snape grass 3 (noted) Common, Pelvis bone 1 Uncommon with the Fur 'n' Seek Wish list note, Clue scroll (hard) 1 Uncommon, Long bone 1 Rare, Curved bone 1 Rare, Starved ancient effigy 1 Rare. Numbers checked: 1, 30, 49, 100, 40, 4, 3, 6, 10, 5, 2, 500, 3 all found in the source with the same values. The Charms template is not expanded and is excluded from the claim."
+detail = "wiki revid 519269 (2011-04-29), dump lines 62-144. Every row and heading matches in page order: '100% drops' Big bones x1 Always (line 65); 'Runes' lines 70-75 (Water rune 30-49,100 Common; Air rune 40 Uncommon; Nature rune 4 Uncommon; Death rune 3 Uncommon; Blood rune 3 Uncommon; Soul rune 3-6 Uncommon); 'Weapons and armour' lines 80-82 (Air battlestaff 1 Uncommon; Water battlestaff 1 Rare; Amulet of ranging 1 Rare); 'Ranged Weapons' lines 87-89 (Adamant bolts 10 Common; Runite bolts 5 Common; Rune dart 10 Common); 'Seeds' lines 94-106 (Poison ivy, Cactus, Belladonna, Avantoe, Toadflax, Cadantine, Irit, Kwuarm seed 1 Uncommon; Ranarr, Snapdragon, Lantadyme, Dwarf weed, Torstol seed 1 Rare); 'Herbs' lines 111-120 (10 Grimy herbs 1 Uncommon); 'Seafood' lines 125-127 (Raw lobster 1-3 Common; Raw swordfish 1-2 Common; Raw shark 1 Common); 'Others' lines 136-143 (Coins 500 Common; Seaweed 3-6 noted Common; Snape grass 3 noted Common; Pelvis bone 1 Uncommon with the Fur 'n' Seek note; Clue scroll (hard) 1 Uncommon; Long bone 1 Rare; Curved bone 1 Rare; Starved ancient effigy 1 Rare). Charms template is not expanded, as the claim says. Numbers checked: 1, 30-49,100, 40, 4, 3, 3-6, 1, 1, 1, 10, 5, 10, 1-3, 1-2, 500, 3-6, 3. All match. The IMPL GAP note (no drop script) is about code and is not part of this wiki claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f906f77dc9"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 7: |LP = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f8e8e525f4"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "fcb9ef2ae2"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ceed4baafc"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 12: |immune to poison = Yes. The spec's IMPL GAP note (npc cache and poison scripts) is about our code and is not judged by this source check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "740b311f0d"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 13: |attack style = [[Melee]], [[Magic]], [[Ranged]], i.e. Melee, Magic, Ranged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d008c1e127"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 15: |max hit = 990. Our computed max hit is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5612649032"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 16: |weakness = Crush (Magic when he's meleeing, Range when he's maging and Melee when he's Ranging), matching the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "3dfafa057f"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 14: |attack speed = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "e696efbb76"
-result = "ok"
-detail = "wiki revid 539072 (2011-05-22), line 18: |examine = The leader and namesake of the Kal'Gerion."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2a17ea1294"
-result = "ok"
-detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22: line 8 '|slaylvl = No' inside {{Infobox Monster}}. Matches the claim 'No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6edaef6aaa"
-result = "ok"
-detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22: line 9 '|members = Yes' inside {{Infobox Monster}}. Matches the claim 'Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ce1a0d2f7d"
-result = "ok"
-detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22: line 17 '|always drops = 2h swords'. Matches the claim '2h swords'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3045f23a26"
-result = "ok"
-detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22 (before the 2011-05-23 build date). Line 6: |level = (168, 199, 228, 257, 291, 326, 360, 391, 435, 480, 525, 569, 613, 658, 703, 750), identical to the claim tuple. Line 1 is the {{Infobox Monster opening."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kal_ger_the_warmonger-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -822,10 +718,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3045f23a26"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 6: |level = (168, 199, 228, 257, 291, 326, 360, 391, 435, 480, 525, 569, 613, 658, 703, 750). All 16 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f906f77dc9"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 7: |LP = Varies. Claim is Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f8e8e525f4"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 10: |aggressive = Yes. Claim is Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "fcb9ef2ae2"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 11: |poisonous = No. Claim is No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ceed4baafc"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 12: |immune to poison = Yes. Claim is Yes. The IMPL GAP note (npc cache has no poison-immunity param) is an implementation issue and is not a wiki-source question."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "740b311f0d"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 13: |attack style = [[Melee]], [[Magic]], [[Ranged]]. Claim is Melee, Magic, Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d008c1e127"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 15: |max hit = 990. Claim number 990 matches. The formula comparison against [proc,npc_melee_maxhit] is out of scope for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5612649032"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 16: |weakness = Crush (Magic when he's meleeing, Range when he's maging and Melee when he's Ranging). Claim text matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "3dfafa057f"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 14: |attack speed = Varies. Claim is Varies. Found in the full source file, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e696efbb76"
+result = "ok"
+detail = "wiki revid 539072 (2011-05-22), line 18: |examine = The leader and namesake of the Kal'Gerion. Claim text matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2a17ea1294"
+result = "ok"
+detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22 (before build 2011-05-23). Line 8: |slaylvl = No. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6edaef6aaa"
+result = "ok"
+detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22 (before build 2011-05-23). Line 9: |members = Yes. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ce1a0d2f7d"
+result = "ok"
+detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22 (before build 2011-05-23). Line 17: |always drops = 2h swords. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "eac89e2f4d"
 result = "ok"
-detail = "wiki-kal-ger-the-warmonger, revid 539072, 2011-05-22 (before build 2011-05-23). The full text's ==Drops== table (lines 48-62) lists the 11 rows Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium and Primal 2h sword, each Quantity=1 Rarity=Random, in that order, then Dungeoneering journals with Quantity='Various parts' Rarity=Common. The table has no limiting notes (no place, level or quest restrictions) on any row. The claim matches the table row for row. The IMPL GAP note (no drop script) is an implementation note, not a wiki claim, so it does not affect this check."
+detail = "wiki Kal'Ger the Warmonger, revid 539072, 2011-05-22 (before build 2011-05-23). Drops section, lines 50-61, in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal 2h sword each Quantity=1 Rarity=Random (lines 50-60); Dungeoneering journals Quantity=Various parts Rarity=Common (line 61). No note on the page limits these rows. Claim numbers: x1 (11 rows) all match Quantity=1; 'Various parts' matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

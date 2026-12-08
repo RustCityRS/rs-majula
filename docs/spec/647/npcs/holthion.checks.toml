@@ -1,112 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "33b0d439d5"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 7: |LP = 900. The wiki value is 900; the cache says hitpoints=870 (all.npc:33463). That disagreement is recorded under holthion-lp-conflict, not here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e7f2704c99"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "379a5a815e"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "1d3be97181"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 12: |immune to poison = No. This line was in the full text file, not in the matched lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8e761f0260"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 13: |attack style = [[Melee]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d5e1e93781"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 14: |max hit = 93 (approx). Our computed max hit is not compared here, per the fact note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e90f9957e3"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 15: |weakness = [[Darklight]] or [[Silverlight]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "69a84e9c15"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20) line 18: |attack speed = 6. This line was in the full text file, not in the matched lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "holthion-lp-conflict"
 claim_hash = "ea3d7115d6"
 result = "unresolved"
 detail = "Sources disagree. cache npc:holthion all.npc:33463 hitpoints=870. wiki Holthion revid 537231 (2011-05-20) line 7 |LP = 900. No other dated 2011 source covers this value. Void ibans_lair.combat.toml [holthion] has no hitpoints field, so it does not settle the conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "4c8aa2ff7d"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23), line 17: |examine = One of the Guardians of Iban. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "aa3df50415"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20), line 8: |slaylvl = Not assigned. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "97e7906d07"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20), line 9: |members = Yes. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c006b95a99"
-result = "ok"
-detail = "wiki Holthion revid 537231 (2011-05-20), line 16: |always drops = Infernal ashes, Amulet of holthion. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ce1b4bdf16"
-result = "ok"
-detail = "Wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23), Infobox Monster line 6: '|level = 91'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -118,10 +14,115 @@ detail = "Cache: content/647/scripts/_unpack/all.npc line 33442, in [holthion] (
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ce1b4bdf16"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|level = 91' (line 6). Numbers: 91 = 91."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "33b0d439d5"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|LP = 900' (line 7). Numbers: 900 = 900."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e7f2704c99"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|aggressive = Yes' (line 10)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "379a5a815e"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|poisonous = No' (line 11)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1d3be97181"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|immune to poison = No' (line 12). Not in the shown lines; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8e761f0260"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|attack style = [[Melee]]' (line 13)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d5e1e93781"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|max hit = 93 (approx)' (line 14). Numbers: 93 = 93. Formula output not compared, as noted in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e90f9957e3"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|weakness = [[Darklight]] or [[Silverlight]]' (line 15)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "69a84e9c15"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|attack speed = 6}}' (line 18). Not in the shown lines; found in the full text file. Numbers: 6 = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "4c8aa2ff7d"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20, before build 2011-05-23): '|examine = One of the Guardians of Iban.' (line 17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "aa3df50415"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20), line 8: |slaylvl = Not assigned. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "97e7906d07"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20), line 9: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c006b95a99"
+result = "ok"
+detail = "wiki Holthion revid 537231 (2011-05-20), line 16: |always drops = [[Infernal ashes]], [[Amulet of holthion]]. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "9a6212413f"
 result = "ok"
-detail = "Wiki Holthion revid 537231 (2011-05-20, before build date), lines 23-26: under ===100%=== are {{DropsLine|Name=Infernal ashes|Quantity=1|Rarity=Always}} and {{DropsLine|Name=Amulet of holthion|Quantity=1|Rarity=Always|gemw=no|Image=Amulet of doomion.png}}. Both rows are x1 Always under 100%, in that page order. Line 20 notes the amulet is only obtainable during the quest; this limits the row's availability, not its presence in the table."
+detail = "wiki Holthion revid 537231 (2011-05-20), Drops section under ===100%===: line 25 {{DropsLine|Name=Infernal ashes|Quantity=1|Rarity=Always}}; line 26 {{DropsLine|Name=Amulet of holthion|Quantity=1|Rarity=Always|gemw=no|Image=Amulet of doomion.png}}. Numbers in claim: x1 (Quantity=1 for both rows), matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,93 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "75332964e0"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 7: |LP = 20"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e9f309d837"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 10: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "14db67e1bd"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5d68547f29"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 12: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "aef2160ff6"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 13: |attack style = Punch"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e784833478"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 14: |max hit = 20 (approx). Wiki-level only; our computed max hit (npc_melee_maxhit from strength/strengthbonus) was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "4fa06873a1"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 16: |examine = Small, even by gnome standards."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "92735c9c6c"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 8: |slaylvl = Not assigned"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "517910b6c6"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), line 9: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f9856bc0be"
-result = "ok"
-detail = "wiki Gnome child revid 534471 (2011-04-17), Infobox Monster line 15: '|always drops = Bones'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2bc036b286"
-result = "ok"
-detail = "Wiki Gnome child revid 534471 (2011-04-17), Infobox Monster line 6: '|level = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnomechildgreen-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +19,93 @@ fact = "gnomechild-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): line 15 reads '*On a character that can be attacked, usually of a higher level: Attack.' Cache npc:gnomechild (content/647/scripts/_unpack/all.npc, [gnomechild] block, line 5774): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2bc036b286"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 6: '|level = 1'. Numbers: 1 in claim, 1 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "75332964e0"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 7: '|LP = 20'. Numbers: 20 in claim, 20 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e9f309d837"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 10: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "14db67e1bd"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5d68547f29"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 12: '|immune to poison = No'. Not in the shown lines; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "aef2160ff6"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 13: '|attack style = Punch'. Not in the shown lines; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e784833478"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 14: '|max hit = 20 (approx)'. Numbers: 20 in claim, 20 in source. The formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "4fa06873a1"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 16: '|examine = Small, even by gnome standards.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "92735c9c6c"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 8: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "517910b6c6"
+result = "ok"
+detail = "revid 534471 (2011-04-17), wikitext line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f9856bc0be"
+result = "ok"
+detail = "wiki-gnome-child, revid 534471, dated 2011-04-17 (before build 2011-05-23). Full text line 15 of the Infobox Monster: '|always drops = Bones'. The claim has no numbers to compare."
 checked = "2026-12-07"
 by = "haiku-5.5"

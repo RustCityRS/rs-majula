@@ -1,125 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "1b7f0dc749"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 8: |LP = 750"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f9a6b8706b"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 15: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "afaf9a23d2"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 16: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "55e0f01b37"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 17: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "83ca147977"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 18: |attack style = [[Magical melee|Magic-based Melee]] (displayed text 'Magic-based Melee')"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0f34df784d"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 20: |max hit = 60 (approx). Wiki-level check only; our computed max hit was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a92592ffdc"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 21: |weakness = [[Crush]]/[[Slash]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "fd32f8e3a7"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 19: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ebe0661635"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), wikitext line 23: |examine = {{*}} Needs cream.....<br />{{*}} Wibbly.<br />... {{*}} Looks scared to see me. Rendered as the claimed sequence of six examine texts in that order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "29666cb897"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), line 9: '|slaylvl = 52'. Line 26 also says 'requires level 52 Slayer to kill'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "0d7f6d9d6f"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), line 14: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "2823ec963f"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), line 22: '|always drops = 2 [[Soul fragment]]s (within Soul Wars). No 100% drop outside Soul Wars'. Line 88 has the DropsLine 'Soul fragment, Quantity=2, Rarity=Always', noted 'Only dropped within Soul Wars'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "eab7fb24e9"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15), lines 31-35: 'Fremennik Slayer Dungeon (10)', 'Soul Wars', 'Mahjarrat Ritual Site Cavern (Need to have started The Tale of the Muspah)', 'Daemonheim', 'Chaos Tunnels.'. All five match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a0ef824dbe"
-result = "ok"
-detail = "wiki Jelly revid 538696 (2011-05-15, before build 2011-05-23). Infobox Monster line 5: '|level = 78'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jelly-void"
-claim_hash = "b3c48dd581"
-result = "ok"
-detail = "void data/entity/npc/monster/jelly/jelly.npcs.toml line 13: 'drop_table = \"jelly\"' under [jelly]. Void is later code, judged only on whether it says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "jelly-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -200,10 +79,131 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a0ef824dbe"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 5: |level = 78. Numbers: 78 in claim, 78 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1b7f0dc749"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 8: |LP = 750. Numbers: 750 in claim, 750 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f9a6b8706b"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 15: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "afaf9a23d2"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "55e0f01b37"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 17: |immune to poison = No (found in full text, not in the best-match lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "83ca147977"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 18: |attack style = [[Magical melee|Magic-based Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0f34df784d"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 20: |max hit = 60 (approx). Numbers: 60 in claim, 60 in source. Compared against the wiki only; the formula output is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a92592ffdc"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 21: |weakness = [[Crush]]/[[Slash]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fd32f8e3a7"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 19: |attack speed = 6. Numbers: 6 in claim, 6 in source (found in full text, not in the best-match lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ebe0661635"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 23: |examine = {{*}} Needs cream.....<br />{{*}} Wibbly.<br />{{*}} Wobbly...<br />{{*}} There's always room for jelly.<br />{{*}} Doesn't look so tough...<br />{{*}} Looks scared to see me. The six texts match the claim in order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "29666cb897"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 9: |slaylvl = 52. Numbers in claim: 52 (matches). Line 26 also says requires level 52 Slayer."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0d7f6d9d6f"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 14: |members = Yes. Claim says Yes (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2823ec963f"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), line 22: '|always drops = 2 Soul fragments (within Soul Wars). No 100% drop outside Soul Wars'. Numbers in claim: 2, 100% (both match). Line 88 DropsLine Soul fragment Quantity=2 Rarity=Always, ref 'Only dropped within Soul Wars'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "eab7fb24e9"
+result = "ok"
+detail = "wiki Jelly revid 538696 (2011-05-15), lines 31-35 under ==Locations==: Fremennik Slayer Dungeon (10); Soul Wars; Mahjarrat Ritual Site Cavern (Need to have started The Tale of the Muspah); Daemonheim; Chaos Tunnels. Numbers in claim: 10 (matches). All five locations match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "6cd789aaf7"
 result = "ok"
-detail = "wiki-jelly, revid 538696 (2011-05-15, before build 2011-05-23). All 31 rows match in page order, with the same quantities and rarities: Runes (wikitext lines 52-55): Chaos rune 15 Uncommon, Death rune 5 Uncommon, Water rune 5-21 Rare, Blood rune 7 Rare. Weapons/Armour (lines 60-71): 12 rows, all matching, e.g. Mithril boots 1 Uncommon, Steel platebody 1 Very rare, Rune javelin 5 Very rare. Gems (lines 76-79): sapphire Uncommon, emerald Rare, ruby Rare, diamond Very rare. Other (lines 88-98): Soul fragment 2 Always with the note 'Only dropped within Soul Wars' (line 88, matching infobox line 22); Coins 11-460 Common; Gold bar 1 Uncommon; Thread 10 Rare; Chaos talisman, Nature talisman, Loop half of a key, Tooth half of a key, Clue scroll (Hard), Starved ancient effigy 1 Rare each; Rare drop table Varies Rare. Charms are the unexpanded {{Charm:Jelly}} template, as the claim says. Numbers checked: 15, 5, 5-21, 7, 1, 5, 2, 11-460, 10, 'Varies'; all match the source. The IMPL GAP note is a code issue and does not affect this claim."
+detail = "wiki Jelly revid 538696 (2011-05-15), ==Drops== lines 49-99, all 31 rows match in order and under the same headings. Runes (lines 52-55): Chaos rune 15 Uncommon; Death rune 5 Uncommon; Water rune 5-21 Rare; Blood rune 7 Rare. Weapons/Armour (lines 60-71): Steel battleaxe 1 Common; Steel 2h sword 1 Common; Steel hatchet 1 Common; Mithril kiteshield 1 Common; Mithril boots 1 Uncommon; Rune full helm 1 Rare; Steel platebody 1 Very rare; Rune javelin 5 Very rare; Shield left half 1 Very rare; Dragon spear 1 Very rare; Rune spear 1 Very rare; Rune battleaxe 1 Very rare. Gems (lines 76-79): Uncut sapphire 1 Uncommon; Uncut emerald 1 Rare; Uncut ruby 1 Rare; Uncut diamond 1 Very rare. Other (lines 88-98): Soul fragment 2 Always; Coins 11-460 Common; Gold bar 1 Uncommon; Thread 10 Rare; Chaos talisman 1 Rare; Nature talisman 1 Rare; Loop half of a key 1 Rare; Tooth half of a key 1 Rare; Clue scroll (Hard) 1 Rare; Starved ancient effigy 1 Rare; Rare drop table Varies Rare. Every number in the claim (15, 5, 5-21, 7, 1, 2, 11-460, 10, 5, 100) matches the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jelly-void"
+claim_hash = "b3c48dd581"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/jelly/jelly.npcs.toml line 13: drop_table = \"jelly\" (under [jelly], line 1). Code says the claim (drop_table=jelly). Void is later code, judged on content only."
 checked = "2026-12-07"
 by = "haiku-5.5"

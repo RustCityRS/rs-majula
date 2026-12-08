@@ -1,96 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "26faeda939"
+fact = "unicorn-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 9: |LP = 190"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e7a143699c"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 12: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "05c9ba0c9c"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "33984cf364"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f3034bc0b2"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 15: |attack style = Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b795eb2f77"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 16: |max hit = 27"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "616a6a12ea"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 17: |weakness = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "728b926da9"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 19: |examine = Horse with a horn."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f2de1c2a1e"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3e98e79af9"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), wikitext line 11: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5a50692400"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), line 18 |always drops = Bones, Unicorn horns (members only), Unicorn bone (after starting Rag and Bone Man), Unicorn hide (after starting Fur 'n' Seek); the drops table at line 43 agrees"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "82f774a70d"
-result = "ok"
-detail = "wiki Unicorn revid 559717 (2011-05-09), lines 27-39: Entrana 4; south of Seer's Village 2; immediate south of Yanille 2; south of Varrock below SE mine 2; Ardougne Zoo (fairy ring BIS) 2; between Draynor and Lumbridge Swamp 1; north of Sorcerer's Tower 2; east of Rellekka west of Fremennik Slayer Dungeon 1 unicorn + 2 foals; west of Catherby gardens 2; south of Camelot Bank 2; east of Barbarian Village pub 2; line 39 Black Unicorn note"
+detail = "Cache content/647/scripts/_unpack/all.npc line 3332, block [unicorn]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say what the claim says. The claim does not cover combat styles or combat messages, so those are not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -99,23 +11,103 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "a0f9429bf7"
 result = "ok"
-detail = "Wiki Unicorn revid 559717 (2011-05-09), infobox line 6: '|level = 15, 22'. Exact match."
+detail = "wiki Unicorn revid 559717 (2011-05-09, before build date 2011-05-23), line 6: |level = 15, 22. Numbers 15, 22 both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "unicorn-void"
-claim_hash = "d5e707c272"
+fact = "wiki-lp"
+claim_hash = "26faeda939"
 result = "ok"
-detail = "Void code, ~/src/void/data/area/misthalin/barbarian_village/barbarian_village.npcs.toml line 252, in block [unicorn] (line 244, id 89): drop_table = \"unicorn\". Code only, not a 2011 source; not judged for date."
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 9: |LP = 190. Number 190 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "unicorn-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "e7a143699c"
 result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.npc line 3332, block [unicorn]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say what the claim says. The claim does not cover combat styles or combat messages, so those are not checked."
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 12: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "05c9ba0c9c"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "33984cf364"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 14: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f3034bc0b2"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 15: |attack style = Stab"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b795eb2f77"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 16: |max hit = 27. Number 27 matches. Formula check not done here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "616a6a12ea"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 17: |weakness = Slash"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "728b926da9"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 19: |examine = Horse with a horn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f2de1c2a1e"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 10: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3e98e79af9"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), raw wikitext line 11: |members = No. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5a50692400"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 18: always drops = Bones, Unicorn horns (members only), Unicorn bone (after starting Rag and Bone Man), Unicorn hide (after starting Fur 'n' Seek). Matches the claim. The claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "82f774a70d"
+result = "ok"
+detail = "wiki Unicorn revid 559717 (2011-05-09), lines 27-39: Entrana 4 (l.27); South of Seer's Village 2 (l.28); Immediate south of Yanille 2 (l.29); South of Varrock 2 (l.30); Ardougne Zoo, fairy ring BIS, 2 (l.31); Draynor to Lumbridge Swamp 1 (l.32); North of Sorcerer's Tower 2 (l.33); East of Rellekka 1 unicorn + 2 foals (l.34); west of Catherby gardens 2 (l.35); South of Camelot Bank 2 (l.36); East of Barbarian Village pub 2 (l.37); Black Unicorn note (l.39). All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -123,6 +115,14 @@ by = "haiku-5.5"
 fact = "drops-unicorn"
 claim_hash = "e68f904c36"
 result = "ok"
-detail = "Wiki Unicorn revid 559717 (2011-05-09, before build date 2011-05-23). Under ===100%=== (line 42-43): Bones x1 Always; Unicorn horn x1 Always; Unicorn bone x1 Common with note 'During Rag and Bone Man'; Unicorn hide x1 Common with note 'During Fur 'n' Seek'. Under ===Other=== (lines 46-48): Lockpick x1 Uncommon. All five rows, their quantities, rarities, notes and section headings match the claim."
+detail = "wiki Unicorn revid 559717 (2011-05-09), line 43 (100% table): Bones x1 Always; Unicorn horn x1 Always; Unicorn bone x1 Common, note 'During Rag and Bone Man'; Unicorn hide x1 Common, note 'During Fur 'n' Seek'. Line 48 (Other table): Lockpick x1 Uncommon. All quantities (1) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "unicorn-void"
+claim_hash = "d5e707c272"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/barbarian_village.npcs.toml line 252, inside the [unicorn] block (starts line 244): drop_table = \"unicorn\". Void is later code, cited on purpose; it says the claim. The claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

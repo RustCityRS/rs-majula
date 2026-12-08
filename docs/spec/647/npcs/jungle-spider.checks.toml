@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9273848253"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 7: |LP = 500/250/350"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "24cbbc3bdc"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "37e8b620d9"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 12: |poisonous = No (level 44); Yes (level 37 and 40)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "07e0ecbad3"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "fdfd18eb3a"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 14: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "67dd1aea0e"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 15: |max hit = 50 (approx). Wiki side only; the code max hit (npc_melee_maxhit formula) was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "868469fc66"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 16: |weakness = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "cec87bef57"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 18: |examine = A barely visible deadly jungle spider."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8bb529a691"
-result = "ok"
-detail = "revid 538995, 2011-05-21 (before build 2011-05-23). wiki-538995.txt line 8: |slaylvl = Level 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "64d3864a79"
-result = "ok"
-detail = "wiki Jungle spider revid 538995 (2011-05-21), line 10: '|members = Yes'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8a39b4a567"
-result = "ok"
-detail = "wiki Jungle spider revid 538995 (2011-05-21), line 17: '|always drops = [[Spider carcass]]'. Also line 31: '{{DropsLine|Name=Spider carcass|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ef0324e9ad"
-result = "ok"
-detail = "Wiki Jungle spider revid 538995 (2011-05-21, before build 2011-05-23) line 6: '|level = 44/40/37'. Same line appears twice in the lines shown; the full text matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "jungle_spider-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -142,10 +46,107 @@ detail = "wiki Game controls revid 533770 (2011-04-29), 'Primary button' list li
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ef0324e9ad"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 6: |level = 44/40/37. Numbers 44, 40, 37 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9273848253"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 7: |LP = 500/250/350. Numbers 500, 250, 350 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "24cbbc3bdc"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "37e8b620d9"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 12: |poisonous = No (level 44); Yes (level 37 and 40). Numbers 44, 37, 40 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "07e0ecbad3"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fdfd18eb3a"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "67dd1aea0e"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 15: |max hit = 50 (approx). Number 50 matches. Formula output not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "868469fc66"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 16: |weakness = Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "cec87bef57"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 18: |examine = A barely visible deadly jungle spider."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8bb529a691"
+result = "ok"
+detail = "wiki Jungle spider revid 538995 (2011-05-21), line 8: |slaylvl = Level 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "64d3864a79"
+result = "ok"
+detail = "wiki Jungle spider revid 538995, 2011-05-21, line 10: '|members = Yes'. Numbers in claim: none (2011 is the build-year label, not a game value)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8a39b4a567"
+result = "ok"
+detail = "wiki Jungle spider revid 538995, 2011-05-21, line 17: '|always drops = [[Spider carcass]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "c6c4752d44"
 result = "ok"
-detail = "wiki Jungle spider revid 538995 (2011-05-21), Drops section, in page order: Spider carcass x1 Always (line 31); Herbs (lines 37-47): Grimy guam, marrentill, tarromin Common; harralander, ranarr, irit, avantoe Uncommon; kwuarm, cadantine, lantadyme, dwarf weed Rare; Other Drops (lines 52-55): Steel dart (blank qty/rarity), Steel bolts (p) x17, Black dagger (p) x1, Earth rune x13 (blank rarity); Returning Clarence (lines 61-66): Left arm, Right arm, Left leg, Right leg, Foot, Torso (Back to my Roots), each x1 Uncommon. Page note at line 34 limits the Herbs rows to Level 40 Jade vine spiders; the claim already says notes may limit rows. Rows match the claim."
+detail = "wiki Jungle spider revid 538995, 2011-05-21. Line 31: Spider carcass qty 1, Always. Lines 37-47 under ===Herbs=== (line 35): guam, marrentill, tarromin Common; harralander, ranarr, irit, avantoe Uncommon; kwuarm, cadantine, lantadyme, dwarf weed Rare; all qty 1. Lines 52-55 under ===Other Drops=== (line 50): Steel dart blank qty and rarity; Steel bolts (p) qty 17, no rarity; Black dagger (p) qty 1, no rarity; Earth rune qty 13, no rarity. Lines 61-66 under ===Returning Clarence=== (line 57): Left arm, Right arm, Left leg, Right leg, Foot, Torso (Back to my Roots), each qty 1, Uncommon. Line 34 says the herbs drop only from level 40 Jade Vine spiders; the claim's allowance for such limits covers this. Numbers in claim (1, 17, 13) all match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

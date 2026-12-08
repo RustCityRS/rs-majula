@@ -15,110 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9f82b4aa4d"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 8: '|LP = 100, 160, 180, 260, 1000'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "401a4987ba"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 13: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6f6077b02a"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 14: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a0c9c3698d"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 15, found in the full text and not in the shown lines: '|immune to poison = Yes'. The npc cache has no poison-immunity param, so this is an implementation gap only, not a source conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "56f49eb3a2"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 16: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "01fae53019"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 17: '|max hit = 20 (level 7, 10, 11); 30 (level 20)'. The max-hit formula in [proc,npc_melee_maxhit] was not compared here, as noted in the fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c9f3f75b9f"
-result = "ok"
-detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 19: '|examine = A short angry guy.' Cache [dwarf_tunnel] line 4466 has desc=A short angry guy., which also matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4ff0296f69"
-result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22), line 9: |slaylvl = 1 in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9c4b464f22"
-result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22), line 12: |members = No in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "14e4fdfc04"
-result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22), line 18: |always drops = [[Bones]] in Infobox Monster; Drops section line 42: Bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "5537a06080"
-result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22), Locations lines 30-37: Ice Mountain, Mining Guild, Road between Falador and Barbarian Village, Keldagrim, South of Yanille, Dwarven Mines, shortcut beneath White Wolf Mountain (needs Fishing Contest completed), jail cell opposite Velrak the explorer in Taverley Dungeon. All eight match the claim in order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "604fea4e88"
-result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22, before build 2011-05-23): line 7 '|level = 7, 10, 11, 20'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dwarf-void"
-claim_hash = "eb5b5753df"
-result = "ok"
-detail = "void (not a 2011 source, judged on code only): ~/src/void/data/entity/npc/humanoid/dwarf/dwarf.npcs.toml line 34 in [dwarf] 'drop_table = \"dwarf\"'; also lines 48 ([dwarf_hammer]) and 62 ([dwarf_mining_guild]) set drop_table = \"dwarf\"."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dwarf_normal-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -231,10 +127,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "604fea4e88"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 7: '|level = 7, 10, 11, 20'. Numbers 7, 10, 11, 20 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9f82b4aa4d"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 8: '|LP = 100, 160, 180, 260, 1000'. Numbers 100, 160, 180, 260, 1000 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "401a4987ba"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 13: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6f6077b02a"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a0c9c3698d"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 15: '|immune to poison = Yes'. The wiki source is the only thing checked here; the implementation gap noted in the request is not part of this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "56f49eb3a2"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 16: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "01fae53019"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 17: '|max hit = 20 (level 7, 10, 11); 30 (level 20)'. Numbers 20, 7, 10, 11, 30, 20 all found. The damage formula is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c9f3f75b9f"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 19: '|examine = A short angry guy.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4ff0296f69"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 9: '|slaylvl = 1'. Number 1 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9c4b464f22"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 12: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "14e4fdfc04"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), infobox line 18: '|always drops = [[Bones]]'. Claim has no numbers. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "5537a06080"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), Locations section lines 30-37 list, in order: Ice Mountain; Mining Guild; Road between Falador and Barbarian Village; Keldagrim; South of Yanille; Dwarven Mines; the shortcut beneath White Wolf Mountain (Fishing Contest requirement); the jail cell opposite Velrak the explorer in the Taverley Dungeon. All eight match. Claim has no numbers. Revid date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-dwarf_normal"
 claim_hash = "8428118961"
 result = "ok"
-detail = "wiki Dwarf revid 529920 (2011-05-22), full wikitext checked. Every row matches its DropsLine: Bones x1 Always (l.42); Mining and Smithing: Bronze pickaxe x1 Common, Iron pickaxe x1 Uncommon, Tin ore, Copper ore, Iron ore, Coal, Iron bar, Bronze bar x1 Uncommon (l.50-57); Runes: Nature rune x2 Rare, Chaos rune x2 Rare (l.62-63); Weapons: Bronze med helm, Bronze battleaxe, Iron battleaxe x1 Uncommon, Bronze bolts with blank quantity Uncommon (l.68-71); Gems: Uncut sapphire, Uncut emerald x1 Uncommon, Uncut ruby x1 Rare, Uncut diamond x1 Very rare (l.76-79); Other: Coins 4, 10 Common, Hammer x1 Uncommon, Dwarven stout x1 Uncommon, Bronze bolts 3-9 Uncommon, Coins 30 Rare, Loop half of a key x1 Very rare (Namenotes (m), l.89), Tooth half of a key x1 Very rare (Namenotes (m), l.90), Starved ancient effigy x1 Very rare, Rare drop table Varies Rare (l.84-92). Numbers checked: 1, 2, 4, 10, 30, 3-9, 1 (per row), Varies. All match the source. Charms template not expanded, as the claim says."
+detail = "wiki Dwarf revid 529920 (2011-05-22), Drops section lines 42-92. Every row matches name, quantity and rarity: Bones 1 Always (l.42); Bronze pickaxe 1 Common (l.50); Iron pickaxe 1 Uncommon (l.51); Tin/Copper/Iron ore, Coal, Iron bar, Bronze bar each 1 Uncommon (l.52-57); Nature rune 2 Rare and Chaos rune 2 Rare (l.62-63); Bronze med helm, Bronze battleaxe, Iron battleaxe 1 Uncommon (l.68-70); Bronze bolts blank quantity Uncommon (l.71); Uncut sapphire 1 Uncommon, Uncut emerald 1 Uncommon, Uncut ruby 1 Rare, Uncut diamond 1 Very rare (l.76-79); Coins 4, 10 Common (l.84); Hammer 1 Uncommon (l.85); Dwarven stout 1 Uncommon (l.86); Bronze bolts 3-9 Uncommon (l.87); Coins 30 Rare (l.88); Loop half of a key 1 Very rare (l.89); Tooth half of a key 1 Very rare (l.90); Starved ancient effigy 1 Very rare (l.91); Rare drop table Varies Rare (l.92). Numbers checked: 1, 2, 3, 4, 9, 10, 30, Varies; all present in the source. Section headings also match. Revid date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf-void"
+claim_hash = "eb5b5753df"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/humanoid/dwarf/dwarf.npcs.toml: drop_table = \"dwarf\" at line 34 (the [dwarf] entry, id 'dwarf'), line 48 ([dwarf_hammer]) and line 62 ([dwarf_mining_guild]). Void code, not a 2011 source; checked only for whether the code states the claim. The [dwarf] entry's drop_table is \"dwarf\"."
 checked = "2026-12-07"
 by = "haiku-5.5"

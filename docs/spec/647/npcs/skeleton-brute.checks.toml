@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "7663106f65"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 7: '|LP = 1240'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d3b16cb43e"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1f9838d8eb"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5d8584bb0d"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 14: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e5f04e93a3"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 15: '|max hit = 150 (approx)'. The max hit formula in proc npc_melee_maxhit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "289e21de67"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 16: '|weakness = crumble the undead'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "262620863b"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 18: '|examine = An ex-barbarian, willing to make you ex too.}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d7912d9061"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21. Infobox line 8: '|slaylvl = N/A'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "891caa091e"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21 (before build date 2011-05-23): infobox line 10 is '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a5e0084d5f"
-result = "ok"
-detail = "wiki Skeleton brute, revid 553661, 2011-05-21: infobox line 17 is '|always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d910b624af"
-result = "ok"
-detail = "Wiki Skeleton brute revid 553661 (2011-05-21, before build 2011-05-23): line 6 '|level = 132'; line 20 'A skeleton brute is a level 132 undead monster located in the Ancient Cavern.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_skeleton2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -94,10 +6,99 @@ detail = "Cache content/647/scripts/_unpack/all.npc: [brut_skeleton2] (line 1535
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d910b624af"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 6: |level = 132; line 20: 'a level 132 undead monster'. Numbers in claim: 132, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7663106f65"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), full text line 7: |LP = 1240. Numbers in claim: 1240, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d3b16cb43e"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1f9838d8eb"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5d8584bb0d"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e5f04e93a3"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 15: |max hit = 150 (approx). Numbers in claim: 150, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "289e21de67"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 16: |weakness = crumble the undead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "262620863b"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 18: |examine = An ex-barbarian, willing to make you ex too."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d7912d9061"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 8: |slaylvl = N/A."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "891caa091e"
+result = "ok"
+detail = "wiki Skeleton brute revid 553661 (2011-05-21), line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a5e0084d5f"
+result = "ok"
+detail = "wiki-skeleton-brute, revid 553661, dated 2011-05-21 (before build 2011-05-23). Line 17 of the raw wikitext: '|always drops = Bones' in the Infobox Monster. Numbers in claim: none besides the build date context. Nothing contradicts it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "d8203f5c3a"
 result = "ok"
-detail = "Wiki Skeleton brute revid 553661, 2011-05-21 (before build 2011-05-23). Wikitext rows match the claim in order: 100% drop: Bones x1 Always. Armour and weapons: Steel arrow x20 Uncommon, Steel hasta x1 Uncommon, Steel dart x10 Uncommon, Iron plateskirt x1 Uncommon, Iron kiteshield x1 Uncommon, Mithril med helm x1 Common, Rune scimitar x1 Uncommon. Other: Ancient page x1 Rare, Blood rune x1 Uncommon, Strength mix (2) x1 Common, Grimy marrentill x1 Common, Clue scroll (medium) x1 Uncommon, Yew logs x1 Common, Mangled bones x1 Rare, Champion scroll (skeleton) x1 Very rare. The IMPL GAP note (no drop script) is code status, not part of this wiki check."
+detail = "wiki-skeleton-brute, revid 553661, dated 2011-05-21 (before build 2011-05-23). All 16 rows match the raw wikitext in page order, with no limiting notes on the page: Bones x1 Always, 100% drop (line 28); Steel arrow x20 Uncommon (line 33); Steel hasta x1 Uncommon (line 34); Steel dart x10 Uncommon (line 35); Iron plateskirt x1 Uncommon (line 36); Iron kiteshield x1 Uncommon (line 37); Mithril med helm x1 Common (line 38); Rune scimitar x1 Uncommon (line 39); Ancient page x1 Rare (line 44); Blood rune x1 Uncommon (line 45); Strength mix (2) x1 Common (line 46); Grimy marrentill x1 Common (line 47); Clue scroll (medium) x1 Uncommon (line 48); Yew logs x1 Common (line 49); Mangled bones x1 Rare (line 50); Champion scroll (skeleton) x1 Very rare (line 51). Numbers checked: quantities 1, 20, 10, 1 and the item-name numbers 2 in 'Strength mix (2)'; all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -39,127 +39,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "90f2da6ebb"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), wiki-549596.txt line 7: |LP = 1400."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e332daa295"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), wiki-549596.txt line 12: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6ab90d86bc"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), wiki-549596.txt line 13: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "b4c7100121"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), wiki-549596.txt line 15: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "843957aa1d"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 16: '|attack style = [[Melee]], [[dragonfire]]'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d55e98876a"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 17: '|max hit = [[Melee]] - 144<br> [[Dragonfire]] - 500+'. Matches the claim. The max-hit formula check is not part of this entry."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "eef1969044"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 18: '|weakness = [[Stab]], [[Ranged]]'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0e4e1fecda"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 14: '|attack speed = 6'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a5e0f7456d"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 20: '|examine = A big powerful dragon.'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "64c934c027"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 8: '|slaylvl = 1'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "436256661c"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 11: '|members = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c39dd1d6ea"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), line 19: '|always drops = [[Dragon bone]]s and [[red dragonhide]]'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "bcbfb98701"
-result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18), Locations section lines 28-30: 'Red Dragon Isle in level 37 to 42 Wilderness (4 spawns, still only 3 Red Dragons are used to kill)', 'Brimhaven Dungeon (6 spawns, 5 spawns before update)', 'Daemonheim - Occult floors.'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "78092ee854"
-result = "ok"
-detail = "wiki-red-dragon (revid 549596, 2011-05-18) line 6: '|level = 152' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "red_dragon-void"
-claim_hash = "88e7605de1"
-result = "ok"
-detail = "void data/entity/npc/monster/draconic/dragons.npcs.toml: section [red_dragon] starts at line 137 and line 147 has drop_table = 'red_dragon' (not a 2011 source; code check only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "red_dragon-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -248,10 +127,131 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "78092ee854"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 6: |level = 152. Numbers in claim: 152 (matches). Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "90f2da6ebb"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 7: |LP = 1400. Numbers in claim: 1400 (matches). Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e332daa295"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 12: |aggressive = Yes. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6ab90d86bc"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 13: |poisonous = No. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b4c7100121"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 15: |immune to poison = No. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "843957aa1d"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 16: |attack style = [[Melee]], [[dragonfire]]. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d55e98876a"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 17: |max hit = [[Melee]] - 144<br> [[Dragonfire]] - 500+. Numbers in claim: 144, 500 (both match). Only difference is the <br> line break in the source. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "eef1969044"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 18: |weakness = [[Stab]], [[Ranged]]. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0e4e1fecda"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 14: |attack speed = 6. Numbers in claim: 6 (matches). Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a5e0f7456d"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 20: |examine = A big powerful dragon. Source date before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "64c934c027"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 8: |slaylvl = 1. Numbers: 1 (matches). Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "436256661c"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 11: |members = Yes. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c39dd1d6ea"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), line 19: |always drops = [[Dragon bone]]s and [[red dragonhide]], i.e. Dragon bones and red dragonhide. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "bcbfb98701"
+result = "ok"
+detail = "wiki Red dragon revid 549596 (2011-05-18), lines 28-30: '*Red Dragon Isle in level 37 to 42 Wilderness (4 spawns, still only 3 Red Dragons are used to kill)'; '*Brimhaven Dungeon (6 spawns, 5 spawns before update)'; '*Daemonheim - Occult floors.' Numbers checked: 37, 42, 4, 3, 6, 5 all match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-red_dragon"
 claim_hash = "535a82784e"
 result = "ok"
-detail = "wiki Red dragon revid 549596 (2011-05-18, before build 2011-05-23), wikitext lines 46-116 (Drops section). All 44 rows match the claim by name, quantity, rarity and section, in page order: 100% drop l.49-50; Armour/Weapons l.55-65; Runes/Talismans l.70-74; Herbs l.79-89; Gems/Bars l.94-98; Other l.106-115. Wiki notes match: l.107 Slayer challenge from Vannaka; l.109 Fur 'n' Seek wish list; l.115 Must be 99 Summoning. Numbers checked: quantities 1, 2, 3, 4, 5, 8, 20, 30-690 (l.106), level 99 (l.115); all match. Charms row omitted as the claim states."
+detail = "wiki Red dragon revid 549596 (2011-05-18), Drops section lines 46-117. Every claimed row found with the same rarity and quantity: 100% drop lines 49-50 (Dragon bones x1 Always; Red dragonhide x1 Always); Armour/Weapons lines 55-65 (Mithril 2h sword Common; Mithril kiteshield, Adamant platebody, Mithril hatchet, Mithril battleaxe Uncommon; Mithril javelin x20 Common; Rune arrow x4 and Rune dart x8 Uncommon; Rune longsword and Rune javelin x5 Rare; Dragon med helm Very rare); Runes/Talismans lines 70-74 (Law rune x4, Death rune x5, Blood rune x2 Uncommon; Chaos talisman Uncommon; Nature talisman Rare); Herbs lines 79-89 (Grimy guam, marrentill, tarromin, harralander Common; ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed Uncommon); Gems/Bars lines 94-98 (four uncut gems and Adamant bar, all Uncommon); Other lines 106-115 (Coins 30-690 Common; Perfect red dragon scale Common with Vannaka Slayer-challenge note line 107; Chocolate cake x3 Uncommon; Red dragon tail-bone Uncommon with Fur 'n' Seek wish list note line 109; Clue scroll (hard) Uncommon; Loop half of a key and Tooth half of a key Rare; Starved ancient effigy Rare; Shield left half Very rare; Dragon egg Rare with Must be 99 Summoning note line 115). Numbers checked: all quantities (1, 4, 5, 8, 20, 2, 3, 30, 690, 99) match. Charm rows are a template not expanded on the page and are not in the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "red_dragon-void"
+claim_hash = "88e7605de1"
+result = "ok"
+detail = "void data/entity/npc/monster/draconic/dragons.npcs.toml line 147, inside the [red_dragon] block (line 137, id = 53): drop_table = \"red_dragon\". Void is later code, judged only on whether the code says the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "20d8dec396"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 7 '|LP = 750/1000'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8523cbcd1a"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 11 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1eabbd60f9"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 12 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dd6bff5978"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 13 '|immune to poison = No'. The lines shown by the generator did not include this line; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a7f8a43595"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 14 '|attack style = [[Melee]]'. The lines shown by the generator did not include this line; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "924ed3062d"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 16 '|max hit = 60/79/120 (approx)'. Our max hit is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3f842393a3"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 17 '|weakness = [[Slash]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "f900d29057"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 15 '|attack speed = 6'. The lines shown by the generator did not include this line; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "018bcdd9f2"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19): Infobox line 19 '|examine = A one eyed man eater. (56)<br />A one eyed woman eater. (76)'. The claim matches the two strings; the only difference is that the claim omits the HTML '<br />' line-break markup between them."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "13dd0f1aae"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19, before build 2011-05-23), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9ae5c30c18"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19), line 10: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "72a0437ece"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19), line 18: |always drops = [[Big bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "86f85c4df2"
-result = "ok"
-detail = "wiki Cyclops revid 527382 (2011-05-19, before build 2011-05-23), infobox line 6: '|level = 56/76/81'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "cyclops-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -177,10 +71,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "86f85c4df2"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 6: |level = 56/76/81. Numbers 56, 76, 81 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "20d8dec396"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 7: |LP = 750/1000. Numbers 750, 1000 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8523cbcd1a"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1eabbd60f9"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dd6bff5978"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 13: |immune to poison = No. The line was not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a7f8a43595"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "924ed3062d"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 16: |max hit = 60/79/120 (approx). Numbers 60, 79, 120 match. Our-side max-hit formula not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3f842393a3"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 17: |weakness = [[Slash]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "f900d29057"
+result = "ok"
+detail = "wiki Cyclops revid 527382 (2011-05-19), line 15: |attack speed = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "13dd0f1aae"
+result = "ok"
+detail = "wiki-cyclops revid 527382 (2011-05-19, before build 2011-05-23): line 8 '|slaylvl = 1'. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9ae5c30c18"
+result = "ok"
+detail = "wiki-cyclops revid 527382 (2011-05-19, before build 2011-05-23): line 10 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "72a0437ece"
+result = "ok"
+detail = "wiki-cyclops revid 527382 (2011-05-19, before build 2011-05-23): line 18 '|always drops = [[Big bones]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "174c0f5999"
 result = "ok"
-detail = "wiki Cyclops revid 527382, dated 2011-05-19 (before build 2011-05-23), full text file wiki-527382.txt. Every row in the claim matches a DropsLine in the source, in page order and under the same headings: 100% (line 47), Weapons (lines 53-72, 20 rows), Armour (lines 77-84, 8 rows incl. Defender line 83), Runes (lines 90-96, 7 rows), Seeds (lines 101-123, 23 rows), Herbs (lines 128-138, 11 rows), Other (lines 144-159, 16 rows). Rarities match on every row. Numbers checked: Big bones 1-2 (line 47), '2 noted if using all token types, 1 unnoted otherwise' (ref on line 47), Black knife 4-19 (line 59), Rune javelin 5 (line 68), Law rune 2, 3 (line 90), Death rune 2 (line 91), Water rune 7 (line 95), Fire rune 15 (line 96), Coins 5-202 (line 144), Shoulder bone note 'Only during Fur n Seek' (line 145); all other quantities are 1 or Unknown/Varies, as claimed. The claim's 'Defender [[Bronze defender' is a truncated render of the Namenotes ref on line 83, which lists the eight defender variants; this is not a conflict."
+detail = "wiki-cyclops revid 527382 (2011-05-19, before build 2011-05-23), Drops section lines 44-159. Section headers match the claim: ===100%=== (line 45), ===Weapons=== (51), ===Armour=== (75), ===Runes=== (88), ===Seeds=== (99), ===Herbs=== (126), ===Other=== (142). All 86 DropsLine rows match the claim in order, name, quantity and rarity: Big bones 1-2 Always (47, with ref note '2 noted if using all token types, 1 unnoted otherwise'); weapons 53-72 (20 rows, e.g. Black knife 4-19 at 59, Rune javelin 5 Rare at 68); armour 77-84 (incl. Defender Rare quantity 1 at 83 and Shield left half Very rare at 84); runes 90-96 (Law rune 2, 3; Water rune 7; Fire rune 15); seeds 101-123 (23 rows, Dwarf weed seed Rare, Torstol seed Very rare); herbs 128-138 (11 Grimy rows, all Rare); other 144-159 (Coins 5-202 Common at 144; Shoulder bone Common with 'Only during Fur n Seek' note at 145; Rare drop table Varies at 159). Numbers in claim: 1, 2, 3, 4, 5, 7, 15, 19, 202, 1-2, 4-19, 5-202, 2 noted, 2 and 3 (law rune), all match the source lines above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "944856f12c"
+result = "ok"
+detail = "wiki-cyclops, revid 527382, dated 2011-05-19 (before build 2011-05-23). Infobox line 19: '|examine = A one eyed man eater. (56)<br />A one eyed woman eater. (76)'. The claim writes the two examine texts separated by a space where the source has a <br /> line break; the wording and numbers are the same. Numbers in claim: 56, 76. Both found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

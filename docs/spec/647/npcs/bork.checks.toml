@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "6addf0a38c"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 8 '|LP = 3,000'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6509968e27"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 22 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e5c552ed24"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 23 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ab457cec65"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 24 '|immune to poison = Yes'; line 59 'He attacks with melee, is immune to poison'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c7ce5e92ed"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 25 '|attack style = [[Crush]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a635dd9f35"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 27 '|max hit = 254'; line 59 'can hit up to 254'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5e9636e239"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 28 '|weakness = [[Magic]],[[Stab]]'; line 59 'weak to magical attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "542143909f"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 26 '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a1ce40107e"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13): line 30 '|examine = That's one big Ork...'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4455978a16"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13, before build 2011-05-23), infobox line 9: |slaylvl = 1. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "061a7266f3"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13), infobox line 21: |members = Yes. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d8550ebfaa"
-result = "ok"
-detail = "wiki Bork revid 522947 (2011-05-13), infobox line 29: |always drops = ''See article'' (wiki italics are formatting only). Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4cffa0728f"
-result = "ok"
-detail = "Wiki Bork revid 522947 (2011-05-13), Infobox Monster line 7: '|level = 267'. Line 32 also says 'Bork is a level 267 Ork'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "dsd_bork_cutscene_only-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -120,10 +14,115 @@ detail = "Cache npc:dsd_bork (all.npc line 173601) has op2=Attack. Wiki Game con
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4cffa0728f"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 7: |level = 267. Line 32: 'Bork is a level 267 Ork'. Numbers: 267 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6addf0a38c"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 8: |LP = 3,000. Numbers: 3,000 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6509968e27"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 22: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e5c552ed24"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 23: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ab457cec65"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 24: |immune to poison = Yes. Line 59: 'He attacks with melee, is immune to poison, and can hit up to 254.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c7ce5e92ed"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 25: |attack style = [[Crush]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a635dd9f35"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 27: |max hit = 254. Line 59: 'can hit up to 254.' Numbers: 254 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5e9636e239"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 28: |weakness = [[Magic]],[[Stab]]. Line 59: 'he is weak to magical attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "542143909f"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 26: |attack speed = 6. Numbers: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a1ce40107e"
+result = "ok"
+detail = "wiki Bork revid 522947, 2011-05-13 (before build 2011-05-23). Infobox line 30: |examine = That's one big Ork..."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4455978a16"
+result = "ok"
+detail = "wiki Bork revid 522947 (2011-05-13): Infobox Monster line 9 '|slaylvl = 1'. Only number in claim is 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "061a7266f3"
+result = "ok"
+detail = "wiki Bork revid 522947 (2011-05-13): Infobox Monster line 21 '|members = Yes'. Matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d8550ebfaa"
+result = "ok"
+detail = "wiki Bork revid 522947 (2011-05-13): Infobox Monster line 29 '|always drops = ''See article''' (italics markup only). Matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "ba9c9d438f"
 result = "ok"
-detail = "Wiki Bork revid 522947 (2011-05-13, before build 2011-05-23). '100% drops' table, lines 93-100: Big bones x1 Always; Coins 2,000-10,000 Always; Blue charm x5 Always; Crimson charm x7 Always; Green charm x2 Always; Uncut ruby x1 Always; Uncut emerald x1 Always; Uncut sapphire x1 Always. 'Other drops' table, lines 117-124, in order: Femur bone x1 Common, with the Fur 'n' Seek wish list note; Clue scroll (hard) x1 Rare; Starved Ancient Effigy x1 Rare; Rare drop table Varies Rare; Clue scroll (elite) x1 Very rare; Gold Charm x10 Very rare; Rune kiteshield x1 Very rare; Rune med helm x1 Very rare. Every row, quantity, rarity and note in the claim matches, in page order."
+detail = "wiki Bork revid 522947 (2011-05-13). Under '===100% drops===' (lines 93-100): Big bones x1 Always; Coins 2,000-10,000 Always; Blue charm x5 Always; Crimson charm x7 Always; Green charm x2 Always; Uncut ruby x1 Always; Uncut emerald x1 Always; Uncut sapphire x1 Always. Under '===Other drops===' (lines 117-124): Femur bone x1 Common with ref note 'only receive the femur bone during the Fur 'n' Seek wish list'; Clue scroll (hard) x1 Rare; Starved Ancient Effigy x1 Rare; Rare drop table Varies Rare; Clue scroll (elite) x1 Very rare; Gold Charm x10 Very rare; Rune kiteshield x1 Very rare; Rune med helm x1 Very rare. Row order and headings match. Numbers checked: 1, 2,000, 10,000, 5, 7, 2, 10 all found; Varies matches Rare drop table row."
 checked = "2026-12-07"
 by = "haiku-5.5"

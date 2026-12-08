@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "6d1c0861a8"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 7: |LP = 400"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c49d1e0d68"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 11: |aggressive = No, unless you click on the pile of bones."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "61b6891248"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "af1dc26e0e"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 13: |immune to poison = No (the shown line 29 is prose only; the infobox field at line 13 settles it)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ed35cbc8dd"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 14: |attack style = Melee (the shown line 29 is prose only; the infobox field at line 14 settles it)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "d0e1496456"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 16: |weakness = Slash attacks, Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d4cc1464c4"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, lines 18-22: the examine text matches the claim word for word; the separate quoted strings sit on their own lines in the source and are joined by spaces in the claim"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ef87460d73"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674, 2011-03-19, line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "47b5420473"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 10: '|members = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "466aff39af"
-result = "ok"
-detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 17: '|always drops = Bones'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "fc07b470a2"
-result = "ok"
-detail = "Wiki Skeleton looter revid 553674 (2011-03-19, before build 2011-05-23), Infobox Monster line 6: '|level = 41'. Infobox name = Skeleton looter (line 2). Cache all.npc:180739 also has vislevel=41 for skeleton_looter_7491, which agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "skeleton_looter-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -174,10 +86,99 @@ detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: '*On a characte
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "fc07b470a2"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 6: |level = 41. Numbers in claim: 41 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6d1c0861a8"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 7: |LP = 400. Numbers in claim: 400 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c49d1e0d68"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 11: |aggressive = No, unless you click on the pile of bones. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "61b6891248"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 12: |poisonous = No. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "af1dc26e0e"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 13: |immune to poison = No. The shown line 29 did not settle it; the full text does. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ed35cbc8dd"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 14: |attack style = Melee. The shown line 29 did not settle it; the full text does. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d0e1496456"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 16: |weakness = Slash attacks, Magic. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d4cc1464c4"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), lines 18-22: |examine = (As pile) A looting opportunity. (As undead) No more tea-breaks for this one. (Others ) \"An anatomist's dream.\" / \"Eternally looking for that big payday.\" / \"You clearly can't live on treasure alone\" / \"A testament to the effect of greed.\" / \"A hand seems to be gripping his spine through his chest. Ouch.\" The claim joins these lines with spaces; the text matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ef87460d73"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 8: |slaylvl = 1. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "47b5420473"
+result = "ok"
+detail = "wiki Skeleton looter revid 553674 (2011-03-19), line 10: |members = Yes. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "466aff39af"
+result = "ok"
+detail = "wiki Skeleton looter, revid 553674 (2011-03-19), line 17: '|always drops = Bones'. No other always-drop entry. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4828f18b5e"
 result = "ok"
-detail = "wiki-skeleton-looter, revid 553674, 2011-03-19 (before build 2011-05-23). Full text lines 34-66 match every claimed row in order: Runes (lines 36-39): Fire, Water, Cosmic, Law rune, no quantity or rarity. Herbs (44-47): Grimy marrentill Common, Grimy tarromin Common, Grimy ranarr Uncommon, Grimy lantadyme Uncommon. Other (53-58): Knife x1 Common, Saw x1 Common, Hammer x1 Common, Papyrus (no quantity) Common, Champion's scroll (skeleton) x1 Very rare, Clue scroll (easy) x1 Rare. Quest Items (63-66): Scroll of the dead, Pyramid journal, Mummy hand, Canopic jar, each x1 Quest Item. The page has no note limiting these rows to places, levels or quests. The IMPL GAP note is not a claim in the source, so it is not checked here."
+detail = "wiki Skeleton looter, revid 553674 (2011-03-19). Runes (lines 36-39): Fire, Water, Cosmic, Law rune, blank Quantity and Rarity. Herbs (lines 44-47): Grimy marrentill Common, Grimy tarromin Common, Grimy ranarr Uncommon, Grimy lantadyme Uncommon. Other (lines 53-58): Knife Quantity=1 Common, Saw Quantity=1 Common, Hammer Quantity=1 Common, Papyrus blank Quantity Common, Champion's scroll (skeleton) Quantity=1 Very rare, Clue scroll (easy) Quantity=1 Rare. Quest Items (lines 63-66): Scroll of the dead, Pyramid journal, Mummy hand, Canopic jar, each Quantity=1 Quest Item. Row order matches the page. Numbers in claim: 1 (x1 rows), all match Quantity=1 in source; the other rows have no quantity, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c6fa2b0d67"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 7: '|LP = 760,770,790,800,810', exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "00ce5399e8"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 14: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d3ed81c1ef"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 15: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "be6f3ca297"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 16: '|immune to poison = Yes, as poisoned weapons cannot be used against them.' exact match; line 36 gives the same reason in prose. The npc cache having no poison-immunity param is an implementation gap, not a source conflict, and is not recorded in this result."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b87cd2888b"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 17: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e4c6a2a6fb"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), lines 19-23: '*97 (level 83)', '*98 (level 85)', '*100 (level 87)', '*101 (level 88)', '*102 (level 89)', exact match. Whether our computed max hit matches these values is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "791cb9ecb0"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 24: '|weakness = Stab, Ranged' and line 25: '*Broad-tipped bolts'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "ebc6a1d598"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), line 18: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9dec5dba7f"
-result = "ok"
-detail = "wiki Turoth revid 559285 (2011-05-16), lines 27-30: '* He's one big leg short!', '*She's one leg short!', '*It's one leg short!', '*It's one small leg short!', exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4fdcdfeb94"
-result = "ok"
-detail = "wiki Turoth revid 559285, 2011-05-16 (before build 2011-05-23), infobox line 8: '|slaylvl = 55'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f24a35118d"
-result = "ok"
-detail = "wiki Turoth revid 559285, 2011-05-16, infobox line 13: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "fc40df21aa"
-result = "ok"
-detail = "wiki Turoth revid 559285, 2011-05-16, infobox line 26: '|always drops = Bones'. The 100% drop table (line 77) also lists Bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "493df4d802"
-result = "ok"
-detail = "Wiki Turoth revid 559285 (2011-05-16), Infobox Monster line 6: '|level = 83,85,87,88,89'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "slayer_turoth_dad-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -153,10 +47,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "493df4d802"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 6: '|level = 83,85,87,88,89'. Numbers checked: 83, 85, 87, 88, 89 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c6fa2b0d67"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 7: '|LP = 760,770,790,800,810'. Numbers checked: 760, 770, 790, 800, 810 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "00ce5399e8"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 14: '|aggressive = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d3ed81c1ef"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 15: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "be6f3ca297"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 16: '|immune to poison = Yes, as poisoned weapons cannot be used against them.' Line 36 agrees: the Turoth's cannot be poisoned. No numbers in claim. Note: the IMPL GAP (npc cache has no poison-immunity param) is an implementation gap, not a source conflict, so it does not change the source result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b87cd2888b"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 17: '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e4c6a2a6fb"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text lines 19-23: '|max hit = *97 (level 83)', '*98 (level 85)', '*100 (level 87)', '*101 (level 88)', '*102 (level 89)'. Numbers checked: 97, 83, 98, 85, 100, 87, 101, 88, 102, 89 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "791cb9ecb0"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text lines 24-25: '|weakness = Stab, Ranged' and '*Broad-tipped bolts'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "ebc6a1d598"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text line 18: '|attack speed = 6'. Number checked: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9dec5dba7f"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), full text lines 27-30: '|examine = * He's one big leg short!', '*She's one leg short!', '*It's one leg short!', '*It's one small leg short!'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4fdcdfeb94"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), wikitext line 8: |slaylvl = 55. Claim number 55 matches. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f24a35118d"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), wikitext line 13: |members = Yes. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "fc40df21aa"
+result = "ok"
+detail = "wiki Turoth revid 559285 (2011-05-16), wikitext line 26: |always drops = Bones. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "40e5b75ba5"
 result = "ok"
-detail = "wiki Turoth revid 559285, dated 2011-05-16 (before build 2011-05-23). Full text lines 77-160 match every row in the claim: Bones 1 Always (l.77); Armour/Weapons l.87-97 (Steel platelegs 1 Common, Mithril hatchet 1 Common, Mithril kiteshield 1 Common, Adamant full helm 1 Rare, Rune dagger 1 Uncommon, Rune spear 1 Very rare, Rune javelin 5 Rare, Dragon spear 1 Very rare, Shield left half 1 Very rare, Leaf-bladed sword 1 Rare, Mystic robe bottom (light) 1 Rare); Runes l.103-105 (Law rune 3 Common, Nature rune 11-45 Uncommon, Astral rune 2-87 Very rare); Seeds l.112-124 (13 rows, all 1 with rarities as claimed); Herbs l.131-141 (11 rows, all 1 with rarities as claimed); Other l.147-160 (Coins 44, 132, 440 Common; Fibula bone 1 Common with note 'Only during Fur n Seek' at l.148; Limpwurt root 1 Common; Uncut sapphire/emerald 1 Uncommon; Uncut ruby/diamond 1 Rare; Chaos talisman 1 Rare; Nature talisman 1 Rare; Loop half of a key 1 Rare; Clue scroll (Hard) 1 Rare; Starved ancient effigy 1 Rare; Tooth half of a key 1 Very rare; Rare drop table Varies Rare). Numbers checked: all quantities and coin amounts match; no differences found."
+detail = "wiki Turoth revid 559285 (2011-05-16), full wikitext lines 77-160. Every row matches the claim in name, quantity, rarity and section, in the same page order: 100% drop line 77 (Bones, 1, Always); Armour/Weapons lines 87-97 (11 rows); Runes lines 103-105 (Law rune 3 Common, Nature rune 11-45 Uncommon, Astral rune 2-87 Very rare); Seeds lines 112-124 (13 rows); Herbs lines 131-141 (11 rows); Other lines 147-160 (14 rows, Coins 44, 132, 440 at line 147, Fibula bone line 148 with Fur 'n' Seek note, Rare drop table Varies at line 160). Numbers checked: 5 (Rune javelin, line 93), 3 (Law rune, line 103), 11-45 (line 104), 2-87 (line 105), 44/132/440 (line 147), 1 (all single-quantity rows), Varies (line 160). All match. Source date is before build date 2011-05-23. Caveat: the claim's own wording says notes elsewhere on the page may limit rows; the rows themselves are unconditional in the table, so this checks the table only."
 checked = "2026-12-07"
 by = "haiku-5.5"

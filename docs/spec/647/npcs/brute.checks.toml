@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8ad4bd1b7a"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 7: |LP = Level 143: 1700. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "aff8e5bd64"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 11: |aggressive = Yes. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3f83443600"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 12: |poisonous = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a3fc8aac1e"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 13: |immune to poison = No. The shown match lines (line 8 slaylvl = No) did not contain this field; the full text was read to confirm it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0ba7bd292a"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 14: |attack style=Melee (crush). Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "c9261ce3f1"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 16: |max hit = 523 (level 143). Exact match. Formula comparison against [proc,npc_melee_maxhit] was not done, per the source note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b357ee2b07"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 17: |weakness = [[Magic]] > Stab > Crush, which is Magic > Stab > Crush after link markup. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "601960aab4"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 15: |attack speed = 4. The shown match lines did not contain this field; the full text was read to confirm it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "e391103670"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 19: |examine = A heavily armoured guard. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "423edab2ae"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07), infobox line 8: |slaylvl = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d49768a9d3"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07), infobox line 10: |members = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8dab8a744f"
-result = "ok"
-detail = "wiki Brute revid 523796 (2011-05-07), infobox line 18: |always drops = Bones. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "73d2c09373"
-result = "ok"
-detail = "Wiki Brute revid 523796 (2011-05-07), infobox line 6: '|level = Varies (21, 35, 49, 63, 75, 89, 98, 104, 118, 143)'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_heavy_guard_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -388,5 +283,109 @@ fact = "rand_warped_heavy_guard_9-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270437-270439 [rand_warped_heavy_guard_9] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "73d2c09373"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 6: '|level = Varies (21, 35, 49, 63, 75, 89, 98, 104, 118, 143)'. Numbers checked: 21, 35, 49, 63, 75, 89, 98, 104, 118, 143 all match line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8ad4bd1b7a"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 7: '|LP = Level 143: 1700'. Numbers checked: 143 and 1700 both match line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "aff8e5bd64"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 11: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3f83443600"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 12: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a3fc8aac1e"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 13: '|immune to poison = No'. Line 8 ('|slaylvl = No') is a different field and was not used. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0ba7bd292a"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 14: '|attack style=Melee (crush)'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c9261ce3f1"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 16: '|max hit = 523 (level 143)'. Numbers checked: 523 and 143 both match line 16. Max-hit formula output was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b357ee2b07"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 17: '|weakness = [[Magic]] > Stab > Crush', which is 'Magic > Stab > Crush' once the link markup is removed. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "601960aab4"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 15: '|attack speed = 4'. Number checked: 4 matches line 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e391103670"
+result = "ok"
+detail = "wiki Brute revid 523796, dated 2011-05-07 (before build 2011-05-23). Line 19: '|examine = A heavily armoured guard.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "423edab2ae"
+result = "ok"
+detail = "wiki Brute, revid 523796 (dated 2011-05-07, before build 2011-05-23): Infobox line 8 '|slaylvl = No'. Numbers in claim: none. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d49768a9d3"
+result = "ok"
+detail = "wiki Brute, revid 523796 (dated 2011-05-07, before build 2011-05-23): Infobox line 10 '|members = No'. Numbers in claim: none. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8dab8a744f"
+result = "ok"
+detail = "wiki Brute, revid 523796 (dated 2011-05-07, before build 2011-05-23): Infobox line 18 '|always drops = Bones'. Numbers in claim: none. Claim matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

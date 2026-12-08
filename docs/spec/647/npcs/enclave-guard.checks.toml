@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "52e1e05242"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 7: |LP = 800"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b26aaac16d"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 11: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "decc8542d6"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "27a1b02556"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "470d3bb78e"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 14: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d83a5b94c4"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 15: |max hit = 100 (approx)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "af94f587fa"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 16: |weakness = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "02ce6f5599"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 18: |examine = Big and ugly looking."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "20c1f3419c"
-result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a2056607c4"
-result = "ok"
-detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23): line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "be474a0e46"
-result = "ok"
-detail = "wiki Enclave guard, revid 530964, 2011-05-19: line 17 '|always drops = [[Big bones]]'. Line 21 also says 'Like all ogres, it always drops big bones.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ed9ea3ad7f"
-result = "ok"
-detail = "Wiki Enclave guard revid 530964 (2011-05-19, date from the spec's sources entry; the dump has no timestamp), line 6 of the raw text: '|level = 83'. The cache line vislevel=83 (all.npc line 28884) agrees but is not cited for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "enclave_guard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -103,10 +7,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ed9ea3ad7f"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 6: |level = 83. Numbers: 83 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "52e1e05242"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 7: |LP = 800. Numbers: 800 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b26aaac16d"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "decc8542d6"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "27a1b02556"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 13: |immune to poison = No. Not in the best-matching lines shown; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "470d3bb78e"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 14: |attack style = Melee. Not in the best-matching lines shown; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d83a5b94c4"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 15: |max hit = 100 (approx). Numbers: 100 matches. Max-hit formula not checked here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "af94f587fa"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 16: |weakness = Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "02ce6f5599"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 18: |examine = Big and ugly looking."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "20c1f3419c"
+result = "ok"
+detail = "wiki Enclave guard, revid 530964, 2011-05-19 (before build 2011-05-23). Line 8: |slaylvl = 1. Numbers: 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a2056607c4"
+result = "ok"
+detail = "wiki Enclave guard revid 530964 (2011-05-19), full text line 10: '|members = Yes'. Revid date is before build date 2011-05-23. Numbers in claim: none besides the revid context."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "be474a0e46"
+result = "ok"
+detail = "wiki Enclave guard revid 530964 (2011-05-19), full text line 17: '|always drops = [[Big bones]]'. Line 21 also says 'it always drops big bones'. Revid date is before build date 2011-05-23. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "15fd0be05e"
 result = "ok"
-detail = "wiki Enclave guard revid 530964 (2011-05-19, before build 2011-05-23), full text read. Bones section lines 28-30: Big bones x1 Always, Long bone x1 Rare, Curved bone x1 Very rare. Seeds section lines 38-46: Harralander, Strawberry, Tarromin, Marrentill seed x1 Common; Limpwurt, Jangerberry, Spirit weed seed x1 Uncommon; Ranarr seed x1 Rare; Snapdragon seed x1 Very rare. Charms line 34 is {{Charm:Enclave guard}}, not expanded, so excluded as the claim says. Numbers: 12 rows, quantity 1 on every row; source has 12 rows, quantity=1 on each. All match."
+detail = "wiki Enclave guard revid 530964 (2011-05-19), full text lines 25-47. Bones section (line 26-31): Big bones Always (l.28), Long bone Rare (l.29), Curved bone Very rare (l.30). Seeds section (lines 36-47): Harralander Common (l.38), Strawberry Common (l.39), Tarromin Common (l.40), Marrentill Common (l.41), Limpwurt Uncommon (l.42), Jangerberry Uncommon (l.43), Spirit weed Uncommon (l.44), Ranarr Rare (l.45), Snapdragon Very rare (l.46). Every row has Quantity=1, matching the claim's x1. Row order, section headings and the Charms template exclusion all match. Revid date is before build date 2011-05-23. Numbers in claim: quantity 1 on all 12 rows, all matched."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "32c6b0574f"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 7: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0ac5a1b1e2"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "5368fec4e6"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 11: |poisonous = Unknown"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "cd60be3bce"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 12: |immune to poison = Unknown"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "460a446407"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 13: |attack style = Unknown"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b238b22a58"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 14: |max hit = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a8b31856a7"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 15: |weakness = Unknown"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "09b63026c9"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 17: |examine = The gaze of this seeker dissolves your innards."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2fe41a3ac7"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f7696b0a2d"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 9: |members = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6e993b8782"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh revid 562108 (2011-05-22), line 16: |always drops = Tier 1-11 Spear. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a4d0dcb931"
-result = "ok"
-detail = "wiki World-gorger Shukarhazh, revid 562108, dated 2011-05-22 (before build 2011-05-23). Line 6 of the wikitext: |level = Varies (51, 106, 165, 272, 311, 325, 339, 355, 369, 382, 396, 411, 425, 440). Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_warp_beholder_me0ma0ra1_01-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -1054,10 +958,107 @@ detail = "Cache all.npc:266970-266972: [rand_warp_beholder_me1ma0ra1_15] op2=Att
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a4d0dcb931"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 6: '|level = Varies (51, 106, 165, 272, 311, 325, 339, 355, 369, 382, 396, 411, 425, 440)'. Claim numbers 51, 106, 165, 272, 311, 325, 339, 355, 369, 382, 396, 411, 425, 440 all match in order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "32c6b0574f"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 7: '|LP = Varies'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0ac5a1b1e2"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "5368fec4e6"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 11: '|poisonous = Unknown'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cd60be3bce"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 12: '|immune to poison = Unknown'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "460a446407"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 13: '|attack style = Unknown'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b238b22a58"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 14: '|max hit = Varies'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a8b31856a7"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 15: '|weakness = Unknown'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "09b63026c9"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 17: '|examine = The gaze of this seeker dissolves your innards.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2fe41a3ac7"
+result = "ok"
+detail = "revid 562108 (2011-05-22), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f7696b0a2d"
+result = "ok"
+detail = "wiki World-gorger Shukarhazh, revid 562108, 2011-05-22 (before build date 2011-05-23). Line 9: |members = Yes. No numbers in claim beyond the 'Yes' value, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6e993b8782"
+result = "ok"
+detail = "wiki World-gorger Shukarhazh, revid 562108, 2011-05-22 (before build date 2011-05-23). Line 16: |always drops = Tier 1-11 Spear. Number in claim (1-11) matches the source's 1-11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8e732ae17b"
 result = "ok"
-detail = "wiki revid 562108 (2011-05-22, before the 2011-05-23 build). Full text, Drops table lines 34-45: 'Quantity=1 | Rarity=Random' for Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium and Primal spear, in that order; then 'Dungeoneering journals | Quantity=Various parts | Rarity=Common'. No note on the page limits these rows to places, levels or quests."
+detail = "wiki World-gorger Shukarhazh, revid 562108, 2011-05-22 (before build date 2011-05-23). Full text opened; Drops section lines 33-45 (DropsTableHead/DropsLine) list, in order: Novite spear Quantity=1 Rarity=Random (l.34); Bathus spear 1 Random (l.35); Marmaros spear 1 Random (l.36); Kratonite spear 1 Random (l.37); Fractite spear 1 Random (l.38); Zephyrium spear 1 Random (l.39); Argonite spear 1 Random (l.40); Katagon spear 1 Random (l.41); Gorgonite spear 1 Random (l.42); Promethium spear 1 Random (l.43); Primal spear 1 Random (l.44); Dungeoneering journals Quantity='Various parts' Rarity=Common (l.45). Numbers in claim (x1 on each of the 11 spears) match Quantity=1. No note on the page limits these rows by place, level or quest, so the claim's row list and order match."
 checked = "2026-12-07"
 by = "haiku-5.5"

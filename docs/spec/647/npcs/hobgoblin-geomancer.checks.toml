@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e92899009b"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 7: '|LP = Varies (103 = 2124, 120 = 2388, 529 ~ 13500)'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a3fae29d93"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 10: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c8ab87e585"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c0f83a3908"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 12: '|immune to poison = No'. Not in the lines shown; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "1aaf419a28"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 13: '|attack style = Magic, Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "05f588ac64"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 14: '|max hit = Varies - 520 at level 529'. Matches the claim. The generator's note says the computed max hit formula is not compared here, so this covers only the wiki text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3fbe6b1999"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 15: '|weakness = [[Range]], [[stab]]', which renders as 'Range, stab'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "fdb822127c"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 17: '|examine = An ugly, smelly creature with a makeshift staff.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "826973244b"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a40fb479a3"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26, before build 2011-05-23), infobox line 9: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "739f977bca"
-result = "ok"
-detail = "wiki Hobgoblin Geomancer revid 537191 (2011-04-26), infobox line 16: '|always drops = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "87c9db0185"
-result = "ok"
-detail = "Wiki Hobgoblin Geomancer revid 537191 (2011-04-26), raw wikitext line 6: '|level = Varies (32, 50, 68, 85, 103, 120, 139, 164, 206, 252, 276, 320, 340, 381, 422, 475, 529, 575, 621)'. Exact match, and the revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_hobgoblin_shaman_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -204,5 +107,101 @@ fact = "rand_hobgoblin_shaman_14-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:224562-224564 [rand_hobgoblin_shaman_14] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), full text wiki-533770.txt, Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki text has no revid header; the date comes from the request metadata."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "87c9db0185"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 6: |level = Varies (32, 50, 68, 85, 103, 120, 139, 164, 206, 252, 276, 320, 340, 381, 422, 475, 529, 575, 621). All 19 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e92899009b"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 7: |LP = Varies (103 = 2124, 120 = 2388, 529 ~ 13500). Numbers 103, 2124, 120, 2388, 529, 13500 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a3fae29d93"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c8ab87e585"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c0f83a3908"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "1aaf419a28"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 13: |attack style = Magic, Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "05f588ac64"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 14: |max hit = Varies - 520 at level 529. Numbers 520 and 529 match. Our computed max hit was not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3fbe6b1999"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 15: |weakness = [[Range]], [[stab]]. Text is Range, stab (the brackets are wikilink markup)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fdb822127c"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 17: |examine = An ugly, smelly creature with a makeshift staff."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "826973244b"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer revid 537191, 2011-04-26, line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a40fb479a3"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer, revid 537191, dated 2011-04-26 (before build 2011-05-23). Full wikitext line 9: '|members = No'. The claim has no numbers other than the date, which is not in the source's infobox."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "739f977bca"
+result = "ok"
+detail = "wiki Hobgoblin Geomancer, revid 537191, dated 2011-04-26 (before build 2011-05-23). Full wikitext line 16: '|always drops = None'. The claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

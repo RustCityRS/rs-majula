@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c00c3f7697"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 8 '|LP = 690'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "bd7da8553f"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 12 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "7ce8e305de"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 13 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4313d67fb3"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 14 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f66857ce3c"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 15 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e4181aee3e"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 16 '|max hit = 69'. (Line 10 '|slayxp = 69' is a different field; the max-hit line is 16.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "bcabf78cd3"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 17 '|weakness = [[Stab]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "df79d96952"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 19 '|examine = Fearsome predator found only in the Fremennik Province, renowned for its fur.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "06c086a688"
-result = "ok"
-detail = "wiki revid 532111, 2011-01-30: line 9 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "32f62211d0"
-result = "ok"
-detail = "wiki Fenris wolf, revid 532111, 2011-01-30 (before build 2011-05-23): line 11 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d2744567c6"
-result = "ok"
-detail = "wiki Fenris wolf, revid 532111, 2011-01-30: line 18 '|always drops = [[Wolf bones]], [[Fenris wolf pelt]] (during quest only)'. Lines 32 and 43 say the pelt is only dropped during Fur 'n' Seek and the wolf bone during Rag and Bone Man."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "8ae8a2158b"
-result = "ok"
-detail = "wiki Fenris wolf revid 532111 (2011-01-30, before build 2011-05-23): infobox line 7 '|level = 64'. Cache all.npc line 45257 vislevel=64 is undated and only corroborates. The fact stays single until a second dated 2011 source is added."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_wolf-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -103,10 +7,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8ae8a2158b"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 7: |level = 64. Numbers: 64 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c00c3f7697"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 8: |LP = 690. Numbers: 690 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bd7da8553f"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7ce8e305de"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4313d67fb3"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 14 of full text: |immune to poison = No. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f66857ce3c"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 15 of full text: |attack style = Melee. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e4181aee3e"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 16 of full text: |max hit = 69 (the shown line 10 is |slayxp = 69, a different field). Numbers: 69 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "bcabf78cd3"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 17: |weakness = [[Stab]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "df79d96952"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 19: |examine = Fearsome predator found only in the Fremennik Province, renowned for its fur. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "06c086a688"
+result = "ok"
+detail = "wiki Fenris wolf revid 532111, 2011-01-30, line 9: |slaylvl = 1. Numbers: 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "32f62211d0"
+result = "ok"
+detail = "wiki Fenris wolf, revid 532111, 2011-01-30 (before build 2011-05-23). Line 11: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d2744567c6"
+result = "ok"
+detail = "wiki Fenris wolf, revid 532111, 2011-01-30 (before build 2011-05-23). Line 18: |always drops = [[Wolf bones]], [[Fenris wolf pelt]] (during quest only). Line 32: 'The Fenris wolf pelt is only dropped during the Fur 'n' Seek quest.' Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "efd5cfeeb5"
 result = "ok"
-detail = "wiki-fenris-wolf, revid 532111, 2011-01-30 (before build 2011-05-23). Dump lines: 29 {{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}} under '=== 100% Drops ===' (line 27); 30 {{DropsLine|Name=Fenris wolf pelt|Quantity=1|Rarity=Always|...}} under the same heading; 40 {{DropsLine|Name=Wolf bone|Quantity=1|Rarity=Uncommon|...}} under '===Other===' (line 38); 41 {{DropsLine|Name=Starved ancient effigy|Quantity=1|Rarity=Rare|...}} under the same heading. Line 36 is '{{Charm:Fenris_wolf}}' under '===Charms===', not expanded. Numbers checked: quantity 1 on all four rows, matching the claim's x1. Row order matches the claim. Line 32 and line 43 notes (pelt only during quest, wolf bone only during Rag and Bone Man) are the page's per-row limits the claim allows for."
+detail = "wiki Fenris wolf, revid 532111, 2011-01-30 (before build 2011-05-23). Line 27 '=== 100% Drops ===': line 29 Wolf bones Quantity=1 Rarity=Always; line 30 Fenris wolf pelt Quantity=1 Rarity=Always. Line 38 '===Other===': line 40 Wolf bone Quantity=1 Rarity=Uncommon; line 41 Starved ancient effigy Quantity=1 Rarity=Rare. Line 36 is the {{Charm:Fenris_wolf}} template, not expanded. Numbers in claim: 100% (heading, line 27), x1 four times (all Quantity=1 at lines 29, 30, 40, 41)."
 checked = "2026-12-07"
 by = "haiku-5.5"

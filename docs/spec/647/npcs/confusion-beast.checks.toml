@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b0571adf70"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 7: |LP = 280, 550 after quest"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7b49159f3f"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "70ef4e8018"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 12: |poisonous = Yes(2) - during A Soul's Bane"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "52d9e3df8d"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "77314d9bc8"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 14: |attack style = Melee, Magic (Only during the quest)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a022643884"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 15: |max hit = 60 (approx). Only the wiki value is checked here; the generator's note says the computed max hit is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c6af1c164c"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 16: |weakness = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "afb2920e04"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 19: |attack speed = 6}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "03eb1bee3c"
-result = "ok"
-detail = "wiki Confusion beast revid 526326 (2011-05-18), line 18: |examine = What on RuneScape is that?!?"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7c351dd5f8"
-result = "ok"
-detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "ff52e33a3d"
-result = "ok"
-detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d1ffe9aa5d"
-result = "ok"
-detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 17 '|always drops = Nothing'. Body line 23 also says 'They do NOT have any drops.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "18f1a83dde"
-result = "ok"
-detail = "Wiki Confusion beast revid 526326 (2011-05-18), line 6: '|level = 43 during [[A Soul's Bane]], 63 afterwards.' Line 23: 'After the quest is finished they are level 63, while during the quest they are level 43.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "soulbane_confu_creeper-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -148,5 +43,109 @@ fact = "soulbane_conf_beast-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 99052, [soulbane_conf_beast] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "18f1a83dde"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 6: '|level = 43 during [[A Soul's Bane]], 63 afterwards.' Numbers: 43 and 63 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b0571adf70"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 7: '|LP = 280, 550 after quest'. Numbers: 280 and 550 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7b49159f3f"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "70ef4e8018"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 12: '|poisonous = Yes(2) - during [[A Soul's Bane]]'. Numbers: 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "52d9e3df8d"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 13: '|immune to poison = No'. The shown lines did not include line 13; it was found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "77314d9bc8"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 14: '|attack style = Melee, Magic (Only during the quest)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a022643884"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 15: '|max hit = 60 (approx)'. Numbers: 60 matches. This checks the wiki value only; the code-side max hit was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c6af1c164c"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 16: '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "afb2920e04"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 19: '|attack speed = 6}}'. Numbers: 6 matches. The shown lines did not include line 19; it was found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "03eb1bee3c"
+result = "ok"
+detail = "wiki revid 526326 (2011-05-18) line 18: '|examine = What on RuneScape is that?!?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7c351dd5f8"
+result = "ok"
+detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 8 '|slaylvl = 1'. Claim number 1 matches. Source lines settle it; full text not opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ff52e33a3d"
+result = "ok"
+detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 10 '|members = Yes'. Source lines settle it; full text not opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d1ffe9aa5d"
+result = "ok"
+detail = "wiki Confusion beast, revid 526326, 2011-05-18 (before build 2011-05-23): line 17 '|always drops = Nothing'. Source lines settle it; full text not opened."
 checked = "2026-12-07"
 by = "haiku-5.5"

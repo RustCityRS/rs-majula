@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "98bdbd2626"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 5: |LP = 400"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a582c183ba"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3c6780f1c2"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2a2bf44ad3"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 12: |immune to poison = No. The matched lines shown did not include it; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "51dd8f1ee5"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 13: |attack style = Melee. The matched lines shown did not include it; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2dfb2f8e5e"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 14: |max hit = 60 (approx). Only the wiki value is checked here; the computed max hit from the npc stats is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f38c4bbf8e"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 15: |weakness = Magic and Crush attacks. The article text (line 21) also says weak against magic and crushing attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "eab9c26162"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 17: |examine = How does it move of its own accord?"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "39caae7270"
-result = "ok"
-detail = "wiki Possessed pickaxe revid 547815, 2011-05-18, line 6: |slaylvl = Not assigned"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "03c480e31b"
-result = "ok"
-detail = "wiki Possessed pickaxe, revid 547815, 2011-05-18 (before build 2011-05-23). Infobox line 9: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f12ec1c968"
-result = "ok"
-detail = "wiki Possessed pickaxe, revid 547815, 2011-05-18. Infobox line 16: |always drops = [[Iron pickaxe]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4a4331eeaf"
-result = "ok"
-detail = "Wiki Possessed pickaxe revid 547815 (2011-05-18, before build 2011-05-23) Infobox Monster line 4: '|level = 50' (name = Possessed pickaxe, line 2)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "possessed_pickaxe-void"
-claim_hash = "6b3338bbde"
-result = "ok"
-detail = "Void ~/src/void/data/area/wilderness/chaos_tunnels/chaos_tunnels.npcs.toml line 105-115: [possessed_pickaxe] has drop_table = 'possessed_pickaxe'. Later code, judged only on whether it says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "npc_842-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +22,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29), Primary button list: 'On
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4a4331eeaf"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 4: '|level = 50'. Numbers: 50 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "98bdbd2626"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 5: '|LP = 400'. Numbers: 400 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a582c183ba"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3c6780f1c2"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2a2bf44ad3"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "51dd8f1ee5"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2dfb2f8e5e"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 14: '|max hit = 60 (approx)'. Numbers: 60 matches. Our computed max hit is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f38c4bbf8e"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 15: '|weakness = Magic and Crush attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "eab9c26162"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 17: '|examine = How does it move of its own accord?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "39caae7270"
+result = "ok"
+detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), infobox line 6: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "03c480e31b"
+result = "ok"
+detail = "wiki Possessed pickaxe, revid 547815, 2011-05-18 (before build 2011-05-23): line 9 '|members = No'. Numbers in claim: none beyond the build date. Source dated before build, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f12ec1c968"
+result = "ok"
+detail = "wiki Possessed pickaxe, revid 547815, 2011-05-18 (before build 2011-05-23): line 16 '|always drops = [[Iron pickaxe]]'. Trivia line 32 also says its only drop is an iron pickaxe. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e42b959858"
 result = "ok"
-detail = "wiki Possessed pickaxe revid 547815 (2011-05-18), Drops section '100% Drop' table: Name=Iron pickaxe|Quantity=1|Rarity=Always (raw wikitext line 27); no other drop rows and no limiting note in the section."
+detail = "wiki Possessed pickaxe, revid 547815, 2011-05-18 (before build 2011-05-23): Drops section (lines 23-28) has one row, DropsLine Name=Iron pickaxe, Quantity=1, Rarity=Always, under '100% Drop'. Numbers in claim: x1 matches Quantity=1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "possessed_pickaxe-void"
+claim_hash = "6b3338bbde"
+result = "ok"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npcs.toml: line 115 'drop_table = \"possessed_pickaxe\"' sits inside the [possessed_pickaxe] block (lines 105-119). Code-only source, not a 2011 source; judged on the code alone. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

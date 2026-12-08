@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cb555d022b"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 8 '|LP = Varies'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d0016b901f"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 11 '|aggressive = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "372cb1eb83"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 12 '|poisonous = No'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "28b8779016"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 13 '|immune to poison = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "68f9798cd0"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 14 '|attack style = [[Ranged]], [[Melee]], Magic (only after 2/3 health)'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7666206b26"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 15 '|max hit = Varies'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "96c9530ca7"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 17 '|weakness = Stab, crush'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "8cc8bc0b33"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 16 '|attack speed = unknown'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "4c1b59b94f"
-result = "ok"
-detail = "wiki Stomp (monster) revid 555654, 2011-05-21: wikitext line 19 '|examine = The name isn't just for show.}}'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2a47c0bebd"
-result = "ok"
-detail = "wiki Stomp (monster), revid 555654, 2011-05-21: Infobox Monster line 9 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "35f9be7c25"
-result = "ok"
-detail = "wiki Stomp (monster), revid 555654, 2011-05-21: Infobox Monster line 10 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "7f2f1d8f52"
-result = "ok"
-detail = "wiki Stomp (monster), revid 555654, 2011-05-21: Infobox Monster line 18 '|always drops = Tier 1-11 coifs'. The Other drops table (lines 55-65) lists the same 11 coifs, each marked Rarity=Random rather than always; the claim matches the infobox wording."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e2a77901be"
-result = "ok"
-detail = "wiki-stomp (Stomp (monster), revid 555654, 2011-05-21, before build date 2011-05-23). Infobox Monster line 7: '|level = Varies (54, 59, 65, 75, 88, 104, 122, 195, 376)', an exact match to the claim. The source is a single wiki source, so the entry is ok on its own; the spec's 'single' status still applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_stomp_boss_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -580,5 +475,109 @@ fact = "rand_stomp_boss_15_east-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:221339-221341 ([rand_stomp_boss_15_east], op2=Attack). Wiki Game controls revid 533770 (2011-04-29), wikitext line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches; the wiki's 'usually of a higher level' is a narrower qualifier the claim does not state."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e2a77901be"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 7: |level = Varies (54, 59, 65, 75, 88, 104, 122, 195, 376). All 9 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cb555d022b"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 8: |LP = Varies. The infobox field is named LP, not life points."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d0016b901f"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "372cb1eb83"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "28b8779016"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 13: |immune to poison = Yes. The wiki fact matches. Per the note, the npc cache has no poison-immunity param, so this is an implementation gap and not a wiki mismatch."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "68f9798cd0"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 14: |attack style = [[Ranged]], [[Melee]], Magic (only after 2/3 health). Wiki link markup stripped gives Ranged, Melee, Magic (only after 2/3 health). Number 2/3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7666206b26"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 15: |max hit = Varies. The wiki fact matches. Per the note, the computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "96c9530ca7"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 17: |weakness = Stab, crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8cc8bc0b33"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 16: |attack speed = unknown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "4c1b59b94f"
+result = "ok"
+detail = "wiki Stomp (monster), revid 555654, 2011-05-21. Line 19: |examine = The name isn't just for show.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2a47c0bebd"
+result = "ok"
+detail = "wiki Stomp (monster) revid 555654, dated 2011-05-21 (before build 2011-05-23). Raw wikitext line 9: '|slaylvl = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "35f9be7c25"
+result = "ok"
+detail = "wiki Stomp (monster) revid 555654, dated 2011-05-21 (before build 2011-05-23). Raw wikitext line 10: '|members = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "7f2f1d8f52"
+result = "ok"
+detail = "wiki Stomp (monster) revid 555654, dated 2011-05-21 (before build 2011-05-23). Raw wikitext line 18: '|always drops = Tier 1-11 coifs'. Numbers in claim: 1, 11; both match the source (1-11)."
 checked = "2026-12-07"
 by = "haiku-5.5"

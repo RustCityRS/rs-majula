@@ -1,94 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f5f1122cc6"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 7: |LP = Varies matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "78cf3a36c4"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 10: |aggressive = Yes matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "137be75eb7"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 11: |poisonous = No matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "70bdc0ec23"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 13: |attack style = [[Magic]] matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0001bb57e3"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 14: |max hit = Varies matches. The spec note about the strength formula is about our code, not this claim. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f029710f85"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 15: |weakness = Ranged matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ad27cca15f"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 17: |examine = A mage who died and was reborn thanks to the strange power. matches exactly. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2e8cc18929"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02) line 8: |slaylvl = Not assigned matches. Single source (wiki)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e8f0ea5701"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02), infobox line 9: '|members = Yes'. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "58e1cba88d"
-result = "ok"
-detail = "wiki Reborn mage revid 549456 (2011-05-02), infobox line 16: '|always drops = Ashes'. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0b5804ac3b"
-result = "ok"
-detail = "wiki-reborn-mage, revid 549456, dated 2011-05-02 (before build 2011-05-23). Infobox Monster line 6: '|level = 21, 35, 56, 84, 140, 224, 350...', which matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "rand_reborn_mage_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -173,5 +83,93 @@ fact = "rand_reborn_mage_11-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache: content/647/scripts/_unpack/all.npc line 269995 under [rand_reborn_mage_11] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15 lists 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button default actions. Numbers in claim: none besides the npc name suffix '11', which matches the cache id. Scope note: the wiki lists Attack as the default click on an attackable character; it does not address which combat styles can hit this npc, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0b5804ac3b"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 6: '|level = 21, 35, 56, 84, 140, 224, 350...'. Numbers checked: 21, 35, 56, 84, 140, 224, 350 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f5f1122cc6"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 7: '|LP = Varies'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "78cf3a36c4"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "137be75eb7"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "70bdc0ec23"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 13: '|attack style = [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0001bb57e3"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 14: '|max hit = Varies'. Only the infobox value is checked here; the max-hit formula in [proc,npc_melee_maxhit] is not part of this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f029710f85"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 15: '|weakness = Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ad27cca15f"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 17: '|examine = A mage who died and was reborn thanks to the strange power.}}'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2e8cc18929"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 8: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e8f0ea5701"
+result = "ok"
+detail = "wiki Reborn mage revid 549456, 2011-05-02, line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "58e1cba88d"
+result = "ok"
+detail = "wiki Reborn mage, revid 549456 (2011-05-02), before build date 2011-05-23. Infobox line 16: '|always drops = Ashes'. The claim's only number is the year 2011, which matches the revid date. Full text file read at wiki-549456.txt."
 checked = "2026-12-07"
 by = "haiku-5.5"

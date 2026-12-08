@@ -7,104 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "11dcc4cf30"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 7 '|LP = 370/350/550'. Matches the claim exactly. Single-source. This disagrees with the cache hitpoints=360 for the level-31 gnome; that conflict is recorded in terrorbird_mounted-lp-conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "605c70e2e5"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 11 '|aggressive = No'. Single-source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3071bd3fd3"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 12 '|poisonous = No'. Single-source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "eedddc218d"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 13 '|immune to poison = No'. Checked in the full text, not the shown lines. Single-source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2783e06d7b"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 14 '|attack style = [[Melee]]'. Single-source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "bad4bb7f47"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 15 '|max hit = 30 / 50 (approx)'. Single-source. Our computed max hit is not compared here, per the spec note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6e2df97734"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 17 '|examine = These gnomes know how to get around!'. Single-source. Cache desc matches at all.npc:55187."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e852934c91"
-result = "ok"
-detail = "wiki-mounted-terrorbird-gnome revid 544312, 2011-05-18 (before build 2011-05-23), line 8 '|slaylvl = 1'. Single-source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f365e6e1ac"
-result = "ok"
-detail = "wiki Mounted terrorbird gnome revid 544312, dated 2011-05-18 (before build 2011-05-23). Line 10 of the infobox: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bcebde1782"
-result = "ok"
-detail = "wiki Mounted terrorbird gnome revid 544312, dated 2011-05-18. Line 16 of the infobox: '|always drops = [[Bones]]'. The '100% Drop' table (line 28) also lists only Bones, Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "e9efb01d7e"
-result = "ok"
-detail = "wiki Mounted terrorbird gnome revid 544312, dated 2011-05-18. Locations section, lines 21-23: '*[[Tree Gnome Stronghold]]' and '*[[Khazard Battlefield]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e25254de6a"
-result = "ok"
-detail = "Wiki Mounted terrorbird gnome revid 544312 (2011-05-18, before build 2011-05-23), line 6 of raw wikitext: '|level = 31/36/49'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "terrorbird_mounted-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -137,10 +39,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e25254de6a"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 6: '|level = 31/36/49'. Numbers 31, 36, 49 all match. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "11dcc4cf30"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 7: '|LP = 370/350/550'. Numbers 370, 350, 550 all match. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "605c70e2e5"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 11: '|aggressive = No'. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3071bd3fd3"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 12: '|poisonous = No'. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "eedddc218d"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 13 of the full text: '|immune to poison = No'. Found by opening the full source; the lines shown did not include it. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2783e06d7b"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 14 of the full text: '|attack style = [[Melee]]'. Found by opening the full source; the lines shown did not include it. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "bad4bb7f47"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 15: '|max hit = 30 / 50 (approx)'. Numbers 30 and 50 both match. Per the generator note, the computed max hit from the npc strength stat and strengthbonus param is not compared here. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6e2df97734"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 17: '|examine = These gnomes know how to get around!'. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e852934c91"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 8: '|slaylvl = 1'. Number 1 matches. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f365e6e1ac"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome revid 544312 (2011-05-18), line 10: '|members = Yes'. Wikitext dump: wiki-544312.txt"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bcebde1782"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome, revid 544312 (2011-05-18), infobox line 16: '|always drops = [[Bones]]'. Claim has no numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "e9efb01d7e"
+result = "ok"
+detail = "wiki Mounted terrorbird gnome, revid 544312 (2011-05-18), Locations section lines 22-23: '*[[Tree Gnome Stronghold]]' and '*[[Khazard Battlefield]]'. Claim has no numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "7e6375e62c"
 result = "ok"
-detail = "wiki-mounted-terrorbird-gnome, revid 544312 (2011-05-18, before build 2011-05-23). Full text confirms every row in order: line 28 Bones Quantity=1 Rarity=Always under ===100% Drop===; lines 36-43 under ===Other=== are Equa leaves, Lemon, Gianne dough, Lime, Crunchy tray, Gnomebowl mould, Gnome spice (all Quantity=1, no rarity), then Terrorbird wing Quantity=1 Rarity=Rare with the ref 'Only dropped during [[Rag and Bone Man wish list]]' (line 43). Charms are the unexpanded {{Charm:Mounted_terrorbird_gnome}} template (line 32). Numbers: 100% (heading, line 26) matches; x1 for all nine rows matches Quantity=1 on lines 28, 36-43."
+detail = "wiki Mounted terrorbird gnome, revid 544312 (2011-05-18). '100% Drop' table (line 26-28): Bones, Quantity=1, Rarity=Always. 'Other' table (lines 34-43), in page order: Equa leaves, Lemon, Gianne dough, Lime, Crunchy tray, Gnomebowl mould, Gnome spice (all Quantity=1, Rarity empty), Terrorbird wing (Quantity=1, Rarity=Rare, note line 43: 'Only dropped during [[Rag and Bone Man wish list]]'). Charms line 32 is the unexpanded {{Charm:Mounted_terrorbird_gnome}} template, as claimed. Numbers (x1, 100%) all match. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

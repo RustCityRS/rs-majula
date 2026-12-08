@@ -1,84 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ce5bba3dee"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 9: |LP = 60"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "59f1c63d8a"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 12: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ea0075d59f"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "66160d01f7"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3054382d31"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 15: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b73d467dab"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 16: |weakness = Slash and Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1a9ccc60fb"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 18: |examine = A slithering serpent."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e4156cea9f"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "01a8d65e44"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 11: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bb63a31bc5"
-result = "ok"
-detail = "wiki Snake revid 554203 (2011-05-18), line 17 Infobox Monster: '|always drops = [[Bones]]'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-locations"
 claim_hash = "c3f657c00f"
 result = "unresolved"
@@ -86,22 +6,6 @@ detail = "wiki Snake revid 554203 (2011-05-18). Lines 29-33 list Karamja, Brimha
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7247a014d5"
-result = "ok"
-detail = "Wiki Snake revid 554203 (2011-05-18, before build 2011-05-23), line 8: '|level = 5'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "snake-void"
-claim_hash = "973705cd0c"
-result = "ok"
-detail = "Void data/entity/npc/monster/reptile/snake/snake.npcs.toml line 9 ([snake] at line 1): drop_table = 'bones'. Not a 2011 source; judged only on whether the code says the claim, and it does."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "snake-op2"
@@ -128,10 +32,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7247a014d5"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 8: |level = 5. Claim number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ce5bba3dee"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 9: |LP = 60. Claim number 60 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "59f1c63d8a"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ea0075d59f"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "66160d01f7"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3054382d31"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 15: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b73d467dab"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 16: |weakness = Slash and Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1a9ccc60fb"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 18: |examine = A slithering serpent."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e4156cea9f"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 10: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "01a8d65e44"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 11: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bb63a31bc5"
+result = "ok"
+detail = "wiki Snake revid 554203, 2011-05-18 (before build 2011-05-23). Infobox Monster line 17: '|always drops = [[Bones]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "7ac8d0b2ec"
 result = "ok"
-detail = "wiki-snake revid 554203 (date 2011-05-18 per snake.toml, before build 2011-05-23): line 36 '===100%===' then line 38 DropsLine Name=Bones Quantity=1 Rarity=Always; line 41 '===Other===' then line 43 DropsLine Name=Snake spine, Namenotes (m) (Members), Quantity=1, Rarity=Uncommon, Raritynotes ref 'Dropped during [[Rag and Bone Man wish list]]'. Numbers in claim: 100% heading, x1 for Bones and x1 for Snake spine, all match the source. The wiki text file carries no timestamp itself, so the date is the one recorded in snake.toml."
+detail = "wiki Snake revid 554203, 2011-05-18 (before build 2011-05-23). Line 36 '===100%===' then line 38 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Line 41 '===Other===' then line 43 '{{DropsLine|Name=Snake spine|Namenotes=(m) Members|Quantity=1|Rarity=Uncommon|Raritynotes=Dropped during Rag and Bone Man wish list}}'. Numbers in claim: x1 and x1, both match Quantity=1 (source has Quantity=1 for both rows)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snake-void"
+claim_hash = "973705cd0c"
+result = "ok"
+detail = "void code (not a 2011 source, not judged source-late): ~/src/void/data/entity/npc/monster/reptile/snake/snake.npcs.toml line 9 'drop_table = \"bones\"'. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

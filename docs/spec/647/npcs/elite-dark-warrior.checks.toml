@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ce5d866efb"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 9: |LP = 1050"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6444286cad"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 12: |aggressive = Yes, unless wearing Dagon'hai robes or Elite Black Armour"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c1b230a801"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "409fa468af"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 14: |immune to poison = Yes. This judges the wiki claim only; the implementation gap noted in the check is not assessed here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8ac5f2b3b5"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 15: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e7a0be4285"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 16: |max hit = 120 (approx). The computed max hit in proc npc_melee_maxhit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c590cc59c7"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 17: |weakness = Slash, [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1dcc23efc2"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 19: |examine = An elite dark warrior with lots of combat experience."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "428e849018"
-result = "ok"
-detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16), line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "958afae5d8"
-result = "ok"
-detail = "wiki Elite Dark Warrior, revid 530632, dated 2011-05-16 (before build 2011-05-23). Line 11: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "48dcb594f6"
-result = "ok"
-detail = "wiki Elite Dark Warrior, revid 530632, dated 2011-05-16 (before build 2011-05-23). Line 18: |always drops = Nothing."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "75de741d7d"
-result = "ok"
-detail = "Wiki Elite Dark Warrior revid 530632 (2011-05-16, before build 2011-05-23): line 8 '|level = 122' in the infobox, with line 4 '|name = Elite Dark Warrior' in the same page. Cache all.npc vislevel=122 (line 195010 for pray_none) is consistent but was not needed for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "luc2_elite_dark_warrior_pray_none-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -127,10 +31,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "75de741d7d"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 8 '|level = 122'. Numbers: 122 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ce5d866efb"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 9 '|LP = 1050'. Numbers: 1050 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6444286cad"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 12 '|aggressive = Yes, unless wearing Dagon'hai robes or Elite Black Armour' (links stripped). Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c1b230a801"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 13 '|poisonous = No'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "409fa468af"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 14 '|immune to poison = Yes'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8ac5f2b3b5"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 15 '|attack style = Melee'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e7a0be4285"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 16 '|max hit = 120 (approx)'. Numbers: 120 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c590cc59c7"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 17 '|weakness = Slash, [[Magic]]' (link stripped). Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1dcc23efc2"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 19 '|examine = An elite dark warrior with lots of combat experience.' Matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "428e849018"
+result = "ok"
+detail = "wiki Elite Dark Warrior revid 530632 (2011-05-16): line 10 '|slaylvl = No'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "958afae5d8"
+result = "ok"
+detail = "wiki Elite Dark Warrior, revid 530632, dated 2011-05-16 (before build 2011-05-23). Line 11: '|members = Yes'. Claim has no numbers other than the build date. Source matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "48dcb594f6"
+result = "ok"
+detail = "wiki Elite Dark Warrior, revid 530632, dated 2011-05-16 (before build 2011-05-23). Line 18: '|always drops = Nothing'. Source matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "42c1265a82"
 result = "ok"
-detail = "wiki-elite-dark-warrior, revid 530632 (2011-05-16, before build 2011-05-23). Weaponry table (lines 30-32): Steel battleaxe Quantity=1 Rarity=; Black 2h sword Quantity=1 Rarity=; Rune mace Quantity=1 Rarity=Rare. Other table (lines 37-42): Coins Quantity=877-2,399 Rarity=; Air rune Quantity=39 Rarity=; Mithril bar Quantity=3 Rarity=; Gold bar Quantity=1 (noted) Rarity=; Potato with butter Quantity=1 Rarity=; Prayer potion (1) Quantity=1 Rarity=. Page order and section headings match the claim. Charms are the unexpanded {{Charm:Elite_Dark_Warrior}} template, as the claim says. Numbers checked: 1, 1, 1, 877, 2,399, 39, 3, 1, 1, 1 all match the source."
+detail = "wiki Elite Dark Warrior, revid 530632, dated 2011-05-16 (before build 2011-05-23). Weaponry table: line 30 Steel battleaxe Quantity=1 Rarity empty; line 31 Black 2h sword Quantity=1 Rarity empty; line 32 Rune mace Quantity=1 Rarity=Rare. Other table: line 37 Coins Quantity=877-2,399 Rarity empty; line 38 Air rune Quantity=39; line 39 Mithril bar Quantity=3; line 40 Gold bar Quantity='1 (noted)'; line 41 Potato with butter Quantity=1; line 42 Prayer potion (1) Quantity=1. Rows are in the claimed order and sections. Charms are a template and not listed, as claimed. Numbers in claim (1, 1, 1, 877, 2,399, 39, 3, 1, 1, 1) all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

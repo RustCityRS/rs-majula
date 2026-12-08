@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c53ee373f4"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 5: |LP = 270, 350."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "aa0256ff8e"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 9: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "711c3d0576"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 10: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d609526f3a"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 11: |immune to poison = No. (Not in the shown best-match lines; found in the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0efe992165"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 12: |attack style = Melee. (Not in the shown best-match lines; found in the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "70fa8725f9"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 13: |max hit = 30 (approx), 50. Wiki-side comparison only; the formula check against [proc,npc_melee_maxhit] was not done here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f314d3369a"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 14: |weakness = [[Ranged]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "e63f815f43"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text lines 16-17: |examine = *Eek! A bear! / *Eek! A big bear!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "699e4cf0ca"
-result = "ok"
-detail = "wiki Grizzly bear revid 535746 (2011-05-19), full text line 6: |slaylvl = 1."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9a938161c1"
-result = "ok"
-detail = "wiki Grizzly bear, revid 535746 (2011-05-19, before build 2011-05-23): line 8 '|members = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "aaf691372e"
-result = "ok"
-detail = "wiki Grizzly bear, revid 535746 (2011-05-19): line 15 '|always drops = Bones, raw bear meat, bear fur'; line 21 'They always drop bones, bear fur, and raw bear meat.'; line 40 DropsLine Raw bear meat Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "4f690dee4a"
-result = "ok"
-detail = "wiki Grizzly bear, revid 535746 (2011-05-19): Locations section lines 28-33 list Varrock (cage via Varrock Sewers, level 21), Ardougne (Legends' Guild mining site, 9 bears level 21), Wilderness (levels 21 and 42), Tree Gnome Village, Rellekka, Isafdar (level 42, plus Grizzly bear cubs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6c6b55a911"
-result = "ok"
-detail = "Wiki Grizzly bear revid 535746 (2011-05-19), line 4: '|level = 21, 42'. Line 30 also says 'both level 21 and 42 are present'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "brownbear-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -121,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6c6b55a911"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 4: |level = 21, 42. Numbers 21 and 42 both match. Line 30 also places levels 21 and 42 in the Wilderness."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c53ee373f4"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 5: |LP = 270, 350. Numbers 270 and 350 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "aa0256ff8e"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 9: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "711c3d0576"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d609526f3a"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 11 of the full text: |immune to poison = No. Not in the shown lines; found in the full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0efe992165"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 12 of the full text: |attack style = Melee. Not in the shown lines; found in the full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "70fa8725f9"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 13: |max hit = 30 (approx), 50. Numbers 30 and 50 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f314d3369a"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 14: |weakness = [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e63f815f43"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), lines 16-17: |examine = *Eek! A bear! / *Eek! A big bear! The claim joins the two lines with a space; the text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "699e4cf0ca"
+result = "ok"
+detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), line 6: |slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9a938161c1"
+result = "ok"
+detail = "wiki Grizzly bear revid 535746 (2011-05-19), line 8: '|members = No'. Claim has no numbers beyond the 2011 date label."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "aaf691372e"
+result = "ok"
+detail = "wiki Grizzly bear revid 535746 (2011-05-19), line 15: '|always drops = [[Bones]], [[raw bear meat]], [[bear fur]]'. Line 21 says they always drop bones, bear fur, and raw bear meat. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4f690dee4a"
+result = "ok"
+detail = "wiki Grizzly bear revid 535746 (2011-05-19), lines 28-33: Varrock 'It is level 21'; Ardougne '9 bears (level 21) total are scattered around the mine'; Wilderness 'both level 21 and 42 are present'; Tree Gnome Village 'outside of the village south of the fruit tree patch'; Rellekka; Isafdar '(level 42; also nearby some Grizzly bear cubs)'. Numbers checked: 21 (Varrock), 9 and 21 (Ardougne), 21 and 42 (Wilderness), 42 (Isafdar). All match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-brownbear"
 claim_hash = "e38e9b65d1"
 result = "ok"
-detail = "wiki-grizzly-bear, revid 535746 (2011-05-19), full text lines 36-50. The 100% drops section (lines 36-41) lists Bear fur, Bones and Raw bear meat, each Quantity=1 and Rarity=Always, in that order. The Other section (lines 46-50) lists Bear ribs (line 48: Quantity=1, Rarity=Uncommon, note 'Dropped during the Rag and Bone Man quest') and Bear pelt (line 49: Quantity=1, Rarity=Uncommon, note 'Dropped during the Fur ''n'' Seek quest'). Charms is the unexpanded template {{Charm:Grizzly_bear}} at line 44. Numbers in the claim (x1 on all five rows) all match Quantity=1. Row count (3 + 2) and page order match."
+detail = "wiki Grizzly bear revid 535746 (2011-05-19). Under '===100% drops===' (lines 36-41): line 38 Bear fur Quantity=1 Rarity=Always; line 39 Bones Quantity=1 Rarity=Always; line 40 Raw bear meat Quantity=1 Rarity=Always. Under '===Other===' (lines 46-50): line 48 Bear ribs Quantity=1 Rarity=Uncommon, note 'Dropped during the [[Rag and Bone Man]] quest'; line 49 Bear pelt Quantity=1 Rarity=Uncommon, note 'Dropped during the [[Fur 'n' Seek]] quest'. Charms section (line 44) is the unexpanded template, as the claim says. Numbers: quantity 1 on all five rows, all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

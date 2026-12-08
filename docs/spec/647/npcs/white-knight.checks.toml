@@ -15,118 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9f40087dc9"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 7: |LP = 530. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c45afb8a45"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 10: |aggressive = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "10aa12b07c"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 11: |poisonous = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "7abd2945f0"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 12: |immune to poison = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "96487a4a63"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 13: |attack style = Melee. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "59f0171411"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 15: |max hit = 60 (approx) (70 for level 42's). Matches the claim exactly. The max-hit formula itself is not checked here, per the fact's note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e965ede309"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 16: |weakness = Crush, Magic. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "6e523772d4"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23), line 14: '|attack speed = 4'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bc96c8b3eb"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 18: '|examine = Shiny armour! or A White Knight (rank) or The knight seems to be watching something.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7ead0b5253"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "0bc10b597a"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 9: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1ec069c2c9"
-result = "ok"
-detail = "wiki White Knight revid 561187 (2011-05-18), line 17: '|always drops = Bones'; line 89 DropsLine Bones Quantity=1 Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "da2c5d370b"
-result = "ok"
-detail = "Wiki White Knight revid 561187 (2011-05-18, before build) infobox line 6: '|level = 36, 38, 39, 42'. Line 186 also gives red-plume level 36 and yellow-plume level 38."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "white_knight-void"
-claim_hash = "8c67d1f42c"
-result = "ok"
-detail = "Void (code, not a 2011 source) ~/src/void/data/area/asgarnia/falador/falador.npcs.toml: [white_knight] header at line 726, and drop_table = \"white_knight\" at line 736 within that section. Lines 748 and 760 (white_knight_2, white_knight_3) also show drop_table = \"white_knight\". Judged on code content only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "white_knight-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -167,10 +55,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "da2c5d370b"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 6: '|level = 36, 38, 39, 42'. Numbers 36, 38, 39, 42 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9f40087dc9"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 7: '|LP = 530'. Number 530 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c45afb8a45"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 10: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "10aa12b07c"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7abd2945f0"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "96487a4a63"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "59f0171411"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 15: '|max hit = 60 (approx) (70 for level 42's)'. Numbers 60, 70, 42 all match. Line 44 also says partisans hit up to 70 and lower classes up to 60."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e965ede309"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 16: '|weakness = Crush, Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "6e523772d4"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 14: '|attack speed = 4'. Number 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bc96c8b3eb"
+result = "ok"
+detail = "wiki White Knight revid 561187, 2011-05-18 (before build 2011-05-23). Infobox line 18: '|examine = Shiny armour! or A White Knight (rank) or The knight seems to be watching something.' Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7ead0b5253"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23), infobox line 8: |slaylvl = No. Claim value No matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0bc10b597a"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23), infobox line 9: |members = No. Claim value No matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1ec069c2c9"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23), infobox line 17: |always drops = Bones. Claim value Bones matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-white_knight"
 claim_hash = "cef287ac36"
 result = "ok"
-detail = "Checked every row against wiki White Knight revid 561187 (2011-05-18, before the 2011-05-23 build), full wikitext lines 89-156: Bones x1 Always under ===100%===; Runes lines 94-100 (Water 20-47, Body 9-24, Mind 5/7/10/12, Chaos 2-5, Nature 4-7, Law 2-3, Blood (Members) 2-3, all rarities match); Weapons and armour lines 105-110 (Iron longsword 1, Steel sword 1, Mithril arrow 5/7/9, Adamant arrow 2-5/7, Steel med helm 1, Rune javelin (m) 5, rarities match); Gems lines 115-118 (sapphire 1 Rare, emerald/ruby/diamond 1 Very rare); Herbs (m) lines 123-133 (guam, marrentill, tarromin, harralander, ranarr 1 Uncommon; irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare); Seeds (m) lines 138-144 (potato 4, tomato 3, cabbage 4, onion 4 Common; sweetcorn 3, watermelon 2 Uncommon; strawberry 2 Rare); Other lines 149-156 (Coins 1-200 Common, pot of flour 1 Rare, half an apple pie 1 Uncommon, iron ore 1 Uncommon, iron bar 1-2 Common, nature talisman / loop half / tooth half (m) 1 Very rare). Page note line 86 does not limit any listed row. Numbers checked: all claim numbers (1, 2, 3, 4, 5, 7, 9, 10, 12, 20, 24, 36, 47, 200) appear in the source with the same values; no differences found."
+detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23). Every row in the claim matches a DropsLine in the source with the same name, rarity and section: Bones 1 Always (line 89, 100%); Runes section lines 94-100 (Water 20-47 Common, Body 9-24 Common, Mind 5/7/10/12 Common, Chaos 2-5 Uncommon, Nature 4-7 Uncommon, Law 2-3 Rare, Blood rune (m) 2-3 Rare); Weapons and armour lines 105-110 (Iron longsword 1 Common, Steel sword 1 Common, Mithril arrow 5/7/9 Common, Adamant arrow 2-5/7 Uncommon, Steel med helm 1 Common, Rune javelin (m) 5 Rare); Gems lines 115-118 (Uncut sapphire 1 Rare, emerald/ruby/diamond 1 Very rare); Herbs (m) lines 123-133 (guam, marrentill, tarromin, harralander, ranarr 1 Uncommon; irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare); Seeds (m) lines 138-144 (potato 4, tomato 3, cabbage 4, onion 4 Common; sweetcorn 3 Uncommon; watermelon 2 Uncommon; strawberry 2 Rare); Other lines 149-156 (Coins 1-200 Common, Pot of flour 1 Rare, Half an apple pie 1 Uncommon, Iron ore 1 Uncommon, Iron bar 1-2 Common, Nature talisman (m) 1 Very rare, Loop and Tooth half of a key (m) 1 Very rare). Numbers checked against source: 1, 2, 3, 4, 5, 7, 9, 10, 12, 20, 24, 47, 200 and the ranges listed above, all identical. The source Blood rune row shows its (m) as Namenotes, which the claim's [[Members marker reflects."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight-void"
+claim_hash = "8c67d1f42c"
+result = "ok"
+detail = "void ~/src/void/data/area/asgarnia/falador/falador.npcs.toml: [white_knight] at line 726 has drop_table = \"white_knight\" at line 736; the same key appears at lines 748, 760 and 772 for white_knight_2, _3, _4. Claim value drop_table=white_knight matches. No numbers in claim beyond the table name. Void is later code, judged only on whether it says the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

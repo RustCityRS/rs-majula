@@ -1,112 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "fb2016912e"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 7: |LP = 2,550"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "9163b6e1dd"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a4e0aad389"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "fbe1f3b742"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 13: |immune to poison = Yes. The IMPL GAP note (npc cache has no poison-immunity param; poison scripts do not check one) is a code issue, not a source claim, and is not judged here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "68b28b6852"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 14: |attack style = Melee, Ranged, Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-max-hit"
 claim_hash = "334b02b782"
 result = "unresolved"
 detail = "wiki Kree'arra revid 540090 (2011-05-14), line 15: |max hit = 715 (ranged), 210 (magic), 260 (melee), which matches the claim. The same revision's Attack styles section (line 35) says the melee attack is two simultaneous hits with a max of 250 each, totalling 500. The infobox 260 and the body 250-per-hit/500-total cannot both be right, and no other source in the set settles it. The formula-derived max hit in our code is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "13e9dfe30b"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 16: |weakness = [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "4874304983"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 11: |attack speed = 5"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "939e300334"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 18: |examine = Graceful avatar of Armadyl."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "aa460d3419"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5d210ea3bf"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "784ed010ec"
-result = "ok"
-detail = "wiki Kree'arra revid 540090 (2011-05-14), line 17: '|always drops = [[Big bones]], [[Feather]]s', i.e. Big bones, Feathers. Drops section line 98 also lists Big bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "81bdeeca0c"
-result = "ok"
-detail = "Wiki Kree'arra revid 540090 (2011-05-14, before build 2011-05-23), raw wikitext line 6: '|level = 580' inside {{Infobox Monster}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kree_arra-void"
-claim_hash = "171ef3491a"
-result = "ok"
-detail = "Void (not a 2011 source, judged on code only): ~/src/void/data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml line 15, inside [kree_arra] (lines 1-16): 'immune_poison = true'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -119,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "81bdeeca0c"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), cache line 6: |level = 580. Numbers: 580 in claim, 580 in source. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fb2016912e"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 7: |LP = 2,550. Numbers: 2,550 in claim, 2,550 in source. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9163b6e1dd"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 10: |aggressive = Yes. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a4e0aad389"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 12: |poisonous = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "fbe1f3b742"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 13 (full text): |immune to poison = Yes. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "68b28b6852"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 14: |attack style = Melee, Ranged, Magic. Numbers: none in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "13e9dfe30b"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 16: |weakness = [[Ranged]]. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4874304983"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 11 (full text): |attack speed = 5. Numbers: 5 in claim, 5 in source. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "939e300334"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 18: |examine = Graceful avatar of Armadyl. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "aa460d3419"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14), line 8: |slaylvl = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5d210ea3bf"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14, before build 2011-05-23), line 9: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "784ed010ec"
+result = "ok"
+detail = "wiki Kree'arra revid 540090 (2011-05-14, before build 2011-05-23), line 17: |always drops = [[Big bones]], [[Feather]]s, i.e. Big bones, Feathers. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8df7a8e2ff"
 result = "ok"
-detail = "Wiki revid 540090, dated 2011-05-14 (before build 2011-05-23). Full text lines 95-172 of wiki-540090.txt hold the Drops section with all 49 rows, in claim order, each with the same quantity, rarity and subsection: '100% drops' 1 row (Big bones, 1, Always, line 98); 'Weapons' 8 rows (lines 103-110); 'Ammunition and Runes' 8 rows (lines 115-122); 'Armour' 7 rows (lines 129-135); 'Gems and Ores' 5 rows (lines 140-144); 'Other' 20 rows (lines 152-171). Charms is {{Charm:Kree'arra}} at line 148, not expanded. Numbers in the claim, all found in the source: 1 (every single-quantity row), 15-20 (lines 105, 107), 18-25 (115), 500-600 (116), 41-105 (117), 2-15 (118), 145-150 (119), 67 (120), 40-44 (121), 41-44 (122), 100 noted (144), 18000-21000 (152), 5-22 noted (153), 3 (157, 158, 159). Quantity 'Varies' (171) matches 'xVaries'. Row count 49 matches."
+detail = "wiki Kree'arra revid 540090 (2011-05-14, before build 2011-05-23), Drops section lines 95-172. All 50 rows match name, quantity, rarity and heading: 100% drops (Big bones x1 Always); Weapons (8 rows); Ammunition and Runes (8 rows); Armour (7 rows); Gems and Ores (5 rows); Other (21 rows); Charms is {{Charm:Kree'arra}} (line 148). Numbers checked, all match: quantities 1, 15-20, 18-25, 500-600, 41-105, 2-15, 145-150, 67, 40-44, 41-44, 100 (noted), 18000-21000, 5-22 (noted), 3 (dwarf weed seed), 3 (ranging potion), 3 (super defence), and 1 for every other row. Rarities match each row. The page notes on lines 176-183 were not used to limit any row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kree_arra-void"
+claim_hash = "171ef3491a"
+result = "ok"
+detail = "void ~/src/void/data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml line 15 in [kree_arra]: immune_poison = true. Void is later code, judged only on whether it says the claim. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

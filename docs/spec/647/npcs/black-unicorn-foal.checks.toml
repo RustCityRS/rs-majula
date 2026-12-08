@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e50bbdc161"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 5 '|LP = 250'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "28da8f9025"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 9 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c14a090a5a"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 10 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "3077771a0a"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 11 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "330d688fda"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 12 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "4aecbf88e2"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 15 '|max hit = 32'. This checks the wiki value only; comparison with our strength-based max hit formula is outside this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "4b602881f6"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 14 '|examine = Cute but evil.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "234b0da6c1"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 6 '|slaylvl = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "7fd735ddc8"
-result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139, 2011-05-18: infobox line 8 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4c1eff2b19"
-result = "ok"
-detail = "wiki Black unicorn Foal revid 522139, 2011-05-18 (before build 2011-05-23). Infobox line 13: '|always drops = Bones'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "44b502a6f8"
-result = "ok"
-detail = "Wiki Black unicorn Foal revid 522139 (dated 2011-05-18, before build 2011-05-23), line 4: '|level = 22'. Matches the claim. Single dated source; the spec's needs note asks for a second dated 2011 source, which this check does not provide."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_unicorn_foal-void"
-claim_hash = "8279a546a5"
-result = "ok"
-detail = "Void ~/src/void/data/area/fremennik_province/rellekka/rellekka.npcs.toml, [black_unicorn_foal] block (id 1329): line 432 'max_hit_melee = 30'; line 434 'drop_table = \"bones\"'. The code says the claim. Void is not a dated 2011 source, so this does not satisfy the gap's need for a May 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_unicorn_foal-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "cache npc:black_unicorn_foal, content/647/scripts/_unpack/all.npc line
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "44b502a6f8"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 4: '|level = 22'. Numbers: 22 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e50bbdc161"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 5: '|LP = 250' (the infobox field for life points). Numbers: 250 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "28da8f9025"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 9: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c14a090a5a"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3077771a0a"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 11: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "330d688fda"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 12: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4aecbf88e2"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 15: '|max hit = 32'. Numbers: 32 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "4b602881f6"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 14: '|examine = Cute but evil.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "234b0da6c1"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 6: '|slaylvl = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7fd735ddc8"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 8: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4c1eff2b19"
+result = "ok"
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), infobox line 13: '|always drops = Bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a4ba017d33"
 result = "ok"
-detail = "wiki Black unicorn Foal, revid 522139 (2011-05-18). Line 28-30: under '===100% drop===', '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Line 33-35: under '===Other===', '{{DropsLine|Name=Unicorn horn|Quantity=1|Rarity=Rare}}'. Infobox line 13 'always drops = Bones' agrees. The page has no note limiting these rows by place, level or quest. Both rows match the claim."
+detail = "wiki Black unicorn Foal revid 522139 (2011-05-18), Drops section: under '===100% drop===' row '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' (lines 28-30); under '===Other===' row '{{DropsLine|Name=Unicorn horn|Quantity=1|Rarity=Rare}}' (lines 33-35). Numbers: x1 (Quantity=1) for both rows, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_unicorn_foal-void"
+claim_hash = "8279a546a5"
+result = "ok"
+detail = "void ~/src/void/data/area/fremennik_province/rellekka/rellekka.npcs.toml, [black_unicorn_foal] lines 425-436: max_hit_melee = 30 (line 432), drop_table = \"bones\" (line 434). Number 30 matches. Not a 2011 source; judged on code content only."
 checked = "2026-12-07"
 by = "haiku-5.5"

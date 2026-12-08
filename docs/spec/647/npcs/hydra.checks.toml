@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "260bc04dae"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 8: |LP = Varies (Level 16-230). Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7221539acc"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 11: |aggressive = Yes. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "25cdeb3449"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 12: |poisonous = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "bc32625f65"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 13: |immune to poison = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0251d1c619"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 14: |attack style = [[Magical ranged]]. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "9334945ba7"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 16: |max hit = Varies (Level 16-29). Exact match. Formula output not checked here, per the note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1d496ce265"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 17: |weakness = [[Ranged]], [[slash]]. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "81b42b4d34"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 15: |attack speed = 5. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "43e258e582"
-result = "ok"
-detail = "wiki Hydra revid 537517 (2011-05-02), wikitext line 19: |examine = A split personality. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c6f023f240"
-result = "ok"
-detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, raw line 9: '|slaylvl = No'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "460db023d6"
-result = "ok"
-detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, raw line 10: '|members = No'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6e7866d526"
-result = "ok"
-detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, raw line 18: '|always drops = [[Bones]]'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6360cfe308"
-result = "ok"
-detail = "wiki Hydra (Monster), revid 537517, dated 2011-05-02 (before build 2011-05-23). Raw wikitext line 7: |level = 11, 16, 25, 33, 45, 83, 110, 132, which matches the claim exactly. Only this one source was checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "lore_hydra_combat-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -180,5 +75,109 @@ fact = "rand_hydra_9-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 234143 [rand_hydra_9]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6360cfe308"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 7: |level = 11, 16, 25, 33, 45, 83, 110, 132. Numbers 11, 16, 25, 33, 45, 83, 110, 132 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "260bc04dae"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 8: |LP = Varies (Level 16-230). Numbers 16 and 230 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7221539acc"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 11: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "25cdeb3449"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bc32625f65"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 13: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0251d1c619"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 14: |attack style = [[Magical ranged]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9334945ba7"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 16: |max hit = Varies (Level 16-29). Numbers 16 and 29 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1d496ce265"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 17: |weakness = [[Ranged]], [[slash]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "81b42b4d34"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 15: |attack speed = 5. Number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "43e258e582"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02, line 19: |examine = A split personality."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c6f023f240"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02 (before build 2011-05-23). Raw wikitext line 9: '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "460db023d6"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02 (before build 2011-05-23). Raw wikitext line 10: '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6e7866d526"
+result = "ok"
+detail = "wiki Hydra (Monster) revid 537517, 2011-05-02 (before build 2011-05-23). Raw wikitext line 18: '|always drops = [[Bones]]'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d61fff0d26"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 7: |LP = 620"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "4fa8b048a5"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a1929cf067"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "df81d238b9"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 15: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ba72f01ac5"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 11: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7d793ffe4d"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 10: |max hit = 68 (also line 22 prose: 'a maximum hit of 68')"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "8bf26d2a0e"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 16: |weakness = [[Crush]], [[Karamja gloves 4]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "55dac58a13"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 18: |examine = * An unsuitable pet."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7cf3c3e22b"
-result = "ok"
-detail = "wiki Wild dog revid 561368 (2011-05-18), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "7ec1591f69"
-result = "ok"
-detail = "wiki Wild dog revid 561368, 2011-05-18 (before build 2011-05-23). Infobox line 12: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "06eddd58e1"
-result = "ok"
-detail = "wiki Wild dog revid 561368, 2011-05-18. Infobox line 17: '|always drops = [[Bones]]'. Drops section line 34 also lists Bones, Quantity=1, Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "bfd01a3ac6"
-result = "ok"
-detail = "Wiki Wild dog revid 561368 (2011-05-18, before build 2011-05-23) line 6: '|level = 63' in {{Infobox Monster}}. Cache [dog_wild] vislevel=63 (all.npc:51804) is consistent but not the cited source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dog_wild-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +15,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bfd01a3ac6"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 6: |level = 63. Numbers: 63 matches. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d61fff0d26"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 7: |LP = 620. Numbers: 620 matches. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4fa8b048a5"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 13: |aggressive = Yes. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a1929cf067"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 14: |poisonous = No. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "df81d238b9"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 15: |immune to poison = No. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ba72f01ac5"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 11: |attack style = [[Melee]]. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7d793ffe4d"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 10: |max hit = 68. Line 22 prose also says 'maximum hit of 68'. Numbers: 68 matches. Source date is before build 2011-05-23. The claim is the infobox value only; the generator note says the formula-derived max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8bf26d2a0e"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 16: |weakness = [[Crush]], [[Karamja gloves 4]]. Line 28 prose: Karamja Gloves 4 deal double damage to Wild dogs. Numbers: the '4' in 'Karamja gloves 4' matches. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "55dac58a13"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 18: |examine = * An unsuitable pet. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7cf3c3e22b"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), infobox line 8: |slaylvl = 1. Numbers: 1 matches. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7ec1591f69"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), line 12: '|members = Yes'. The source date is before the build date 2011-05-23. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "06eddd58e1"
+result = "ok"
+detail = "wiki Wild dog revid 561368 (2011-05-18), line 17: '|always drops = [[Bones]]'. The source date is before the build date 2011-05-23. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "770783eee5"
 result = "ok"
-detail = "wiki-wild-dog revid 561368 (2011-05-18), full text. Line 34: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} matches 'Bones x1 Always'. Line 35: {{DropsLine|Name=Starved ancient effigy |Quantity=1|Rarity=Rare|gemw=no|Image=Ancient effigy.png}} matches 'Starved ancient effigy x1 Rare'. Rows are in page order (Bones, then effigy), and the Charms section is {{Charm:Wild_dog}} (line 39), not listed as a row. Numbers: 1 (Bones quantity) found at line 34; 1 (effigy quantity) found at line 35. Both match."
+detail = "wiki Wild dog revid 561368 (2011-05-18), Drops section: line 34 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' and line 35 '{{DropsLine|Name=Starved ancient effigy |Quantity=1|Rarity=Rare|...}}', in that order. Charms are the template {{Charm:Wild_dog}} at line 39. Numbers: x1 for both rows, and Quantity=1 on both lines. The source date is before the build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f93e7d4b02"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 8: |LP = 200"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "eb7524bfee"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 12: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "11e42de1f2"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "90395325d6"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "91728533f1"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 15: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "c129d3c3ca"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 16: |max hit = 20 (approx). Claim is the wiki value only; the note on our computed max hit is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9d68b449c6"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 17: |weakness = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "35c51e2323"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 19: |examine = Cute. But deadly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "63161a2235"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 9: |slaylvl = N/A"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1f0554f3dc"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 11: |members = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1bb39c0755"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 18: |always drops = Bones. The Drops section (line 29) also lists [[Bones]] under 100% drops. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "3f13b5825a"
-result = "ok"
-detail = "wiki Bear Cub revid 521312 (2011-03-27), line 25: *South-east of [[Rellekka]], under ==Locations==. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e694a3f7f8"
-result = "ok"
-detail = "Wiki Bear Cub revid 521312 (2011-03-27, before build 2011-05-23), infobox name = Bear Cub, line 7: '|level = 15'. Single dated 2011 source; the toml still lists it as needing a second source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brownbear_cub_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +11,109 @@ fact = "brownbear_cub_2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache npc:brownbear_cub_2 (content/647/scripts/_unpack/all.npc:45157-45162) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e694a3f7f8"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 7 '|level = 15'. Numbers in claim: 15 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f93e7d4b02"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 8 '|LP = 200'. Numbers in claim: 200 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "eb7524bfee"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 12 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "11e42de1f2"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "90395325d6"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 14 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "91728533f1"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 15 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c129d3c3ca"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 16 '|max hit = 20 (approx)'. Numbers in claim: 20 (matches). Max hit formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9d68b449c6"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 17 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "35c51e2323"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 19 '|examine = Cute. But deadly.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "63161a2235"
+result = "ok"
+detail = "wiki Bear Cub revid 521312, 2011-03-27 (before build 2011-05-23): line 9 '|slaylvl = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1f0554f3dc"
+result = "ok"
+detail = "wiki Bear Cub revid 521312 (2011-03-27), line 11: '|members = Yes'. Numbers: 2011 is the source revid year (2011-03-27), matches; no other numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1bb39c0755"
+result = "ok"
+detail = "wiki Bear Cub revid 521312 (2011-03-27), line 18: '|always drops = Bones'; also line 29 under '100% drops': '*[[Bones]]'. Numbers: 2011 is the source revid year (2011-03-27), matches; no other numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "3f13b5825a"
+result = "ok"
+detail = "wiki Bear Cub revid 521312 (2011-03-27), line 25 under '==Locations==': '*South-east of [[Rellekka]]'. Numbers: 2011 is the source revid year (2011-03-27), matches; no other numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

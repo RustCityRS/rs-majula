@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8b1813db90"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 7 '|LP = 1620'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3e108a3bb9"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 10 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a71ecaaeaf"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 11 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "64046eafa9"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 12 '|immune to poison = No' (the shown match was line 8, slaylvl; line 12 in the full text is the immune-to-poison field)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "12b3cd5c98"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 13 '|attack style = Ranged'; line 19 text says 'He uses strong ranged attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "561a1b43d9"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 14 '|max hit = 160'. Wiki-level only; our computed max hit in [proc,npc_melee_maxhit] was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "64ef9a509b"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 15 '|weakness = Slash'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f601eb5e5d"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 17 '|examine = Champion of Truth.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "088456194e"
-result = "ok"
-detail = "wiki Bree revid 523229 (2011-05-12): line 8 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "cda9afb703"
-result = "ok"
-detail = "wiki Bree revid 523229, 2011-05-12, line 9: |members = Yes (before build date 2011-05-23)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "319fdc6567"
-result = "ok"
-detail = "wiki Bree revid 523229, 2011-05-12, line 16: |always drops = Bones. Drops table line 26 also has Bones Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9f0006591b"
-result = "ok"
-detail = "Wiki Bree revid 523229 (2011-05-12, before build 2011-05-23) infobox line 6: '|level = 146'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bree-void"
-claim_hash = "8ada0909a0"
-result = "ok"
-detail = "Void (later code, judged only on the claim) data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml, [bree] block (id = 6252), line 57: drop_table = 'saradomin_bodyguard'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bree-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc, [bree] block (line 156409):
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9f0006591b"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 6: |level = 146. Numbers: 146 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8b1813db90"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 7: |LP = 1620. Numbers: 1620 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3e108a3bb9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a71ecaaeaf"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "64046eafa9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 12: |immune to poison = No. The lines shown with the query were line 8 (slaylvl = No); the match is in the full text at line 12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "12b3cd5c98"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 13: |attack style = Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "561a1b43d9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 14: |max hit = 160. Numbers: 160 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "64ef9a509b"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 15: |weakness = Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f601eb5e5d"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 17: |examine = Champion of Truth."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "088456194e"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "cda9afb703"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 9: '|members = Yes'. Claim has no other numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "319fdc6567"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12), line 16: '|always drops = Bones'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "1ae315369a"
 result = "ok"
-detail = "Wiki Bree revid 523229 (2011-05-12, before build 2011-05-23), Drops table lines 26-35, in page order: Bones Qty 1 Always; Coins Qty 1,300-1,500 Common; Ashes 1 Uncommon; Unicorn horn 6 Uncommon; Snape grass 5 Uncommon; Summer pie 1 Uncommon; Clue scroll (elite) 1 Rare; Godsword shard 1 1 Rare; Godsword shard 2 1 Rare; Godsword shard 3 1 Rare; Saradomin sword 1 Very rare. Every row and rarity matches the claim exactly. The claim's 'notes may limit a row' caveat is not contradicted by these lines."
+detail = "wiki Bree revid 523229 (2011-05-12), Drops table lines 26-35, in page order: Bones x1 Always (l.26); Coins x1,300-1,500 Common (l.26); Ashes x1 Uncommon (l.27); Unicorn horn x6 Uncommon (l.28); Snape grass x5 Uncommon (l.29); Summer pie x1 Uncommon (l.30); Clue scroll (elite) x1 Rare (l.31); Godsword shard 1 x1 Rare (l.32); Godsword shard 2 x1 Rare (l.33); Godsword shard 3 x1 Rare (l.34); Saradomin sword x1 Very rare (l.35). Numbers checked: 1, 1,300-1,500, 1, 6, 5, 1, 1, 1, 1, 1, 1, 1, 1 all match. Full page read: no notes limit any row. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bree-void"
+claim_hash = "8ada0909a0"
+result = "ok"
+detail = "void ~/src/void/data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml: '[bree]' block starts at line 46 with 'id = 6252'; 'drop_table = \"saradomin_bodyguard\"' at line 57 falls inside that block (next section header is after it). Void source, not judged for date."
 checked = "2026-12-07"
 by = "haiku-5.5"

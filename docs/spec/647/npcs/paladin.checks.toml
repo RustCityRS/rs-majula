@@ -31,110 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f01cd549ce"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), raw line 7: '|LP = 660' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3da5662028"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), raw line 10: '|aggressive = If you steal from spice, silver or gem stall.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d9d60426b5"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), raw line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "580df922fb"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), raw line 12: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b5ac8841ab"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), raw line 13: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "97f1d1b7ab"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18 (before build 2011-05-23): line 14 '|max hit = 89'; line 35 'they can hit up to 89 lifepoints'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "eb54f77821"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18: line 15 '|weakness = Stab and magic'. Line 41 also says 'weak to Magic and stab attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "3c89343d0f"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18: line 17 '|examine = A holy warrior.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d123429a89"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18: line 8 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8554a7ac4f"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18: line 9 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4dc93b7833"
-result = "ok"
-detail = "wiki Paladin revid 546517, 2011-05-18: line 16 '|always drops = [[Bones]]'; line 48 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "19b3dca6d6"
-result = "ok"
-detail = "Wiki Paladin revid 546517 (2011-05-18, before build 2011-05-23), line 6: '|level = 62' inside {{Infobox Monster}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "paladin-void"
-claim_hash = "436d670c0d"
-result = "ok"
-detail = "Void (later code, not a 2011 source; judged only on whether the code says the claim) data/area/kandarin/ardougne/east_ardougne.npcs.toml [paladin] block, lines 73-86: line 80 'max_hit_melee = 80', line 85 'drop_table = \"paladin\"'. The max_hit_melee = 60 at line 29 is in a different block and is not used here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "paladin-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -158,10 +54,115 @@ detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29): l
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "19b3dca6d6"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 6: |level = 62. Number 62 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f01cd549ce"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 7: |LP = 660. Number 660 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3da5662028"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 10: |aggressive = If you steal from spice, silver or gem stall. Also line 37 describes the attack behaviour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d9d60426b5"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "580df922fb"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b5ac8841ab"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "97f1d1b7ab"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 14: |max hit = 89; line 35: 'they can hit up to 89 lifepoints'. Number 89 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "eb54f77821"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 15: |weakness = Stab and magic; line 41 'weak to Magic and stab attacks'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3c89343d0f"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 17: |examine = A holy warrior."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d123429a89"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8554a7ac4f"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), full text line 9: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4dc93b7833"
+result = "ok"
+detail = "wiki Paladin revid 546517 (2011-05-18), full text line 16: |always drops = [[Bones]]. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-paladin"
 claim_hash = "75d94c7998"
 result = "ok"
-detail = "wiki-paladin (Paladin, revid 546517, 2011-05-18, before build 2011-05-23), full raw text. The Drops section has 33 rows in the order the claim gives: '100% drop' Bones x1 Always (line 48); 'Herbs' 11 rows, lines 54-64, Grimy dwarf weed Rare through Grimy guam Common, with rarities matching the claim; 'Armour, weapons and ammunition' 6 rows, lines 70-75, Steel sword Common, Steel longsword Uncommon, Steel full helm Uncommon, Water rune x30 Common, Blood rune (blank quantity) Rare, Rune javelin x5 Rare; 'Other' 15 rows, lines 81-95, Mithril bar Uncommon through Coins x2, 8, 15, 48 or 120 Common, with rarities matching the claim. No extra rows and no missing rows. Line 95 confirms Coins with quantity '2, 8, 15, 48 or 120' and Rarity=Common. The IMPL GAP in the note is about our table, not the wiki, so it does not affect this result."
+detail = "wiki Paladin revid 546517 (2011-05-18), full text lines 48-95, same row order as claim. Bones x1 Always (l48). Herbs l54-64: 11 Grimy herbs, quantity 1, rarities match. Armour l70-74: Steel sword x1 Common, Steel longsword x1 Uncommon, Steel full helm x1 Uncommon, Water rune x30 Common, Blood rune quantity blank Rare, Rune javelin x5 Rare. Other l81-95: Mithril bar, Steel bar, Iron bar, Nature talisman, Law talisman, Loop half of a key, Tooth half of a key, Shield left half, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Court summons, Clue scroll (level 2), all x1 with matching rarities; Coins quantity 2, 8, 15, 48 or 120 Common (l95). Numbers in claim, all found in source: 1 (x1 rows), 30 (l73), 5 (l75), 2, 8, 15, 48, 120 (l95). Blood rune has no number in claim or source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "paladin-void"
+claim_hash = "436d670c0d"
+result = "ok"
+detail = "void (not a 2011 source) ~/src/void/data/area/kandarin/ardougne/east_ardougne.npcs.toml, [paladin] block lines 73-86: line 80 max_hit_melee = 80 (claim 80, matches); line 85 drop_table = paladin (matches). Numbers in claim: 80, found at line 80."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8b033ee491"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 7 of the full text: |LP =600. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8432bab934"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 11 of the full text: |aggressive = No. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "be36ec5138"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 12 of the full text: |poisonous = No. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4ec90577c8"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 13 of the full text: |immune to poison = No. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "baebe9ef6f"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 14 of the full text: |attack style =Melee. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "9c55b1af3e"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 16 of the full text: |max hit = 68, 74. Single wiki source only. The generator note says the max hit formula is not compared here, so this entry covers only the wiki value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "32f12f609c"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 17 of the full text: |weakness =Magic. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8484bff739"
-result = "ok"
-detail = "wiki-warrior-ancestor, revid 560763, 2011-05-04 (before build 2011-05-23), line 19 of the full text: |examine = An ancient spirit has made itself at home within this suit of armour. Exact match. Single wiki source only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1b8f8d9580"
-result = "ok"
-detail = "wiki Warrior ancestor, revid 560763 (2011-05-04), line 8: '|slaylvl = No'. Source is dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2ef804e659"
-result = "ok"
-detail = "wiki Warrior ancestor, revid 560763 (2011-05-04), line 10: '|members = No'. Source is dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c9599a1f7f"
-result = "ok"
-detail = "wiki Warrior ancestor, revid 560763 (2011-05-04), line 18: '|always drops = Nothing (Respect of the dwarves)'. Source is dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7e5d843403"
-result = "ok"
-detail = "Wiki Warrior ancestor revid 560763 (2011-05-04, before build 2011-05-23), infobox line 6: '|level =61, 66'. Cache agrees: all.npc:164514 vislevel=66 for warrior_ancestor and all.npc:164547 vislevel=61 for warrior_ancestor_6662."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "warrior_ancestor-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +11,101 @@ fact = "warrior_ancestor_6662-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc line 164543-164546: [warrior_ancestor_6662] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists: '*On a character that can be attacked, usually of a higher level: Attack.' The wiki text file has no revid header; revid and date are taken from the source record."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7e5d843403"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 6: |level =61, 66. Numbers 61 and 66 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8b033ee491"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 7: |LP =600. Number 600 matches. Shown lines did not include line 7, so the full text was read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8432bab934"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "be36ec5138"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4ec90577c8"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 13: |immune to poison = No. Shown lines did not include line 13, so the full text was read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "baebe9ef6f"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 14: |attack style =Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9c55b1af3e"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 16: |max hit = 68, 74. Numbers 68 and 74 both match. Comparison to our computed max hit was not done here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "32f12f609c"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 17: |weakness =Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8484bff739"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 19: |examine = An ancient spirit has made itself at home within this suit of armour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1b8f8d9580"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2ef804e659"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 10 of the raw wikitext: '|members = No', inside {{Infobox Monster |name =Warrior ancestor}} (line 1-2). Numbers in claim: none besides the 2011 year, which is the wiki revision context, not a fact value. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c9599a1f7f"
+result = "ok"
+detail = "wiki Warrior ancestor, revid 560763, 2011-05-04 (before build 2011-05-23). Line 18 of the raw wikitext: '|always drops = Nothing (Respect of the dwarves)', inside {{Infobox Monster |name =Warrior ancestor}} (line 1-2). Numbers in claim: none. Matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

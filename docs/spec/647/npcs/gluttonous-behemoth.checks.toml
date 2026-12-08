@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ca9e1c75a0"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, full text line 7: |LP = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c4616b4a76"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "912d5d4af7"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8184b19201"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, full text line 12: |immune to poison = Yes. Implementation gap noted in the check file (npc cache has no poison-immunity param), which is not a source issue."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a9457812cc"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, line 13: |attack style = [[Melee]], [[Range]], [[Magic]], i.e. Melee, Range, Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dbc3c2e10e"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, full text line 15: |max hit = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "84e2820378"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, line 16: |weakness = [[Stab]], [[Crush]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "8d371c27fe"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, full text line 14: |attack speed = 5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "231ef6aa1a"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16, line 18: |examine = He looks hungry!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2912acb2b3"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408 (2011-05-16, before build 2011-05-23) raw text line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a9d1db31e8"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408 (2011-05-16, before build 2011-05-23) raw text line 9: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a02920344b"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408 (2011-05-16, before build 2011-05-23) raw text line 17: '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "917421b6ca"
-result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408 (2011-05-16), line 6: '|level = (3, 5, 8, 15, 31, 42, 63, 91, 153, 206, 312, 418, 525, 569, 613)'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_survival_boss_0-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -238,10 +134,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29), primary button list: 'On
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "917421b6ca"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 6: |level = (3, 5, 8, 15, 31, 42, 63, 91, 153, 206, 312, 418, 525, 569, 613). All 15 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ca9e1c75a0"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 7: |LP = Varies. The infobox key is LP, which is the life points field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c4616b4a76"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "912d5d4af7"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8184b19201"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 12: |immune to poison = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a9457812cc"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 13: |attack style = Melee, Range, Magic"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dbc3c2e10e"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 15: |max hit = Varies"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "84e2820378"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 16: |weakness = [[Stab]], [[Crush]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8d371c27fe"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 14: |attack speed = 5. The claimed number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "231ef6aa1a"
+result = "ok"
+detail = "wiki Gluttonous behemoth revid 534408, 2011-05-16 (before build 2011-05-23), line 18: |examine = He looks hungry!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2912acb2b3"
+result = "ok"
+detail = "wiki Gluttonous behemoth, revid 534408 (2011-05-16), full text line 8: '|slaylvl = No'. Claim is 'No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a9d1db31e8"
+result = "ok"
+detail = "wiki Gluttonous behemoth, revid 534408 (2011-05-16), full text line 9: '|members = No'. Claim is 'No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a02920344b"
+result = "ok"
+detail = "wiki Gluttonous behemoth, revid 534408 (2011-05-16), full text line 17: '|always drops = Nothing'. Claim is 'Nothing'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8f870c49c6"
 result = "ok"
-detail = "wiki Gluttonous behemoth revid 534408 (2011-05-16), Drops table raw wikitext lines 42-53: 12 DropsLine rows in order Novite boots, Bathus boots, Marmaros boots, Kratonite boots, Fractite boots, Zephyrium boots, Argonite boots, Katagon boots, Gorgonite boots, Promethium boots, Primal boots, Dungeoneering journals; each Quantity=1, Rarity=Random. Matches the claim exactly. Build-date check: 2011-05-16 is before 2011-05-23."
+detail = "wiki Gluttonous behemoth, revid 534408 (2011-05-16), full text lines 42-53 (Drops section, 12 DropsLine rows, each Quantity=1, Rarity=Random): Novite boots, Bathus boots, Marmaros boots, Kratonite boots, Fractite boots, Zephyrium boots, Argonite boots, Katagon boots, Gorgonite boots, Promethium boots, Primal boots, Dungeoneering journals. Same names, same order, same quantity (x1) and rarity as the claim. Numbers: 12 rows, quantity 1 each, all found. The IMPL GAP note is not part of the claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

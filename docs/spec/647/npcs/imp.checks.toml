@@ -15,126 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "813b2d1ea6"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 8: |LP = 80 (level 2), 100 (level 7)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f26f624241"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 11: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "fadd2f2187"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 12: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "578405a768"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 13 (in full text, not in the shown lines): |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d826576884"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 14 (in full text, not in the shown lines): |attack style = [[Melee]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "c9003ab32c"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 16: |max hit = 15. The max hit formula in the npc stats was not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "aca94bc597"
-result = "ok"
-detail = "wiki Imp revid 537779, 2011-05-21, infobox line 15: |weakness = None."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "17c0298a28"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), line 17: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "97a1809e71"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), lines 19-21: '*A cheeky little imp.', '*Have you checked your pockets lately?', '*A vicious little imp. (Wizards' Tower Robbery)'. Same three lines, same order as the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d0631a43dd"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), line 9: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "b964eade30"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), line 10: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4453898fdb"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), line 18: '|always drops = [[Impious ashes]]'; line 71 under '100% drop': 'Impious ashes, Quantity 1, Rarity Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "9275547f18"
-result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), Locations section lines 35-52. Every item in the claim matches in wording and order: lines 35-47 (Falador, Lumbridge-Draynor path, Yanille, Spirit Tree Patch/Rusty Anchor, Varrock palace, 5 on Karamja volcano, Port Sarim dock, west Varrock wall, God Wars Dungeon, 2 at Grand Exchange, Monastery, Mr. Mordaut's classroom, 2 in Edgeville). Caveat: the claim text as supplied ends at '* About' after '2 in Edgeville', so the remainder cannot be compared against the claim; the source lines 48-52 (Tower of Life/Kandarin Monastery, Varrock south-east, Al-Kharid mine, Beefy Bill/Champion's Guild, Karamja Volcano resource dungeon) are present."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c6e7dc140e"
-result = "ok"
-detail = "Wiki Imp revid 537779 (2011-05-21, before build 2011-05-23), Infobox Monster line 7: '|level = 2, 7'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "imp-void"
-claim_hash = "fd3b78b3c0"
-result = "ok"
-detail = "Void data/entity/npc/monster/imp/imp.npcs.toml: [imp] at line 1; drop_table = \"imp\" at lines 7 and 24. Gap source (later code): checked only that the code states drop_table=imp."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "imp-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -158,10 +38,131 @@ detail = "wiki Game controls revid 533770 (2011-04-29), Primary button examples,
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c6e7dc140e"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 7: |level = 2, 7. Numbers 2 and 7 both present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "813b2d1ea6"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 8: |LP = 80 ''(level 2)'', 100 ''(level 7)''. Numbers 80, 2, 100, 7 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f26f624241"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "fadd2f2187"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "578405a768"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 13 of full text: |immune to poison = No (not shown in the excerpt lines; found in the full text file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d826576884"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 14 of full text: |attack style = [[Melee]] (not shown in the excerpt lines; found in the full text file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c9003ab32c"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 16: |max hit = 15. Number 15 present. Formula-derived max hit not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "aca94bc597"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 15: |weakness = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "17c0298a28"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), line 17 of full text: |attack speed = 6 (not shown in the excerpt lines; found in the full text file). Number 6 present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "97a1809e71"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21), lines 19-21: |examine = *A cheeky little imp. / *Have you checked your pockets lately? / *A vicious little imp. (Wizards' Tower Robbery). Same three lines in the same order as the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d0631a43dd"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21, before build 2011-05-23) line 9: |slaylvl = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b964eade30"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21) line 10: |members = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4453898fdb"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21) line 18: |always drops = [[Impious ashes]]; line 71 under '100% drop': Impious ashes, Quantity = 1, Rarity = Always. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9275547f18"
+result = "ok"
+detail = "wiki Imp revid 537779 (2011-05-21) lines 35-52 (the ==Locations== section) match the claim's list in order and wording, including 'One in Mr. Mordaut's classroom (in corner/unattackable)', 'four more in Zamorak's stronghold' and 'About 4-5 ... Tower of Life'. The claim as displayed ends at '* About ', which corresponds to line 48; all shown lines are matched. Numbers in claim (2-3, 3-4, 5, 7, 2, 4-5, four) all appear in lines 35-52. Revid date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-imp"
 claim_hash = "2b52d30c11"
 result = "ok"
-detail = "wiki Imp revid 537779 (2011-05-21), Drops section, wikitext lines 69-134: all 39 claimed rows match in name, quantity 1, rarity and section, in the same page order (100% drop 1; Tools and supplies 10; Food and Cooking 9; Clothing 2; Magic and Ammo 2; Other 9; Level-7 imp specific drops 6). The page's own note at line 136 says the Level-7 rows are unconfirmed; the claim lists rows and does not state they are confirmed, so this does not make it wrong. The IMPL GAP note is not part of the claim and was not judged."
+detail = "wiki Imp revid 537779 (2011-05-21) Drops section lines 71-133, in page order: 100% drop line 71 (Impious ashes, Always); Tools and supplies lines 76-85; Food and Cooking lines 90-98; Clothing lines 103-104; Magic and Ammo lines 109-110; Other lines 115-123; Level-7 imp specific drops lines 128-133. Every row's rarity and section matches, and every row has Quantity = 1 (the claim's x1). Line 136 notes the level-7 items are unconfirmed; the claim lists them as table rows only, so it is not contradicted. Revid date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "imp-void"
+claim_hash = "fd3b78b3c0"
+result = "ok"
+detail = "void data/entity/npc/monster/imp/imp.npcs.toml line 7 (in [imp]): drop_table = 'imp'; line 24 (in [imp_god_wars]): drop_table = 'imp'. Void is later code; judged only on whether the code says the claim. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

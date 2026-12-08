@@ -1,124 +1,4 @@
 [[checks]]
-fact = "wiki-level"
-claim_hash = "a8f7daaf56"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 6: '|level = 13, 18, 22, 24, 25, 30, 32, 40, 44, 53, 78, 85', matching the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-lp"
-claim_hash = "7c5c356ac7"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 7: '|LP = 220, 240, 300, 300, 300, 400, 560, 400, 500, ..., ...', matching the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a88970056e"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 12: '|aggressive = Depends on location and level.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "52b55ceeb6"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 13: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "11f25dbfde"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 14: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c1ad85afd9"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 15: '|attack style = Melee, Ranged (Daemonheim)', matching the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f4382fc00d"
-result = "ok"
-detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 16: '|max hit = Varies'. Line 111 also reads '* Varies (in Daemonheim)'. The claim is compared only against the wiki value; the computed max hit from the proc is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3a9a32e1e5"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), line 17: |weakness = [[Crumble Undead]], [[Salve amulet]] [[Salve amulet (e)|(e)]], Slash attacks; line 32 confirms zombies are vulnerable to Crumble Undead and a salve amulet."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "65c6bfa564"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), infobox lines 19-23 list all five examines: The walking dead. / Dead (wo)man walking. / Could his name be 'Lurch'? / He sure looks grave. / A walking, rotten corpse."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "efcbc03a47"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5b1650d389"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), line 11: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "936809a6fa"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), line 18: |always drops = [[Bones]]; line 125: DropsLine Bones, Quantity 1, Rarity Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "f564c4e120"
-result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), lines 44-56 list the same 13 locations in the claim: Gnome Village Dungeon, Entrana Dungeon, Edgeville Dungeon, Chaos Tunnels, Graveyard of Shadows (level 20 wilderness), Stronghold of Security (second floor), Varrock Sewers (13, 18, 24), Mr. Mordauts classroom (unattackable), Wizards' Guild, Draynor Sewers, Lair of Tarn Razorlor (dungeon), Daemonheim (Abandoned and Warped floors), Melzar's Maze (4th stage)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zogre_human_brentle_vahn-void"
-claim_hash = "8db456afda"
-result = "ok"
-detail = "void ~/src/void/data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml line 31 under [zogre_human_brentle_vahn] (line 24): max_hit_melee = 40. Void code, not a 2011 source, so no build-date check applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zogre_human_brentle_vahn-void"
-claim_hash = "8db456afda"
-result = "ok"
-detail = "void ~/src/void/data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml line 35 under [zogre_human_brentle_vahn] (line 24): drop_table = \"zogre_human_brentle_vahn\". Void code, not a 2011 source, so no build-date check applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zombie_unarmed-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -942,11 +822,124 @@ detail = "wiki Game controls revid 533770 (2011-04-29), primary-button list line
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a8f7daaf56"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 6: |level = 13, 18, 22, 24, 25, 30, 32, 40, 44, 53, 78, 85. All 12 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7c5c356ac7"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 7: |LP = 220, 240, 300, 300, 300, 400, 560, 400, 500, ..., ... . Numbers 220, 240, 300, 400, 560, 500 all match the claim; the claim's trailing ellipses match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a88970056e"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 12: |aggressive = Depends on location and level."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "52b55ceeb6"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "11f25dbfde"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 14 of the full text: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c1ad85afd9"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 15: |attack style = Melee, Ranged (Daemonheim)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f4382fc00d"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 16: |max hit = Varies. Wiki field only; the formula comparison in the note was not done."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3a9a32e1e5"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 17: |weakness = [[Crumble Undead]], [[Salve amulet]] [[Salve amulet (e)|(e)]], Slash attacks. Link markup stripped, text is Crumble Undead, Salve amulet (e), Slash attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "65c6bfa564"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), lines 19-23: |examine = *\"The walking dead.\" *\"Dead (wo)man walking.\" *\"Could his name be 'Lurch'?\" *\"He sure looks grave.\" *\"A walking, rotten corpse.\" All five strings match the claim in the same order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "efcbc03a47"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5b1650d389"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), infobox line 11: |members = No. Revid date is before build date 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "936809a6fa"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), infobox line 18: |always drops = [[Bones]]. Revid date is before build date 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "f564c4e120"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), lines 44-56: all 13 locations listed, including Varrock Sewers (level 13, 18, 24), Graveyard of Shadows (level 20 wilderness), Mr. Mordauts classroom (unattackable), Melzar's Maze (4th stage), Daemonheim (Abandoned and Warped floors). Line 59 has the 'may be incomplete' note. Lines 61-101 table confirms the level-by-location rows. Claim text as shown is truncated at 'consider checking the locat'; verified up to that point. Numbers 13, 18, 20, 24, 4 all found in source. Revid date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-zombie_unarmed"
 claim_hash = "de28617582"
 result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section lines 120-209. Every row in the claim matches its DropsLine (name, quantity, rarity) and its section heading: 100% drops (125), Herbs (members) (131-141, tarromin note 'only for level 18 upwards' at 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180), Quest Items (185-188, with (m) notes and Melzar's Maze / Lair / Rag and Bone Man refs), Other drops (194-208). Quantity ranges checked: 5,8; 5-11,13-14,27,32; 1,2; 7-84; 5-7; 3-11; 1-82; 1,5,7,9; 6 noted; 4; 3; 5; 2; 1. Revid date is before build date. Claim's 'IMPL GAP' note is a repo-side comparison, not a wiki fact, so it was not scored."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_human_brentle_vahn-void"
+claim_hash = "8db456afda"
+result = "ok"
+detail = "void ~/src/void/data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml: section [zogre_human_brentle_vahn] at line 24 (id = 1826); line 31 max_hit_melee = 40; line 35 drop_table = \"zogre_human_brentle_vahn\". Code says the claim. Void is later code, so no source-late check applies. Numbers: 40 found at line 31."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -954,7 +947,7 @@ by = "haiku-5.5"
 fact = "drops-zombie_armed"
 claim_hash = "de28617582"
 result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section lines 120-209. Every row in the claim matches its DropsLine (name, quantity, rarity) and its section heading: 100% drops (125), Herbs (members) (131-141, tarromin note 'only for level 18 upwards' at 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180), Quest Items (185-188, with (m) notes and Melzar's Maze / Lair / Rag and Bone Man refs), Other drops (194-208). Quantity ranges checked: 5,8; 5-11,13-14,27,32; 1,2; 7-84; 5-7; 3-11; 1-82; 1,5,7,9; 6 noted; 4; 3; 5; 2; 1. Revid date is before build date. Claim's 'IMPL GAP' note is a repo-side comparison, not a wiki fact, so it was not scored."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "zombie:drops-zombie_unarmed"
@@ -963,7 +956,7 @@ same_as = "zombie:drops-zombie_unarmed"
 fact = "drops-zombie_entranan"
 claim_hash = "de28617582"
 result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section lines 120-209. Every row in the claim matches its DropsLine (name, quantity, rarity) and its section heading: 100% drops (125), Herbs (members) (131-141, tarromin note 'only for level 18 upwards' at 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180), Quest Items (185-188, with (m) notes and Melzar's Maze / Lair / Rag and Bone Man refs), Other drops (194-208). Quantity ranges checked: 5,8; 5-11,13-14,27,32; 1,2; 7-84; 5-7; 3-11; 1-82; 1,5,7,9; 6 noted; 4; 3; 5; 2; 1. Revid date is before build date. Claim's 'IMPL GAP' note is a repo-side comparison, not a wiki fact, so it was not scored."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "zombie:drops-zombie_unarmed"
@@ -972,7 +965,7 @@ same_as = "zombie:drops-zombie_unarmed"
 fact = "drops-dragonslayer_zombie_1_key"
 claim_hash = "de28617582"
 result = "ok"
-detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section lines 120-209. Every row in the claim matches its DropsLine (name, quantity, rarity) and its section heading: 100% drops (125), Herbs (members) (131-141, tarromin note 'only for level 18 upwards' at 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180), Quest Items (185-188, with (m) notes and Melzar's Maze / Lair / Rag and Bone Man refs), Other drops (194-208). Quantity ranges checked: 5,8; 5-11,13-14,27,32; 1,2; 7-84; 5-7; 3-11; 1-82; 1,5,7,9; 6 noted; 4; 3; 5; 2; 1. Revid date is before build date. Claim's 'IMPL GAP' note is a repo-side comparison, not a wiki fact, so it was not scored."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "zombie:drops-zombie_unarmed"

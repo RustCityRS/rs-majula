@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "3c85030ede"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 7: |LP = 500"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3783b36602"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "989f7a8f64"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ea4a7ce849"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 12: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "35d23882b4"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 13: |attack style = Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0c148fbdec"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 14: |max hit = 127 (99 at Ourania alter). Our max-hit formula output was not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f7b0e037c5"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 15: |weakness = Ranged or Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "246742527c"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 17: |examine = A Mage of Zamorak"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "70508603d2"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23); infobox line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6299616a24"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23), infobox line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "84f5665915"
-result = "ok"
-detail = "wiki Zamorak mage revid 562668 (2011-05-05, before build 2011-05-23), infobox line 16: '|always drops = Bones'. Drop section line 31: 'Name=Bones|Quantity=1|Rarity=Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9ddb6b48c8"
-result = "ok"
-detail = "Wiki Zamorak mage revid 562668 (2011-05-05), infobox line 6: '|level = 84'. Revid date is before the build date 2011-05-23. This is the only cited source, so the fact stays single-sourced in the spec."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rc_zmi_mage-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +14,107 @@ detail = "Cache all.npc line 158785 in [rc_zmi_mage2] (header line 158782) reads
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9ddb6b48c8"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 6: '|level = 84'. Claim number 84 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3c85030ede"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 7: '|LP = 500'. Claim number 500 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3783b36602"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "989f7a8f64"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ea4a7ce849"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "35d23882b4"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 13: '|attack style = Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0c148fbdec"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 14: '|max hit = 127 (99 at [[Ourania alter]])'. Claim numbers 127 and 99 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f7b0e037c5"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 15: '|weakness = Ranged or Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "246742527c"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 17: '|examine = A Mage of Zamorak'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "70508603d2"
+result = "ok"
+detail = "wiki Zamorak mage revid 562668, 2011-05-05 (before build 2011-05-23). Source line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6299616a24"
+result = "ok"
+detail = "wiki Zamorak mage, revid 562668, 2011-05-05. Line 9: |members = Yes. Numbers in claim: none beyond the Yes value, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "84f5665915"
+result = "ok"
+detail = "wiki Zamorak mage, revid 562668, 2011-05-05. Line 16: |always drops = Bones. Line 2: |name = Zamorak mage. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a0c17a48ac"
 result = "ok"
-detail = "Wiki Zamorak mage revid 562668 (dated 2011-05-05, before build 2011-05-23). Dump lines: 31 Bones Quantity=1 Rarity=Always under ===100%===; 36 Law rune Quantity=2 Rarity= under ===Runes===; 37 Water rune Quantity=6, 19 Rarity=Common; 38 Nature rune Quantity=28 Rarity=; 39 Blood rune Quantity=2 Rarity=; 44 Coins Quantity=100 Rarity= under ===Other===; 45 Starved ancient effigy Quantity=1 Rarity=; 46 Wine of zamorak Quantity=1 Rarity=. Every row, section heading and order in the claim matches the page."
+detail = "wiki Zamorak mage, revid 562668, 2011-05-05. Section headers in order: 100% (line 29), Runes (line 34), Other (line 42). Rows: line 31 Bones Quantity=1 Rarity=Always under 100%; line 36 Law rune Quantity=2 Rarity= (none) under Runes; line 37 Water rune Quantity=6, 19 Rarity=Common under Runes; line 38 Nature rune Quantity=28 Rarity= under Runes; line 39 Blood rune Quantity=2 Rarity= under Runes; line 44 Coins Quantity=100 Rarity= under Other; line 45 Starved ancient effigy Quantity=1 Rarity= under Other; line 46 Wine of zamorak Quantity=1 Rarity= under Other. Numbers in claim: 1, 2, 6, 19, 28, 2, 100, 1, 1 all found on the lines above. The 'Runes' and 'Other' headers and the Common rarity on Water rune match. The implementation-gap note is not a claim and was not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"

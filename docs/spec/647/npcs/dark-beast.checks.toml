@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "565c467546"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 7: '|LP = 2200'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d71e53505e"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 16: '|aggressive = Yes'. Line 60 also says 'Dark beasts are always aggressive'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4bbf7d2190"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 17: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ca0f404932"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 18: '|immune to poison = No'. The lines shown in the lookup did not include line 18; the full text confirms it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "fae0d83841"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 13: '|attack style = [[Melee]], [[Magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "88c7a79268"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 19: '|max hit = [[Melee]] (170), [[Magic]] (80)'. Our computed max hit is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e06fbc87c6"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 20: '|weakness = [[Slash]]'. Line 66 also recommends a good slash bonus."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "45bc38f68f"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 14: '|attack speed = 6'. The lines shown in the lookup did not include line 14; the full text confirms it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "259f57d896"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18), line 22: '|examine = From a darker dimension.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "de07ece6c6"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23) line 8: |slaylvl = 90. Line 26 prose: 'They require level 90 Slayer to kill.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d7f9fff84f"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18) line 15: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "39122367a0"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18) line 21: |always drops =[[Bones]]. Drops section line 186: DropsLine Name=Bones Quantity=1 Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "1dcb43d8f5"
-result = "ok"
-detail = "wiki Dark beast revid 527738 (2011-05-18). Locations list lines 35-36 (Mourner Tunnels, Kuradal's Dungeon). Mourner tunnels paragraph lines 40, 42, 44, 46, 48 match the claim: tunnels between Mourner HQ and Temple of Light; Mourner gear and New Key required from the HQ basement; quest requirements; 'Mourner gear is not well suited for fighting dark beasts' (line 44). Kuradal's Dungeon text at line 52. The claim text as provided is cut off at 'Mourner gear is not well su'; the visible portion matches and the source continues with the same text at line 44. Text beyond the provided claim was not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2f4a821b61"
-result = "ok"
-detail = "Wiki Dark beast revid 527738 (2011-05-18), infobox line 6: '|level = 182'; line 26: 'Dark beasts are level 182 monsters'. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "mourning_dark_beast-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -121,10 +7,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2f4a821b61"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 6: |level = 182. Numbers: 182 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "565c467546"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 7: |LP = 2200. Numbers: 2200 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d71e53505e"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 16: |aggressive = Yes. Body line 60: 'Dark beasts are always aggressive.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4bbf7d2190"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 17: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ca0f404932"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 18: |immune to poison = No. Lines shown did not contain it; found in full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fae0d83841"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 13: |attack style = Melee, Magic. Body line 26: attacks using magic or melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "88c7a79268"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 19: |max hit = Melee (170), Magic (80). Numbers: 170 and 80 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e06fbc87c6"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 20: |weakness = [[Slash]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "45bc38f68f"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 14: |attack speed = 6. Numbers: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "259f57d896"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18), infobox line 22: |examine = From a darker dimension."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "de07ece6c6"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23) line 8: '|slaylvl = 90'. Numbers in claim: 90 (matches). Line 26 also says 'They require level 90 Slayer to kill'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d7f9fff84f"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23) line 15: '|members = Yes'. Line 26 also says 'While dark beasts can only be accessed by members'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "39122367a0"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23) line 21: '|always drops =[[Bones]]'. Line 186: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' under '100% drop'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "1dcb43d8f5"
+result = "ok"
+detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23). Lines 35-36: Locations list 'The Mourner Tunnels' and 'Kuradal's Dungeon'. Line 40: dark beasts are in the tunnels between the Mourner headquarters in West Ardougne and the Temple of Light entrance. Line 42: Mourner gear and the New Key are required when entering from the headquarters; Mourner gear is obtained during/after Mourning's Ends Part I and the new key needs Mourning's Ends Part II started. Line 44: the new key is easily obtained and can be discarded; Mourner gear takes up six inventory slots and is not well suited for fighting. Line 52: Kuradal's Dungeon dark beasts are a slayer task option, second-to-last chamber, before iron and steel dragons. Caveat: the claim text available to me ends mid-sentence at 'Mourner gear is not well su', so only the portion shown was checked against these lines; the rest of the claim was not visible and is not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "65974fb7fc"
 result = "ok"
-detail = "Wiki Dark beast revid 527738, dated 2011-05-18 (before build date 2011-05-23). Full wikitext lines 183-272 match all 62 claimed rows, in order: Bones (line 186, Always, under 100% drop); Weapons (lines 195-207, 13 rows); Armour (212-217, 6 rows); Runes (222-228, 7 rows); Herbs (233-243, 11 rows); Gems (248-251, 4 rows); Other (257-271, 15 rows). Ferocious ring carries the 'Only in Kuradal's dungeon' note (line 265). Charms left as the unexpanded template (line 191), as the claim says. Numbers checked against source: 1, 42, 150, 20, 5-9, 47, 10, 7, 3-5, 45, 67, 20, 1-2, 64, 95, 152, 220, 3000, 100 (noted), 2 (Shark 1-2), 1 (every single-quantity row). Every claimed number appears in the source with the same value. No cache source was cited for this fact."
+detail = "wiki Dark beast revid 527738 (2011-05-18, before build 2011-05-23), Drops section lines 186-271. Every row in the claim matches name, quantity and rarity: Bones 1 Always (186); Weapons 195-207 (Black 2h sword, Black battleaxe, Black hatchet, Rune spear, Dragon dagger, Rune 2h sword, Rune battleaxe, Rune arrow 42 and 150 Rare, Dark bow, Dragon spear, Adamant javelin 20, Rune javelin 5-9, Steel arrow 150); Armour 212-217; Runes 222-228 (Air 47, Chaos 10, Blood 7, Death 3-5 and 45, Nature 67, Law 45, Soul 20); Herbs 233-243 (Grimy herbs 1-2); Gems 248-251; Other 257-271 (Coins 64, 95, 152, 220, 3000 Common; Attack potion (3); Shark 1-2; Death talisman; Loop and Tooth halves of a key; Adamant bar; Court summons; Ferocious ring Rare with note 'Only in Kuradal's dungeon'; Nature talisman; Rune bar; Silver ore 100 (noted) Rare; Starved ancient effigy; Shield left half Very rare; Rare drop table Varies). Charm rows are a template and are excluded in the claim, as stated. The page's 'IMPL GAP' note is not a claim and was not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"

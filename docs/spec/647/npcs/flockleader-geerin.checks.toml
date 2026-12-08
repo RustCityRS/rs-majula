@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b7c177f5f9"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 7: |LP = 1320"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "32c9d94ed3"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e70a559071"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a5f497c3c6"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 12: |immune to poison = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "263506397b"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 13: |attack style = Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "128081d147"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 14: |max hit = 250"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b1fca2beda"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 15: |weakness = Ranged attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d805d45505"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 17: |examine = Graceful, bird-like creature"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6c84d38285"
-result = "ok"
-detail = "wiki Flockleader Geerin revid 532644 (2011-05-14), Infobox Monster line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "60adffefda"
-result = "ok"
-detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), line 9: '|members = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "960062f80c"
-result = "ok"
-detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), line 16: '|always drops = Bones, feathers'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a4ca71b3d9"
-result = "ok"
-detail = "Wiki Flockleader Geerin revid 532644, dated 2011-05-14 (before build 2011-05-23). Infobox line 6: '|level = 149'. Matches the claim. The fact is single-sourced, so it still needs a second dated 2011 source for corroboration, but the cited source says exactly the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "flockleader_geerin-void"
-claim_hash = "c2b075f998"
-result = "ok"
-detail = "Void data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml line 63, inside the [flockleader_geerin] block (lines 50-64): drop_table = \"armadyl_bodyguard\". Void is later code, so it is judged only on whether the code says the claim, and it does. Not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "flockleader_geerin-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc lines 155994-155997: [flockl
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a4ca71b3d9"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 6: |level = 149. Numbers: 149 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b7c177f5f9"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 7: |LP = 1320. Numbers: 1320 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "32c9d94ed3"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e70a559071"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a5f497c3c6"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 12: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "263506397b"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 13: |attack style = Ranged. Line 19 also says she 'uses ranged attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "128081d147"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 14: |max hit = 250. Numbers: 250 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b1fca2beda"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 15: |weakness = Ranged attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d805d45505"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 17: |examine = Graceful, bird-like creature."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6c84d38285"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "60adffefda"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14, before build 2011-05-23), wikitext line 9: |members = Yes. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "960062f80c"
+result = "ok"
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14, before build 2011-05-23), wikitext line 16: |always drops = Bones, feathers. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "6ad630b204"
 result = "ok"
-detail = "Wiki Flockleader Geerin revid 532644 (2011-05-14, date from the task header), full text wiki-532644.txt. All 17 rows match the page in claim order: Armour (lines 27-29): Armadyl chainskirt, Armadyl chestplate, Armadyl helmet, each x1 Very rare. Food (lines 34-36): Egg potato x3, Manta ray x2, Mushroom potato x3, Rarity blank. Runes and Ammunition (lines 41-43): Smoke rune 13-25 Common, Steel dart 95-100 Common, Steel arrow 95-100 Common. Other (lines 48-55): Coins 1,300-1,500 Common, Godsword shard 1/2/3 x1 Rare, Crushed nest x2 Common, Grimy kwuarm x1 Common, Clue scroll (hard) x1 Rare, Clue scroll (elite) x1 Very rare. No note on the page limits any row."
+detail = "wiki Flockleader Geerin, revid 532644 (2011-05-14, before build 2011-05-23). Rows in page order: Armour (lines 27-29): Armadyl chainskirt, Armadyl chestplate, Armadyl helmet, each Quantity=1 Rarity=Very rare. Food (lines 34-36): Egg potato Quantity=3, Manta ray Quantity=2, Mushroom potato Quantity=3, each with empty Rarity. Runes and Ammunition (lines 41-43): Smoke rune 13-25 Common, Steel dart 95-100 Common, Steel arrow 95-100 Common. Other (lines 48-55): Coins 1,300-1,500 Common; Godsword shard 1/2/3 Quantity=1 Rare; Crushed nest Quantity=2 Common; Grimy kwuarm Quantity=1 Common; Clue scroll (hard) Quantity=1 Rare; Clue scroll (elite) Quantity=1 Very rare. Every row, quantity and rarity in the claim matches; numbers checked: 1, 3, 2, 13-25, 95-100, 1,300-1,500, 1, 2 and the shard indices 1-3 all found. The claim's own qualifier about per-place or per-quest notes is not contradicted by the page."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flockleader_geerin-void"
+claim_hash = "c2b075f998"
+result = "ok"
+detail = "void ~/src/void/data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml, [flockleader_geerin] block line 63: drop_table = 'armadyl_bodyguard'. Void is later code, so this checks only that the code says the claim and is not a 2011 date check. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

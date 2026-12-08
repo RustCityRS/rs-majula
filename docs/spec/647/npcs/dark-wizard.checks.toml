@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b9594d191c"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 7: |LP = 120, 150, 240, 250, 250"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "557ee7dfbe"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 11: |aggressive = Yes (except within the stone circle south of Varrock)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a7d6de5336"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4c823c9b34"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e1dcf447d1"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 14: |attack style = Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8d63a21ffa"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 15: |max hit = 20 (approx.), 20, 60, 60, 60 (the stated value only; the computed-formula comparison is outside this source check)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "ba6f6e46f9"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 16: |weakness = Ranged attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c86fecf0c2"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 18: |examine = He works evil magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1c558c1d5e"
-result = "ok"
-detail = "wiki Dark wizard revid 527776 (2011-05-17), line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3ef59dec8f"
-result = "ok"
-detail = "wiki Dark wizard, revid 527776, 2011-05-17 (before build 2011-05-23): infobox line 10 '|members = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e409b07afe"
-result = "ok"
-detail = "wiki Dark wizard, revid 527776, 2011-05-17: infobox line 17 '|always drops = [[Bones]]'. Drops section line 51 (level 7) and line 86 (level 20) also list Bones, Quantity 1, Rarity Always. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "d9e7e97b66"
-result = "ok"
-detail = "wiki Dark wizard, revid 527776, 2011-05-17: Locations section lines 27-34 say 'Dark Wizards' Tower, levels 12 & 23. (members only)' with the combat-level rule (level 22 wizards attack below combat 45); 'Level 6 and 7 Wilderness' with auto-attack regardless of combat level; 'Delrith's domain, outside Varrock's south gate, levels 7 & 20' with the Stone Circle 'Starting area' text. Every part of the claim as stored matches. The stored claim is cut off mid-word ('combat lev'), so only the text present was checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "daf0dc2915"
-result = "ok"
-detail = "Wiki Dark wizard revid 527776 (2011-05-17, before the 2011-05-23 build) line 6 infobox: '|level = 7, 9, 11, 20, 22, 23'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bearded_dark_wizard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -204,5 +99,109 @@ fact = "dark_wizard_8874-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29; full text, line 15): '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:204741 (npc:dark_wizard_8874): op2=Attack. Claim matches both sources. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "daf0dc2915"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 6: |level = 7, 9, 11, 20, 22, 23. Numbers 7, 9, 11, 20, 22, 23 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b9594d191c"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 7: |LP = 120, 150, 240, 250, 250. Numbers 120, 150, 240, 250, 250 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "557ee7dfbe"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 11: |aggressive = Yes (except within the stone circle south of Varrock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a7d6de5336"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4c823c9b34"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 13 of the full text: |immune to poison = No. Not in the shown lines; found by opening the full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e1dcf447d1"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 14 of the full text: |attack style = Magic. Not in the shown lines; found by opening the full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8d63a21ffa"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 15: |max hit = 20 (approx.), 20, 60, 60, 60. Numbers 20, 20, 60, 60, 60 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ba6f6e46f9"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 16: |weakness = Ranged attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c86fecf0c2"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 18: |examine = He works evil magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1c558c1d5e"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3ef59dec8f"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), line 10: '|members = No'. Numbers in claim: none. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e409b07afe"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), line 17: '|always drops = [[Bones]]'. Drop table line 51 (Drops level 7, 100% drop): 'Bones Quantity=1 Rarity=Always'. Numbers in claim: none. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "d9e7e97b66"
+result = "ok"
+detail = "wiki Dark wizard revid 527776 (2011-05-17), Locations section: line 27 'Dark Wizards' Tower, levels 12 & 23. (members only)'; line 28 'one plus double the wizards level ... level 22 ... less than 45'; line 30 'Level 6 and 7 Wilderness'; line 31 'regardless of the player's combat level'; line 33 'Delrith's domain, outside Varrock's south gate, levels 7 & 20'; line 34 'Stone Circle is within the Starting area of Gielinor ... for low combat level players'. Numbers in claim (12, 23, 22, 45, 6, 7, 20, 1, 2 in 'one plus double') all found in the source. Revid date is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

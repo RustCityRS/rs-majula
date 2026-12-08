@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "88effe1cae"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 7: |LP = 50"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6df8a99af8"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 10: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "32128c32f7"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "497940c710"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 12: |immune to poison = No (not in the lines shown; found in full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9e3733ba51"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "4f8401be2f"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 14: |max hit = 20 (approx). Wiki text only; our computed max hit from [proc,npc_melee_maxhit] is not compared here"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "39e1250a59"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump lines 16-18: examine = 'Aww, how cute.' / 'A cute bunny rabbit.' / 'A hungry-looking rabbit.' (separated by <br> in wikitext)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4511a1d72d"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 8: |slaylvl = N/A"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "fe4c59205d"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), dump line 9: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a0c3b06fae"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18, before build 2011-05-23), infobox line 15: '|always drops = Raw rabbit, bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "56b24e7d68"
-result = "ok"
-detail = "wiki Rabbit revid 548919 (2011-05-18), full text '==Locations==' lines 28-33: Miscellania and Etceteria; Tirannwn; Air altar (not within attacking range even with a longbow); Nature altar; Enchanted Valley; Rellekka (these are actually bunnies); Vinesweeper (Only for Hunter and no combat). Line 23 also says rabbits inside the nature altar are attackable with magic or range."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "54917b49d1"
-result = "ok"
-detail = "wiki-rabbit: Rabbit, revid 548919 (2011-05-18, before build 2011-05-23), Infobox Monster line '|level = 2'. Single source, and it is the only source the claim cites, so the check rests on it alone."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "regicide_rabbit-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -148,5 +51,102 @@ fact = "misc_rabbit2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:147348 [misc_rabbit2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "54917b49d1"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 6: |level = 2. Numbers: 2 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "88effe1cae"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 7: |LP = 50. Numbers: 50 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6df8a99af8"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "32128c32f7"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "497940c710"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9e3733ba51"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4f8401be2f"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 14: |max hit = 20 (approx). Numbers: 20 (matches). Formula output not compared, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "39e1250a59"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext lines 16-18: 'Aww, how cute.' / 'A cute bunny rabbit.' / 'A hungry-looking rabbit.' (the claim omits the <br> markup only). No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4511a1d72d"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 8: |slaylvl = N/A."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "fe4c59205d"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18), wikitext line 9: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a0c3b06fae"
+result = "ok"
+detail = "wiki Rabbit revid 548919 (2011-05-18, before build 2011-05-23), wikitext line 15: '|always drops = Raw rabbit, bones'. Claim has no numbers. Full claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "da86d9d112"
+result = "ok"
+detail = "wiki-rabbit, revid 548919, 2011-05-18 (before build 2011-05-23). Full text lines 28-33 match every bullet: Miscellania and Etceteria (28), Tirannwn (29), Air altar, not within attacking range even with a longbow (30), Nature altar (31), Enchanted Valley (32), Rellekka, these are actually bunnies, and Vinesweeper, Only for Hunter and no combat (33). Line 23 also says the nature altar has attackable rabbits. The claim contains no numbers to check."
 checked = "2026-12-07"
 by = "haiku-5.5"

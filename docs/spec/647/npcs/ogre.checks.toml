@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "25a34b872c"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 5: |LP = 600, 700"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8136e30795"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 11: |aggressive = If carrying a mace, no. Otherwise, usually."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3e2e908c08"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "243cd1ef57"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 13: |immune to poison = No (not in the excerpted lines; found in the full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "186ccb95e4"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 9: |attack style = Melee (crush)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "5e0cbe2600"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 15: |max hit = 73 (level 53 and 63), 80 (level 58). Our formula output is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b191d514a2"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 16: |weakness = [[Ranged]], [[stab]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5d5690914d"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), line 14: |attack speed = 4"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "db7fdf88a6"
-result = "ok"
-detail = "wiki Ogre revid 545803 (2011-05-22), lines 18-19: |examine = *Big, ugly, and smelly.<br /> / *A large dim looking humanoid."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "42ca938ef3"
-result = "ok"
-detail = "wiki-ogre, revid 545803, 2011-05-22 (before build 2011-05-23). Raw wikitext line 6: '|slaylvl = 1' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3ce631f9fc"
-result = "ok"
-detail = "wiki-ogre, revid 545803, 2011-05-22 (before build 2011-05-23). Raw wikitext line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8f9cb03cbb"
-result = "ok"
-detail = "wiki-ogre, revid 545803, 2011-05-22 (before build 2011-05-23). Raw wikitext line 17: '|always drops = [[Big bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "6c19df1040"
-result = "ok"
-detail = "wiki-ogre, revid 545803, 2011-05-22 (before build 2011-05-23). Raw wikitext lines 37-43 match the claim text word for word: Gu'Tanoth area bullets (level 53 ogres, level 81 ogre chieftains, level 83 enclave guards, single ogre at ramp, Tree Gnome Village maze island, 6 NPC ogres and 2 level 76 guards south of Castle Wars, Feldip Hills level 53 ogres with Death rune spawn and level 64 Wolves, Toban's Island with Gorad (level 68)). Note: the recorded claim is cut off at '===Ard', so the Ardougne and Other sections (lines 45-53) were not part of the check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2c4e07439a"
-result = "ok"
-detail = "Wiki Ogre revid 545803 (2011-05-22), line 4: '|level = 53, 58, 63'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "ogre2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -177,10 +63,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2c4e07439a"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 4: |level = 53, 58, 63. Numbers 53, 58, 63 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "25a34b872c"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 5: |LP = 600, 700. Numbers 600, 700 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8136e30795"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 11: |aggressive = If carrying a mace, no. Otherwise, usually."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3e2e908c08"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "243cd1ef57"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 13: |immune to poison = No (not in the lines shown; found in full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "186ccb95e4"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 9: |attack style = Melee (crush)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5e0cbe2600"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 15: |max hit = 73 (level 53 and 63), 80 (level 58). Numbers 73, 53, 63, 80, 58 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b191d514a2"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 16: |weakness = [[Ranged]], [[stab]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5d5690914d"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), line 14: |attack speed = 4. Number 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "db7fdf88a6"
+result = "ok"
+detail = "wiki Ogre revid 545803 (2011-05-22), lines 18-19: |examine = *Big, ugly, and smelly.<br /> then *A large dim looking humanoid. The <br /> is the line break between the two options."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "42ca938ef3"
+result = "ok"
+detail = "wiki-ogre, revid 545803 (2011-05-22), line 6: |slaylvl = 1. Numbers in claim: 1 (found as 1). Claim is 'Slayer level ... 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3ce631f9fc"
+result = "ok"
+detail = "wiki-ogre, revid 545803 (2011-05-22), line 10: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8f9cb03cbb"
+result = "ok"
+detail = "wiki-ogre, revid 545803 (2011-05-22), line 17: |always drops = [[Big bones]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "6c19df1040"
+result = "ok"
+detail = "wiki-ogre, revid 545803 (2011-05-22), lines 37-43 (Gu'Tanoth Area): line 38 level 53 ogres, level 81 ogre chieftains, level 83 enclave guards; line 39 Tree Gnome Village maze; line 40 6 NPC ogres and 2 level 76 ogre guards; line 41 level 53 ogres and level 64 Wolves; line 42 Toban's Island; line 43 Gorad (level 68) and several level 53 ogres. Numbers in claim (53, 81, 83, 6, 76, 2, 53, 64, 53, 68, 53) all found in those lines. The claim text in ogre.toml is cut off at '===Ard', so only the Gu'Tanoth Area section is judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "2e17c70193"
 result = "ok"
-detail = "wiki-ogre revid 545803, 2011-05-22 (before build 2011-05-23). Wikitext lines: Big bones L58 Quantity=1 Rarity=Always under ===Bones===; Ogre ribs L59 Quantity=1 Rarity=Common with ref 'only dropped during Rag and Bone Man wish list miniquest'; Curved bone L60 Quantity=1 Rarity=Rare; Long bone L61 Quantity=1 Rarity=Rare; Knife L62 Quantity=1 Rarity=Uncommon; Coins L67 Quantity=6-121 Rarity=Rare under ===Other drops===; Steel nails L68 Quantity=1 Rarity empty; Loop half of a key L69 Quantity=1 Rarity empty; Tooth half of a key L70 Quantity=1 Rarity=Very rare; Clue scroll (medium) L71 Quantity=1 Rarity=Very rare; Starved ancient effigy L72 Quantity=1 Rarity=Rare; under ====Charms====, L81-104 all Quantity=1: Uncommon for Strawberry, Avantoe, Belladonna, Mushroom spore, Cadantine, Cactus, Harralander, Irit, Jangerberry, Limpwurt, Poison ivy, Spirit weed, Tarromin, Toadflax, Wildblood, Whiteberry, Marrentill (L81-97); Rare for Ranarr, Dwarf weed, Lantadyme, Watermelon, Kwuarm (L98-102); Very rare for Torstol, Snapdragon (L103-104). Numbers in claim (1, 6, 121) all found in source; no mismatches."
+detail = "wiki-ogre, revid 545803 (2011-05-22), lines 56-105: Bones (lines 58-62): Big bones x1 Always; Ogre ribs x1 Common with the Rag and Bone Man wish list note (line 59); Curved bone x1 Rare; Long bone x1 Rare; Knife x1 Uncommon. Other drops (lines 67-72): Coins 6-121 Rare; Steel nails x1 and Loop half of a key x1 with empty Rarity; Tooth half of a key x1 Very rare; Clue scroll (medium) x1 Very rare; Starved ancient effigy x1 Rare. Charms table (lines 81-104, 24 rows): 17 Uncommon, 5 Rare (Ranarr, Dwarf weed, Lantadyme, Watermelon, Kwuarm), 2 Very rare (Torstol, Snapdragon), all quantity 1. Numbers in claim: x1 on every row except Coins 6-121 (line 67), which matches; all other numbers are 1 and match."
 checked = "2026-12-07"
 by = "haiku-5.5"

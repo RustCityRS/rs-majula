@@ -1,84 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b644f55cbf"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 7: |LP = 70. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "50fe86c802"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 11: |aggressive = No. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e4611b07f6"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 12: |poisonous = No. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c27b7dbb6c"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 13: |immune to poison = No. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0249029819"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 14: |attack style = Melee. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "97644d7fd1"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 15: |max hit = 20 (approx). The infobox value matches exactly. This checks the wiki value only; the computed max hit in [proc,npc_melee_maxhit] was not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d53eeba9d9"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 17: |examine = Seems to be loitering. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9f74f07225"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 10: |members = No. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "35a941bbd9"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), line 16: |always drops = [[Bones]]. The Drops section line 29 also lists Bones, Quantity=1, Rarity=Always. Source is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ae2ddc5f02"
-result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18), Infobox Monster block, line 6: '|level = 2' (name line 2: '|name = Rusty')."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "falador_doric_area_man3-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -87,10 +7,91 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ae2ddc5f02"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 6: |level = 2. Numbers in claim: 2 (source 2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b644f55cbf"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 7: |LP = 70. Numbers in claim: 70 (source 70)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "50fe86c802"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e4611b07f6"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c27b7dbb6c"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 13: |immune to poison = No. Shown lines did not include it; found in full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0249029819"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "97644d7fd1"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 15: |max hit = 20 (approx). Numbers in claim: 20 (source 20). Not compared against the code's computed max hit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d53eeba9d9"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 17: |examine = Seems to be loitering."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9f74f07225"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 10: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "35a941bbd9"
+result = "ok"
+detail = "wiki Rusty revid 551685 (2011-05-18), wikitext line 16: |always drops = [[Bones]]. Drops table line 29 also lists Bones, Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-falador_doric_area_man3"
 claim_hash = "cac46ad4d1"
 result = "ok"
-detail = "wiki Rusty revid 551685 (2011-05-18, before build 2011-05-23), full text read. Every row matches the claim: Drops '100%' Bones Quantity=1 Rarity=Always (line 29); 'Weapons and Armour' Bronze arrow 7, Bronze bolts 2-12, Bronze med helm 1, Iron dagger 1 (lines 34-37); 'Runes and Talismans' Chaos rune 2, 4, Earth rune 4, Earth talisman 1, Fire rune 6, Mind rune 9 (lines 42-46); 'Herbs' eleven Grimy herbs, each Quantity=1 (lines 51-61); 'Other' Nothing 0 (line 66), Coins 3, 5, 15 (line 67), Cabbage 1 (line 68), Copper ore 1 (line 69), Fishing bait with blank Quantity (line 70), Clue scroll (easy) 1 (line 71). All Rarity fields are empty, matching 'no rarity given'. Numbers checked: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 2-12, 2 and 4 (chaos), all present as stated."
+detail = "wiki Rusty revid 551685 (2011-05-18, before build 2011-05-23), full text lines 27-72. All 27 rows match the claim, in page order, under the same five headers: 100% (line 29, Bones x1, Always); Weapons and Armour (lines 34-37: Bronze arrow x7, Bronze bolts x2-12, Bronze med helm x1, Iron dagger x1); Runes and Talismans (lines 42-46: Chaos rune x2, 4, Earth rune x4, Earth talisman x1, Fire rune x6, Mind rune x9); Herbs (lines 51-61: 11 Grimy herbs, each x1, rarity blank); Other (lines 66-71: Nothing x0, Coins x3, 5, 15, Cabbage x1, Copper ore x1, Fishing bait with blank quantity, Clue scroll (easy) x1). Numbers in claim checked against source: 1, 7, 2, 12, 1, 1, 2, 4, 4, 1, 6, 9, 1 (x11 herbs), 0, 3, 5, 15, 1, 1, 1; all found. Fishing bait quantity is blank in the source, matching the claim's 'x' with no number."
 checked = "2026-12-07"
 by = "haiku-5.5"

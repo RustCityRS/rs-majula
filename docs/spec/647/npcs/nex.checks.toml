@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8a75783a18"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 6: |LP = 30,000."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0e3f3ebea6"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 9: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a970146d33"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 15: |poisonous = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e5f6c71033"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 10: |immune to poison = Yes. Generator note (not a source fact): npc cache has no poison-immunity param and poison scripts do not check one; an engine gap, not judged here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c4a37a6720"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 16: |attack style = [[Magic]], [[Melee]], [[Ranged]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dcabf0728e"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 11: |max hit = 369 (melee), 800+ (magic). Matches the claim verbatim. The engine's computed max hit (npc_melee_maxhit) is not checked by this source check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c1f05cc52e"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 12: |weakness = Ranged, Stab."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "fc3df369bf"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 17: |attack speed = varies}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "95195f53ba"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 14: |examine = Even the gods fear it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ad04fb4d61"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 7: '|slaylvl = Not assigned'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1a3d83d97c"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 8: '|members = Yes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6fb905c2b7"
-result = "ok"
-detail = "wiki Nex revid 545084 (2011-05-22), line 13: '|always drops = [[Big bones]]'. Drops section line 158: 'Big bones, Quantity=1, Rarity=Always'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "36410982d9"
-result = "ok"
-detail = "Wiki Nex revid 545084 (2011-05-22, before build 2011-05-23) line 5: '|level = 1001'. Line 19 also states 'a combat level of 1001'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "nex-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -135,10 +31,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "36410982d9"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 5: '|level = 1001'. Numbers: 1001 in claim, 1001 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8a75783a18"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 6: '|LP = 30,000'. Numbers: 30,000 in claim, 30,000 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0e3f3ebea6"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 9: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a970146d33"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 15: '|poisonous = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e5f6c71033"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 10: '|immune to poison = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c4a37a6720"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 16: '|attack style = [[Magic]], [[Melee]], [[Ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dcabf0728e"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 11: '|max hit = 369 (melee), 800+ (magic)'. Numbers: 369 and 800 in claim, 369 and 800 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c1f05cc52e"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 12: '|weakness = Ranged, Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fc3df369bf"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 17: '|attack speed = varies}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "95195f53ba"
+result = "ok"
+detail = "wiki Nex revid 545084 (2011-05-22, before build 2011-05-23), line 14: '|examine = Even the gods fear it.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ad04fb4d61"
+result = "ok"
+detail = "wiki Nex revid 545084, 2011-05-22 (before build 2011-05-23). Infobox line 7: '|slaylvl = Not assigned'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1a3d83d97c"
+result = "ok"
+detail = "wiki Nex revid 545084, 2011-05-22 (before build 2011-05-23). Infobox line 8: '|members = Yes'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6fb905c2b7"
+result = "ok"
+detail = "wiki Nex revid 545084, 2011-05-22 (before build 2011-05-23). Infobox line 13: '|always drops = [[Big bones]]'. Drops section line 158: '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}' under '100% drop'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "203d3670f9"
 result = "ok"
-detail = "wiki-nex revid 545084 (2011-05-22, before build 2011-05-23). Opened the full wikitext. Drops section (lines 152-228) matches every row: 100% drop line 158 (Big bones, 1, Always); Armour lines 166-182 (Green d'hide body 400 noted, Rune kiteshield 1-2, Dragon med helm, Torva x3, Pernix x3, Virtus x3, Ancient ceremonial x5, all 1 Rare except kiteshield and green d'hide); Weapons lines 187-192 (Onyx bolts (e) 375 Common, Rune javelin 50 Uncommon, Rune sword, Rune 2h sword, Rune battleaxe, Zaryte bow all 1 Rare); Herbs lines 197-201 (Grimy avantoe 75 noted, dropped with dwarf weed, Uncommon; Grimy dwarf weed 75 noted, dropped with avantoe, Uncommon; Grimy torstol 40 Uncommon; Magic seed 5 Uncommon; Torstol seed 12 Uncommon); Gems lines 206-211 (Uncut sapphire, emerald, ruby, diamond, Dragonstone 1 Rare; Onyx 1 Very rare); Other lines 216-227 (Coins 19,940-20,000 Common; Saradomin brew (4) 30 dropped with super restores Common; Super restore (4) 10 dropped with saradomin brews Common; Pure essence 4800 noted; Magic logs 375 noted; Coal 2400 noted; Runite ore 80 noted; Green dragonhide 400 noted, all Common; Blood rune 500 Uncommon; Raw shark 500 noted Uncommon; Starved ancient effigy 1 Rare; Rare drop table Varies Rare). Numbers checked, all present in source: 1, 1-2, 400, 1, 375, 50, 1, 1, 1, 75, 75, 40, 5, 12, 1, 1, 1, 1, 1, 1, 19,940, 20,000, 30, 10, 4800, 375, 2400, 80, 400, 500, 500, 1, 4 (in item names), 375. The claim's 'Varies' for Rare drop table matches the source 'Varies'. The IMPL GAP note in the claim is not a drop claim and was not judged."
+detail = "wiki Nex revid 545084, 2011-05-22 (before build 2011-05-23). All 47 rows match the Drops section, lines 158-227, in page order, with section, quantity, rarity and notes. Sections: 100% drop line 158; Armour lines 166-182 (17 rows); Weapons lines 187-192; Herbs and seeds lines 197-201; Gems lines 206-211; Other lines 216-227. Numbers checked against source: 1, 400, 1-2, 375, 50, 75, 40, 5, 12, 19,940-20,000, 30, 10, 4800, 2400, 80, 500, and the (4) suffixes on the Saradomin brew and Super restore names. All present with the same values; the Quantity values are as written in the source (e.g. line 166 '400 (noted)', line 216 '19,940-20,000'). The Charms row is a template and was not expected to be listed."
 checked = "2026-12-07"
 by = "haiku-5.5"

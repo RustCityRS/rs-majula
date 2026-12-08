@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4207edd8a3"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 6: |LP = 1500"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c9796a2790"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 15: |aggressive = Yes with black armour"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4e708e4e7f"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 16: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "391c094f40"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 17: |immune to poison = No. Line 68 prose also says the wraith is not immune to poison."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "306b545252"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 10: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8d56b04aee"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 12: |max hit = 220; line 26 prose: 'up to approximately 220'. The generator's note says our max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b4b61e559a"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 13: |weakness = [[Magic]], [[salve amulet]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "137386bd6b"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 11: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "480ed3223b"
-result = "ok"
-detail = "wiki Tormented wraith revid 558728 (2011-04-30), line 19: |examine = The wraith of a long-dead prisoner."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ff45c36f79"
-result = "ok"
-detail = "wiki Tormented wraith, revid 558728 (2011-04-30), line 7: '|slaylvl = 1'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "089a059f70"
-result = "ok"
-detail = "wiki Tormented wraith, revid 558728 (2011-04-30), line 14: '|members = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "32388c41fa"
-result = "ok"
-detail = "wiki Tormented wraith, revid 558728 (2011-04-30), line 18: '|always drops = Nothing'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "bb031f783a"
-result = "ok"
-detail = "Wiki Tormented wraith revid 558728 (2011-04-30), Infobox Monster line 5: '|level = 129'. Cache [sum2_ghost_wraith_prisoner] line 191803 'vislevel=129' agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "sum2_ghost_wraith_prisoner-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -113,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bb031f783a"
+result = "ok"
+detail = "Numbers in claim: 129. Source wiki Tormented wraith revid 558728, 2011-04-30 (before build 2011-05-23), full text line 5: '|level = 129'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4207edd8a3"
+result = "ok"
+detail = "Numbers in claim: 1500. Source revid 558728, 2011-04-30 (before build 2011-05-23), full text line 6: '|LP = 1500'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c9796a2790"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 15: '|aggressive = Yes with black armour'. Matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4e708e4e7f"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 16: '|poisonous = No'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "391c094f40"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 17 of full text: '|immune to poison = No'. Line 17 was not among the shown best-match lines but is in the full text. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "306b545252"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 10: '|attack style = Melee'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8d56b04aee"
+result = "ok"
+detail = "Numbers in claim: 220. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 12: '|max hit = 220'. Matches. Line 26 also says 'up to approximately 220'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b4b61e559a"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 13: '|weakness = [[Magic]], [[salve amulet]]'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "137386bd6b"
+result = "ok"
+detail = "Numbers in claim: 6. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 11: '|attack speed = 6'. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "480ed3223b"
+result = "ok"
+detail = "No numbers in claim. Source revid 558728, 2011-04-30 (before build 2011-05-23), line 19: '|examine = The wraith of a long-dead prisoner.'. Matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ff45c36f79"
+result = "ok"
+detail = "wiki Tormented wraith revid 558728 (2011-04-30), wikitext line 7: '|slaylvl = 1'. Number in claim: 1, matches. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "089a059f70"
+result = "ok"
+detail = "wiki Tormented wraith revid 558728 (2011-04-30), wikitext line 14: '|members = Yes'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "32388c41fa"
+result = "ok"
+detail = "wiki Tormented wraith revid 558728 (2011-04-30), wikitext line 18: '|always drops = Nothing'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e10e3161d8"
 result = "ok"
-detail = "wiki-tormented-wraith revid 558728 (2011-04-30), Drops section lines 81-133: Armour lines 83-88 (Black platebody 1 Uncommon; Black kiteshield 1 Common; Black platelegs 1 Common; Black chainbody 1 Common; Black full helm 1 Common; Black med helm 1 Common); Weapons lines 93-94 (Black longsword 1 Common; Mithril dart (p) 23 Uncommon); Runes lines 99-101 (Death rune 10 Uncommon; Blood rune 7 Uncommon; Chaos rune 15 Uncommon); Herbs lines 110-120 (Grimy guam, marrentill, tarromin, harralander 1-2 Uncommon; Grimy ranarr 1-2 Rare; Grimy irit, avantoe, kwuarm, cadantine, dwarf weed 1-2 no rarity; Grimy lantadyme 1-2 with Raritynotes = Rare); Other lines 125-133 (Coins 75-993 Uncommon; Iron ore 50 (noted) Uncommon; Adamant bar 3 Uncommon; Oak plank 80 (noted) Uncommon; Prayer potion (3) 2 Uncommon; Big bones 5 Uncommon; Spirit shield 1 Rare; Holy elixir 1 Very rare; Starved ancient effigy 1 Very rare). Charms template not expanded, as the claim states. Numbers checked: 1, 2, 3, 5, 7, 10, 15, 23, 50, 75, 80, 993, 1-2 ranges, and the (3) in Prayer potion (3); all found in the source."
+detail = "wiki Tormented wraith revid 558728 (2011-04-30), Drops section wikitext lines 80-134. All 34 rows match the claim in page order with the same quantities and rarities: Armour lines 83-88 (platebody 1 Uncommon; kiteshield, platelegs, chainbody, full helm, med helm 1 Common); Weapons lines 93-94 (longsword 1 Common; mithril dart (p) 23 Uncommon); Runes lines 99-101 (death 10, blood 7, chaos 15, all Uncommon); Herbs lines 110-120 (guam, marrentill, tarromin, harralander 1-2 Uncommon; ranarr 1-2 Rare; irit, avantoe, kwuarm, cadantine, dwarf weed 1-2 no rarity; lantadyme 1-2 no rarity with Raritynotes = Rare); Other lines 125-133 (coins 75-993 Uncommon; iron ore 50 noted Uncommon; adamant bar 3 Uncommon; oak plank 80 noted Uncommon; prayer potion (3) 2 Uncommon; big bones 5 Uncommon; spirit shield 1 Rare; holy elixir 1 Very rare; starved ancient effigy 1 Very rare). Charms line 105 is a template and is excluded, as the claim says. Numbers in claim (1, 23, 10, 7, 15, 1-2, 75-993, 50, 3, 80, 2, 5) all match the source. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

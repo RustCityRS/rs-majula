@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "240db5cce0"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 7: '|LP = 1200'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "db25666ca4"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 11: '|aggressive = Yes'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9dfc541647"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 12: '|poisonous = No'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "045fe79f3a"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 13: '|immune to poison = No'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "22ab5ad176"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 14: '|attack style = Melee'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0346a97c16"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 16: '|max hit = 233'; line 20 prose: 'maximum hit of 233'. Revid predates build 2011-05-23. Our computed max hit is not checked here (see generator note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6476c691eb"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 17: '|weakness = Poison'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "3a0b6b819d"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 15: '|attack speed = 5'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "53b275bc6a"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30), line 19: '|examine = A nasty looking troll.}}'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9da3130949"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "86b5dcdf64"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e00960b3b2"
-result = "ok"
-detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 18 '|always drops = [[Big bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "65e374f991"
-result = "ok"
-detail = "wiki-kraka, revid 539921, dated 2011-04-30 (before build 2011-05-23). Line 6 of the infobox reads '|level = 91', which matches the claim. Only one source; the fact stays 'single' until a second dated 2011 source is found."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "death_troll_guard2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -112,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "65e374f991"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 6 '|level = 91'; line 20 'Kraka is a level 91 troll'. Numbers: 91 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "240db5cce0"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 7 '|LP = 1200'. Numbers: 1200 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "db25666ca4"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9dfc541647"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "045fe79f3a"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 13 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "22ab5ad176"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 14 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0346a97c16"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 16 '|max hit = 233'; line 20 'He has a maximum hit of 233'. Numbers: 233 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6476c691eb"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 17 '|weakness = Poison'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "3a0b6b819d"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 15 '|attack speed = 5'. Numbers: 5 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "53b275bc6a"
+result = "ok"
+detail = "wiki Kraka revid 539921 (2011-04-30, before build 2011-05-23): line 19 '|examine = A nasty looking troll.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9da3130949"
+result = "ok"
+detail = "wiki Kraka revid 539921, 2011-04-30 (before build 2011-05-23). Line 8: |slaylvl = 1. Numbers: 1 (claim) = 1 (source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "86b5dcdf64"
+result = "ok"
+detail = "wiki Kraka revid 539921, 2011-04-30 (before build 2011-05-23). Line 10: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e00960b3b2"
+result = "ok"
+detail = "wiki Kraka revid 539921, 2011-04-30 (before build 2011-05-23). Line 18: |always drops = [[Big bones]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-death_troll_guard2"
 claim_hash = "5fa0ccf849"
 result = "ok"
-detail = "wiki-kraka revid 539921, dated 2011-04-30 (before build 2011-05-23, so not source-late). Full wikitext (wiki-539921.txt) matches all 21 rows in page order with no extra rows: 100% drop Big bones Always (line 25). Armour/Weapons lines 34-42: Adamant hatchet Uncommon; Black warhammer Uncommon; Dragon spear Very rare; Granite shield Uncommon; Rune spear Uncommon; Rune warhammer Uncommon; Shield left half Very rare; Steel platebody Uncommon; Steel warhammer Uncommon. Gems lines 47-50: Uncut sapphire, emerald, ruby, diamond all Uncommon. Other lines 55-61: Coins ?? Common; Law rune ?? Uncommon; Earth rune ?? Uncommon; Coal ?? Uncommon; Strawberry seed 1 Uncommon; Nature talisman 1 Uncommon; Starved ancient effigy 1 Very rare. Numbers: every row with a fixed quantity is x1 in the source, matching the claim; the ?? rows match x??. Line numbers are from the saved text file, not the revision."
+detail = "wiki Kraka revid 539921, 2011-04-30 (before build 2011-05-23). Full text lines 23-62 match every row in claim order: '100% drop' line 25 Big bones x1 Always; 'Armour/Weapons' lines 34-42 (Adamant hatchet, Black warhammer, Dragon spear Very rare, Granite shield, Rune spear, Rune warhammer, Shield left half Very rare, Steel platebody, Steel warhammer), all x1 with rarity as claimed; 'Gems' lines 47-50 (Uncut sapphire, emerald, ruby, diamond) x1 Uncommon; 'Other' lines 55-61 (Coins x?? Common, Law rune x?? Uncommon, Earth rune x?? Uncommon, Coal x?? Uncommon, Strawberry seed x1 Uncommon, Nature talisman x1 Uncommon, Starved ancient effigy x1 Very rare). Charms section is the unexpanded {{Charm:Kraka}} template, not listed in claim. Numbers: x1 quantities = Quantity=1 on every row; x?? = Quantity=??."
 checked = "2026-12-07"
 by = "haiku-5.5"

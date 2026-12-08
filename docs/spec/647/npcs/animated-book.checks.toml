@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ffde5ae918"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 7: '|LP = Varies'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6b139fa0af"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 10: '|aggressive = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f4fa82a1a2"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 11: '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "1070a48fd8"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 12: '|attack style = Magic'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dd7efe1fad"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 14: '|max hit = Level 96; 200-275, Level 111; 350-400'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "17075c882b"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 15: '|weakness = [[Stab]]'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "43d4e94ebc"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 13: '|attack speed = 6'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2f49ee60d4"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 17: '|examine = The book appears to be alive.}}'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "10b196357b"
-result = "ok"
-detail = "wiki Animated book revid 518989, 2011-05-18, line 8: '|slaylvl = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "29791484e6"
-result = "ok"
-detail = "wiki Animated book, revid 518989 (2011-05-18, before build 2011-05-23): infobox line 9 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5d1125de5c"
-result = "ok"
-detail = "wiki Animated book, revid 518989 (2011-05-18, before build 2011-05-23): infobox line 16 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9cb288358d"
-result = "ok"
-detail = "wiki-animated-book, revid 518989, dated 2011-05-18 (before build 2011-05-23). Infobox line 6: '|level = 3, 7, 14, 26, 40, 50, 63, 77, 96, 111', matching the claim exactly. Single source; the spec's 'needs' field asks for a second dated 2011 source (recording or cache) for this value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_animated_book_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -172,5 +75,101 @@ fact = "rand_animated_book_10-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:236655 ([rand_animated_book_10]): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9cb288358d"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 6: |level = 3, 7, 14, 26, 40, 50, 63, 77, 96, 111. Numbers checked: 3, 7, 14, 26, 40, 50, 63, 77, 96, 111, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ffde5ae918"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 7: |LP = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6b139fa0af"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 10: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f4fa82a1a2"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 11: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "1070a48fd8"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 12: |attack style = Magic. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dd7efe1fad"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 14: |max hit = Level 96; 200-275, Level 111; 350-400. Numbers checked: 96, 200, 275, 111, 350, 400, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "17075c882b"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 15: |weakness = [[Stab]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "43d4e94ebc"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 13: |attack speed = 6. Numbers checked: 6, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2f49ee60d4"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 17: |examine = The book appears to be alive. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "10b196357b"
+result = "ok"
+detail = "wiki Animated book revid 518989, 2011-05-18 (before build 2011-05-23), line 8: |slaylvl = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "29791484e6"
+result = "ok"
+detail = "wiki Animated book, revid 518989 (2011-05-18), Infobox line 9: '|members = Yes'. Claim has no numbers beyond the build-date context. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5d1125de5c"
+result = "ok"
+detail = "wiki Animated book, revid 518989 (2011-05-18), Infobox line 16: '|always drops = Nothing'. Claim has no numbers. Source date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

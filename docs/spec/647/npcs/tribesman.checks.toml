@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "672265cbc8"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 5: |LP = 390"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0def7e70d9"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 8: |aggressive = Yes (Until level 65)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "55337f2cd1"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 9: |poisonous = Yes (starts at 68 damage)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "87fc33559a"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 10: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8648f204d1"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 11: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2bca8ad20b"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 12: |max hit = 40 (approx). Wiki-level only; our computed max hit (npc_melee_maxhit) is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9c7a4fc468"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 13: |weakness = Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "1d3bd2d416"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 16: |attack speed = ---"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "368748a29b"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 15: |examine = A primitive warrior.<br>A vicious warrior. The claim drops the <br> separator; the two sentences are the same."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "21e429dcc6"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), line 6: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "ae381cec8b"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), line 7: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "07857e2cf7"
-result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18), line 14: |always drops = [[Bones]]; line 25: DropsLine Name=Bones Quantity=1 Rarity=Always"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d9d0c6c62d"
-result = "ok"
-detail = "Wiki Tribesman, revid 559098 (2011-05-18, before build 2011-05-23), raw line 4: '|level = 32' in Infobox Monster. Cache all.npc [tribesman] line 7008 vislevel=32 agrees but was not the cited source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tribesman-void"
-claim_hash = "390a12b7d2"
-result = "ok"
-detail = "Void ~/src/void/data/area/karamja/karamja.npcs.toml, block [tribesman] (line 251): line 258 max_hit_melee = 40 and line 263 drop_table = 'tribesman'. Void is later code, judged only on whether it states the claim; not marked source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tribesman-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +14,123 @@ detail = "cache npc:tbwcu_tribesman (content/647/scripts/_unpack/all.npc:72195-7
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d9d0c6c62d"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 4: |level = 32. Claim number 32 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "672265cbc8"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 5: |LP = 390. Claim number 390 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0def7e70d9"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 8: |aggressive = Yes (Until level 65). Claim numbers 65 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "55337f2cd1"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 9: |poisonous = Yes (starts at 68 damage); body line 20 repeats 68 poison damage per hit. Claim number 68 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "87fc33559a"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 10: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8648f204d1"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 11: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2bca8ad20b"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 12: |max hit = 40 (approx). Claim number 40 matches. Body line 20 also says attacks hit up to 40. Our max hit is computed in [proc,npc_melee_maxhit] and was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9c7a4fc468"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 13: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "1d3bd2d416"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), infobox line 16: |attack speed = ---."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "21e429dcc6"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), line 6: |slaylvl = No. Matches the claim 'No'. Date is before the build date 2011-05-23. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ae381cec8b"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), line 7: |members = Yes. Matches the claim 'Yes'. Date is before the build date 2011-05-23. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "07857e2cf7"
+result = "ok"
+detail = "wiki Tribesman revid 559098 (2011-05-18), line 14: |always drops = [[Bones]]; line 25: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} under '===Always drops==='. Matches the claim 'Bones'. Date is before the build date 2011-05-23. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-tribesman"
 claim_hash = "b0a2ee2769"
 result = "ok"
-detail = "wiki Tribesman revid 559098 (2011-05-18, before build). Drops sections (lines 23-81) match the claim row for row, in page order: Always drops Bones x1 Always; Potions Antipoison (3) x1 no rarity, Super antipoison (2) and (3) x1 Rare; Weapons and ammunition all as claimed (Mithril javelin x10, Steel javelin x10, Bronze bolts (p) x4, Steel arrow (p) x5, no rarity); Herbs Grimy ranarr x1 Very rare, Snape grass and other grimy herbs x1 no rarity, Grimy Snake weed and Grimy Rogue's purse x1 no rarity; Other Cleaning cloth x1 Common, Trading sticks 15-62 Common, Limpwurt root x1 Rare, Nature rune x3, Clue scroll (medium) x1 Rare, Tooth and Loop half of a key x1 Very rare, uncut gems, gold ore, pot of flour, tin ore x1 no rarity."
+detail = "wiki Tribesman revid 559098 (2011-05-18), Drops section lines 25-80. All 40 rows in the claim match a DropsLine with the same name, quantity, rarity and section: Always drops line 25 (Bones 1 Always); Potions lines 30-32 (Antipoison (3) 1 blank; Super antipoison (2) 1 Rare; Super antipoison (3) 1 Rare); Weapons lines 37-45 (Iron dagger (p) 1; Bronze bolts (p) 4; Steel arrow (p) 5; Mithril javelin 10; Bronze spear 1; Iron spear 1; Steel spear 1; Mithril spear 1; Steel javelin 10); Herbs lines 50-63 (Snape grass 1; Grimy guam, marrentill, tarromin, harralander 1 each; Grimy ranarr 1 Very rare; Grimy irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed, Snake weed, Rogue's purse 1 each, blank rarity); Other lines 68-80 (Cleaning cloth 1 Common; Trading sticks 15-62 Common; Uncut sapphire, emerald, ruby 1; Gold ore 1; Pot of flour 1; Tin ore 1; Limpwurt root 1 Rare; Nature rune 3; Clue scroll (medium) 1 Rare; Tooth half of a key 1 Very rare; Loop half of a key 1 Very rare). Numbers in claim: quantities 1, 4, 5, 10, 3, 15-62, 2 and 3 (in 'Super antipoison (2)' and '(3)' names), and 62 (range upper bound) all appear in the source as listed. Date is before the build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tribesman-void"
+claim_hash = "390a12b7d2"
+result = "ok"
+detail = "void ~/src/void/data/area/karamja/karamja.npcs.toml, [tribesman] block (lines 251-264): line 258 max_hit_melee = 40; line 263 drop_table = \"tribesman\". Matches the claim max_hit_melee=40 and drop_table=tribesman. Void is later code, cited on purpose; judged on content only. Numbers in claim: 40 (found at line 258). The line 105 max_hit_melee = 50 belongs to [jungle_spider_karamja], not tribesman, and was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "44e0a575e4"
+result = "ok"
+detail = "wiki Tribesman revid 559098, 2011-05-18 (before build date 2011-05-23). Infobox line 15: '|examine = A primitive warrior.<br>A vicious warrior.' The <br> is a line break, so the text reads 'A primitive warrior. A vicious warrior.' Second matching line shown: '|examine = A primitive warrior. A vicious warrior.' No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

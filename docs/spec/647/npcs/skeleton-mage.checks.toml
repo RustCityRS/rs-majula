@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d46430723a"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 7: |LP = 810 / 170"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c5c53fc166"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 16: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "716df3b9a2"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 17: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5e65f33232"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 11 (full text, not in the shown lines): |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "4044d5ee82"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 12: |attack style = Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "93b59d6151"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 14: |max hit = 100 / 30 (approx). Source value only; not compared to the code's npc_melee_maxhit output."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5f09f86de3"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 13: |weakness = Salve amulet (unenchanted) linked as Salve amulet, (e), Crush, i.e. Salve amulet (e), Crush"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "35660470a2"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 20: examine text matches once the bold and br markup is stripped (Piscatoris Fishing Colony / Waterfall Dungeon / Rimmington entries)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ff4ccfe3de"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 9: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f633da17a8"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 15: '|members = Yes'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6b07471795"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 18: '|always drops = [[Ashes]] / [[Bones]]'. Revid is before build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "6e191be720"
-result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18), lines 30-32: '*[[Piscatoris Fishing Colony]] (level 83)', '*[[Waterfall Dungeon]] (level 16)', '*[[Rimmington]] (Unattackable, occasionally called up by Malignius Mortifier)'. Revid is before build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d1e3b57ca2"
-result = "ok"
-detail = "wiki Skeleton mage, revid 553676, dated 2011-05-18 (before build 2011-05-23). Raw line 6: '|level = 83 / 16' matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "skeletonmage-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -120,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d1e3b57ca2"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 6: |level = 83 / 16. Numbers 83 and 16 match. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d46430723a"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 7: |LP = 810 / 170. Numbers 810 and 170 match. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c5c53fc166"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 16: |aggressive = No. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "716df3b9a2"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 17: |poisonous = No. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5e65f33232"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 11: |immune to poison = No. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4044d5ee82"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 12: |attack style = Magic. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "93b59d6151"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 14: |max hit = 100 / 30 (approx). Numbers 100 and 30 match. Revid is before build date 2011-05-23. Max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5f09f86de3"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 13: |weakness = [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]], Crush, which renders as Salve amulet (e), Crush. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ff4ccfe3de"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), line 9: |slaylvl = 1. Number 1 matches. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f633da17a8"
+result = "ok"
+detail = "wiki Skeleton mage, revid 553676 (2011-05-18), line 15: '|members = Yes'. Claim has no numbers other than the 2011 date context. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6b07471795"
+result = "ok"
+detail = "wiki Skeleton mage, revid 553676 (2011-05-18), line 18: '|always drops = [[Ashes]] / [[Bones]]'. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "6e191be720"
+result = "ok"
+detail = "wiki Skeleton mage, revid 553676 (2011-05-18), lines 30-32: 'Piscatoris Fishing Colony (level 83)', 'Waterfall Dungeon (level 16)', 'Rimmington (Unattackable, occasionally called up by Malignius Mortifier)'. Numbers 83 and 16 both match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "6035561783"
 result = "ok"
-detail = "wiki Skeleton mage revid 553676 (2011-05-18, before build 2011-05-23), wikitext lines 34-84. All 27 rows match. 100%: Ashes (Namenotes 'Piscatoris only', qty 1, Always, line 37) and Bones (Namenotes 'Waterfall dungeon only', qty 1, Always, line 38). Weapons and armour: Battlestaff qty 1 and Pink skirt qty 1, no rarity (lines 43-44). Runes: Mind rune 7-9, Chaos rune 2-4, Nature rune 1-3, Law rune 2-3, no rarity (lines 49-52). Gems: Uncut sapphire, opal, ruby, emerald, each qty 1, no rarity (lines 57-60). Herbs (lines 65-75): Grimy guam and marrentill qty 1 Uncommon; Grimy harralander, tarromin, irit qty 1 Rare; Grimy avantoe, kwuarm, cadantine, lantadyme, ranarr, dwarf weed qty 1 Very rare. Other (lines 80-83): Coins 29-50 Common; Pot of flour '1 (noted)' Uncommon; Iron bar 1-2 Uncommon; Big bones 2-4, no rarity. Numbers checked: 100% (line 36); qty 1 for Ashes, Bones, Battlestaff, Pink skirt, the four gems and the eleven herbs; 7-9, 2-4, 1-3, 2-3; 29-50; '1 (noted)'; 1-2; 2-4. All match the claim."
+detail = "wiki Skeleton mage, revid 553676 (2011-05-18), Drops section lines 35-83, all 27 rows in the same order as the claim: Ashes (Piscatoris only, x1, Always, line 37, under 100%); Bones (Waterfall dungeon only, x1, Always, line 38, under 100%); Battlestaff x1 and Pink skirt x1 (lines 43-44, no rarity, Weapons and armour); Mind rune 7-9, Chaos rune 2-4, Nature rune 1-3, Law rune 2-3 (lines 49-52, no rarity, Runes); Uncut sapphire, opal, ruby, emerald x1 (lines 57-60, no rarity, Gems); Grimy guam and marrentill x1 Uncommon (lines 65-66), harralander, tarromin, irit x1 Rare (lines 67-69), avantoe, kwuarm, cadantine, lantadyme, ranarr, dwarf weed x1 Very rare (lines 70-75, Herbs); Coins 29-50 Common (line 80), Pot of flour x1 (noted) Uncommon (line 81), Iron bar 1-2 Uncommon (line 82), Big bones 2-4 no rarity (line 83, Other). All numbers in the claim (1, 7-9, 2-4, 1-3, 2-3, 29-50, 1-2, 2-4) match the source. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "17ec0eb558"
+result = "ok"
+detail = "wiki Skeleton mage revid 553676 (2011-05-18), infobox line 20: '|examine = ... Piscatoris Fishing Colony: Doesn't seem to want to go away. Waterfall Dungeon: An undead worker of dark magic. Rimmington: Dead, but still powerful.' Every phrase matches the claim; the wiki markup is only bold, links and <br /> around the same text. Claim contains no numbers; source line 30 'level 83' is not part of this claim. Revid predates build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

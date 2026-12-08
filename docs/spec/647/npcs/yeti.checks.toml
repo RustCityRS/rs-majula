@@ -7,102 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ac95d51693"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 7 '|LP = 1200'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "baf2bf6b89"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 10 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1564c759f0"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 11 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "0fbd0edd34"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 12 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "09b6b50b9b"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 13 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "6f769729e6"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 14 '|max hit = 89 <includeonly>Confirmed by Monster Examine - do not change</includeonly>'. The value and the note both match the claim. The includeonly wrapper means the note is only rendered when the page is transcluded."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b89c0e1b26"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 15 '|weakness = Slash, Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "633b61d886"
-result = "ok"
-detail = "wiki-yeti: revid 562370, 2011-05-21 (before build 2011-05-23), wikitext line 17 '|examine = Aww, aren't the littlest ones cute?}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "88348f64f5"
-result = "ok"
-detail = "wiki Yeti revid 562370 (2011-05-21, before build 2011-05-23), line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "07e952ef9d"
-result = "ok"
-detail = "wiki Yeti revid 562370 (2011-05-21), line 9: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "779f0c7743"
-result = "ok"
-detail = "wiki Yeti revid 562370 (2011-05-21), line 16: |always drops = Big bones; line 29: DropsLine Big bones x1 Always"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9e2a4613aa"
-result = "ok"
-detail = "Wiki Yeti revid 562370 (2011-05-21, before build 2011-05-23): Infobox Monster line 6 \"|level = 93\"."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "glomem_yeti_small_nvp-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -119,10 +23,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9e2a4613aa"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 6: |level = 93. Claim number 93 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ac95d51693"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 7: |LP = 1200. Claim number 1200 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "baf2bf6b89"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1564c759f0"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0fbd0edd34"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "09b6b50b9b"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "6f769729e6"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 14: |max hit = 89 <includeonly>Confirmed by Monster Examine - do not change</includeonly>. Number 89 matches; the note text is wrapped in includeonly in the source. Our max hit is computed in [proc,npc_melee_maxhit], so it is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b89c0e1b26"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 15: |weakness = Slash, Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "633b61d886"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 17: |examine = Aww, aren't the littlest ones cute?}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "88348f64f5"
+result = "ok"
+detail = "wiki Yeti revid 562370 (2011-05-21), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "07e952ef9d"
+result = "ok"
+detail = "wiki Yeti, revid 562370 (2011-05-21, before build 2011-05-23): line 9 '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "779f0c7743"
+result = "ok"
+detail = "wiki Yeti, revid 562370 (2011-05-21, before build 2011-05-23): line 16 '|always drops = [[Big bones]]' and line 29 '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e4b3d84955"
 result = "ok"
-detail = "Source wiki-yeti, revid 562370, dated 2011-05-21 (before the 2011-05-23 build date). Every row matches its heading and row, in page order: 100% section line 29 Big bones x1 Always; Ammunition lines 34-36 Iron arrow (p) 8-10 Common, Steel arrow 15-26 Common, Steel thrownaxe 12-21 Uncommon; Runes and Talismans lines 41-48 Earth rune 21, 22 Common, Blood rune 1, 3 Common, Chaos rune 15 Common, Law rune 10-13 Uncommon, Nature rune 4 Uncommon, Earth talisman 1 Uncommon, Fire talisman 1 Rare, Chaos rune 99 Very rare; Armour lines 53-54 Mithril sq shield 1 Uncommon, Adamant med helm 1 Rare; Gems lines 62-65 Uncut sapphire, emerald, ruby, diamond x1 Uncommon/Rare/Rare/Very rare; Potions lines 70-74 Super attack (2), Super defence (2) x1 Common, Super restore (1) x1 Uncommon, Antipoison+ (1) and Prayer potion (1) x1 Rare; Other lines 79-88 Silver ore, Gold ore, Swordfish, Chilli potato x1 Common, Half a wild pie x1 Uncommon, Coins x525 Rare, Clue scroll (medium), Starved ancient effigy x1 Rare, Long bone, Curved bone x1 Very rare. Numbers checked: 1, 8, 10, 15, 26, 12, 21, 22, 3, 10, 13, 4, 99, 525 and the (p), (1), (2), (medium) labels all appear in the source with the same values. No row carries a limiting note on this page. Charms are excluded, as the claim says."
+detail = "wiki Yeti, revid 562370 (2011-05-21, before build 2011-05-23), full text lines 26-89. All 33 rows match in name, quantity, rarity and section: 100% (line 29 Big bones 1 Always); Ammunition (34 Iron arrow (p) 8-10 Common; 35 Steel arrow 15-26 Common; 36 Steel thrownaxe 12-21 Uncommon); Runes and Talismans (41 Earth rune 21, 22 Common; 42 Blood rune 1, 3 Common; 43 Chaos rune 15 Common; 44 Law rune 10-13 Uncommon; 45 Nature rune 4 Uncommon; 46 Earth talisman 1 Uncommon; 47 Fire talisman 1 Rare; 48 Chaos rune 99 Very rare); Armour (53 Mithril sq shield 1 Uncommon; 54 Adamant med helm 1 Rare); Gems (62 Uncut sapphire 1 Uncommon; 63 Uncut emerald 1 Rare; 64 Uncut ruby 1 Rare; 65 Uncut diamond 1 Very rare); Potions (70 Super attack (2) 1 Common; 71 Super defence (2) 1 Common; 72 Super restore (1) 1 Uncommon; 73 Antipoison+ (1) 1 Rare; 74 Prayer potion (1) 1 Rare); Other (79 Silver ore 1 Common; 80 Gold ore 1 Common; 81 Swordfish 1 Common; 82 Chilli potato 1 Common; 83 Half a wild pie 1 Uncommon; 84 Coins 525 Rare; 85 Clue scroll (medium) 1 Rare; 86 Starved ancient effigy 1 Rare; 87 Long bone 1 Very rare; 88 Curved bone 1 Very rare). Numbers in claim (1, 8, 10, 15, 26, 12, 21, 22, 3, 13, 4, 99, 525, and the 1s and 2s) all found in those lines. Charm rows are excluded by the claim, as stated."
 checked = "2026-12-07"
 by = "haiku-5.5"

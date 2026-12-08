@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "91f6441ee7"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 7 '|LP = 890'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0fa88cfd90"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 11 '|aggressive = Yes'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8caa21967e"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 12 '|poisonous = No'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "582fa87709"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 13 '|immune to poison = No'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "264b00c3f3"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 14 '|attack style = Ranged'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7fc3143906"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 15 '|max hit = 190 (approx)'. Only the wiki value is compared; the computed max hit in npc_melee_maxhit is not checked here. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b90c00454d"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 16 '|weakness = Melee'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f25fecf009"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: lines 18-21 give '*Bandos: The spirit of a ranger, serving Bandos beyond death.', '*Zamorak: Defender of Zamorak.', '*Saradomin: A ranger spirit dedicated to Saradomin.', '*Armadyl: Armadyl's favourite servant.' (italic markup only). Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f5c8562008"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, dated 2011-05-21: line 8 '|slaylvl = 63'. Single source; the spec's second-source need is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "47e1d60a9a"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, 2011-05-21 (before build 2011-05-23): line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d7204298e4"
-result = "ok"
-detail = "wiki Spiritual ranger, revid 554969, 2011-05-21 (before build 2011-05-23): line 17 '|always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d0c7981f17"
-result = "ok"
-detail = "Wiki Spiritual ranger revid 554969 (2011-05-21, before the 2011-05-23 build date): Infobox Monster line 4 '|level = Varies' under '|name = Spiritual ranger' (wiki-554969 dump lines 1-4)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "godwars_spiritual_zamorak_ranger-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +30,107 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d0c7981f17"
+result = "ok"
+detail = "wiki Spiritual ranger revid 554969 (2011-05-21), line 4: |level = Varies. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "91f6441ee7"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 7: |LP = 890. Numbers: 890 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0fa88cfd90"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 11: |aggressive = Yes. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8caa21967e"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 12: |poisonous = No. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "582fa87709"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 13: |immune to poison = No (shown lines did not include it; checked full text). Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "264b00c3f3"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 14: |attack style = Ranged. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7fc3143906"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 15: |max hit = 190 (approx). Numbers: 190 matches. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b90c00454d"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 16: |weakness = Melee. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f25fecf009"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), lines 18-21: Bandos 'The spirit of a ranger, serving Bandos beyond death.'; Zamorak 'Defender of Zamorak.'; Saradomin 'A ranger spirit dedicated to Saradomin.'; Armadyl 'Armadyl's favourite servant.' Wiki italic markup stripped in the claim only. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f5c8562008"
+result = "ok"
+detail = "wiki revid 554969 (2011-05-21), line 8: |slaylvl = 63. Numbers: 63 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "47e1d60a9a"
+result = "ok"
+detail = "wiki Spiritual ranger, revid 554969 (2011-05-21), raw wikitext line 10: '|members = Yes'. Claim numbers: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d7204298e4"
+result = "ok"
+detail = "wiki Spiritual ranger, revid 554969 (2011-05-21), raw wikitext line 17: '|always drops = Bones'. Claim numbers: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "3bc25a9a58"
 result = "ok"
-detail = "wiki Spiritual ranger revid 554969 (2011-05-21), raw wikitext lines 40-68. 100% Drops (line 40): Bones x1 Always. Runes and Ammunition (lines 45-53): Mithril arrow (p+) x1 Common; Steel arrow 1-12 Common; Iron arrow 1-24 Common; Bronze arrow 1-58 Common; Body rune 1-12 Uncommon; Rune arrow 1-5 Uncommon; Adamant arrow 3 Uncommon; Adamant arrow (p++) 1-12 Rare; Adamant fire arrows 4 Rare. Other (lines 58-68): Iron arrowtips 5 Common; Headless arrow 12 Common; Broken arrow 1 Common; Bow string 7 (noted) Common; Oak longbow (u) 11 (noted) Common; Oak shortbow 1 Common; Steel crossbow 1 Uncommon; Maple longbow 1 Uncommon; Adamant arrowtips 1-13 Rare; Magic shortbow 1 Rare; Clue scroll (hard) 1 Very rare. All 21 rows, quantities, rarities and section headings match in page order."
+detail = "wiki Spiritual ranger, revid 554969 (2011-05-21), Drops section, raw wikitext lines 40-68, all rows match the claim in page order: L40 Bones 1 Always; L45 Mithril arrow (p+) 1 Common; L46 Steel arrow 1-12 Common; L47 Iron arrow 1-24 Common; L48 Bronze arrow 1-58 Common; L49 Body rune 1-12 Uncommon; L50 Rune arrow 1-5 Uncommon; L51 Adamant arrow 3 Uncommon; L52 Adamant arrow (p++) 1-12 Rare; L53 Adamant fire arrows 4 Rare; L58 Iron arrowtips 5 Common; L59 Headless arrow 12 Common; L60 Broken arrow 1 Common; L61 Bow string 7 (noted) Common; L62 Oak longbow (u) 11 (noted) Common; L63 Oak shortbow 1 Common; L64 Steel crossbow 1 Uncommon; L65 Maple longbow 1 Uncommon; L66 Adamant arrowtips 1-13 Rare; L67 Magic shortbow 1 Rare; L68 Clue scroll (hard) 1 Very rare. Claim numbers (1, 1-12, 1-24, 1-58, 1-12, 1-5, 3, 1-12, 4, 5, 12, 1, 7, 11, 1, 1, 1, 1-13, 1, 1) all found in source. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -7,110 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "56aeed84aa"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 7 '|LP = 100'. This wiki value conflicts with cache hitpoints=130 (all.npc:41319); see blood_blamish_snail-lp-conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "351629d664"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 10 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "66f45018b4"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 11 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8c50074438"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 12 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d52b3e1664"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 13 '|attack style = [[Range]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d78cdbe52f"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 14 '|max hit = 35 (approx)'. Formula output not compared, per the spec note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "38f0175813"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 17 '|weakness = mage}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "288426edea"
-result = "ok"
-detail = "Wiki Blood Blamish Snail, revid 522327, 2011-05-18: line 16 '|examine = A blood coloured blamish snail, these types are said to spit acid.' Exact match. Cache desc matches too (all.npc:41314)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d9a48878fd"
-result = "ok"
-detail = "wiki Blood Blamish Snail, revid 522327, 2011-05-18 (before build 2011-05-23), raw line 8: '|slaylvl = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "202da9873c"
-result = "ok"
-detail = "wiki Blood Blamish Snail, revid 522327, 2011-05-18, raw line 9: '|members = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ffe46deec3"
-result = "ok"
-detail = "wiki Blood Blamish Snail, revid 522327, 2011-05-18, raw line 15: '|always drops = [[Fat snail]], [[Blamish red shell]]', same two items in the same order as the claim"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "25e76480ec"
-result = "ok"
-detail = "wiki Blood Blamish Snail revid 522327, dated 2011-05-18 (before build 2011-05-23), raw wikitext line 6: |level = 20"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "blood_blamish_snail-void"
-claim_hash = "d323a50d4e"
-result = "ok"
-detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml line 99, inside [blood_blamish_snail] (id 1228): drop_table = \"blood_blamish_snail\". Void is later code; judged on the claim text only, no date applied."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "blood_blamish_snail-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +22,115 @@ detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "25e76480ec"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 6: |level = 20. Number 20 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "56aeed84aa"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 7: |LP = 100. Number 100 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "351629d664"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "66f45018b4"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8c50074438"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d52b3e1664"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 13: |attack style = [[Range]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d78cdbe52f"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 14: |max hit = 35 (approx). Number 35 matches. Max hit formula output not compared, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "38f0175813"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 17: |weakness = mage}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "288426edea"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 16: |examine = A blood coloured blamish snail, these types are said to spit acid. Exact text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d9a48878fd"
+result = "ok"
+detail = "wiki Blood Blamish Snail revid 522327 (2011-05-18), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "202da9873c"
+result = "ok"
+detail = "wiki Blood Blamish Snail, revid 522327 (2011-05-18, before build 2011-05-23): line 9 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ffe46deec3"
+result = "ok"
+detail = "wiki Blood Blamish Snail, revid 522327 (2011-05-18, before build 2011-05-23): line 15 '|always drops = Fat snail, Blamish red shell'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4f43a7906b"
 result = "ok"
-detail = "wiki-blood-blamish-snail (revid 522327, 2011-05-18, before build 2011-05-23): the Drops table rows, in page order, are {{DropsLine|Name=Blamish red shell|Quantity=1|Rarity=Always}} then {{DropsLine|Name=Fat snail|Quantity=1|Rarity=Always}}. Matches the claim. Line 15 infobox 'always drops' lists the same two items. The Habitat note on pointed and round shells is a note elsewhere on the page, which the claim already allows for."
+detail = "wiki Blood Blamish Snail, revid 522327 (2011-05-18, before build 2011-05-23): Drops table lines 23-24 in page order: 'Name=Blamish red shell|Quantity=1|Rarity=Always' then 'Name=Fat snail|Quantity=1|Rarity=Always'. Numbers: x1 in claim matches Quantity=1 on both rows. Page notes (line 30-32) cover pointed/round blamish red shell variants at specific places, not the default rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blood_blamish_snail-void"
+claim_hash = "d323a50d4e"
+result = "ok"
+detail = "void ~/src/void/data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml line 99: 'drop_table = \"blood_blamish_snail\"' inside [blood_blamish_snail] (id = 1228, line 91). Code states the claim; void is later code and is not marked source-late. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f91f302df0"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 7: '|LP = 350'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "15053086c3"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 10: '|aggressive = Yes'. Body text line 20 also says they are aggressive."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c3aec35b6a"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "51bd21b33d"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 12: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ed9b73d3ce"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 13: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dd4aa83285"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 16: '|max hit = 30 (approx)'. This checks the wiki value only; the formula comparison is outside this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9d08982316"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 15: '|examine = A nasty little rodent.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "49b11b381d"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 8: '|slaylvl = Not assigned'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2a6d940ff4"
-result = "ok"
-detail = "wiki Crypt rat revid 527112, 2011-05-18. Infobox line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "042781547c"
-result = "ok"
-detail = "wiki Crypt rat, revid 527112 (2011-05-18), infobox line 14: '|always drops = Bones'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3e4c5656c1"
-result = "ok"
-detail = "Wiki Crypt rat revid 527112 (2011-05-18, before the 2011-05-23 build date), lines 1-6: {{Infobox Monster |name = Crypt rat ... |level = 43}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "barrows_rat-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -94,10 +6,99 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 61523-61525: [barrows_r
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3e4c5656c1"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing; the dump file has no timestamp header), line 6: |level = 43. Numbers: 43 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f91f302df0"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 7: |LP = 350. Numbers: 350 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "15053086c3"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c3aec35b6a"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "51bd21b33d"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ed9b73d3ce"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dd4aa83285"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 16: |max hit = 30 (approx). Numbers: 30 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9d08982316"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 15: |examine = A nasty little rodent."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "49b11b381d"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 8: |slaylvl = Not assigned."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2a6d940ff4"
+result = "ok"
+detail = "revid 527112 (2011-05-18 per source listing), line 9: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "042781547c"
+result = "ok"
+detail = "wiki Crypt rat revid 527112, 2011-05-18 (before build 2011-05-23): infobox line 14 '|always drops = Bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a3a8cb9618"
 result = "ok"
-detail = "Wiki Crypt rat revid 527112 (2011-05-18, before build 2011-05-23): under '===100% Drops===' the table has {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. No row-limiting note applies to Bones. Matches 'Bones x1 Always under 100% Drops'."
+detail = "wiki Crypt rat revid 527112, 2011-05-18 (before build 2011-05-23): under '==Drops==' then '===100% Drops===' (line 28), the only table row is line 30 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}', so Bones x1 Always. Numbers: quantity 1 matches. The '[[Green Charm]]s.' prose at line 27 is not a table row, so it is not counted."
 checked = "2026-12-07"
 by = "haiku-5.5"

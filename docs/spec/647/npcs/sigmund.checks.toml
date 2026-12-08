@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "bec39d1012"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Death to the Dorgeshuun infobox line 11: |LP = 400."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7f5d4b2895"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 15: |aggressive = Yes. Same value at lines 43 and 68."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c62b63d2de"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 16: |poisonous = No. Same value at lines 44 and 69."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d2d14f4916"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 17: |immune to poison = No. Same value at lines 45 and 70."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f39b6bf220"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 18: |attack style = Melee. Same value at lines 46 and 71."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2a156368ac"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 19: |max hit = 40 (approx). Only the wiki text is compared here; the computed value from the npc strength stat and strengthbonus param was not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1c68004cf5"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Death to the Dorgeshuun infobox line 20: |weakness = slash. The Chosen Commander infobox (line 72) gives |weakness = Melee, a different version, so the claim is read as the Death to the Dorgeshuun entry."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "953e7b3369"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 22: |examine = Former advisor to the duke of Lumbridge. Same text at lines 48 and 74, which lack the final period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "be12b9f759"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Line 12: |slaylvl = N/A. Same value at lines 40 and 65."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2645bd1a30"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15: '|members = Yes' at lines 14 (Death to the Dorgeshuun infobox), 42 (Another Slice of H.A.M.) and 67 (The Chosen Commander). All three infoboxes agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "61bc6c0b7c"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353, 2011-05-15: '|always drops = Nothing' at lines 21 (Death to the Dorgeshuun), 47 (Another Slice of H.A.M.) and 73 (The Chosen Commander). The shown lines 5/33/59 were only the template opener, so I opened the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "faa4dbd7ae"
-result = "ok"
-detail = "wiki Sigmund (monster) revid 553353 (2011-05-15), line 10 in the Death to the Dorgeshuun infobox: '|level = 50'. Lines 38 (64) and 64 (75) are the later Another Slice of H.A.M. and The Chosen Commander infoboxes, so the 50 applies to the Death to the Dorgeshuun NPC."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chosen_sigmund_noprayer-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -212,5 +115,101 @@ fact = "dttd_sigmund_ranged_vs_zanik-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:dttd_sigmund_ranged_vs_zanik (all.npc:112904-112931) has op2=Attack. The claim matches; the wiki's 'usually of a higher level' qualifier is omitted from the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "faa4dbd7ae"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15 (before build 2011-05-23). Death to the Dorgeshuun infobox line 10: '|level = 50'; prose line 26 'the level 50 Sigmund'. The other infoboxes give 64 (Another Slice of H.A.M., line 38) and 75 (The Chosen Commander, line 64), and line 53 states he gained levels 'from 50 to 64'. The claim names no encounter; it matches the Death to the Dorgeshuun encounter. Numbers: 50 in claim, 50 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "bec39d1012"
+result = "unresolved"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Death to the Dorgeshuun infobox line 11: '|LP = 400'. Another Slice of H.A.M. infobox line 39: '|LP = 700'. The Chosen Commander infobox has no LP line. No text on the page explains the LP difference. Claim does not name an encounter. Numbers: 400 in claim, 400 and 700 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7f5d4b2895"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|aggressive = Yes' at lines 15, 43 and 68 (all three encounters). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c62b63d2de"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|poisonous = No' at lines 16, 44 and 69 (all three encounters). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d2d14f4916"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|immune to poison = No' at line 17 (Death to the Dorgeshuun infobox); lines 45 and 70 show the same field in the other two infoboxes, which have no conflicting value. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f39b6bf220"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|attack style = Melee' at line 18 (Death to the Dorgeshuun infobox); line 46 also says Melee. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2a156368ac"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|max hit = 40 (approx)' at line 19 (Death to the Dorgeshuun infobox). Numbers: 40 in claim, 40 in source. The formula cross-check is outside this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1c68004cf5"
+result = "unresolved"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. Death to the Dorgeshuun infobox line 20: '|weakness = slash'. The Chosen Commander infobox line 72: '|weakness = Melee'. The Another Slice of H.A.M. infobox has no weakness line. No text on the page explains the difference. No other source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "953e7b3369"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|examine = Former advisor to the duke of Lumbridge.' at lines 22 and 48 (with the final period); line 74 has the same text without the period. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "be12b9f759"
+result = "ok"
+detail = "wiki Sigmund (monster) revid 553353, 2011-05-15. '|slaylvl = N/A' at lines 12, 40 and 65 (all three encounters). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2645bd1a30"
+result = "ok"
+detail = "wiki Sigmund (monster), revid 553353, 2011-05-15. Infobox Monster has |members = Yes in all three infoboxes: Death to the Dorgeshuun (line 14), Another Slice of H.A.M. (line 42), The Chosen Commander (line 67). Numbers in claim: none. Source date 2011-05-15 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "61bc6c0b7c"
+result = "ok"
+detail = "wiki Sigmund (monster), revid 553353, 2011-05-15. Infobox Monster has |always drops = Nothing in all three infoboxes: Death to the Dorgeshuun (line 21), Another Slice of H.A.M. (line 47), The Chosen Commander (line 73). Numbers in claim: none. Source date 2011-05-15 is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

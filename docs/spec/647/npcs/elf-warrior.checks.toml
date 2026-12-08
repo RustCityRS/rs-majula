@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5b43b3e36e"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 9: |LP = Level 90: 1050 <br> Level 108: 1060"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "cfded59cb2"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 15: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8c1428c008"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 16: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "18fe5304eb"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 17 (not in the shown lines, found in full text): |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c9f2db988d"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 19: |attack style = Level 90: Ranged <br> Level 108: Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "40e6c22bd1"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 20: |max hit = 116, 109. The npc_melee_maxhit formula comparison was not done here (per generator note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "ad4200ed4c"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 21: |weakness = Level 90: Slash <br> Level 108: Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5f0c2e72a7"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 18 (not in the shown lines, found in full text): |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d9ca8c1a5c"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18), infobox line 23: |examine = Level 90: He looks pretty handy with that bow. <br> Level 108: I don't wanna be at the wrong end of that pike."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e8f845d829"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18, before build 2023-05-23 not applicable; build 2011-05-23): line 10 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "4cf54fad16"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18, before build 2011-05-23): line 14 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8bdd40841e"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18, before build 2011-05-23): line 22 '|always drops = [[Bones]]'; the '100% drop' table line 57 is '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "14fa2ffeaa"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18, before build 2011-05-23): '==Locations==' section lines 29-30 are '*[[Elf Camp]]' and '*[[Lletya]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "08dba12b72"
-result = "ok"
-detail = "wiki Elf warrior revid 530601 (2011-05-18, before build): infobox line 8 '|level = 90, 108'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "regicide_darkelf-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -159,10 +47,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "08dba12b72"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 8: '|level = 90, 108'. Numbers 90 and 108 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5b43b3e36e"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 9: '|LP = Level 90: 1050 <br> Level 108: 1060'. Numbers 1050 and 1060 found (and 90, 108 as levels)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cfded59cb2"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 15: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8c1428c008"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 16: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "18fe5304eb"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 17: '|immune to poison = No'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c9f2db988d"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 19: '|attack style = Level 90: [[Ranged]] <br> Level 108: [[Melee]]'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "40e6c22bd1"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 20: '|max hit = 116, 109'. Numbers 116 and 109 both found. The Trivia line 157 also mentions a 116 max for the crystal bow; that does not change the infobox value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ad4200ed4c"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 21: '|weakness = Level 90: Slash <br> Level 108: Stab'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5f0c2e72a7"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 18: '|attack speed = 6'. Number 6 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d9ca8c1a5c"
+result = "ok"
+detail = "wiki Elf warrior revid 530601 (2011-05-18), full text line 23: '|examine = Level 90: ''He looks pretty handy with that bow. <br> ''Level 108: ''I don't wanna be at the wrong end of that pike.'. Text matches; the claim omits the italic markup only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e8f845d829"
+result = "ok"
+detail = "wiki Elf warrior, revid 530601 (2011-05-18, before build 2011-05-23), line 10: '|slaylvl = 1'. Numbers in claim: 1 (source: 1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4cf54fad16"
+result = "ok"
+detail = "wiki Elf warrior, revid 530601 (2011-05-18, before build 2011-05-23), line 14: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8bdd40841e"
+result = "ok"
+detail = "wiki Elf warrior, revid 530601 (2011-05-18, before build 2011-05-23), line 22: '|always drops = [[Bones]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "14fa2ffeaa"
+result = "ok"
+detail = "wiki Elf warrior, revid 530601 (2011-05-18, before build 2011-05-23), Locations section lines 29-30: '*[[Elf Camp]]' and '*[[Lletya]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "064e32ea38"
 result = "ok"
-detail = "wiki-elf-warrior, revid 530601, 2011-05-18 (before build 2011-05-23). Opened the full text. Drops sections match the claim row by row, in page order: Bones (100% drop, line 57, Quantity=1, Always); Runes (lines 62-66: Water rune 2-70 Common; Fire rune 37 Common; Law rune 1-3 Uncommon; Nature rune 12 Uncommon; Nature talisman 1 Rare); Weapons (lines 71-75: Rune dagger 1 Uncommon; Mithril spear 1 no rarity; Rune javelin 5 no rarity; Rune spear 1 Rare; Dragon spear 1 Rare); Armour (lines 80-86: Mithril kiteshield 1 Common; Green d'hide chaps, body, vambraces 1 Common each; Adamant full helm 1 Uncommon; Rune med helm 1 no rarity; Rune kiteshield 1 no rarity); Food (lines 91-95: Bass, Lobster, Shark 1 Common; Sea turtle 1 Rare; Manta ray 1 Very rare); Seeds (lines 100-111: twelve rows, Snapdragon 1 Uncommon, Torstol 1 Very rare, the rest no rarity); Herb (lines 116-126: four Common, Grimy irit and avantoe Uncommon, Grimy ranarr and dwarf weed Rare, the rest no rarity); Other (lines 131-144: Coins 20, 44, 132 or 180 Common; Tiny elf crystal 1 Common; Uncut ruby 1 Uncommon; sapphire, emerald, diamond no rarity; Adamantite ore 1 Uncommon; Loop and Tooth half of a key 1 Rare; Clue scroll (hard) 1 Uncommon; Teleport crystal (1) 1 Uncommon; Starved ancient effigy 1 Rare; Shield left half 1 Very rare; Rare drop table Varies Rare). Numbers checked: 1, 2, 70, 3, 5, 12, 37, 20, 44, 132, 180. Each matches the claim. The page's other notes that limit drops to places or levels are not part of this claim, so they were not used."
+detail = "wiki Elf warrior, revid 530601 (2011-05-18, before build 2011-05-23), Drops section lines 55-144, every row checked against the full text. Section headings and order match (100% drop l.57; Runes l.62-66; Weapons l.71-75; Armour l.80-86; Food l.91-95; Seeds l.100-111; Herb l.116-126; Other l.131-144). Each row's name, quantity and rarity match, including blank rarity where the claim says 'no rarity given'. Coins quantity '20, 44, 132 or 180' is line 131. 'Rare drop table' quantity 'Varies' is line 144. 'Teleport crystalTeleport crystal (1)' is line 141 'Teleport crystal{{!}}Teleport crystal (1)', the link target plus display text. Numbers in claim (1, 2-70, 37, 1-3, 12, 5, 20, 44, 132, 180, and the rest of the per-row quantities) all appear in the source. Charm rows excluded as the claim states (line 53 is the template only)."
 checked = "2026-12-07"
 by = "haiku-5.5"

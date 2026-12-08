@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e06509c7d1"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 5 '|LP = 610'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "35c23163a0"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 9 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "61d71dcbac"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 10 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "cf783d78e2"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 15 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f2e5770694"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 11 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e52c93633c"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 12 '|max hit = 200-250 (approx)'. Only the wiki text is compared here; the computed value in proc npc_melee_maxhit is not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9547b460bd"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox lines 16-17 '|weakness = * [[Poison]]' and '* [[Yak hide armour]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "06c6327a42"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 14 '|examine = A large ice troll.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f86f2aeb5d"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681, 2011-04-17: infobox line 6 '|slaylvl = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c626518fa5"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681 (2011-04-17, before build 2011-05-23), line 8: '|members = Yes'. Line 2 confirms the name 'Ice troll grunt'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "aad9385b03"
-result = "ok"
-detail = "wiki Ice troll grunt revid 537681 (2011-04-17, before build 2011-05-23), line 13: '|always drops = Big Bones'. Line 30 (Drops section): '100% drop: [[Big bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1b5277e93c"
-result = "ok"
-detail = "Wiki Ice troll grunt revid 537681 (2011-04-17, before build 2011-05-23) infobox line 4: '|level = 102, 74'. Name on line 2 is 'Ice troll grunt'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "fris_troll_bodyguard_lowxp-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +11,101 @@ fact = "fris_troll_bodyguard_pc-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:141427 has op2=Attack for [fris_troll_bodyguard_pc] (name Ice troll grunt). Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, lists 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1b5277e93c"
+result = "ok"
+detail = "wiki Ice troll grunt revid 537681 (2011-04-17), line 4: |level = 102, 74. Both numbers (102, 74) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e06509c7d1"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 5: |LP = 610. Number 610 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "35c23163a0"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 9: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "61d71dcbac"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cf783d78e2"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 15: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f2e5770694"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 11: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e52c93633c"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 12: |max hit = 200-250 (approx). Numbers 200 and 250 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9547b460bd"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), lines 16-17: |weakness = * [[Poison]] / * [[Yak hide armour]]. Matches the claimed list of Poison and Yak hide armour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "06c6327a42"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 14: |examine = A large ice troll."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f86f2aeb5d"
+result = "ok"
+detail = "wiki revid 537681 (2011-04-17), line 6: |slaylvl = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c626518fa5"
+result = "ok"
+detail = "wiki Ice troll grunt revid 537681 (2011-04-17), infobox line 8: '|members = Yes'. Claim has no other numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "aad9385b03"
+result = "ok"
+detail = "wiki Ice troll grunt revid 537681 (2011-04-17), infobox line 13: '|always drops = Big Bones'. The Drops section (line 30) also says '100% drop: Big bones'. Claim has no numbers. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

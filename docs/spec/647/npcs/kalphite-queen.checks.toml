@@ -15,118 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "167a4abdda"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 7 '|LP = 2,550 for each form'; line 58 'Each form has exactly 2,550 life points.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f682254fab"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 16 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "43c37a2330"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 17 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6804fa0c13"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 18 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "4e793f8dd1"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 20 '|attack style = Melee, Magic, and Ranged'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "17bcf70f64"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 21 '|max hit = 314 (all attack styles)'. The spec note says our max hit is not compared here, so only the wiki value is checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "523ceb473f"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111, 2011-05-22 (before build 2011-05-23): full text line 22 '|weakness = [[Keris]], Crush'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "e66d7332bb"
-result = "ok"
-detail = "revid 539111 (2011-05-22, before build 2011-05-23) line 19: '|attack speed = 5'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "88efbf6283"
-result = "ok"
-detail = "revid 539111 (2011-05-22) line 24: '|examine = I don't think insect repellent will work...'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b3e12b3a4c"
-result = "ok"
-detail = "revid 539111 (2011-05-22) line 13: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c595e51e4f"
-result = "ok"
-detail = "revid 539111 (2011-05-22) line 15: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ab29d08306"
-result = "ok"
-detail = "revid 539111 (2011-05-22) line 23: '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a08e112fb4"
-result = "ok"
-detail = "Wiki Kalphite Queen revid 539111 (2011-05-22, before build 2011-05-23) line 6: '|level = 333'. Line 58 also says 'extremely high combat level of 333'. The dump has no timestamp line, so the date is the one recorded in the spec's sources."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kalphite_queen-void"
-claim_hash = "fc1e55bfb8"
-result = "ok"
-detail = "Void (later code, not a 2011 source, so not date-judged) ~/src/void/data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml: line 1 [kalphite_queen], line 9 combat_def = \"kalphite_queen\", line 16 drop_table = \"kalphite_queen\". The code says drop_table=kalphite_queen as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kalphite_queen-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -159,10 +47,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a08e112fb4"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 6 '|level = 333'; prose line 58 'extremely high combat level of 333'. Numbers: 333 in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "167a4abdda"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 7 '|LP = 2,550 for each form'; prose line 58 'Each form has exactly 2,550 life points'. Numbers: 2,550 in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f682254fab"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 16 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "43c37a2330"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 17 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6804fa0c13"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 18 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4e793f8dd1"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 20 '|attack style = Melee, Magic, and Ranged'; prose line 60 'She uses melee, magic, and ranged attacks'. Trivia line 254 says ranged was added after first release, which is history, not a conflict with the current style list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "17bcf70f64"
+result = "unresolved"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22). Infobox line 21 '|max hit = 314 (all attack styles)' and line 62 'ranged ... up to 314', 'melee ... 314'. Conflict: line 62 also says her mage attack 'hits up to 310 damage', so 'all attack styles = 314' does not hold for mage. Only one source, so no third source settles it. Numbers: claim 314; infobox 314; mage prose 310."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "523ceb473f"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 22 '|weakness = [[Keris]], Crush'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e66d7332bb"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 19 '|attack speed = 5'. Numbers: 5 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "88efbf6283"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22), infobox line 24 '|examine = I don't think insect repellent will work...'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b3e12b3a4c"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22 per source header, before build 2011-05-23): infobox line 13 '|slaylvl = 1'. Numbers: 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c595e51e4f"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22): infobox line 15 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ab29d08306"
+result = "ok"
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22): infobox line 23 '|always drops = Nothing'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-kalphite_flyingqueen"
 claim_hash = "ef6b4b5aa4"
 result = "ok"
-detail = "wiki-kalphite-queen, revid 539111, 2011-05-22 (before build 2011-05-23). Full text lines 184-250 (Drops section) list all 48 rows, matching the claim row for row in name, quantity and rarity: Weapons (lines 187-195), Armour (200-204), Ammunition (209-213), Runes (218-222), Gems (227-232), Other (237-250). Numbers checked against source: 1, 500, 355, 150, 5, 100, 19, 69, 75, 600, 20, 45, 54, 40, 3,000 (source '3,000'), 8, plus the x1 entries (all Quantity=1). Nothing row has no quantity (source typo 'Quanity='), which matches the claim's 'Nothing x Rare'. Wine of zamorak is '20 (noted)' in source. Rare drop table is 'Varies'. Lines 31 and 195 agree with the rows shown."
+detail = "wiki Kalphite Queen revid 539111 (2011-05-22): Drops section lines 185-250 match all 50 claimed rows in name, quantity and rarity. Weapons 187-195, Armour 200-204, Ammunition 209-213 (Iron arrow 1-355, Steel arrow 1-150, Rune javelin 1-5), Runes 218-222 (Nature 69,75; Law 20,45; Death 1-54), Gems 227-232, Other 237-250 (Nothing has empty quantity, Rare; Coins 3,000; Wine of zamorak 20 (noted); Lobster 8; Rare drop table Varies). Numbers checked: 1, 500, 1-355, 1-150, 1-5, 100, 19, 69,75, 600, 20,45, 1-54, 40, 3,000, 20, 8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_queen-void"
+claim_hash = "fc1e55bfb8"
+result = "ok"
+detail = "void ~/src/void/data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml: line 16 'drop_table = \"kalphite_queen\"' is inside the [kalphite_queen] block (header line 1). Void source, not dated, so not source-late. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

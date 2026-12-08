@@ -7,90 +7,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "893de0e3b8"
+fact = "summonedzombie-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 7: |LP = 220. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ec137ca711"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 10: |aggressive = Yes. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a0ebffbaa4"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 11: |poisonous = No. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "3440c18400"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 12: |immune to poison = No. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e8a614a18c"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 13: |attack style = [[Melee]]. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a955d7ffeb"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 14: |max hit = 14. Single wiki source. Our computed max hit is not compared here, per the fact's note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "8d840827de"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 15: |weakness = [[Stab]]-free form 'Stab, [[Salve amulet (e)]]' (link brackets only). Reads as Stab, Salve amulet (e). Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ec860059ec"
-result = "ok"
-detail = "Wiki revid 556108 (2011-05-18) infobox line 17: |examine = The living dead. Cache all.npc line 2947 also has desc=The living dead. Single wiki source for the wiki claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6f3f5b2bc6"
-result = "ok"
-detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 8: '|slaylvl = No'. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9821ec0169"
-result = "ok"
-detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 9: '|members = Yes'. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8b6d1b9720"
-result = "ok"
-detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 16: '|always drops = [[Bones]]'. Dated before the 2011-05-23 build."
+detail = "Cache content/647/scripts/_unpack/all.npc lines 2922-2925: [summonedzombie] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, lines 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Handler and combat-style claims are not checked here."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -99,16 +19,95 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "787b6d8f4b"
 result = "ok"
-detail = "Wiki Summoned Zombie revid 556108 (2011-05-18, before build 2011-05-23) infobox line 6: '|level = 20'."
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 6: |level = 20. Numbers: 20 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "893de0e3b8"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 7: |LP = 220. Numbers: 220 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "summonedzombie-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "ec137ca711"
 result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.npc lines 2922-2925: [summonedzombie] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, lines 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Handler and combat-style claims are not checked here."
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a0ebffbaa4"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3440c18400"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e8a614a18c"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 13: |attack style = [[Melee]] (link markup only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a955d7ffeb"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 14: |max hit = 14. Numbers: 14 matches. Per the source note, our computed max hit from the [proc,npc_melee_maxhit] formula was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8d840827de"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 15: |weakness = Stab, [[Salve amulet (e)]]. Same text with link markup removed: 'Stab, Salve amulet (e)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ec860059ec"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 17: |examine = The living dead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6f3f5b2bc6"
+result = "ok"
+detail = "wiki Summoned Zombie revid 556108 (2011-05-18), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9821ec0169"
+result = "ok"
+detail = "wiki Summoned Zombie, revid 556108 (2011-05-18), line 9: '|members = Yes' inside {{Infobox Monster}} (name line 2). Revid date is before the 2011-05-23 build date. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8b6d1b9720"
+result = "ok"
+detail = "wiki Summoned Zombie, revid 556108 (2011-05-18), line 16: '|always drops = [[Bones]]' in the Infobox Monster. Revid date is before the 2011-05-23 build date. Claim has no other numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -116,6 +115,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "4264974f3e"
 result = "ok"
-detail = "Wiki Summoned Zombie revid 556108 (2011-05-18). Under the '100% drop' heading: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} (line 27). Under the 'Other' heading: {{DropsLine|Name=Champion scroll (zombie)|Quantity=1|Rarity=Very rare}} with the note that it is only dropped if access to Champions' Guild is available and the Zombie Champion hasn't already been defeated in the Champions' Challenge miniquest (lines 29-31). The claim's rows, headings and note all match. The IMPL GAP in the note is not a source claim and was not checked."
+detail = "wiki Summoned Zombie, revid 556108 (2011-05-18). Under '===100% drop===' (line 25), line 27: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} (Bones x1 Always). Under '===Other===' (line 29), line 31: {{DropsLine|Name=Champion scroll (zombie)|Quantity=1|Rarity=Very rare|Raritynotes=<ref>Only dropped if access to [[Champions' Guild]] is available and the [[Zombie Champion]] hasn't already been defeated in the [[Champions' Challenge]] miniquest.</ref>}} (Champion scroll (zombie) x1 Very rare, with the same note). Numbers in claim: x1 and x1, both match Quantity=1. Revid date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

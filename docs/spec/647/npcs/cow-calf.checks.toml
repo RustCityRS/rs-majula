@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d73b1c0f3a"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 8: |LP = 69; line 23: 'have only 69 life points'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c64e9637f5"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 12: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ce3599233c"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "940b375aa5"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 14: |immune to poison = No (found in full text; not in the shown lines)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "594fcf21f8"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 15: |attack style = Melee (found in full text; not in the shown lines)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d8f32c3691"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 16: |max hit = 10 (approx)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a42b73b171"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 17: |weakness = Melee attacks (Slash)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7170ee42b5"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), lines 19-20: '*Prelude to a steak.' / '*Young, but still beefy.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1a0875336f"
-result = "ok"
-detail = "wiki Cow calf revid 526819 (2011-05-08), line 9: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e22e9041dc"
-result = "ok"
-detail = "wiki Cow calf, revid 526819 (2011-05-08), line 11: '|members = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "92807b426e"
-result = "ok"
-detail = "wiki Cow calf, revid 526819 (2011-05-08), line 18: '|always drops = [[Bones]], [[raw beef]], and [[cowhide]]'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c553a3c903"
-result = "ok"
-detail = "Wiki Cow calf revid 526819 (2011-05-08, before build 2011-05-23), raw line 5: '|level = 2' in Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "calf-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -119,10 +23,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c553a3c903"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 5: |level = 2. Claim number 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d73b1c0f3a"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 8: |LP = 69; line 23 prose: 'only 69 life points'. Claim number 69 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c64e9637f5"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ce3599233c"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "940b375aa5"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "594fcf21f8"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 15: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d8f32c3691"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 16: |max hit = 10 (approx). Claim number 10 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a42b73b171"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 17: |weakness = Melee attacks (Slash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7170ee42b5"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox lines 19-20: |examine = *Prelude to a steak. / *Young, but still beefy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1a0875336f"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), infobox line 9: |slaylvl = 1. Claim number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e22e9041dc"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), line 11: |members = No. Claim has no numeric fact (the 2011 is the wiki-date label)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "92807b426e"
+result = "ok"
+detail = "wiki Cow calf revid 526819 (2011-05-08), line 18: |always drops = [[Bones]], [[raw beef]], and [[cowhide]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-calf"
 claim_hash = "8cf3b42389"
 result = "ok"
-detail = "Wiki Cow calf revid 526819 (2011-05-08, before build 2011-05-23), Drops section, full text lines 28-34. Rows in page order: Cowhide x1 Always (line 29); Raw beef x1 Always (line 30); Bones x1 Always (line 31); Sling x1 Uncommon (line 32); Staff of air x1 Uncommon (line 33). All five rows match the claim exactly. Numbers: five rows, quantity 1 on each row (all Quantity=1 at lines 29-33), matching the claim's x1 on each. The Charms row is {{Charm:Cow calf}} (line 42), not expanded, as the claim says. Lines 18 and 31 (infobox always-drops and the table) are consistent with the rows."
+detail = "wiki Cow calf revid 526819 (2011-05-08), Drops section lines 29-33, in order: Cowhide Quantity=1 Rarity=Always; Raw beef Quantity=1 Always; Bones Quantity=1 Always; Sling Quantity=1 Uncommon; Staff of air Quantity=1 Uncommon. Numbers: x1 x5, all Quantity=1. No note on the page limits these rows. Charms are {{Charm:Cow calf}}, not listed, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"

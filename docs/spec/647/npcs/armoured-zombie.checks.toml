@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f5810976bc"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 9: '|LP = 850'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b12e969b20"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 13: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "debdd832d5"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 14: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d2327f75b6"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 15: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "10680370fb"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 17: '|attack style = [[Melee]], [[Ranged]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "543f69e5b6"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 18: '|max hit = 86 (melee and Ranged)'. Our computed max hit is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6de46616e4"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 19: '|weakness = [[Salve amulet]] [[Salve amulet (e)|(e)]], [[Crumble Undead]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "52e673ceff"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 16: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ea6446d795"
-result = "ok"
-detail = "wiki Armoured zombie revid 519760 (2011-05-10), infobox line 22: '|examine' with the three quoted strings, matching the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f377b62f04"
-result = "ok"
-detail = "wiki Armoured zombie, revid 519760 (2011-05-10), line 10: '|slaylvl = 1'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "296193c30b"
-result = "ok"
-detail = "wiki Armoured zombie, revid 519760 (2011-05-10), line 12: '|members = Yes'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1eedb382d8"
-result = "ok"
-detail = "wiki Armoured zombie, revid 519760 (2011-05-10), line 20: '|always drops = [[Bones]]'; also line 68: 'DropsLine Name=Bones Quantity=1 Rarity=Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "8b74a5fb11"
-result = "ok"
-detail = "wiki Armoured zombie, revid 519760 (2011-05-10), line 34: the bullet text matches the claim verbatim, from 'The Chaos Temple Dungeon during and after the Defender of Varrock quest' through 'you cannot reach locations such'. The claim as given ends at 'such ', so only that prefix is compared. Lines 35-37 hold further location bullets not included in the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0bbe5cdc1f"
-result = "ok"
-detail = "Wiki Armoured zombie revid 519760 (2011-05-10, date from the source entry, before build 2011-05-23), raw line 8: '|level = 85'; line 25: 'Armoured zombies are level 85 undead monsters that are encountered during the Defender of Varrock quest.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "armoured_zombie-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -199,10 +87,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0bbe5cdc1f"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 8: |level = 85. Numbers: 85 in claim, 85 in source. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f5810976bc"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 9: |LP = 850. Numbers: 850 in claim, 850 in source. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b12e969b20"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 13: |aggressive = Yes. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "debdd832d5"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 14: |poisonous = No. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d2327f75b6"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 15: |immune to poison = No. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "10680370fb"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 17: |attack style = [[Melee]], [[Ranged]]. Matches Melee, Ranged. Line 25 also describes melee (yellow crest) and ranged (blue crest) zombies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "543f69e5b6"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 18: |max hit = 86 (melee and Ranged). Numbers: 86 in claim, 86 in source. Matches. Our computed max hit was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6de46616e4"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 19: |weakness = [[Salve amulet]] [[Salve amulet (e)|(e)]], [[Crumble Undead]]. Matches Salve amulet (e), Crumble Undead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "52e673ceff"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 16: |attack speed = 6. Numbers: 6 in claim, 6 in source. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ea6446d795"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Infobox line 22: |examine = 'This is a rotten one.' or 'It hasn't quite got round to dying.' or 'He sure looks grave.' Matches all three strings."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f377b62f04"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). wiki-519760.txt line 10: |slaylvl = 1. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "296193c30b"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). wiki-519760.txt line 12: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1eedb382d8"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). wiki-519760.txt line 20: |always drops = [[Bones]]. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "8b74a5fb11"
+result = "ok"
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). The visible claim text matches wiki-519760.txt line 34 verbatim, from the Chaos Temple Dungeon bullet up to 'cannot reach locations such'. Numbers in claim: level 13 and Feb 1st 2011, both in line 34 (match). Claim text is truncated in the input received; the remainder was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "dac1ee125d"
 result = "ok"
-detail = "wiki-armoured-zombie revid 519760 (2011-05-10). Full text lines 65-129 match the claim row for row, in page order: '100% drops' has Bones x1 Always (line 68). 'Weapons, armour and ammunition' (71-80) has Mithril arrow x4, Steel mace x1, Adamant kiteshield x1, Dragon spear x1, Shield left half x1, Rune spear x1, Rune javelin x1, Rune full helm x1, with rarities Uncommon/Uncommon/Uncommon/Very rare x6. 'Runes' (83-89) has Cosmic 6, Chaos 12, Nature 3, Blood 3, Death 3, all Uncommon. 'Herbs' (92-103) has ten Grimy herbs x1, all Uncommon. 'Others' (109-129) has 19 rows matching the claim: Coins 50-2500 Common; Pure essence 3-16 (noted) Common; Zombie bone 1 Common; Eye of newt 1-4 (noted) Uncommon; Plank 9 (noted) Uncommon; Oak plank 5 (noted) Uncommon; Fishing bait 7 Uncommon; Teak plank 2 (noted) Rare; four Uncut gems x1 Rare; Loop half of a key, Tooth half of a key, Chaos talisman, Champion scroll (zombie), Court summons, Starved ancient effigy x1 Very rare; Rare drop table Varies Rare. Charm line is the template {{Charm:Armoured_zombie}} at line 107, as the claim says. Numbers checked: 1, 4, 1, 1, 1, 1, 1, 1, 1, 6, 12, 3, 3, 3, 1 (x10 herbs), 50, 2500, 3, 16, 1, 1, 4, 9, 5, 7, 2, 1 (x4 gems), 1 (x6 Very rare others), Varies. All match the claim. Page header date is not in the dump; the date 2011-05-10 comes from the revid line in the claim, which is before the build date 2011-05-23."
+detail = "wiki Armoured zombie, revid 519760, 2011-05-10 (before build 2011-05-23). Every row matches the Drops section, in the same order: 100% drops line 68 (Bones, Quantity=1, Always); Weapons lines 73-80 (Mithril arrow 4 Uncommon, Steel mace 1, Adamant kiteshield 1, Dragon spear/Shield left half/Rune spear/Rune javelin/Rune full helm 1 each Very rare); Runes lines 85-89 (Cosmic 6, Chaos 12, Nature 3, Blood 3, Death 3, all Uncommon); Herbs lines 94-103 (ten grimy herbs, 1 each, Uncommon); Others lines 111-129 (Coins 50-2500 Common; Pure essence 3-16 noted Common; Zombie bone 1 Common; Eye of newt 1-4 noted Uncommon; Plank 9 noted Uncommon; Oak plank 5 noted Uncommon; Fishing bait 7 Uncommon; Teak plank 2 noted Rare; four uncut gems 1 each Rare; Loop half and Tooth half of a key, Chaos talisman, Champion scroll (zombie), Court summons, Starved ancient effigy 1 each Very rare; Rare drop table Varies Rare). Numbers in claim: 1, 4, 1, 1, 1, 1, 1, 1, 1, 6, 12, 3, 3, 3, 1 x10 (herbs), 50-2500, 3-16, 1, 1-4, 9, 5, 7, 2, 1 x4 (gems), 1 x6 (Others very rare), Varies: all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

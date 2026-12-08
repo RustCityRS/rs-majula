@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "80270af860"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 7: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c22107b271"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6426675c20"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f5f32b82e1"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 12: |immune to poison = Yes. The wiki claim is confirmed; the implementation gap noted in the check request is a code issue, not a source issue."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "60f643904a"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 13: |attack style = [[Melee]], [[Ranged]], [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ad9faa51b9"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 14: |max hit = Varies. The source does not give a computed max-hit formula; the code-side comparison is out of scope for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f6cdcd7aac"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 15: |weakness = Stab > Crush > [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d7ffea6c09"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 17: |examine = It's got a cold stare."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8203a7d21f"
-result = "ok"
-detail = "wiki revid 547430, 2011-05-18, infobox line 8: |slaylvl = Not assigned"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "402005841e"
-result = "ok"
-detail = "wiki Plane-freezer Lakhrahnaz, revid 547430 (2011-05-18), line 9: '|members = No'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "0ef873b567"
-result = "ok"
-detail = "wiki Plane-freezer Lakhrahnaz, revid 547430 (2011-05-18), line 16: '|always drops = Nothing'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "537dac1939"
-result = "ok"
-detail = "Wiki Plane-freezer Lakhrahnaz revid 547430 (2011-05-18, before build 2011-05-23), line 6: '|level = Varies (7, 17, 25, 35, 57, 76, 104, 140, 174, 203, 233, 293, 329)', identical to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_cold_stare_boss_0-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -246,10 +150,107 @@ detail = "Cache all.npc line 222805 ([rand_cold_stare_boss_15]) has op2=Attack. 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "537dac1939"
+result = "ok"
+detail = "wiki Plane-freezer Lakhrahnaz revid 547430, 2011-05-18 (before build 2011-05-23). Line 6: |level = Varies (7, 17, 25, 35, 57, 76, 104, 140, 174, 203, 233, 293, 329). Numbers checked: all 13 match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "80270af860"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 7: |LP = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c22107b271"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 10: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6426675c20"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 11: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f5f32b82e1"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 12: |immune to poison = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "60f643904a"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 13: |attack style = [[Melee]], [[Ranged]], [[Magic]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ad9faa51b9"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 14: |max hit = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f6cdcd7aac"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 15: |weakness = Stab > Crush > [[Ranged]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d7ffea6c09"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 17: |examine = It's got a cold stare. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8203a7d21f"
+result = "ok"
+detail = "wiki revid 547430, 2011-05-18. Line 8: |slaylvl = Not assigned. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "402005841e"
+result = "ok"
+detail = "wiki Plane-freezer Lakhrahnaz revid 547430 (2011-05-18): line 9 '|members = No'. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0ef873b567"
+result = "ok"
+detail = "wiki Plane-freezer Lakhrahnaz revid 547430 (2011-05-18): line 16 '|always drops = Nothing'. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "14a2e35580"
 result = "ok"
-detail = "Wiki Plane-freezer Lakhrahnaz revid 547430 (2011-05-18), full raw text lines 43-54 'Drops' table, in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal gauntlets each Quantity=1 Rarity=Random; Dungeoneering journals Quantity=Various parts Rarity=Common. Matches the claimed rows and order."
+detail = "wiki Plane-freezer Lakhrahnaz revid 547430 (2011-05-18): Drops table lines 43-54 in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal gauntlets each Quantity=1 Rarity=Random; Dungeoneering journals Quantity='Various parts' Rarity=Common. Numbers: quantity 1 for all 11 gauntlets matches 'x1' in claim; no other numbers. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cee49528bd"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 7: '|LP = 300'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c6b67ad469"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 11: '|aggressive = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "5d86d7e931"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 12: '|poisonous = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "1dcfaa881d"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 13: '|immune to poison = No'. The shown best-match line was line 8 ('|slaylvl = No'), which does not settle it, so the full text was opened. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2be901f4fe"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 14: '|attack style = Melee'. Body text line 22 also says 'They use melee attacks'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8cd85e8bce"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 15: '|max hit = 50 (approx)'. Revid is before the 2011-05-23 build date. The claim is the wiki value only; the comparison with [proc,npc_melee_maxhit] is not made here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6e01134f30"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 16: '|weakness = Ranged'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0fee200856"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 18: '|examine = One of the inhabitants of the camp.'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7e83dbb187"
-result = "ok"
-detail = "wiki Camp dweller revid 524409 (2011-05-14), infobox line 8: '|slaylvl = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8611340cee"
-result = "ok"
-detail = "wiki Camp dweller revid 524409, 2011-05-14 (before build 2011-05-23): raw wikitext line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bc78e7ca00"
-result = "ok"
-detail = "wiki Camp dweller revid 524409, 2011-05-14 (before build 2011-05-23): raw wikitext line 17 '|always drops = [[Bones]]'. Line 22 prose also says they drop only bones."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "854c52a57d"
-result = "ok"
-detail = "Wiki Camp dweller revid 524409 (2011-05-14), inside {{Infobox Monster: '|level = 31, 41' (line 6 of wiki-524409.txt)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mdaughter_camp_male1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -134,10 +38,107 @@ detail = "Cache all.npc:56778 [mdaughter_camp_female3] op2=Attack (name=Camp dwe
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "854c52a57d"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 6: '|level = 31, 41'. Numbers 31 and 41 both present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cee49528bd"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 7: '|LP = 300'. Number 300 present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c6b67ad469"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 11: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "5d86d7e931"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1dcfaa881d"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 13: '|immune to poison = No'. The shown best-match line (8, '|slaylvl = No') is not the matching line; line 13 is the direct match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2be901f4fe"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 14: '|attack style = Melee'. Line 22 prose: 'They use melee attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8cd85e8bce"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 15: '|max hit = 50 (approx)'. Number 50 present; '(approx)' matches. Our code's max hit formula was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6e01134f30"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 16: '|weakness = Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0fee200856"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 18: '|examine = One of the inhabitants of the camp.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7e83dbb187"
+result = "ok"
+detail = "revid 524409 (2011-05-14), wikitext line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8611340cee"
+result = "ok"
+detail = "wiki Camp dweller, revid 524409 (2011-05-14), line 10: '|members = Yes'. Claim number check: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bc78e7ca00"
+result = "ok"
+detail = "wiki Camp dweller, revid 524409 (2011-05-14), line 17: '|always drops = [[Bones]]'. Line 22 also says they 'drop only bones'. Claim number check: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "6556056766"
 result = "ok"
-detail = "Wiki Camp dweller revid 524409 (2011-05-14), section '100% drops': {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} as the only row; infobox '|always drops = Bones'. No notes on the page limit the drop to places, levels or quests."
+detail = "wiki Camp dweller, revid 524409 (2011-05-14), under '===100% drops===' (line 30), line 32: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Numbers in claim: 1 (Quantity=1), matches. Line 17 '|always drops = Bones' and line 22 'drop only bones' agree. Revid date is before build date 2011-05-23. The IMPL GAP note is an implementation note, not part of the wiki claim, so it does not change the result."
 checked = "2026-12-07"
 by = "haiku-5.5"

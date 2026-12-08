@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "eb60f20fc1"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 7: |LP = 1600"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "59aeaaf292"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f1ecadeaa8"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f32c2a963b"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 12: |immune to poison = Yes; body line 23: 'Glod is immune to poison-based attacks.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a628073288"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "fce72553c4"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 14: |max hit = 240 (approx)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7761c698b6"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 15: |weakness = Ranged attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "3184330c67"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 17: |examine = A cloud giant."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d4c4646331"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), infobox line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "df9c7bd9d4"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), Infobox Monster line 9: '|members = Yes'. Source is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "db3ccefb4d"
-result = "ok"
-detail = "wiki Glod revid 534350 (2011-04-21), Infobox Monster line 16: '|always drops = 2 [[Big bones]], 2 uncut [[gems]], [[golden goblin]]'. Source is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "627cd72168"
-result = "ok"
-detail = "Wiki Glod revid 534350 (2011-04-21, before build date) line 6 reads '|level = 118/138'. Line 21 of the same revision gives the prose 'Combat level of 138'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "grim_glod-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc:150835-150838 ([grim_glod], 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "627cd72168"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 6: |level = 118/138. Numbers 118 and 138 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "eb60f20fc1"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 7: |LP = 1600. Number 1600 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "59aeaaf292"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f1ecadeaa8"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f32c2a963b"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 12: |immune to poison = Yes. Prose line 23 also says 'Glod is immune to poison-based attacks.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a628073288"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "fce72553c4"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 14: |max hit = 240 (approx). Number 240 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7761c698b6"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 15: |weakness = Ranged attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3184330c67"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 17: |examine = A cloud giant."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d4c4646331"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "df9c7bd9d4"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 9: '|members = Yes'. Claim 'members: Yes' matches. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "db3ccefb4d"
+result = "ok"
+detail = "wiki Glod revid 534350 (2011-04-21), line 16: '|always drops = 2 [[Big bones]], 2 uncut [[gems]], [[golden goblin]]'. Claim matches. Numbers: 2 (Big bones) and 2 (uncut gems) both match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8c38adaca7"
 result = "ok"
-detail = "Wiki Glod revid 534350 (2011-04-21), Drops section in page order: '100% drop' (lines 30-33) = Big bones x2 Always, Golden goblin x1 Always; 'Other drops' (lines 36-41) = Uncut ruby x1 Common, Uncut sapphire x1 Common, Watering can x1 Common, Long bone x1 Rare. All six rows match the claim's rows, quantities, rarities and headings. Revid date is before the 2011-05-23 build date."
+detail = "wiki Glod revid 534350 (2011-04-21), Drops section lines 29-42. '100% drop' table (line 31-34): Big bones Quantity=2 Rarity=Always (line 32); Golden goblin Quantity=1 Rarity=Always (line 33). 'Other drops' table (lines 36-42): Uncut ruby Quantity=1 Rarity=Common (line 38); Uncut sapphire Quantity=1 Rarity=Common (line 39); Watering can Quantity=1 Rarity=Common (line 40); Long bone Quantity=1 Rarity=Rare (line 41). Row order, quantities, rarities and section headings all match the claim. Numbers: 2, 1, 1, 1, 1, 1 all match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

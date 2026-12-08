@@ -31,111 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2aad0ac8d3"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21), infobox line 7: '|LP = 790'. Note: the prose (line 27) gives 2550 for the last form; that is a separate claim and does not change the infobox value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "14d9c0105b"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21), infobox line 10: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "77902c743e"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21), infobox line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "502547e1e5"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21), infobox line 12: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "565575a660"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21), infobox line 13: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f4fd998e94"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 16: '|max hit = *34 (First form)'. Line 27 prose also gives 34 for the first form. Max-hit formula output not compared, per the note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "eea144c348"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 15: '|weakness = Aggressive attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "4120185f23"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 14: '|attack speed = {{Speed Bar|6}} (Forms 1-3)<br />{{Speed Bar|9}} (Final form)'. The claimed labels match. The claim omits the Speed Bar values 6 and 9, which the source also gives."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7efe2723f8"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 21: '|examine = During Fremennik Trials: Your challenge awaits! ... During Blood Runs Deep: He keeps on living! or He just keeps on going.' Markup stripped, text matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "a32e8747e8"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "b83e554bc5"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b9b1266180"
-result = "ok"
-detail = "wiki Koschei the deathless revid 539914 (2011-05-21), line 20: '|always drops = [[Fremennik blade]]'. Line 27 prose also says the reward is a Fremennik blade."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e6a711af1b"
-result = "ok"
-detail = "Wiki Koschei the deathless revid 539914 (2011-05-21, before build 2011-05-23), Infobox Monster line 6: '|level = N/A'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_enemy1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -164,5 +59,109 @@ fact = "viking_enemy4-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [viking_enemy4] line 43783: op2=Attack. The wiki's 'usually of a higher level' qualifier is not in the claim, so it does not affect the result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e6a711af1b"
+result = "ok"
+detail = "wiki Koschei the deathless, revid 539914, 2011-05-21 (before build 2011-05-23). Infobox line 6: '|level = N/A'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2aad0ac8d3"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 7: '|LP = 790'. Numbers: 790 found in line 7. The 2550 LP in the prose (line 27, final form) is a different field and is not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "14d9c0105b"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "77902c743e"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "502547e1e5"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "565575a660"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f4fd998e94"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 16: '|max hit = *34 (First form)'. Numbers: 34 found in line 16 and in prose line 27 ('34 in his first form'). Formula output not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "eea144c348"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 15: '|weakness = Aggressive attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4120185f23"
+result = "ok"
+detail = "wiki revid 539914, 2011-05-21 (before build). Infobox line 14: '|attack speed = {{Speed Bar|6}} (Forms 1-3)<br />{{Speed Bar|9}} (Final form)'. The claim text '(Forms 1-3) (Final form)' appears in the source. The Speed Bar values 6 (forms 1-3) and 9 (final form) are not in the claim text. Numbers in claim: 1, 3 found in line 14."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a32e8747e8"
+result = "ok"
+detail = "wiki Koschei the deathless revid 539914, 2011-05-21 (before build 2011-05-23). Line 8 of the wiki-539914.txt dump: '|slaylvl = No'. Claim value 'No' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b83e554bc5"
+result = "ok"
+detail = "wiki Koschei the deathless revid 539914, 2011-05-21 (before build 2011-05-23). Line 9 of the wiki-539914.txt dump: '|members = Yes'. Claim value 'Yes' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b9b1266180"
+result = "ok"
+detail = "wiki Koschei the deathless revid 539914, 2011-05-21 (before build 2011-05-23). Line 20 of the wiki-539914.txt dump: '|always drops = [[Fremennik blade]]'. Line 27 also says defeating the fourth form rewards a Fremennik blade. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "23c993ad3d"
+result = "ok"
+detail = "wiki Koschei the deathless revid 539914, 2011-05-21. Line 21 reads: '''During [[Fremennik Trials]]:'''Your challenge awaits!<br>'''During [[Blood Runs Deep]]:''' He keeps on living! ''or'' He just keeps on going. This matches the claim. The claim has no numbers. Revid date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "98851921b1"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 8 '|LP = Varies' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "526b2092ef"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 11 '|aggressive = Yes' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "45fac8f493"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 12 '|poisonous = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "3ac7a9cf9d"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 13 '|immune to poison = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8de4f77659"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 14 '|attack style = [[Magic]]' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "39a332b0e3"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 15 '|max hit = Varies (750 at level 220)' matches the claim. The max-hit formula comparison was not done here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "4406761a52"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 16 '|weakness = [[Ranged]]' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "62242f9542"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 18 '|examine = A former adventurer, slain and resurrected by a necrolord.' matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d86b4cd5ac"
-result = "ok"
-detail = "revid 553633, 2011-03-19: line 9 '|slaylvl = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "48d3c22f3a"
-result = "ok"
-detail = "wiki Skeletal sorcerer, revid 553633, 2011-03-19 (before build 2011-05-23), line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a13449e17a"
-result = "ok"
-detail = "wiki Skeletal sorcerer, revid 553633, 2011-03-19 (before build 2011-05-23), line 17: '|always drops = Nothing'. Line 17 is not among the lines shown in the summary; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b046837ad8"
-result = "ok"
-detail = "Wiki Skeletal sorcerer revid 553633 (2011-03-19, before build 2011-05-23), Infobox Monster line 7: '|level = (?, 61, 118, 206, 220, ?)'. Matches the claimed tuple exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_trio_magic_melee_01-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -460,5 +363,101 @@ fact = "rand_trio_magic_magic_15-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:256851-256863 [rand_trio_magic_magic_15]: op2=Attack, name=Skeletal sorcerer. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), dump wiki-533770.txt line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (line 12: primary button gives the default action)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b046837ad8"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 7: |level = (?, 61, 118, 206, 220, ?). Numbers 61, 118, 206, 220 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "98851921b1"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 8: LP = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "526b2092ef"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "45fac8f493"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3ac7a9cf9d"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8de4f77659"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 14: |attack style = [[Magic]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "39a332b0e3"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 15: |max hit = Varies (750 at level 220). Numbers 750 and 220 both match. Max hit formula output not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4406761a52"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 16: |weakness = [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "62242f9542"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 18: |examine = A former adventurer, slain and resurrected by a necrolord."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d86b4cd5ac"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633 (2011-03-19), infobox line 9: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "48d3c22f3a"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633, 2011-03-19 (before build 2011-05-23). Infobox line 10: '|members = Yes'. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a13449e17a"
+result = "ok"
+detail = "wiki Skeletal sorcerer revid 553633, 2011-03-19 (before build 2011-05-23). Infobox line 17: '|always drops = Nothing'. Claim has no other numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

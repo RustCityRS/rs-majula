@@ -23,102 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "0b1bdb0b34"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 7: '|LP = 450'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "5cfb7020ce"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "74fe94b847"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "da749d6113"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 13 of the full text: '|immune to poison = No' (not in the best-match lines, found in the full wikitext)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "601770eefe"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 14: '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2e6b0d894c"
-result = "ok"
-detail = "wiki-white-wolf revid 561332 (2011-05-18, before build date 2011-05-23), Infobox Monster, line 15: '|max hit = 60 (approx)'. The max-hit formula output was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1fe4132aac"
-result = "ok"
-detail = "wiki White wolf, revid 561332 (2011-05-18, before build 2011-05-23), line 17: |examine = A vicious mountain wolf."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7859af01af"
-result = "ok"
-detail = "wiki White wolf, revid 561332 (2011-05-18), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8d8e0504fb"
-result = "ok"
-detail = "wiki White wolf, revid 561332 (2011-05-18), line 10: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "977113fb53"
-result = "ok"
-detail = "wiki White wolf, revid 561332 (2011-05-18), line 16: |always drops = [[Wolf bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "c25058c14f"
-result = "ok"
-detail = "wiki White wolf, revid 561332 (2011-05-18), lines 24-25: ==Locations== then *[[White Wolf Mountain]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d1887f3cd6"
-result = "ok"
-detail = "Wiki White wolf revid 561332 (2011-05-18), line 6 of the infobox: '|level = 38'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "whitewolf_sentry-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -135,10 +39,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d1887f3cd6"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 6: |level = 38. Numbers: 38 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "0b1bdb0b34"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 7: |LP = 450. Numbers: 450 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5cfb7020ce"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "74fe94b847"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "da749d6113"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "601770eefe"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2e6b0d894c"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 15: |max hit = 60 (approx). Numbers: 60 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1fe4132aac"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 17: |examine = A vicious mountain wolf."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7859af01af"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 8: |slaylvl = 1. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8d8e0504fb"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18), line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "977113fb53"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18, before build 2011-05-23), infobox line 16: '|always drops = [[Wolf bones]]'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "c25058c14f"
+result = "ok"
+detail = "wiki White wolf revid 561332 (2011-05-18, before build 2011-05-23), Locations section line 25: '*[[White Wolf Mountain]]'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8bbea9049d"
 result = "ok"
-detail = "wiki-white-wolf, revid 561332, 2011-05-18 (before build 2011-05-23). Full text: line 28 '===100% Drop===' heading, line 30 '{{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}}' inside the DropsTableHead table (matches 'Wolf bones x1 Always under 100% Drop'). Line 34 '{{Charm:White_wolf}}' sits under a separate '===Charms===' heading, so no charm rows are listed, as the claim says. Numbers in claim: 1 (quantity) -> source Quantity=1, match. Line 16 '|always drops = Wolf bones' agrees."
+detail = "wiki White wolf revid 561332 (2011-05-18, before build 2011-05-23). Full text: line 28 '===100% Drop===', line 30 '{{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}}' is the only DropsLine row (lines 29 and 31 are table head/close). Line 33-34 Charms section is '{{Charm:White_wolf}}' only, unexpanded. Numbers: x1 (Quantity=1) matches; the '100%' heading matches. The IMPL GAP note is outside the source's claim scope and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

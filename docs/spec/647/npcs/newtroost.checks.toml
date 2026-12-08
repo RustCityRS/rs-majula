@@ -1,77 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "3b136308f0"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 7: |LP = 180"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3742399d80"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 9: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1fad0697dd"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 10: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "be2aaacd41"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 11: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "147b9e6806"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 12: |max hit = 300 (approx). The generator's note says the max hit is not compared to the engine formula here; this check covers only the wiki value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "b173349c8f"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 14: |examine = Since when did newts have beaks?"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "4c4a13e48b"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 8: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "31fc09e123"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), line 13: |always drops = [[Bones]], [[Eye of newt]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4aef8b61fa"
-result = "ok"
-detail = "wiki Newtroost revid 545081 (2011-05-18), raw line 6: |level = 19"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "tol_newtroost-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -79,10 +6,83 @@ detail = "Cache npc:tol_newtroost (content/647/scripts/_unpack/all.npc:142705) h
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4aef8b61fa"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 6: '|level = 19'. Numbers: 19 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3b136308f0"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 7: '|LP = 180'. Numbers: 180 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3742399d80"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 9: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1fad0697dd"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "be2aaacd41"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 11: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "147b9e6806"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 12: '|max hit = 300 (approx)'. Numbers: 300 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b173349c8f"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 14: '|examine = Since when did newts have beaks?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4c4a13e48b"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 8: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "31fc09e123"
+result = "ok"
+detail = "wiki Newtroost revid 545081 (2011-05-18), wikitext line 13: '|always drops = [[Bones]], [[Eye of newt]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "b3bb68b146"
 result = "ok"
-detail = "Wiki Newtroost revid 545081 (2011-05-18). 100% table: line 26 Bones Quantity=1 Rarity=Always; line 27 Eye of newt Quantity=4, 6, 8, 12 Rarity=Always. Other table: line 32 Rune satchel Quantity=1 Rarity= (blank); line 33 Tea flask Quantity=1 Rarity= (blank). Rows and sections match the claim in page order."
+detail = "wiki Newtroost revid 545081 (2011-05-18), Drops section: line 26 'Bones, Quantity=1, Rarity=Always' under ===100%===; line 27 'Eye of newt, Quantity=4, 6, 8, 12, Rarity=Always' under ===100%===; line 32 'Rune satchel, Quantity=1, Rarity=' (blank) under ===Other===; line 33 'Tea flask, Quantity=1, Rarity=' (blank) under ===Other===. No page note limits these rows. Numbers: 1, 4, 6, 8, 12, 1, 1 (all match)."
 checked = "2026-12-07"
 by = "haiku-5.5"

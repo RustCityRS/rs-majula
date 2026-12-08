@@ -1,85 +1,4 @@
 [[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0def3742a7"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 10: |aggressive = Yes. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9cfd5d8b90"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 11: |poisonous = No. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "18b155949c"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 12: |immune to poison = No. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "535eebfa78"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 13: |attack style = Melee. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a7c78a10de"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 14: |max hit = 50 (approx). Before build date 2011-05-23. The formula comparison is not made here, as the generator note says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "80f9d74afe"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 16: |examine = He sold poisoned ingredients to the cave goblins. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ded8dc8ef2"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 8: |slaylvl = Not assigned. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "264633eb36"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267 (2011-05-19), full text line 9: |members = Yes. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "9500901d9b"
-result = "ok"
-detail = "wiki H.A.M. agent Walton, revid 536267, dated 2011-05-19 (before build 2011-05-23). Infobox line 15: '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4fad1ff7cd"
-result = "ok"
-detail = "Wiki H.A.M. agent Walton revid 536267 (2011-05-19, before the 2011-05-23 build date) Infobox Monster line 6: '|level = 50'. Matches the claimed 2011 wiki level of 50."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chosen_merchant_ham_combat_noprayer-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +27,85 @@ fact = "chosen_merchant_ham_combat_magic-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (dated 2011-04-29 in the source entry; the dump file has no timestamp header) lists 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button default actions. Cache content/647/scripts/_unpack/all.npc:71719 [chosen_merchant_ham_combat_magic] has op2=Attack, name=H.A.M. agent Walton."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4fad1ff7cd"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 6: '|level = 50'. Numbers in claim: 50 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0def3742a7"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 10: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9cfd5d8b90"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 11: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "18b155949c"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 12: '|immune to poison = No' (found in full text; not in the best-match lines shown). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "535eebfa78"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 13: '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a7c78a10de"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 14: '|max hit = 50 (approx)'. Numbers in claim: 50 (matches). Formula-derived value not checked here, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "80f9d74afe"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 16: '|examine = He sold poisoned ingredients to the cave goblins.' Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ded8dc8ef2"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 8: '|slaylvl = Not assigned'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "264633eb36"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 9: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "9500901d9b"
+result = "ok"
+detail = "wiki H.A.M. agent Walton, revid 536267, 2011-05-19 (before build 2011-05-23). Infobox line 15: '|always drops = Nothing'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

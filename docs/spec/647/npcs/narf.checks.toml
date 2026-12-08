@@ -1,94 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "26dd0fe836"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 7 '|LP = 70'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1b4c023304"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 10 '|aggressive = No'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "35872f5adf"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 11 '|poisonous = No'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a57bba9140"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 12 '|immune to poison = No'. The shown line 8 is '|slaylvl = No', so the match came from the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "bfb37ce8c8"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 14 '|attack style = Melee'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "990c0c2589"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 13 '|Max hit = 20 (approx)'. Only the wiki field is compared; the computed max hit is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9dcb79c743"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 16 '|examine = Looks unpleasant.'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8d121ee185"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 8 '|slaylvl = No'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "703178cc3f"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18): line 9 '|members = No'. Full text confirms."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3ea70ad3e8"
-result = "ok"
-detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23) wikitext line 15: '|always drops = [[Bones]]'. Matches the claim 'always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "fe9f95701c"
-result = "ok"
-detail = "Wiki Narf revid 544886 (2011-05-18), Infobox Monster line 6: '|level = 2'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "falador_doric_area_man2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -97,10 +7,99 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "fe9f95701c"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 6: |level = 2. Numbers in claim: 2 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "26dd0fe836"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 7: |LP = 70. Numbers in claim: 70 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1b4c023304"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "35872f5adf"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a57bba9140"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 12 of full text: |immune to poison = No. (Not in the best-matching lines; found in the full source.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bfb37ce8c8"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "990c0c2589"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 13: |Max hit = 20 (approx). Numbers in claim: 20 (matches). Formula output not compared, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9dcb79c743"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 16: |examine = Looks unpleasant."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8d121ee185"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "703178cc3f"
+result = "ok"
+detail = "wiki Narf revid 544886 (2011-05-18, before build 2011-05-23), line 9: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3ea70ad3e8"
+result = "ok"
+detail = "wiki-narf revid 544886 (2011-05-18, before build 2011-05-23) line 15: '|always drops = [[Bones]]'. Numbers in claim: none. Source has no other always-drop value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-falador_doric_area_man2"
 claim_hash = "6b82ab12b8"
 result = "ok"
-detail = "wiki Narf revid 544886, 2011-05-18 (before build 2011-05-23), full text file. Every row matches: Bones x1 Always (line 27, 100% table); Chaos rune 2, 4 (line 32); Earth rune 4 (line 33); Earth talisman 1 (line 34); Fire rune 6 (line 35); Mind rune 9 (line 36); Bronze med helm 1 (line 41); Iron dagger 1 (line 42); Staff of air 1 (line 43); Bronze arrow 7 (line 44); Bronze bolts 2-12 (line 45); Grimy guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed each 1 (lines 50-60, Herbs(m) heading); Nothing 0 (line 65); Coins 3, 5, 15 (line 66); Fishing bait with no quantity (line 67); Copper ore 1 (line 68); Cabbage 1 (line 69); Clue scroll (easy) 1 Rare with Members note (line 70). Rarity is blank on all other rows, as claimed. Numbers checked: 1, 2, 4, 1, 6, 9, 1, 1, 1, 7, 2-12, 1 (x11 herbs), 0, 3, 5, 15, 1, 1, 1; all match the source."
+detail = "wiki-narf revid 544886 (2011-05-18, before build 2011-05-23), Drops section, all rows match in page order: line 27 Bones Quantity=1 Rarity=Always (100%); lines 32-36 Chaos rune 2, 4 / Earth rune 4 / Earth talisman 1 / Fire rune 6 / Mind rune 9 (Runes and Talismans, Rarity blank); lines 41-45 Bronze med helm 1 / Iron dagger 1 / Staff of air 1 / Bronze arrow 7 / Bronze bolts 2-12 (Weapons, Ammunition and Armour); lines 50-60 eleven Grimy herbs, each Quantity=1 (Herbs(m)); lines 65-70 Nothing 0 / Coins 3, 5, 15 / Fishing bait (Quantity blank) / Copper ore 1 / Cabbage 1 / Clue scroll (easy) 1 Rarity=Rare with raritynotes Members (Other). Numbers in claim (1, 2, 4, 6, 9, 7, 2-12, 0, 3, 5, 15) all appear in the matching lines."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -23,110 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "eafa02e05c"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 7: '|LP = 1500'. The cache hitpoints=1400 (all.npc:37474) disagrees; that conflict is tracked under troll_general-lp-conflict, not here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0c5f9f40d8"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "b9e678b138"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f4ea8077bb"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 13: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f3aba95c85"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 14: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8d2dbf0b9a"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23) infobox line 16: '|max hit = 386'. Our formula-derived max hit was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "88cbe59e2a"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 17: '|weakness = Magic, Stab'. Prose (line 29) also says 'a considerable weakness to stab'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "61a30bfdd7"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 15: '|attack speed = 6'. Lines shown by the source did not include it; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c4b6a73d08"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 19: '|examine = One of the Troll Generals.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "42c92df5fb"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "123a7342d8"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "54905c30d6"
-result = "ok"
-detail = "wiki Troll general revid 559171 (2011-05-22), infobox line 18: '|always drops = Big Bones'; drop table line 38 '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a134527e71"
-result = "ok"
-detail = "Wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23), line 6: '|level = 113, 171'. Same line appears twice in the shown lines; the full text confirms it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "troll_general-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -151,10 +47,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a134527e71"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 6: '|level = 113, 171'. Numbers 113 and 171 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "eafa02e05c"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 7: '|LP = 1500'. Number 1500 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0c5f9f40d8"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "b9e678b138"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f4ea8077bb"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f3aba95c85"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 14: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8d2dbf0b9a"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 16: '|max hit = 386'. Number 386 found. Only the wiki claim is judged here; the [proc,npc_melee_maxhit] formula output is not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "88cbe59e2a"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 17: '|weakness = Magic, Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "61a30bfdd7"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 15: '|attack speed = 6'. Number 6 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c4b6a73d08"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22), line 19: '|examine = One of the Troll Generals.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "42c92df5fb"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23): line 8 '|slaylvl = 1'. Numbers in claim: 1, found on line 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "123a7342d8"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23): line 10 '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "54905c30d6"
+result = "ok"
+detail = "wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23): line 18 '|always drops = Big Bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-troll_general"
 claim_hash = "930c4f6090"
 result = "ok"
-detail = "wiki-troll-general, revid 559171, dated 2011-05-22 (before build 2011-05-23). All 34 rows match in page order and section: 100% drop: Big bones x1 Always (line 38). Weapons and armour: 9 rows, all x1 Uncommon except Rune javelin and Granite shield Rare (lines 43-51). Magic: Nature rune x16 Common (line 56), Law rune x4 Common (line 57), Earth rune 25, 65, 80 Uncommon (line 58), Nature talisman x1 Uncommon (line 59). Raw materials: Raw tuna 4 noted Uncommon (line 64), Uncut sapphire, emerald and ruby x1 Uncommon (lines 65-67), Coal 6 noted Uncommon (line 68). Herbs: 10 Grimy rows x1 Uncommon (lines 74-83). Other drops: Coins 20, 40, 135, 190 Uncommon (line 92), Long bone, Curved bone, Tooth half of a key, Court summons x1 Uncommon (lines 93-96), Starved Ancient Effigy x1 Rare (line 96). Charms template {{Charm:Troll_general}} not expanded (line 88). Numbers checked: 1, 16, 4, 25, 65, 80, 6, 20, 40, 135, 190 all present with the claimed values. Single wiki source."
+detail = "wiki Troll general revid 559171 (2011-05-22, before build 2011-05-23). Every row matches the page: '100% drop' line 38 Big bones x1 Always; 'Weapons and armour' lines 43-51 (9 rows, all x1; Rare for Rune javelin and Granite shield, Uncommon for the rest); 'Magic' lines 56-59 (Nature rune x16 Common, Law rune x4 Common, Earth rune x25, 65, 80 Uncommon, Nature talisman x1 Uncommon); 'Raw materials' lines 64-68 (Raw tuna x4 noted, Uncut sapphire/emerald/ruby x1, Coal x6 noted, all Uncommon); 'Herbs' lines 74-83 (10 Grimy herbs x1 Uncommon); 'Other drops' lines 92-96 (Coins x20, 40, 135, 190 Uncommon; Long bone, Curved bone, Tooth half of a key, Court summons x1 Uncommon; Starved Ancient Effigy x1 Rare). Numbers in claim: 1, 16, 4, 6, 25, 65, 80, 20, 40, 135, 190, all found. Charms rows are the unexpanded {{Charm:Troll_general}} template and are not claimed."
 checked = "2026-12-07"
 by = "haiku-5.5"

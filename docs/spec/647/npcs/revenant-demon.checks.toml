@@ -1,96 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "bad12a23e1"
+fact = "wildyghost_lesserdemon-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 7 '|LP = 800'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f1b4cdb38d"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 11 '|aggressive = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "db89386776"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 12 '|poisonous = Yes (Members only) (70)'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2807658c73"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 13 '|immune to poison = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9beb8fca23"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 14 '|attack style = [[Melee]], [[Magic]], and [[Range]]' (wikilinks stripped, text is Melee, Magic, and Range)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "1d76595ab6"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 16 '|max hit = 250 (approx)(Magic), 250-260(Range), 150(melee)'. Prose at line 26 says max hit of 250 with melee capped at 150; the infobox field is the one the claim matches"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9854e7f82f"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 17 '|weakness = [[Salve Amulet]], [[Salve Amulet (e)]], [[Crumble Undead]], Slash' (wikilinks stripped gives Salve Amulet, Salve Amulet (e), Crumble Undead, Slash)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "b587ab2ece"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 15 '|attack speed = 5'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c7a1ec749d"
-result = "ok"
-detail = "revid 549972 (2011-05-22, before build 2011-05-23): full text line 20 '|examine = The essence of a demon slain during the god wars.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f0757b4f95"
-result = "ok"
-detail = "wiki Revenant demon revid 549972, 2011-05-22 (before build 2011-05-23). Line 8: '|slaylvl = 1'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3538467fa0"
-result = "ok"
-detail = "wiki Revenant demon revid 549972, 2011-05-22 (before build 2011-05-23). Line 10: '|members = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "61f9c54af9"
-result = "ok"
-detail = "wiki Revenant demon revid 549972, 2011-05-22 (before build 2011-05-23). Line 18: '|always drops = Nothing'. Matches the claim."
+detail = "wiki-game-controls-533770 (revid 533770, dated 2011-04-29, before build 2011-05-23) line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:279322-279327 [wildyghost_lesserdemon]: op2=Attack, name=Revenant demon, bas=bas_571, size=2. The claim drops the 'usually of a higher level' qualifier but does not contradict the source. Combat styles and combat messages are not covered by this check."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -99,16 +11,103 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "0f43345022"
 result = "ok"
-detail = "Wiki Revenant demon revid 549972 (2011-05-22, before build 2011-05-23) line 6: '|level = 98' within {{Infobox Monster}}."
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 6: '|level = 98'. Numbers in claim: 98, found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "bad12a23e1"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 7: '|LP = 800'. Numbers in claim: 800, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "wildyghost_lesserdemon-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "f1b4cdb38d"
 result = "ok"
-detail = "wiki-game-controls-533770 (revid 533770, dated 2011-04-29, before build 2011-05-23) line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:279322-279327 [wildyghost_lesserdemon]: op2=Attack, name=Revenant demon, bas=bas_571, size=2. The claim drops the 'usually of a higher level' qualifier but does not contradict the source. Combat styles and combat messages are not covered by this check."
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 11: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "db89386776"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 12: '|poisonous = Yes (Members only) (70)'. Numbers in claim: 70, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2807658c73"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 13: '|immune to poison = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9beb8fca23"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 14: '|attack style = [[Melee]], [[Magic]], and [[Range]]' (links stripped gives 'Melee, Magic, and Range'). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1d76595ab6"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 16: '|max hit = 250 (approx)(Magic), 250-260(Range), 150(melee)'. Numbers in claim: 250, 250, 260, 150, all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9854e7f82f"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 17: '|weakness = [[Salve Amulet]], [[Salve Amulet (e)]], [[Crumble Undead]], Slash' (links stripped gives 'Salve Amulet, Salve Amulet (e), Crumble Undead, Slash'). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b587ab2ece"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 15: '|attack speed = 5'. Numbers in claim: 5, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c7a1ec749d"
+result = "ok"
+detail = "wiki Revenant demon revid 549972 (2011-05-22), infobox line 20: '|examine = The essence of a demon slain during the god wars.' No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f0757b4f95"
+result = "ok"
+detail = "wiki Revenant demon, revid 549972, 2011-05-22 (before build 2011-05-23). Line 8: |slaylvl = 1. Numbers: 1 in claim, 1 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3538467fa0"
+result = "ok"
+detail = "wiki Revenant demon, revid 549972, 2011-05-22 (before build 2011-05-23). Line 10: |members = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "61f9c54af9"
+result = "ok"
+detail = "wiki Revenant demon, revid 549972, 2011-05-22 (before build 2011-05-23). Line 18: |always drops = Nothing. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -116,6 +115,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "270a766539"
 result = "ok"
-detail = "wiki-revenant-demon (revid 549972, dated 2011-05-22, before build 2011-05-23): the Drops section has the same rows in the same order as the claim. Weapons: 20 rows, Rune longsword Common, Vesta's longsword Very rare, all others Unknown. Armour: 27 rows. Brawling Gloves: 13 rows, firemaking Very rare, others Unknown. Ancient artefacts: 17 rows, Bandos statuette Rare, Zamorak statuette Rare, others Unknown. Other: Coins Common and Amulet of glory Rare, both with blank quantity on the wiki (claim 'x' matches). The wiki's '{{DropsLine}}' rows are the only source for these rows. The page's 'Rarity=Unknown' values are reproduced as 'Unknown'. The IMPL GAP note is not part of this check."
+detail = "wiki Revenant demon, revid 549972, 2011-05-22 (before build 2011-05-23). Full text lines 34-132, Drops section. Every row in the claim matches a DropsLine in the same section order and under the same subheading (Weapons lines 37-56, Armour lines 61-87, Brawling Gloves lines 92-104, Ancient artefacts lines 109-125, Other lines 130-131). Quantity is 1 on every row (Coins and Amulet of glory have a blank quantity in the source, and the claim gives no quantity for them). Rarity matches on every row: Rune longsword Common (l.37), Vesta's longsword Very rare (l.46), Brawling gloves (firemaking) Very rare (l.97), Bandos statuette Rare (l.120), Zamorak statuette Rare (l.122), Coins Common (l.130), Amulet of glory Rare (l.131), all others Unknown. Numbers: quantity 1 on each row, 1 in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

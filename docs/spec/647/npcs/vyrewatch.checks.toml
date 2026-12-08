@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "95036a645a"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 7: |LP = 750 / 950 / 1050 / 1150 / 1250"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c815eee1b4"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 12: |aggressive = Yes (outside of [[Meiyerditch]]) Sometimes in [[Meiyerditch]] (link markup only)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2d655fca35"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 10: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dfb519084b"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 11: |immune to poison = Yes. Trivia line 61 says poison-killing was fixed and vyrewatch were given poison immunity. Implementation gap noted by generator, not a source conflict: npc cache has no poison-immunity param and poison scripts do not check one."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "dc8948ab0b"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "eb49eceee7"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 15: |max hit = 110 (approx) / 150 /160 / 170 / 170. The claim matches the wiki text only; the generator's note says our computed max hit (proc npc_melee_maxhit) was not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c7b863c045"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 16: |weakness = [[Ivandis flail]] (Crush) (link markup only)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "b28ef325e8"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 14: |attack speed = 5"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a649e23695"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 19: |examine = \"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\""
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "317e40a73b"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 8 of the raw wikitext: '|slaylvl = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "82bbd39171"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 9 of the raw wikitext: '|members = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e4c8c05cfd"
-result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 17 of the raw wikitext: '|always drops = [[Vyre corpse]]' in Infobox Monster. Line 57 (Trivia) also says their only drop is the Vyre corpse."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b48f227b2a"
-result = "ok"
-detail = "Wiki Vyrewatch revid 560601 (2011-05-18, before build date 2011-05-23), line 6: '|level = 85 / 110 / 120 / 130 / 140'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vyrewatch-void"
-claim_hash = "456d9174f0"
-result = "ok"
-detail = "Void (not a 2011 source, judged on code only) ~/src/void/data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml: [vyrewatch] (line 179, id 7691) has drop_table = \"vyrewatch\" (line 181). The same drop_table line also appears at lines 193, 206 and in later vyrewatch variants. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "vyrewatch-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -782,10 +670,123 @@ detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b48f227b2a"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 6: |level = 85 / 110 / 120 / 130 / 140. Numbers in claim 85, 110, 120, 130, 140: all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "95036a645a"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 7: |LP = 750 / 950 / 1050 / 1150 / 1250. Numbers in claim 750, 950, 1050, 1150, 1250: all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c815eee1b4"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 12: |aggressive = Yes (outside of [[Meiyerditch]]) Sometimes in [[Meiyerditch]] (link markup only differs from claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2d655fca35"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dfb519084b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 11: |immune to poison = Yes. Also line 61 (trivia): vyrewatch were given immunity to poison after a brief poisoning exploit was fixed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "dc8948ab0b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "eb49eceee7"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 15: |max hit = 110 (approx) / 150 /160 / 170 / 170. Numbers in claim 110, 150, 160, 170, 170: all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c7b863c045"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 16: |weakness = [[Ivandis flail]] (Crush). Line 24 also names the Ivandis flail as the lone exception to weapon immunity."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b28ef325e8"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 14: |attack speed = 5. Number in claim 5: found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a649e23695"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 19: |examine = \"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\""
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "317e40a73b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 8: |slaylvl = No. Claim value 'No' matches. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "82bbd39171"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 9: |members = Yes. Claim value 'Yes' matches. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e4c8c05cfd"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 17: |always drops = [[Vyre corpse]]. Claim 'Vyre corpse' matches. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e37fd0c96b"
 result = "ok"
-detail = "wiki Vyrewatch revid 560601 (2011-05-18), Drops section, line 37: {{DropsLine|Name=Vyre corpse|Quantity=1|Rarity=Always}} is the only row in the table, so the rows are Vyre corpse x1 Always."
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), Drops section lines 34-38: single row {{DropsLine|Name=Vyre corpse|Quantity=1|Rarity=Always}}. Only row on the page, so page order matches. Claim 'Vyre corpse x1 Always' matches. Numbers: x1 = Quantity=1 (found). Line 17 and line 57 corroborate the Vyre corpse as the only drop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch-void"
+claim_hash = "456d9174f0"
+result = "ok"
+detail = "void ~/src/void/data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml lines 179-181: [vyrewatch] id = 7691, drop_table = \"vyrewatch\". Same drop_table on lines 193 ([vyrewatch_2]) and 206 ([vyrewatch_3]). Void code, not a 2011 source, so no source-late check applies. Claim 'drop_table=vyrewatch' matches. Numbers: none in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

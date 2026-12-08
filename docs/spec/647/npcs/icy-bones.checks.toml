@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b1cd07e6ca"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 7: '|LP = Varies'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d84fd6fac1"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 10: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8e7477d66b"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f3506a3724"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 12: '|immune to poison = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7d87f3c1df"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 13: '|attack style = Ranged, Magic, Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e91abb099c"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 15: '|max hit = Varies'. The max-hit formula comparison is out of scope for this check, per the note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c1a5d747f0"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 16: '|weakness = [[Crush]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5db6c0104c"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 14: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bc54924aac"
-result = "ok"
-detail = "wiki Icy Bones revid 537719 (2011-05-07), infobox line 18: '|examine = Summoner of stalagmites.}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "5fd290b2ea"
-result = "ok"
-detail = "wiki Icy Bones revid 537719, 2011-05-07, line 8 of the Infobox Monster: '|slaylvl = No'. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1fa9bbf018"
-result = "ok"
-detail = "wiki Icy Bones revid 537719, 2011-05-07, line 9 of the Infobox Monster: '|members = No'. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d6d5a7a3d0"
-result = "ok"
-detail = "wiki Icy Bones revid 537719, 2011-05-07, line 17 of the Infobox Monster: '|always drops = N/A'. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "78cdd0a600"
-result = "ok"
-detail = "Wiki Icy Bones revid 537719 (2011-05-07), infobox line 6: '|level = Varies (5, 14, 23, 41, 56, 71, 95, 124, 154, 188, 220, 258, 297, 340, 385, 429)'. Matches the claim exactly and predates the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_ice_lord_boss_0-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -246,10 +142,115 @@ detail = "Cache npc:rand_ice_lord_boss_15 (content/647/scripts/_unpack/all.npc:2
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "78cdd0a600"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07, before build 2011-05-23), line 6: '|level = Varies (5, 14, 23, 41, 56, 71, 95, 124, 154, 188, 220, 258, 297, 340, 385, 429)'. All 16 numbers in the claim match the source list exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b1cd07e6ca"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 7: '|LP = Varies'. Found in the full text, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d84fd6fac1"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8e7477d66b"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f3506a3724"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 12: '|immune to poison = Yes'. Found in the full text, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7d87f3c1df"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 13: '|attack style = Ranged, Magic, Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e91abb099c"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 15: '|max hit = Varies'. The claim is only 'Varies', which matches. Formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c1a5d747f0"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 16: '|weakness = [[Crush]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5db6c0104c"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 14: '|attack speed = 6'. The number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bc54924aac"
+result = "ok"
+detail = "wiki Icy Bones revid 537719 (2011-05-07), line 18: '|examine = Summoner of stalagmites.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5fd290b2ea"
+result = "ok"
+detail = "wiki Icy Bones revid 537719, 2011-05-07 (before build 2011-05-23), raw wikitext line 8: '|slaylvl = No'. Numbers in claim: none. Full text checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1fa9bbf018"
+result = "ok"
+detail = "wiki Icy Bones revid 537719, 2011-05-07 (before build 2011-05-23), raw wikitext line 9: '|members = No'. Numbers in claim: none. Full text checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d6d5a7a3d0"
+result = "ok"
+detail = "wiki Icy Bones revid 537719, 2011-05-07 (before build 2011-05-23), raw wikitext line 17: '|always drops = N/A'. Numbers in claim: none. Full text checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "5838c35e7a"
 result = "ok"
-detail = "Wiki Icy Bones revid 537719 (2011-05-07), Drops table lines 37-48, in page order: Protoleather, Subleather, Paraleather, Archleather, Dromoleather, Spinoleather, Gallileather, Stegoleather, Megaleather, Tyrannoleather, Sagittarian vambraces each Quantity=1 Rarity=Random; Dungeoneering journals Quantity=1 Rarity=Common. The table has no notes limiting any row."
+detail = "wiki Icy Bones revid 537719, 2011-05-07 (before build 2011-05-23), '==Drops==' section lines 36-48, 12 DropsLine rows in this order, each Quantity=1: Protoleather vambraces Random (l.37); Subleather vambraces Random (l.38); Paraleather vambraces Random (l.39); Archleather vambraces Random (l.40); Dromoleather vambraces Random (l.41); Spinoleather vambraces Random (l.42); Gallileather vambraces Random (l.43); Stegoleather vambraces Random (l.44); Megaleather vambraces Random (l.45); Tyrannoleather vambraces Random (l.46); Sagittarian vambraces Random (l.47); Dungeoneering journals Common (l.48). No row-limiting notes in the drops table. Numbers in claim: x1 on all 12 rows, matches Quantity=1 on each. Full text checked."
 checked = "2026-12-07"
 by = "haiku-5.5"

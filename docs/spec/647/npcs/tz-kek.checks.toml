@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5198e72886"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 7: '|LP = 200, 100'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "71e517db0f"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ac62957e86"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "fea4291590"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 13: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2dd7282a10"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 14: '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "91860c8000"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 16: '|max hit = 75 (approx) when level 45, 43 when level 22'. Lead text line 22 gives the same 75 and 43 values. The comparison to our computed max hit is outside this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9aa59f6297"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 17: '|weakness = Melee attacks (but it is recommended that you range the level 45 form, as it can only recoil melee attacks)'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "ac960cadcc"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 15: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bf5381b117"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), infobox line 19: '|examine = Looks like living lava...'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b11b151910"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 8: |slaylvl = 1 (75 to get this as a task). Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2f89922cc5"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 10: |members = Yes. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "7255fb060b"
-result = "ok"
-detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 18: |always drops = Nothing. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d16343e4ee"
-result = "ok"
-detail = "Wiki Tz-Kek revid 559394 (2011-05-18, before build 2011-05-23) line 6: '|level = 45, 22'. Matches the claim 'level: 45, 22'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tzhaar_fightpit_swarm_2a-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -140,5 +35,109 @@ fact = "tzhaar_fightcave_swarm_2spawn-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = 'Cache content/647/scripts/_unpack/all.npc:77866 [tzhaar_fightcave_swarm_2spawn] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), wiki-533770.txt line 15: "On a character that can be attacked, usually of a higher level: Attack."'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d16343e4ee"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 6: |level = 45, 22. Numbers 45, 22 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5198e72886"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 7: |LP = 200, 100. Numbers 200, 100 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "71e517db0f"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ac62957e86"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "fea4291590"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2dd7282a10"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "91860c8000"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 16: |max hit = 75 (approx) when level 45, 43 when level 22. Numbers 75, 45, 43, 22 all match. Line 22 also gives max hit of 75 and 43 for the level 22 form."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9aa59f6297"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 17: |weakness = Melee attacks (but it is recommended that you range the level 45 form, as it can only recoil melee attacks). Text matches exactly; number 45 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "ac960cadcc"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 15: |attack speed = 6. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bf5381b117"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18), line 19: |examine = Looks like living lava..."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b11b151910"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18, before build 2011-05-23), full text line 8: '|slaylvl = 1 (75 to get this as a task)'. Numbers in claim: 1, 75; both match line 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2f89922cc5"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18, before build 2011-05-23), full text line 10: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "7255fb060b"
+result = "ok"
+detail = "wiki Tz-Kek revid 559394 (2011-05-18, before build 2011-05-23), full text line 18: '|always drops = Nothing'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

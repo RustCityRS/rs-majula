@@ -135,102 +135,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "7bba776266"
-result = "ok"
-detail = "Wiki Barbarian revid 520748 (2011-05-18, before build 2011-05-23) line 10: |LP = 190, 250. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0dc45a619d"
-result = "ok"
-detail = "Wiki Barbarian revid 520748 (2011-05-18, before build 2011-05-23) line 13: |aggressive = No (They will attack if you talk to them and challenge them). Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a9355f24ca"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18, before build 2011-05-23): infobox line 14 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "68b3883950"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 15 '|immune to poison = No'. The lines shown in the source did not include this field; it was found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d935ca0701"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 16 '|attack style = Melee, Range'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "08505c025d"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 17 '|max hit = 20 (approx for level 9 and 10), 30 (approx for level 15 and 17)'; body line 25 gives the same values. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e0fe247a8f"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 18 '|weakness = Range'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "635022dd27"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 20 '|examine = Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "49d6c79868"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 11 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9f81de005b"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 12 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "44af878aaf"
-result = "ok"
-detail = "wiki Barbarian, revid 520748 (2011-05-18): infobox line 19 '|always drops = [[Bones]]'; drop table line 43 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e42746d9bb"
-result = "ok"
-detail = "Wiki Barbarian revid 520748 (2011-05-18, before build 2011-05-23): '|level = 9, 10, 15, 17, 29' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "fai_barbarian_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -375,10 +279,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e42746d9bb"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 9: |level = 9, 10, 15, 17, 29. Numbers 9, 10, 15, 17, 29 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7bba776266"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 10: |LP = 190, 250. Numbers 190, 250 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0dc45a619d"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 13: |aggressive = No (They will attack if you talk to them and challenge them). Text matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a9355f24ca"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "68b3883950"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 15: |immune to poison = No. The lines shown in the dump did not include it; the full text does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d935ca0701"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 16: |attack style = Melee, Range."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "08505c025d"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 17: |max hit = 20 (approx for level 9 and 10), 30 (approx for level 15 and 17). Numbers 20, 9, 10, 30, 15, 17 all match; line 25 prose agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e0fe247a8f"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 18: |weakness = Range."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "635022dd27"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 20: |examine = Not very civilised looking. ('''Note:''' Every Barbarian in [[Gunnarsgrunn]] has their own examine text.). Wording matches once the wiki markup is stripped."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "49d6c79868"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), line 11: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9f81de005b"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), wikitext line 12: '|members = No'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "44af878aaf"
+result = "ok"
+detail = "wiki Barbarian revid 520748 (2011-05-18), wikitext line 19: '|always drops = [[Bones]]'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-fai_barbarian_1"
 claim_hash = "a9aee1cd12"
 result = "ok"
-detail = "wiki Barbarian revid 520748 (2011-05-18, before build 2011-05-23). All 30 rows match name, quantity and rarity in page order: Bones x1 Always (line 43); Earth rune 2-5, Chaos rune 2-6, Law rune 2, Mind rune 4 or 5, Fire rune 5, all Uncommon (lines 53-57); Uncut sapphire/emerald/ruby/diamond x1 Rare (lines 62-65); Staff x1 Uncommon, Bronze hatchet x1, Bronze battleaxe x1, Bronze arrow 10 or 15, Iron hatchet x1, Iron mace x1, Iron arrow 8, all Common except Staff (lines 70-76); Coins 5, 8, 27, Iron ore, Tin ore, Beer, Cooked meat, Bear fur Common, Ring mould and Amulet mould Uncommon, Clue scroll (level 1) Rare, Half of a key Very rare, Flier Rare, Rare drop table Varies Rare, Starved ancient effigy Very rare (lines 81-93). Charms left as {{Charm:Barbarian}}, as the claim says. No note on these rows limits place, level or quest. Numbers checked: 1, 2, 5, 6, 4, 8, 10, 15, 27, 'level 1', 'Varies' all found in the lines above; none differ."
+detail = "wiki Barbarian revid 520748 (2011-05-18), Drops section. All 30 claimed rows match a DropsLine in the source under the stated subsection: 100% drops line 43 (Bones x1 Always); Runes lines 53-57 (Earth x2-5, Chaos x2-6, Law x2, Mind x4 or 5, Fire x5, all Uncommon); Gems lines 62-65 (Uncut sapphire/emerald/ruby/diamond x1 Rare); Weapons lines 70-76 (Staff x1 Uncommon; Bronze hatchet x1, Bronze battleaxe x1, Bronze arrow x10 or 15, Iron hatchet x1, Iron mace x1, Iron arrow x8, all Common); Other lines 81-93 (Coins x5, 8, 27 Common; Iron ore x1, Tin ore x1, Beer x1, Cooked meat x1, Bear fur x1 Common; Ring mould x1 and Amulet mould x1 Uncommon; Clue scroll (level 1) x1 Rare; Half of a key x1 Very rare; Flier x1 Rare; Rare drop table Varies Rare; Starved ancient effigy x1 Very rare). Numbers checked: 100%, 1, 2-5, 2-6, 2, 4 or 5, 5, 10 or 15, 8, 5, 8, 27 all match. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

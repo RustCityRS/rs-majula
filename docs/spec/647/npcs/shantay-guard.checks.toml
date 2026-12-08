@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4709550f13"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 7: '|LP = 320'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8bccab15d3"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 11: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8738b20fbe"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "106d7b827d"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 13: '|immune to poison = No'. This line was not in the best-match lines shown; found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f1853e6e45"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 14: '|attack style = Melee'. This line was not in the best-match lines shown; found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "1718e81f85"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 15: '|max hit = 30 (approx)'. Only the infobox field is compared; the computed max hit from npc_melee_maxhit is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "2fc115e8bd"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 16: '|weakness = Crush'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a4d2f5b7a4"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 18: '|examine = He patrols the Shantay Pass.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4c7384b468"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23), wikitext line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d5f5d8c264"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18), line 10: '|members = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "96c9d2a659"
-result = "ok"
-detail = "wiki Shantay Guard revid 553107 (2011-05-18), line 17: '|always drops = [[Bones]]'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "035c002bb3"
-result = "ok"
-detail = "Wiki Shantay Guard revid 553107 (2011-05-18), infobox line 6: '|level = 22'. Line 21: 'There are two attackable Level 22 guards'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "shantay_guard-void"
-claim_hash = "118191513a"
-result = "ok"
-detail = "Void code, not a 2011 source; checked against the code only. ~/src/void/data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npcs.toml under [shantay_guard] (id 837): line 40 'max_hit_melee = 30'; line 43 'drop_table = \"bones\"'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "shantay_guard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "cache c-shantay_guard (content/647/scripts/_unpack/all.npc, [shantay_g
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "035c002bb3"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 6: |level = 22. Line 21 also says 'two attackable Level 22 guards'. Numbers in claim: 22, found at line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4709550f13"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 7: |LP = 320. Numbers in claim: 320, found at line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8bccab15d3"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 11: |aggressive = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8738b20fbe"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 12: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "106d7b827d"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 13: |immune to poison = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f1853e6e45"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 14: |attack style = Melee. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1718e81f85"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 15: |max hit = 30 (approx). Numbers in claim: 30, found at line 15. The note about the proc formula is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2fc115e8bd"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 16: |weakness = Crush. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a4d2f5b7a4"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 18: |examine = He patrols the Shantay Pass. Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4c7384b468"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18, before build 2011-05-23). Line 8: |slaylvl = 1. Numbers in claim: 1, found at line 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d5f5d8c264"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18), line 10: |members = No. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "96c9d2a659"
+result = "ok"
+detail = "wiki Shantay Guard revid 553107 (2011-05-18), line 17: |always drops = [[Bones]]. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4cf59d5cde"
 result = "ok"
-detail = "wiki-shantay-guard (revid 553107, 2011-05-18), Drops section (full text): one row, {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}; infobox line 17 'always drops = [[Bones]]'. The section has only this row, so the page-order wording holds. Predates the 2011-05-23 build date."
+detail = "wiki Shantay Guard revid 553107 (2011-05-18), line 33: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. Numbers in claim: 1 (x1), matches Quantity=1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shantay_guard-void"
+claim_hash = "118191513a"
+result = "ok"
+detail = "void data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npcs.toml, [shantay_guard] line 40: max_hit_melee = 30; line 43: drop_table = \"bones\". Numbers in claim: 30, matches line 40."
 checked = "2026-12-07"
 by = "haiku-5.5"

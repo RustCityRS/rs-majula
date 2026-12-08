@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e1ed118d24"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 7: '|LP = 220 / 1220'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "5849cd3739"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 11: '|aggressive = No / Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "7ea8829d6f"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 12: '|poisonous = Yes (80)'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d67999f243"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 16: '|immune to poison = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9ea3d3a620"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 17: '|attack style = Melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "297c3bdbd1"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 18: '|max hit = 32 / 139'. Comparison to our strength-derived max hit not made here, per the source note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "514310adf6"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 19: '|weakness = [[Crush]], [[Slash]], [[Dorgeshuun]] weapons' (the wiki links are stripped in the claim, which is the same text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5da24a3a0a"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 21: '|examine = A spiky crawling critter. (level 23) <br> Not very tasty-looking. (level 138)'. The claim has the same text with a space where the source has a <br> wikitext line break."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0b8421ee42"
-result = "ok"
-detail = "wiki Cave crawler, revid 524813, 2011-05-20, raw line 8: '|slaylvl = 10'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "fed94c5881"
-result = "ok"
-detail = "wiki Cave crawler revid 524813 (2011-05-20), line 10: '|members = Yes'. Revid is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bb78c8cfbe"
-result = "ok"
-detail = "wiki Cave crawler revid 524813 (2011-05-20), line 20: '|always drops = Nothing'. Revid is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "25f79acdc0"
-result = "ok"
-detail = "wiki Cave crawler revid 524813 (2011-05-20), lines 34-37: Fremennik Slayer Dungeon (level 23, Fairy ring A-J-R); Lumbridge Swamp Caves (level 23, with the rope, Lost Tribe and pickaxe notes); Dorgesh-Kaan South Dungeon (level 23); Pollnivneach Slayer Dungeon (level 138). All shown bullets match. The claim text as provided ends at 'Pollnivneach', so anything after that point was not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3ae14aa50e"
-result = "ok"
-detail = "Wiki Cave crawler revid 524813 (2011-05-20, before build date 2011-05-23), line 6: '|level = 23 / 138'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "cave_crawler-void"
-claim_hash = "214ced39c6"
-result = "ok"
-detail = "Void (not a 2011 source, judged on code only): ~/src/void/data/entity/npc/monster/cave/cave_crawler/cave_crawler.npcs.toml, line 13 in section [cave_crawler] (line 1): drop_table = 'cave_crawler'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "cave_crawler-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -156,5 +43,117 @@ fact = "cave_crawler_10695-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:235660 [cave_crawler_10695] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3ae14aa50e"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 6: '|level = 23 / 138'. Numbers 23 and 138 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e1ed118d24"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 7: '|LP = 220 / 1220'. Numbers 220 and 1220 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5849cd3739"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 11: '|aggressive = No / Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7ea8829d6f"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 12: '|poisonous = Yes (80)'. Number 80 matches. Line 40 also says the poison initially causes 80 damage."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d67999f243"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 16: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9ea3d3a620"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 17: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "297c3bdbd1"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 18: '|max hit = 32 / 139'. Numbers 32 and 139 both match. Per the source note, the formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "514310adf6"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 19: '|weakness = [[Crush]], [[Slash]], [[Dorgeshuun]] weapons'. Wiki links are stripped in the claim; the text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5da24a3a0a"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 21: '|examine = A spiky crawling critter. (level 23) <br> Not very tasty-looking. (level 138)'. Text and numbers 23 and 138 match. The source has an HTML <br> between the two sentences where the claim has a space; treated as line-break markup, not a content difference."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0b8421ee42"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), wikitext line 8: '|slaylvl = 10'. Number 10 matches. Line 23 also says level 10 slayer is required."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "fed94c5881"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), line 10: '|members = Yes'. Claim has no other numbers. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bb78c8cfbe"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), line 20: '|always drops = Nothing'. Claim has no numbers. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "25f79acdc0"
+result = "ok"
+detail = "wiki Cave crawler revid 524813 (2011-05-20), Locations section lines 34-37: 'Fremennik Slayer Dungeon (level 23)' (line 34, Fairy ring A-J-R, recommended for slayer tasks); 'Lumbridge Swamp Caves (level 23)' (line 35, White berries, rope/pickaxe/Lost Tribe note); 'Dorgesh-Kaan South Dungeon (level 23)' (line 36); 'Pollnivneach Slayer Dungeon (level 138)' (line 37). The claim text ends at '*Pollnivneach ' and asserts no level for it. Numbers in claim: 23, 23, 23, all found on lines 34-36. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cave_crawler-void"
+claim_hash = "214ced39c6"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/cave/cave_crawler/cave_crawler.npcs.toml line 13: 'drop_table = \"cave_crawler\"' (npc block [cave_crawler] at line 1). Void is later code, judged only on whether it says the claim: it does. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

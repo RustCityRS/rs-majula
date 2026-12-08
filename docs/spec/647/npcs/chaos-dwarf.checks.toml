@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9e393de247"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 7: |LP = 610. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "eaf0852fec"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 11: |aggressive = Yes/no, at Chaos Dwarf Battlefield  unless you attack another chaos dwarf. Same wording; the source has a double space before 'unless', the claim a single space. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "131b505575"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 12: |poisonous = No. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c9dccdb3ab"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 13: |immune to poison = No. Not among the shown lines; found in the full text. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f173f974a3"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 14: |attack style = [[Melee]] (Crush). Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "6a13ff92e5"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 15: |max hit = 63; line 20 prose also gives a maximum hit of 63. Single source. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a1cc8249ff"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 16: |weakness = [[Magic]]. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7a84f0a687"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 18: |examine = A dwarf gone bad.}}. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "cea73c3f1f"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23), wikitext line 8: |slaylvl = 1. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "076b4e526f"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23): line 10 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "fb422bb838"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 17 '|always drops = [[Bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "087329aa16"
-result = "ok"
-detail = "wiki Chaos dwarf revid 525124, 2011-05-18: lines 33-37 list Chaos Ridge in Wilderness, Taverley Dungeon, Deep Wilderness Dungeon, Pirates' Cove, Chaos Dwarf Battlefield, and no other locations."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "30fa23709b"
-result = "ok"
-detail = "Wiki Chaos dwarf revid 525124 (2011-05-18), dump line 6: '|level = 48' in Infobox Monster. The revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "dwarf_chaos-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -130,10 +24,115 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "30fa23709b"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18 (before build 2011-05-23): line 6 '|level = 48'. Numbers: 48, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9e393de247"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 7 '|LP = 610'. Numbers: 610, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "eaf0852fec"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 11 '|aggressive = Yes/no, at Chaos Dwarf Battlefield  unless you attack another chaos dwarf' (source has a double space, which wikitext rendering collapses). Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "131b505575"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 12 '|poisonous = No'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c9dccdb3ab"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 13 '|immune to poison = No' (not among the shown lines; found in the full text). Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f173f974a3"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 14 '|attack style = [[Melee]] (Crush)', i.e. Melee (Crush) with link markup. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "6a13ff92e5"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 15 '|max hit = 63'; line 20 prose also says 'maximum hit of 63'. Numbers: 63, matches. The claim is only the wiki infobox value; our computed max hit (proc npc_melee_maxhit) was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a1cc8249ff"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 16 '|weakness = [[Magic]]'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7a84f0a687"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 18 '|examine = A dwarf gone bad.}}'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "cea73c3f1f"
+result = "ok"
+detail = "wiki Chaos dwarf revid 525124, 2011-05-18: line 8 '|slaylvl = 1'. Numbers: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "076b4e526f"
+result = "ok"
+detail = "wiki Chaos dwarf, revid 525124, 2011-05-18 (before build 2011-05-23). Infobox line 10: |members = No. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "fb422bb838"
+result = "ok"
+detail = "wiki Chaos dwarf, revid 525124, 2011-05-18 (before build 2011-05-23). Infobox line 17: |always drops = [[Bones]]. Drops section line 42: Bones x1 Always under 100% Drops. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "087329aa16"
+result = "ok"
+detail = "wiki Chaos dwarf, revid 525124, 2011-05-18 (before build 2011-05-23). Locations section lines 33-37 in order: Chaos Ridge in Wilderness; Taverley Dungeon; Deep Wilderness Dungeon; Pirates' Cove; Chaos Dwarf Battlefield. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-dwarf_chaos"
 claim_hash = "fcd219223c"
 result = "ok"
-detail = "Source wiki-chaos-dwarf, revid 525124 (2011-05-18, before build date 2011-05-23), full text read. All claimed rows match the Drops section: Bones x1 Always (l.42, under 100% Drops); Runes & Talismans l.50-58 (Water rune x10 Common; Air rune x12, 24 Common; Mind rune x37 Common; Cosmic rune x3, 6 Common; Chaos rune x10, 37 Uncommon; Nature rune x9, 18 Uncommon; Law rune x3, 6 Uncommon; Death rune x3, 6 Rare; Nature talisman Namenotes [[Members|(m)]] x1 Rare); Weapons and armour l.63-68 (Steel full helm x1 Common; Mithril longsword x1 Common; Mithril sq shield x1 Common; Rune javelin (m) x5 Rare; Black full helm x1 Rare; Shield left half (m) x1 Very rare); Other l.73-85 (Coins x25, 47, 92, 150, 250, 350, 450, 550 Common; Coal x1 Common; Muddy key x1 Common; Cheese x1 Common; Mithril bar x1 Common; Tomato x1 Uncommon; Grimy ranarr (m) x1 Rare; Tooth half of a key (m) x1 Very rare; Loop half of a key (m) x1 Very rare; Dragon pickaxe (m) x1 Very rare with note l.82 'Only dropped in the Chaos Dwarf Battlefield'; Starved ancient effigy (m) x1 Very rare; Clue scroll (medium) (m) x1 Very rare; Rare drop table Varies Rare). Numbers checked: 1, 3, 5, 6, 9, 10, 12, 18, 24, 25, 37, 47, 92, 150, 250, 350, 450, 550 all present in the source with matching values. The claim's 'Nature talisman [[Members' is a wikitext rendering of the (m) note and matches l.58. Charms template not expanded on the page and not claimed."
+detail = "wiki Chaos dwarf, revid 525124, 2011-05-18 (before build 2011-05-23). Every row matches its DropsLine: 100% Drops line 42 (Bones x1 Always); Runes & Talismans lines 50-58 (Water x10 Common; Air x12,24 Common; Mind x37 Common; Cosmic x3,6 Common; Chaos x10,37 Uncommon; Nature x9,18 Uncommon; Law x3,6 Uncommon; Death x3,6 Rare; Nature talisman (m) x1 Rare); Weapons and armour lines 63-68 (Steel full helm x1 Common; Mithril longsword x1 Common; Mithril sq shield x1 Common; Rune javelin (m) x5 Rare; Black full helm x1 Rare; Shield left half (m) x1 Very rare); Other lines 73-85 (Coins x25,47,92,150,250,350,450,550 Common; Coal x1 Common; Muddy key x1 Common; Cheese x1 Common; Mithril bar x1 Common; Tomato x1 Uncommon; Grimy ranarr (m) x1 Rare; Tooth half of a key (m) x1 Very rare; Loop half of a key (m) x1 Very rare; Dragon pickaxe (m) x1 Very rare with note 'Only dropped in the Chaos Dwarf Battlefield' line 82; Starved ancient effigy (m) x1 Very rare; Clue scroll (medium) (m) x1 Very rare; Rare drop table xVaries Rare). Charms line 46 is the unexpanded template, as the claim states. Numbers in claim (all checked against source): 1, 10, 12, 24, 37, 3, 6, 9, 18, 5, 25, 47, 92, 150, 250, 350, 450, 550 all present in the rows above."
 checked = "2026-12-07"
 by = "haiku-5.5"

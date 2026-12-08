@@ -1,125 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "1092820c7b"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 7: '|LP = 1050'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "faf80fe322"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 14: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "01fd749e22"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 15: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6702e5b3b0"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 16: '|immune to poison = No'. The lines shown were not the field itself; the full text was opened."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a43b506ff5"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 17: '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "863bbe5b9e"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 19: '|max hit = 119'. Only the wiki value was checked here, not our computed max hit."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f4d8e81c88"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 20: '|weakness = [[Magic]], [[crush]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "1281d1db2d"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 18: '|attack speed = 6'. The lines shown were not the field itself; the full text was opened."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "43b095e16e"
-result = "ok"
-detail = "wiki Gargoyle revid 533850 (2011-05-18), infobox line 22: '|examine = Flies like a rock.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ff84d70a6c"
-result = "ok"
-detail = "wiki-gargoyle revid 533850 (2011-05-18) line 8: |slaylvl = 75. Line 26 also says level 75 Slayer is needed to damage."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "294ba28c9a"
-result = "ok"
-detail = "wiki-gargoyle revid 533850 (2011-05-18) line 13: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f850eb288a"
-result = "ok"
-detail = "wiki-gargoyle revid 533850 (2011-05-18) line 21: |always drops = Nothing."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "9421e630e7"
-result = "ok"
-detail = "wiki-gargoyle revid 533850 (2011-05-18) lines 42-44: 'Morytania Slayer Tower (top floor)', 'Chaos Tunnels (the only multi-combat area to kill these in)', 'Kuradal's Dungeon (attackable only if the player is assigned a Gargoyle slayer task by Kuradal)'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "925393c10a"
-result = "ok"
-detail = "Wiki Gargoyle revid 533850 (2011-05-18), raw line 6: '|level = 111'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "gargoyle-void"
-claim_hash = "87bfe7d487"
-result = "ok"
-detail = "Void code, data/area/morytania/slayer_tower/gargoyle/gargoyle.npcs.toml: line 1 [gargoyle], line 13 drop_table = 'gargoyle'. The void source is later code, cited to fill a gap, so it is judged only on whether the code says the claim, and it does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gargoyle-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -136,10 +15,131 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "925393c10a"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 6: |level = 111. Claim number 111 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1092820c7b"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 7: |LP = 1050. Claim number 1050 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "faf80fe322"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 14: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "01fd749e22"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 15: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6702e5b3b0"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 16: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a43b506ff5"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 17: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "863bbe5b9e"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 19: |max hit = 119. Claim number 119 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f4d8e81c88"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 20: |weakness = [[Magic]], [[crush]] (links stripped: Magic, crush)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "1281d1db2d"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 18: |attack speed = 6. Claim number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "43b095e16e"
+result = "ok"
+detail = "wiki Gargoyle revid 533850 (2011-05-18), line 22: |examine = Flies like a rock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ff84d70a6c"
+result = "ok"
+detail = "wiki Gargoyle, revid 533850 2011-05-18 (before build 2011-05-23). Infobox line 8: |slaylvl = 75. Line 26 also says 'require level 75 Slayer to damage'. Numbers in claim: 75, found at lines 8 and 26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "294ba28c9a"
+result = "ok"
+detail = "wiki Gargoyle, revid 533850 2011-05-18 (before build 2011-05-23). Infobox line 13: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f850eb288a"
+result = "ok"
+detail = "wiki Gargoyle, revid 533850 2011-05-18 (before build 2011-05-23). Infobox line 21: |always drops = Nothing. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9421e630e7"
+result = "ok"
+detail = "wiki Gargoyle, revid 533850 2011-05-18 (before build 2011-05-23). Locations section: line 42 'Morytania Slayer Tower (top floor)'; line 43 'Chaos Tunnels (the only multi-combat area to kill these in)'; line 44 'Kuradal's Dungeon (attackable only if the player is assigned a Gargoyle slayer task by Kuradal)' (a thumbnail File tag sits mid-sentence on line 44; the text reads the same once it is removed). Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "3dbb5b1875"
 result = "ok"
-detail = "wiki-gargoyle revid 533850 (2011-05-18, before build 2011-05-23). Full text, Drops section (lines 49-103), matches every row in claim order and under the same headings: Weapons (lines 55-59), Armour (65-69), Runes (74-76), Gems (81-84), Other (89-102). Names, rarities and quantities all match. Ferocious ring's note 'Only in [[Kuradal's dungeon]]' is at line 99. Charms are not expanded, as the claim says. Numbers checked: 1 (Quantity=1 on every single-item row), 37 and 75 (line 74), 15 (line 75), 5 (line 76), 11, 44, 132, 220, 460 (line 89), 35 (noted) (line 90), 3 (lines 91-92), 10 (line 94). All match. The IMPL GAP note is an implementation remark, not a source claim, so it does not affect the result."
+detail = "wiki Gargoyle, revid 533850 2011-05-18 (before build 2011-05-23). Drops DropsLine rows, lines 55-102: Weapons 55-59 (Steel 2h sword, Steel battleaxe, Steel hatchet, Granite maul Rare, Rune spear Very rare); Armour 65-69 (Rune full helm Uncommon, Adamant boots Uncommon, Steel full helm Rare, Mystic robe top (dark) Rare, Shield left half Very rare); Runes 74-76 (Fire rune 37, 75 Common; Chaos rune 15 Common; Death rune 5 Uncommon); Gems 81-84 (sapphire, emerald, ruby Uncommon; diamond Rare); Other 89-102 (Coins 11, 44, 132, 220, 460 Common; Pure essence 35 (noted) Uncommon; Mithril bar 3, Steel bar 3, Gold bar 1, Thread 10 all Uncommon; Clue scroll (hard) Rare; Loop half and Tooth half of a key Rare; Ferocious ring Rare with note 'Only in Kuradal's dungeon' at line 99; Starved ancient effigy Rare; Rare drop table Varies Rare). All 29 rows match in name, section, quantity and rarity, in page order. Numbers in claim: 1, 37, 75, 15, 5, 3, 10, 35, 11, 44, 132, 220, 460, 29 rows, all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gargoyle-void"
+claim_hash = "87bfe7d487"
+result = "ok"
+detail = "void ~/src/void/data/area/morytania/slayer_tower/gargoyle/gargoyle.npcs.toml line 13: drop_table = 'gargoyle' inside the [gargoyle] section (line 1). Later code, judged only on whether it says the claim. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

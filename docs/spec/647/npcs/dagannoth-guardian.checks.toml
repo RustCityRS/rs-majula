@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "666a7db3c7"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 7: '|LP = 2100'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e6d44bd721"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 11: '|aggressive = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6f0d122fb3"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 12: '|poisonous = No'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "17ba82baba"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 13: '|immune to poison = No' (line not in the shown lines; found in the full text). Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "19c9c7a967"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 14: '|attack style = [[Melee]] and [[Ranged]]' (line not in the shown lines; found in the full text). Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "33556fdd5a"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 17: '|max hit = 114'. Only the infobox value is judged; the max-hit formula is not compared. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9d5e4f13dc"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 15: '|weakness = [[Balmung]], [[stab]] attacks'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "daa3114e85"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 18: '|examine = The Dagannoth Mother's guardians.' Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "af05529b47"
-result = "ok"
-detail = "wiki revid 527562 (2011-05-18), infobox line 8: '|slaylvl = 1'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "085755f590"
-result = "ok"
-detail = "wiki Dagannoth guardian revid 527562 (2011-05-18), Infobox line 10: '|members = Yes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e5163344cf"
-result = "ok"
-detail = "wiki Dagannoth guardian revid 527562 (2011-05-18), Infobox line 16: '|always drops = [[Big bones]]'. Also DropsLine 35: 'Big bones, Quantity=1, Rarity=Always'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4c8824c589"
-result = "ok"
-detail = "Wiki Dagannoth guardian revid 527562 (2011-05-18, before build). Infobox line 6: '|level = 148'. Article text line 21: 'Dagannoth guardians are level 148 Dagannoth'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "evq_guardian-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc:208320 [evq_guardian] op2=At
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4c8824c589"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 6: '|level = 148'; line 21 also says 'level 148'. Numbers in claim: 148, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "666a7db3c7"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 7: '|LP = 2100'. Numbers in claim: 2100, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e6d44bd721"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6f0d122fb3"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "17ba82baba"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 13: '|immune to poison = No'. The lines shown in the listing did not include this, so the full source was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "19c9c7a967"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 14: '|attack style = [[Melee]] and [[Ranged]]'. The lines shown in the listing did not include this, so the full source was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "33556fdd5a"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 17: '|max hit = 114'. Numbers in claim: 114, matches. Our formula output is not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9d5e4f13dc"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 15: '|weakness = [[Balmung]], [[stab]] attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "daa3114e85"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 18: '|examine = The Dagannoth Mother's guardians.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "af05529b47"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18), full text line 8: '|slaylvl = 1'. Numbers in claim: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "085755f590"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18, before build date 2011-05-23), wikitext line 10: '|members = Yes'. Numbers in claim: none besides the 2011 build date, which is not a source number. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e5163344cf"
+result = "ok"
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18, before build date 2011-05-23), wikitext line 16: '|always drops = [[Big bones]]'. No numbers in claim. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "256a3ddb7c"
 result = "ok"
-detail = "Wiki Dagannoth guardian revid 527562, 2011-05-18 (before the 2011-05-23 build). Full raw text lines 31-118 match all 57 rows in page order and under the same section headings: 100% drop (Big bones x1 Always); Armour (Warrior, Berserker, Farseer, Archer helm x1 Rare); Weapons (Rune javelin x5 Uncommon, Iron arrow (p) 7-18 Uncommon, Steel arrow 11-33 Uncommon, Dragon spear x1 Rare); Herbs and seeds (10 Grimy herbs x1 Uncommon, 15 seeds x1 Uncommon, Torstol seed x1 Rare); Potions (Super attack (3) and Super defence (3) x1 Common, Super antipoison (1), Super restore (1), Prayer potion (1) x1 Uncommon); Other (Coins 420-1139 Uncommon, Swordfish and Keg of beer x1 Common, Pure essence 2-8 unnoted Common, Water rune 10-36 Uncommon, Water/Nature talisman, four uncut gems, Dagannoth hide, Clue scroll (medium), two key halves x1 Uncommon, Long bone and curved bone x1 Rare). The page has no notes limiting any row."
+detail = "wiki Dagannoth guardian, revid 527562 (2011-05-18, before build date 2011-05-23), Drops section lines 33-112, in page order. Every row matches its DropsLine: 100% drop Big bones x1 Always (l.35); Armour Warrior/Berserker/Farseer/Archer helm x1 Rare (l.40-43); Weapons Rune javelin x5 Uncommon (l.48), Iron arrow (p) x7-18 Uncommon (l.49), Steel arrow x11-33 Uncommon (l.50), Dragon spear x1 Rare (l.51); Herbs and seeds, 26 rows, all x1, Uncommon except Torstol seed Rare (l.56-81); Potions Super attack (3) Common, Super defence (3) Common, Super antipoison (1) Uncommon, Super restore (1) Uncommon, Prayer potion (1) Uncommon (l.86-90); Other, 17 rows (l.95-111): Coins x420-1139 Uncommon (l.95), Swordfish x1 Common (l.96), Keg of beer x1 Common (l.97), Pure essence x2-8 unnoted Common (l.98), Water rune x10-36 Uncommon (l.99), Water talisman, Nature talisman, uncut sapphire/emerald/ruby/diamond, Dagannoth hide x1 Uncommon (l.100-106), Long bone x1 Rare (l.107), curved bone x1 Rare (l.108), Clue scroll (medium) x1 Uncommon (l.109), Loop half of a key and Tooth half of a key x1 Uncommon (l.110-111). Numbers checked: 1, 5, 7-18, 11-33, 420-1139, 2-8, 10-36, and the (1)/(3) in item names; all match. The IMPL GAP note is not a claim and is not judged here."
 checked = "2026-12-07"
 by = "haiku-5.5"

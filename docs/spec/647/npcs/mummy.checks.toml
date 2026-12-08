@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e473f5f500"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 8: |LP = 910, (10 - Level 96)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8f9efd569c"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 12: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8f36c14256"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8d61e0614f"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "fb5c76ecb2"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 15: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8491016118"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 16: |max hit = 60 (approx) (level 84); 170 (level 96); 240 (level 103 & 125). The article text (line 27) also gives max hit 60 for level 84 and 240 for levels 103 and 125. Only the wiki text was checked; the code's max hit formula was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "d161877518"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 17: |weakness = Salve amulet (e), Slash, Fire Spells (linked form on the same line). Line 31 confirms Salve amulet (e), fire spells and slash-cutting of bandages (line 29)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2f0bb6d199"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 19: |examine = See article"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "84dc2a7fae"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 9: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "cce9a8923b"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 11: '|members = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "03731a6ebd"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), line 18: '|always drops = Ashes, Bones (Pyramid Plunder only)' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "4d4237beea"
-result = "ok"
-detail = "wiki Mummy revid 544506 (2011-05-18), Locations section lines 44-48: Pyramid Plunder activity - level 84; Jaldraocht Pyramid - level 96 and 103; ruins of Ullek - level 125, killed to obtain Scabarite notes; Chaos Tunnels - level 103."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "19461fff1c"
-result = "ok"
-detail = "Wiki Mummy revid 544506 (2011-05-18), Infobox Monster line 7: '|level = 84,96,103,125'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "deserttreasure_mummy_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -282,10 +176,115 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "19461fff1c"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 7: |level = 84,96,103,125. Numbers 84, 96, 103, 125 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e473f5f500"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 8: |LP = 910, (10 - Level 96). Numbers 910, 10, 96 all match. Line 140 also gives 10 life points for level 96 mummies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8f9efd569c"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8f36c14256"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8d61e0614f"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 14 of full text: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fb5c76ecb2"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 15 of full text: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8491016118"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 16: |max hit = 60 (approx) (level 84); 170 (level 96); 240 (level 103 & 125). Numbers 60, 84, 170, 96, 240, 103, 125 all match. The formula note is not part of the claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d161877518"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 17: |weakness = [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]], [[Slash]], Fire Spells. Plain text form: Salve amulet (e), Slash, Fire Spells."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2f0bb6d199"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 19: |examine = See article."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "84dc2a7fae"
+result = "ok"
+detail = "wiki Mummy revid 544506 (2011-05-18), infobox line 9: |slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "cce9a8923b"
+result = "ok"
+detail = "wiki Mummy revid 544506, 2011-05-18, wiki dump line 11: '|members = Yes'. Numbers in claim: none. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "03731a6ebd"
+result = "ok"
+detail = "wiki Mummy revid 544506, 2011-05-18, wiki dump line 18: '|always drops = [[Ashes]], [[Bones]] (Pyramid Plunder only)'. Numbers in claim: none. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4d4237beea"
+result = "ok"
+detail = "wiki Mummy revid 544506, 2011-05-18. Lines 44-48 (Locations): Pyramid Plunder activity level 84; Jaldraocht Pyramid level 96 and 103; ruins of Ullek level 125; '** These mummies are killed to obtain Scabarite notes'; Chaos Tunnels level 103. Line 50 gives the trailing paragraph: level 84 mummies, sarcophagi, 'several seconds', eight rooms, Thieving 21 for first room, 91 for eighth room. Numbers in claim: 84, 96, 103, 125, 103, 21, 91, 8 (eight rooms), all found in the lines above. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a54e0c0266"
 result = "ok"
-detail = "wiki-mummy revid 544506 (2011-05-18, before build 2011-05-23), full text file. 100% drops line 76 (Ashes, 1, Always). Weapons and armour lines 85-88 (Rune scimitar 1 Uncommon; Rune sq shield 1 Uncommon; Ancient staff 1 Rare; Rune javelin 5 Very rare). Jewellery lines 93-107 (15 rows, Rarity blank except Gold ring 1 Common). Other lines 112-134 (23 rows: Coins blank qty Uncommon; Uncut ruby 1 Rare; Uncut diamond 1 blank; Casket 1 Uncommon; Gold bar, Gold ore, Papyrus 1 Common; Pottery scarab 1 blank; Swamp tar 1-17 Common; Silk 1 Common; Spice (noted) 10 blank; Clue scroll (medium) 1 Rare; Starved ancient effigy 1 Rare; Grimy ranarr 1 Very rare; Grimy cadantine 1 Very rare; Grimy avantoe 1 Very rare; Grimy irit 1 Rare; Grimy tarromin 1 Rare; Nature talisman 1 Very rare; Loop half of a key 1 Very rare; Tooth half of a key 1 Very rare; Champion scroll (mummy) 1 Very rare with Raritynotes ref at line 133 matching the claim note; Rare drop table Varies Rare line 134). Numbers in claim found in source: 1, 5 (line 88), 10 (line 122), 1-17 (line 120), Varies, (1) and (8) in ring names (lines 100-101), revid 544506. Row count 43 matches the source."
+detail = "wiki Mummy revid 544506, 2011-05-18, wiki dump lines 74-135. Every row matches its DropsLine under the stated heading: 100% drops line 76 Ashes x1 Always; Weapons and armour lines 85-88 (Rune scimitar Uncommon, Rune sq shield Uncommon, Ancient staff Rare, Rune javelin x5 Very rare); Jewellery lines 93-107 (19 rows, rarity blank except Gold ring Common line 99); Other lines 112-134 (Coins Uncommon with blank quantity, Uncut ruby Rare, Uncut diamond blank, Casket Uncommon, Gold bar Common, Gold ore Common, Papyrus Common, Pottery scarab blank, Swamp tar x1-17 Common, Silk Common, Spice (noted) x10 blank, Clue scroll (medium) Rare, Starved ancient effigy Rare, Grimy ranarr Very rare, Grimy cadantine Very rare, Grimy avantoe Very rare, Grimy irit Rare, Grimy tarromin Rare, Nature talisman Very rare, Loop half of a key Very rare, Tooth half of a key Very rare, Champion scroll (mummy) Very rare with the Champions' Guild note at line 133, Rare drop table x Varies Rare). Numbers in claim: 1, 5, 10, 1-17, 17, 8 (ancient/clue wording only), all found in the lines above. Source date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

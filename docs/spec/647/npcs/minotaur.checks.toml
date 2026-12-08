@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b8542fa385"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 10: |LP = 100, 220"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "dde58af508"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 15: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "5e5ab3c216"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 16: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dd58f50dee"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 17: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f5f02abaae"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 18: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0233e13a22"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 9: |max hit = 24 ''(level 12)''; 39 ''(level 27)''. Judged only against the wiki claim; not checked against the strength formula"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "213c4a9efe"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 19: |weakness = Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "82d53a1644"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 23: |examine = He doesn't look very pleased to see you."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "62e02ce322"
-result = "ok"
-detail = "wiki Minotaur, revid 543272, 2011-05-18. Wikitext line 13: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5e011fa60a"
-result = "ok"
-detail = "wiki Minotaur revid 543272, 2011-05-18 (before build 2011-05-23), infobox line 14: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "7df7a932a2"
-result = "ok"
-detail = "wiki Minotaur revid 543272, 2011-05-18, infobox line 20: '|always drops = [[Bones]]'. The 100% table (line 31) also lists Bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "bfdcc850e5"
-result = "ok"
-detail = "Wiki Minotaur revid 543272 (2011-05-18, before build 2011-05-23) line 8: '|level = 12, 27'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "sos_war_minotaur-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -121,10 +23,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bfdcc850e5"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 8: |level = 12, 27. Numbers in claim: 12, 27; both found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b8542fa385"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 10: |LP = 100, 220. Numbers in claim: 100, 220; both found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "dde58af508"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 15: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "5e5ab3c216"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dd58f50dee"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 17: |immune to poison = No. Not in the matched lines shown; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f5f02abaae"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 18: |attack style = Melee. Not in the matched lines shown; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0233e13a22"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 9: |max hit = 24 (level 12); 39 (level 27). Numbers in claim: 24, 12, 39, 27; all found in source. Damage formula not checked here (per the generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "213c4a9efe"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 19: |weakness = Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "82d53a1644"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 23: |examine = He doesn't look very pleased to see you."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "62e02ce322"
+result = "ok"
+detail = "revid 543272 (2011-05-18), line 13: |slaylvl = 1. Number in claim: 1; found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5e011fa60a"
+result = "ok"
+detail = "wiki Minotaur, revid 543272, 2011-05-18 (before build 2011-05-23). Line 14 of the wikitext: '|members = No'. Numbers in the claim: none beyond 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "7df7a932a2"
+result = "ok"
+detail = "wiki Minotaur, revid 543272, 2011-05-18 (before build 2011-05-23). Line 20 of the wikitext, Infobox Monster: '|always drops = [[Bones]]'. Numbers in the claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "3751204fe5"
 result = "ok"
-detail = "wiki Minotaur revid 543272, 2011-05-18 (before build 2011-05-23). Full text lines 28-74 match all 31 rows in the claim, in the same order, under the same headings ('100%' l.29-32; 'Weapons, Armour and Ammunition' l.34-44; 'Gems, Ores and Bars' l.46-57; 'Other' l.59-74). Quantities and rarities match, including Coins 1-229 (l.61), Iron arrow 5-20 (l.38), Rune essence 5-30 (noted) (l.51), Rare drop table Varies (l.73). Gold bar note '/uncommon in the tunnel under the barbarian camp to the east of Varock' is verbatim (l.56). Minor: the claim's Bronze spear row reads '([[Members', a truncated copy of the source's Namenotes '([[Members|m]])' (l.36); the '(m)' marker is not spelled out in the claim. Numbers checked: 100%, x1, x5-20, x3, x5, x15, x5-30, x1-229; all present in source."
+detail = "wiki Minotaur, revid 543272, 2011-05-18 (before build 2011-05-23). Every row matches the Drops section, lines 31-73 of the wikitext, in page order and section. Numbers checked: Bones 1 (l.31); Bronze spear 1 (l.36); Bronze full helm 1 (l.37); Iron arrow 5-20 (l.38); Bronze dagger 1 (l.39); Bronze arrow 3 (l.40); Sling 1 (l.41); Staff of air 1 (l.42); Rune javelin 5 (l.43); Tin ore 1 (noted) (l.48); Copper ore 1 (noted) (l.49); Pure essence 15 (noted) (l.50); Rune essence 5-30 (noted) (l.51); Uncut sapphire 1 (l.52); Uncut emerald 1 (l.53); Uncut ruby 1 (l.54); Uncut diamond 1 (l.55); Gold bar 1 with the '/uncommon in the tunnel under the barbarian camp to the east of Varock' note (l.56); Coins 1-229 (l.61); Water rune 5 (l.62); Earth rune 5 (l.63); Cooked meat 1 (l.64); Mind rune 1 (l.65); Fire talisman 1 (l.66); Nature talisman 1 (m) (l.67); Right skull half 1 (l.68); Loop half of a key 1 (m) (l.69); Tooth half of a key 1 (m) (l.70); Shield left half 1 (m) (l.71); Clue scroll (easy) 1 (l.72); Rare drop table Varies (l.73). The Bronze spear '(m)' note appears in the source as '([[Members|m]])' (l.36); the claim's '([[Members' is a truncated copy of that markup, so it is noted here, not marked wrong. Rarities match each line."
 checked = "2026-12-07"
 by = "haiku-5.5"

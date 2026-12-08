@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "858715bcf3"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 7 '|LP = 320 (varies in Daemonheim)'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f55853cefb"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 13 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "31a7522224"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 14 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d55c656bc3"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 15 '|immune to poison = No'. Found in the full text, not in the best-match lines shown."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "482b30724d"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 16 '|attack style = Melee'. Found in the full text, not in the best-match lines shown."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0b0ebf644b"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 17 '|max hit = 36 (level 27)'. Matches the claim exactly. Our computed max hit is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "416957aa44"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 18 '|weakness = Stab'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "70e325861e"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 20 '|examine = <center>*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.</center>'. The claim text matches the examine text without the center tags."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "dc6f9d0a63"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2dd36b115a"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18, before build 2011-05-23): line 12 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "11bf3300f4"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): infobox line 19 '|always drops = [[Bat bones]]'; line 23 'always drops Bat bones'; drop table line 46 '{{DropsLine|Name=Bat bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "9810b8609e"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18): Locations section lines 28-41 list the same 14 locations in the same order: Yanille Dungeon, Near Keep Le Faye, Legends' Guild, Heroes' Guild, Coal Trucks, Temple of Ikov, Deep Wilderness, Karamja Volcano, Taverley Dungeon, Underground Pass, South-west coast of Catherby, Chaos Druid Tower, Brine Rat Cavern, Daemonheim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0524f402b4"
-result = "ok"
-detail = "wiki Giant bat revid 534128 (2011-05-18), line 6: '|level = 27 (varies in Daemonheim: ..., 40, 77, 94, 114, 128,...)'. Matches the claim exactly and predates the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bat-void"
-claim_hash = "195aabd188"
-result = "ok"
-detail = "void data/entity/npc/animal/bat/bat.npcs.toml: section [bat] at line 1, drop_table = 'bat' at line 10. Void code, judged on whether the code says the claim only; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bat-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -168,10 +55,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0524f402b4"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 6: level = 27 (varies in Daemonheim: ..., 40, 77, 94, 114, 128,...). Numbers 27, 40, 77, 94, 114, 128 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "858715bcf3"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 7: LP = 320 (varies in Daemonheim). Number 320 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f55853cefb"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 13: aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "31a7522224"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 14: poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d55c656bc3"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 15: immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "482b30724d"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 16: attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0b0ebf644b"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 17: max hit = 36 (level 27). Numbers 36 and 27 match. Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "416957aa44"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 18: weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "70e325861e"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 20: examine = <center>*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.</center>. Text matches with the center tags stripped."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "dc6f9d0a63"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), wikitext line 8: slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2dd36b115a"
+result = "ok"
+detail = "wiki Giant bat revid 534128, 2011-05-18 (before build 2011-05-23): line 12 '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "11bf3300f4"
+result = "ok"
+detail = "wiki Giant bat revid 534128, 2011-05-18: line 19 infobox '|always drops = [[Bat bones]]'; line 23 prose 'always drops Bat bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9810b8609e"
+result = "ok"
+detail = "wiki Giant bat revid 534128, 2011-05-18: Locations section lines 28-41 list all 14 claimed locations in the same order: Yanille Dungeon (28), Near Keep Le Faye (29), Legends' Guild (30), Heroes' Guild (31), Coal Trucks (32), Temple of Ikov (33), Deep Wilderness (34), Karamja Volcano (35), Taverley Dungeon (36), Underground Pass (37), South-west coast of Catherby (38), Chaos Druid Tower (39), Brine Rat Cavern (40), Daemonheim (41). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "1eaac202c4"
 result = "ok"
-detail = "Source wiki-giant-bat, revid 534128, 2011-05-18 (before build 2011-05-23, not source-late). Bat bones: line 46, {{DropsLine|Name=Bat bones|Quantity=1|Rarity=Always}} under ===100%===. Giant bat wing: line 54, Quantity=1, Rarity=Always, ref note 'Only dropped during [[Rag and Bone Man]] quest.', under ===Other===. Starved ancient effigy: line 55, Quantity=1, Rarity=Rare, under ===Other===. Row order and section placement match the claim. Numbers in claim: x1 (Bat bones), x1 (Giant bat wing), x1 (Starved ancient effigy); all four quantities in source are 1. Also 'Always' and 'Rare' rarities match. The IMPL GAP note (no drop script) is a code note, not a wiki fact, so it was not checked here."
+detail = "wiki Giant bat revid 534128, 2011-05-18: '===100%===' section line 46 'Bat bones, Quantity=1, Rarity=Always'; '===Other===' section line 54 'Giant bat wing, Quantity=1, Rarity=Always' with Rag and Bone Man note, and line 55 'Starved ancient effigy, Quantity=1, Rarity=Rare'. Charms template {{Charm:Giant_bat}} at line 50 not expanded. Numbers in claim (x1 x3 quantities) all match Quantity=1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bat-void"
+claim_hash = "195aabd188"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npcs.toml: section [bat] (line 1) has drop_table = 'bat' at line 10. Note: section [giant_bat] (line 14) also has drop_table = 'bat' at line 24. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

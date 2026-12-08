@@ -15,10 +15,36 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "giant_rockcrab-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:giant_rockcrab (content/647/scripts/_unpack/all.npc:71337) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (the default click action)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rockcrab_deeper-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:giant_rockcrab_deeper (content/647/scripts/_unpack/all.npc:80990) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (the default click action)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "53daa928f2"
+result = "ok"
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 6: |level = 137. Numbers: 137 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-lp"
 claim_hash = "d8de053401"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 7: |LP = 2400."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 7: |LP = 2400. Numbers: 2400 found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -42,7 +68,7 @@ by = "haiku-5.5"
 fact = "wiki-immune-to-poison"
 claim_hash = "b5dcbfa96e"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 13: |immune to poison = No. Strategy section (line 31) also says the crabs are not immune to poison."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 13: |immune to poison = No. Strategy section (line 31): 'The crabs are not immune to poison'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -58,7 +84,7 @@ by = "haiku-5.5"
 fact = "wiki-max-hit"
 claim_hash = "63f5a6e1c9"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 15: |max hit = 110 (approx)."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 15: |max hit = 110 (approx). Numbers: 110 found in source. The note says the max hit is not compared here, so only the wiki value is checked."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -66,15 +92,7 @@ by = "haiku-5.5"
 fact = "wiki-weakness"
 claim_hash = "9bbf927a6d"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 16: |weakness = [[Magic]]. Strategy section (line 31) also says they are effectively killed only using Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f17bf2b62f"
-result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 18: |examine = No one likes crabs... especially really big ones!<br />(when disguised as a boulder) \"Heavy rock!\"}}. The <br /> is wikitext markup that renders as the claimed text; the claim matches. Revid predates build 2011-05-23."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 16: |weakness = [[Magic]]."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,7 +100,7 @@ by = "haiku-5.5"
 fact = "wiki-slaylvl"
 claim_hash = "680fc22ee2"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 8: |slaylvl = 1. Revid predates build 2011-05-23."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 8: |slaylvl = 1. Numbers: 1 found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -90,7 +108,7 @@ by = "haiku-5.5"
 fact = "wiki-members"
 claim_hash = "3ffe17d4a0"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 10: |members = Yes. Revid predates build 2011-05-23."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 10: |members = Yes. Claim has no numbers beyond the revid check. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -98,7 +116,7 @@ by = "haiku-5.5"
 fact = "wiki-always-drops"
 claim_hash = "30bd228ab1"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 17: |always drops = [[Bones]]; and line 64 under ==Drops== ===100%===: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. Revid predates build 2011-05-23."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 17: |always drops = [[Bones]]; also line 64: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} under ===100%===. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -106,41 +124,22 @@ by = "haiku-5.5"
 fact = "wiki-locations"
 claim_hash = "732613faa5"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), ==Locations== lines 24-25: '*In [[Waterbirth Island]] Dungeon (requires a partner to access)' and '*In the [[Chaos Tunnels]] (The middle south rift just east of [[Mage of Zamorak]] ([[Abyss]]) leads directly to them). This is recommended when not having a companion. They are easy to kill from level 85+ depending on skills. Wear rune or higher, weapons with a high crush are recommended, otherwise dragon weapons or a whip are okay. A good drop average for charms (mostly gold.)' Text matches. Revid predates build 2011-05-23."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), line 24: In Waterbirth Island Dungeon (requires a partner to access); line 25: In the Chaos Tunnels (middle south rift just east of Mage of Zamorak (Abyss)... recommended when not having a companion... easy to kill from level 85+ ... Wear rune or higher, weapons with a high crush... dragon weapons or a whip... good drop average for charms (mostly gold.)). Numbers: 85 matches 'level 85+' on line 25. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "53daa928f2"
-result = "ok"
-detail = "Wiki Giant Rock Crab revid 534108 (2011-05-18, before build 2011-05-23) line 6: '|level = 137' in Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "giant_rockcrab-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache npc:giant_rockcrab (content/647/scripts/_unpack/all.npc:71337) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (the default click action)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "giant_rockcrab_deeper-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache npc:giant_rockcrab_deeper (content/647/scripts/_unpack/all.npc:80990) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (the default click action)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
 
 [[checks]]
 fact = "drops-default"
 claim_hash = "072b86cb1b"
 result = "ok"
-detail = "wiki Giant Rock Crab revid 534108 (2011-05-18, before build date 2011-05-23), full text lines 61-149 (Drops section). Headings in page order: 100% (line 64, Bones, Quantity 1, Rarity Always); Runes/Talismans (lines 69-79: Water rune 1-39, Earth rune 2-37, nine talismans x1 with empty rarity); Weaponry/Armour (lines 84-93: Steel platebody Uncommon, Black claws Uncommon, Black warhammer Rare, Black platebody Rare, Mithril hatchet Rare, Adamant longsword Rare, Adamant warhammer Rare, Rock-shell gloves Uncommon, Rock-shell boots Uncommon, Rune spear Very rare); Charms (line 97, template only, not listed); Seeds (lines 101-116, 16 rows, x1, no rarity); Herbs (lines 121-131, 11 Grimy rows, x1, no rarity); Other (line 136 Coins 27, 28, 42, 70, 137 Common; lines 137-148: Raw lobster Common, Raw bass Common, Tinderbox Common, Uncut sapphire Uncommon, Uncut emerald Uncommon, Uncut ruby Rare, Uncut diamond Rare, Clue scroll (medium) Very rare, Casket Rare, Rock-shell splinter/chunk/shard Rare). Every row, rarity, quantity and order matches the claim. Numbers in claim (1, 1-39, 2-37, 27, 28, 42, 70, 137) all found in source: 1 on lines 64-148, 1-39 on line 69, 2-37 on line 70, 27/28/42/70/137 on line 136."
+detail = "wiki Giant Rock Crab revid 534108 (2011-05-18), Drops section lines 61-149. Every row in the claim matches a DropsLine with the same quantity and rarity: Bones x1 Always (line 64, ===100%===); Water rune 1-39 and Earth rune 2-37 with empty Rarity (lines 69-70); nine talismans x1 with empty Rarity (lines 71-79); Weaponry/Armour lines 84-93 (Steel platebody Uncommon, Black claws Uncommon, Black warhammer Rare, Black platebody Rare, Mithril hatchet Rare, Adamant longsword Rare, Adamant warhammer Rare, Rock-shell gloves Uncommon, Rock-shell boots Uncommon, Rune spear Very rare); 16 seeds x1 with empty Rarity (lines 101-116); 11 grimy herbs x1 with empty Rarity (lines 121-131); Other lines 136-148 (Coins 27, 28, 42, 70, 137 Common; Raw lobster, Raw bass, Tinderbox Common; Uncut sapphire and emerald Uncommon; Uncut ruby and diamond Rare; Clue scroll (medium) Very rare; Casket, Rock-shell splinter, chunk and shard Rare). Numbers in claim (1, 1-39, 2-37, 27, 28, 42, 70, 137, 100%) all found in source. Charms template (line 97) correctly left unexpanded. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "18ef0e7429"
+result = "ok"
+detail = "wiki-giant-rock-crab, revid 534108, 2011-05-18 (before build 2011-05-23). Infobox line 18 reads: |examine = No one likes crabs... especially really big ones!<br />(when disguised as a boulder) \"Heavy rock!\"}}. The only difference from the claim is the <br /> line break where the claim has a space, so the words match. The claim has no numbers to compare."
 checked = "2026-12-07"
 by = "haiku-5.5"

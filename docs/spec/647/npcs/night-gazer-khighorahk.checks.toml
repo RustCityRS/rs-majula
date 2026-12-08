@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "53cb0655e3"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 7: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2709d9ed67"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d7367d693b"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "53de328286"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 12: |immune to poison = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2a172cfdfc"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 13: |attack style = [[Magic]], [[Melee]], [[Range]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "fa39c1cf8d"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 14: |max hit = 740 (all levels)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "097b9b009f"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 15: |weakness = Less dangerous if using [[Ranged]], [[Attack Types|stab]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6b37a327f3"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 17: |examine = The eyes! THE EYES!}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "51ca1330ec"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23). Wikitext line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "eec87b8992"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115 (2011-05-20), infobox line 9: '|members = No'. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "cb9480a1e5"
-result = "ok"
-detail = "wiki Night-gazer Khighorahk revid 545115 (2011-05-20), infobox line 16: '|always drops = Nothing'. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "71908d7aeb"
-result = "ok"
-detail = "Wiki Night-gazer Khighorahk revid 545115 (2011-05-20, before build 2011-05-23), line 6: '|level = Varies (39/36, 85/73, 117/100, 143/122, 172/148, 226/211 262/245, 282/263, 302/282)'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_furn_nighteye_static_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -318,10 +222,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc:219986 [rand_furn_nighteye_m
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "71908d7aeb"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 6: |level = Varies (39/36, 85/73, 117/100, 143/122, 172/148, 226/211 262/245, 282/263, 302/282). All nine level pairs in the claim match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "53cb0655e3"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 7 of the full text: |LP = Varies. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2709d9ed67"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 10: |aggressive = Yes. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d7367d693b"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 11: |poisonous = No. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "53de328286"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 12: |immune to poison = Yes. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2a172cfdfc"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 13: |attack style = [[Magic]], [[Melee]], [[Range]]. Claim matches once links are stripped."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "fa39c1cf8d"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 14: |max hit = 740 (all levels). Number 740 and '(all levels)' match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "097b9b009f"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 15: |weakness = Less dangerous if using [[Ranged]], [[Attack Types|stab]]. Claim matches once links are stripped."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6b37a327f3"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 17: |examine = The eyes! THE EYES!}}. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "51ca1330ec"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk revid 545115, 2011-05-20 (before build 2011-05-23), line 8: |slaylvl = No. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "eec87b8992"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk, revid 545115 (2011-05-20, before build 2011-05-23), infobox line 9: '|members = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "cb9480a1e5"
+result = "ok"
+detail = "wiki Night-gazer Khighorahk, revid 545115 (2011-05-20, before build 2011-05-23), full text infobox line 16: '|always drops = Nothing'. The lines shown did not include this, so the full source was opened. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "5d2711a523"
 result = "ok"
-detail = "Wiki Night-gazer Khighorahk revid 545115 (2011-05-20), raw wikitext lines 42-53 Drops section, in order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal plateskirt (each Quantity=1, Rarity=Random); Dungeoneering journals (Quantity=Various parts, Rarity=Common). All 12 rows match the claim exactly. Source date 2011-05-20 is before build 2011-05-23."
+detail = "wiki Night-gazer Khighorahk, revid 545115 (2011-05-20, before build 2011-05-23), full text Drops section lines 42-53: eleven DropsLine rows with Quantity=1 and Rarity=Random (Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal plateskirt), in the same order as the claim; line 53: Dungeoneering journals, Quantity=Various parts, Rarity=Common. No notes on the page limit these rows. Numbers in claim: x1 (x11 rows), matched to Quantity=1 in each row."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -143,110 +143,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9dd67e03c4"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23) infobox line 9 '|LP = 220'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "50d12cd957"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 13: |aggressive = If you steal from a stall in [[East Ardougne]]. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "da03852a2a"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "281013763f"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 15: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9daddd28cc"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 16: |attack style = Melee, Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a956674fe8"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), lines 18-20: |max hit = *34 (level 19, 20, and 21) / *40 (level 22 longbow) / *45 (level 22 crossbow). Matches the claim. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "4be31d3e28"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 21: |weakness = Stab"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5e64497532"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 17: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "af5e0eccc6"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 23: |examine = Varies, refer below."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "01347a6561"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "07e648ba53"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), line 12: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b903e2dc2b"
-result = "ok"
-detail = "wiki Guard revid 535855 (2011-05-18), infobox line 22: '|always drops = [[Bones]]'. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "bf4994dcb3"
-result = "ok"
-detail = "Wiki Guard revid 535855 (2011-05-18) infobox line 8: '|level = 19, 21, 22'. Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "guard1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -639,11 +535,116 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bf4994dcb3"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23), line 8: |level = 19, 21, 22. Numbers 19, 21, 22 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9dd67e03c4"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 9: |LP = 220. Number 220 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "50d12cd957"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 13: |aggressive = If you steal from a stall in [[East Ardougne]]. Same text as the claim, with wikilink markup only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "da03852a2a"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "281013763f"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 15: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9daddd28cc"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 16: |attack style = Melee, Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a956674fe8"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), lines 18-20: |max hit = *34 (level 19, 20, and 21) / *40 (level 22 longbow) / *45 (level 22 crossbow). Numbers 34, 19, 20, 21, 40, 22, 45 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4be31d3e28"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 21: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5e64497532"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 17: |attack speed = 6. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "af5e0eccc6"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 23: |examine = Varies, refer below."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "01347a6561"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23) line 10: '|slaylvl = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "07e648ba53"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23) line 12: '|members = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b903e2dc2b"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23) line 22: '|always drops = [[Bones]]'; also line 55: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' under '100% drop'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-guard1"
 claim_hash = "f68459d60e"
 result = "ok"
-detail = "Source wiki-guard, revid 535855, dated 2011-05-18 (before build 2011-05-23), full wikitext read. Every row matches in section and page order: Bones x1 Always under '100% drop' (line 55); seeds under 'Seeds (Members only)' (lines 60-66: Potato 4-6 Common, Onion 4 Common, Cabbage 4 Common, Tomato 3-4 Common, Sweetcorn 3 Uncommon, Strawberry 1-4 Rare, Watermelon 2 Very rare); 'Runes and talismans' (lines 71-78: Air 6 Uncommon, Earth 3,6 Common, Fire 2 Common, Blood 1,3,4 Rare, Nature 1 Rare, Chaos 1 Rare, Body talisman 1 Common, Law talisman 1 Rare); 'Weapons' (lines 83-85: Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare); 'Ammunition' (lines 90-93: Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon); 'Herbs (Members only)' (line 98: Grimy guam 1 Uncommon); 'Other' (lines 108-116: Grain 1 Rare, Coins 1,3,4,8,10,13,17,25,30,32,667 Common, Iron ore 1 Rare, Level 2 Clue scroll 1 Rare, Grapes 3 Common, Hammer 1 Uncommon, Iron platebody 1 Rare, Steel bar 1 Rare, Ancient effigy 1 Very rare). Numbers checked: all quantities in the claim (1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 17, 25, 30, 32, 667, and the ranges 4-6, 3-4, 1-4, 2-12) appear unchanged in the source. Charm rows are omitted from the claim as stated. The source has an extra gemw=54 on Chaos rune and gemw/Image parameters on some rows; these do not affect the claim."
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23), Drops section, lines 55-116, in the same order and under the same headings as the claim. Every row matches name, quantity and rarity: Bones 1 Always (l.55); Potato seed 4-6 Common, Onion seed 4 Common, Cabbage seed 4 Common, Tomato seed 3-4 Common, Sweetcorn seed 3 Uncommon, Strawberry seed 1-4 Rare, Watermelon seed 2 Very rare (ll.60-66, 'Seeds (Members only)'); Air rune 6 Uncommon, Earth rune 3,6 Common, Fire rune 2 Common, Blood rune 1,3,4 Rare, Nature rune 1 Rare, Chaos rune 1 Rare (gemw=54 also present), Body talisman 1 Common, Law talisman 1 Rare (ll.71-78); Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare (ll.83-85); Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon (ll.90-93); Grimy guam 1 Uncommon (l.98); Grain 1 Rare (l.108); Coins 1, 3, 4, 8, 10, 13, 17, 25, 30, 32, 667 Common (l.109); Iron ore 1 Rare (l.110); Clue scroll 'Level 2 Clue scroll' 1 Rare (l.111); Grapes 3 Common (l.112); Hammer 1 Uncommon (l.113); Iron platebody 1 Rare (l.114); Steel bar 1 Rare (l.115); Ancient effigy 1 Very rare (l.116). Numbers in claim, all found in source: 4, 5, 6, 3, 2, 1, 10, 11, 12, 13, 17, 25, 30, 32, 667 and the ranges 4-6, 3-4, 1-4, 2-12. The Charms template is excluded from the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -651,7 +652,7 @@ by = "haiku-5.5"
 fact = "drops-death_guard1"
 claim_hash = "f68459d60e"
 result = "ok"
-detail = "Source wiki-guard, revid 535855, dated 2011-05-18 (before build 2011-05-23), full wikitext read. Every row matches in section and page order: Bones x1 Always under '100% drop' (line 55); seeds under 'Seeds (Members only)' (lines 60-66: Potato 4-6 Common, Onion 4 Common, Cabbage 4 Common, Tomato 3-4 Common, Sweetcorn 3 Uncommon, Strawberry 1-4 Rare, Watermelon 2 Very rare); 'Runes and talismans' (lines 71-78: Air 6 Uncommon, Earth 3,6 Common, Fire 2 Common, Blood 1,3,4 Rare, Nature 1 Rare, Chaos 1 Rare, Body talisman 1 Common, Law talisman 1 Rare); 'Weapons' (lines 83-85: Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare); 'Ammunition' (lines 90-93: Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon); 'Herbs (Members only)' (line 98: Grimy guam 1 Uncommon); 'Other' (lines 108-116: Grain 1 Rare, Coins 1,3,4,8,10,13,17,25,30,32,667 Common, Iron ore 1 Rare, Level 2 Clue scroll 1 Rare, Grapes 3 Common, Hammer 1 Uncommon, Iron platebody 1 Rare, Steel bar 1 Rare, Ancient effigy 1 Very rare). Numbers checked: all quantities in the claim (1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 17, 25, 30, 32, 667, and the ranges 4-6, 3-4, 1-4, 2-12) appear unchanged in the source. Charm rows are omitted from the claim as stated. The source has an extra gemw=54 on Chaos rune and gemw/Image parameters on some rows; these do not affect the claim."
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23), Drops section, lines 55-116, in the same order and under the same headings as the claim. Every row matches name, quantity and rarity: Bones 1 Always (l.55); Potato seed 4-6 Common, Onion seed 4 Common, Cabbage seed 4 Common, Tomato seed 3-4 Common, Sweetcorn seed 3 Uncommon, Strawberry seed 1-4 Rare, Watermelon seed 2 Very rare (ll.60-66, 'Seeds (Members only)'); Air rune 6 Uncommon, Earth rune 3,6 Common, Fire rune 2 Common, Blood rune 1,3,4 Rare, Nature rune 1 Rare, Chaos rune 1 Rare (gemw=54 also present), Body talisman 1 Common, Law talisman 1 Rare (ll.71-78); Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare (ll.83-85); Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon (ll.90-93); Grimy guam 1 Uncommon (l.98); Grain 1 Rare (l.108); Coins 1, 3, 4, 8, 10, 13, 17, 25, 30, 32, 667 Common (l.109); Iron ore 1 Rare (l.110); Clue scroll 'Level 2 Clue scroll' 1 Rare (l.111); Grapes 3 Common (l.112); Hammer 1 Uncommon (l.113); Iron platebody 1 Rare (l.114); Steel bar 1 Rare (l.115); Ancient effigy 1 Very rare (l.116). Numbers in claim, all found in source: 4, 5, 6, 3, 2, 1, 10, 11, 12, 13, 17, 25, 30, 32, 667 and the ranges 4-6, 3-4, 1-4, 2-12. The Charms template is excluded from the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "guard:drops-guard1"

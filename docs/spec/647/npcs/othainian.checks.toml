@@ -1,88 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2dc2c38bba"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 15 '|LP = 900|attack speed = 6}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "4642942395"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 8 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "0b664037ef"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 9 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6e7ac2d73c"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 11 '|attack style = melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b6a38ac40f"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 12 '|max hit = 93'. Our max hit is formula-derived and was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1cc1e2a0e6"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 13 '|weakness = [[Silverlight]] and [[Darklight]].' (wikilinks only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6d96279491"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 14 '|examine = One of the guardians of [[Iban]].' Cache all.npc:33377 desc=One of the guardians of Iban. (undated)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6c3467b046"
-result = "ok"
-detail = "wiki-othainian, revid 546227, 2011-05-20: line 7 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "othainian-lp-conflict"
 claim_hash = "ff16c378c7"
 result = "unresolved"
 detail = "Two sources disagree and neither settles it beyond the other. c-othainian: all.npc:33381 hitpoints=870 (undated cache). wiki-othainian, revid 546227, 2011-05-20: line 15 '|LP = 900'. No third source was cited for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "7c3edecd49"
-result = "ok"
-detail = "wiki Othainian revid 546227 (2011-05-20), infobox line 10: '|always drops = [[Infernal ashes]], [[Amulet of othanian]]'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d9665d3146"
-result = "ok"
-detail = "Wiki Othainian revid 546227, 2011-05-20 (before build date 2011-05-23): Infobox Monster line '|level = 91'. Cache vislevel=91 (all.npc, line 33369) agrees but is not the cited source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -94,10 +14,91 @@ detail = "Cache all.npc, block [othainian] (line 33363), line 33366: op2=Attack.
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d9665d3146"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20 (before build 2011-05-23). Line 6: |level = 91. Numbers: 91 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2dc2c38bba"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 15: |LP = 900|attack speed = 6}}. Numbers: 900 and 6 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4642942395"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 8: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0b664037ef"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 9: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6e7ac2d73c"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 11: |attack style = melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b6a38ac40f"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 12: |max hit = 93. Numbers: 93 matches. Our max hit formula is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1cc1e2a0e6"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 13: |weakness = [[Silverlight]] and [[Darklight]]. (links stripped: Silverlight and Darklight)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6d96279491"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 14: |examine = One of the guardians of [[Iban]]. (link stripped: One of the guardians of Iban.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6c3467b046"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 7: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "7c3edecd49"
+result = "ok"
+detail = "wiki Othainian revid 546227, 2011-05-20. Line 10: |always drops = [[Infernal ashes]], [[Amulet of othanian]]. (links stripped: Infernal ashes, Amulet of othanian)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "f570343fb4"
 result = "ok"
-detail = "Wiki Othainian revid 546227 (2011-05-20), before build 2011-05-23. Drops section '===100%===' (lines 22-25) has two rows, both Quantity=1 and Rarity=Always: Infernal ashes (line 24) and Amulet of othanian (line 25). The page's always-drops infobox (line 10) lists the same two items. The IMPL GAP note (no drop script for this npc) was not checked here."
+detail = "wiki-othainian, revid 546227 (2011-05-20, before build date 2011-05-23). Full wikitext: '===100%===' heading under '== Drops ==' (line 22). Line 24: {{DropsLine|Name=Infernal ashes|Quantity=1|Rarity=Always}}. Line 25: {{DropsLine|Name=Amulet of othanian|Quantity=1|Rarity=Always|gemw=no|...}}. Line 10 infobox: always drops = Infernal ashes, Amulet of othanian. Numbers: x1 (Infernal ashes) = Quantity=1; x1 (Amulet of othanian) = Quantity=1; 100% = '===100%===' heading. All match."
 checked = "2026-12-07"
 by = "haiku-5.5"

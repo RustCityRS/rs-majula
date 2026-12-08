@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7f1f745d29"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 10 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "bb2b7d076b"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 11 '|poisonous = Yes (68)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f94ffa01f0"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 12 '|immune to poison = No'; body line 22 says they are 'not' immune to poison."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "33fb168bae"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 13 '|attack style = Ranged, Melee, and Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "68dd0ccedf"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 15 '|max hit = 200 (approx.) (melee), 250 (magic)'. Body line 24 says the magic attack hits up to 250. Our computed max hit was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "79a82f9baa"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 16 '|weakness = [[Ranged]], Slash'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "ff2db8b4ba"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 14 '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0c1f33a2ce"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 18 '|examine = Follower of [[Guthix]].'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "65cf16c02c"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16): infobox line 7 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e19afc5247"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16), line 9: |members = Yes. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "52cf922f15"
-result = "ok"
-detail = "wiki Guthix wizard revid 536203 (2011-05-16), line 17: |always drops = [[Bones]]. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a37f9b7ddc"
-result = "ok"
-detail = "Wiki Guthix wizard revid 536203 (2011-05-16, before build 2011-05-23) line 6: '|level = 125, 110' in Infobox Monster. Line 63 also says 'The level 125 and 110 Guthix wizards'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "guthix_wizard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +14,107 @@ detail = "cache npc:guthix_wizard_11639, all.npc lines 250913-250916: [guthix_wi
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a37f9b7ddc"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 6: |level = 125, 110. Numbers checked: 125, 110 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7f1f745d29"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bb2b7d076b"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 11: |poisonous = Yes (68). Numbers checked: 68 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f94ffa01f0"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 12: |immune to poison = No. Prose line 22 agrees: 'not immune to poison'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "33fb168bae"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 13: |attack style = Ranged, Melee, and Magic. Prose line 22 agrees: all three combat styles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "68dd0ccedf"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 15: |max hit = 200 (approx.) (melee), 250 (magic). Line 24 agrees: magic hits up to 250. Numbers checked: 200, 250 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "79a82f9baa"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 16: |weakness = [[Ranged]], Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "ff2db8b4ba"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 14: |attack speed = 6. Numbers checked: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0c1f33a2ce"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 18: |examine = Follower of [[Guthix]]. (wiki link markup only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "65cf16c02c"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), infobox line 7: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e19afc5247"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), line 9: '|members = Yes' in Infobox Monster. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "52cf922f15"
+result = "ok"
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), line 17: '|always drops = [[Bones]]' in Infobox Monster. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "cd5c3a664e"
 result = "ok"
-detail = "wiki-guthix-wizard, revid 536203 (2011-05-16), Drops section. '100% drop': Bones, Quantity 1, Always. 'Weapons and armour': Air, Water, Earth, Fire battlestaff, Quantity 1, Uncommon. 'Runes': Earth rune 79, 86; Fire rune 51; Nature rune 30; Death rune 45; Blood rune 8; Law rune 9, 10; Water rune 42, 146; all Uncommon. 'Other': Coins 89, Uncommon. Headings, row order, quantities and rarities match the claim. No note in the Drops section limits these rows."
+detail = "wiki Guthix wizard revid 536203 (2011-05-16), Drops section lines 33-65: '100% drop' line 35 Bones Quantity=1 Always; 'Weapons and armour' lines 40-43 Air/Water/Earth/Fire battlestaff Quantity=1 Uncommon; 'Runes' lines 48-54 Earth rune 79, 86 (line 48), Fire rune 51 (line 49), Nature rune 30 (line 50), Death rune 45 (line 51), Blood rune 8 (line 52), Law rune 9, 10 (line 53), Water rune 42, 146 (line 54), all Uncommon; 'Other' line 59 Coins Quantity=89 Uncommon. Numbers in claim (1, 1, 1, 1, 1, 79, 86, 51, 30, 45, 8, 9, 10, 42, 146, 89) all match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

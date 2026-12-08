@@ -7,126 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d64c078dbe"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 8: |LP = 30."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "64ff4da532"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 12: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "122683cff7"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 13: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "95c2c5962b"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 14: |immune to poison = No. (Not in the shown lines; found in the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "730585df15"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 15: |attack style = Melee. (Found in the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "727953f49e"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 16: |max hit = 15, although this monster rarely ever deals any damage at all. The claim's combat-formula comparison is out of scope for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9043989ad7"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 17: |weakness = None."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "31043bf2ff"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 18: |attack speed = 6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d5701de3de"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 20: |examine = Yep. Definitely a chicken. [[Daemonheim]]: \"Who are you calling chicken?\". The [[ ]] is wiki link markup, so the rendered text matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1d195d59be"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 9: |slaylvl = 1."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d83b868829"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 11: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d358114989"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), line 19: |always drops = [[Bones]], [[raw chicken]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "e6200103ed"
-result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), Locations table lines 37-120. Every row in the stored claim matches on location, number of chickens, closest bank and members: Farm across from cow field (8 approx., Top floor in Lumbridge Castle, run time 53 seconds, No); Fred's farm (5, Lumbridge, run time 48 seconds, No); Farm south of Falador (8, Port Sarim deposit box, run time 22 seconds, No); Terrova's house on Tutorial Island (4, None, No); North-western Entrana (4, Port Sarim deposit box, Yes). The stored claim text ends at 'Deposit box at the mon', so the later rows (Champions' Guild onward) are not part of the claim and were not judged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "5822b62fdc"
-result = "ok"
-detail = "wiki-chicken revid 525370 (2011-05-18), line 7: '|level = 1' in Infobox Monster; line 22: 'A Chicken is a level 1 monster'. Single source, so the spec's 'needs a second source' note still stands."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "chicken-void"
-claim_hash = "d662f1bd5a"
-result = "ok"
-detail = "void data/entity/npc/animal/chicken/chicken.npcs.toml: line 1 [chicken], line 8 immune_poison = true, line 11 drop_table = 'chicken'. Later code, not a 2011 source; judged only on what the code says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chicken-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -190,10 +70,131 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5822b62fdc"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 7 '|level = 1'. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d64c078dbe"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 8 '|LP = 30'. Numbers: 30 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "64ff4da532"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 12 '|aggressive = No'. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "122683cff7"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 13 '|poisonous = No'. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "95c2c5962b"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 14 '|immune to poison = No' (not in the shown lines; found in the full text file). No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "730585df15"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 15 '|attack style = Melee'. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "727953f49e"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 16 '|max hit = 15, although this monster rarely ever deals any damage at all'. Numbers: 15 (matches). Strength-formula comparison not made (per the note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9043989ad7"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 17 '|weakness = None'. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "31043bf2ff"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 18 '|attack speed = 6'. Numbers: 6 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d5701de3de"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18): line 20 '|examine = Yep. Definitely a chicken. [[Daemonheim]]: \"Who are you calling chicken?\"', which is the claim text with the wiki link markup removed. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1d195d59be"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 9: '|slaylvl = 1'. Numbers in claim: 1 (matches). Source date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d83b868829"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 11: '|members = No'. Source date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d358114989"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 19: '|always drops = [[Bones]], [[raw chicken]]'. Source date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "e6200103ed"
+result = "unsupported"
+detail = "wiki Chicken revid 525370 (2011-05-18), Locations table lines 37-120. Every row in the stored claim that is shown matches the source: Farm across from cow field, 8 (approx.), Top floor in Lumbridge Castle (run time 53 seconds), No (lines 43-46); Fred's farm, 5, Lumbridge (run time 48 seconds), No (lines 48-51); farm south of Falador, 8 (in yard, in house, behind house), Deposit box at the monks at Port Sarim (run time 22 seconds), No (lines 53-57); Terrova's house, 4, None, No, with the level 3 note (lines 59-62); North-western Entrana, 4 (lines 64-65). Numbers in the shown part (8, 53, 5, 48, 22, 4, 3) all appear in the source and none differ. The stored claim ends at 'Deposit box at the mon' (chicken.toml line 194), so the Entrana row's bank cell, its Members value, and the rest of the table are not in the claim text and cannot be checked. Source date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-chicken"
 claim_hash = "2871c65829"
 result = "ok"
-detail = "wiki Chicken revid 525370 (2011-05-18), Drops section lines 125-129 in page order: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}, Raw chicken Quantity=1 Always, Feather Quantity=5,10,15 Always, Egg Quantity=1 Common, Cornucopia Quantity=1 Rare. All five rows match the claim in order, quantity and rarity."
+detail = "wiki Chicken revid 525370 (2011-05-18), Drops rows lines 125-129 in page order: Bones x1 Always (125); Raw chicken x1 Always (126); Feather Quantity=5,10,15 Always (127); Egg x1 Common (128); Cornucopia x1 Rare (129). Numbers in claim: 1, 1, 5, 10, 15, 1, 1, all match. Source date is before build date. The 'notes elsewhere' qualifier is not a row claim and was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chicken-void"
+claim_hash = "d662f1bd5a"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/animal/chicken/chicken.npcs.toml, section [chicken] (line 1): line 8 'immune_poison = true'; line 11 'drop_table = \"chicken\"'. Void source, judged on code only; not a 2011 source."
 checked = "2026-12-07"
 by = "haiku-5.5"

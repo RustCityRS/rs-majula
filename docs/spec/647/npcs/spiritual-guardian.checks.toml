@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b7f9528b57"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 9: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8b5ca3ccc9"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 10: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8498c3cfb0"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 11: '|immune to poison = No' (not in the shown lines; found in the full text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "57a482f60a"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 12: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "906eff38be"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 13: '|max hit = 180+'. The claim is the wiki value only; the proc comparison is outside this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c19b391ac1"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 14: '|weakness = Crush, Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0c2237c618"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 16: '|examine = The spiritual remains of a defender of the dungeons.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b9e5003c53"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 6: '|slaylvl = 63'; line 19 also states a Slayer level of 63 to harm and kill."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "b00e1b5375"
-result = "ok"
-detail = "wiki Spiritual guardian revid 554965, 2011-05-19. Infobox line 8: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e14c1d4577"
-result = "ok"
-detail = "wiki-spiritual-guardian, revid 554965 (2011-05-19), infobox line 15: '|always drops = None'. Matches the claim. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "575c06697a"
-result = "ok"
-detail = "Wiki Spiritual guardian revid 554965 (2011-05-19, before build date 2011-05-23), infobox line 5: '|level = 78'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_spiritual_guardian-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -94,10 +6,99 @@ detail = "Cache npc:rand_spiritual_guardian (content/647/scripts/_unpack, all.np
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "575c06697a"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 5: |level = 78. Numbers: 78 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b7f9528b57"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 9: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8b5ca3ccc9"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8498c3cfb0"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 11: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "57a482f60a"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 12: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "906eff38be"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 13: |max hit = 180+. Numbers: 180 (matches). Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c19b391ac1"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 14: |weakness = Crush, Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0c2237c618"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 16: |examine = The spiritual remains of a defender of the dungeons."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b9e5003c53"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 6: |slaylvl = 63; line 19 text also says Slayer level of 63. Numbers: 63 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b00e1b5375"
+result = "ok"
+detail = "wiki Spiritual guardian revid 554965 (2011-05-19), line 8: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e14c1d4577"
+result = "ok"
+detail = "wiki Spiritual guardian, revid 554965, 2011-05-19 (before build 2011-05-23). Infobox line 15: '|always drops = None'. Numbers in claim: none (only the year 2011 in the claim's framing), so nothing to mismatch."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8963afc85d"
 result = "ok"
-detail = "Wiki Spiritual guardian revid 554965 (2011-05-19), section '===Weapons/Armour===' > DropsTableHead: line 27 {{DropsLine|Name=Protector's ward|Quantity=1|Rarity=Uncommon}}, line 28 {{DropsLine|Name=Guardian's ward|Quantity=1|Rarity=Rare}}, in that page order. The page has no note limiting these rows by place, level or quest. Source date 2011-05-19 is before build 2011-05-23."
+detail = "wiki Spiritual guardian, revid 554965, 2011-05-19 (before build 2011-05-23). Drops section, Weapons/Armour, in page order: line 27 '{{DropsLine|Name=Protector's ward|Quantity=1|Rarity=Uncommon|...}}' and line 28 '{{DropsLine|Name=Guardian's ward|Quantity=1|Rarity=Rare|...}}'. Numbers: x1 and x1 both match Quantity=1. No notes on the page limit these rows to any place, level or quest. The IMPL GAP note is not part of the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

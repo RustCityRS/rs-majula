@@ -1,96 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d5bc1dbcea"
+fact = "chaoselemental-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 8: '|LP = 2500'; line 24 text: '2500 life points'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "79a78a31c9"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f6d7dd5222"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e030c296dc"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 13: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7326263c06"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 14: '|attack style = [[Magic]], [[Ranged]], [[Melee]]'; line 29 describes magic, ranged and melee attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "62312c2244"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 16: '|max hit = 284'; line 29: 'They hit a maximum of 284'. Engine max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7524f11a7e"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 17: '|weakness = [[Ranged]], [[Crush]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "9b104c7a6c"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 15: '|attack speed = 5'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1fc2f96cba"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072, dated 2011-05-22 (before build 2011-05-23). Infobox line 19: '|examine = pUre A cHaOs of crEatuRe!'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "67274d51d1"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072 (2011-05-22), line 9 of the raw wikitext: '|slaylvl = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a966f97f2a"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072 (2011-05-22), line 10 of the raw wikitext: '|members = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "670ebc9601"
-result = "ok"
-detail = "wiki Chaos Elemental revid 525072 (2011-05-22), line 18 of the raw wikitext: '|always drops = Nothing' in Infobox Monster. The prose drop notes (lines 32, 215) describe the ordinary drop tables, not always-drops."
+detail = "Cache: content/647/scripts/_unpack/all.npc line 88218, under [chaoselemental] (line 88215): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say the claimed text. The claim does not repeat the page's 'usually of a higher level' qualifier, and the claim does not assert it."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -99,16 +11,103 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "c7038c44e3"
 result = "ok"
-detail = "Wiki Chaos Elemental, revid 525072 (2011-05-22, before build 2011-05-23), line 7: '|level = 305'."
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22, before build 2011-05-23), line 7: |level = 305. Numbers: 305 matches. Also line 24 states combat level 305."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d5bc1dbcea"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 8: |LP = 2500; line 24: '2500 life points'. Numbers: 2500 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "chaoselemental-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "79a78a31c9"
 result = "ok"
-detail = "Cache: content/647/scripts/_unpack/all.npc line 88218, under [chaoselemental] (line 88215): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say the claimed text. The claim does not repeat the page's 'usually of a higher level' qualifier, and the claim does not assert it."
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f6d7dd5222"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e030c296dc"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7326263c06"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 14: |attack style = [[Magic]], [[Ranged]], [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "62312c2244"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 16: |max hit = 284; line 29: 'They hit a maximum of 284'. Numbers: 284 matches. The note on [proc,npc_melee_maxhit] was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7524f11a7e"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 17: |weakness = [[Ranged]], [[Crush]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "9b104c7a6c"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 15: |attack speed = 5. Numbers: 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1fc2f96cba"
+result = "ok"
+detail = "wiki-chaos-elemental revid 525072 (2011-05-22), line 19: |examine = pUre A cHaOs of crEatuRe!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "67274d51d1"
+result = "ok"
+detail = "wiki Chaos Elemental revid 525072 (2011-05-22, before the 2011-05-23 build date), infobox line 9: '|slaylvl = No'. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a966f97f2a"
+result = "ok"
+detail = "wiki Chaos Elemental revid 525072 (2011-05-22), infobox line 10: '|members = Yes'. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "670ebc9601"
+result = "ok"
+detail = "wiki Chaos Elemental revid 525072 (2011-05-22), infobox line 18 in the full text: '|always drops = Nothing'. The lines shown in the check did not include line 18; I found it in the full text. The claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -116,6 +115,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "6169ea2fe4"
 result = "ok"
-detail = "Wiki Chaos Elemental revid 525072 (2011-05-22), Drops section, lines 31-139 of the full text. All 84 rows in the claim match the wiki DropsLine rows in name, quantity, rarity and order (Weapons 37-43, Armour 48-56, Ranged 61-64, Runes 69-73, Potions/Food 78-87, Seeds 93-110, Gems and Ores 115-119, Other 124-138). The page's Drops text (line 32) also says Ancient Warriors' Equipment and Ancient artefacts were added, but those are not table rows and are not in the claim's row list. No row on the page carries a place, level or quest limit, so none is applied here."
+detail = "wiki Chaos Elemental revid 525072 (2011-05-22), Drops section lines 35-139. All 74 rows match the claim in name, quantity and rarity, in page order, under the same section headings (Weapons 7, Armour 9, Ranged Equipment 4, Runes 5, Potions/Food 11, Seeds 18, Gems and Ores 5, Other 15). Numbers checked against source: quantities 1, 2, 3, 4, 5, 6, 10, 20, 67, 100, 400, 500, 1000, 2500, 41-200, 100-2500, 1-2, 1-3, 1-6, 5-6, 1,000,-12,000 (Coins, line 124, same form), 'Varies' (Rare Drop Table); rarities Common, Uncommon, Rare, Very rare, Unknown. Source line 65 has a stray '|}C Morrigan's Javelins' wikitext glitch; it is not a drop row and does not change the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

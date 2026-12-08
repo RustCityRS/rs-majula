@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ca3ee3dee8"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 7: |LP = Varies (7200 at level 327)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "9529ee73e2"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "bc246c3fe7"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a368a1d04e"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 12 of the full text: |immune to poison = Unknown (not in the lines shown; found by opening the full source)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "bc2774b1fa"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 13 of the full text: |attack style = [[Magic]], [[Melee]] (not in the lines shown; found by opening the full source)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "fe7a578ee3"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 14: |max hit = Varies (563 at level 327). The max-hit formula is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c5c420d7a6"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 15: |weakness = [[Stab]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7c0ae571f2"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Lines 17-18: |examine = A bloated abomination. It looks fit to burst... / The core of the beast. (Second form). The second line is not in the lines shown; found by opening the full source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d9f52d0ba7"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588, 2011-05-13 (before build 2011-05-23). Line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "cc115c0a6e"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13, before build 2011-05-23), line 9: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e932bcf36f"
-result = "ok"
-detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13, before build 2011-05-23), line 16: |always drops = Nothing. Line 16 was not in the shown lines; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "eb62515c97"
-result = "ok"
-detail = "wiki revid 532588, dated 2011-05-13 (before build 2011-05-23). Line 6 of the raw wikitext reads '|level = Varies (84/70, 287/274, 309/296, 313/300, 318/305, 327/313, 334/320)', which matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_oclt_eyesplosion_static_01-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -334,10 +238,107 @@ detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a c
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "eb62515c97"
+result = "ok"
+detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13), line 6: '|level = Varies (84/70, 287/274, 309/296, 313/300, 318/305, 327/313, 334/320)'. All 14 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ca3ee3dee8"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 7: '|LP = Varies (7200 at level 327)'. Numbers 7200 and 327 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9529ee73e2"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bc246c3fe7"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a368a1d04e"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 12: '|immune to poison = Unknown'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bc2774b1fa"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 13: '|attack style = [[Magic]], [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "fe7a578ee3"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 14: '|max hit = Varies (563 at level 327)'. Numbers 563 and 327 match. Our computed max hit was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c5c420d7a6"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 15: '|weakness = [[Stab]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7c0ae571f2"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), lines 17-18: '|examine = A bloated abomination. It looks fit to burst...' followed by 'The core of the beast. (Second form).'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d9f52d0ba7"
+result = "ok"
+detail = "wiki revid 532588 (2011-05-13), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "cc115c0a6e"
+result = "ok"
+detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13), full text line 9: '|members = Yes'. Revid date is before the 2011-05-23 build date. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e932bcf36f"
+result = "ok"
+detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13), full text line 16: '|always drops = Nothing'. Revid date is before the 2011-05-23 build date. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4ee56af075"
 result = "ok"
-detail = "wiki revid 532588, dated 2011-05-13 (before build 2011-05-23). Drops table at wiki-532588.txt lines 33-44 matches the claim row for row, in the same order: lines 33-43 are Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium and Primal platelegs, each Quantity=1 Rarity=Random. Line 44 is Dungeoneering journals, Quantity=Various parts, Rarity=Common. Numbers checked: 12 rows; quantity 1 on the 11 platelegs rows; 'Various parts' on the journals row. All match. The page has no notes limiting any drop row to places, levels or quests."
+detail = "wiki Flesh-Spoiler Haasghenahk revid 532588 (2011-05-13), full text Drops section lines 33-44: eleven {{DropsLine}} rows 'Novite/Bathus/Marmaros/Kratonite/Fractite/Zephyrium/Argonite/Katagon/Gorgonite/Promethium/Primal platelegs' with Quantity=1, Rarity=Random; line 44 'Dungeoneering journals', Quantity='Various parts', Rarity=Common. Rows are in page order and no note on the page limits them. Numbers: quantity 1 (x11) matches; no other numbers in claim. Revid date is before the 2011-05-23 build date. The IMPL GAP note (no drop script) is not part of this claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

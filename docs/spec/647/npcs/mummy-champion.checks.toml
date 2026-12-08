@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "be22bd9b16"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 7: '|LP = 1100'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1c267f5839"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "de05d7d41e"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 13: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2145542709"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 12: '|immune to poison = No'. The lines shown in the source list did not include line 12; it was found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e578af2c19"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 16: '|attack style = [[Melee]] and [[Magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "982a43b633"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 14: '|max hit = 180 (approx) or 190'. Formula output against [proc,npc_melee_maxhit] not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "440fa329be"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 15: '|weakness =Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f2dff58746"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 18: '|examine = Champion of the mummies.}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "eabe6e68fa"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507, 2011-05-13. Full text line 9: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3d250b0cc0"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507 (2011-05-13, before build 2011-05-23), line 10 of the raw wikitext: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8c0e5b2397"
-result = "ok"
-detail = "wiki Mummy Champion revid 544507 (2011-05-13, before build 2011-05-23), line 17 of the raw wikitext: '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c000103215"
-result = "ok"
-detail = "Wiki Mummy Champion revid 544507 (2011-05-13 per spec source date; the dump has no date header): '|level = 120' in the Infobox Monster (dump line 6). Single-sourced, so the spec's needs-second-source status still stands, but the one source says exactly the claimed value."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "champions_mummy-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +19,101 @@ fact = "champions_mummy_turn_to_ash-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:206844-206849 [champions_mummy_turn_to_ash] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) Mouse controls, primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Settles the claim that Attack is the click on a character that can be attacked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c000103215"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 6: |level = 120. Numbers in claim: 120 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "be22bd9b16"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 7: |LP = 1100. Numbers in claim: 1100 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1c267f5839"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "de05d7d41e"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2145542709"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 12: |immune to poison = No (found in full text; not in the lines originally shown)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e578af2c19"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 16: |attack style = [[Melee]] and [[Magic]] (found in full text; not in the lines originally shown)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "982a43b633"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 14: |max hit = 180 (approx) or 190. Numbers in claim: 180 and 190 (both match). Strength-derived max hit is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "440fa329be"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 15: |weakness =Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f2dff58746"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 18: |examine = Champion of the mummies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "eabe6e68fa"
+result = "ok"
+detail = "wiki Mummy Champion revid 544507, 2011-05-13, line 9: |slaylvl = 1. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3d250b0cc0"
+result = "ok"
+detail = "wiki Mummy Champion, revid 544507, 2011-05-13 (before build 2011-05-23). Line 10: '|members = Yes'. Claim has no numbers beyond the 2011 framing year."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8c0e5b2397"
+result = "ok"
+detail = "wiki Mummy Champion, revid 544507, 2011-05-13 (before build 2011-05-23). Line 17: '|always drops = Nothing'. Claim has no numbers beyond the 2011 framing year."
 checked = "2026-12-07"
 by = "haiku-5.5"

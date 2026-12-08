@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "22058acf22"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 7: |LP = 140/250/300/350"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0b329e7614"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e76ce5fb8f"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d0abaa373e"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 15: |immune to poison = No (the lines shown in the check list did not include this line; the full text was opened)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a82574922a"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 12: |attack style = [[Melee]], [[Magic]], [[Ranged]] (wiki links stripped in the claim)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "31ca9bceb6"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 16: |max hit = 120 (approx)(15 and 22)150(30 and 37)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "404e825a95"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 17: |weakness = [[Crumble Undead]], [[Slash]] (wiki links stripped in the claim)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0b2937c44c"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 13: |attack speed = 5 (the lines shown in the check list did not include this line; the full text was opened)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8c1357ff5b"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976, 2011-05-22 (before build 2011-05-23), full text line 20: |examine = The ghost of a goblin slain during the god wars."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c7cdbf7a97"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 9: |slaylvl = 1. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "38ebb0c34a"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 10: |members = No. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5794a7e6ff"
-result = "ok"
-detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 18: |always drops = Nothing. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2e577cfb35"
-result = "ok"
-detail = "Wiki Revenant goblin revid 549976 (2011-05-22), Infobox Monster line 6: '|level = 15/22/30/37'. Cache agrees: vislevel=15 (wildyghost_goblin1, line 279168), 22 (wildyghost_goblin2, line 279185), 30 (wildyghost_goblin3, line 279202), 37 (wildyghost_goblin4, line 279219 in the worktree copy)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "wildyghost_goblin1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -136,10 +30,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc:279213-279216 [wildyghost_go
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2e577cfb35"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 6: |level = 15/22/30/37. Numbers 15/22/30/37 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "22058acf22"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 7: |LP = 140/250/300/350. Numbers 140/250/300/350 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0b329e7614"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e76ce5fb8f"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d0abaa373e"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 15: |immune to poison = No. Number/value 'No' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a82574922a"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 12: |attack style = Melee, Magic, Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "31ca9bceb6"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 16: |max hit = 120 (approx)(15 and 22)150(30 and 37). Numbers 120, 15, 22, 150, 30, 37 all match. Our max hit is not compared here (formula is in proc npc_melee_maxhit)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "404e825a95"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 17: |weakness = [[Crumble Undead]], [[Slash]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0b2937c44c"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 13: |attack speed = 5. Number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8c1357ff5b"
+result = "ok"
+detail = "wiki Revenant goblin revid 549976 (2011-05-22), line 20: |examine = The ghost of a goblin slain during the god wars."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c7cdbf7a97"
+result = "ok"
+detail = "wiki Revenant goblin, revid 549976, 2011-05-22 (before build date 2011-05-23). Line 9: '|slaylvl = 1'. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "38ebb0c34a"
+result = "ok"
+detail = "wiki Revenant goblin, revid 549976, 2011-05-22 (before build date 2011-05-23). Line 10: '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5794a7e6ff"
+result = "ok"
+detail = "wiki Revenant goblin, revid 549976, 2011-05-22 (before build date 2011-05-23). Line 18: '|always drops = Nothing'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "8e847a5bf9"
 result = "ok"
-detail = "Wiki Revenant goblin revid 549976 (2011-05-22), before build date. Full text ==Drops== has six tables under the headings Weapons (lines 36-55), Armour (58-86), Brawling Gloves (89-104), Ancient artefacts (106-125) and Other (127-130). All 84 rows match the claim in page order, with the same names, quantities and rarities (e.g. Morrigan's throwing axe 37, 38 Very rare; Coins 2-513 Common). Claim's note that notes elsewhere may limit a row is not checked here; the rows themselves are the claim."
+detail = "wiki Revenant goblin, revid 549976, 2011-05-22 (before build date 2011-05-23). Full text lines 35-130 match every row in the claim, in the same page order and under the same headings: Weapons (lines 38-55, 18 rows), Armour (lines 60-86, 27 rows), Brawling Gloves (lines 91-103, 13 rows), Ancient artefacts (lines 108-124, 17 rows), Other (line 129, 1 row). Every row is x1 except Morrigan's javelin / Corrupt morrigan's javelin (15-50), Morrigan's throwing axe (37, 38), and Coins (2-513), which match the claim. Rarities match each row. Numbers in claim: 1, 15, 50, 37, 38, 2, 513 (all found in source as Quantity values). No page notes limit any row, so none is restricted."
 checked = "2026-12-07"
 by = "haiku-5.5"

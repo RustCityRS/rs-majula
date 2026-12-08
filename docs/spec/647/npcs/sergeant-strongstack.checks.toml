@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "916ac07ba2"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 7: |LP = 1280"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7bda0b3ded"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3a4d06accf"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8bb61fa3e3"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 12: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c000b2db4d"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 13: |attack style = [[Melee]]; article line 20: 'Sergeant Strongstack uses melee attacks when fighting.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "812f5b4e8b"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 14: |max hit = 200 (approx). The npc_melee_maxhit formula is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "2ba61504e8"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 15: |weakness = [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8a2f8de732"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 17: |examine = A battle-honed goblin."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3c7e683966"
-result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24), infobox line 8: |slaylvl = None"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d3389194ea"
-result = "ok"
-detail = "wiki Sergeant Strongstack, revid 552943, 2011-01-24 (before build 2011-05-23). Infobox line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3f4301a49a"
-result = "ok"
-detail = "wiki Sergeant Strongstack, revid 552943, 2011-01-24 (before build). Infobox line 16: '|always drops = [[Bones]]'. The lines shown in the source did not include this; it was found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d56fc4c2e5"
-result = "ok"
-detail = "Wiki Sergeant Strongstack revid 552943, dated 2011-01-24 (before build 2011-05-23), Infobox Monster line 6: '|level = 141'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "sergeant_strongstack-void"
-claim_hash = "c6005b6676"
-result = "ok"
-detail = "Void data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml line 33, under [sergeant_strongstack] (line 20): drop_table = \"bandos_bodyguard\". Void is later code, judged only on whether the code says the claim; not marked source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "sergeant_strongstack-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d56fc4c2e5"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 6: '|level = 141'. Only number in claim (141) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "916ac07ba2"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 7: '|LP = 1280'. Only number in claim (1280) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7bda0b3ded"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3a4d06accf"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8bb61fa3e3"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c000b2db4d"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 13: '|attack style = [[Melee]]'; line 20 also says 'uses melee attacks when fighting'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "812f5b4e8b"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 14: '|max hit = 200 (approx)'. Only number in claim (200) matches. Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2ba61504e8"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 15: '|weakness = [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8a2f8de732"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 17: '|examine = A battle-honed goblin.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3c7e683966"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24, before build 2011-05-23), infobox line 8: '|slaylvl = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d3389194ea"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943, 2011-01-24 (before build 2011-05-23). Raw wikitext line 9: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3f4301a49a"
+result = "ok"
+detail = "wiki Sergeant Strongstack revid 552943, 2011-01-24 (before build 2011-05-23). Raw wikitext line 16: |always drops = [[Bones]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "55e4fdbbc2"
 result = "ok"
-detail = "wiki Sergeant Strongstack revid 552943 (2011-01-24). All 18 rows match the claim: '100% drop' Bones x1 Always (line 31); 'Armour/Weapons' Bandos chestplate, Bandos tassets, Bandos boots x1 Very rare (lines 36-38), Steel dart 95-100 Common (line 39); 'Godsword shards' shards 1-3 x1 Uncommon (lines 44-46); 'Runes/Arrows' Cosmic rune 25-30, Nature rune 20-28, Steel arrow 95-100 all Common (lines 51-53); 'Other' Coins 1300-1450 Common, Combat potion (3) x1 Common, Eye patch x1 Common, Shark x2 Common, Chilli potato x3 Common, Clue scroll (hard) x1 Uncommon, Clue scroll (elite) x1 Rare (lines 58-64). The page note at line 22 only discusses the cost of getting these items from sergeants rather than Graardor, and does not remove any row."
+detail = "wiki Sergeant Strongstack revid 552943, 2011-01-24 (before build 2011-05-23). Drops sections, in page order: 100% drop line 31 Bones qty 1 Always; Armour/Weapons lines 36-39 Bandos chestplate 1 Very rare, Bandos tassets 1 Very rare, Bandos boots 1 Very rare, Steel dart 95-100 Common; Godsword shards lines 44-46 shards 1, 2, 3 each qty 1 Uncommon; Runes/Arrows lines 51-53 Cosmic rune 25-30 Common, Nature rune 20-28 Common, Steel arrow 95-100 Common; Other lines 58-64 Coins 1300-1450 Common, Combat potion (3) 1 Common, Eye patch 1 Common, Shark 2 Common, Chilli potato 3 Common, Clue scroll (hard) 1 Uncommon, Clue scroll (elite) 1 Rare. Every row, quantity and rarity matches the claim. Numbers checked: 1, 95-100, 25-30, 20-28, 1300-1450, 2, 3 all present. Line 22 notes the Bandos items are obtainable from the sergeants but does not limit any row. The IMPL GAP note is not a source claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sergeant_strongstack-void"
+claim_hash = "c6005b6676"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml: [sergeant_strongstack] block at line 20 (id 6261), drop_table = \"bandos_bodyguard\" at line 33 inside that block. Code says the claim. Not a 2011 source, so no date check."
 checked = "2026-12-07"
 by = "haiku-5.5"

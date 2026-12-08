@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8c7b4181c9"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 7: '|LP = 800'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3a189b77e8"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 12: '|aggressive = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ab79aa2ee1"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 13: '|poisonous = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "3351d7ed36"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 14: '|immune to poison = No'. Matches the claim. (Not among the lines shown in the listing; found by opening the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f837fda1ff"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 15: '|attack style = Melee'. Matches the claim. (Found by opening the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "1dc8aed19e"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 10: '|max hit = 120'. Matches the claim. Code-side max hit (npc_melee_maxhit formula) was not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7d0982eee2"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 18: '|weakness = Slash|Vannaka = Yes}}'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d0b2e1db74"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 17: '|examine = Irascible, belligerent and stupefyingly impolite.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d447ae3435"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872, 2011-05-20 (before build 2011-05-23). Infobox line 8: '|slaylvl = 1'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "087782fdd1"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "fa1d9e403a"
-result = "ok"
-detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 16: |always drops = [[Big bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a514006728"
-result = "ok"
-detail = "Wiki Ogress warrior revid 545872 (2011-05-20), line 6: '|level = 69, 86'. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "afr_ogress_warrior_fierce1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +15,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a514006728"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 6: '|level = 69, 86'. Numbers 69 and 86 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8c7b4181c9"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 7: '|LP = 800'. Number 800 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3a189b77e8"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 12: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ab79aa2ee1"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3351d7ed36"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 14: '|immune to poison = No'. The shown lines did not include this, so the full text was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f837fda1ff"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 15: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1dc8aed19e"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 10: '|max hit = 120'. Number 120 matches. The note says the max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7d0982eee2"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 18: '|weakness = Slash|Vannaka = Yes}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d0b2e1db74"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 17: '|examine = Irascible, belligerent and stupefyingly impolite.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d447ae3435"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 8: '|slaylvl = 1'. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "087782fdd1"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 11: '|members = Yes'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "fa1d9e403a"
+result = "ok"
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), line 16: '|always drops = [[Big bones]]'. The brackets are wiki link markup for the item named in the claim. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "f16aebcb8e"
 result = "ok"
-detail = "wiki-ogress-warrior, revid 545872 (2011-05-20, date from the source header, before build 2011-05-23). Line 28 '===100%===' heads line 30 DropsLine Name=Big bones Quantity=1 Rarity=Always. Line 34 {{Charm:Ogress_Warrior}} is under '===Charms===' and is not expanded. Line 36 '===Other===' heads line 38 DropsLine Name=Iron spear Quantity=1 Rarity=Common and line 39 DropsLine Name=Ogre club Quantity=1 Rarity=Common. Numbers in claim: x1 (Big bones), x1 (Iron spear), x1 (Ogre club), all match Quantity=1. Row order and section headings match."
+detail = "wiki Ogress warrior revid 545872 (2011-05-20), full text opened. Section '100%' (lines 28-31) has DropsLine Name=Big bones, Quantity=1, Rarity=Always. Section '===Other===' (lines 36-40) has DropsLine Iron spear, Quantity=1, Rarity=Common, then Ogre club, Quantity=1, Rarity=Common. Section '===Charms===' (lines 33-34) is {{Charm:Ogress_Warrior}}, not expanded. Row order is Big bones, Iron spear, Ogre club. Numbers: quantity 1 for all three rows, and all three match the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

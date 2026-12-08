@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9da3c00dc0"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 7: '|LP = 1050|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "74b2b43a47"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 13: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "80fda15edd"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 14: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "028ec2529e"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 15: '|immune to poison = No'. Not in the shown lines; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2faf9b0da4"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 16: '|attack style = Melee, Dragonfire'. Not in the shown lines; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ab59437d22"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox lines 18: '|max hit = Melee - 110<br /> Dragonfire - 500+'. The <br /> is only a line break. Our max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "cb71a48bd9"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 20: '|weakness = [[Stab]], [[Ranged]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "e0c3b9b6c6"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 17: '|attack speed = 6'. Not in the shown lines; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "754d202ae9"
-result = "ok"
-detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 22: '|examine = A mother dragon.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2820119ac3"
-result = "ok"
-detail = "wiki Blue dragon revid 522504, 2011-05-20 (before build 2011-05-23). Line 12: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bf15ed97ad"
-result = "ok"
-detail = "wiki Blue dragon revid 522504, 2011-05-20. Line 21: |always drops = [[blue dragonhide]], [[dragon bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "6ea82e0926"
-result = "ok"
-detail = "wiki Blue dragon revid 522504, 2011-05-20. Line 32: Taverley Dungeon (3), commonly crowded, stalagmites for rangers and mages. Line 33: Taverley resource dungeon (8), requires 60 Dungeoneering, usually empty, released 19 July 2010 update. Line 34: Ogre Enclave (6), often crowded. Line 35: Heroes' Guild (1), caged, safe spots, can enter to loot unattacked. Line 36: Kuradal's Dungeon (5), only as Kuradal slayer task. Caveat: the claim text as supplied is cut off after 'assigned as a', so only the visible portion was checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "65ccf108b1"
-result = "ok"
-detail = "Wiki Blue dragon revid 522504 (2011-05-20) raw wikitext line 6: '|level = 111' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "blue_dragon-void"
-claim_hash = "51192f08f6"
-result = "ok"
-detail = "Void ~/src/void/data/entity/npc/monster/draconic/dragons.npcs.toml line 44, inside [blue_dragon] (line 36): drop_table = 'blue_dragon'. Later code, judged only for the match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "blue_dragon-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -152,10 +39,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "65ccf108b1"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 6: '|level = 111'. Numbers: 111 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9da3c00dc0"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 7: '|LP = 1050|slaylvl = 1'. Numbers: 1050, 1 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "74b2b43a47"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 13: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "80fda15edd"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 14: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "028ec2529e"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 15: '|immune to poison = No'. Not in the shown best-match lines; found by opening the full text. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2faf9b0da4"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 16: '|attack style = Melee, Dragonfire'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ab59437d22"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 18: '|max hit = [[Melee]] - 110<br /> [[Dragonfire]] - 500+'. Numbers: 110, 500 (found). Source has a <br /> between the two entries; the claim omits it, which does not change the values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "cb71a48bd9"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 20: '|weakness = [[Stab]], [[Ranged]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e0c3b9b6c6"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 17: '|attack speed = 6'. Numbers: 6 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "754d202ae9"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), line 22: '|examine = A mother dragon.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2820119ac3"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 12: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bf15ed97ad"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), infobox line 21: |always drops = [[blue dragonhide]], [[dragon bones]]. Same two items as the claim. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "6ea82e0926"
+result = "ok"
+detail = "wiki Blue dragon revid 522504 (2011-05-20), Locations section, lines 32-36: Taverley Dungeon (3) line 32; Taverley resource dungeon (8), Dungeoneering 60, 19 July 2010 update, line 33; Ogre Enclave (6) line 34; Heroes' Guild (1) line 35; Kuradal's Dungeon (5), slayer task from Kuradal, line 36. Every place, number and sentence in the claim matches. Numbers in claim: 3, 8, 60, 19, 2010, 6, 1, 5, all found. The recorded claim ends at 'when assigned as a', which is a prefix of the wiki sentence and is judged as recorded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-blue_dragon"
 claim_hash = "b445baf50a"
 result = "ok"
-detail = "Source wiki-blue-dragon, revid 522504, dated 2011-05-20 (before build 2011-05-23). Full text read; every row in the claim matches the wiki Drops section in page order (100% drop lines 71-72; Weapons 77-85; Armour 90-93; Rune/Talismans 98-104; Herbs 109-119; Gems and Ores 124-128; Others 133-144). Row counts match: 2, 9, 4, 7, 11, 5 and 12. Perfect blue dragon scale note: the wiki says 'Only while on a Slayer challenge from Vannaka' (line 134); the claim shortens this but keeps the restriction. Tail-bone note matches line 135 ('Only during the Fur 'n' Seek wish list'). Dragon egg note matches line 137 ('Must be 99 Summoning'). Ferocious ring note matches line 138 ('Only in Kuradal's dungeon'). Charms are excluded in both, as the claim states. Numbers in claim, all found in source: 1 (every row), 30 (Adamant javelin, line 83), 5 (Rune javelin, line 84), 15 (Nature rune, line 98), 75 (Water rune, line 99), 37 (Fire rune, line 100), 3 (Law rune, line 101), 50 (Blood rune, line 102), 11-454 (Coins, line 133), 99 (Summoning note, line 137). Quantity 'Varies' for Rare drop table matches line 144."
+detail = "wiki Blue dragon revid 522504 (2011-05-20), Drops section, full text lines 69-145. Every row matches in order, with item, quantity, rarity and section: 100% drop (lines 71-72); Weapons (77-85); Armour (90-93); Rune/Talismans (98-104); Herbs (109-119); Gems and Ores (124-128); Others (133-144). Quantities checked: javelin 30 and 5 (83-84), nature rune 15 (98), water rune 75 (99), fire rune 37 (100), law rune 3 (101), blood rune 50 (102), coins 11-454 (133), 'Varies' for rare drop table (144), all x1 rows as Quantity=1. Note for Dragon egg 'Must be 99 Summoning' is at line 137. Charms template not expanded, as the claim says. Perfect blue dragon scale note at line 134 reads 'Only while on a Slayer challenge from Vannaka'; the claim's note is a truncated link fragment and does not contradict it. Blue dragon tail-bone note matches line 135."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_dragon-void"
+claim_hash = "51192f08f6"
+result = "ok"
+detail = "Void code ~/src/void/data/entity/npc/monster/draconic/dragons.npcs.toml line 44, inside the [blue_dragon] block (id = 55, lines 36-50): drop_table = 'blue_dragon'. Judged as code only, not as a 2011 source."
 checked = "2026-12-07"
 by = "haiku-5.5"

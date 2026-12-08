@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ed83e73694"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 7 '|LP = 700' in the Infobox Monster. The claim is 700, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "84f864e6dc"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 10 '|aggressive = Yes' in the Infobox Monster. The claim is Yes, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "436e92988a"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 11 '|poisonous = No' in the Infobox Monster. The claim is No, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c02c120ea6"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 12 '|immune to poison = No' in the Infobox Monster. The claim is No, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6f936ab986"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 13 '|attack style = Melee' in the Infobox Monster. The claim is Melee, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a03b9ffbeb"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 14 '|max hit = 70 (approx) (Melee)' in the Infobox Monster. The claim matches the string exactly. The computed max hit was not compared, as the generator noted."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b2a3e2ade7"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 15 '|weakness = Strike Spells' in the Infobox Monster. The claim is Strike Spells, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0134cc3c6f"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 17 '|examine = A crazy evil druid.' in the Infobox Monster. The claim matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1b4149e6d4"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957 (2011-05-18): line 8 '|slaylvl = No' in the Infobox Monster. The claim is No, which matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "df5473b765"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957, 2011-05-18 (before build 2011-05-23). Infobox line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "df1b03ba8b"
-result = "ok"
-detail = "wiki Salarin the Twisted, revid 551957, 2011-05-18. Infobox line 16: '|always drops = [[Bones]]'. The 100% drops table (line 40) also lists Bones, Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6159dd786d"
-result = "ok"
-detail = "Wiki Salarin the Twisted revid 551957 (2011-05-18), infobox line 6: '|level = 70'. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "salarin_the_twisted-void"
-claim_hash = "c9d753ae2d"
-result = "ok"
-detail = "Void ~/src/void/data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml, [salarin_the_twisted] block: line 24 'max_hit_melee = 70'; line 29 'drop_table = \"salarin_the_twisted\"'. Later code, judged on the code text only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "salarin_the_twisted-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 7647-7650: [salarin_the
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6159dd786d"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18, before build 2011-05-23): line 6 '|level = 70'. Numbers: 70 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ed83e73694"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 7 '|LP = 700'. Numbers: 700 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "84f864e6dc"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "436e92988a"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c02c120ea6"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6f936ab986"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a03b9ffbeb"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 14 '|max hit = 70 (approx) (Melee)'. Numbers: 70 matches. Strength-formula comparison not done (per generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b2a3e2ade7"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 15 '|weakness = Strike Spells'; line 22 says only the four elemental strike spells, Magic Dart, Wind Rush, Dragonfire shield special and Korasi's sword special can injure him."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0134cc3c6f"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 17 '|examine = A crazy evil druid.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1b4149e6d4"
+result = "ok"
+detail = "wiki revid 551957 (2011-05-18): line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "df5473b765"
+result = "ok"
+detail = "wiki Salarin the Twisted, revid 551957, 2011-05-18 (before build 2011-05-23). Line 9: |members = Yes. Numbers: none in the claim besides the value. Full text file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "df1b03ba8b"
+result = "ok"
+detail = "wiki Salarin the Twisted, revid 551957, 2011-05-18 (before build 2011-05-23). Line 16: |always drops = [[Bones]]. Numbers: none in the claim. Full text file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-salarin_the_twisted"
 claim_hash = "ac4d3fe161"
 result = "ok"
-detail = "Wiki Salarin the Twisted revid 551957 (2011-05-18, before build 2011-05-23), full raw text. Drops sections match the claim in order, item, quantity and rarity: 100% Bones Always (line 40); Herbs lines 45-55 (guam, marrentill, tarromin Common; harralander, ranarr, avantoe Uncommon; irit Common; kwuarm, cadantine, lantadyme, dwarf weed Rare); Runes lines 60-63 (Water x12 Common, Fire x36 Rare, Law x2 Uncommon, Nature x3 Uncommon); Weapons lines 68-73 (Bronze longsword Uncommon, Black dagger Rare, Mithril bolts 2-12 Rare, Rune javelin/Rune spear/Dragon spear Very rare); Armour lines 78-80 (Iron med helm Rare, Dragon med helm and Shield left half Very rare); Raw materials lines 85-91 (Vial of water Common, White berries and Snape grass Uncommon, Uncut sapphire and emerald Rare, Uncut ruby and diamond Very rare); Other lines 96-103 (Coins 3-24 Common, Super defence (1) Common, Nature and Cosmic talisman Very rare, Chaos talisman Rare, Sinister key Rare, Loop and Tooth half of a key Very rare). Page notes do not change any row."
+detail = "wiki Salarin the Twisted, revid 551957, 2011-05-18 (before build 2011-05-23). Drops section, lines 38-104, in the claimed order under headings 100%, Herbs, Runes, Weapons, Armour, Raw materials, Other. All 56 rows match the claim on name, Rarity and quantity. Numbers checked against DropsLine Quantity: Bones 1; the 11 herbs 1; Water rune 12 (line 60); Fire rune 36 (line 61); Law rune 2 (line 62); Nature rune 3 (line 63); Mithril bolts 2-12 (line 70); Coins 3-24 (line 96); all other rows 1. Every number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "salarin_the_twisted-void"
+claim_hash = "c9d753ae2d"
+result = "ok"
+detail = "void data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml, [salarin_the_twisted] block. Line 24: max_hit_melee = 70 (claim 70, matches). Line 29: drop_table = 'salarin_the_twisted' (matches). Void is later code, so no date check. Line 31 max_hit_crush = 70 is not part of the claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

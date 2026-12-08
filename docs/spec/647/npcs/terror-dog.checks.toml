@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "1d45f76dd9"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 7: |LP = 820/880"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8f262fa610"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 14: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c6b1032665"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 15: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "049ef1c7ef"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 16 (full text, not in the shown lines): |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "748341858f"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 17 (full text, not in the shown lines): |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "3e8d1ff124"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 19: |max hit = 110 (approx)/150. The generator's note says the computed max hit is not compared here, so only the infobox text is judged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "0b6a4c0656"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 20: |weakness = Magic and the Level 110 are weak to Range."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "059952c5b0"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 18 (full text, not in the shown lines): |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "09beeff389"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18), line 22: |examine = A terrifying dog beast."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1c7fb346b4"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18, before build 2011-05-23) line 8: '|slaylvl = 40'. The prose at line 25 also says 'They can be killed at level 40 Slayer'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "af0f4205ea"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18, before build 2011-05-23) line 13: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6bbdd7b5ed"
-result = "ok"
-detail = "wiki Terror dog revid 557127 (2011-05-18, before build 2011-05-23) line 21: '|always drops = [[Bones]]/[[Big bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "73355e00ec"
-result = "ok"
-detail = "Wiki Terror dog revid 557127 (2011-05-18), Infobox Monster line 6: '|level = 100/110'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "lotr_terror_dog_large-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -121,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "73355e00ec"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 6: '|level = 100/110'. Numbers 100 and 110 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1d45f76dd9"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 7: '|LP = 820/880'. Numbers 820 and 880 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8f262fa610"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 14: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c6b1032665"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 15: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "049ef1c7ef"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 16: '|immune to poison = No'. The shown lines did not include it; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "748341858f"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 17: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3e8d1ff124"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 19: '|max hit = 110 (approx)/150'. Numbers 110 and 150 both found. Formula output is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0b6a4c0656"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 20: '|weakness = Magic and the Level 110 are weak to Range.' Number 110 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "059952c5b0"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 18: '|attack speed = 6'. Number 6 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "09beeff389"
+result = "ok"
+detail = "wiki Terror dog revid 557127 (2011-05-18), line 22: '|examine = A terrifying dog beast.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1c7fb346b4"
+result = "ok"
+detail = "wiki Terror dog, revid 557127, 2011-05-18. Infobox line 8: '|slaylvl = 40'. Line 25 also says 'They can be killed at level 40 Slayer'. Numbers checked: 40 = 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "af0f4205ea"
+result = "ok"
+detail = "wiki Terror dog, revid 557127, 2011-05-18. Infobox line 13: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6bbdd7b5ed"
+result = "ok"
+detail = "wiki Terror dog, revid 557127, 2011-05-18. Infobox line 21: '|always drops = [[Bones]]/[[Big bones]]', i.e. Bones/Big bones once link markup is stripped. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "647a0ae875"
 result = "ok"
-detail = "wiki-terror-dog, revid 557127 (2011-05-18), wikitext lines 53-120. Every row matches the claim: '100% Drop' (Bones 1 Always, Level 100 only; Big bones 1 Always, Level 110 only), 'Weapons and Armour' (10 rows, quantity 1, rarities as claimed), 'Runes' (Water rune 75 Common, Law rune 3 Uncommon, Nature rune 15 Uncommon, Fire rune 37 Uncommon, Nature talisman 1 Rare), 'Herbs' (11 grimy herbs, rarities as claimed), 'Other' (Coins 44-200 Common, Rune javelin 5 Uncommon, Long bone 1 Rare with 'Only dropped by level 110's', Rare drop table Varies Rare, and the remaining rows as claimed). Numbers checked: 1, 3, 5, 15, 37, 44, 75, 100, 110, 200 all found in source. Charms row is the template {{Charm:Terror dog}}, not listed, as the claim says."
+detail = "wiki Terror dog, revid 557127, 2011-05-18. Drops section, lines 54-119, in page order. 100% Drop lines 57-58: Bones x1 Always (ref 'Level 100 only'), Big bones x1 Always (ref 'Level 110 only'). Weapons and Armour lines 64-73: all 10 rows match name, quantity 1 and rarity. Runes lines 78-82: Water rune 75 Common, Law rune 3 Uncommon, Nature rune 15 Uncommon, Fire rune 37 Uncommon, Nature talisman 1 Rare. Herbs lines 87-97: 4 Uncommon and 7 Rare grimy herbs, all match. Other lines 105-119: Coins 44-200 Common, Adamantite ore Common, Bass Uncommon, Rune javelin 5 Uncommon, Clue scroll (hard) Uncommon, Uncut sapphire Uncommon, Uncut emerald Uncommon, Uncut ruby Rare, Uncut diamond Rare, Starved ancient effigy Rare, Long bone Rare (ref 'Only dropped by level 110's.'), Curved bone Rare, Loop half of a key Very rare, Tooth half of a key Very rare, Rare drop table Varies Rare. Charms left unexpanded as the claim says. Numbers checked: 1, 75, 3, 15, 37, 5, 44-200, 100, 110 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

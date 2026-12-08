@@ -1,12 +1,4 @@
 [[checks]]
-fact = "flying_female_vampire-void"
-claim_hash = "a21189d8db"
-result = "ok"
-detail = "void ~/src/void/data/area/morytania/meiyerditch/meiyerditch.npcs.toml: section [flying_female_vampire] (id = 7613, line 322-323) has drop_table = \"empty\" at line 324. Void is not a 2011 source; judged on what the code says only. The level-variant sections (flying_female_vampire_level_110/120 and _2/_3) show no drop_table line, so the claim covers only the base section."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "flying_female_vampire-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -99,5 +91,13 @@ fact = "flying_female_vampire_7613-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:182912 `op2=Attack` in [flying_female_vampire_7613] (line 182908). Wiki Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15 under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Line 28 also says right-click may be needed to attack a higher-level monster. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flying_female_vampire-void"
+claim_hash = "a21189d8db"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npcs.toml:324 is `drop_table = \"empty\"` inside the [flying_female_vampire] block (lines 322-329, id = 7613). The other two cited lines do not bear on this NPC: line 358 is in [vampyre_juvenile_male] and line 364 is in [vampyre_juvenile_female]. Void is later code, so this checks the code only; no 2011 source is involved. The claim has no numbers other than the implied empty value."
 checked = "2026-12-07"
 by = "haiku-5.5"

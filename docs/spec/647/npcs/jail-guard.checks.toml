@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "18f4290468"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 7: '|LP = 320'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "db26974854"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 10: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "63e6a3ff7e"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a53f4f0023"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 12: '|immune to poison = No' (line not in the best-match excerpt; found by opening the full text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "455d7736dc"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 13: '|attack style = Melee' (found by opening the full text; the excerpt shown was prose, not the infobox field)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0fdef52fb0"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 14: '|max hit = 39'. Max hit formula not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "4b71aecc66"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 15: '|weakness = Slash, Magic'; line 22 prose: 'especially weak to slashing melee attacks as well as Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f7b05583d4"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 17: '|examine = I wonder who he's guarding?'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c1c544a491"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "be129f792f"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), infobox line 9: '|members = No'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b539dce9d0"
-result = "ok"
-detail = "wiki Jail guard revid 538581 (2011-05-18), infobox line 16: '|always drops = Bones'; line 19: 'they ONLY drop bones'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c5973a4b3c"
-result = "ok"
-detail = "Wiki Jail guard revid 538581 (2011-05-18, before build 2011-05-23): infobox line 6 '|level = 26'; prose line 19 'They are level 26'. Single wiki source, so the value is confirmed by the wiki only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "jailguard_two_patrol-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -124,5 +27,101 @@ fact = "jailguard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache npc:jailguard, all.npc:30501 'op2=Attack'. Wiki Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c5973a4b3c"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18 (before build 2011-05-23). Number 26: line 6 '|level = 26'; line 19 'They are level 26'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "18f4290468"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Number 320: line 7 '|LP = 320'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "db26974854"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "63e6a3ff7e"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a53f4f0023"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "455d7736dc"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0fdef52fb0"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Number 39: line 14 '|max hit = 39'. Formula output not compared, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4b71aecc66"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 15 '|weakness = Slash, Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f7b05583d4"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 17 '|examine = I wonder who he's guarding?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c1c544a491"
+result = "ok"
+detail = "wiki Jail guard revid 538581, 2011-05-18. Line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "be129f792f"
+result = "ok"
+detail = "wiki Jail guard, revid 538581, 2011-05-18 (before build date 2011-05-23). Infobox line 9: '|members = No'. Claim has no numbers beyond the 'No' value, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b539dce9d0"
+result = "ok"
+detail = "wiki Jail guard, revid 538581, 2011-05-18 (before build date 2011-05-23). Infobox line 16: '|always drops = Bones'. Line 19 also says 'they ONLY drop bones'. Claim has no numbers; matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

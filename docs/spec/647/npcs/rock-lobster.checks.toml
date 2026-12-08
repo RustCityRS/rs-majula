@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "fdda9d905f"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 7: |LP = 1500"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e79cf69460"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "73b4206ea5"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "03889ef0b6"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 12: |immune to poison = Yes. The IMPL GAP note (npc cache and poison scripts) is an implementation issue and is not decided by this source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "03394de884"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 13: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "51c7200979"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 15: |max hit = 150 (approx). The max-hit formula comparison is out of scope for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5f7cad3e68"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 16: |weakness = [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "cbde6a7302"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 14: |attack speed = 8"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "991e000bba"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), infobox line 18: |examine = A Rock. (when disguised), It wasn't a rock... It was a rock lobster! (when attacking)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "860e1305c2"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), line 8: |slaylvl = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "73a53406db"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), line 9: |members = Yes. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8a013577f5"
-result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), line 17: |always drops = [[Raw lobster]]. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b2607a6d17"
-result = "ok"
-detail = "wiki revid 550391 (2011-05-14, before build 2011-05-23): |level = 127 (line 6)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "dagannoth_rock_lobster_2x2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -112,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b2607a6d17"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 6: |level = 127. Number 127 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fdda9d905f"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 7: |LP = 1500. Number 1500 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e79cf69460"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "73b4206ea5"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "03889ef0b6"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 12: |immune to poison = Yes. The npc cache has no poison-immunity param and the poison scripts do not check one; that is a code gap, not a source claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "03394de884"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 13: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "51c7200979"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 15: |max hit = 150 (approx). Number 150 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5f7cad3e68"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 16: |weakness = [[Magic]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "cbde6a7302"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 14: |attack speed = 8. Number 8 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "991e000bba"
+result = "ok"
+detail = "wiki Rock lobster revid 550391 (2011-05-14), line 18: |examine = A Rock. (when disguised), It wasn't a rock... It was a rock lobster! (when attacking)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "860e1305c2"
+result = "ok"
+detail = "wiki Rock lobster, revid 550391, 2011-05-14 (before build 2011-05-23). Dump line 8: '|slaylvl = No'. Numbers in claim: none besides 'No', which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "73a53406db"
+result = "ok"
+detail = "wiki Rock lobster, revid 550391, 2011-05-14 (before build 2011-05-23). Dump line 9: '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8a013577f5"
+result = "ok"
+detail = "wiki Rock lobster, revid 550391, 2011-05-14 (before build 2011-05-23). Dump line 17: '|always drops = [[Raw lobster]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "bf6c005c66"
 result = "ok"
-detail = "wiki Rock lobster revid 550391 (2011-05-14), full wikitext, Drops section lines 64-144. Every row matches the claim. Runes (67-68, no quantity given for Earth/Water rune, Common; 69 Pure essence 4, 8, Common). Talismans (74-80, Quantity=1, Rarity blank). Gems (88-91: sapphire/emerald/ruby Rare, diamond Very rare, all qty 1). Herbs (95-105: all 11 Grimy herbs qty 1, Uncommon). Equipment (110-115: Steel arrow 4-7 Rare; Iron arrow 2-17 Rare; Rune javelin 5 Very rare; Rune spear 1 Very rare; Dragon spear 1 Very rare; Fremennik shirt 1 Rare). Seeds (120-125: Onion, Potato, Cabbage, Tomato qty 1 Uncommon; Watermelon 1-3 Very rare; Evil turnip 1 Very rare). Other (131-144: Seaweed 4 Common; Edible seaweed 4 Common; Raw lobster 1 Common; Lobster pot 1 Common; Tinderbox 1 Common; Soda ash 1 Uncommon; Coins 355 Uncommon; Snape grass 1 Uncommon; Loop/Tooth half of a key 1 Rare; Clue scroll (medium) 1 Rare; Shield left half 1 Very rare; Court summons 1 Very rare; Rare drop table Varies Very rare). Charms template (line 84) excluded as the claim says. Numbers in claim: 4, 8, 1, 4-7, 2-17, 5, 1-3, 4, 355 all found in the source with no differences. Revid date 2011-05-14 is before the build date 2011-05-23."
+detail = "wiki Rock lobster, revid 550391, 2011-05-14 (before build 2011-05-23). Drops section, dump lines 66-145; every row in the claim matches a DropsLine with the same name, quantity and rarity: Runes L67-69 (Earth rune, Water rune, Pure essence qty 4, 8); Talismans L74-80 (Fire, Air, Cosmic, Nature, Body, Water, Chaos talisman, qty 1, blank rarity); Gems L88-91 (uncut sapphire/emerald/ruby Rare, uncut diamond Very rare, all qty 1); Herbs L95-105 (11 grimy herbs, qty 1, Uncommon); Equipment L110-115 (steel arrow 4-7 Rare, iron arrow 2-17 Rare, rune javelin 5 Very rare, rune spear 1 Very rare, dragon spear 1 Very rare, Fremennik shirt 1 Rare); Seeds L120-125 (onion, potato, cabbage, tomato qty 1 Uncommon; watermelon seed 1-3 Very rare; evil turnip seed 1 Very rare); Other L131-144 (seaweed 4 Common, edible seaweed 4 Common, raw lobster 1 Common, lobster pot 1 Common, tinderbox 1 Common, soda ash 1 Uncommon, coins 355 Uncommon, snape grass 1 Uncommon, loop/tooth half of a key 1 Rare, clue scroll (medium) 1 Rare, shield left half 1 Very rare, court summons 1 Very rare, rare drop table 'Varies' Very rare). Numbers in claim (4, 8, 1, 4-7, 2-17, 5, 1-3, 355) all appear in the source. Charm rows are a template and are excluded by the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

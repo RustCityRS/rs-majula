@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "07632599b6"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 5 '|LP = 280'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ab4c7a3a49"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 8 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "da54630427"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 9 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a467ddd761"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 10 '|immune to poison = No'. The shown lines did not include this line; it was found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "bd92345691"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 11 '|attack style = Melee'. The shown lines did not include this line; it was found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2961ccb280"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 12 '|max hit = 63'. The formula-derived max hit is not compared here, as the fact's note says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b760696077"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 13 '|weakness = Stab and crush'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9720c054d8"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 15 '|examine = They'll eat anything!' and line 25 prose quoting the same text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "11672826a3"
-result = "ok"
-detail = "wiki-billy-goat revid 521619 (2011-05-18): line 6 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6528bf8431"
-result = "ok"
-detail = "wiki Billy Goat, revid 521619 (2011-05-18, before build 2011-05-23), line 7: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "106d9fbfdf"
-result = "ok"
-detail = "wiki Billy Goat, revid 521619 (2011-05-18), line 14: |always drops = [[Bones]], [[Desert goat horn]]; line 31: {{DropsLine|Name=Desert goat horn|Quantity=1|Rarity=Always}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "5d47f572ee"
-result = "ok"
-detail = "wiki-billy-goat, revid 521619 (2011-05-18): '|level = 33'. Cache desert_goat_black3/white3 vislevel=33 also agrees, but is not cited for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "desert_goat_black3-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +14,107 @@ detail = "Cache all.npc line 127071 [desert_goat_white3] has op2=Attack. Wiki Ga
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5d47f572ee"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 4: |level = 33. Numbers: 33 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "07632599b6"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 5: |LP = 280. Numbers: 280 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ab4c7a3a49"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 8: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "da54630427"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 9: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a467ddd761"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 10 of the full text: |immune to poison = No (not in the shown lines; found in the full file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bd92345691"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 11: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2961ccb280"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 12: |max hit = 63. Numbers: 63 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b760696077"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 13: |weakness = Stab and crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9720c054d8"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 15: |examine = They'll eat anything!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "11672826a3"
+result = "ok"
+detail = "wiki Billy Goat, revid 521619, 2011-05-18 (before build 2011-05-23). Line 6: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6528bf8431"
+result = "ok"
+detail = "wiki Billy Goat revid 521619 (2011-05-18), wikitext line 7: |members = Yes. Claim has no other numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "106d9fbfdf"
+result = "ok"
+detail = "wiki Billy Goat revid 521619 (2011-05-18), wikitext line 14: |always drops = [[Bones]], [[Desert goat horn]]. Also line 30-31 DropsLine rows for Bones and Desert goat horn with Rarity=Always. Claim has no other numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "750cc73cdf"
 result = "ok"
-detail = "Wiki Billy Goat revid 521619 (2011-05-18), Drops section lines 30-31: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' and '{{DropsLine|Name=Desert goat horn|Quantity=1|Rarity=Always}}', in that order. The page has no notes that limit these rows. Infobox line 14 'always drops = Bones, Desert goat horn' agrees."
+detail = "wiki Billy Goat revid 521619 (2011-05-18), Drops section wikitext lines 30-31: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} then {{DropsLine|Name=Desert goat horn|Quantity=1|Rarity=Always}}. Matches Bones x1 Always and Desert goat horn x1 Always in page order. Numbers checked: 1 (quantity, both rows) matches. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

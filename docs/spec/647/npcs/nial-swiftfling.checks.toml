@@ -1,201 +1,103 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2242ddd02d"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 8: |LP = 1400"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1797071690"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9495cca0be"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "735224d687"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 13: |immune to poison = No (the shown line 23 is only the image caption; the infobox line settles it)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "114424d08a"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 14: |attack style = [[Melee]] and [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "238012f376"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 15: |max hit = 170 (approx). The claim is only the wiki value; the [proc,npc_melee_maxhit] formula output is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b89f3f0a1f"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 16: |weakness = [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f92e6cc413"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 18: |examine = Yeti form: It's Nial, turned into a yeti.; line 20: Before he was a yeti & during [[Blood Runs Deep]]: A warrior of Jatizso."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d9307d0b10"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 9: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "69365e2968"
-result = "ok"
-detail = "wiki Nial Swiftfling revid 545090 (2011-01-12, before build 2011-05-23), line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e969c99d5e"
-result = "ok"
-detail = "wiki Nial Swiftfling revid 545090 (2011-01-12, before build 2011-05-23), line 17: '|always drops = [[Big bones]], [[Yeti hair]], [[Nial's throwing axe]], [[Unfinished astral rune]], [[Herb pouch]].' Same five items, same order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "74f290fcdf"
-result = "ok"
-detail = "wiki-nial-swiftfling, revid 545090, 2011-01-12 (before build 2011-05-23): infobox line 7 '|level = 156'. The page opens with a {{obsolete}} tag, which does not change the value. Single source only: the spec's 'needs' asks for a second dated 2011 source (recording or cache), which this check does not supply."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "74f290fcdf"
-result = "ok"
-detail = "wiki-nial-swiftfling revid 545090 (2011-01-12, before build 2011-05-23), wiki-545090.txt line 7: |level = 156. Single source; the spec's needs asks for a second dated 2011 source, not supplied here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-lp"
-claim_hash = "2242ddd02d"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 8: |LP = 1400"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1797071690"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9495cca0be"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "735224d687"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "114424d08a"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 14: |attack style = [[Melee]] and [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "238012f376"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 15: |max hit = 170 (approx). Only the wiki value is checked; the npc_melee_maxhit formula is not."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b89f3f0a1f"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 16: |weakness = [[Ranged]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f92e6cc413"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 18: |examine = Yeti form: It's Nial, turned into a yeti.; line 20: Before he was a yeti & during [[Blood Runs Deep]]: A warrior of Jatizso."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d9307d0b10"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 9: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "69365e2968"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 10: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e969c99d5e"
-result = "ok"
-detail = "wiki revid 545090 (2011-01-12), line 17: |always drops = [[Big bones]], [[Yeti hair]], [[Nial's throwing axe]], [[Unfinished astral rune]], [[Herb pouch]]. Same five items, same order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "glomem_yeti-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29, before build), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:glomem_yeti (all.npc:132307): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "74f290fcdf"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 7: |level = 156. Only number in claim (156) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2242ddd02d"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 8: |LP = 1400. Only number in claim (1400) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1797071690"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 11: |aggressive = Yes. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9495cca0be"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 12: |poisonous = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "735224d687"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 13: |immune to poison = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "114424d08a"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 14: |attack style = [[Melee]] and [[Ranged]], i.e. Melee and Ranged. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "238012f376"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 15: |max hit = 170 (approx). Numbers in claim (170) match. The '(approx)' qualifier is also present in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b89f3f0a1f"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 16: |weakness = [[Ranged]]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f92e6cc413"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), lines 18 and 20: |examine = Yeti form: It's Nial, turned into a yeti. / 'Before he was a yeti & during [[Blood Runs Deep]]: A warrior of Jatizso.' Line 19 is blank. Together they match the claim text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d9307d0b10"
+result = "ok"
+detail = "wiki Nial Swiftfling revid 545090 (2011-01-12), line 9: |slaylvl = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "69365e2968"
+result = "ok"
+detail = "wiki Nial Swiftfling, revid 545090, 2011-01-12 (before build date 2011-05-23). Best-matching line 10: '|members = Yes' (within {{Infobox Monster}}, line 2). Claim has no numbers besides 'Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e969c99d5e"
+result = "ok"
+detail = "wiki Nial Swiftfling, revid 545090, 2011-01-12 (before build date 2011-05-23). Best-matching line 17: '|always drops = Big bones, Yeti hair, Nial's throwing axe, Unfinished astral rune, Herb pouch.' Matches the claim item for item. Claim has no numeric values."
 checked = "2026-12-07"
 by = "haiku-5.5"

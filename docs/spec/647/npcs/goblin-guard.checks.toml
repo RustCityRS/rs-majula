@@ -1,15 +1,15 @@
 [[checks]]
-fact = "goblin_guard-void"
-claim_hash = "c8d62583f7"
-result = "ok"
-detail = "Void code (not a 2011 source, judged on content only): ~/src/void/data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npcs.toml, block [goblin_guard] (id 489): line 61 max_hit_melee = 50; line 66 drop_table = 'goblin'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "goblin_guard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc, block [goblin_guard] (line 16167), line 16169: op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw line 15 under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim match these lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_guard-void"
+claim_hash = "c8d62583f7"
+result = "ok"
+detail = "Void code, not a 2011 source, so no revid or date. Opened the full file ~/src/void/data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npcs.toml. The [goblin_guard] block (id 489) has line 61 'max_hit_melee = 50' and line 66 'drop_table = \"goblin\"'. The listed lines 8 and 12 (max_hit_melee = 20, drop_table = \"cave_goblin_miner\") belong to [cave_goblin_miner], not goblin_guard, so they do not contradict the claim. Numbers in claim: 50 (found at line 61). Other claim text: drop_table=goblin (found at line 66)."
 checked = "2026-12-07"
 by = "haiku-5.5"

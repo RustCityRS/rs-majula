@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c01b32c57e"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 8: '|LP = 1400'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6bf98174e5"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 13: '|aggressive = No'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c8dd6ce8ad"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 14: '|poisonous = No'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "7c568d06da"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 15: '|immune to poison = No'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "70fea026d5"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 16: '|attack style = Melee'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0f9dfd9b01"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 18: '|max hit = 154'. Revid predates build 2011-05-23. Prose at line 26 says 'a max hit of 167 life points', which does not match the infobox; the claim matches the infobox field only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c36e85f370"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 19: '|weakness = Crush, Water spells'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0047855704"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 17: '|attack speed = 6'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "66c946484a"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), infobox line 21: '|examine = Must be a guard or something.'. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "a3d00ac190"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23): line 9 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "aed38e71a7"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442, 2011-05-18: line 12 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "46553edbb5"
-result = "ok"
-detail = "wiki TzHaar-Ket revid 559442, 2011-05-18: line 20 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c784f88a55"
-result = "ok"
-detail = "Wiki TzHaar-Ket revid 559442, source date 2011-05-18 (before build 2011-05-23), line 7: '|level = 149' in Infobox Monster. The dump carries no timestamp of its own, so the date is the one recorded in the source list."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tzhaar_ket-void"
-claim_hash = "27a1f59cea"
-result = "ok"
-detail = "Void ~/src/void/data/area/karamja/tzhaar_city/tzhaar_city.npcs.toml: section [tzhaar_ket] (id = 2611) at lines 109-121 has drop_table = \"tzhaar_ket\" at line 120. This is later code, not a 2011 source, so it only confirms what the void code says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tzhaar_ket-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -142,10 +30,123 @@ detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c784f88a55"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 7: |level = 149. Claim number 149 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c01b32c57e"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 8: |LP = 1400. Claim number 1400 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6bf98174e5"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 13: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c8dd6ce8ad"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7c568d06da"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 15 of the full text: |immune to poison = No. The shown line 24 does not contain it; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "70fea026d5"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 16: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0f9dfd9b01"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 18: |max hit = 154. Claim number 154 matches. Note: the prose on line 26 says 'a max hit of 167 life points', which is not the infobox value and is not the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c36e85f370"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 19: |weakness = Crush, Water spells."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0047855704"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 17: |attack speed = 6. Claim number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "66c946484a"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442, 2011-05-18 (before build 2011-05-23). Infobox line 21: |examine = Must be a guard or something."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a3d00ac190"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), line 9: |slaylvl = 1. Numbers: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "aed38e71a7"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), line 12: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "46553edbb5"
+result = "ok"
+detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), line 20: |always drops = Nothing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "64a1737ff6"
 result = "ok"
-detail = "Wiki TzHaar-Ket revid 559442 (2011-05-18, before build date), Drops section, full text lines 30-64. All 19 rows match in page order with the same quantity and rarity: Armour/Weapons (lines 33-36), Potions (41-43), Gems (48-51), Other (56-63; Chilli potato Quantity '1, 2')."
+detail = "wiki TzHaar-Ket revid 559442 (2011-05-18), Drops section lines 30-64, in page order and under the same headings: Armour/Weapons lines 33-36 (Fire battlestaff Rare, Obsidian cape Uncommon, Toktz-ket-xil Uncommon, Tzhaar-ket-om Rare; all x1); Potions lines 41-43 (Super defence (1) Uncommon, Super strength (1) Uncommon, Super attack (1) Rare; all x1); Gems lines 48-51 (Uncut sapphire Common, Uncut emerald Common, Uncut ruby Uncommon, Uncut diamond Uncommon; all x1); Other lines 56-63 (Lobster x1 Uncommon; Chilli potato Quantity = 1, 2 Uncommon; Onyx bolt tips x1 Rare; Tokkul Quantity = 100-1900 Common; Obsidian charm x2 Common; Starved ancient effigy x1 Rare; Pure essence x5 Very Rare; Rare drop table Quantity = Varies Rare). Numbers in claim: 1, 2, 100, 1900, 5, all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tzhaar_ket-void"
+claim_hash = "27a1f59cea"
+result = "ok"
+detail = "void ~/src/void/data/area/karamja/tzhaar_city/tzhaar_city.npcs.toml line 120, inside [tzhaar_ket] (id = 2611): drop_table = \"tzhaar_ket\". Void code, not a 2011 source; checked for presence of the claim only."
 checked = "2026-12-07"
 by = "haiku-5.5"

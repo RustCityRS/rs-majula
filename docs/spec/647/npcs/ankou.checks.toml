@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c244075462"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 7: |LP = 600, 660, 700"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3d42f5545a"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 12: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6ce8ec3204"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "77ca0acf41"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 14: |immune to poison = No (not in the shown lines; found in full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3331467b46"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 15: |attack style = [[Melee]] ([[Crush]])"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dd50c577ea"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 17: |max hit = 84 (level 75 and 82); 89 (level 86). Only the wiki claim is compared here; our computed max hit is not checked by this entry."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "45ceed2534"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 18: |weakness = Crumble Undead, Salve amulet, Very weak to stab, Magic, and Ranged attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "53847eae41"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 16: |attack speed = 6 (not in the shown lines; found in full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7f97f0b559"
-result = "ok"
-detail = "wiki Ankou revid 519000 (2011-05-18), line 20: |examine = A bony ghost."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7f15b7d1fd"
-result = "ok"
-detail = 'wiki-ankou revid 519000 (2011-05-18), line 8: |slaylvl = 1'
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2223174afd"
-result = "ok"
-detail = 'wiki-ankou revid 519000 (2011-05-18), line 11: |members = No'
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "011df3c750"
-result = "ok"
-detail = 'wiki-ankou revid 519000 (2011-05-18), line 19: |always drops = [[Bones]]; line 40: DropsLine Bones Quantity=1 Rarity=Always'
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "7f2d46dd58"
-result = "ok"
-detail = 'wiki-ankou revid 519000 (2011-05-18), lines 32-35: Wilderness Volcano (level 82); Forinthry dungeon; Stronghold of Security Fourth level; Daemonheim Warped Floors'
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "61f28cc8e4"
-result = "ok"
-detail = "Wiki Ankou revid 519000 (2011-05-18), line 6: '|level = 75, 82, 86'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "sos_death_ankou-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -201,10 +87,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "61f28cc8e4"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 6: '|level = 75, 82, 86'. Numbers 75, 82, 86 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c244075462"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 7: '|LP = 600, 660, 700'. Numbers 600, 660, 700 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3d42f5545a"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 12: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6ce8ec3204"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "77ca0acf41"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 14 of full text: '|immune to poison = No'. Found in the full source, not the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3331467b46"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 15: '|attack style = Melee (Crush)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dd50c577ea"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 17: '|max hit = 84 (level 75 and 82); 89 (level 86)'. Numbers 84, 75, 82, 89, 86 all match. Formula not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "45ceed2534"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 18: '|weakness = [[Crumble Undead]], [[Salve amulet]], Very weak to [[Attack types|stab]], Magic, and Ranged attacks'. Wikilinks stripped, text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "53847eae41"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 16 of full text: '|attack speed = 6'. Found in the full source, not the shown lines. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7f97f0b559"
+result = "ok"
+detail = "wiki Ankou revid 519000 (2011-05-18), line 20: '|examine = A bony ghost.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7f15b7d1fd"
+result = "ok"
+detail = "wiki Ankou revid 519000, 2011-05-18 (before build 2011-05-23). Line 8: |slaylvl = 1. Numbers in claim: 1 (found, line 8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2223174afd"
+result = "ok"
+detail = "wiki Ankou revid 519000, 2011-05-18 (before build 2011-05-23). Line 11: |members = No. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "011df3c750"
+result = "ok"
+detail = "wiki Ankou revid 519000, 2011-05-18 (before build 2011-05-23). Line 19: |always drops = [[Bones]]. Line 40 in the 100% drops table: Bones, Quantity 1, Always. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "7f2d46dd58"
+result = "ok"
+detail = "wiki Ankou revid 519000, 2011-05-18 (before build 2011-05-23). Lines 32-35 Locations: '*[[Wilderness Volcano]] (level 82)', '*Forinthry dungeon', '*[[Stronghold of Security]] Fourth level', '*[[Daemonheim]] Warped Floors.' Line 23 also names the fourth level of the Stronghold, Wilderness Volcano, Forinthry Dungeon and warped Dungeoneering floors. Numbers in claim: 82 (found, lines 6 and 32)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "5415658c69"
 result = "ok"
-detail = "Source wiki-ankou, revid 519000, 2011-05-18 (before the 2011-05-23 build, so not source-late). Every row in the claim matches its DropsLine in the full wikitext (lines 40-131) under the same section heading: Bones x1 Always (100% drops); Black knife, Battlestaff, Adamant arrow 5-14,25, Black robe, Wizard hat (black) Rare, Rune javelin x5 Rare, Shield left half Very Rare, Dragon spear Very Rare (Armour and Weapons); Fire rune x2 Uncommon, Death rune x10 Common with the 'Only dropped on members worlds' note, Blood rune 5,6,10,11,12,16 Common with the 'Members item' note, Law rune x2 Common (Runes); all 25 Seeds rows with the rarities listed (line 65-87); all 11 Grimy herb rows (lines 92-102); Bass x1 Common and Fried mushrooms x1 Uncommon (Food); Coins 1-500 Common with the '8 coins Common, other quantities Uncommon' note, Left skull half x1 Uncommon ('Dropped only in Stronghold'), Rune essence 15 (noted) Uncommon ('free worlds'), Pure essence 15 (noted) Uncommon ('member worlds'), Weapon poison x1 Uncommon, Mithril ore 3-7 (noted) Uncommon, four Uncut gems x1 Rare, Fire talisman x1 Rare, Nature talisman x1 Rare, Starved ancient effigy x1 Rare, Tooth half of a key x1 Rare, Loop half of a key x1 Very rare, Clue scroll (hard) x1 Very Rare, Rare drop table Varies Rare (Other items). Charms are excluded as the claim states. Numbers checked: 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 25, 500, 1-500, 3-7, 5-14, 5,6,10,11,12,16, 15 (noted), 2 (Fire rune, Law rune): each appears in the source with the same value."
+detail = "wiki Ankou revid 519000, 2011-05-18 (before build 2011-05-23). Every row in the claim matches the Drops section, lines 38-131, in name, quantity, rarity, note and heading. Examples: line 40 Bones 1 Always under 100% drops; line 47 Adamant arrow 5-14,25 Uncommon; line 59 Blood rune 5,6,10,11,12,16 Common, note 'Members item'; line 116 Left skull half 1 Uncommon, note 'Dropped only in Stronghold'; line 117 Rune essence 15 (noted) Uncommon, note 'Dropped only in free worlds'; line 118 Pure essence 15 (noted) Uncommon, note 'Dropped only in member worlds'; line 115 Coins 1-500 Common, note '8 coins Common, other quantities Uncommon'; line 130 Clue scroll (hard) 1 Very Rare. Numbers in claim, all found: 1, 2, 5, 5-14, 25, 10, 5,6,10,11,12,16, 15 (x2), 1-500, 8, 3-7, and the 1s and 2s throughout. The Charm template is not expanded, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"

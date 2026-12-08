@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9afa8162af"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 7: |LP = Same as player fighting it"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "70c4a09b74"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f63c56e6b3"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 10: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "83ef1b0c56"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 11: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ac5015d10c"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 9: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "05aae4e65a"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 14: |max hit = Player's max hit. Only the wiki's wording was checked; the computed value in proc npc_melee_maxhit is not part of this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "770fa047a5"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 15: |weakness = None"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "e2c9e0cb09"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 18: |attack speed = 5}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0efd6da716"
-result = "ok"
-detail = "wiki Me revid 542613, 2011-04-23. Full text line 17: |examine = It's like looking into the mirror."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ca8e59e186"
-result = "ok"
-detail = "wiki Me revid 542613 (2011-04-23): line 8 '|slaylvl = No' in the Infobox Monster for name = Me (line 2)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "586f0ece57"
-result = "ok"
-detail = "wiki Me revid 542613 (2011-04-23): line 12 '|members = Yes' in the Infobox Monster for name = Me (line 2)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f96c9ec9c9"
-result = "ok"
-detail = "wiki Me revid 542613 (2011-04-23): line 16 '|always drops = Nothing' in the Infobox Monster for name = Me (line 2)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "164fe5d202"
-result = "ok"
-detail = "wiki Me revid 542613 (2011-04-23, before build 2011-05-23): Infobox Monster, line 6 '|level = 79'. Cache all.npc:116963 vislevel=79 for quest_lunar_mirror_of_player agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "quest_lunar_mirror_of_player-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +11,109 @@ fact = "quest_lunar_mirror_of_player_female-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:116980-116982 [quest_lunar_mirror_of_player_female] has op2=Attack. Wiki 'Game controls' revid 533770 (2011-04-29, before build 2011-05-23) lists '*On a character that can be attacked, usually of a higher level: Attack.' The claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "164fe5d202"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 6: |level = 79. Numbers: 79 in claim, 79 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9afa8162af"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 7: |LP = Same as player fighting it"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "70c4a09b74"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 13: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f63c56e6b3"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 10: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "83ef1b0c56"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 11: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ac5015d10c"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 9: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "05aae4e65a"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 14: |max hit = Player's max hit"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "770fa047a5"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 15: |weakness = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e2c9e0cb09"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 18: |attack speed = 5}}. Numbers: 5 in claim, 5 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0efd6da716"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23), infobox line 17: |examine = It's like looking into the mirror."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ca8e59e186"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23, before build 2011-05-23), wikitext line 8: '|slaylvl = No'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "586f0ece57"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23, before build 2011-05-23), wikitext line 12: '|members = Yes'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f96c9ec9c9"
+result = "ok"
+detail = "wiki Me revid 542613 (2011-04-23, before build 2011-05-23), wikitext line 16: '|always drops = Nothing'. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

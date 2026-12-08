@@ -1,68 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "14fd8e2fd7"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 7: '|LP = 910'. The cache value (hitpoints=780, all.npc:33340) is a different source and is covered by kalrag-lp-conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "70dca8770b"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6434066fd1"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "02981d9988"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 17: '|immune to poison = No}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "93cb7bffef"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 13: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "9791c727fa"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 14: '|max hit = 160 (approx)'. The generator note says the formula output is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "b224f30b42"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 16: '|examine = A giant spider.'. Cache all.npc:33336 'desc=A giant spider.' agrees but was not needed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "464cb0da74"
-result = "ok"
-detail = "wiki-kalrag revid 539126 (2011-05-18), line 8: '|slaylvl = Not assigned'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kalrag-lp-conflict"
 claim_hash = "a520fdf3ba"
 result = "unresolved"
@@ -71,10 +7,90 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "kalrag-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:kalrag (content/647/scripts/_unpack/all.npc:33312-33317) has op2=Attack. Wiki Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), primary-button list: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "96005cfb0c"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 6: |level = 89. Numbers: 89 = 89."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "14fd8e2fd7"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 7: |LP = 910. Numbers: 910 = 910."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "70dca8770b"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6434066fd1"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "02981d9988"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 17: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "93cb7bffef"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9791c727fa"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 14: |max hit = 160 (approx). Numbers: 160 = 160. Max hit formula output not compared (per generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b224f30b42"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 16: |examine = A giant spider."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "464cb0da74"
+result = "ok"
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 8: |slaylvl = Not assigned."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-members"
 claim_hash = "757818154e"
 result = "ok"
-detail = "wiki Kalrag, revid 539126, 2011-05-18, line 10: '|members = Yes' (Infobox Monster). Revid date is before build 2011-05-23. Single source, so the 'needs' second-source note still applies."
+detail = "wiki Kalrag revid 539126 (2011-05-18, before build 2011-05-23), line 10: |members = Yes."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,24 +98,6 @@ by = "haiku-5.5"
 fact = "wiki-always-drops"
 claim_hash = "3a1e29226d"
 result = "ok"
-detail = "wiki Kalrag, revid 539126, 2011-05-18, line 15: '|always drops = Iban's blood (Not an item, stains the Doll of Iban during [[Underground Pass (quest)|Underground Pass]])'. Matches the claim text. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "96005cfb0c"
-result = "ok"
-detail = "wiki-kalrag, revid 539126, dated 2011-05-18 (before build 2011-05-23): raw wikitext Infobox Monster line 6 is '|level = 89'. The claim names only the wiki value, so this is one dated 2011 source; the fact's own 'needs' note (second source) is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "kalrag-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache npc:kalrag (content/647/scripts/_unpack/all.npc:33312-33317) has op2=Attack. Wiki Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), primary-button list: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported."
+detail = "wiki Kalrag revid 539126, dated 2011-05-18 (before the 2011-05-23 build). Line 15 reads '|always drops = Iban's blood (Not an item, stains the Doll of Iban during Underground Pass)', which matches the claim exactly. The claim has no other numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

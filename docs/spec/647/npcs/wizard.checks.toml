@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "67d3b6716e"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 6: '|LP = 140'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1da2b97038"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 9: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "32ba69f46c"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 10: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "11b52bc4f9"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 11: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6797b6236f"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 12: '|attack style = Magic (Fire Strike)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "582b18950f"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 13: '|max hit = 40 (approx)'. The page's max hit is only compared as text here; the formula output from [proc,npc_melee_maxhit] was not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3f6e4afedc"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 14: '|weakness = Ranged/Slash'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1d802a6121"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 16: '|examine = Slightly magical.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ddfca09a54"
-result = "ok"
-detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23). Full text line 7: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6b5e4c5416"
-result = "ok"
-detail = "wiki Wizard revid 561714 (2011-05-18), infobox line 8: |members = No. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a8547e1005"
-result = "ok"
-detail = "wiki Wizard revid 561714 (2011-05-18), infobox line 15: |always drops = Bones. Also line 3: |name = Wizard. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a8a061b53c"
-result = "ok"
-detail = "wiki-wizard, Wizard revid 561714, dated 2011-05-18 (before build 2011-05-23), infobox line 5: '|level = 9'. Only one source; the spec marks this fact single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wizard-void"
-claim_hash = "0151ff4a48"
-result = "ok"
-detail = "void ~/src/void/data/area/misthalin/wizards_tower/wizards_tower.npcs.toml line 42, in [wizard] (id = 13): drop_table = \"wizard\". Void is later code, so the code is judged only for this claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wizard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a8a061b53c"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 5: |level = 9. Number 9 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "67d3b6716e"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 6: |LP = 140. Number 140 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1da2b97038"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 9: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "32ba69f46c"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "11b52bc4f9"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 11: |immune to poison = No (found in full text, not in the shown lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6797b6236f"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 12: |attack style = Magic (Fire Strike)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "582b18950f"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 13: |max hit = 40 (approx). Number 40 matches. Formula comparison not done here, per the claim's note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3f6e4afedc"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 14: |weakness = Ranged/Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1d802a6121"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 16: |examine = Slightly magical."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ddfca09a54"
+result = "ok"
+detail = "wiki Wizard revid 561714 (2011-05-18), line 7: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6b5e4c5416"
+result = "ok"
+detail = "wiki Wizard revid 561714, 2011-05-18 (before build 2011-05-23), line 8: |members = No. Numbers in claim: none besides 'No', which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a8547e1005"
+result = "ok"
+detail = "wiki Wizard revid 561714, 2011-05-18, line 15: |always drops = Bones. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-wizard"
 claim_hash = "88953d894b"
 result = "ok"
-detail = "wiki-wizard, revid 561714, 2011-05-18 (before build 2011-05-23). Page sections match the claim: '100% drop' (line 26) with Bones x1 Always (line 28); 'Runes' (lines 31-43): Air, Fire, Water, Earth, Body, Mind rune x5, 12 Common (lines 33-38), Chaos rune x2, 10 Rare (line 39), Nature, Law, Blood rune x2 Rare (lines 40-42); 'Armour/Weapons' (lines 45-50): Staff x1 Common (line 47), Wizard hat (blue) x1 Rare (line 48), Wizard robe x1 Rare (line 49); 'Other' (lines 55-62): Coins x1-30 Common (line 57), Mind talisman x1 Common (line 58), Earth talisman x1 Common (line 59), Fire talisman x1 Common (line 60), Water talisman x1 Rare (line 61). Charms section is {{Charm:Wizard}} and is not listed, as the claim says. Numbers checked: 1 (Bones), 5 and 12 (runes), 2 and 10 (chaos/nature/law/blood), 1 (staff, hat, robe, talismans), 1-30 (coins), all match the source. The page has no note limiting these rows. Fact is single-sourced (status 'single'; the 'needs' field asks for a second dated 2011 source, which does not change this result)."
+detail = "wiki Wizard revid 561714, 2011-05-18. Full text: line 28 Bones Quantity=1 Always (100% drop); lines 33-42 Air, Fire, Water, Earth, Body, Mind rune Quantity=5, 12 Common; Chaos rune Quantity=2, 10 Rare; Nature, Law, Blood rune Quantity=2 Rare (Runes section); lines 47-49 Staff Quantity=1 Common, Wizard hat (blue) Quantity=1 Rare, Wizard robe Quantity=1 Rare (Armour/Weapons); lines 57-61 Coins Quantity=1-30 Common, Mind talisman Quantity=1 Common, Earth talisman Quantity=1 Common, Fire talisman Quantity=1 Common, Water talisman Quantity=1 Rare (Other). Numbers in claim (1, 5, 12, 2, 10, 1-30) all match. Charms section is the template {{Charm:Wizard}}, not listed in the claim, as stated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wizard-void"
+claim_hash = "0151ff4a48"
+result = "ok"
+detail = "void data/area/misthalin/wizards_tower/wizards_tower.npcs.toml line 42 (section [wizard], id = 13): drop_table = 'wizard'. Code states the claim. Not a 2011 source, so no date check. Numbers: none in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

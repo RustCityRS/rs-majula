@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f483f2e9dd"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 9: |LP = 240-1120."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "cf9fb67157"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 13: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c819629eb1"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 14: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2dbaa275b8"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 15: |immune to poison = No. The lines shown in the listing did not include this line; found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "876a00f93d"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 16: |attack style = [[Melee]], displayed as Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "aa4a45aef1"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 18: |max hit = ''Varies''. The claim is the wiki text 'Varies'; the computed max hit formula is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "48e9585346"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 19: |weakness = [[Crush]], [[Crumble Undead]], [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]], displayed as 'Crush, Crumble Undead, Salve amulet (e)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "c6a0b7faec"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 17: |attack speed = 6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2415ebdebb"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, line 23: |examine = \"Could do with gaining a few pounds.\" ''or'' \"It looks just a bit... underfed.\"<br />Tarn's Lair: \"Put some meat on those bones!\". Same wording as the claim; the claim joins the two parts without the <br /> line break."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "68cdbe2105"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18 (before build 2011-05-23), raw wikitext line 10: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e45038ecf9"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, raw wikitext line 12: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "279816b322"
-result = "ok"
-detail = "wiki Skeleton revid 553641, 2011-05-18, raw wikitext line 20: '|always drops = [[Bones]] ([[Big bones]] for giant skeleton)'. Drops section line 184 (Bones, Always) and line 185 (Big bones, Always, 'Only dropped from Giant Skeletons')."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9ca5f63011"
-result = "ok"
-detail = "Wiki Skeleton revid 553641, 2011-05-18 (before build), line 8: '|level = (13 [[Restless ghost]]) 21-142'. The claim's wording matches; the wiki markup only adds the link brackets."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "skeleton_unarmed-void"
-claim_hash = "d2948d412b"
-result = "ok"
-detail = "void ~/src/void/data/entity/npc/monster/undead/skeleton/skeletons.npcs.toml: the [skeleton_unarmed] block (line 47, id = 5333) has drop_table = 'skeleton_unarmed' at line 56. The same drop_table is also at line 89, in the [skeleton_helmet] block (id = 5335, not the unarmed npc). Void is later code, so this is judged on the code only and is not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "skeleton_unarmed-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -1057,11 +944,116 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9ca5f63011"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), line 8: |level = (13 [[Restless ghost]]) 21-142. Numbers 13, 21, 142 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f483f2e9dd"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), line 9: |LP = 240-1120. Numbers 240, 1120 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cf9fb67157"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), line 13: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c819629eb1"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2dbaa275b8"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), full text line 15: |immune to poison = No. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "876a00f93d"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), full text line 16: |attack style = [[Melee]]. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "aa4a45aef1"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), full text line 18: |max hit = ''Varies''. Claim 'Varies' matches. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "48e9585346"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), line 19: |weakness = [[Crush]], [[Crumble Undead]], [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]]. Plain text is Crush, Crumble Undead, Salve amulet (e), which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "c6a0b7faec"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), full text line 17: |attack speed = 6. Number 6 matches. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "68cdbe2105"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), wikitext line 10: |slaylvl = 1. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e45038ecf9"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), wikitext line 12: |members = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "279816b322"
+result = "ok"
+detail = "wiki Skeleton revid 553641 (2011-05-18), wikitext line 20: |always drops = [[Bones]] ([[Big bones]] for giant skeleton). Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-skeleton_unarmed"
 claim_hash = "4110d1261e"
 result = "ok"
-detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+detail = "wiki Skeleton revid 553641 (2011-05-18), Drops section lines 182-260. All 53 rows match name, quantity, rarity and section: 100% (l.184-185), Herbs (m) (l.190-200), Equipment (l.205-217), Runes (l.222-230), Gems (l.235-238), Other (l.246-259). Wiki notes match: l.185 (Big bones), l.247 (Key, level 22 skeleton), l.255 (Clue, levels 45/77/80 skeletons and giant skeletons), l.259 (Champion scroll). Charms l.242 is an unexpanded {{Charm:Skeleton}} template, as claimed. Numbers checked: quantities 1, 1-11, 12-15, 5, 2-9, 1-3, 2, 1-25, 3-8, 1-65, Varies; levels 22, 45, 77, 80; all match. Note: the Key row (l.247) has an empty 'Rarity=' and then 'Rarity=Common'; the claim's Common is the later value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed-void"
+claim_hash = "d2948d412b"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/skeleton/skeletons.npcs.toml: [skeleton_unarmed] (line 47) sets drop_table = \"skeleton_unarmed\" at line 56. Code says the claim. Line 89 (in [skeleton_helmet]) also uses that drop_table but is a different NPC. Numbers: none in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1069,7 +1061,7 @@ by = "haiku-5.5"
 fact = "drops-skeleton_armed"
 claim_hash = "4110d1261e"
 result = "ok"
-detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+detail = "wiki Skeleton revid 553641 (2011-05-18), Drops section lines 182-260. All 53 rows match name, quantity, rarity and section: 100% (l.184-185), Herbs (m) (l.190-200), Equipment (l.205-217), Runes (l.222-230), Gems (l.235-238), Other (l.246-259). Wiki notes match: l.185 (Big bones), l.247 (Key, level 22 skeleton), l.255 (Clue, levels 45/77/80 skeletons and giant skeletons), l.259 (Champion scroll). Charms l.242 is an unexpanded {{Charm:Skeleton}} template, as claimed. Numbers checked: quantities 1, 1-11, 12-15, 5, 2-9, 1-3, 2, 1-25, 3-8, 1-65, Varies; levels 22, 45, 77, 80; all match. Note: the Key row (l.247) has an empty 'Rarity=' and then 'Rarity=Common'; the claim's Common is the later value."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "skeleton:drops-skeleton_unarmed"
@@ -1078,7 +1070,15 @@ same_as = "skeleton:drops-skeleton_unarmed"
 fact = "drops-dragonslayer_skeleton_1_key"
 claim_hash = "4110d1261e"
 result = "ok"
-detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+detail = "wiki Skeleton revid 553641 (2011-05-18), Drops section lines 182-260. All 53 rows match name, quantity, rarity and section: 100% (l.184-185), Herbs (m) (l.190-200), Equipment (l.205-217), Runes (l.222-230), Gems (l.235-238), Other (l.246-259). Wiki notes match: l.185 (Big bones), l.247 (Key, level 22 skeleton), l.255 (Clue, levels 45/77/80 skeletons and giant skeletons), l.259 (Champion scroll). Charms l.242 is an unexpanded {{Charm:Skeleton}} template, as claimed. Numbers checked: quantities 1, 1-11, 12-15, 5, 2-9, 1-3, 2, 1-25, 3-8, 1-65, Varies; levels 22, 45, 77, 80; all match. Note: the Key row (l.247) has an empty 'Rarity=' and then 'Rarity=Common'; the claim's Common is the later value."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "skeleton:drops-skeleton_unarmed"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "91484eb72a"
+result = "ok"
+detail = "wiki-skeleton, revid 553641 (2011-05-18), line 23 of the full text: |examine = \"Could do with gaining a few pounds.\" ''or'' \"It looks just a bit... underfed.\"<br />Tarn's Lair: \"Put some meat on those bones!\". The claim's quoted strings match this line exactly. The claim has no numbers to compare."
+checked = "2026-12-07"
+by = "haiku-5.5"

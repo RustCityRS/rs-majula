@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "6dc853f43e"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 7: |LP = 1180"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "042ffb63bc"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 10: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "66d751f723"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 11: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4398583455"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 12: |immune to poison = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5f786ae9aa"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2118dc1977"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 15: |max hit = 140 (approx)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "16aa1c9315"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 16: |weakness = Crush attacks; body line 26 repeats Crush as the weakness"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "9af58bdfa5"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 14: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "fec2f1d81c"
-result = "ok"
-detail = "wiki revid 518982 (2011-05-18), infobox line 18: |examine = ''Animated Rune armour.'' (the two apostrophe pairs are wiki italic markup around the text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "249277e1a5"
-result = "ok"
-detail = "wiki Animated Rune Armour revid 518982 (2011-05-18, before build 2011-05-23), infobox line 8: |slaylvl = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "bfd2fbea8f"
-result = "ok"
-detail = "wiki Animated Rune Armour revid 518982 (2011-05-18, before build 2011-05-23), infobox line 9: |members = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "78cd55acc1"
-result = "ok"
-detail = "wiki Animated Rune Armour revid 518982 (2011-05-18, before build 2011-05-23), infobox line 17: |always drops = 80 Warrior Guild tokens. Line 23 also says 'you get 80 Warrior Guild Tokens for fighting Animated Rune Armour'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "519119c023"
-result = "ok"
-detail = "wiki Animated Rune Armour revid 518982, dated 2011-05-18 (before build 2011-05-23), infobox line 6: '|level = 138'. Matches the claim. This is the only cited source; the fact's 'needs' field asks for a second dated 2011 source, which this check does not supply. Cache all.npc line 111451 has vislevel=138 for warguild_rune_armour, but it is not cited for this fact and is undated, so it is not used as the basis."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "warguild_rune_armour-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +6,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 111449 under [warguild_
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "519119c023"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 6: |level = 138. Numbers: 138 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6dc853f43e"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 7: |LP = 1180 (the infobox life points field). Numbers: 1180 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "042ffb63bc"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "66d751f723"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4398583455"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 12: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5f786ae9aa"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2118dc1977"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 15: |max hit = 140 (approx). Numbers: 140 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "16aa1c9315"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 16: |weakness = Crush attacks. Line 26 also says the armour is weak to Crush type attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "9af58bdfa5"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 14: |attack speed = 6. Numbers: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fec2f1d81c"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), line 18: |examine = ''Animated Rune armour.'' (the wiki italic markup wraps the same text as the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "249277e1a5"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), wikitext line 8: |slaylvl = No. Claim value 'No' matches. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "bfd2fbea8f"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), wikitext line 9: |members = Yes. Claim value 'Yes' matches. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "78cd55acc1"
+result = "ok"
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), wikitext line 17: |always drops = 80 Warrior Guild tokens; line 23 text: 'you get 80 Warrior Guild Tokens'. Numbers in claim: 80, matches source 80. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "82e65793d2"
 result = "ok"
-detail = "Wiki Animated Rune Armour revid 518982 (2011-05-18), Drops section, '===Extremely likely===' heading (line 31), with three DropsLine rows in order: line 33 Rune full helm Quantity=1 Rarity=Common; line 34 Rune platebody Quantity=1 Rarity=Common; line 35 Rune platelegs Quantity=1 Rarity=Common. No place, level or quest limit on these rows. Revid date is before build date 2011-05-23. The cache has no drop script for this npc (IMPL GAP, not a source claim), so it is not part of this result."
+detail = "wiki Animated Rune Armour, revid 518982 (2011-05-18), Drops section (wikitext lines 30-36, under '===Extremely likely==='): line 33 {{DropsLine|Name=Rune full helm|Quantity=1|Rarity=Common}}, line 34 {{DropsLine|Name=Rune platebody|Quantity=1|Rarity=Common}}, line 35 {{DropsLine|Name=Rune platelegs|Quantity=1|Rarity=Common}}, in page order. Numbers in claim: quantity 1 for each row, matches source Quantity=1. Revid date is before build date 2011-05-23. Note at line 37 ('You will almost always get all three armour pieces back') does not limit the rows, so the rows stand as listed."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4e3bd9e312"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 7 '|LP = 100'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1311d453a5"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 11 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c195100831"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 12 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "27b91e48ec"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 13 '|immune to poison = No' (found in full text, not in the lines shown)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e305adedb5"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 14 '|attack style = [[Melee]]' (found in full text, not in the lines shown)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "bfa58f5b63"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 15 '|max hit = 10 (approx)'. Not compared to our computed max hit (formula output not derived here)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a7497874db"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 17 '|examine = Yee haa!}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "34ecfc523c"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 8 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d30328dc10"
-result = "ok"
-detail = "wiki Gnome Driver revid 534434 (2011-05-16): infobox line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ddc8d438e3"
-result = "ok"
-detail = "wiki Gnome Driver, revid 534434 (2011-05-16, before build 2011-05-23), line 16: '|always drops = [[Bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "59bd7d1143"
-result = "ok"
-detail = "wiki-gnome-driver (revid 534434, 2011-05-16), infobox line 6: '|level = 5'. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "gnome_driver-void"
-claim_hash = "b158da8ccf"
-result = "ok"
-detail = "void data/area/kandarin/battlefield/battlefield.npcs.toml line 93, in [gnome_driver]: 'max_hit_melee = 10'. Code source, not a 2011 source; the code says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnome_driver-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 102064, [gnome_driver] 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "59bd7d1143"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 6: |level = 5. Numbers: 5 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4e3bd9e312"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 7: |LP = 100. Numbers: 100 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1311d453a5"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c195100831"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "27b91e48ec"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e305adedb5"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "bfa58f5b63"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 15: |max hit = 10 (approx). Numbers: 10 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a7497874db"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 17: |examine = Yee haa!}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "34ecfc523c"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d30328dc10"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16), full text line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ddc8d438e3"
+result = "ok"
+detail = "wiki Gnome Driver revid 534434 (2011-05-16, before build 2011-05-23), infobox line 16: '|always drops = [[Bones]]'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "28d830b296"
 result = "ok"
-detail = "Wiki Gnome Driver revid 534434 (2011-05-16), section '100% Drops' (lines 25-27): {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} is the only row, in the '100% Drops' table. Infobox line 16 also reads 'always drops = Bones'. The source predates the 2011-05-23 build. The IMPL GAP note (no drop script) is not a source claim and is not checked here."
+detail = "wiki Gnome Driver revid 534434 (2011-05-16, before build 2011-05-23), full text lines 24-28: '==Drops==', '===100% Drops===', '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' as the only row. Numbers: x1 matches Quantity=1 (line 27)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_driver-void"
+claim_hash = "b158da8ccf"
+result = "ok"
+detail = "void ~/src/void/data/area/kandarin/battlefield/battlefield.npcs.toml, section [gnome_driver] (line 85) contains 'max_hit_melee = 10' at line 93. Number: 10 matches. Void is later code; checked only for the claim text."
 checked = "2026-12-07"
 by = "haiku-5.5"

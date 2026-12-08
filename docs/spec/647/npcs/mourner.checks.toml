@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c4b47034ef"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 7: |LP = ''See table''"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d431e76898"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 12: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "83f4a7e8f0"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "67190cbe62"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7207b2258f"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 16: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d941806aee"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 17: |max hit = ''See table''"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "f72e7a81fb"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 15: |weakness = Ranged attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "58623b7c76"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 20: |examine = A mourner, or plague healer."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2336bfeac4"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 8: |slaylvl = Not assigned"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "669d5040a8"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 11: |members = Yes in the Infobox Monster. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1e25872e7b"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), line 18: |always drops = [[Bones]]. The 100% drops table (line 71) also lists Bones, Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "9e248ba72a"
-result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18), lines 58-59 under ==Locations==: * West Ardougne, * Arandar. Line 23 and line 25 also place Mourners in West Ardougne and near the Arandar gate."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "70ce924777"
-result = "ok"
-detail = "wiki Mourner revid 544315, dated 2011-05-18 (before build 2011-05-23). Full text line 6: |level = ''See table'', which matches the claim. Revid date is before the build date, so not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mourner-void"
-claim_hash = "8c45d6cfd8"
-result = "ok"
-detail = "void ~/src/void/data/area/kandarin/ardougne/west/west_ardougne.npcs.toml:124 sits inside the [mourner] block (block header at line 117, next block [head_mourner] at line 130) and reads max_hit_melee = 100. Void is later code, not a 2011 source, so this checks only that the code says the claim. The other max_hit_melee lines (82 and 109, under other blocks) are not used."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mourner-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -191,10 +78,123 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "70ce924777"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 6: |level = ''See table''. Claim value 'See table' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c4b47034ef"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 7: |LP = ''See table''. Claim value 'See table' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d431e76898"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 12: |aggressive = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "83f4a7e8f0"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 13: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "67190cbe62"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 14: |immune to poison = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7207b2258f"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 16: |attack style = Melee. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d941806aee"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 17: |max hit = ''See table''. Claim value 'See table' matches. The claim has no numbers; the table rows are not what the claim states. Formula output was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "f72e7a81fb"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 15: |weakness = Ranged attacks. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "58623b7c76"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 20: |examine = A mourner, or plague healer. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2336bfeac4"
+result = "ok"
+detail = "wiki Mourner revid 544315, 2011-05-18 (before build 2011-05-23). Full text line 8: |slaylvl = Not assigned. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "669d5040a8"
+result = "ok"
+detail = "wiki Mourner revid 544315 (2011-05-18), line 11: |members = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1e25872e7b"
+result = "ok"
+detail = "wiki Mourner revid 544315 (2011-05-18), line 18: |always drops = [[Bones]]. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9e248ba72a"
+result = "ok"
+detail = "wiki Mourner revid 544315 (2011-05-18), line 58: * [[West Ardougne]] and line 59: * [[Arandar]] under ==Locations==. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "891e5bbfd3"
 result = "ok"
-detail = "wiki Mourner revid 544315 (2011-05-18, before build 2011-05-23). Full wikitext, under '===100% drops===' (line 69): line 71 Bones Quantity=1 Rarity=Always; line 72 Gas mask Quantity=1 Always, with ref1 note 'Dropped by Level 11 and Level 108 Mourners during and after Mourning's Ends Part I.'; lines 73-77 Mourner top, Mourner trousers, Mourner boots, Mourner gloves, Mourner cloak, each Quantity=1 Always with ref1. Row order matches the claim. Bones was only confirmed from the full text, not the shown lines."
+detail = "wiki Mourner revid 544315 (2011-05-18), under ===100% drops=== (line 69): line 71 Bones Quantity=1 Rarity=Always; line 72 Gas mask Quantity=1 Rarity=Always, ref note 'Dropped by Level 11 and Level 108 Mourners during and after Mourning's Ends Part I.'; lines 73-77 Mourner top, trousers, boots, gloves, cloak each Quantity=1 Rarity=Always. Numbers in claim (all x1): all match Quantity=1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mourner-void"
+claim_hash = "8c45d6cfd8"
+result = "ok"
+detail = "void ~/src/void/data/area/kandarin/ardougne/west/west_ardougne.npcs.toml: [mourner] (id 2373, hitpoints 1050) line 124: max_hit_melee = 100. Numbers in claim: 100 matches line 124. Void is later code, judged only on whether the code says the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

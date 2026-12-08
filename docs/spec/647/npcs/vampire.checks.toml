@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "91399be4de"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 8: |LP = 400, 500, 600"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e08fba7afa"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 12: |aggressive = Yes, No in God Wars Dungeon if you are wearing a Zamorak item"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d4b4e32a59"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "b4c4744c11"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "bf7abd03e1"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 17: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "fd268165ce"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 19: |max hit = 74 (level 61), 84 (level 72), 85 (approx)(level 77). Our computed max hit (proc npc_melee_maxhit) not compared here, per the generator note"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "0cc20193ca"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 20: |weakness = [[Holy symbol]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "76f1276a3e"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 18: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "05b776fac7"
-result = "ok"
-detail = "wiki Vampire revid 559933, 2011-05-18 (before build 2011-05-23). Line 22: |examine = It looks really hungry! (level 61) / Where did that come from? (level 72) / It looks really hungry. (level 77)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6f8fd9e2fe"
-result = "ok"
-detail = "wiki Vampire revid 559933 (2011-05-18), infobox line 9: '|slaylvl = 1'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8a0655421d"
-result = "ok"
-detail = "wiki Vampire revid 559933 (2011-05-18), infobox line 11: '|members = Yes'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c85a6d7b64"
-result = "ok"
-detail = "wiki Vampire revid 559933 (2011-05-18), infobox line 21: '|always drops = [[Vampire dust]]'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ca4f8fe2ee"
-result = "ok"
-detail = "Wiki Vampire revid 559933, 2011-05-18 (before build), line 7: '|level = 61, 72, 77'. This is the only source for the value, so the claim is supported but not corroborated."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vampire-void"
-claim_hash = "6b0eabcfbb"
-result = "ok"
-detail = "Void ~/src/void/data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml: [vampire] at line 179 (id = 1223), and line 189 is drop_table = \"vampyre\" inside that block. Void is later code, so only the code content is judged, not its date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "vampire_flyer-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -135,10 +23,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ca4f8fe2ee"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 7: |level = 61, 72, 77. Numbers in claim: 61, 72, 77, all in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "91399be4de"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 8: |LP = 400, 500, 600. Numbers in claim: 400, 500, 600, all in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e08fba7afa"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 12: |aggressive = Yes, No in God Wars Dungeon if you are wearing a Zamorak item. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d4b4e32a59"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 13: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b4c4744c11"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 14: |immune to poison = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bf7abd03e1"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 17: |attack style = Melee. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "fd268165ce"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 19: |max hit = 74 (level 61), 84 (level 72), 85 (approx)(level 77). Numbers in claim: 74, 84, 85, 61, 72, 77, all in source. Strength-based formula output not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0cc20193ca"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 20: |weakness = [[Holy symbol]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "76f1276a3e"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 18: |attack speed = 6. Number in claim: 6, in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "05b776fac7"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 22: |examine = It looks really hungry! (level 61) / Where did that come from? (level 72) / It looks really hungry. (level 77). Numbers in claim: 61, 72, 77, all in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6f8fd9e2fe"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18, before build 2011-05-23), line 9: '|slaylvl = 1'. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8a0655421d"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 11: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c85a6d7b64"
+result = "ok"
+detail = "wiki Vampire revid 559933 (2011-05-18), line 21: '|always drops = [[Vampire dust]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "12888695cd"
 result = "ok"
-detail = "wiki-vampire revid 559933 (2011-05-18, before build 2011-05-23). All 53 rows match the DropsLine entries and their section headings: 100% drop L51; Weapons L56-58; Runes L63-66 (Blood rune Quantity=1-2); Seeds L74-96 (blank Quantity where the claim says 'x'); Herbs L101-111; Other L116-126 (Rare drop table Quantity=Varies, Rarity=Ring of wealth). Numbers checked: quantities 1, 2, 3, 4, 5, 15, 1-2, Varies; every claim quantity matches its source line. Charms are the uncollapsed {{Charm:Vampire}} template at L70, as the claim says."
+detail = "wiki Vampire revid 559933 (2011-05-18), Drops section lines 49-126. All 53 rows match in order with section, quantity and rarity: 100% drop (line 51 Vampire dust x1 Always); Weapons (56-58: Black hatchet x1 Uncommon, Rune javelin x5 Rare, Dragon spear x1 Very rare); Runes (63-66: Chaos rune x3 Common, Death rune x2 Common, Earth rune x4 Uncommon, Blood rune x1-2 Uncommon); Seeds (74-96, 23 rows, blank quantity where claim says 'x'); Herbs (101-111, 11 rows); Other (116-126: Coins x15 Common, Clue scroll (medium) x1 Uncommon, 3 uncut gems Rare, Earth talisman x1 Rare, Nature talisman x1 Very rare, Uncut diamond x1 Very rare, Loop and Tooth half of a key x1 Very rare, Rare drop table xVaries Ring of wealth). Numbers in claim (1, 5, 3, 2, 4, 1-2, 15, and the seed/herb 1s) all match the source. Charms template not expanded, as claim states."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vampire-void"
+claim_hash = "6b0eabcfbb"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml: block [vampire] at line 179, 'drop_table = \"vampyre\"' at line 189. Matches claim drop_table=vampyre. Not a 2011 source; checked against code only."
 checked = "2026-12-07"
 by = "haiku-5.5"

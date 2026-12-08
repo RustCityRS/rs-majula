@@ -1,15 +1,15 @@
 [[checks]]
-fact = "sir_gawain-void"
-claim_hash = "db1e1abf1d"
-result = "ok"
-detail = "Void ~/src/void/data/area/kandarin/camelot/castle/camelot_castle.npcs.toml, [sir_gawain] block (id = 6172) line 62: max_hit_melee = 190. Void is later code, so this is not dated against the build. The line 49 value of 140 belongs to a different NPC block and does not bear on this claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kr_knight6-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = 'wiki Game controls, revid 533770, dated 2011-04-29 (before build 2011-05-23): line 15 reads "*On a character that can be attacked, usually of a higher level: Attack." Cache all.npc line 154975 under [kr_knight6] (name=Sir Gawain): op2=Attack.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sir_gawain-void"
+claim_hash = "db1e1abf1d"
+result = "ok"
+detail = "void data/area/kandarin/camelot/castle/camelot_castle.npcs.toml line 62, in the [sir_gawain] block (id 6172): max_hit_melee = 190. Claim number 190 matches. Lines 49 ([sir_bedivere], 140) and 113 ([sir_lucan], 190) are other knights' blocks, so they do not bear on Gawain's value."
 checked = "2026-12-07"
 by = "haiku-5.5"

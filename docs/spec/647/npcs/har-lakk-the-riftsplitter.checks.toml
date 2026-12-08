@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f8a5f20ce7"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 7: |LP = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b39eb3ea3c"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "5faede58cf"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 11: |poisonous = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e42ab3f434"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 12: |immune to poison = Yes. Trivia line 84 says a hidden update gave him poison immunity. The generator's IMPL GAP note (no poison-immunity param in the npc cache) is an implementation issue, not a source conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "eb5da0fa79"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 13: |attack style = [[Melee]] and [[Magic]], i.e. Melee and Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "9f6ca071bf"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 14: |max hit = Varies. The actual max-hit formula is not compared here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b582d0ca3a"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 15: |weakness = [[Stab]], [[Magic]] and [[Ranged]], i.e. Stab, Magic and Ranged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "627e55a7ee"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 17: |examine = A magical and powerful demon."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "210851684d"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), infobox line 8: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e2eeb5a7d7"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22 (before build 2011-05-23). Wikitext line 9: '|members = No' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6e12523d6c"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22 (before build 2011-05-23). Wikitext line 16: '|always drops = Nothing' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7ff5555693"
-result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter revid 536553 (2011-05-22, before build 2011-05-23; date from spec source entry, dump has no revid header) line 6: |level = (84, 117, 162, 205, 243, 283, 321, 359, 397, 433, 472, 508). Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_furn_demon_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -206,10 +110,107 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7ff5555693"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22 (before build 2011-05-23). Line 6: |level = (84, 117, 162, 205, 243, 283, 321, 359, 397, 433, 472, 508). All 12 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f8a5f20ce7"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 7: |LP = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b39eb3ea3c"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "5faede58cf"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 11: |poisonous = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e42ab3f434"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 12: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "eb5da0fa79"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 13: |attack style = [[Melee]] and [[Magic]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9f6ca071bf"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 14: |max hit = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b582d0ca3a"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 15: |weakness = [[Stab]], [[Magic]] and [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "627e55a7ee"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 17: |examine = A magical and powerful demon.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "210851684d"
+result = "ok"
+detail = "wiki Har'Lakk the Riftsplitter, revid 536553, 2011-05-22. Line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e2eeb5a7d7"
+result = "ok"
+detail = "Wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), line 9: '|members = No'. Numbers in claim: none. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6e12523d6c"
+result = "ok"
+detail = "Wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), line 16: '|always drops = Nothing'. Numbers in claim: none. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "619b2277ad"
 result = "ok"
-detail = "wiki Har'Lakk the Riftsplitter revid 536553 (2011-05-22), Drops section, DropsLine rows at lines 62-73 in page order: Novite rapier x1 Random; Bathus rapier x1 Random; Marmaros rapier x1 Random; Kratonite rapier x1 Random; Fractite rapier x1 Random; Zephyrium rapier x1 Random; Argonite rapier x1 Random; Katagon rapier x1 Random; Gorgonite rapier x1 Random; Promethium rapier x1 Random; Primal rapier x1 Random; Dungeoneering journals Various parts Common. Matches the claim row for row. The claim's '[no drop script]' gap note is an implementation note, not checked here."
+detail = "Wiki Har'Lakk the Riftsplitter, revid 536553 (2011-05-22), Drops table lines 62-73, in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal rapier each Quantity=1, Rarity=Random; Dungeoneering journals Quantity=Various parts, Rarity=Common. Numbers in claim: x1 on all 11 rapier rows (quantity 1), all matched. Source date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

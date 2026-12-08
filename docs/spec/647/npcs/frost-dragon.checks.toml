@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "fc4f103d61"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 8: '|LP = 1600'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f95f2924ff"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9876a9894d"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f246cdd2cb"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 13: '|immune to poison = yes'. Checks the wiki claim only; the cache and poison-script gap noted in the spec is not verified here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ed153c66bc"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 14: '|attack style = [[Magic]], [[melee]], [[dragonfire]]' (links stripped gives 'Magic, melee, dragonfire')."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "717eb855b4"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext lines 16-17: '|max hit = +780 (fire)' then '294 (Magic)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "67288b2b35"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 18: '|weakness = [[Stab]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "d6a383b83c"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 15: '|attack speed = 2 <!--(1.13)-->'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5e7b6fa01e"
-result = "ok"
-detail = "wiki Frost dragon revid 533453, 2011-05-22, raw wikitext line 20: '|examine = A dragon covered ice.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8ca15ad4c3"
-result = "ok"
-detail = "wiki Frost dragon, revid 533453, 2011-05-22: line 9 '|slaylvl = No' in Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c50048793a"
-result = "ok"
-detail = "wiki Frost dragon, revid 533453, 2011-05-22: line 10 '|members = Yes' in Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "efbabbab1b"
-result = "ok"
-detail = "wiki Frost dragon, revid 533453, 2011-05-22: line 19 '|always drops = [[Frost dragon bones]]' and line 48 '{{DropsLine|Name=Frost dragon bones|Quantity=1|Rarity=Always}}'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "117fff09b7"
-result = "ok"
-detail = "Wiki Frost dragon revid 533453 (2011-05-22, before build date 2011-05-23), Infobox Monster line 7: '|level = 166'. Infobox is for name = Frost dragon (line 3)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "frost_dragon_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -191,10 +87,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "117fff09b7"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 7 '|level = 166'. Numbers: 166 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fc4f103d61"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 8 '|LP = 1600'. Numbers: 1600 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f95f2924ff"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 11 '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9876a9894d"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 12 '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f246cdd2cb"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 13 '|immune to poison = yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ed153c66bc"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 14 '|attack style = [[Magic]], [[melee]], [[dragonfire]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "717eb855b4"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: lines 16-17 '|max hit = +780 (fire)' / '294 (Magic)'. Numbers: 780 and 294 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "67288b2b35"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 18 '|weakness = [[Stab]]'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "d6a383b83c"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 15 '|attack speed = 2 <!--(1.13)-->'. Numbers: 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5e7b6fa01e"
+result = "ok"
+detail = "wiki Frost dragon revid 533453, 2011-05-22: line 20 '|examine = A dragon covered ice.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8ca15ad4c3"
+result = "ok"
+detail = "Wiki Frost dragon, revid 533453, 2011-05-22 (before build 2011-05-23). Raw wikitext line 9: '|slaylvl = No'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c50048793a"
+result = "ok"
+detail = "Wiki Frost dragon, revid 533453, 2011-05-22 (before build 2011-05-23). Raw wikitext line 10: '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "efbabbab1b"
+result = "ok"
+detail = "Wiki Frost dragon, revid 533453, 2011-05-22 (before build 2011-05-23). Raw wikitext line 19: '|always drops = [[Frost dragon bones]]'; line 48: DropsLine Name=Frost dragon bones Quantity=1 Rarity=Always. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "33bc121fb6"
 result = "ok"
-detail = "wiki Frost dragon revid 533453, dated 2011-05-22 (before the 2011-05-23 build). Full text wiki-533453.txt matches all 46 rows, in page order, under the same section headings: 100% drops (line 48, Frost dragon bones, Quantity 1, Always); Weapons and armour (lines 57-63: Rune arrow 12 Common, Adamant kiteshield 1 Uncommon, Adamant platebody 1 Uncommon, Rune longsword 1 Uncommon, Rune javelin 5 Rare, Rune spear 1 Very rare, Dragon spear 1 Very rare); Runes/Talismans (lines 69-76: Death rune 10, 15 Common, Water talisman 2 (noted) Common, Air talisman 2 (noted) Common, Nature talisman 1 Uncommon, Pure essence 50 (noted) Uncommon, Law rune 10 Uncommon, Blood rune 10 Uncommon, Water rune 14 Rare); Gems/Ores/Bars (lines 81-86: Uncut sapphire 1 Uncommon, Uncut emerald 1 Uncommon, Uncut ruby 1 Uncommon, Adamant bar 3 (noted) Uncommon, Uncut diamond 1 Rare, Silver ore 100 (noted) Very rare); Herbs (lines 91-101: 11 grimy herbs, each 1 (noted) Common); Other drops (lines 107-119: Coins 200-600, 1337 Common; Shark 1, 2(Unnoted) Common; Water orb 2 (noted) Common; Limpwurt root 1 (noted) Uncommon; Mahogany logs 3 (noted) Uncommon; Tooth half of a key 1 Rare; Loop half of a key 1 Rare; Clue scroll (hard) 1 Rare; Court Summons 1 Rare; Starved ancient effigy 1 Rare; Rare drop table Varies Rare; Shield left half 1 Very rare; Draconic visage 1 Very rare). Numbers checked: 1, 2, 3, 5, 10, 12, 14, 15, 50, 100, 200-600, 1337 all match the source. Charms are a template and not part of this claim."
+detail = "Wiki Frost dragon, revid 533453, 2011-05-22 (before build 2011-05-23). Every row in the claim matches a DropsLine in the raw wikitext, same section and same order: 100% drops (line 48), Weapons and armour (lines 57-63), Runes/Talismans (lines 69-76, Death rune 10, 15 Common), Gems/Ores/Bars (lines 81-86), Herbs (lines 91-101, 11 grimy herbs, each 1 noted Common), Other drops (lines 107-119, 13 rows). Checked every quantity and rarity: 1, 12, 5, 2, 2, 50, 10, 14, 3, 100, 200-600, 1337, 2, 2, 3, 1, 1, 1, 1, 1, 1, Varies, and the 'Shark 1, 2(Unnoted)' entry. Charms are the template {{Charm:Frost_dragon}} at line 52, which the claim leaves out. Numbers in claim: all match the source; no number differs."
 checked = "2026-12-07"
 by = "haiku-5.5"

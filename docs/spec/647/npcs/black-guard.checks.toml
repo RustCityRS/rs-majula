@@ -23,118 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "42ef536bc2"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 9 |LP = 300/400."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a8ba809f3c"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 13 |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2084f8cb3f"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 14 |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8228f9c8bf"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 15 |immune to poison = No. Shown lines only matched the infobox opener; checked in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9e41afbc5c"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 16 |attack style = Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "3e541e237f"
-result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18) line 18 |max hit = 30 (approx)/84. The wiki claim matches; the computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "290c09008d"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18 (before build 2011-05-23), line 19: |weakness = Magic. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "8f642e49f0"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, line 17: |attack speed = varies. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "02a50d9c1f"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, line 21: |examine = A member of the Black Guard, a special division of the dwarven army. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "74589bdcc1"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, line 10: |slaylvl = None. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f5de18ffff"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, line 12: |members = No. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3d52c6186e"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, line 20: |always drops = [[Bones]]. Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "28947a0bdb"
-result = "ok"
-detail = "wiki Black Guard revid 521705, 2011-05-18, lines 28-33: Chaos Dwarf Battlefield (level 48); Coal Trucks (level 10); Ice Mountain (level 10) labelled as 'guard'; Keldagrim (level 48); Dwarven Mine north entrance (level 25); multicannon not allowed in these areas except Chaos Dwarf Battlefield. All six entries match in order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "976f493c48"
-result = "ok"
-detail = "Wiki Black Guard revid 521705 (source record date 2011-05-18, before build 2011-05-23), infobox line 8: '|level = 25/48'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dwarf_city_black_guard1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -223,10 +111,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "976f493c48"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 8: |level = 25/48. Numbers in claim: 25, 48; both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "42ef536bc2"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 9: |LP = 300/400. Numbers in claim: 300, 400; both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a8ba809f3c"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 13: |aggressive = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2084f8cb3f"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 14: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8228f9c8bf"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 15: |immune to poison = No. The shown lines did not include it; found in the full text. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9e41afbc5c"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 16: |attack style = Melee. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3e541e237f"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 18: |max hit = 30 (approx)/84. Numbers in claim: 30, 84; both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "290c09008d"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 19: |weakness = Magic. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8f642e49f0"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 17: |attack speed = varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "02a50d9c1f"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), full text line 21: |examine = A member of the Black Guard, a special division of the dwarven army. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "74589bdcc1"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), infobox line 10: '|slaylvl = None'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f5de18ffff"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), infobox line 12: '|members = No'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3d52c6186e"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), infobox line 20: 'always drops = [[Bones]]'. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "28947a0bdb"
+result = "ok"
+detail = "wiki Black Guard revid 521705 (2011-05-18), Locations section: line 28 Chaos Dwarf Battlefield (level 48); line 29 Coal Trucks (level 10); line 30 Ice Mountain (level 10) (labelled as 'guard'); line 31 Keldagrim (level 48); line 32 Dwarven Mine north entrance (level 25); line 33 multicannon note. Numbers in claim 48, 10, 10, 48, 25 all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-fai_black_guard_01"
 claim_hash = "c423f9d25e"
 result = "ok"
-detail = "wiki Black Guard revid 521705 (2011-05-18), raw wikitext: Bones x1 Always under ===100% drops=== (line 38); Chaos rune x2 and Nature rune x2 Uncommon under ===Runes=== (lines 43-44); Bronze med helm x1 Common, Bronze battleaxe x1 Uncommon, Bronze bolts x6 Uncommon, Bronze warhammer x1 Uncommon, Bronze pickaxe x1 Uncommon, Iron battleaxe x1 Uncommon, Black warhammer x1 Uncommon under ===Weapons/Armour=== (lines 53-59); Uncut sapphire, emerald, ruby x1 Uncommon and Uncut diamond x1 Rare under top-level ==Gems== (lines 63-66); Coins x4-42 Common, Copper ore, Bronze bar, Iron bar, Hammer, Coal x1 Uncommon, Loop half of a key x1 Rare (m), Clue scroll (level 2) x1 Rare (m), Keg of beer x1 Uncommon (m) under ===Other=== (lines 71-79). Row order matches the claim. Numbers checked: quantities 1, 2, 2, 1, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 4-42, 1, 1, 1, 1, 1, 1, 1, 1 and 'level 2' in the clue scroll name are all in the source; none differ. Line 57 has a stray brace (}}}) that does not change the row. Revid date 2011-05-18 is before build date 2011-05-23."
+detail = "wiki Black Guard revid 521705 (2011-05-18), Drops section, all 23 claimed rows found with matching quantity and rarity: line 38 Bones x1 Always (100% drops); lines 43-44 Chaos rune x2 and Nature rune x2 Uncommon (Runes); lines 53-59 Bronze med helm x1 Common, Bronze battleaxe x1 Uncommon, Bronze bolts x6 Uncommon, Bronze warhammer x1 Uncommon, Bronze pickaxe x1 Uncommon, Iron battleaxe x1 Uncommon, Black warhammer x1 Uncommon (Weapons/Armour); lines 63-66 Uncut sapphire, emerald, ruby x1 Uncommon and Uncut diamond x1 Rare (==Gems==); lines 71-79 Coins x4-42 Common, Copper ore, Bronze bar, Iron bar, Hammer, Coal x1 Uncommon, Loop half of a key x1 Rare (m), Clue scroll (level 2) x1 Rare (m), Keg of beer x1 Uncommon (m) (Other). Numbers in claim (1, 2, 2, 1, 6, 4-42, level 2, and the rest of the x1 quantities) all match. Our-table IMPL GAP note is not a wiki fact and was not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d49447c848"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 7: |LP = 900"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "48c7841e05"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 13: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "cdc4119c9b"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d9c6af6438"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 15: |immune to poison = Yes; line 24 prose: 'they cannot be poisoned'. The npc cache/poison-script gap is an implementation issue, not a source result."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3e16064ee3"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 16: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e35e36c52e"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 17: |max hit = 134. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7d3cd54eaa"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 19: |weakness = Stab; line 24 prose: 'Stab attacks are most effective'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "722a8dfda9"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 21: |examine = He's watching the arena."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "23d0a90ae3"
-result = "ok"
-detail = "wiki Troll spectator, revid 559180, 2011-05-06, line 9: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "7d3c87e1e5"
-result = "ok"
-detail = "wiki Troll spectator revid 559180 (2011-05-06, before build 2011-05-23) line 12: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b7444cd575"
-result = "ok"
-detail = "wiki Troll spectator revid 559180 (2011-05-06) line 18: '|always drops = [[Big bones]]'; line 29: '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7b57ab9e15"
-result = "ok"
-detail = "wiki-troll-spectator (revid 559180, 2011-05-06) line 6: '|level = 71' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "troll_spectator1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -152,10 +54,107 @@ detail = "cache all.npc:37927 [troll_spectator7] has op2=Attack. Wiki Game contr
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7b57ab9e15"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 6 '|level = 71'. Claim number 71 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d49447c848"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 7 '|LP = 900'. Claim number 900 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "48c7841e05"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 13 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "cdc4119c9b"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 14 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d9c6af6438"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 15 '|immune to poison = Yes'; line 24 says 'they cannot be poisoned, unlike most other trolls'. The engine gap in the check note (npc cache has no poison-immunity param) is an implementation issue and does not change what the wiki source says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3e16064ee3"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 16 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e35e36c52e"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 17 '|max hit = 134'. Claim number 134 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7d3cd54eaa"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 19 '|weakness = Stab'; line 24 says 'Stab attacks are most effective against these opponents'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "722a8dfda9"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 21 '|examine = He's watching the arena.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "23d0a90ae3"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180, 2011-05-06: line 9 '|slaylvl = 1'. Claim number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7d3c87e1e5"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180 (2011-05-06, before build date 2011-05-23), line 12: '|members = Yes'. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b7444cd575"
+result = "ok"
+detail = "wiki Troll spectator, revid 559180 (2011-05-06, before build date 2011-05-23), line 18: '|always drops = [[Big bones]]'. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "affdc2f4c3"
 result = "ok"
-detail = "wiki Troll spectator revid 559180, 2011-05-06 (before build). 100% drop: Big bones x1 Always (line 29). Other drops (lines 34-47): Coins 8/35/50/100/250 Common; Nature rune 7 Common; Earth rune 25/45/60 Common; Law rune 2 Unknown; Coal 3 (noted) Unknown; Raw mackerel 3 (noted) Unknown; Nature talisman 1 Unknown; Chaos talisman 1 Unknown; Troll bone 1 Unknown with ref 'Only during Rag and Bone Man quest'; Long bone, Curved bone 1 Unknown; Tooth half of a key, Loop half of a key 1 Rare; Shield left half 1 Very rare. Herbs (lines 53-63, 11 rows), Seeds (lines 68-92, 25 rows incl. Torstol seed Rare), Weapons and armour (lines 97-106, 10 rows), Gems (lines 111-114, 4 rows). Every row's name, quantity and rarity matches the claim."
+detail = "wiki Troll spectator, revid 559180 (2011-05-06, before build date 2011-05-23), full text opened. Every row in the claim matches a DropsLine in order: 100% drop Big bones x1 Always (line 29); Other drops lines 34-47 (Coins 8,35,50,100,250 Common; Nature rune 7 Common; Earth rune 25,45,60 Common; Law rune 2 Unknown; Coal 3 (noted) Unknown; Raw mackerel 3 (noted) Unknown; Nature talisman, Chaos talisman, Long bone, Curved bone x1 Unknown; Troll bone x1 Unknown with Raritynotes 'Only during Rag and Bone Man quest' (line 42); Tooth half of a key and Loop half of a key x1 Rare; Shield left half x1 Very rare); Herbs lines 53-63 (Grimy guam x1 Common; the other ten Grimy herbs x1 Unknown); Seeds lines 68-92 (24 seeds x1 Unknown, Torstol seed x1 Rare); Weapons and armour lines 97-106 (Black warhammer x1 Common; Adamant warhammer x1 Uncommon; Rune javelin x5 Unknown; Rune spear x1 Rare; Dragon spear x1 Very rare; the other five x1 Unknown); Gems lines 111-114 (four uncut gems x1 Unknown). No source row is missing from the claim. Claim numbers 1, 8, 35, 50, 100, 250, 7, 25, 45, 60, 2, 3, 5 all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "67a15d9cc1"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 9: |LP = 20, 220"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0f6ad8aff5"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 14: |aggressive = No (except on Ape Atoll)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "849473ac67"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 15: |poisonous = No (except on Ape Atoll)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2ad2875105"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 16: |immune to poison = No (not among the lines first shown; found on full-text read)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e7fde3e1f2"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 17: |attack style = Melee (not among the lines first shown; found on full-text read)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "83ef3766b3"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 18: |max hit = 15 ''(level 1)''; 62 ''(level 24)'' (italics markup only; values match)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "354326ddc0"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 19: |weakness = Everything"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "26dd52d388"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext lines 21-23: |examine = *Incey wincey. (level 1) / *Incey wincey... with a nasty bite. (level 24) / *It's an extremely small brown spider, probably very poisonous. (Ape Atoll)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "5eae975981"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), wikitext line 10: |slaylvl = None"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8074094d71"
-result = "ok"
-detail = "wiki Spider, revid 554662, 2011-05-18 (before 2011-05-23 build): infobox line 13 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "044bfe5dd0"
-result = "ok"
-detail = "wiki Spider, revid 554662, 2011-05-18: infobox line 20 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "5011fc2b82"
-result = "ok"
-detail = "wiki Spider, revid 554662, 2011-05-18, Locations section lines 32-39 match the claim as shown: Melzar's Maze every floor; Al Kharid Desert (witch's house); Lumbridge castle basement and broken house behind castle; Stronghold of Security (3rd floor, level 24 and level 50 giant spiders); Ape Atoll temple (level 1 type, aggressive, poisonous, poison hits 38 LP initially); Ogre Enclave (visible on minimap); The Wilderness; East of Yannile (2 spiders near jungle spiders level 44). The claim text was truncated in the request, so only the visible part was compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "beb4ea8587"
-result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18), line 8 of raw wikitext: |level = 1,24 (Infobox Monster). Revid date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "spider-void"
-claim_hash = "c3392f7f25"
-result = "ok"
-detail = "void data/entity/npc/monster/reptile/spider/spider.npcs.toml, line 8 inside [spider] section (lines 1-8): drop_table = spider. Void is not a 2011 source; judged only on whether the code says the claim, which it does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "spider-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -143,10 +31,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "beb4ea8587"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18, before build 2011-05-23), line 8: |level = 1,24. Numbers 1, 24 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "67a15d9cc1"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 9: |LP = 20, 220. Numbers 20, 220 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0f6ad8aff5"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 14: |aggressive = No (except on Ape Atoll)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "849473ac67"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 15: |poisonous = No (except on Ape Atoll)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2ad2875105"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 16 of full text: |immune to poison = No. Not in the shown lines (3, 76, 81) but found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e7fde3e1f2"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 17: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "83ef3766b3"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 18: |max hit = 15 (level 1); 62 (level 24). Numbers 15, 1, 62, 24 all found. Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "354326ddc0"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 19: |weakness = Everything."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "26dd52d388"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), lines 21-23: |examine = *Incey wincey. (level 1); *Incey wincey... with a nasty bite. (level 24); *It's an extremely small brown spider, probably very poisonous. (Ape Atoll). Numbers 1, 24 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5eae975981"
+result = "ok"
+detail = "wiki Spider revid 554662 (2011-05-18), line 10: |slaylvl = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8074094d71"
+result = "ok"
+detail = "wiki Spider revid 554662, 2011-05-18 (oldid=554662), full wikitext line 13: '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "044bfe5dd0"
+result = "ok"
+detail = "wiki Spider revid 554662, 2011-05-18, full wikitext line 20: '|always drops = Nothing'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "5011fc2b82"
+result = "ok"
+detail = "wiki Spider revid 554662, 2011-05-18, full wikitext lines 32-39 match each bullet: Melzar's Maze every floor incl. same room as Melzar and lesser demons (32); Al Kharid Desert (in witch's house) (33); Lumbridge castle basement and broken house behind castle (34); Stronghold of Security (3rd floor, level 24 and level 50 giant spiders) (35); Ape Atoll temple level 1 type, aggressive, poisonous, prayer poison, Cave slime comparison, poison hits 38 LP initially (36); Ogre Enclave under Ogre leaders and blue dragons, visible on minimap (37); Wilderness all over the ground (38); East of Yannile - there (line 39 continues 'are 2 spiders near jungle spiders level 44', the claim ends at 'there'). Numbers in claim: 3rd, 24, 50, 38 LP, all found in source; claim text is a prefix of line 39."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4a8d2350d7"
 result = "ok"
-detail = "wiki Spider revid 554662 (2011-05-18, before build date 2011-05-23). Lines 65-73 match the claim row for row, in page order: Coins 2-10 Common (65); Earth talisman 1 Common (66); Bread dough 1 Common (67); Mind rune 1 Common (68); Fire rune 4-8 Uncommon (69); Earth rune 4-6 Uncommon (70); Bronze bolts Unknown Uncommon (71); Cabbage 1 Uncommon (72); Longbow 1 Rare (73). Line 76 says spiders in the Lumbridge castle basement have no regular drops, which is a place note the claim allows. Numbers checked: 2, 10, 1, 1, 1, 4, 8, 4, 6, 1, 1 all appear in the source lines. The IMPL GAP note (no drop script for this npc) is not part of this claim."
+detail = "wiki Spider revid 554662, 2011-05-18, full wikitext lines 65-73 in page order: Coins 2-10 Common (65); Earth talisman 1 Common (66); Bread dough 1 Common (67); Mind rune 1 Common (68); Fire rune 4-8 Uncommon (69); Earth rune 4-6 Uncommon (70); Bronze bolts Unknown Uncommon (71); Cabbage 1 Uncommon (72); Longbow 1 Rare (73). Charms line 78 is '{{Charm:Spider}}', not expanded. Numbers in claim: 2, 10, 1, 4, 8, 6 all match their rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spider-void"
+claim_hash = "c3392f7f25"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/reptile/spider/spider.npcs.toml line 8 in [spider] (id = 61): drop_table = 'spider'. Void source, not dated; judged on code content only."
 checked = "2026-12-07"
 by = "haiku-5.5"

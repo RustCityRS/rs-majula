@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4bbce6f19b"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 7: |LP = 1120. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "630871709d"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 12: |aggressive = Yes. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c61b67e975"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 13: |poisonous = No. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "1c24a8fef0"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 14: |immune to poison = No. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "20bcad54d6"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 15: |attack style = Melee. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2ff1271a34"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 17: |max hit = 140 (approx)/150 (approx). Line 32 also gives Level 145 up to 140 and Level 149 up to 165 per hit. Not source-late. Max hit formula output not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "cd23d42e3b"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 18: |weakness = Crush attacks. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "4916f3f3cf"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 16: |attack speed = 6. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "65c7567220"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 20: |examine = Gorak by name, Gorak by nature. / Comes with a vicious kick. Not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "311b33478b"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "382c1d68aa"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4cf0b1ee6a"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), line 19: |always drops = [[Big bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "303e149e0a"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18): line 43 '* Code DIR in Fairy rings network. - Protection Prayers and Deflect Curses DO NOT work here, However all other Prayers and curses DO.'; line 44 '* God Wars Dungeon' (also line 23: Goraks can also be found in the God Wars Dungeon)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b15a0cdc12"
-result = "ok"
-detail = "wiki Gorak revid 534911 (2011-05-18), infobox line 6: '|level = 145/149'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "fairytale2_gorak-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -168,10 +54,123 @@ detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b15a0cdc12"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18 (before build 2011-05-23). Infobox line 6: '|level = 145/149'. Numbers 145 and 149 both match; prose line 32 also names Level 145 and Level 149."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4bbce6f19b"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 7: '|LP = 1120'. Number 1120 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "630871709d"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 12: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c61b67e975"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 13: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1c24a8fef0"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 14: '|immune to poison = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "20bcad54d6"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 15: '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2ff1271a34"
+result = "unresolved"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 17: '|max hit = 140 (approx)/150 (approx)' matches the claim exactly (numbers 140 and 150 both match). But the same page's prose, line 32, says Level 145 goraks hit up to 140 and Level 149 goraks hit up to 165, so the 150 in the infobox conflicts with the 165 in the prose. No other source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "cd23d42e3b"
+result = "unresolved"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 18: '|weakness = Crush attacks' matches the claim exactly. But the same page's prose, line 34, says 'Goraks have no reported weakness.' No other source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4916f3f3cf"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 16: '|attack speed = 6'. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "65c7567220"
+result = "ok"
+detail = "wiki Gorak revid 534911, 2011-05-18. Infobox line 20: '|examine = Gorak by name, Gorak by nature. / Comes with a vicious kick.' Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "311b33478b"
+result = "ok"
+detail = "wiki Gorak revid 534911 (2011-05-18), line 8: '|slaylvl = 1'. Claim number 1 matches. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "382c1d68aa"
+result = "ok"
+detail = "wiki Gorak revid 534911 (2011-05-18), line 11: '|members = Yes'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4cf0b1ee6a"
+result = "ok"
+detail = "wiki Gorak revid 534911 (2011-05-18), line 19: '|always drops = [[Big bones]]'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "303e149e0a"
+result = "ok"
+detail = "wiki Gorak revid 534911 (2011-05-18), Locations section lines 43-44: '* Code DIR in Fairy rings network. - Protection Prayers and Deflect Curses DO NOT work here, However all other Prayers and curses DO.' and '* God Wars Dungeon'. Both bullets match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "250be5d43a"
 result = "ok"
-detail = "Wiki Gorak revid 534911 (2011-05-18), Drops section lines 49-111. All 47 rows match the claim in order, with the same quantities, rarities and notes. Checked rows include Shield left half (Very rare, line 62), Rune med helm (no rarity, line 61), Long, sharp claws (Common, with the Fur 'n' Seek wishlist note, line 106), Coins x27, 97, 104, 132, 286 (Common, line 102) and Rare drop table x Varies (Rare, line 111)."
+detail = "wiki Gorak revid 534911 (2011-05-18), Drops section lines 49-111. All 40 rows match in name, order, quantity and rarity: Bones (lines 49-51: Big bones Common; Curved bone and Long bone no rarity); Armour (57-62: Adamant kiteshield, Steel plateskirt, Steel platelegs Uncommon; Rune med helm no rarity; Rune chainbody Rare; Shield left half Very rare); Weapons (67-75: Iron 2h sword Uncommon; Iron halberd Common; Steel and Mithril thrownaxe no rarity; Mithril arrow (p++) qty 4; Rune javelin qty 5; Bronze dagger (p+) no rarity; Rune spear Rare; Dragon spear Very rare); Gems (81-84: sapphire and emerald Uncommon; ruby and diamond Common); Herbs (89-96: guam, marrentill, tarromin Common; ranarr, avantoe, kwuarm, cadantine, lantadyme Uncommon); Other (102-111: Coins qty 27, 97, 104, 132, 286 Common; Gorak claws Common; both key halves Uncommon; Long, sharp claws Common with Fur 'n' Seek wishlist note at line 106; Nature talisman Common; Ring of life Rare; Clue scroll (hard) Rare; Court summons Rare; Rare drop table qty Varies, Rare). Every number in the claim (quantities 1, 4, 5, 27, 97, 104, 132, 286) appears in the source. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

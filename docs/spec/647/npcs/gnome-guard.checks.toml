@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "31f7790d44"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 7 '|LP = 310'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "4dd17140b9"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 12 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ab4dcbc553"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 13 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d27f3c14d1"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 14 '|immune to poison = No'. The shown lines did not include line 14; found by opening the full source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "49c90d2e73"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 15 '|attack style = Slash'. The shown lines did not include line 15; found by opening the full source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "741a05af74"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 16 '|max hit = 30 (approx)'. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "66bb6d9989"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 17 '|weakness = Stab'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d264aefdae"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 19 '|examine = A tree gnome guard.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2f94e2fbb2"
-result = "ok"
-detail = "wiki Gnome guard, revid 534490, 2011-05-18: line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d09a5d7a2a"
-result = "ok"
-detail = "wiki Gnome guard revid 534490 (2011-05-18, before build 2011-05-23), line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e457898594"
-result = "ok"
-detail = "wiki Gnome guard revid 534490 (2011-05-18, before build 2011-05-23), line 18: |always drops = [[Bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b0fc955847"
-result = "ok"
-detail = "Wiki Gnome guard revid 534490 (2011-05-18, before build 2011-05-23) line 6: '|level = 23' in Infobox Monster. Matches the claimed 2011 wiki level of 23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnomekingsguard-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -110,10 +14,107 @@ detail = "Game controls revid 533770 (2011-04-29, before build 2011-05-23), line
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b0fc955847"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 6: '|level = 23'. Claim number 23 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "31f7790d44"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 7: '|LP = 310'. Claim number 310 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4dd17140b9"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 12: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ab4dcbc553"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d27f3c14d1"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 14: '|immune to poison = No'. Found in full text, not in the lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "49c90d2e73"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 15: '|attack style = Slash'. Found in full text, not in the lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "741a05af74"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 16: '|max hit = 30 (approx)'. Claim number 30 matches. Formula comparison against the npc stat is not done here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "66bb6d9989"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 17: '|weakness = Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d264aefdae"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 19: '|examine = A tree gnome guard.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2f94e2fbb2"
+result = "ok"
+detail = "wiki Gnome guard revid 534490 (2011-05-18), line 8: '|slaylvl = 1'. Claim number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d09a5d7a2a"
+result = "ok"
+detail = "wiki Gnome guard, revid 534490, 2011-05-18 (https://wiki.runescape.tylertelis.com/index.php?oldid=534490), raw wikitext line 11: '|members = Yes'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e457898594"
+result = "ok"
+detail = "wiki Gnome guard, revid 534490, 2011-05-18, raw wikitext line 18: '|always drops = [[Bones]]'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a1017ee5e4"
 result = "ok"
-detail = "Gnome guard revid 534490 (2011-05-18, before build 2011-05-23). '100% drop' table line 26: Bones x1 Always. 'Other' table lines 31-41, in page order: Coins (Quantity blank) Common; Gnome spice x1 Common; Lemon, Equa leaves, Lime, Batta tin, Cocktail glass, Crunchy tray, Gianne's cook book, Cocktail shaker, Clue scroll (medium) each x1 Rare. All 12 rows match the claim. Line 18 infobox: always drops = Bones."
+detail = "wiki Gnome guard, revid 534490, 2011-05-18. Under '100% drop' (line 24), line 26: Bones, Quantity=1, Rarity=Always. Under 'Other' (line 29), lines 31-41 in order: Coins (Quantity blank, Common); Gnome spice x1 Common; Lemon x1 Rare; Equa leaves x1 Rare; Lime x1 Rare; Batta tin x1 Rare; Cocktail glass x1 Rare; Crunchy tray x1 Rare; Gianne's cook book x1 Rare; Cocktail shaker x1 Rare; Clue scroll (medium) x1 Rare. Every row and quantity in the claim matches. Numbers in claim (1 for each quantity) all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -15,102 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c8db1e9d18"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 7: |LP = 500."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "fcaac0b793"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 13: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "014c401aee"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 14: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "3b2c52fe8e"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 15: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "187f4f87ac"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 17: |attack style = Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e34af14cf8"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 16: |max hit = 60 (approx). The formula output in the generator note was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "8d14a6fbc7"
-result = "ok"
-detail = "wiki-guardian-of-armadyl revid 535901 (2011-05-18, before build 2011-05-23) line 18: |weakness = Crush Attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6d2e36284b"
-result = "ok"
-detail = "wiki Guardian of Armadyl, revid 535901 (2011-05-18), infobox line 20: |examine = A guard who has devoted their life to Armadyl."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9b8b4b60dd"
-result = "ok"
-detail = "wiki Guardian of Armadyl, revid 535901 (2011-05-18), infobox line 9: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5c29b2c14b"
-result = "ok"
-detail = "wiki Guardian of Armadyl, revid 535901 (2011-05-18), infobox line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b4657a37ec"
-result = "ok"
-detail = "wiki Guardian of Armadyl, revid 535901 (2011-05-18), infobox line 19: |always drops = [[Bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "215368d63a"
-result = "ok"
-detail = "Wiki Guardian of Armadyl revid 535901, dated 2011-05-18 (before build 2011-05-23), full text line 6: '|level = 45' inside {{Infobox Monster}} (name = Guardian of Armadyl). The dump file itself carries no timestamp; the date is taken from the source header."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ikov_guardianmale-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -142,10 +46,107 @@ detail = 'cache content/647/scripts/_unpack/all.npc:195618 [luc2_armadyl_guardia
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "215368d63a"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 6: |level = 45. Numbers: 45 in claim, 45 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c8db1e9d18"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 7: |LP = 500. Numbers: 500 in claim, 500 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "fcaac0b793"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 13: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "014c401aee"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3b2c52fe8e"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 15: |immune to poison = No. (The lines shown in the listing, including line 35, are prose; the field itself is on line 15 of the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "187f4f87ac"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 17: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e34af14cf8"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 16: |max hit = 60 (approx). Numbers: 60 in claim, 60 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8d14a6fbc7"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 18: |weakness = Crush Attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6d2e36284b"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 20: |examine = A guard who has devoted their life to Armadyl."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9b8b4b60dd"
+result = "ok"
+detail = "wiki revid 535901 (2011-05-18), infobox line 9: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5c29b2c14b"
+result = "ok"
+detail = "wiki Guardian of Armadyl, revid 535901, 2011-05-18 (before build 2011-05-23). Line 11: |members = Yes. Claim number check: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b4657a37ec"
+result = "ok"
+detail = "wiki Guardian of Armadyl, revid 535901, 2011-05-18 (before build 2011-05-23). Line 19: |always drops = [[Bones]]. Claim number check: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4032d5b56d"
 result = "ok"
-detail = 'wiki-guardian-of-armadyl (revid 535901, 2011-05-18, before build date 2011-05-23) Drops section, raw wikitext lines 45-46 in order: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} and {{DropsLine|Name=Armadyl pendant|Quantity=1|Rarity=Common|gemw=no|...}}. Line 19 infobox also has always drops = Bones. The IMPL GAP note (no drop script, only default death_drop) is a code finding and is not part of this check.'
+detail = "wiki Guardian of Armadyl, revid 535901, 2011-05-18 (before build 2011-05-23). Lines 45-46 of the Drops section: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} and {{DropsLine|Name=Armadyl pendant|Quantity=1|Rarity=Common|...}}, in that order. Claim numbers: Bones x1 and Armadyl pendant x1 both match Quantity=1."
 checked = "2026-12-07"
 by = "haiku-5.5"

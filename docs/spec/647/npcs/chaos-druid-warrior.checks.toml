@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "32f92027d8"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 7: |LP = 400"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "5d850db99a"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 11: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "b05edeb445"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "bedc6474cf"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 16: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "804c69a813"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "eb81840b3e"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 15: |max hit = 50 (approx). Text match only; the formula comparison against [proc,npc_melee_maxhit] was not made here, per the check note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b4b23b18fe"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 14: |weakness = Magic"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2f3a0d19f5"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 19: |examine = A crazy evil druid."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3dd652301f"
-result = "ok"
-detail = "wiki Chaos druid warrior revid 525121 (2011-05-18), full text line 9: |slaylvl = Not assigned"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a9f70de6db"
-result = "ok"
-detail = "wiki Chaos druid warrior, revid 525121, 2011-05-18, infobox line 10: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1f534e2174"
-result = "ok"
-detail = "wiki Chaos druid warrior, revid 525121, 2011-05-18, infobox line 17: |always drops = [[Bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "6063307f4e"
-result = "ok"
-detail = "wiki Chaos druid warrior, revid 525121, 2011-05-18, Locations section line 25: *[[Yanille Dungeon]] (the only entry)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "eeb1cea5bf"
-result = "ok"
-detail = "Wiki Chaos druid warrior revid 525121 (2011-05-18, before build date 2011-05-23), raw line 6: '|level = 37'. Line 2 gives the name as 'Chaos druid warrior'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "chaos_druid_warrior-void"
-claim_hash = "b071801cd2"
-result = "ok"
-detail = "Void (not a 2011 source; judged on code only) ~/src/void/data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml line 8, under [chaos_druid_warrior]: 'max_hit_melee = 50'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chaos_druid_warrior-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -118,10 +6,123 @@ detail = "Cache content/647/scripts/_unpack/all.npc:7105 [chaos_druid_warrior] h
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "eeb1cea5bf"
+result = "ok"
+detail = "revid 525121 (2011-05-18, before build 2011-05-23), line 6: |level = 37. Claim number 37 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "32f92027d8"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 7: |LP = 400. Claim number 400 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5d850db99a"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 11: |aggressive = No. Matches claim 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "b05edeb445"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 12: |poisonous = No. Matches claim 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bedc6474cf"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 16: |immune to poison = No. Matches claim 'No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "804c69a813"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 13: |attack style = Melee. Matches claim 'Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "eb81840b3e"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 15: |max hit = 50 (approx). Claim number 50 matches. Max hit formula output not compared here, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b4b23b18fe"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 14: |weakness = Magic. Matches claim 'Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2f3a0d19f5"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 19: |examine = A crazy evil druid. Matches claim text exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3dd652301f"
+result = "ok"
+detail = "revid 525121 (2011-05-18), line 9: |slaylvl = Not assigned. Matches claim 'Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a9f70de6db"
+result = "ok"
+detail = "wiki Chaos druid warrior revid 525121, 2011-05-18 (before build 2011-05-23). Line 10: |members = Yes. Claim numbers: none besides the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1f534e2174"
+result = "ok"
+detail = "wiki Chaos druid warrior revid 525121, 2011-05-18 (before build 2011-05-23). Line 17: |always drops = [[Bones]]. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "6063307f4e"
+result = "ok"
+detail = "wiki Chaos druid warrior revid 525121, 2011-05-18 (before build 2011-05-23). Line 21: 'Chaos druid warriors can be found in Yanille Dungeon.' Line 25 under ==Locations==: *[[Yanille Dungeon]]. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-chaos_druid_warrior"
 claim_hash = "e9e1621800"
 result = "ok"
-detail = "Wiki Chaos druid warrior revid 525121 (2011-05-18), full raw wikitext compared row by row. The Herbs, Runes, Weapons, Gems and Other tables match the claim in page order with the same quantities and rarities: Herbs (lines 30-40) guam, marrentill, tarromin, harralander 1-2 Common; ranarr, irit, avantoe, kwuarm 1-2 Uncommon; cadantine, lantadyme, dwarf weed 1-2 Rare. Runes (lines 45-49) Air 12, 36 Common; Earth 9 Common; Fire 12 Common; Nature 3 Uncommon; Law 2 Uncommon. Weapons (lines 54-55) Black dagger 1 Uncommon; Black 2h sword 1 Uncommon. Gems (lines 60-63) uncut sapphire, emerald, ruby, diamond 1 Uncommon. Other (lines 68-76) Coins 3, 13, 29 Common; Chaos talisman 1 Rare; Unicorn horn dust 1 Common; White berries 1 Uncommon; Snape grass 1 Uncommon; Limpwurt root 1-3 Uncommon; Vial of water 1 Common; Loop half of a key 1 Rare; Tooth half of a key 1 Rare. The page has no notes limiting these rows, so the claim's wording holds. The wiki dump file has no revid header; the revid comes from the spec's source entry."
+detail = "wiki Chaos druid warrior revid 525121, 2011-05-18 (before build 2011-05-23). All 31 rows match full text lines 30-76 in page order with the same quantity and rarity: Herbs (lines 30-40): 11 Grimy herbs, quantity 1-2, Common x4, Uncommon x4, Rare x3. Runes (lines 45-49): Air 12, 36 Common; Earth 9 Common; Fire 12 Common; Nature 3 Uncommon; Law 2 Uncommon. Weapons (lines 54-55): Black dagger 1 Uncommon; Black 2h sword 1 Uncommon. Gems (lines 60-63): four Uncut gems, 1 Uncommon. Other (lines 68-76): Coins 3, 13, 29 Common; Chaos talisman 1 Rare; Unicorn horn dust 1 Common; White berries 1 Uncommon; Snape grass 1 Uncommon; Limpwurt root 1-3 Uncommon; Vial of water 1 Common; Loop half of a key 1 Rare; Tooth half of a key 1 Rare. Numbers checked: 1, 2, 3, 4, 9, 12, 13, 29, 31 rows, 36 (all found in source). Note: the claim is only the table, so the 'notes elsewhere' caveat is not evaluated here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid_warrior-void"
+claim_hash = "b071801cd2"
+result = "ok"
+detail = "void ~/src/void/data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml, line 8, inside [chaos_druid_warrior] (id = 193): max_hit_melee = 50. Other max_hit_melee values in the file (line 24 = 70) belong to [salarin_the_twisted], not this NPC. Claim numbers: 50, found at line 8. Void is not a 2011 source, so no date check was applied."
 checked = "2026-12-07"
 by = "haiku-5.5"

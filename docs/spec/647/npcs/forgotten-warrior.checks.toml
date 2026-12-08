@@ -1,820 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "23a4b7d64a"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 7: |LP = Varies (Level 41: 360), identical to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2ac72716c0"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a64662b46f"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5614518203"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 12: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "cbf881acb6"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 13: |attack style = Melee. The lines shown in the source listing did not include it; the full text was opened to confirm."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2b90b09588"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 15: |max hit = Varies (Level 41: 74, 100-190 at levels 51-66, 200-210 at level 75-77 (maul or 2h only), 200+ at level 97+), identical to the claim. Formula output not compared, per the note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "662d640a52"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 16: |weakness = Magic; alternatively crush if wearing a platebody, stab if wearing a chainbody, identical to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "896cdcab07"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 14: |attack speed = Varies. The lines shown in the source listing did not include it; the full text was opened to confirm."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "da69839d20"
-result = "ok"
-detail = "wiki revid 532792 (2011-05-22), line 18: |examine = A warrior who has been long forgotten., identical to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "cf5c4824c8"
-result = "ok"
-detail = "wiki Forgotten warrior revid 532792 (2011-05-22), infobox line 8: '|slaylvl = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "76beb990fe"
-result = "ok"
-detail = "wiki Forgotten warrior revid 532792 (2011-05-22), infobox line 9: '|members = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6ef69081dd"
-result = "ok"
-detail = "wiki Forgotten warrior revid 532792 (2011-05-22), infobox line 17: '|always drops = Bones'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "71fb2f9ed9"
-result = "ok"
-detail = "Wiki Forgotten warrior revid 532792 (2011-05-22, before build 2011-05-23), line 6: '|level = Varies (5-9, 16-18, 20, 28-31, 38-43, 50-54, 61-66, 72-77, 84-89, 96-99, 108-112, 130-134)'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_2-void"
-claim_hash = "b2a7b3ca7e"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_2] (line 1051) has drop_table = 'forgotten_warrior_lvl4' at line 1061. Cited lines 1048/1074 belong to other blocks; 1061 is the correct one. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_4-void"
-claim_hash = "c4f1949337"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_4] (line 1077) has drop_table = 'forgotten_warrior_lvl4' at line 1087. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_8-void"
-claim_hash = "c129b16968"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_8] (line 1129) has drop_table = 'forgotten_warrior_lvl4' at line 1139. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_10-void"
-claim_hash = "48c75ea7b3"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_10] (line 1155) has drop_table = 'forgotten_warrior_lvl4' at line 1165. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_12-void"
-claim_hash = "3b7bd187b5"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_12] (line 1181) has drop_table = 'forgotten_warrior_lvl4' at line 1191. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_15-void"
-claim_hash = "ef1d190f6c"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_15] (line 1220) has drop_table = 'forgotten_warrior_lvl4' at line 1230. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_20-void"
-claim_hash = "24a2d87d2f"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_20] (line 1285) has drop_table = 'forgotten_warrior_lvl4' at line 1295. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl4_21-void"
-claim_hash = "7d39d2715b"
-result = "ok"
-detail = "Void dungeon_monster.npcs.toml: [rand_human_melee_lvl4_21] (line 1298) has drop_table = 'forgotten_warrior_lvl4' at line 1308. Cited lines 1048/1061/1074 are not in this block. Void is later code; judged on code only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_1-void"
-claim_hash = "35e5e8f5e5"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_1] (line 1311) has drop_table = \"forgotten_warrior_lvl5\" at line 1321. Matches the cited line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_3-void"
-claim_hash = "1ae6f3abba"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_3] (line 1337) has drop_table = \"forgotten_warrior_lvl5\" at line 1347. Matches the cited line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_5-void"
-claim_hash = "f2989bb0db"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_5] (line 1363) has drop_table = \"forgotten_warrior_lvl5\" at line 1373. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_9-void"
-claim_hash = "5e105e6756"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_9] (line 1415) has drop_table = \"forgotten_warrior_lvl5\" at line 1425. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_11-void"
-claim_hash = "8b9ffb0f81"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_11] (line 1441) has drop_table = \"forgotten_warrior_lvl5\" at line 1451. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_13-void"
-claim_hash = "6fe14e9ae6"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_13] (line 1467) has drop_table = \"forgotten_warrior_lvl5\" at line 1477. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_15-void"
-claim_hash = "867a4eb520"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_15] (line 1493) has drop_table = \"forgotten_warrior_lvl5\" at line 1503. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl5_18-void"
-claim_hash = "c6c89fe32a"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_18] (line 1532) has drop_table = \"forgotten_warrior_lvl5\" at line 1542. The cited lines 1321/1334/1347 are in the lvl5_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_2-void"
-claim_hash = "14d2696498"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_2] (line 1597) has drop_table = \"forgotten_warrior_lvl6\" at line 1607. Matches the cited line 1607."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_4-void"
-claim_hash = "bb275c7a46"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_4] (line 1623) has drop_table = \"forgotten_warrior_lvl6\" at line 1633. The cited lines 1594/1607/1620 are in the lvl6_1/_2/_3 blocks, not this NPC's block, but the file itself contains the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_6-void"
-claim_hash = "58a365c590"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_6] (line 1649, id 10293) has drop_table = \"forgotten_warrior_lvl6\" at line 1659. The cited lines 1594/1607/1620 are drop_table lines in earlier blocks, not this npc's block; the claim is settled by line 1659."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_7-void"
-claim_hash = "8269b42b7e"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_7] (line 1662, id 10294) has drop_table = \"forgotten_warrior_lvl6\" at line 1672. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1672."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_8-void"
-claim_hash = "77c260f6c5"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_8] (line 1675, id 10295) has drop_table = \"forgotten_warrior_lvl6\" at line 1685. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1685."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_10-void"
-claim_hash = "fd06a05f13"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_10] (line 1701, id 10297) has drop_table = \"forgotten_warrior_lvl6\" at line 1711. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1711."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_12-void"
-claim_hash = "68e3be0a80"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_12] (line 1727, id 10299) has drop_table = \"forgotten_warrior_lvl6\" at line 1737. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1737."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_17-void"
-claim_hash = "48dc79f6e8"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_17] (line 1792, id 10304) has drop_table = \"forgotten_warrior_lvl6\" at line 1802. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1802."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_18-void"
-claim_hash = "cf72e5574e"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_18] (line 1805, id 10305) has drop_table = \"forgotten_warrior_lvl6\" at line 1815. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1815."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl6_19-void"
-claim_hash = "10d10056dd"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl6_19] (line 1818, id 10306) has drop_table = \"forgotten_warrior_lvl6\" at line 1828. The cited lines 1594/1607/1620 are in earlier blocks; the claim is settled by line 1828."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_2-void"
-claim_hash = "2723870a75"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl1_2] (line 2720, id 10398) has drop_table = \"forgotten_warrior_lvl1\" at line 2730. The cited lines 2717/2730/2743 include 2730 (this block) but 2717 and 2743 are in other blocks; the claim is settled by line 2730."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_7-void"
-claim_hash = "dd1e8105b6"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: block [rand_human_melee_lvl1_7] (line 2785, id 10403) has drop_table = \"forgotten_warrior_lvl1\" at line 2795. The cited lines 2717/2730/2743 are in other blocks; the claim is settled by line 2795."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_8-void"
-claim_hash = "3e3258d56a"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_8] (line 2798) has drop_table = \"forgotten_warrior_lvl1\" at line 2808. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _8."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_13-void"
-claim_hash = "496a028102"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_13] (line 2863) has drop_table = \"forgotten_warrior_lvl1\" at line 2873. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _13."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_14-void"
-claim_hash = "b51b3586eb"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_14] (line 2876) has drop_table = \"forgotten_warrior_lvl1\" at line 2886. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _14."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_18-void"
-claim_hash = "6417d41cdc"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_18] (line 2928) has drop_table = \"forgotten_warrior_lvl1\" at line 2938. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _18."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_19-void"
-claim_hash = "68c2113d2b"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_19] (line 2941) has drop_table = \"forgotten_warrior_lvl1\" at line 2951. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _19."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl1_20-void"
-claim_hash = "2679d55f34"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_20] (line 2954) has drop_table = \"forgotten_warrior_lvl1\" at line 2964. The cited lines 2717/2730/2743 belong to rand_human_melee_lvl1_1/_2/_3, not _20."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_1-void"
-claim_hash = "cfecdd2549"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_1] (line 2980) has drop_table = \"forgotten_warrior_lvl2\" at line 2990. This matches the cited line 2990 exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_3-void"
-claim_hash = "e12e81cf5e"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_3] (line 3006) has drop_table = \"forgotten_warrior_lvl2\" at line 3016. This matches the cited line 3016 exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_7-void"
-claim_hash = "abe721ce69"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_7] (line 3058) has drop_table = \"forgotten_warrior_lvl2\" at line 3068. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _7."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_8-void"
-claim_hash = "6bdfaa1e4b"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_8] (line 3071) has drop_table = \"forgotten_warrior_lvl2\" at line 3081. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _8."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_10-void"
-claim_hash = "867ab69e25"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_10] block (line 3097) has drop_table = \"forgotten_warrior_lvl2\" at line 3107. The cited lines 2990/3003/3016 belong to the lvl2_1/_2/_3 blocks, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_11-void"
-claim_hash = "0c347b4d34"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_11] block (line 3110) has drop_table = \"forgotten_warrior_lvl2\" at line 3120. The cited lines 2990/3003/3016 belong to the lvl2_1/_2/_3 blocks, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_15-void"
-claim_hash = "b4ddb010a1"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_15] block (line 3162) has drop_table = \"forgotten_warrior_lvl2\" at line 3172. The cited lines 2990/3003/3016 belong to the lvl2_1/_2/_3 blocks, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl2_19-void"
-claim_hash = "f27e84a24a"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_19] block (line 3214) has drop_table = \"forgotten_warrior_lvl2\" at line 3224. The cited lines 2990/3003/3016 belong to the lvl2_1/_2/_3 blocks, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_2-void"
-claim_hash = "f3a8b65a2f"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_2] block (line 3266) has drop_table = \"forgotten_warrior_lvl3\" at line 3276. The cited lines 3263/3276/3289 are not all in this NPC's block (3263 is the lvl3_1 block's drop_table line; 3276 is this block's), so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_6-void"
-claim_hash = "597725e847"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_6] block (line 3318) has drop_table = \"forgotten_warrior_lvl3\" at line 3328. The cited lines 3263/3276/3289 are not this NPC's block, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_7-void"
-claim_hash = "71ac401003"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_7] block (line 3331) has drop_table = \"forgotten_warrior_lvl3\" at line 3341. The cited lines 3263/3276/3289 are not this NPC's block, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_11-void"
-claim_hash = "39e8ede6bc"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_11] block (line 3383) has drop_table = \"forgotten_warrior_lvl3\" at line 3393. The cited lines 3263/3276/3289 are not this NPC's block, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_12-void"
-claim_hash = "55c5b867f4"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_12] block (line 3396) has drop_table = \"forgotten_warrior_lvl3\" at line 3406. The cited lines 3263/3276/3289 are not this NPC's block, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_15-void"
-claim_hash = "548f625ddb"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_15] block (line 3435) has drop_table = \"forgotten_warrior_lvl3\" at line 3445. The cited lines 3263/3276/3289 are not this NPC's block, so the NPC's own block is what settles the claim. Void code, not a 2011 source; not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_16-void"
-claim_hash = "a0e2c36c53"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_16] header at line 3448, drop_table = \"forgotten_warrior_lvl3\" at line 3458. The cited lines 3263/3276/3289 are the drop_table lines of rand_human_melee_lvl3_1/_2/_3, not of _16, so the citation's line numbers are wrong, but the claim holds at 3458."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl3_17-void"
-claim_hash = "f2247cc8fd"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_17] header at line 3461, drop_table = \"forgotten_warrior_lvl3\" at line 3471. The cited lines 3263/3276/3289 belong to rand_human_melee_lvl3_1/_2/_3, not _17; the claim holds at 3471."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_2-void"
-claim_hash = "a9c63c67b9"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_2] header at line 3910, drop_table = \"forgotten_warrior_lvl10\" at line 3920. Matches the cited line 3920."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_7-void"
-claim_hash = "8511a43cd9"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_7] header at line 3975, drop_table = \"forgotten_warrior_lvl10\" at line 3985. The cited lines 3907/3920/3933 do not belong to _7; the claim holds at 3985."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_8-void"
-claim_hash = "f6090e9124"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_8] header at line 3988, drop_table = \"forgotten_warrior_lvl10\" at line 3998. The cited lines 3907/3920/3933 do not belong to _8; the claim holds at 3998."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_11-void"
-claim_hash = "20c5c7c858"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_11] header at line 4027, drop_table = \"forgotten_warrior_lvl10\" at line 4037. The cited lines 3907/3920/3933 do not belong to _11; the claim holds at 4037."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_13-void"
-claim_hash = "17ec5b4e27"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_13] header at line 4053, drop_table = \"forgotten_warrior_lvl10\" at line 4063. The cited lines 3907/3920/3933 do not belong to _13; the claim holds at 4063."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_15-void"
-claim_hash = "a998cc4e4b"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_15] header at line 4079, drop_table = \"forgotten_warrior_lvl10\" at line 4089. The cited lines 3907/3920/3933 do not belong to _15; the claim holds at 4089."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_16-void"
-claim_hash = "cf7f50c909"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_16] header at line 4092, drop_table = \"forgotten_warrior_lvl10\" at line 4102. The cited lines 3907/3920/3933 do not belong to _16; the claim holds at 4102."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl10_17-void"
-claim_hash = "9bc1991cb3"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_17] header at line 4105, drop_table = \"forgotten_warrior_lvl10\" at line 4115. The cited lines 3907/3920/3933 do not belong to _17; the claim holds at 4115."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_1-void"
-claim_hash = "a62253102b"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_1] (line 4170) has drop_table = \"forgotten_warrior_lvl10\" at line 4180. Cited lines 3907/3920/3933 are drop_table lines of rand_human_melee_lvl10_1/_2/_3, so the citation points at the wrong block, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_2-void"
-claim_hash = "c5560fd8bf"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_2] (line 4183) has drop_table = \"forgotten_warrior_lvl10\" at line 4193. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_3-void"
-claim_hash = "285a236b8f"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_3] (line 4196) has drop_table = \"forgotten_warrior_lvl10\" at line 4206. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_9-void"
-claim_hash = "154cfebc38"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_9] (line 4274) has drop_table = \"forgotten_warrior_lvl10\" at line 4284. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_11-void"
-claim_hash = "cf4d57d4f7"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_11] (line 4300) has drop_table = \"forgotten_warrior_lvl10\" at line 4310. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_15-void"
-claim_hash = "c2ea0610a6"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_15] (line 4352) has drop_table = \"forgotten_warrior_lvl10\" at line 4362. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_18-void"
-claim_hash = "15be44bed3"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_18] (line 4391) has drop_table = \"forgotten_warrior_lvl10\" at line 4401. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl11_20-void"
-claim_hash = "28cbfdc4b3"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_20] (line 4417) has drop_table = \"forgotten_warrior_lvl10\" at line 4427. Cited lines 3907/3920/3933 belong to rand_human_melee_lvl10_x blocks, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_1-void"
-claim_hash = "5dafb008b4"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_1] (line 6847) has drop_table = \"forgotten_warrior_lvl7\" at line 6857. Cited lines 6857/6870/6883 include the correct line for lvl7_1 (6857), and the claim holds."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_7-void"
-claim_hash = "d61782d515"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_7] (line 6925) has drop_table = \"forgotten_warrior_lvl7\" at line 6935. The cited lines 6857/6870/6883 belong to rand_human_melee_lvl7_1, so the citation is misdirected, but the claim holds at the correct line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_9-void"
-claim_hash = "a7eff52d30"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_9] (line 6951) has drop_table = \"forgotten_warrior_lvl7\" at line 6961. The source's listed lines 6857/6870/6883 fall in the lvl7_1/2/3 blocks, not this NPC, but the claim holds in its own block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_11-void"
-claim_hash = "a8393fe260"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_11] (line 6977) has drop_table = \"forgotten_warrior_lvl7\" at line 6987. The listed lines 6857/6870/6883 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_13-void"
-claim_hash = "07f33f9dbc"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_13] (line 7003) has drop_table = \"forgotten_warrior_lvl7\" at line 7013. The listed lines 6857/6870/6883 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_17-void"
-claim_hash = "0daf3903a3"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_17] (line 7055) has drop_table = \"forgotten_warrior_lvl7\" at line 7065. The listed lines 6857/6870/6883 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl7_18-void"
-claim_hash = "90249b88ce"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_18] (line 7068) has drop_table = \"forgotten_warrior_lvl7\" at line 7078. The listed lines 6857/6870/6883 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_5-void"
-claim_hash = "538fd2dd78"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_5] (line 7172) has drop_table = \"forgotten_warrior_lvl8\" at line 7182. The listed lines 7130/7143/7156 belong to lvl8_1/2/3; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_6-void"
-claim_hash = "a66ac273ca"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_6] (line 7185) has drop_table = \"forgotten_warrior_lvl8\" at line 7195. The listed lines 7130/7143/7156 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_7-void"
-claim_hash = "e81bf36bd7"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_7] (line 7198) has drop_table = \"forgotten_warrior_lvl8\" at line 7208. The listed lines 7130/7143/7156 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_8-void"
-claim_hash = "b84bce4e6b"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_8] (line 7211) has drop_table = \"forgotten_warrior_lvl8\" at line 7221. The listed lines 7130/7143/7156 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_12-void"
-claim_hash = "f44e18dd2b"
-result = "ok"
-detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_12] (line 7263) has drop_table = \"forgotten_warrior_lvl8\" at line 7273. The listed lines 7130/7143/7156 belong to other NPC blocks; the claim holds in this NPC's block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_15-void"
-claim_hash = "68ec6db5c8"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl8_15] (line 7302) sets drop_table = \"forgotten_warrior_lvl8\" at line 7312. The cited lines 7130/7143/7156 are drop_table lines in [rand_human_melee_lvl8_1]/[_2]/[_3], not in lvl8_15. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_16-void"
-claim_hash = "6518db2007"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl8_16] (line 7315) sets drop_table = \"forgotten_warrior_lvl8\" at line 7325. The cited lines 7130/7143/7156 belong to lvl8_1/_2/_3, not lvl8_16. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl8_17-void"
-claim_hash = "ea18a262f1"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl8_17] (line 7328) sets drop_table = \"forgotten_warrior_lvl8\" at line 7338. The cited lines 7130/7143/7156 belong to lvl8_1/_2/_3, not lvl8_17. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_2-void"
-claim_hash = "bf64afad07"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_2] (line 7406) sets drop_table = \"forgotten_warrior_lvl9\" at line 7416. This is the cited line for lvl9_2, and the claim holds."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_4-void"
-claim_hash = "5cbcbd6a81"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_4] (line 7432) sets drop_table = \"forgotten_warrior_lvl9\" at line 7442. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_4. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_6-void"
-claim_hash = "9f96cd4f53"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_6] (line 7458) sets drop_table = \"forgotten_warrior_lvl9\" at line 7468. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_6. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_8-void"
-claim_hash = "c45039ac15"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_8] (line 7484) sets drop_table = \"forgotten_warrior_lvl9\" at line 7494. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_8. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_14-void"
-claim_hash = "ed4db83bc4"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_14] (line 7562) sets drop_table = \"forgotten_warrior_lvl9\" at line 7572. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_14. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_17-void"
-claim_hash = "e4edcc6b7d"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_17] (line 7601) sets drop_table = \"forgotten_warrior_lvl9\" at line 7611. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_17. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_19-void"
-claim_hash = "6e30cbe65d"
-result = "ok"
-detail = "void dungeon_monster.npcs.toml: [rand_human_melee_lvl9_19] (line 7627) sets drop_table = \"forgotten_warrior_lvl9\" at line 7637. The cited lines 7403/7416/7429 belong to lvl9_1/_2/_3, not lvl9_19. Claim holds for the named NPC; the cited line numbers are wrong."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_human_melee_lvl9_21-void"
-claim_hash = "4ddc293e19"
-result = "ok"
-detail = "Void file ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml, section [rand_human_melee_lvl9_21] (header at line 7653, id = 10905), line 7663: drop_table = \"forgotten_warrior_lvl9\". The cited lines 7403, 7416 and 7429 are in the sections [rand_human_melee_lvl9_1] and [rand_human_melee_lvl9_2] and [rand_human_melee_lvl9_3]; they also read drop_table = \"forgotten_warrior_lvl9\" but are not the rand_human_melee_lvl9_21 entry. Void is later code, so no source-late check applies. The claim is supported by the code at line 7663."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "forgotten_warrior-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -2662,10 +1846,827 @@ detail = "Cache content/647/scripts/_unpack/all.npc:239439 (npc:rand_human_melee
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "71fb2f9ed9"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 6: |level = Varies (5-9, 16-18, 20, 28-31, 38-43, 50-54, 61-66, 72-77, 84-89, 96-99, 108-112, 130-134). All numbers match. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "23a4b7d64a"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 7: |LP = Varies (Level 41: 360). Numbers 41 and 360 match. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2ac72716c0"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 10: |aggressive = Yes. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a64662b46f"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 11: |poisonous = No. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5614518203"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 12: |immune to poison = No. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "cbf881acb6"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 13: |attack style = Melee. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2b90b09588"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 15: |max hit = Varies (Level 41: 74, 100-190 at levels 51-66, 200-210 at level 75-77 (maul or 2h only), 200+ at level 97+). Every number (41, 74, 100, 190, 51, 66, 200, 210, 75, 77, 97) matches. Not source-late. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "662d640a52"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 16: |weakness = Magic; alternatively crush if wearing a platebody, stab if wearing a chainbody. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "896cdcab07"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 14: |attack speed = Varies. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "da69839d20"
+result = "ok"
+detail = "wiki Forgotten warrior revid 532792 (2011-05-22), line 18: |examine = A warrior who has been long forgotten. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "cf5c4824c8"
+result = "ok"
+detail = "wiki revid 532792 (2011-05-22), full text line 8: |slaylvl = No. Claim value 'No' matches. Revid date is before build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "76beb990fe"
+result = "ok"
+detail = "wiki revid 532792 (2011-05-22), full text line 9: |members = No. Claim value 'No' matches. Revid date is before build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6ef69081dd"
+result = "ok"
+detail = "wiki revid 532792 (2011-05-22), full text line 17: |always drops = Bones (infobox). Claim 'Bones' matches. The shown lines 27, 1, 2 did not include line 17, so the full file was opened. Revid date is before build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "e425da542f"
 result = "ok"
-detail = "Wiki Forgotten warrior revid 532792 (2011-05-22), Drops section: '===100% drops===' followed by {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. This matches Bones x1 Always under '100% drops', in page order. Revid is before the 2011-05-23 build. The IMPL GAP note (no drop script) is a code observation, not part of this claim."
+detail = "wiki revid 532792 (2011-05-22), full text line 33 '===100% drops===', line 36: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always|...}}. Only row under 100% drops; Bones x1 Always matches. Numbers: x1 = Quantity=1, matches. The IMPL GAP note is a repo note, not a source fact, so it is not part of this result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_2-void"
+claim_hash = "b2a7b3ca7e"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_2] block at line 1051 (id 10247), drop_table = \"forgotten_warrior_lvl4\" at line 1061. Code says the claim. Cited lines 1048/1061/1074 are drop_table lines of the lvl4 base, lvl4_2 and lvl4_3 blocks. Void source, not judged for date. Numbers: 2, 4 in name; matches block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_4-void"
+claim_hash = "c4f1949337"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_4] block at line 1077 (id 10249), drop_table = \"forgotten_warrior_lvl4\" at line 1087. Code says the claim. Cited lines 1048/1061/1074 are not in this block. Void source, not judged for date. Numbers: 4 in name matches block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_8-void"
+claim_hash = "c129b16968"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_8] block at line 1129 (id 10253), drop_table = \"forgotten_warrior_lvl4\" at line 1139. Code says the claim. Cited lines 1048/1061/1074 are not in this block. Void source, not judged for date. Numbers: 4, 8 in name match block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_10-void"
+claim_hash = "48c75ea7b3"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_10] block at line 1155 (id 10255), drop_table = \"forgotten_warrior_lvl4\" at line 1165. Code says the claim. Cited lines 1048/1061/1074 are not in this block. Void source, not judged for date. Numbers: 4, 10 in name match block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_12-void"
+claim_hash = "3b7bd187b5"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_12] block at line 1181 (id 10257), drop_table = \"forgotten_warrior_lvl4\" at line 1191. Code says the claim. Cited lines 1048/1061/1074 are not in this block. Void source, not judged for date. Numbers: 4, 12 in name match block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_15-void"
+claim_hash = "ef1d190f6c"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_15] block at line 1220 (id 10260), drop_table = \"forgotten_warrior_lvl4\" at line 1230. Code says the claim. Cited lines 1048/1061/1074 are not in this block. Void source, not judged for date. Numbers: 4, 15 in name match block name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_20-void"
+claim_hash = "24a2d87d2f"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_20] header at line 1285; drop_table = 'forgotten_warrior_lvl4' at line 1295. Numbers in claim: 4, 20 (both match the header name); lvl4 matches. The lines shown in the claim (1048/1061/1074) belong to rand_human_melee_lvl4_1/_2/_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl4_21-void"
+claim_hash = "7d39d2715b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl4_21] header at line 1298; drop_table = 'forgotten_warrior_lvl4' at line 1308. Numbers in claim: 4, 21 (both match the header name); lvl4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_1-void"
+claim_hash = "35e5e8f5e5"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_1] header at line 1311; drop_table = 'forgotten_warrior_lvl5' at line 1321. Numbers in claim: 5, 1 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_3-void"
+claim_hash = "1ae6f3abba"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_3] header at line 1337; drop_table = 'forgotten_warrior_lvl5' at line 1347. Numbers in claim: 5, 3 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_5-void"
+claim_hash = "f2989bb0db"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_5] header at line 1363; drop_table = 'forgotten_warrior_lvl5' at line 1373. Numbers in claim: 5, 5 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_9-void"
+claim_hash = "5e105e6756"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_9] header at line 1415; drop_table = 'forgotten_warrior_lvl5' at line 1425. Numbers in claim: 5, 9 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_11-void"
+claim_hash = "8b9ffb0f81"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_11] header at line 1441; drop_table = 'forgotten_warrior_lvl5' at line 1451. Numbers in claim: 5, 11 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_13-void"
+claim_hash = "6fe14e9ae6"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_13] header at line 1467; drop_table = 'forgotten_warrior_lvl5' at line 1477. Numbers in claim: 5, 13 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_15-void"
+claim_hash = "867a4eb520"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_15] header at line 1493; drop_table = 'forgotten_warrior_lvl5' at line 1503. Numbers in claim: 5, 15 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl5_18-void"
+claim_hash = "c6c89fe32a"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl5_18] header at line 1532; drop_table = 'forgotten_warrior_lvl5' at line 1542. Numbers in claim: 5, 18 (both match the header name); lvl5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_2-void"
+claim_hash = "14d2696498"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_2] (line 1597) block has drop_table = \"forgotten_warrior_lvl6\" at line 1607. Numbers: 2 matches section name; 6 matches lvl6 in section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_4-void"
+claim_hash = "bb275c7a46"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_4] (line 1623) block has drop_table = \"forgotten_warrior_lvl6\" at line 1633. Numbers: 4, 6 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_6-void"
+claim_hash = "58a365c590"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_6] (line 1649) block has drop_table = \"forgotten_warrior_lvl6\" at line 1659. Numbers: 6 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_7-void"
+claim_hash = "8269b42b7e"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_7] (line 1662) block has drop_table = \"forgotten_warrior_lvl6\" at line 1672. Numbers: 7 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_8-void"
+claim_hash = "77c260f6c5"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_8] (line 1675) block has drop_table = \"forgotten_warrior_lvl6\" at line 1685. Numbers: 8 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_10-void"
+claim_hash = "fd06a05f13"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_10] (line 1701) block has drop_table = \"forgotten_warrior_lvl6\" at line 1711. Numbers: 10 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_12-void"
+claim_hash = "68e3be0a80"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_12] (line 1727) block has drop_table = \"forgotten_warrior_lvl6\" at line 1737. Numbers: 12 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_17-void"
+claim_hash = "48dc79f6e8"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_17] (line 1792) block has drop_table = \"forgotten_warrior_lvl6\" at line 1802. Numbers: 17 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_18-void"
+claim_hash = "cf72e5574e"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_18] (line 1805) block has drop_table = \"forgotten_warrior_lvl6\" at line 1815. Numbers: 18 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl6_19-void"
+claim_hash = "10d10056dd"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl6_19] (line 1818) block has drop_table = \"forgotten_warrior_lvl6\" at line 1828. Numbers: 19 match section name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_2-void"
+claim_hash = "2723870a75"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_2] header at line 2720; drop_table = "forgotten_warrior_lvl1" at line 2730 (inside this block). Numbers in claim (1, 2) found: block id 2, drop table lvl1. Cited lines 2717 and 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_7-void"
+claim_hash = "dd1e8105b6"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_7] header at line 2785; drop_table = "forgotten_warrior_lvl1" at line 2795 (inside this block). Numbers in claim (1, 7) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_8-void"
+claim_hash = "3e3258d56a"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_8] header at line 2798; drop_table = "forgotten_warrior_lvl1" at line 2808 (inside this block). Numbers in claim (1, 8) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_13-void"
+claim_hash = "496a028102"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_13] header at line 2863; drop_table = "forgotten_warrior_lvl1" at line 2873 (inside this block). Numbers in claim (1, 13) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_14-void"
+claim_hash = "b51b3586eb"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_14] header at line 2876; drop_table = "forgotten_warrior_lvl1" at line 2886 (inside this block). Numbers in claim (1, 14) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_18-void"
+claim_hash = "6417d41cdc"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_18] header at line 2928; drop_table = "forgotten_warrior_lvl1" at line 2938 (inside this block). Numbers in claim (1, 18) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_19-void"
+claim_hash = "68c2113d2b"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_19] header at line 2941; drop_table = "forgotten_warrior_lvl1" at line 2951 (inside this block). Numbers in claim (1, 19) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl1_20-void"
+claim_hash = "2679d55f34"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl1_20] header at line 2954; drop_table = "forgotten_warrior_lvl1" at line 2964 (inside this block). Numbers in claim (1, 20) found. Cited lines 2717, 2730, 2743 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_1-void"
+claim_hash = "cfecdd2549"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_1] header at line 2980; drop_table = "forgotten_warrior_lvl2" at line 2990 (inside this block). Numbers in claim (2, 1) found. Cited lines 2990, 3003, 3016 are this block and two others.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_3-void"
+claim_hash = "e12e81cf5e"
+result = "ok"
+detail = 'void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_3] header at line 3006; drop_table = "forgotten_warrior_lvl2" at line 3016 (inside this block). Numbers in claim (2, 3) found. Cited lines 2990 and 3003 are other blocks.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_7-void"
+claim_hash = "abe721ce69"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_7] header at line 3058; drop_table = \"forgotten_warrior_lvl2\" at line 3068. The cited lines 2990/3003/3016 are the drop_table lines of rand_human_melee_lvl2_1/_2/_3, not _7. Numbers in claim (2, 7) match the header. Void source, not a 2011 source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_8-void"
+claim_hash = "6bdfaa1e4b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_8] header at line 3071; drop_table = \"forgotten_warrior_lvl2\" at line 3081. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _8. Numbers in claim (2, 8) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_10-void"
+claim_hash = "867ab69e25"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_10] header at line 3097; drop_table = \"forgotten_warrior_lvl2\" at line 3107. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _10. Numbers in claim (2, 10) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_11-void"
+claim_hash = "0c347b4d34"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_11] header at line 3110; drop_table = \"forgotten_warrior_lvl2\" at line 3120. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _11. Numbers in claim (2, 11) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_15-void"
+claim_hash = "b4ddb010a1"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_15] header at line 3162; drop_table = \"forgotten_warrior_lvl2\" at line 3172. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _15. Numbers in claim (2, 15) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl2_19-void"
+claim_hash = "f27e84a24a"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl2_19] header at line 3214; drop_table = \"forgotten_warrior_lvl2\" at line 3224. The cited lines 2990/3003/3016 belong to rand_human_melee_lvl2_1/_2/_3, not _19. Numbers in claim (2, 19) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_2-void"
+claim_hash = "f3a8b65a2f"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_2] header at line 3266; drop_table = \"forgotten_warrior_lvl3\" at line 3276 (this cited line is correct). Lines 3263 and 3289 cited in the harness belong to rand_human_melee_lvl3_1 and _3. Numbers in claim (3, 2) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_6-void"
+claim_hash = "597725e847"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_6] header at line 3318; drop_table = \"forgotten_warrior_lvl3\" at line 3328. The cited lines 3263/3276/3289 belong to rand_human_melee_lvl3_1/_2/_3, not _6. Numbers in claim (3, 6) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_7-void"
+claim_hash = "71ac401003"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_7] header at line 3331; drop_table = \"forgotten_warrior_lvl3\" at line 3341. The cited lines 3263/3276/3289 belong to rand_human_melee_lvl3_1/_2/_3, not _7. Numbers in claim (3, 7) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_11-void"
+claim_hash = "39e8ede6bc"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_11] header at line 3383; drop_table = \"forgotten_warrior_lvl3\" at line 3393. The cited lines 3263/3276/3289 belong to rand_human_melee_lvl3_1/_2/_3, not _11. Numbers in claim (3, 11) match the header. Void source; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_12-void"
+claim_hash = "55c5b867f4"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_12] header at line 3396, drop_table = \"forgotten_warrior_lvl3\" at line 3406. The cited lines 3263/3276/3289 are in sections rand_human_melee_lvl3_1/_2/_3, not this npc, but the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_15-void"
+claim_hash = "548f625ddb"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_15] header at line 3435, drop_table = \"forgotten_warrior_lvl3\" at line 3445. The cited lines 3263/3276/3289 are in sections rand_human_melee_lvl3_1/_2/_3, not this npc, but the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_16-void"
+claim_hash = "a0e2c36c53"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_16] header at line 3448, drop_table = \"forgotten_warrior_lvl3\" at line 3458. The cited lines 3263/3276/3289 are in sections rand_human_melee_lvl3_1/_2/_3, not this npc, but the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl3_17-void"
+claim_hash = "f2247cc8fd"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl3_17] header at line 3461, drop_table = \"forgotten_warrior_lvl3\" at line 3471. The cited lines 3263/3276/3289 are in sections rand_human_melee_lvl3_1/_2/_3, not this npc, but the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_2-void"
+claim_hash = "a9c63c67b9"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_2] header at line 3910, drop_table = \"forgotten_warrior_lvl10\" at line 3920. The cited lines 3907/3920/3933 include 3907 (section rand_human_melee_lvl10_1), 3920 (this npc) and 3933 (rand_human_melee_lvl10_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_7-void"
+claim_hash = "8511a43cd9"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_7] header at line 3975, drop_table = \"forgotten_warrior_lvl10\" at line 3985. The cited lines 3907/3920/3933 belong to other npcs (rand_human_melee_lvl10_1/_2/_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_8-void"
+claim_hash = "f6090e9124"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_8] header at line 3988, drop_table = \"forgotten_warrior_lvl10\" at line 3998. The cited lines 3907/3920/3933 belong to other npcs (rand_human_melee_lvl10_1/_2/_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_11-void"
+claim_hash = "20c5c7c858"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_11] header at line 4027, drop_table = \"forgotten_warrior_lvl10\" at line 4037. The cited lines 3907/3920/3933 belong to other npcs (rand_human_melee_lvl10_1/_2/_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_13-void"
+claim_hash = "17ec5b4e27"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_13] header at line 4053, drop_table = \"forgotten_warrior_lvl10\" at line 4063. The cited lines 3907/3920/3933 belong to other npcs (rand_human_melee_lvl10_1/_2/_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_15-void"
+claim_hash = "a998cc4e4b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_15] header at line 4079, drop_table = \"forgotten_warrior_lvl10\" at line 4089. The cited lines 3907/3920/3933 belong to other npcs (rand_human_melee_lvl10_1/_2/_3); the code does say the claim for this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_16-void"
+claim_hash = "cf7f50c909"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_16] at line 4092, drop_table = \"forgotten_warrior_lvl10\" at line 4102. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 16 match the NPC name and table name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl10_17-void"
+claim_hash = "9bc1991cb3"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl10_17] at line 4105, drop_table = \"forgotten_warrior_lvl10\" at line 4115. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 17 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_1-void"
+claim_hash = "a62253102b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_1] at line 4170, drop_table = \"forgotten_warrior_lvl10\" at line 4180. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_2-void"
+claim_hash = "c5560fd8bf"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_2] at line 4183, drop_table = \"forgotten_warrior_lvl10\" at line 4193. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_3-void"
+claim_hash = "285a236b8f"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_3] at line 4196, drop_table = \"forgotten_warrior_lvl10\" at line 4206. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 3 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_9-void"
+claim_hash = "154cfebc38"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_9] at line 4274, drop_table = \"forgotten_warrior_lvl10\" at line 4284. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 9 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_11-void"
+claim_hash = "cf4d57d4f7"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_11] at line 4300, drop_table = \"forgotten_warrior_lvl10\" at line 4310. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_15-void"
+claim_hash = "c2ea0610a6"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_15] at line 4352, drop_table = \"forgotten_warrior_lvl10\" at line 4362. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 15 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_18-void"
+claim_hash = "15be44bed3"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_18] at line 4391, drop_table = \"forgotten_warrior_lvl10\" at line 4401. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 18 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl11_20-void"
+claim_hash = "28cbfdc4b3"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl11_20] at line 4417, drop_table = \"forgotten_warrior_lvl10\" at line 4427. Cited lines 3907/3920/3933 are lvl10_1/_2/_3, not this NPC; the claim holds at the NPC's own block. Numbers: 10, 11, 20 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_1-void"
+claim_hash = "5dafb008b4"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_1] at line 6847; drop_table = \"forgotten_warrior_lvl7\" at line 6857 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_7-void"
+claim_hash = "d61782d515"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_7] at line 6925; drop_table = \"forgotten_warrior_lvl7\" at line 6935 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_9-void"
+claim_hash = "a7eff52d30"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_9] at line 6951; drop_table = \"forgotten_warrior_lvl7\" at line 6961 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_11-void"
+claim_hash = "a8393fe260"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_11] at line 6977; drop_table = \"forgotten_warrior_lvl7\" at line 6987 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_13-void"
+claim_hash = "07f33f9dbc"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_13] at line 7003; drop_table = \"forgotten_warrior_lvl7\" at line 7013 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_17-void"
+claim_hash = "0daf3903a3"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_17] at line 7055; drop_table = \"forgotten_warrior_lvl7\" at line 7065 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl7_18-void"
+claim_hash = "90249b88ce"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl7_18] at line 7068; drop_table = \"forgotten_warrior_lvl7\" at line 7078 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_5-void"
+claim_hash = "538fd2dd78"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_5] at line 7172; drop_table = \"forgotten_warrior_lvl8\" at line 7182 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_6-void"
+claim_hash = "a66ac273ca"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_6] at line 7185; drop_table = \"forgotten_warrior_lvl8\" at line 7195 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_7-void"
+claim_hash = "e81bf36bd7"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_7] at line 7198; drop_table = \"forgotten_warrior_lvl8\" at line 7208 (void code, not dated; no 2011 source)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_8-void"
+claim_hash = "b84bce4e6b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_8] at line 7211, drop_table = \"forgotten_warrior_lvl8\" at line 7221, inside that block. Cited lines 7130/7143/7156 belong to blocks _1/_2/_3, not _8. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_12-void"
+claim_hash = "f44e18dd2b"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_12] at line 7263, drop_table = \"forgotten_warrior_lvl8\" at line 7273, inside that block. Cited lines 7130/7143/7156 belong to blocks _1/_2/_3, not _12. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_15-void"
+claim_hash = "68ec6db5c8"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_15] at line 7302, drop_table = \"forgotten_warrior_lvl8\" at line 7312, inside that block. Cited lines 7130/7143/7156 belong to blocks _1/_2/_3, not _15. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_16-void"
+claim_hash = "6518db2007"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_16] at line 7315, drop_table = \"forgotten_warrior_lvl8\" at line 7325, inside that block. Cited lines 7130/7143/7156 belong to blocks _1/_2/_3, not _16. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl8_17-void"
+claim_hash = "ea18a262f1"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl8_17] at line 7328, drop_table = \"forgotten_warrior_lvl8\" at line 7338, inside that block. Cited lines 7130/7143/7156 belong to blocks _1/_2/_3, not _17. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_2-void"
+claim_hash = "bf64afad07"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_2] at line 7406, drop_table = \"forgotten_warrior_lvl9\" at line 7416, inside that block. Cited lines 7403/7416/7429 include 7416 for _2, but 7403 and 7429 belong to _1 and _3. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_4-void"
+claim_hash = "5cbcbd6a81"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_4] at line 7432, drop_table = \"forgotten_warrior_lvl9\" at line 7442, inside that block. Cited lines 7403/7416/7429 belong to blocks _1/_2/_3, not _4. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_6-void"
+claim_hash = "9f96cd4f53"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_6] at line 7458, drop_table = \"forgotten_warrior_lvl9\" at line 7468, inside that block. Cited lines 7403/7416/7429 belong to blocks _1/_2/_3, not _6. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_8-void"
+claim_hash = "c45039ac15"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_8] at line 7484, drop_table = \"forgotten_warrior_lvl9\" at line 7494, inside that block. Cited lines 7403/7416/7429 belong to blocks _1/_2/_3, not _8. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_14-void"
+claim_hash = "ed4db83bc4"
+result = "ok"
+detail = "void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_14] at line 7562, drop_table = \"forgotten_warrior_lvl9\" at line 7572, inside that block. Cited lines 7403/7416/7429 belong to blocks _1/_2/_3, not _14. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_17-void"
+claim_hash = "e4edcc6b7d"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_17] at line 7601 has drop_table = \"forgotten_warrior_lvl9\" at line 7611. The cited lines 7403/7416/7429 are in blocks rand_human_melee_lvl9_1/_2/_3, not _17, so the citation's line numbers are stale, but the claim holds for the block it names."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_19-void"
+claim_hash = "6e30cbe65d"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_19] at line 7627 has drop_table = \"forgotten_warrior_lvl9\" at line 7637. The cited lines 7403/7416/7429 are in blocks rand_human_melee_lvl9_1/_2/_3, not _19, so the citation's line numbers are stale, but the claim holds for the block it names."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_human_melee_lvl9_21-void"
+claim_hash = "4ddc293e19"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_human_melee_lvl9_21] at line 7653 has drop_table = \"forgotten_warrior_lvl9\" at line 7663. The cited lines 7403/7416/7429 are in blocks rand_human_melee_lvl9_1/_2/_3, not _21, so the citation's line numbers are stale, but the claim holds for the block it names."
 checked = "2026-12-07"
 by = "haiku-5.5"

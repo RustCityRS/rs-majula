@@ -1,125 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c1e6a88356"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 8: |LP = 280, 290, 490, 510"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "55f7c7d313"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1c0fe20551"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c440b9984c"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 15 (not in the shown lines; found in the full text): |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e15d36478b"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 16: |attack style = Crush, but the ones with the spears use Stab attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b32adb6fda"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 18: |max hit = 40 (approx) (level 28), 50 (approx)(level 42 and 47). The wiki value only; the computed max hit in [proc,npc_melee_maxhit] is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b410de26cd"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 19: |weakness = [[Attack types|Slash]], [[Ranged]], [[Magic]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "fb93eec30a"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 17: |attack speed = 40"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7c7914a6a1"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), lines 21-22: |examine = *An ugly, smelly creature.<br /> then *An ugly, smelly creature with a spear."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "96967914b7"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 9: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "552484e8e7"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 12: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a7f209188e"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 20: '|always drops = [[Bones]]'. Drops section line 55 also has Bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "e1a6aa5a3f"
-result = "ok"
-detail = "wiki Hobgoblin revid 537186 (2011-05-18), Locations section lines 33-46. All 14 listed locations match the claim in the same order with the same qualifiers: Asgarnian Ice Dungeon; Crandor; Daemonheim while Dungeoneering; Hobgoblin Peninsula west of Crafting Guild (Snape grass spawn point); Edgeville Dungeon (Level 42 and 28); God Wars Dungeon (Level 47); Near the Karamja Hunter area; North of the Outpost; North of Rellekka (ranged/magic on islands); Player owned houses; Gnome Village Dungeon; Waterbirth Island; Wilderness (Hobgoblin Mine at level 36-37; Level 28 only); Witchaven Dungeon."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1a866ea0cb"
-result = "ok"
-detail = "Wiki Hobgoblin revid 537186 (2011-05-18, before build 2011-05-23), line 7: '|level = 23, 28, 36, 42, 47'. Matches the claimed 2011 Infobox Monster level list."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hobgoblin_armed-void"
-claim_hash = "0160676273"
-result = "ok"
-detail = "void data/entity/npc/monster/goblin/hobgoblin/hobgoblin.npcs.toml line 23, inside [hobgoblin_armed] (line 15): drop_table = \"hobgoblin\". Non-2011 code source, judged only on whether the code says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hobgoblin-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -272,11 +151,132 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1a866ea0cb"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 7: |level = 23, 28, 36, 42, 47. Numbers 23, 28, 36, 42, 47 all found in source. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c1e6a88356"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 8: |LP = 280, 290, 490, 510. Numbers 280, 290, 490, 510 all found in source. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "55f7c7d313"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 13: |aggressive = Yes. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1c0fe20551"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 14: |poisonous = No. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c440b9984c"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 15: |immune to poison = No. The full text was opened because the shown lines did not include this field. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e15d36478b"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 16: |attack style = Crush (Attack types link), but the ones with the spears use Stab attacks. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b32adb6fda"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 18: |max hit = 40 (approx) (level 28), 50 (approx)(level 42 and 47). Numbers 40, 28, 50, 42, 47 all found in source. Revid predates build 2011-05-23. Formula output is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b410de26cd"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 19: |weakness = Attack types Slash, Ranged, Magic. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fb93eec30a"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 17: |attack speed = 40. Number 40 found in source. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7c7914a6a1"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), lines 21-22: |examine = *An ugly, smelly creature.<br /> and *An ugly, smelly creature with a spear. Text matches the claim, with the <br /> markup removed. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "96967914b7"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), cache-free wikitext line 9: |slaylvl = 1. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "552484e8e7"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), wikitext line 12: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a7f209188e"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), wikitext line 20: |always drops = [[Bones]]. The shown lines did not include line 20; the full text was opened to confirm it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "e1a6aa5a3f"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), wikitext lines 33-46 list every location in the claim: Asgarnian Ice Dungeon (33), Crandor (34), Daemonheim while Dungeoneering (35), Hobgoblin Peninsula west of Crafting Guild with Snape grass spawn point (36), Edgeville Dungeon Level 42 and 28 (37), God Wars Dungeon Level 47 (38), Karamja Hunter area (39), North of the Outpost (40), North of Rellekka with Ranged and Magic (41), Player owned houses (42), Gnome Village Dungeon (43), Waterbirth Island (44), Wilderness Hobgoblin Mine level 36-37 and Level 28 only (45), Witchaven Dungeon (46). Numbers: 42, 28, 47, 36, 37, 28 all match. Charms and Daemonheim notes are as stated on the page."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-hobgoblin"
 claim_hash = "132f48fddd"
 result = "ok"
-detail = "wiki-hobgoblin, revid 537186, header date 2011-05-18 (before build 2011-05-23; the date is taken from the source header given with the claim, not from a timestamp in the dump file). Drops section (wiki-537186.txt lines 51-152) matches the claim row for row, in the same page order, with the same quantities and rarities: 100% drop Bones 1 Always (l.55); Weapons/Armour 9 rows (l.60-68); Runes 8 rows (l.73-80); Charms template not expanded (l.84); Seeds 27 rows (l.88-114); Herbs 11 rows (l.119-129); Other 18 rows (l.134-151). Numbers checked: 1, 5, 2, 6, 7, 3, 4, 20, 1-2, 1-62, 1-3, 'Unknown', 'level 1' (l.140), revid 537186, all found in the source. Trading sticks note (l.155, Karamja only) is a limit the claim allows but does not restate."
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), Drops section wikitext lines 55-151. Every row in the claim matches its DropsLine on name, quantity, rarity and section: 100% drop line 55; Weapons/Armour lines 60-68; Runes lines 73-80; Charms > Seeds lines 88-114; Herbs lines 119-129; Other lines 134-151. Quantities checked include x1, x2, x3, x4, x5, x6, x7, x20, x3, x1-2, x1-3, x1-62 and xUnknown. The Charms template line 84 is not expanded and is not checked, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_armed-void"
+claim_hash = "0160676273"
+result = "ok"
+detail = "void data/entity/npc/monster/goblin/hobgoblin/hobgoblin.npcs.toml: section [hobgoblin_armed] (line 15) has drop_table = hobgoblin at line 23. Other drop_table = hobgoblin lines are at 9 (hobgoblin_unarmed) and 56 (poh_hobgoblin). Code source, so no date check."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -284,7 +284,7 @@ by = "haiku-5.5"
 fact = "drops-hobgoblin_armed"
 claim_hash = "132f48fddd"
 result = "ok"
-detail = "wiki-hobgoblin, revid 537186, header date 2011-05-18 (before build 2011-05-23; the date is taken from the source header given with the claim, not from a timestamp in the dump file). Drops section (wiki-537186.txt lines 51-152) matches the claim row for row, in the same page order, with the same quantities and rarities: 100% drop Bones 1 Always (l.55); Weapons/Armour 9 rows (l.60-68); Runes 8 rows (l.73-80); Charms template not expanded (l.84); Seeds 27 rows (l.88-114); Herbs 11 rows (l.119-129); Other 18 rows (l.134-151). Numbers checked: 1, 5, 2, 6, 7, 3, 4, 20, 1-2, 1-62, 1-3, 'Unknown', 'level 1' (l.140), revid 537186, all found in the source. Trading sticks note (l.155, Karamja only) is a limit the claim allows but does not restate."
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), Drops section wikitext lines 55-151. Every row in the claim matches its DropsLine on name, quantity, rarity and section: 100% drop line 55; Weapons/Armour lines 60-68; Runes lines 73-80; Charms > Seeds lines 88-114; Herbs lines 119-129; Other lines 134-151. Quantities checked include x1, x2, x3, x4, x5, x6, x7, x20, x3, x1-2, x1-3, x1-62 and xUnknown. The Charms template line 84 is not expanded and is not checked, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "hobgoblin:drops-hobgoblin"

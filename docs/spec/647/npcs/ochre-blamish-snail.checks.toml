@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "dadb088791"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 7: |LP = 100, 200. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e668d4ec17"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 10: |aggressive = No. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9bbe1ca0a1"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 11: |poisonous = No. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "7cb3ae034b"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 12: |immune to poison = No. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c961fdfc7c"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 13: |attack style = [[Range]]. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "762e5e0803"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 14: |max hit = 20 (approx). Revid predates build 2011-05-23. Formula output not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f613c481b4"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 16: |examine = A muddy coloured blamish snail, these types are said to spit acid. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "24bd83ce5b"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 8: |slaylvl = No. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "37fd95e7f3"
-result = "ok"
-detail = "wiki Ochre Blamish Snail revid 545733 (2011-04-16), full text line 9: |members = Yes. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "cdd687d42a"
-result = "ok"
-detail = "wiki Ochre Blamish Snail, revid 545733 (2011-04-16), line 15: '|always drops = [[Thin snail]], [[Blamish ochre shell]]'. Line 21 says the snail drops a Blamish ochre shell and a Thin snail. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "141e81469e"
-result = "ok"
-detail = 'Wiki Ochre Blamish Snail revid 545733 (2011-04-16), Infobox Monster line 6: "|level = 10, 15" (name line 2: "|name = Ochre Blamish Snail"). Source date is before the 2011-05-23 build.'
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mmsnailround_yellow-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +14,99 @@ detail = "Cache content/647/scripts/_unpack/all.npc:41592 [mmsnailpoint_yellow] 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "141e81469e"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 6: |level = 10, 15. Numbers in claim: 10, 15, both found in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dadb088791"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 7: |LP = 100, 200. Numbers in claim: 100, 200, both found in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e668d4ec17"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9bbe1ca0a1"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7cb3ae034b"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 12: |immune to poison = No. The shown lines did not include this, but the full text file does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c961fdfc7c"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 13: |attack style = [[Range]], which is the Range wiki link."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "762e5e0803"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 14: |max hit = 20 (approx). Number in claim: 20, found in the source. The generator's note says the formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f613c481b4"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 16: |examine = A muddy coloured blamish snail, these types are said to spit acid. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "24bd83ce5b"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "37fd95e7f3"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16. Infobox line 9: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "cdd687d42a"
+result = "ok"
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16 (before build 2011-05-23). Infobox line 15: '|always drops = [[Thin snail]], [[Blamish ochre shell]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "7fec6f259f"
 result = "ok"
-detail = "wiki-ochre-blamish-snail (revid 545733, 2011-04-16; before build 2011-05-23): under '===100% Drops===' line 28 {{DropsLine|Name=Thin snail|Quantity=1|Rarity=Always}} and line 29 {{DropsLine|Name=Blamish ochre shell|Quantity=1|Rarity=Always}}, in that order. Line 15 '|always drops = Thin snail, Blamish ochre shell'."
+detail = "wiki Ochre Blamish Snail, revid 545733, 2011-04-16 (before build 2011-05-23). Under '===100% Drops===' (line 26), in page order: line 28 '{{DropsLine|Name=Thin snail|Quantity=1|Rarity=Always}}', then line 29 '{{DropsLine|Name=Blamish ochre shell|Quantity=1|Rarity=Always}}'. Numbers in claim: x1 (both rows) match Quantity=1."
 checked = "2026-12-07"
 by = "haiku-5.5"

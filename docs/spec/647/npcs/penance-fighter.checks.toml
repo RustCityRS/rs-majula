@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "420ea4e559"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 7: '|LP = See Table'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b858874861"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 10: '|aggressive = Yes'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4cc19edbac"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 11: '|poisonous = No'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "2938d23c8a"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 12: '|immune to poison = No'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "dbd4b38416"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 13: '|attack style = Melee'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "434f4afdb4"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 14: '|max hit = See Table'. Claim matches the infobox text only; the numeric max hit is not compared, as the generator note says it is computed from npc stat strength and the strengthbonus param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e4d8971c23"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 15: '|weakness = Changes every 30 seconds'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5d80a9daaf"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 17: '|examine = What on RuneScape is that?'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "2ea41b00c6"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809, dated 2011-05-18. Infobox line 8: '|slaylvl = No'. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "733c3d8fbc"
-result = "ok"
-detail = "wiki Penance Fighter, revid 546809 (2011-05-18), line 9: '|members = Yes'. Build date 2011-05-23, so not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "37067e7c29"
-result = "ok"
-detail = "wiki Penance Fighter, revid 546809 (2011-05-18), line 16: '|always drops = 2 Red eggs, 2 Green eggs, 2 Blue eggs'. Build date 2011-05-23, so not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "f857270440"
-result = "ok"
-detail = "wiki Penance Fighter revid 546809 (2011-05-18), raw infobox line 6: '|level = 30-77'. Matches the claim exactly. Single source, so the spec's needs-a-second-source status still applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "barbassault_pen_fighter_lv1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -164,5 +67,101 @@ fact = "barbassault_pen_fighter_lv9-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Primary button section, line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 132899 [barbassault_pen_fighter_lv9]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f857270440"
+result = "ok"
+detail = "revid 546809, 2011-05-18 (before build 2011-05-23). Infobox line 6: |level = 30-77. Numbers 30 and 77 both match. Wave table lines 29-77 also show 30 to 77 for waves 1-9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "420ea4e559"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 7: |LP = See Table."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b858874861"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4cc19edbac"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2938d23c8a"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 12: |immune to poison = No. (The best-matching lines only showed line 8, slaylvl; the full text settles it.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "dbd4b38416"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "434f4afdb4"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 14: |max hit = See Table. Wave table (lines 27-77) gives per-wave max hits 40 to 90. The note says our max hit is not compared here, so only the wiki value is checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e4d8971c23"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 15: |weakness = Changes every 30 seconds. Number 30 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5d80a9daaf"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 17: |examine = What on RuneScape is that?"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2ea41b00c6"
+result = "ok"
+detail = "revid 546809, 2011-05-18. Infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "733c3d8fbc"
+result = "ok"
+detail = "wiki Penance Fighter, revid 546809, dated 2011-05-18 (before build 2011-05-23). Line 9: |members = Yes. Numbers in claim: 2011 (wiki-era label, matches revid date 2011-05-18). No other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "37067e7c29"
+result = "ok"
+detail = "wiki Penance Fighter, revid 546809, dated 2011-05-18 (before build 2011-05-23). Line 16: |always drops = 2 Red eggs, 2 Green eggs, 2 Blue eggs. Numbers in claim: 2 (Red), 2 (Green), 2 (Blue), 2011 (wiki-era label, matches revid date); all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

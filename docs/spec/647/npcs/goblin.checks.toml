@@ -23,120 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c7b7e42bc3"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 5: '|LP = 30, 50, 67, 120, 170' matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c3c8a12e72"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 11: '|aggressive = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a7c51b037e"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 12: '|poisonous = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8ac1fd9dd8"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 13: '|immune to poison = No' matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "debb9e0d27"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 14: 'attack style = [[Melee]]' matches the claim 'Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "4c83654f87"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 15: 'max hit = 150 (approx)-30' and line 16: 'max hit = 16' match the claim '150 (approx)-30; 16' exactly. Our computed max hit was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6fa91ccb5d"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 18: |weakness = Anything"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "10cd91ec05"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 17: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "25cf5042a8"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, infobox examine lines 21-25: '*An ugly, green creature.' (21), '*These goblins have grown strong.' (22), '*An ugly goblin... bleurgh!' (23), '*A soldier to the death.' (24), '*For Lumbridge and Draynor task \"Intervention\": An ugly, green creature, being menacing.' (25; the label is bold in the wikitext, which is markup only)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "392abfb3c3"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e29794ec30"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 10: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "98ef67b388"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 19: |always drops = Bones; also the 100% drop table line 57: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "4cdc6bdd8e"
-result = "ok"
-detail = "wiki Goblin (monster) revid 534551, 2011-05-20, lines 32-46: intro 'Goblins can be found in various places, including:' (32) and all 14 location bullets in claim order (33-46: Lumbridge ... Crossroads of Draynor)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ae18aba7b6"
-result = "ok"
-detail = "Wiki Goblin (monster) revid 534551 (2011-05-20), line 4: '|level = 1, 2, 5, 11, 13, 16, 25, 97', which matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "goblin-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -801,11 +687,124 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ae18aba7b6"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 4: |level = 1, 2, 5, 11, 13, 16, 25, 97. All eight numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c7b7e42bc3"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 5: |LP = 30, 50, 67, 120, 170. All five numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c3c8a12e72"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a7c51b037e"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8ac1fd9dd8"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "debb9e0d27"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4c83654f87"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 15: |max hit = 150 (approx)-30; line 16: |max hit = 16. Numbers 150, 30, 16 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6fa91ccb5d"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 18: |weakness = Anything."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "10cd91ec05"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), line 17: |attack speed = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "25cf5042a8"
+result = "ok"
+detail = "wiki Goblin revid 534551 (2011-05-20), lines 21-25: '*An ugly, green creature.' (21), '*These goblins have grown strong.' (22), '*An ugly goblin... bleurgh!' (23), '*A soldier to the death.' (24), '*For Lumbridge and Draynor task \"Intervention\": An ugly, green creature, being menacing.' (25). All five options match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "392abfb3c3"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: line 8 '|slaylvl = 1'. Numbers in claim: 1, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e29794ec30"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: line 10 '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "98ef67b388"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: line 19 '|always drops = Bones'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4cdc6bdd8e"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: lead-in line 32 'Goblins can be found in various places, including:' and 14 bullets on lines 33-46 match the claim's 14 locations in order (Lumbridge text incl. Draynor/Wizard's Tower path, Goblin Village, Port Sarim, Digsite, Stronghold Of Security, Underground Pass, Goblin Cave, Coal Trucks, Myreque Hideout holes in Mort Myre, God Wars Dungeon, Cave near observatory, East of Gunnarsgrunn south of Grand Exchange, Ardougne, Crossroads of Draynor). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-goblin"
 claim_hash = "fa3b5da660"
 result = "ok"
-detail = "wiki Goblin (monster) revid 534551, dated 2011-05-20 (before build 2011-05-23). Full text docs/spec/647/npcs/goblin.toml source at wiki-dump/wiki-534551.txt lines 55-135. All 57 claimed rows match the source rows in order: 100% drop Bones x1 Always (line 57); Weapons and armour 17 rows (lines 62-78), including Sling note 'They're dropped independently from the drop table' (ref, line 67) and Bronze spear/javelin members marks (not in claim, not a conflict); Runes 8 rows (lines 84-91); Herbs (members only) 11 rows (lines 96-106); Other items 20 rows (lines 115-134), including Bread dough, Cabbage, Goblin mail, Grapes with the 'From level 2 Goblins' ref (line 117/122/123), Goblin skull 'Only during the Rag and Bone Man quest' (line 126), Green/Red goblin mail notes (lines 127-128). Numbers checked: x1 on all single rows; Bronze arrow 4-20; Bronze bolts 8; Bronze javelin 5; Iron arrow 3-6; Air rune 2-6; Earth rune 4; Body rune 7; Water rune 6; Mind rune 2-18; Coins 1-24; Grapes 1-3; level 2 (ref lv2). Every number matches the source."
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: every row in the claim matches its DropsLine in section order (Bones line 57 under 100% drop; Weapons and armour lines 62-78; Runes lines 84-91; Herbs lines 96-106; Other items lines 115-134), with the same quantity and rarity. Numbers in claim, all found: quantities 1, 4-20, 8, 5, 3-6, 2-6, 4, 7, 6, 2-18, 1-24, 1-3. Notes found: line 67 'They're dropped independently from the drop table' (Sling); line 117 'From level 2 Goblins' (Bread dough, also refs on cabbage, goblin mail, grapes); line 126 'Only during the Rag and Bone Man quest' (Goblin skull); lines 127-128 'Only from Goblins in Goblin village wearing green/red'. Charms section is the unexpanded template {{Charm:Goblin}} (line 110), not listed in the claim, as stated."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -813,7 +812,7 @@ by = "haiku-5.5"
 fact = "drops-goblin_red_soldier_2"
 claim_hash = "fa3b5da660"
 result = "ok"
-detail = "wiki Goblin (monster) revid 534551, dated 2011-05-20 (before build 2011-05-23). Full text docs/spec/647/npcs/goblin.toml source at wiki-dump/wiki-534551.txt lines 55-135. All 57 claimed rows match the source rows in order: 100% drop Bones x1 Always (line 57); Weapons and armour 17 rows (lines 62-78), including Sling note 'They're dropped independently from the drop table' (ref, line 67) and Bronze spear/javelin members marks (not in claim, not a conflict); Runes 8 rows (lines 84-91); Herbs (members only) 11 rows (lines 96-106); Other items 20 rows (lines 115-134), including Bread dough, Cabbage, Goblin mail, Grapes with the 'From level 2 Goblins' ref (line 117/122/123), Goblin skull 'Only during the Rag and Bone Man quest' (line 126), Green/Red goblin mail notes (lines 127-128). Numbers checked: x1 on all single rows; Bronze arrow 4-20; Bronze bolts 8; Bronze javelin 5; Iron arrow 3-6; Air rune 2-6; Earth rune 4; Body rune 7; Water rune 6; Mind rune 2-18; Coins 1-24; Grapes 1-3; level 2 (ref lv2). Every number matches the source."
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20: every row in the claim matches its DropsLine in section order (Bones line 57 under 100% drop; Weapons and armour lines 62-78; Runes lines 84-91; Herbs lines 96-106; Other items lines 115-134), with the same quantity and rarity. Numbers in claim, all found: quantities 1, 4-20, 8, 5, 3-6, 2-6, 4, 7, 6, 2-18, 1-24, 1-3. Notes found: line 67 'They're dropped independently from the drop table' (Sling); line 117 'From level 2 Goblins' (Bread dough, also refs on cabbage, goblin mail, grapes); line 126 'Only during the Rag and Bone Man quest' (Goblin skull); lines 127-128 'Only from Goblins in Goblin village wearing green/red'. Charms section is the unexpanded template {{Charm:Goblin}} (line 110), not listed in the claim, as stated."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "goblin:drops-goblin"

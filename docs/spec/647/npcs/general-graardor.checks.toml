@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5d034d9b86"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 9: |LP = 2,540."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b76d9f0e11"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 12: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e2ec0faac4"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 13: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5b5e26fbef"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 15: |immune to poison = Yes. This checks the wiki claim only; the implementation gap in the input note (no poison-immunity param in the npc cache or poison scripts) is not a source verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3e028b2e92"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 16: |attack style = [[Melee]], [[Magical ranged|Magical Ranged]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ca415da0eb"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 17: |max hit = 610 (melee), 355 (Magical Ranged); prose line 23 gives the same values. The input note says our max hit is computed by a proc from stat strength and strengthbonus; that comparison is not made here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7e3334d9dc"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 18: |weakness = [[Slash]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "032669ea4a"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 14: |attack speed = 5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8a1e7bfed9"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 20: |examine = A huge war chief."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6e5d76f72d"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 10: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a6609038fe"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 11: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c70b73cbda"
-result = "ok"
-detail = "wiki General Graardor revid 533936 (2011-05-13), infobox line 19: |always drops = [[Ourg bones (General Graardor)|Ourg bones]]; drop table line 72: {{DropsLine|Name=Ourg bones (General Graardor)|Quantity=1|Rarity=Always}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7ce71e2840"
-result = "ok"
-detail = "Wiki General Graardor revid 533936 (2011-05-13), Infobox Monster line 8: '|level = 624'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "general_graardor-void"
-claim_hash = "d285bd6c83"
-result = "ok"
-detail = "Void code ~/src/void/data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml line 17: 'immune_poison = true'. Later code, judged only on whether it states the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "general_graardor-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -120,10 +7,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7ce71e2840"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 8: |level = 624. Numbers: 624 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5d034d9b86"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 9: |LP = 2,540. Numbers: 2,540 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b76d9f0e11"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e2ec0faac4"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5b5e26fbef"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 15: |immune to poison = Yes. This checks the source only; the IMPL GAP noted for the npc cache and poison scripts is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3e028b2e92"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 16: |attack style = [[Melee]], [[Magical ranged|Magical Ranged]], i.e. Melee, Magical Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ca415da0eb"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 17: |max hit = 610 (melee), 355 (Magical Ranged). Numbers: 610 and 355 match. The max-hit formula is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7e3334d9dc"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 18: |weakness = [[Slash]], i.e. Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "032669ea4a"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 14: |attack speed = 5. Numbers: 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8a1e7bfed9"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), line 20: |examine = A huge war chief.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6e5d76f72d"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), full text line 10: '|slaylvl = No'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a6609038fe"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), full text line 11: '|members = Yes'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c70b73cbda"
+result = "ok"
+detail = "wiki General Graardor revid 533936 (2011-05-13), full text line 19 (infobox 'always drops = Ourg bones') and line 72 ('DropsLine Name=Ourg bones (General Graardor) Quantity=1 Rarity=Always' under 100% Drop). Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "c90500072d"
 result = "ok"
-detail = "Wiki General Graardor revid 533936 (2011-05-13), full wikitext. The Drops section (lines 69-143) has the same rows, in the same page order, with the same quantities and rarities as the claim: 100% Drop Ourg bones x1 Always (l.72); Runes Nature 60-70 Uncommon, Law 41-45 Rare, Death 40-50 Very rare (l.77-79); Weapons l.87-97; Armour l.102-109; Gems and Ores Adamantite ore 16-20 (noted) Common, Coal 115-120 (noted) Common, four Uncut gems x1 Uncommon (l.114-119); Other l.124-142, including Coins 293-21000 Common (l.124), Femur bone x1 Common with the Fur 'n' Seek/Wish list note (l.126), Magic logs 15-20 (noted) Uncommon (l.127), Super restore (4) x3 Uncommon (l.128), Grimy snapdragon x3 Uncommon (l.129), Godsword shards 1-3 x1 Uncommon (l.130-132), Long bone and Curved bone x1 Uncommon (l.133-134), Bandos hilt x1 Rare (l.135), Tooth and Loop half of a key x1 Rare (l.136-137), Clue scroll (hard) x1 Rare (l.138), Starved ancient effigy x1 Rare (l.139), Chaos talisman x1 Very rare (l.140), Clue scroll (elite) x1 Very rare (l.141), Rare drop table Varies Rare (l.142). Charms (l.83) is the unexpanded template, as the claim says. Numbers in the claim (1, 60-70, 41-45, 40-50, 12-20, 5-9, 135-155, 38-43, 16-20, 115-120, 293-21000, 3, 15-20, 4, 2, 3) all match the source. No source of the claim is later than the build date."
+detail = "wiki General Graardor revid 533936 (2011-05-13), Drops section full text lines 69-143. All 19 + 4 + 8 + 8 + 11 + 3 rows match in section, order, quantity and rarity: 100% Drop line 72; Runes lines 77-79 (60-70 Uncommon, 41-45 Rare, 40-50 Very rare); Weapons lines 87-97 (1 Common x3, 1 Rare x3, 1 Very rare, 12-20, 5-9, 135-155, 38-43 Very rare); Armour lines 102-109 (1 Common, 1 Rare x5, 1 Very rare x2); Gems and Ores lines 114-119 (16-20 noted Common, 115-120 noted Common, 1 Uncommon x4); Other lines 124-142 (293-21000 Common, 1 Common snapdragon seed and femur bone, 15-20 noted, 3 x2, 1 Uncommon x5, 1 Rare x5, 1 Very rare x2, Varies Rare). Femur bone note matches ref line 126 ('Only obtainable during the Fur n Seek/Wish list'). Numbers checked: 1, 60-70, 41-45, 40-50, 12-20, 5-9, 135-155, 38-43, 16-20, 115-120, 293-21000, 15-20, 3, 4 (in item name 'Super restore (4)'). The IMPL GAP note is not part of this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "general_graardor-void"
+claim_hash = "d285bd6c83"
+result = "ok"
+detail = "void ~/src/void/data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml line 17 (section [general_graardor]): 'immune_poison = true'. Void code, not a 2011 source; judged only on whether the code says the claim. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

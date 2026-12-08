@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "efa1d30970"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 7: |LP = Varies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "50244fc0e6"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6b023edb60"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dfc2f771e6"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 12: |immune to poison = Yes. The source states the immunity; the implementation gap noted in the check input (no poison-immunity param in the npc cache, poison scripts do not check one) is not a source question and was not judged here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e9c507c7d3"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 13: |attack style = [[Melee]] and [[Magic]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a5778f5ba7"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 15: |max hit = Varies. The claim matches the infobox value. The computed max hit was not checked against the formula, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "680724e16e"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 16: |weakness = [[Stab]] and [[Ranged]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "f1851c1044"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 14: |attack speed = 8."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "417fc26c84"
-result = "ok"
-detail = "wiki revid 520435 (2011-05-22), line 18: |examine = A soldier of a demon army."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "4b59c3234d"
-result = "ok"
-detail = "wiki Bal'lak the Pummeller, revid 520435, 2011-05-22 (before build 2011-05-23), line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1204bea7ec"
-result = "ok"
-detail = "wiki Bal'lak the Pummeller, revid 520435, 2011-05-22 (before build 2011-05-23), line 9: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "45ac1fe5b9"
-result = "ok"
-detail = "wiki Bal'lak the Pummeller, revid 520435, 2011-05-22 (before build 2011-05-23), line 17: |always drops = Nothing"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c72bbc5e64"
-result = "ok"
-detail = "wiki Bal'lak the Pummeller, revid 520435, 2011-05-22 (before the 2011-05-23 build). Line 6 (infobox |level) reads 'Varies (91, 108, 127, 150, 174, 196, 228, 262, 301, 343, 388, 433, 487, 528)', which matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "rand_war_demon_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -215,10 +110,115 @@ detail = "Cache all.npc:225478 (npc rand_war_demon_14) has op2=Attack. Wiki Game
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c72bbc5e64"
+result = "ok"
+detail = "wiki Bal'lak the Pummeller revid 520435 (2011-05-22, before build 2011-05-23) line 6: |level = Varies (91, 108, 127, 150, 174, 196, 228, 262, 301, 343, 388, 433, 487, 528). All 14 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "efa1d30970"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 7: |LP = Varies. Claim 'Varies' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "50244fc0e6"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6b023edb60"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dfc2f771e6"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 12: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e9c507c7d3"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 13: |attack style = [[Melee]] and [[Magic]]. Line 24 also says Bal'lak will use Melee and Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a5778f5ba7"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 15: |max hit = Varies. Claim 'Varies.' matches including the period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "680724e16e"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 16: |weakness = [[Stab]] and [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "f1851c1044"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 14: |attack speed = 8. Number 8 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "417fc26c84"
+result = "ok"
+detail = "wiki revid 520435 (2011-05-22) line 18: |examine = A soldier of a demon army."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4b59c3234d"
+result = "ok"
+detail = "wiki Bal'lak the Pummeller revid 520435 (2011-05-22, before build 2011-05-23), infobox line 8: '|slaylvl = No'. Claim 'No' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1204bea7ec"
+result = "ok"
+detail = "wiki Bal'lak the Pummeller revid 520435 (2011-05-22, before build 2011-05-23), infobox line 9: '|members = No'. Claim 'No' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "45ac1fe5b9"
+result = "ok"
+detail = "wiki Bal'lak the Pummeller revid 520435 (2011-05-22, before build 2011-05-23), infobox line 17: '|always drops = Nothing'. Claim 'Nothing' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "734de3ef30"
 result = "ok"
-detail = "Wiki Bal'lak the Pummeller revid 520435 (2011-05-22), wiki-520435.txt lines 40-51, Drops table in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal warhammer each Quantity=1 Rarity=Random; Dungeoneering journals Quantity=Various parts Rarity=Common. Matches the claim row for row. Page is dated before the 2011-05-23 build."
+detail = "wiki Bal'lak the Pummeller revid 520435 (2011-05-22, before build 2011-05-23), Drops section lines 40-51, in page order: Novite, Bathus, Marmaros, Kratonite, Fractite, Zephyrium, Argonite, Katagon, Gorgonite, Promethium, Primal warhammer each '{{DropsLine|Quantity=1|Rarity=Random}}' (lines 40-50); 'Dungeoneering journals|Quantity=Various parts|Rarity=Common' (line 51). Claim's 11 warhammer rows x1 Random and journals xVarious parts Common all match. Only number is x1 (matches Quantity=1). No page note limits these rows (line 22 and 28 mention no drop limits)."
 checked = "2026-12-07"
 by = "haiku-5.5"

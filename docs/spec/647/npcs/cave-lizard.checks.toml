@@ -1,88 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c396309a45"
+fact = "rc_zmi_lizard-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 7: |LP = 200"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ded9dd30eb"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 11: |aggressive = Yes; line 22 also says 'The lizards are aggressive to players'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "87e9182035"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e0006590f7"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 13: |immune to poison = No (not in the shown lines, found in full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "405cac0234"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 14: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "49a42f2e51"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 16: |max hit = 50; line 21 text: 'They have a max hit of 50 LP.' Max hit formula output in the generator's note is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "61ba049e57"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 15: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "1b86f9899c"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 18: |examine = A cave dweller."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "871d7cdbd4"
-result = "ok"
-detail = "wiki Cave lizard revid 524836 (2011-05-16), wikitext line 8: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e9567227bf"
-result = "ok"
-detail = "wiki Cave lizard, revid 524836 (2011-05-16, before build 2011-05-23), infobox line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5339d00a88"
-result = "ok"
-detail = "wiki Cave lizard, revid 524836 (2011-05-16): infobox line 17 '|always drops = [[Bones]]'; drops table lines 27-33 list Name = Bones, Rarity = Always; line 22 'They always drop [[Bones]], and nothing else.'"
+detail = "content/647/scripts/_unpack/all.npc:158815-158819: [rc_zmi_lizard] name=Cave lizard, op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources predate the 2011-05-23 build."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -91,15 +11,95 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "2b1a22cb46"
 result = "ok"
-detail = "Wiki Cave lizard revid 524836 (2011-05-16, before build 2011-05-23), Infobox Monster: '|level = 37'."
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 6: |level = 37. Numbers in claim: 37 (matches)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rc_zmi_lizard-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-lp"
+claim_hash = "c396309a45"
 result = "ok"
-detail = "content/647/scripts/_unpack/all.npc:158815-158819: [rc_zmi_lizard] name=Cave lizard, op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources predate the 2011-05-23 build."
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 7: |LP = 200. Numbers in claim: 200 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ded9dd30eb"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 11: |aggressive = Yes. Also line 22: 'The lizards are aggressive to players'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "87e9182035"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e0006590f7"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 13: |immune to poison = No. The shown best-match lines did not include this line; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "405cac0234"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "49a42f2e51"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 16: |max hit = 50; line 21: 'They have a max hit of 50 LP.' Numbers in claim: 50 (matches). The formula note was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "61ba049e57"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 15: |attack speed = 6. Numbers in claim: 6 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1b86f9899c"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 18: |examine = A cave dweller."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "871d7cdbd4"
+result = "ok"
+detail = "wiki Cave lizard revid 524836 (2011-05-16), full text line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e9567227bf"
+result = "ok"
+detail = "wiki Cave lizard, revid 524836 (2011-05-16), line 10: '|members = Yes'. Revid date is before build date 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5339d00a88"
+result = "ok"
+detail = "wiki Cave lizard, revid 524836 (2011-05-16), line 17: '|always drops = [[Bones]]'. Revid date is before build date 2011-05-23. Line 22 also says 'They always drop [[Bones]], and nothing else.' No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -107,6 +107,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "cf2491061b"
 result = "ok"
-detail = "Wiki Cave lizard revid 524836 (2011-05-16), Drops section (lines 24-33): one DropsLine row, Name = Bones, Quantity = 1, Rarity = Always; line 17 '|always drops = Bones'. The page has no other DropsLine rows. Source predates the 2011-05-23 build."
+detail = "wiki Cave lizard, revid 524836 (2011-05-16), Drops section lines 24-33: DropsLine Name = Bones, Quantity = 1, Rarity = Always. Only row on the page. Revid date is before build date 2011-05-23. Numbers in claim: 1 (x1), matches Quantity = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"

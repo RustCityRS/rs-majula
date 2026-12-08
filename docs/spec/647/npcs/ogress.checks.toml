@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "17e9609537"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 7 '|LP = 710' inside {{Infobox Monster}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "0134f234d8"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 12 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "01f957a07d"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 13 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "df496abafd"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 14 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5da2fb4aeb"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 15 '|attack style = [[Melee]] ([[Crush]])'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7c6bcd6656"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 17 '|max hit = 80 (approx)'. Only the wiki text is compared; the strength/formula cross-check was not done here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "db065ad34c"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 18 '|weakness = Crush attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "74e976ced1"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 16 '|attack speed = 6'. The line shown in the lines list (line 22, prose) did not contain it; the full text does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5a2393c734"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18): full text line 20 '|examine = A large and contentious lady ogre.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c6f629c201"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18), line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f7ea560eb1"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18), line 11: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "299eb00902"
-result = "ok"
-detail = "wiki Ogress revid 545866 (2011-05-18), line 19: '|always drops = [[Big bones]]'; line 41: '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}' under '100% drops'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "035988b83d"
-result = "ok"
-detail = "Wiki Ogress revid 545866, dated 2011-05-18 (before build 2011-05-23), infobox line '|level = 69'. Only this one dated 2011 wiki source was checked; the fact is still single-sourced per the spec's needs field."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "afr_ogress_warrior1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -119,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "035988b83d"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 6: |level = 69. Numbers: 69 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "17e9609537"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 7: |LP = 710. Numbers: 710 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0134f234d8"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 12: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "01f957a07d"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "df496abafd"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 14: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5da2fb4aeb"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 15: |attack style = [[Melee]] ([[Crush]]), i.e. Melee (Crush)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7c6bcd6656"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 17: |max hit = 80 (approx). Numbers: 80 found in source. Formula output in [proc,npc_melee_maxhit] not compared (per generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "db065ad34c"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 18: |weakness = Crush attacks"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "74e976ced1"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 16: |attack speed = 6 (the lines shown in the lookup did not contain it; confirmed from the full text). Numbers: 6 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5a2393c734"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18), wikitext line 20: |examine = A large and contentious lady ogre."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c6f629c201"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18, before build 2011-05-23) line 8: |slaylvl = 1. Numbers: 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f7ea560eb1"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18, before build 2011-05-23) line 11: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "299eb00902"
+result = "ok"
+detail = "wiki Ogress revid 545866 (2011-05-18, before build 2011-05-23) line 19: |always drops = [[Big bones]]; line 41: {{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "2f39a71c07"
 result = "ok"
-detail = "wiki-ogress revid 545866 (2011-05-18), wikitext lines 38-52. Line 39 '===100% drops===' has line 41 'Big bones|Quantity=1|Rarity=Always'. Line 48 '===Other drops===' has line 50 'Ogre club|Quantity=1|Rarity=Uncommon', line 51 'Iron spear|Quantity=1|Rarity=Uncommon', line 52 'Long bone|Quantity=1|Rarity=Rare'. Rows are in the claimed order. The Charms section (lines 44-46) is the unexpanded {{Charm:Ogress}} template. No note on the page limits these rows. Numbers: quantity 1 for all four rows, found on lines 41, 50, 51, 52."
+detail = "wiki Ogress revid 545866 (2011-05-18, before build 2011-05-23). Line 41 (under 100% drops, first table): Big bones Quantity=1 Rarity=Always. Line 50 (under Other drops): Ogre club Quantity=1 Rarity=Uncommon. Line 51 (under Other drops): Iron spear Quantity=1 Rarity=Uncommon. Line 52 (under Other drops): Long bone Quantity=1 Rarity=Rare. Line 46 shows {{Charm:Ogress}} unexpanded, consistent with the claim's exclusion of charms. Numbers: quantity 1 for all four rows matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

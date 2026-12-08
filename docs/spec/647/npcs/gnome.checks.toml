@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "a97bee3e11"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 7: |LP = 30."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b2178bee72"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 10: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "91d3ad1733"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e15e1f2c8a"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 12: |immune to poison = No. (Not in the lines shown in the summary; found by opening the full text.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f7a8ac4d70"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 13: |attack style = Melee, Ranged. Prose line 21 agrees: gnomes fight with ranged or melee attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "95b37a3ac0"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 14: |max hit = 15. The wiki value is the only thing checked here; comparison with [proc,npc_melee_maxhit] output was not done, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "0125d30da0"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 15: |weakness = Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "253712ecac"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 17: |examine = Like a mini man!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0e810c18d3"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Full text line 8: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "86b6f186c5"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23). Line 9: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "38f722c0cc"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08. Line 16: '|always drops = [[Bones]]'. Line 49: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "774c03cf51"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420, 2011-05-08. Lines 24-27 list Gnome Empire, Tree Gnome Village (city), Tree Gnome Stronghold, Battlefield of Khazard under '==Locations=='."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6998ad01c4"
-result = "ok"
-detail = "wiki Gnome (monster) revid 534420 (2011-05-08), line 6: '|level = 1' in the Infobox Monster. Date is before build 2011-05-23. Single source, so the generator's 'needs a second source' status still applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "gnome-void"
-claim_hash = "b8d13a7072"
-result = "ok"
-detail = "void data/area/kandarin/arandar/arandar.npcs.toml, line 31 inside [gnome] (id 66): drop_table = 'bones'. Void is later code, judged only on whether it says the claim; it does. Not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnome-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -158,10 +46,123 @@ detail = "Game controls revid 533770 (2011-04-29, before build): line 15 reads '
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6998ad01c4"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 6: '|level = 1'. Numbers: 1 = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a97bee3e11"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 7: '|LP = 30'. Numbers: 30 = 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b2178bee72"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 10: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "91d3ad1733"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e15e1f2c8a"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 12 (full text file): '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f7a8ac4d70"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 13: '|attack style = Melee, Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "95b37a3ac0"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 14: '|max hit = 15'. Numbers: 15 = 15. Our max hit is computed in [proc,npc_melee_maxhit] and was not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0125d30da0"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 15: '|weakness = Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "253712ecac"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 17: '|examine = Like a mini man!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0e810c18d3"
+result = "ok"
+detail = "wiki Gnome (monster) revid 534420, 2011-05-08 (before build 2011-05-23), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "86b6f186c5"
+result = "ok"
+detail = "wiki Gnome (monster), revid 534420, 2011-05-08 (before build 2011-05-23). Line 9: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "38f722c0cc"
+result = "ok"
+detail = "wiki Gnome (monster), revid 534420, 2011-05-08 (before build 2011-05-23). Line 16: |always drops = [[Bones]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "774c03cf51"
+result = "ok"
+detail = "wiki Gnome (monster), revid 534420, 2011-05-08 (before build 2011-05-23). Lines 24-27 under ==Locations==: Gnome Empire; Tree Gnome Village (city); Tree Gnome Stronghold; Battlefield of Khazard. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "d05ba6ae3a"
 result = "ok"
-detail = "Gnome revid 534420 (2011-05-08, before build; date from the source listing, not in the dump): line 49 {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}; line 50 {{DropsLine|Name=Lemon|Quantity=1|Rarity=}}; line 51 {{DropsLine|Name=Lime|Quantity=1|Rarity=}}. Row order and rarity fields match the claim. Not in the claim: line 51 has trailing text 'coctail shaker rare (2,4 %' and line 54 has 'cocktail shaker rare(2,4%)' outside the table. The claim lists only the three DropsLine rows, so it is not contradicted."
+detail = "wiki Gnome (monster), revid 534420, 2011-05-08 (before build 2011-05-23). Drops table, page order: line 49 {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}; line 50 {{DropsLine|Name=Lemon|Quantity=1|Rarity=}}; line 51 {{DropsLine|Name=Lime|Quantity=1|Rarity=}}. Numbers: quantity 1 for each row, all found. Note: line 51 has trailing text 'coctail shaker rare (2,4 %' and line 54 'cocktail shaker rare(2,4%)'. These attach to a cocktail shaker, not to the Lime row's rarity field, so the Lime row has no rarity given, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome-void"
+claim_hash = "b8d13a7072"
+result = "ok"
+detail = "void data/area/kandarin/arandar/arandar.npcs.toml (later code, judged on content only). Section [gnome], id = 66, line 31: drop_table = \"bones\". Matches the claim drop_table=bones. No other numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

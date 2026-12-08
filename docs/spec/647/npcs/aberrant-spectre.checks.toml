@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "7a56970d7c"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 7: |LP = 900. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "802bdd078c"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 16: |aggressive = Yes ([[Slayer Tower]])<br>No ([[Pollnivneach Slayer Dungeon]]). With links unwrapped, the claim text is this field with the <br> dropped. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "af27e03ebc"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 17: |poisonous = No. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "90911871df"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 18: |immune to poison = No. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ddae807450"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 19: |attack style = [[Magic]]. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "c13bb18600"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 21: |max hit = 119 (160 without [[Nose peg]] or [[Slayer helmet]], [[full slayer helmet]]). Claim matches with links unwrapped. The max hit formula is not compared here, per the generator note. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3134b50329"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 22: |weakness = [[Salve amulet]] [[Salve amulet (e)|(e)]], Crush. With links unwrapped, this is Salve amulet (e), Crush. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "90477d5499"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 20: |attack speed = 6. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "400754a3f1"
-result = "ok"
-detail = "wiki Aberrant spectre, revid 517346 (2011-05-21), line 24: |examine = A very smelly ghost.}}. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9bd14173c8"
-result = "ok"
-detail = "wiki-aberrant-spectre, revid 517346, 2011-05-21: infobox line 8 '|slaylvl = 60'; line 27 'Aberrant spectres are Slayer monsters that require level 60 Slayer to kill'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "aadc3a94cf"
-result = "ok"
-detail = "wiki-aberrant-spectre, revid 517346, 2011-05-21: infobox line 15 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "2351530aa7"
-result = "ok"
-detail = "wiki-aberrant-spectre, revid 517346, 2011-05-21: infobox line 23 '|always drops = None' (line not in the shown lines; read from the full text file)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "2cd1e3dd98"
-result = "ok"
-detail = "wiki-aberrant-spectre, revid 517346, 2011-05-21: line 36 '*[[Morytania Slayer Tower]] (middle floor)' and line 38 '*[[Pollnivneach Slayer Dungeon]]' under 'Locations'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1e50d9eef1"
-result = "ok"
-detail = "Wiki Aberrant spectre revid 517346 (2011-05-21, before build 2011-05-23) Infobox Monster line 6: '|level = 96'. The cache vislevel=96 in the slayer_abberant_spectre_1 and smki_abberant_spectre_1 blocks agrees but is not used as the verdict source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "slayer_abberant_spectre_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -175,10 +63,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1e50d9eef1"
+result = "ok"
+detail = "wiki Aberrant spectre revid 517346 (2011-05-21), infobox line 6: |level = 96. Numbers: 96 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7a56970d7c"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 7: |LP = 900. Numbers: 900 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "af27e03ebc"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 17: |poisonous = No. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "90911871df"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 18: |immune to poison = No. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ddae807450"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 19: |attack style = [[Magic]]. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c13bb18600"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 21: |max hit = 119 (160 without [[Nose peg]] or [[Slayer helmet]], [[full slayer helmet]]). Numbers: 119 and 160 both match. Our formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3134b50329"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 22: |weakness = [[Salve amulet]] [[Salve amulet (e)|(e)]], Crush. With links stripped, this is 'Salve amulet (e), Crush'. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "90477d5499"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 20: |attack speed = 6. Numbers: 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "400754a3f1"
+result = "ok"
+detail = "wiki revid 517346 (2011-05-21), infobox line 24: |examine = A very smelly ghost. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9bd14173c8"
+result = "ok"
+detail = "wiki Aberrant spectre, revid 517346, 2011-05-21 (before build 2011-05-23). Infobox line 8: '|slaylvl = 60'. Line 27 also says 'require level 60 Slayer to kill'. Numbers in claim: 60 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "aadc3a94cf"
+result = "ok"
+detail = "wiki Aberrant spectre, revid 517346, 2011-05-21 (before build 2011-05-23). Infobox line 15: '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2351530aa7"
+result = "ok"
+detail = "wiki Aberrant spectre, revid 517346, 2011-05-21 (before build 2011-05-23). Infobox line 23: '|always drops = None'. Found in the full text file, not in the lines first shown. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "2cd1e3dd98"
+result = "ok"
+detail = "wiki Aberrant spectre, revid 517346, 2011-05-21 (before build 2011-05-23). Locations section lines 35-38: '*[[Morytania Slayer Tower]] (middle floor)' then '*[[Pollnivneach Slayer Dungeon]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "0085380eda"
 result = "ok"
-detail = "wiki Aberrant spectre revid 517346 (2011-05-21), full text read because the shown lines did not include the table. Drops section at lines 114-179 matches every row in name, quantity and rarity: Seeds 116-127 (12 rows, 5 Common, 3 Uncommon, 4 Rare), Herbs 132-142 (11 rows, 8 Common, 3 Uncommon, quantity 1-3), Weapons/Armour 147-157 (10 rows, quantity 1 except Rune javelin 5, Very rare on 4 rows), Other drops 165-178 (13 rows, Coins quantity 367, 460 Uncommon, Rare drop table quantity Varies Rare). Total 46 rows in both claim and source. Numbers in claim: 1, 1-3, 5, 367, 460, all found in source lines 116-178. Charms template {{Charm:Aberrant_spectre}} at line 112 is not expanded, as claimed."
+detail = "wiki Aberrant spectre, revid 517346, 2011-05-21 (before build 2011-05-23). Full Drops section, lines 110-179, checked row by row; all 46 rows match name, quantity, rarity and section. Seeds (lines 116-127): 12 rows, 1 Common x5, 1 Uncommon x3, 1 Rare x4. Herbs (lines 132-142): 11 rows, quantity 1-3, 8 Common and 3 Uncommon. Weapons/Armour (lines 147-157): 10 rows, Rune javelin Quantity=5 Very rare, others as claimed. Other drops (lines 165-178): 13 rows, Coins Quantity='367, 460' Uncommon, Rare drop table Quantity='Varies' Rare, Champion scroll and Starved ancient effigy Very rare. Charms line 112 is the template {{Charm:Aberrant_spectre}}, not expanded. Numbers in claim: 1, 1-3, 5, 367, 460, and row counts; all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3ff12d0caf"
+result = "ok"
+detail = "wiki Aberrant spectre revid 517346, 2011-05-21 (before build 2011-05-23). Infobox line 16: '|aggressive = Yes ([[Slayer Tower]])<br>No ([[Pollnivneach Slayer Dungeon]])', which matches the claim's Yes (Slayer Tower) / No (Pollnivneach Slayer Dungeon) once the link markup is stripped. No numbers in the claim beyond Yes/No."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,104 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cefbd03aaf"
+fact = "fw_fenris_wolf-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 10: '|LP = 20,000'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "748b1e6450"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 13: '|aggressive = Yes'; line 33 says 'Hati was aggressive'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2db9431158"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 14: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d2d479aa4f"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 18: '|immune to poison = Yes'. This checks the wiki infobox only; the engine gap noted in the check request (npc cache has no poison-immunity param) is not a source fact and is not judged here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b88c611205"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 15: '|attack style = Magic, Melee'; line 37 says 'Hati had a melee attack and a magic attack'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "05bf60848d"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 17: '|max hit = 244 (melee), 367 (magic)'. This checks the wiki text only; the comparison against our computed max hit was not part of this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "0e27f1cc13"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 19: '|weakness = Magic, Stab'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "ac6bc4504d"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 16: '|attack speed = varies'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "82028bda27"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), wiki-dump line 21: '|examine = The legendary wolf.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9e58e761b6"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18, before build 2011-05-23), Infobox Monster line 11: '|slaylvl = no'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1d21a81f34"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18, before build 2011-05-23), Infobox Monster line 12: '|members = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1958dcc018"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18, before build 2011-05-23), Infobox Monster line 20: '|always drops = [[Wolf bones]]'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "ccdde5bb03"
-result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18, before build 2011-05-23), Locations section lines 53-57 (gallery): 'File:Hati1.png', 'File:Hati2.png', 'File:Hati3.png'. Matches the claim."
+detail = "Cache all.npc line 279072 in block [fw_fenris_wolf] (name=Hati, vislevel=654) reads op2=Attack. Wiki Game controls revid 533770 (dated 2011-04-29 per the source listing) says: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -107,16 +11,111 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "06367d1cf8"
 result = "ok"
-detail = "wiki Hati revid 536683 (2011-05-18), infobox line 9: '|level = 654'. Line 31 also says 'Hati had a combat level of 654'. Revid date is before the 2011-05-23 build."
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 9: '|level = 654'. Body line 31 also says 'combat level of 654'. Numbers: 654 in claim, 654 in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cefbd03aaf"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 10: '|LP = 20,000'. Numbers: 20,000 in claim, 20,000 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "fw_fenris_wolf-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "748b1e6450"
 result = "ok"
-detail = "Cache all.npc line 279072 in block [fw_fenris_wolf] (name=Hati, vislevel=654) reads op2=Attack. Wiki Game controls revid 533770 (dated 2011-04-29 per the source listing) says: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim match."
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 13: '|aggressive = Yes'. Body line 33: 'Hati was aggressive'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2db9431158"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d2d479aa4f"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 18: '|immune to poison = Yes'. The 'IMPL GAP' note (npc cache has no poison-immunity param, poison scripts do not check one) is a code-side gap and does not change this source check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b88c611205"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 15: '|attack style = Magic, Melee'. Body line 37: 'Hati had a melee attack and a magic attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "05bf60848d"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 17: '|max hit = 244 (melee), 367 (magic)'. Numbers: 244 and 367 in claim, 244 and 367 in source. The formula note in the generator output is not part of this wiki claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0e27f1cc13"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 19: '|weakness = Magic, Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "ac6bc4504d"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 16: '|attack speed = varies'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "82028bda27"
+result = "ok"
+detail = "wiki Hati revid 536683 (2011-05-18), infobox line 21: '|examine = The legendary wolf.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9e58e761b6"
+result = "ok"
+detail = "wiki Hati, revid 536683 (2011-05-18, before build 2011-05-23), infobox line 11: '|slaylvl = no'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1d21a81f34"
+result = "ok"
+detail = "wiki Hati, revid 536683 (2011-05-18, before build 2011-05-23), infobox line 12: '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1958dcc018"
+result = "ok"
+detail = "wiki Hati, revid 536683 (2011-05-18, before build 2011-05-23), infobox line 20: '|always drops = [[Wolf bones]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "ccdde5bb03"
+result = "ok"
+detail = "wiki Hati, revid 536683 (2011-05-18, before build 2011-05-23), Locations gallery lines 54-56: 'File:Hati1.png', 'File:Hati2.png', 'File:Hati3.png'. Numbers in claim (1, 2, 3 in filenames) all found in those lines."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -124,6 +123,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "a781b0b859"
 result = "ok"
-detail = "Wiki Hati revid 536683 (dated 2011-05-18, before the 2011-05-23 build) Drops section, in page order: line 61 '{{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}}'; line 62 'Hati head|Quantity=1|Rarity=Common|...|Raritynotes = (80% chance)'; line 63 'Hati paws|Quantity=1|Rarity=Common|...|Raritynotes = (80% chance)'. All three rows, quantities, rarities, notes and order match the claim. No note on the page limits these rows to places, levels or quests."
+detail = "wiki Hati, revid 536683 (2011-05-18, before build 2011-05-23), Drops section lines 61-63 in page order: '{{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}}', '{{DropsLine|Name=Hati head|Quantity=1|Rarity=Common|...|Raritynotes = (80% chance)}}', '{{DropsLine|Name=Hati paws|Quantity=1|Rarity=Common|...|Raritynotes = (80% chance)}}'. Numbers in claim: 1 (x1 each), 80% in both notes; all match. The IMPL GAP note is not part of the claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

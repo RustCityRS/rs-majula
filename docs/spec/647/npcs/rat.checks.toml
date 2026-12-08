@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9b6bc4dbfa"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 8: |LP = 20"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "27fce60784"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 12: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8c201d5b19"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 13: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e5e57c2a4f"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 14: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0c7fa12c60"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 15: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "05d777c18a"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 16: |max hit = 15. Our computed max hit from strength/strengthbonus was not compared (per the generator note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6c56ad853a"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 18: |weakness = Slash / Controlled attacks"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "51a3c76a5d"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 21: |attack speed = 6}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "959c2966fe"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), line 20: |examine = A popular dwarven delicacy."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0822c03044"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18, before build 2011-05-23) infobox line 9: |slaylvl = 1."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a9ec8a4cdc"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18) infobox line 11: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "04710965f3"
-result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18) infobox line 19: |always drops = Bones (Only in the Stronghold of Security)<br/>Nothing. Line 23 and line 46 agree that bones come only from rats in the Stronghold of Security."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b4b0a8862c"
-result = "ok"
-detail = "Wiki Rat revid 549216 (2011-05-18, before build 2011-05-23): wikitext line 7 '|level = 1' inside {{Infobox Monster}} (line 2). Date is not source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rat-void"
-claim_hash = "e2eb42aa8e"
-result = "ok"
-detail = "Void (later code, judged only on content) data/entity/npc/animal/rat/rat.npcs.toml: [rat] at line 1, line 9 'drop_table = \"rat\"'. Matches the claim drop_table=rat for 'rat'. Lines 22 and 34 (stronghold_rat_2, stronghold_giant_rat) are other npcs and were not used."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rat-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -150,10 +38,123 @@ detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b4b0a8862c"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 7: |level = 1. Claim value 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9b6bc4dbfa"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 8: |LP = 20. Claim value 20 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "27fce60784"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 12: |aggressive = No. Claim value No matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8c201d5b19"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 13: |poisonous = No. Claim value No matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e5e57c2a4f"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 14: |immune to poison = No. Claim value No matches. The lines shown in the header did not include line 14; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0c7fa12c60"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 15: |attack style = [[Melee]]. Claim value Melee matches. The lines shown in the header did not include line 15; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "05d777c18a"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 16: |max hit = 15. Claim value 15 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6c56ad853a"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 18: |weakness = Slash / Controlled attacks. Claim value matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "51a3c76a5d"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 21: |attack speed = 6}}. Claim value 6 matches. The lines shown in the header did not include line 21; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "959c2966fe"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18), line 20: |examine = A popular dwarven delicacy. Claim text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0822c03044"
+result = "ok"
+detail = "wiki Rat revid 549216, 2011-05-18 (before build 2011-05-23). Line 9: '|slaylvl = 1'. Number 1 in claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a9ec8a4cdc"
+result = "ok"
+detail = "wiki Rat revid 549216, 2011-05-18 (before build 2011-05-23). Line 11: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-rat"
 claim_hash = "6ca867bd8e"
 result = "ok"
-detail = "wiki Rat revid 549216 (2011-05-18), Drops table in page order: Bones Quantity 1 Always (line 30); Rat bone Quantity 1 Always (line 31); Rat's tail Quantity 1 Common (line 32). Page notes: Bones only for some rats; Rat bone only after Rag and Bone Man; Rat's tail only during Witch's Potion."
+detail = "wiki Rat revid 549216, 2011-05-18 (before build 2011-05-23). Drops table lines 30-32: 'Bones Quantity = 1 Rarity = Always' (line 30); 'Rat bone Quantity = 1 Rarity = Always' (line 31); 'Rat's tail Quantity = 1 Rarity = Common' (line 32). Numbers 1 x3 all match. Page notes limit Bones to some rats (line 35, 'Only for some rats'; line 19 'Only in the Stronghold of Security') and Rat bone to after Rag and Bone Man (line 36), Rat's tail to during Witch's Potion (line 37); these are the allowed limiting notes. Claim rows are as stated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rat-void"
+claim_hash = "e2eb42aa8e"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/animal/rat/rat.npcs.toml line 9, in section [rat] (lines 1-11): 'drop_table = \"rat\"'. Code says the claim. Void source, not a 2011 source; not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "428e3f01e9"
+result = "ok"
+detail = "wiki Rat revid 549216 (2011-05-18, before build 2011-05-23). Line 19 reads '|always drops = Bones (Only in the Stronghold of Security) Nothing', which matches the claim exactly. Line 46 agrees: rats in the Stronghold of Security drop bones, and rats in other places do not. The claim has no numeric values."
 checked = "2026-12-07"
 by = "haiku-5.5"

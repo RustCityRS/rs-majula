@@ -1,8 +1,24 @@
 [[checks]]
+fact = "canafis_man4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: '*On a character that can be attacked, usually of a higher level: Attack.' The page gives this as an example of the primary-click default action. cache all.npc [canafis_man4] line 151580: 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "af4bd6f8ec"
+result = "ok"
+detail = "wiki Joseph revid 538793 (2011-05-18), line 6: |level = 24. Numbers: 24 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-lp"
 claim_hash = "945db7ef0d"
 result = "ok"
-detail = "wiki Joseph revid 538793 (2011-05-18), line 7: |LP = 600"
+detail = "wiki Joseph revid 538793 (2011-05-18), line 7: |LP = 600. Numbers: 600 found, matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -34,7 +50,7 @@ by = "haiku-5.5"
 fact = "wiki-attack-style"
 claim_hash = "f072e5c291"
 result = "ok"
-detail = "wiki Joseph revid 538793 (2011-05-18), line 14: |attack style = [[Melee]]"
+detail = "wiki Joseph revid 538793 (2011-05-18), line 14: |attack style = Melee"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -42,7 +58,7 @@ by = "haiku-5.5"
 fact = "wiki-max-hit"
 claim_hash = "3590aa295b"
 result = "ok"
-detail = "wiki Joseph revid 538793 (2011-05-18), line 15: |max hit = 20 (approx)"
+detail = "wiki Joseph revid 538793 (2011-05-18), line 15: |max hit = 20 (approx). Numbers: 20 found, matches. Wiki side only; our max hit formula output not compared."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -74,7 +90,7 @@ by = "haiku-5.5"
 fact = "wiki-members"
 claim_hash = "e2f8a174bd"
 result = "ok"
-detail = "wiki Joseph, revid 538793 (2011-05-18): line 10 '|members = Yes' in Infobox Monster for name = Joseph (line 2). Revision date is before build date 2011-05-23."
+detail = "wiki Joseph revid 538793, 2011-05-18 (before build 2011-05-23). Line 10: '|members = Yes' in {{Infobox Monster | name = Joseph. Claim has no numbers to match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,23 +98,6 @@ by = "haiku-5.5"
 fact = "wiki-always-drops"
 claim_hash = "8b3bf58f50"
 result = "ok"
-detail = "wiki Joseph, revid 538793 (2011-05-18): line 17 '|always drops = [[Wolf bones]]' in Infobox Monster for name = Joseph (line 2). Revision date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "af4bd6f8ec"
-result = "ok"
-detail = "wiki Joseph revid 538793 (2011-05-18), line 6 in Infobox Monster: '|level = 24'. Revision is dated before build 2011-05-23. The cache vislevel=24 (all.npc [canafis_man4], around line 151581) also matches, but it is not cited on this fact, so it is not counted here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "canafis_man4-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: '*On a character that can be attacked, usually of a higher level: Attack.' The page gives this as an example of the primary-click default action. cache all.npc [canafis_man4] line 151580: 'op2=Attack'."
+detail = "wiki Joseph revid 538793, 2011-05-18 (before build 2011-05-23). Line 17: '|always drops = Wolf bones' in {{Infobox Monster | name = Joseph. Claim has no numbers to match."
 checked = "2026-12-07"
 by = "haiku-5.5"

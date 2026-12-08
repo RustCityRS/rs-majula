@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "8df47639da"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 7: |LP = 120."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e6443fd405"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 11: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "297f0a6c9b"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 12: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6db24b6b48"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 13: |immune to poison = No. Not in the shown lines; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7918519b73"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 14: |attack style = Melee. Not in the shown lines (line 21 only says 'fair melee training'); found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "88dc99b13f"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 15: |max hit = 19. Formula check is out of scope here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "92bf63e60f"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 16: |weakness = Slash."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "09904ad7e9"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 18: |examine = ''He grows crops in the area.'' (wiki italics markup around the text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "68d111a86f"
-result = "ok"
-detail = "wiki Farmer revid 531869 (2011-05-18), infobox line 8: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "bd95c99e30"
-result = "ok"
-detail = "wiki Farmer, revid 531869 (2011-05-18), Infobox Monster line 10: '|members = No'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f7374c968e"
-result = "ok"
-detail = "wiki Farmer, revid 531869 (2011-05-18), Infobox Monster line 17: '|always drops = [[Bones]]'; also 100% drop table line 40: 'Bones, Quantity=1, Rarity=Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3057c46f1e"
-result = "ok"
-detail = '''Wiki Farmer revid 531869 (2011-05-18, before the 2011-05-23 build date), line 6: "|level = 7" in {{Infobox Monster}}.'''
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "farmer1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +30,107 @@ detail = "Cache all.npc [farmer_farming_on_49_51] has op2=Attack. Wiki Game cont
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3057c46f1e"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 6 '|level = 7'. Numbers: 7 found in source, matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8df47639da"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 7 '|LP = 120'. Numbers: 120 found in source, matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e6443fd405"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 11 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "297f0a6c9b"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6db24b6b48"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 13 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7918519b73"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 14 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "88dc99b13f"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 15 '|max hit = 19'. Numbers: 19 found in source, matches claim. Only the wiki value was compared; the generator did not compare our computed max hit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "92bf63e60f"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 16 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "09904ad7e9"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 18 '|examine = ''He grows crops in the area.''' (wiki italics markup around the text). Text matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "68d111a86f"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18, before build 2011-05-23): line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "bd95c99e30"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18), line 10: '|members = No' in Infobox Monster. Numbers in claim: none beyond the 'No' value. Source is dated before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f7374c968e"
+result = "ok"
+detail = "wiki Farmer revid 531869 (2011-05-18), line 17: '|always drops = [[Bones]]' in Infobox Monster. Numbers in claim: none. Source is dated before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-farmer1"
 claim_hash = "67daadcb0c"
 result = "ok"
-detail = "Wiki Farmer revid 531869 (2011-05-18), raw wikitext lines 40-75. Every row matches the claim in order: 100% drop Bones x1 Always (l.40); Other drops Gardening boots x1 Rare (l.46), Rake x1 Unknown (l.47), Secateurs x1 Unknown (l.48), Watering can x1 Rare (l.49), Cabbage seed Unknown/Unknown (l.50), Strawberry seed Unknown/Common (l.51), Potato, Tomato, Watermelon, Evil turnip seed Unknown/Unknown (l.52-55), Cabbage x1 Unknown (l.56), Fishing bait x1 Unknown (l.57), Chaos rune x2 Unknown (l.58), Air rune Unknown/Unknown (l.59), Fire rune x6 Unknown (l.60), Mind rune x9 Unknown (l.61), Earth talisman x1 Unknown (l.62), Bronze arrow x7 Unknown (l.63), Bronze bolts 3-12 Unknown (l.64), Bronze med helm x1 Unknown (l.65), Iron dagger x1 Unknown (l.66), Copper ore Unknown/Unknown (l.67), Grimy ranarr x1 Unknown (l.68), Sweetcorn seed Unknown/Unknown (l.69), Grimy kwuarm x1 Unknown (l.70), Grimy avantoe x1 Unknown (l.71), Grimy dwarf weed x1 Unknown (l.72), Onion seed Unknown/Unknown (l.73), Clue scroll (level 1) Rare (l.74), Coins 3-15 with no rarity (l.75). Revid is before build date 2011-05-23."
+detail = "wiki Farmer revid 531869 (2011-05-18), Drops section, lines 38-75, same order as the claim. Bones x1 Always under '100% drop' (line 40). Each 'Other drops' row (lines 46-75) matches the claim's name, quantity and rarity: Gardening boots 1 Rare (46); Rake 1 Unknown (47); Secateurs 1 Unknown (48); Watering can 1 Rare (49); Cabbage seed Unknown/Unknown (50); Strawberry seed Unknown/Common (51); Potato, Tomato, Watermelon, Evil turnip seed Unknown/Unknown (52-55); Cabbage 1 Unknown (56); Fishing bait 1 Unknown (57); Chaos rune 2 Unknown (58); Air rune Unknown/Unknown (59); Fire rune 6 Unknown (60); Mind rune 9 Unknown (61); Earth talisman 1 Unknown (62); Bronze arrow 7 Unknown (63); Bronze bolts 3-12 Unknown (64); Bronze med helm 1 Unknown (65); Iron dagger 1 Unknown (66); Copper ore Unknown/Unknown (67); Grimy ranarr 1 Unknown (68); Sweetcorn seed Unknown/Unknown (69); Grimy kwuarm 1 Unknown (70); Grimy avantoe 1 Unknown (71); Grimy dwarf weed 1 Unknown (72); Onion seed Unknown/Unknown (73); Clue scroll (level 1) blank quantity, Rare (74); Coins 3-15, blank rarity (75). Numbers in claim, all found in source: 1, 2, 3, 6, 7, 9, 12, 15, 100 (heading line 38), level 1 (line 74). Source is dated before the build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

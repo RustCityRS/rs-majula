@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c1ff8c5096"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 7: |LP = 10; line 26 also says 'Skraelings have only 10 life points'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c04314e3eb"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 10: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "70439be2f4"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c22d7cb3b1"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 12: |immune to poison = No. This line was not among the matched lines shown; it was found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "536378c41e"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 13: |attack style = Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e96fa831f5"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 14: |max hit = 10 (approx). Checked against the wiki claim only; the code-side max hit formula was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6422458923"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 15: |weakness = [[Slash]], [[ranged]] (Slash, ranged)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f62f4f6b1d"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 17: |examine = A warrior of [[Miscellania]] / [[Etceteria]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "30274ebd81"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14), wikitext line 8: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "93f3508a49"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14, before build 2011-05-23), line 9: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e50001bfa9"
-result = "ok"
-detail = "wiki Skraeling revid 553786 (2011-04-14, before build 2011-05-23), line 16: |always drops = [[Bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "348c7aa4bd"
-result = "ok"
-detail = "Wiki Skraeling revid 553786 (2011-04-14, before build 2011-05-23) Infobox Monster line 6: '|level = 2'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "etc_guard1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -124,5 +27,101 @@ fact = "misc_man_6-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (spec date 2011-04-29; the dump file carries no timestamp, so the date is taken from the spec) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:47463-47467 [misc_man_6]: op1=Talk-to, op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "348c7aa4bd"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 6: |level = 2. Numbers in claim: 2, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c1ff8c5096"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 7: |LP = 10; line 26: 'Skraelings have only 10 life points'. Numbers in claim: 10, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c04314e3eb"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "70439be2f4"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c22d7cb3b1"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 12: |immune to poison = No (full text opened; the lines shown did not include it)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "536378c41e"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e96fa831f5"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 14: |max hit = 10 (approx). Numbers in claim: 10, matches. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6422458923"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 15: |weakness = [[Slash]], [[ranged]] (i.e. Slash, ranged)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f62f4f6b1d"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 17: |examine = A warrior of [[Miscellania]] / [[Etceteria]] (i.e. A warrior of Miscellania / Etceteria)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "30274ebd81"
+result = "ok"
+detail = "wiki Skraeling revid 553786 (2011-04-14), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "93f3508a49"
+result = "ok"
+detail = "wiki Skraeling, revid 553786, 2011-04-14 (before build date 2011-05-23). Infobox Monster line 9: '|members = Yes'. Numbers in claim: 2011 (build year only, matches the revid date). No other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e50001bfa9"
+result = "ok"
+detail = "wiki Skraeling, revid 553786, 2011-04-14 (before build date 2011-05-23). Infobox Monster line 16: '|always drops = Bones'. Numbers in claim: 2011 (build year only, matches the revid date). No other numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

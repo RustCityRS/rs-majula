@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5d41d5e78d"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 7: |LP = 1260. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "03d2a96795"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 13: |aggressive = Yes. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "df9ba27c90"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 14: |poisonous = No. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "0d4995af56"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 15: |immune to poison = Yes. Prose line 28 says Poison has no effect on waterfiends. The implementation gap in the spec note is not part of this verdict. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5b395e06a0"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 16: |attack style = [[Magic]], [[Magical ranged]]. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b0c76e4af9"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 18: |max hit = 119. Prose line 24 also says up to 119. The spec's note says the computed max hit is not compared here. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "bf67e15990"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 19: |weakness = [[Crush]]. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "58fa08d754"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 17: |attack speed = 6. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0ce74b2acf"
-result = "ok"
-detail = "wiki Waterfiend revid 560939, dated 2011-05-22. Wikitext line 21: |examine = A fiendish embodiment of water. Single source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "77479c4cde"
-result = "ok"
-detail = "wiki Waterfiend, revid 560939, 2011-05-22 (before build 2011-05-23). Infobox line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "42f34cbdaf"
-result = "ok"
-detail = "wiki Waterfiend, revid 560939, 2011-05-22. Infobox line 12: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b922322c70"
-result = "ok"
-detail = "wiki Waterfiend, revid 560939, 2011-05-22. Infobox line 20: '|always drops = 1 [[Water rune]]'. Drops section line 129: 'Water rune | Quantity=1 | Rarity=Always'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "106fd306a4"
-result = "ok"
-detail = "wiki Waterfiend, revid 560939, 2011-05-22. Locations section lines 121-124: 'Waterfiends can be found in: The Ancient Caverns; Chaos Tunnels; Ghorrock fortress'. Lines 24 and 56 also name these areas."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0a9f19821a"
-result = "ok"
-detail = "wiki Waterfiend revid 560939 (2011-05-22), Infobox Monster line 6: '|level = 115, 134'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "waterfiend-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -169,10 +55,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0a9f19821a"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date 2011-05-23). Line 6: '|level = 115, 134'. Numbers 115 and 134 both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5d41d5e78d"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 7: '|LP = 1260'. Number 1260 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "03d2a96795"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 13: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "df9ba27c90"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0d4995af56"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 15: '|immune to poison = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5b395e06a0"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 16: '|attack style = [[Magic]], [[Magical ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b0c76e4af9"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 18: '|max hit = 119'; line 24 also says 'up to 119'. Number 119 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "bf67e15990"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 19: '|weakness = [[Crush]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "58fa08d754"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 17: '|attack speed = 6'. Number 6 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0ce74b2acf"
+result = "ok"
+detail = "wiki Waterfiend revid 560939, 2011-05-22 (before build date). Line 21: '|examine = A fiendish embodiment of water.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "77479c4cde"
+result = "ok"
+detail = "wiki Waterfiend revid 560939 (2011-05-22), line 8: |slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "42f34cbdaf"
+result = "ok"
+detail = "wiki Waterfiend revid 560939 (2011-05-22), line 12: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b922322c70"
+result = "ok"
+detail = "wiki Waterfiend revid 560939 (2011-05-22), line 20: |always drops = 1 [[Water rune]]. Number 1 matches. Line 118 also says 'usually drop 1 water rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "106fd306a4"
+result = "ok"
+detail = "wiki Waterfiend revid 560939 (2011-05-22), Locations section lines 121-124: 'Waterfiends can be found in:' then The Ancient Caverns, Chaos Tunnels, Ghorrock fortress. Line 24 also names 'Ghorrock Fortress'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "6ecc184c54"
 result = "ok"
-detail = "wiki Waterfiend revid 560939 (2011-05-22, before build 2011-05-23), full text lines 126-240 (Drops section). All 80 rows match their source lines: 100% drop Water rune qty 1 Always (line 129); Runes lines 141-147 (Water rune 90 Uncommon, Blood 4-12, Death 9-19, Mist 3-10, Mud 3-9, Steam 3-10 Uncommon; Nature 45-100 Very rare); Seeds lines 152-173 (25 seeds qty 1 Uncommon, Watermelon 1-9 Uncommon, Ranarr/Snapdragon/Torstol 1 Rare); Weapons and armour lines 178-188 (Mithril arrow 90 U, Adamant chainbody 1 U, Blue d'hide vambraces 1 Common, Mith grapple 1 Very rare, Sapphire bolts 15 U, Adamant platebody 1 Rare, etc.); Herbs lines 193-204 (Grimy guam 1-2 Common, Grimy ranarr 1-2 U, Snape grass 20 (noted) U, etc.); Gems, ores and bars lines 209-217 (Mithril ore 1-5 (noted), Mithril bar 2, Steel bar 3 (noted) Rare, Coal 3-6 (noted) Rare, Gold ore 3-8 (noted) Rare, Runite ore 100 (noted) Rare, Uncut sapphire 1-4 (noted), Uncut diamond 1 (noted) Rare, Uncut dragonstone 1 Very rare); Other drops lines 222-239 (Coins 97-692 Common, Water orb 5-10 (noted) Common, Raw lobster 5-12 U, Raw shark 3-6 U, Seaweed 10-29 (noted) U, Vial of water 5-10 (noted) U, Saradomin brew (1) 1 U, Zamorak brew (1) 1 U, Clue scroll (hard) 1 Rare, Court summons 1 Rare, Fishbowl 1 Rare, Starved ancient effigy 1 Rare, Cannonball 11-27 Rare, Rare drop table Varies Rare). Every number in the claim (quantities, ranges, rarity-row counts) was matched to these lines; none differ. The page's Ghorrock footnote markers (^) do not contradict any row. The IMPL GAP note is code-side and was not part of the verdict."
+detail = "wiki Waterfiend revid 560939 (2011-05-22), Drops section lines 127-239. Every row matches its DropsLine (name, quantity, rarity) under the stated heading, in page order: 100% drop line 129 (Water rune 1 Always); Runes 141-147; Seeds 152-173; Weapons and armour 178-188 (Adamant platebody 1 Rare at line 188); Herbs 193-204; Gems, ores and bars 209-217; Other drops 222-239 (Rare drop table Varies Rare at line 239). Quantities checked against the source: 1, 90, 4-12, 9-19, 3-10, 3-9, 45-100, 1-9, 15, 1-2, 20, 1-5, 2, 3, 3-6, 100, 1-4, 97-692, 5-10, 10-29, 11-27. Lines 241-242 footnote the Ghorrock-only items, which the claim allows for. The Charms rows are templates and are not part of the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

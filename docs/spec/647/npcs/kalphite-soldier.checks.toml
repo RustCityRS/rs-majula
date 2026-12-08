@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f111b4d5ed"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 7: |LP = 900."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "670e1643de"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 16: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a4987212e9"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 17: |poisonous = 48. Line 29: starting poison damage is 48."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "277646e259"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 18: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b9991f0ae0"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 19: |attack style = Melee (stab)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d187e84302"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 20: |max hit = 80 (approx). Formula comparison out of scope for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c8d023fa30"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 21: |weakness = [[Keris]], Crush."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "df306954d4"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 23: |examine = I don't think insect repellent will work..."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3adb5aea8d"
-result = "ok"
-detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23). Line 8: |slaylvl = 1."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "ff1ff721ed"
-result = "ok"
-detail = "wiki Kalphite Soldier revid 539115 (2011-05-18, before build 2011-05-23), line 15: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "af38e00ee5"
-result = "ok"
-detail = "wiki Kalphite Soldier revid 539115 (2011-05-18), line 22 of the Infobox Monster: '|always drops = None'. The same page's Drops section lists many items and the Treasure Room section says 'These creatures have no drops'. The claim is the infobox field, which matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6e844bd64e"
-result = "ok"
-detail = "Wiki Kalphite Soldier revid 539115, 2011-05-18 (before build 2011-05-23): line 6 reads '|level = 85' inside {{Infobox Monster}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kalphite_soldier-void"
-claim_hash = "8b92c2c20f"
-result = "ok"
-detail = "Void data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml line 51, inside [kalphite_soldier] (line 40): drop_table = 'kalphite_soldier'. Void is later code; judged only on whether the code says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kalphite_soldier-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +11,109 @@ fact = "poh_kalphite_soldier-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc-97537 [poh_kalphite_soldier] has op2=Attack (line 97542). The claim's wording omits 'usually of a higher level', which does not change the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6e844bd64e"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 6 '|level = 85'. Numbers in claim: 85 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f111b4d5ed"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 7 '|LP = 900'. Numbers in claim: 900 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "670e1643de"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 16 '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a4987212e9"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 17 '|poisonous = 48'; line 29 'starting poison damage is 48'. Numbers in claim: 48 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "277646e259"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 18 '|immune to poison = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b9991f0ae0"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 19 '|attack style = Melee (stab)'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d187e84302"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 20 '|max hit = 80 (approx)'. Numbers in claim: 80 (matches). Formula output in [proc,npc_melee_maxhit] not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c8d023fa30"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 21 '|weakness = [[Keris]], Crush'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "df306954d4"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 23 '|examine = I don't think insect repellent will work...'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3adb5aea8d"
+result = "ok"
+detail = "wiki Kalphite Soldier revid 539115 (2011-05-18): line 8 '|slaylvl = 1'. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ff1ff721ed"
+result = "ok"
+detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23): line 15 '|members = Yes' in the Infobox Monster. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "af38e00ee5"
+result = "ok"
+detail = "wiki Kalphite Soldier, revid 539115, 2011-05-18 (before build 2011-05-23): line 22 '|always drops = None' in the Infobox Monster. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_soldier-void"
+claim_hash = "8b92c2c20f"
+result = "ok"
+detail = "void ~/src/void/data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml line 51 'drop_table = \"kalphite_soldier\"' inside the [kalphite_soldier] block (line 40, id = 1154). Gap source, not a 2011 source; judged only on the code. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

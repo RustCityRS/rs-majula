@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b80748add9"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 8: |LP = 500. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b329f09b33"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 13: |aggressive = Yes. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d407d5d8d7"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 14: |poisonous = No. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "cd8d37302f"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 15: |immune to poison = No. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "933a1dea37"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 16: |attack style = Melee. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "50a9c31724"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 17: |max hit = 54. This checks only the wiki value; the comparison with our computed max hit is out of scope here. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6ca9afda3d"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 18: |weakness = Stab > Ranged. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d505198d20"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 20: |examine = Young but still dangerous. Line 23 notes a challenge-mode comma variant, which does not change the infobox value. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "96cb771c01"
-result = "ok"
-detail = "wiki Baby red dragon, revid 520342, 2011-05-20 (before build 2011-05-23). Infobox line 9: |slaylvl = 1. Only one dated source, so the fact stays single."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "955cdde988"
-result = "ok"
-detail = "wiki Baby red dragon revid 520342 (2011-05-20, before build 2011-05-23): infobox line 12 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "2dd38f6ae2"
-result = "ok"
-detail = "wiki Baby red dragon revid 520342 (2011-05-20, before build 2011-05-23): infobox line 19 '|always drops = [[Babydragon bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4b46c6ac54"
-result = "ok"
-detail = "wiki-baby-red-dragon, revid 520342 (2011-05-20), line 7: '|level = 48' in Infobox Monster for Baby red dragon. Source date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "babyreddragon-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -128,10 +30,107 @@ detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4b46c6ac54"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 7: '|level = 48'. Claim number 48 matches. Line 23 gives 65 only for baby red dragons in a POH dungeon, which is a different case."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b80748add9"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 8: '|LP = 500'. Claim number 500 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b329f09b33"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 13: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d407d5d8d7"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cd8d37302f"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 15: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "933a1dea37"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 16: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "50a9c31724"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 17: '|max hit = 54'. Claim number 54 matches. Line 27 says baby blue dragons have a max hit of 60, which is a different monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6ca9afda3d"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 18: '|weakness = Stab > Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d505198d20"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 20: '|examine = Young but still dangerous.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "96cb771c01"
+result = "ok"
+detail = "wiki Baby red dragon revid 520342, 2011-05-20. Line 9: '|slaylvl = 1'. Claim number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "955cdde988"
+result = "ok"
+detail = "wiki Baby red dragon, revid 520342 (2011-05-20, before build date 2011-05-23). Infobox line 12: '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2dd38f6ae2"
+result = "ok"
+detail = "wiki Baby red dragon, revid 520342 (2011-05-20, before build date 2011-05-23). Infobox line 19: '|always drops = [[Babydragon bones]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "4cebdd436b"
 result = "ok"
-detail = "Wiki Baby red dragon revid 520342 (2011-05-20), before build date. Line 30 '===100% drop===' with line 32 DropsLine Name=Babydragon bones Quantity=1 Rarity=Always. Line 35 '===Other===' with line 37 DropsLine Name=Perfect red dragon scale Quantity=1 Rarity=Uncommon, Raritynotes 'Only when on a special slayer challenge from Vannaka'. Infobox line 19 'always drops = Babydragon bones'."
+detail = "wiki Baby red dragon, revid 520342 (2011-05-20, before build date 2011-05-23). Lines 30-33 ('===100% drop===' section): {{DropsLine|Name=Babydragon bones|Quantity=1|Rarity=Always}}. Lines 35-37 ('===Other===' section): {{DropsLine|Name=Perfect red dragon scale|Quantity=1|Rarity=Uncommon|Raritynotes=<ref>Only when on a special slayer challenge from [[Vannaka]]</ref>}}. Rows, sections and the wiki note all match the claim. Numbers in claim: quantity 1 for both rows, matches Quantity=1 in both lines."
 checked = "2026-12-07"
 by = "haiku-5.5"

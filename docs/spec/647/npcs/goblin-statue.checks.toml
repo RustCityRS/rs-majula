@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c3081b0bf4"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 7 '|LP = 300' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "007228a0f9"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 10 '|aggressive = Yes, to the one that awoke it.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "732c631283"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 11 '|poisonous = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "517c0120d7"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 12 '|immune to poison = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "720b7166ba"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 13 '|attack style = [[Melee]]' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8d4c5a7c36"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 14 '|max hit = 70 (approx)' in Infobox Monster. Only the wiki value was checked; the formula output in [proc,npc_melee_maxhit] was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b2e9f1271a"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 15 '|weakness = [[Crush]], [[Zanik's crossbow]], [[Magic]]' in Infobox Monster (link brackets only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9f0c69564b"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 17 '|examine = Dead stone defending a dead throne room.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "684e76b888"
-result = "ok"
-detail = "wiki Goblin statue revid 534632 (2011-05-06): line 8 '|slaylvl = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "44a162ed20"
-result = "ok"
-detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 9 '|members = Yes' in the Infobox Monster. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f22c362b59"
-result = "ok"
-detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 16 '|always drops = Nothing' in the Infobox Monster. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "917c7e9d50"
-result = "ok"
-detail = "Wiki Goblin statue revid 534632, dated 2011-05-06 (before build date 2011-05-23). Infobox line 6: '|level = 50'. Matches the claim of level 50."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chosen_goblin_statue-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -103,10 +7,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "917c7e9d50"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 6 '|level = 50'. Numbers in claim: 50, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c3081b0bf4"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 7 '|LP = 300'. Numbers in claim: 300, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "007228a0f9"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 10 '|aggressive = Yes, to the one that awoke it.' Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "732c631283"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 11 '|poisonous = No'. Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "517c0120d7"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 12 '|immune to poison = No'. Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "720b7166ba"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 13 '|attack style = [[Melee]]'. Matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8d4c5a7c36"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 14 '|max hit = 70 (approx)'. Numbers in claim: 70, matches. Note: the generator does not derive the formula output, so this compares only the wiki value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b2e9f1271a"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 15 '|weakness = [[Crush]], [[Zanik's crossbow]], [[Magic]]'. Matches (links stripped). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9f0c69564b"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 17 '|examine = Dead stone defending a dead throne room.' Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "684e76b888"
+result = "ok"
+detail = "wiki Goblin statue, revid 534632, 2011-05-06: line 8 '|slaylvl = No'. Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "44a162ed20"
+result = "ok"
+detail = "wiki Goblin statue revid 534632 (2011-05-06, before build 2011-05-23): line 9 '|members = Yes'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f22c362b59"
+result = "ok"
+detail = "wiki Goblin statue revid 534632 (2011-05-06, before build 2011-05-23): line 16 '|always drops = Nothing'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "369221ce48"
 result = "ok"
-detail = "Wiki Goblin statue revid 534632 (2011-05-06), full text lines 29-72. All 28 rows match in page order: Weapons (lines 32-39) Iron mace, Mithril mace, Adamant mace, Rune battleaxe, Staff of earth, Earth battlestaff, Mystic earth staff x1 with blank rarity, Granite mace x1 Uncommon; Runes and Talisman (44-47) Earth rune x10, Dust rune x10, Earth talisman x1, Nature talisman x1, blank rarity; Gems (52-55) Sapphire, Emerald, Ruby, Diamond x1 Common; Other (60-71) Coins x50 Common, Nothing x0, Iron ore x3, Coal x5, Silver ore x4, Mithril ore x2, Adamantite ore x1, Bronze bar x1, Rune arrow x42, Loop half of a key x1, Tooth half of a key x1, Coins x3,000 Very rare, all blank rarity unless noted. Numbers checked: 1, 10, 50, 0, 3, 5, 4, 2, 42, 3,000 all present in source. Revid date 2011-05-06 is before build date 2011-05-23. Note: the revid date is taken from the source header given in the task; the dump file itself does not show a timestamp."
+detail = "wiki Goblin statue revid 534632 (2011-05-06, before build 2011-05-23): all 29 rows match in page order. Weapons (lines 32-39): Iron mace 1, Mithril mace 1, Adamant mace 1, Rune battleaxe 1, Staff of earth 1, Earth battlestaff 1, Mystic earth staff 1, Granite mace 1 Uncommon. Runes and Talisman (lines 44-47): Earth rune 10, Dust rune 10, Earth talisman 1, Nature talisman 1. Gems (lines 52-55): Sapphire, Emerald, Ruby, Diamond each 1 Common. Other (lines 60-71): Coins 50 Common (line 60), Nothing 0 (line 61), Iron ore 3, Coal 5, Silver ore 4, Mithril ore 2, Adamantite ore 1, Bronze bar 1, Rune arrow 42, Loop half of a key 1, Tooth half of a key 1, Coins 3,000 Very rare (line 71). Numbers checked: 1, 10, 50, 0, 3, 5, 4, 2, 42, 3,000 all match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

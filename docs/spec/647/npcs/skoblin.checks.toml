@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "84b171fa65"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 7: '|LP = 95 (14), 50 (15)'. Line 6: '|level = 14, 15'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "36e63ca913"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "dc2c139748"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d001e372a2"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 15: '|immune to poison = No'. This line was not among the matched lines shown; it was found in the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9e9e833d05"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 13: '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "34854ec77b"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 14: '|max hit = 30 (approx) (melee)'. The generator's max-hit formula output was not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e5008ceab7"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 16: '|weakness = [[Crush]], [[magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5711edfb27"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 18: '|examine = A skeletal goblin. It looks like the necromancer didn't animate only human bones.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "41664dc21f"
-result = "ok"
-detail = "wiki Skoblin revid 553777, 2011-04-17. Line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "76fa0557cb"
-result = "ok"
-detail = "wiki Skoblin revid 553777 (2011-04-17, before build 2011-05-23), infobox line 10: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f51f435595"
-result = "ok"
-detail = "wiki Skoblin revid 553777 (2011-04-17, before build 2011-05-23), infobox line 17: '|always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "337924cea6"
-result = "ok"
-detail = "Wiki Skoblin revid 553777 (2011-04-17, before build 2011-05-23): line 6 '|level = 14, 15' and line 7 '|LP = 95 (14), 50 (15)'. Matches the claim's level 14, 15."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "lotg_goblin_skeleton-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +15,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "337924cea6"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 6 '|level = 14, 15'. Numbers 14 and 15 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "84b171fa65"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 7 '|LP = 95 (14), 50 (15)'. Numbers 95, 14, 50, 15 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "36e63ca913"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "dc2c139748"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d001e372a2"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 15 '|immune to poison = No'. The lines shown earlier did not include it; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9e9e833d05"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 13 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "34854ec77b"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 14 '|max hit = 30 (approx) (melee)'. Number 30 matches. Not compared against our computed max hit, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e5008ceab7"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 16 '|weakness = [[Crush]], [[magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5711edfb27"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 18 '|examine = A skeletal goblin. It looks like the necromancer didn't animate only human bones.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "41664dc21f"
+result = "ok"
+detail = "wiki Skoblin revid 553777 (2011-04-17): line 8 '|slaylvl = 1'. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "76fa0557cb"
+result = "ok"
+detail = "wiki Skoblin, revid 553777, 2011-04-17 (before build date 2011-05-23). Line 10: '|members = No'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f51f435595"
+result = "ok"
+detail = "wiki Skoblin, revid 553777, 2011-04-17 (before build date 2011-05-23). Line 17: '|always drops = Bones'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "29bfba23af"
 result = "ok"
-detail = "wiki-skoblin, revid 553777, 2011-04-17 (before build 2011-05-23). Full text read. Every row matches in name, quantity, rarity, heading and page order: ===100%=== Bones 1 Always (l.31); ===Weapons=== Shortbow, Bronze mace, Staff of air, Magic staff (1 in 10 killed note, l.55), Staff, Sling (ll.36-66); ==Runes and Ammunition== Bronze arrow 28, Fire rune 6, Air rune 12, Water rune 6,8, Mind rune 33 and Earth rune 6 with no rarity (ll.71-97); ===Armour and Jewellery=== (ll.102-166); ===Ores and Bars=== Copper ore 1, Tin ore 2, Iron bar 1 (ll.171-184); ===Other=== Coins 235 , 400, Thread 10,42, Feather 10, Leather 1, Fishing bait 20-50, talismans, Mask part 4 1 Rare, Champion's scroll 1 Very rare with its ref note (ll.189-239). Numbers checked: 1, 28, 6, 12, 6,8, 33, 6, 2, 235 , 400, 10,42, 10, 20-50, 1 in 10 killed; all match."
+detail = "wiki Skoblin, revid 553777, 2011-04-17 (before build date 2011-05-23). Full text checked. Heading structure matches: ==Drops== with ===100%===, ===Weapons===, ===Armour and Jewellery===, ===Ores and Bars===, ===Other===, then the level-2 ==Runes and Ammunition== heading (line 69) holding the runes/ammunition rows. Every row's name, rarity and heading match the claim: Bones line 31 (Always); Weapons lines 36-66; Runes lines 71-97; Armour lines 102-166; Ores lines 171-184; Other lines 189-239 (Coins line 189, Champion's scroll line 239 with its ref note). Numbers in the claim, all found in the source: 1, 28, 6, 12, 6, 8, 33, 6, 2, 10, 42, 10, 20-50, 235, 400. Quantities: Bronze arrow 28 (line 73), Fire rune 6 (line 78), Air rune 12 (line 83), Water rune 6,8 (line 88), Mind rune 33 (line 92), Earth rune 6 (line 96), Tin ore 2 (line 178), Thread 10,42 (line 192), Feather 10 (line 196), Fishing bait 20-50 (line 205), Coins 235 , 400 (line 189). Magic staff note '(1 in 10 killed)' at line 55. Rarity-less rows (Mind rune, Earth rune) have no Rarity line, matching the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

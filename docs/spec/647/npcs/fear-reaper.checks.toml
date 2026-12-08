@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ff7fdd9dbf"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 7: '|LP = 250 (570 after the quest)'. Line 38: 'have 570 life points'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7a0418a22f"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 10: '|aggressive = Yes'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9f85e84d7e"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 11: '|poisonous = No'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "503ccd6b51"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 12: '|immune to poison = No'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b31d480fff"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 13: '|attack style = Melee'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "5d4e1819d7"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 14: '|max hit = 60 (approx)'. This checks the wiki value only; our computed max hit from [proc,npc_melee_maxhit] is not compared here. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "8ed6177942"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 17: '|attack speed = 6}}'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ec1bd503cd"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 16: '|examine = AHHHHH!'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1975bd760c"
-result = "ok"
-detail = "wiki Fear reaper revid 531961 (header date 2011-05-18). Line 8: '|slaylvl = 1'. The source has no timestamp beyond the header date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "42876c6c2a"
-result = "ok"
-detail = "wiki Fear reaper, revid 531961 (2011-05-18, before build 2011-05-23): infobox line 9 reads '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d0d7686da4"
-result = "ok"
-detail = "wiki Fear reaper, revid 531961 (2011-05-18, before build 2011-05-23): infobox line 15 reads '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3e4db2a0f1"
-result = "ok"
-detail = "Wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23) infobox line 6: '|level = 42-49 (55 after quest)'. Body line 38 also says they are level 55 after the quest."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "soulbane_fear_reaper-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -108,5 +11,101 @@ fact = "soulbane_fear_beast-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki 'Game controls' revid 533770, dated 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 99038 in [soulbane_fear_beast] (line 99035): op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3e4db2a0f1"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 6: |level = 42-49 (55 after quest). Numbers 42, 49, 55 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ff7fdd9dbf"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 7: |LP = 250 (570 after the quest). Line 38: 'They are now level 55 and have 570 life points'. Numbers 250, 570 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7a0418a22f"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9f85e84d7e"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "503ccd6b51"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 12: |immune to poison = No. Not in the shown lines; found by opening the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b31d480fff"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5d4e1819d7"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 14: |max hit = 60 (approx). Number 60 matches. The formula output is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8ed6177942"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 17: |attack speed = 6. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ec1bd503cd"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 16: |examine = AHHHHH!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1975bd760c"
+result = "ok"
+detail = "wiki Fear reaper revid 531961 (2011-05-18, before build 2011-05-23). Line 8: |slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "42876c6c2a"
+result = "ok"
+detail = "wiki Fear reaper revid 531961, 2011-05-18 (before build date 2011-05-23). Infobox line 9: |members = Yes. Numbers in claim: 2011 (the wiki snapshot year, matches the 2011-05-18 revid date); no game numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d0d7686da4"
+result = "ok"
+detail = "wiki Fear reaper revid 531961, 2011-05-18 (before build date 2011-05-23). Infobox line 15: |always drops = Nothing. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

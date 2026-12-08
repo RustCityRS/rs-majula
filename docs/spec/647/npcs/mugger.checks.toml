@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "45cbe511fa"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 6: '|LP = 80'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ffc7da207d"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 13: '|aggressive = Yes/Not in the Asgarnian Ice Dungeon'. Body line 26 also says muggers are aggressive."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "423543aa3d"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 15: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "207e9b764d"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 14: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "b90485df81"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 11 '|attack style = Melee' and line 21 '|attack style = Melee' (duplicated key in the infobox)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "e1431b8e80"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 16: '|max hit = 14 (approx)'. Only the wiki value is checked here; the computed max hit in [proc,npc_melee_maxhit] is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "67d7d68794"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 17: '|weakness = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7b5b41b165"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 20: '|examine = He jumps out and attacks people.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "28122301d6"
-result = "ok"
-detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Infobox line 7: '|slaylvl = Not assigned'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c56ec622cf"
-result = "ok"
-detail = "wiki Mugger revid 544478 (2011-05-18), line 12: |members = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d751164207"
-result = "ok"
-detail = "wiki Mugger revid 544478 (2011-05-18), line 18: always drops = [[Bones]]. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "c3d0d18a8b"
-result = "ok"
-detail = "wiki Mugger revid 544478 (2011-05-18), lines 29-33: Blurite cave entrance (in the Asgarnian Ice Dungeon); Port Sarim Jail locked up in the 4th cell; Stronghold of Player Safety (not aggressive); near the Sawmill; West Edgeville near the general store. Matches the claim in order."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1be7070a63"
-result = "ok"
-detail = "wiki-mugger (Mugger, revid 544478, dated 2011-05-18, before build 2011-05-23), infobox line 5: '|level = 6'. Only one dated source; the fact's needs field also asks for a second 2011 source, which this check does not supply."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mugger-void"
-claim_hash = "047b32268b"
-result = "ok"
-detail = "void data/entity/npc/humanoid/mugger/mugger.npcs.toml, [mugger] block, line 11: drop_table = 'mugger'. Void is later code, not a 2011 source; judged only on whether the code says the claim, not on date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mugger-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -143,11 +31,124 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1be7070a63"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 5: '|level = 6'. Numbers in claim: 6; source: 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "45cbe511fa"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 6: '|LP = 80'. Numbers in claim: 80; source: 80."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ffc7da207d"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 13: '|aggressive = Yes/Not in the Asgarnian Ice Dungeon'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "423543aa3d"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 15: '|poisonous = No'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "207e9b764d"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 14: '|immune to poison = No'. Exact match. (The lines shown in the check did not include line 14; it was found in the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b90485df81"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext lines 11 and 21: '|attack style = Melee' (both). Claim 'Melee; Melee' matches both entries."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e1431b8e80"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 16: '|max hit = 14 (approx)'. Numbers in claim: 14; source: 14. Formula-derived max hit not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "67d7d68794"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 17: '|weakness = None'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7b5b41b165"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 20: '|examine = He jumps out and attacks people.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "28122301d6"
+result = "ok"
+detail = "wiki Mugger revid 544478 (2011-05-18), wikitext line 7: '|slaylvl = Not assigned'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c56ec622cf"
+result = "ok"
+detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Line 12 of the raw wikitext: |members = No. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d751164207"
+result = "ok"
+detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Line 18 of the raw wikitext: |always drops = [[Bones]]. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "c3d0d18a8b"
+result = "ok"
+detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Lines 29-33 of the Locations section list the same five places in the same order: Blurite cave entrance (in the Asgarnian Ice Dungeon); Port Sarim Jail, locked up in the 4th cell (line 30); Stronghold of Player Safety (not aggressive); near the Sawmill; West Edgeville near the general store. Numbers: 4th, matched at line 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-mugger"
 claim_hash = "02e008c089"
 result = "ok"
-detail = "Source wiki-mugger, revid 544478 (dated 2011-05-18 in the claim, before the 2011-05-23 build). Wikitext lines match every row. Bones x1 Always under ===100%=== (line 49). Sling x1 'Uncomon' under ===Weapons and Armour=== (line 54). Bronze bolts 4-11, no rarity (line 55). Staff of air x1, no rarity (line 56). Bronze med helm x1 Rare (line 57). Water rune 6, Earth rune 5, Mind rune 9, no rarity, under ===Runes=== (lines 62-64). Eleven grimy herbs x1, no rarity, under ===Herbs(m)=== (lines 69-79): guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed. Under ===Other===: Rope x1 Common (line 84); Clue scroll (easy) x1 Uncommon with Members note (line 85); Coins 5, 10, 15, 25 no rarity (line 86); Cabbage x1 (line 87); Copper ore x1 (line 88); Fishing bait with blank quantity and rarity (line 89); Knife x1 Rare (line 90). Numbers checked: 544478, 2011-05-18, 1, 4-11, 6, 5, 9, 5, 10, 15, 25, 11 herbs. All match. The page has no notes that limit these rows to places, levels or quests. The revid date comes from the claim's source line; the wikitext file itself has no date."
+detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Every row matches the Drops section. Bones x1 Always (line 49, under 100%). Sling x1 Uncomon (line 54). Bronze bolts 4-11 (line 55). Staff of air x1 (line 56). Bronze med helm x1 Rare (line 57). Water rune x6 (line 62). Earth rune x5 (line 63). Mind rune x9 (line 64). Eleven grimy herbs x1 each (lines 69-79: guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed). Rope x1 Common (line 84). Clue scroll (easy) x1 Uncommon (line 85). Coins 5, 10, 15, 25 (line 86). Cabbage x1 (line 87). Copper ore x1 (line 88). Fishing bait with blank quantity (line 89). Knife x1 Rare (line 90). Numbers checked: all quantities and rarities match the lines above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mugger-void"
+claim_hash = "047b32268b"
+result = "ok"
+detail = "void code, not a 2011 source. ~/src/void/data/entity/npc/humanoid/mugger/mugger.npcs.toml line 11: drop_table = \"mugger\". No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -155,7 +156,7 @@ by = "haiku-5.5"
 fact = "drops-mugger_2697"
 claim_hash = "02e008c089"
 result = "ok"
-detail = "Source wiki-mugger, revid 544478 (dated 2011-05-18 in the claim, before the 2011-05-23 build). Wikitext lines match every row. Bones x1 Always under ===100%=== (line 49). Sling x1 'Uncomon' under ===Weapons and Armour=== (line 54). Bronze bolts 4-11, no rarity (line 55). Staff of air x1, no rarity (line 56). Bronze med helm x1 Rare (line 57). Water rune 6, Earth rune 5, Mind rune 9, no rarity, under ===Runes=== (lines 62-64). Eleven grimy herbs x1, no rarity, under ===Herbs(m)=== (lines 69-79): guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed. Under ===Other===: Rope x1 Common (line 84); Clue scroll (easy) x1 Uncommon with Members note (line 85); Coins 5, 10, 15, 25 no rarity (line 86); Cabbage x1 (line 87); Copper ore x1 (line 88); Fishing bait with blank quantity and rarity (line 89); Knife x1 Rare (line 90). Numbers checked: 544478, 2011-05-18, 1, 4-11, 6, 5, 9, 5, 10, 15, 25, 11 herbs. All match. The page has no notes that limit these rows to places, levels or quests. The revid date comes from the claim's source line; the wikitext file itself has no date."
+detail = "wiki Mugger revid 544478, 2011-05-18 (before build 2011-05-23). Every row matches the Drops section. Bones x1 Always (line 49, under 100%). Sling x1 Uncomon (line 54). Bronze bolts 4-11 (line 55). Staff of air x1 (line 56). Bronze med helm x1 Rare (line 57). Water rune x6 (line 62). Earth rune x5 (line 63). Mind rune x9 (line 64). Eleven grimy herbs x1 each (lines 69-79: guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed). Rope x1 Common (line 84). Clue scroll (easy) x1 Uncommon (line 85). Coins 5, 10, 15, 25 (line 86). Cabbage x1 (line 87). Copper ore x1 (line 88). Fishing bait with blank quantity (line 89). Knife x1 Rare (line 90). Numbers checked: all quantities and rarities match the lines above."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "mugger:drops-mugger"

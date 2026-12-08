@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "830125b09c"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 7: |LP = 1080, 1350. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "aa4685b810"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 10: |aggressive = Yes (not to those wearing Saradomin items). Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d33b114e56"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 11: |poisonous = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c98533ad7e"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 12 of the full text: |immune to poison = No. The shown lines did not include it; found in the full page. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9e91cc57d1"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 13 of the full text: |attack style = [[Melee]]. The shown lines did not include it; found in the full page. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d26b92d6d0"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 15: |max hit = 270 (approx). Matches the claim. The generator's note says our max hit is computed separately and was not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5b88296f6e"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 16: |weakness = [[Stab]]. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "7d15619eed"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 14 of the full text: |attack speed = 5. The shown lines did not include it; found in the full page. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f00171d87e"
-result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 18: |examine = A valiant knight. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9c59ffd284"
-result = "ok"
-detail = "wiki Knight of Saradomin, revid 539872, 2011-04-21: line 8 '|slaylvl = No'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2e65722aa3"
-result = "ok"
-detail = "wiki Knight of Saradomin, revid 539872, 2011-04-21: line 9 '|members = Yes'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "cc67e01e9d"
-result = "ok"
-detail = "wiki Knight of Saradomin, revid 539872, 2011-04-21: line 17 '|always drops = [[Bones]]'. Line 28 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' under '100% drop'. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0031eaaf1d"
-result = "ok"
-detail = "Wiki Knight of Saradomin revid 539872, 2011-04-21 (before build 2011-05-23), raw line 6: '|level = 101, 103'. Single source; the status 'single' stands because no second dated source is cited."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "godwars_saradomin_knight_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -118,10 +14,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0031eaaf1d"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 6: '|level = 101, 103'. Numbers 101 and 103 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "830125b09c"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 7: '|LP = 1080, 1350'. Numbers 1080 and 1350 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "aa4685b810"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 10: '|aggressive = Yes (not to those wearing Saradomin items)'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d33b114e56"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 11: '|poisonous = No'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c98533ad7e"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 12: '|immune to poison = No'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9e91cc57d1"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 13: '|attack style = [[Melee]]'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d26b92d6d0"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 15: '|max hit = 270 (approx)'. Number 270 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5b88296f6e"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 16: '|weakness = [[Stab]]'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "7d15619eed"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 14: '|attack speed = 5'. Number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f00171d87e"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), line 18: '|examine = A valiant knight.'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9c59ffd284"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), wikitext line 8: '|slaylvl = No'. Revid predates build 2011-05-23. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2e65722aa3"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), wikitext line 9: '|members = Yes'. Revid predates build 2011-05-23. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "cc67e01e9d"
+result = "ok"
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), wikitext line 17: '|always drops = [[Bones]]'. The lines shown did not settle it; I read the full text file and confirmed it there. Revid predates build 2011-05-23. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "2af4c43eed"
 result = "ok"
-detail = "wiki Knight of Saradomin revid 539872 (2011-04-21). Line 28 under '===100% drop===': {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. Line 33 under '===Other drops===': Clue scroll (hard), Quantity=1, Rarity=Very rare. Line 34 under '===Other drops===': Frozen key piece (saradomin), Quantity=1, Rarity=Uncommon. Row order matches the claim."
+detail = "wiki Knight of Saradomin revid 539872 (2011-04-21), full text. Line 26 '===100% drop===' with line 28 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Line 31 '===Other drops===' with line 33 '{{DropsLine|Name=Clue scroll (hard)|Quantity=1|Rarity=Very rare|...}}' and line 34 '{{DropsLine|Name=Frozen key piece (saradomin)|Quantity=1|Rarity=Uncommon|...}}'. Quantities are 1 in all three rows, matching the claim. Row order matches page order. Revid predates build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

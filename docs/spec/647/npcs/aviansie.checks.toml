@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "32d9dc5596"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 9: '|LP = Look at table below'. Levels table (lines 54-118) gives per-level values; the claim only states the infobox text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2a1b368f2b"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 13: '|aggressive = Yes (if not having an Armadyl item equipped)', identical to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "7eadd24bc4"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 14: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "29921b603a"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 15: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a403407816"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 16: '|attack style = [[Ranged]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "706203dc45"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 17: '|max hit = ''See table''', so the text 'See table' matches. The numeric max hits in the Levels table (lines 54-118) are not part of this claim; the formula check is handled in the code."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "221024ea6c"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 18: '|weakness = [[Ranged]], [[Magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "34b53e6006"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 20: '|examine = ''Level 79:'' A proud warrior.<br />''Other levels:'' Graceful, bird-like creature.' Once the wiki markup is stripped the text matches. The '<br />' is a line break, so the claim's run-together 'warrior.Other' is only a rendering difference."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9b6825fb53"
-result = "ok"
-detail = "wiki Aviansie revid 520205, 2011-05-21. Infobox line 10: '|slaylvl = no'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "cc7494b948"
-result = "ok"
-detail = "wiki Aviansie revid 520205 (2011-05-21, before build 2011-05-23) line 12: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "e14c0d5460"
-result = "ok"
-detail = "wiki Aviansie revid 520205 (2011-05-21) line 19: |always drops = [[Bones]], [[feathers]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "46c7feee71"
-result = "ok"
-detail = "Wiki Aviansie revid 520205 (2011-05-21), infobox line 8: '|level = 69, 71, 73, 79, 83, 84, 89, 92, 94, 97, 131, 137, 148', matching the claim list exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "aviansie-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -216,10 +118,107 @@ detail = "cache all.npc line 156331 ([aviansie_6246] block): op2=Attack. wiki Ga
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "46c7feee71"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 8: |level = 69, 71, 73, 79, 83, 84, 89, 92, 94, 97, 131, 137, 148. All 13 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "32d9dc5596"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 9: |LP = ''Look at table below''. Matches the claim text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2a1b368f2b"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 13: |aggressive = Yes ''(if not having an Armadyl item equipped)''. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7eadd24bc4"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 14: |poisonous = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "29921b603a"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), full text line 15: |immune to poison = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a403407816"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), full text line 16: |attack style = [[Ranged]]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "706203dc45"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 17: |max hit = ''See table''. Matches the claim. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "221024ea6c"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 18: |weakness = [[Ranged]], [[Magic]]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9b6825fb53"
+result = "ok"
+detail = "wiki Aviansie revid 520205 (2011-05-21), infobox line 10: |slaylvl = no. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "cc7494b948"
+result = "ok"
+detail = "wiki Aviansie revid 520205, 2011-05-21 (before build 2011-05-23). Line 12 of wiki-520205.txt: '|members = Yes'. Numbers in claim: none beyond the build date, and the source's revid date is before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e14c0d5460"
+result = "ok"
+detail = "wiki Aviansie revid 520205, 2011-05-21 (before build 2011-05-23). Line 19 of wiki-520205.txt: '|always drops = [[Bones]], [[feathers]]', which matches 'Bones, feathers'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "aefdda8555"
 result = "ok"
-detail = "wiki Aviansie revid 520205 (2011-05-21), Drops section lines 123-187: headings '100% drops' (Bones x1 Always; Feather 1-7 Always), 'Runes and talismans', 'Ores, bars, and metal items', 'Herbs', 'Gems', 'Other'. All 41 rows match the claim's quantities and rarities exactly, in page order. The claim's 'Clue scrollClue scroll (hard)' is the raw wikitext 'Clue scroll{{!}}Clue scroll (hard)', which displays as 'Clue scroll (hard)'. Numbers checked: 1, 1-7, 15, 30, 30, 2, 9, 5, 11, 3, 16, 12, 1, 1, 4 (noted), 1, 1, 1, 5, 1, 1, ten herbs x1, four gems x1, 5, 5 (Antipoison (3)), 1, 1, 1, 1, Varies, 1 (Starved). All match. No cache drop script was checked, so this covers the wiki claim only."
+detail = "wiki Aviansie revid 520205, 2011-05-21 (before build 2011-05-23). I checked all 41 rows against the Drops section of wiki-520205.txt (lines 124-187), in page order and with the same section headings. Every row's item, quantity and rarity matches, including the notes: Feather 1-7 (line 127), Air rune 15, 30 (132), Chaos rune 3, 16 (138), Adamant bar 4 (noted) (146), Antipoison (3) (180), Rare drop table Varies (185), Starved ancient effigy 1 Random, '(Monster level dependant)' (186). Numbers in the claim, all found: 1, 1-7, 15, 30, 2, 9, 5, 11, 3, 16, 12, 4. Note: the source writes the clue row as 'Clue scroll{{!}}Clue scroll (hard)' (line 181), a wiki pipe; the claim's 'Clue scrollClue scroll (hard)' is the same item, rendered with the pipe removed. The IMPL GAP note is not a claim and is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8b438537ea"
+result = "ok"
+detail = "wiki Aviansie revid 520205, 2011-05-21 (before build date 2011-05-23). Infobox line 20: `|examine = ''Level 79:'' A proud warrior.<br />''Other levels:'' Graceful, bird-like creature.` The wikitext italics and <br /> are markup only. Numbers in claim: 79 (Level 79). Source line 20 has 79, so it matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

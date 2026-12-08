@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "fcc3a1433e"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 7 '|LP = 107, 80'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "37064064e3"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 15 '|aggressive = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6d89b5c90a"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 16 '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6e4c06ed5e"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 17 '|immune to poison = Yes'. Line 76 (Trivia) adds that a cow in Lumbridge never takes poison damage. The implementation gap in the note is not a source conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "9fd113d9e6"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 18 '|attack style = Melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "3ed67e2fed"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 19 '|max hit = 15'. Formula comparison is out of scope for this source check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e8acad1ac9"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 20 '|weakness = Stab'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "825563ca79"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): line 21 '|attack speed = 5'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6d48cd161c"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18): lines 23-25 '|examine = *Converts grass to beef.' / '*Where beef comes from.' / '*Beefy.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d71933ca2c"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18), infobox line 10: |slaylvl = 1. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "88d1f4aa2a"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18), infobox line 14: |members = No. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "be48ea1286"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18), infobox line 22: |always drops = Bones, raw beef, cowhide. Body line 35: 'drops raw beef ... a cowhide ... and bones'. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "4b944e1cc7"
-result = "ok"
-detail = "wiki Cow revid 526814 (2011-05-18), '==Locations==' lines 40-47 list, in order: Lumbridge farm; North of the windmill north-west of Lumbridge (around Beefy Bill); Zanaris; Yanille; Sinclair Mansion; Crafting Guild farm (west of the building); South of Falador at the cabbage patch; West of Legend's Guild. Matches the claim list. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "fc4b4966cb"
-result = "ok"
-detail = "Wiki Cow revid 526814 (2011-05-18), raw line 6 inside {{Infobox Monster (line 3): '|level = 2'. The dump has no timestamp header; the 2011-05-18 date is taken from the source listing."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "cow-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -167,10 +55,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "fc4b4966cb"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 6: |level = 2. Numbers in claim: 2 (found, matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fcc3a1433e"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 7: |LP = 107, 80. Numbers in claim: 107, 80 (both found, match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "37064064e3"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 15: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6d89b5c90a"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6e4c06ed5e"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 17: |immune to poison = Yes. Source-level judgement only; the IMPL GAP note (npc cache has no poison-immunity param) is an engine issue and was not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9fd113d9e6"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 18: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3ed67e2fed"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 19: |max hit = 15. Numbers in claim: 15 (found, matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e8acad1ac9"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 20: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "825563ca79"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext line 21: |attack speed = 5. Numbers in claim: 5 (found, matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6d48cd161c"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), raw wikitext lines 23-25: |examine = *Converts grass to beef. / *Where beef comes from. / *Beefy. All three lines match the claim. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d71933ca2c"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), line 10: |slaylvl = 1. Numbers: 1 in claim, 1 in source. Build date 2011-05-23 is after the revid date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "88d1f4aa2a"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), line 14: |members = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "be48ea1286"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), line 22: |always drops = Bones, raw beef, cowhide. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4b944e1cc7"
+result = "ok"
+detail = "wiki Cow revid 526814 (2011-05-18), lines 40-47: Lumbridge farm; North of the windmill north-west of Lumbridge (around Beefy Bill); Zanaris; Yanille; Sinclair Mansion; Crafting Guild farm (crafting level not required, line 45); South of Falador at the cabbage patch, bank in Falador (run time 28 seconds), explorer ring 3 and ring of kinship, Daemonheim teleport (line 46); West of Legend's Guild (line 47). Numbers: 28 seconds and ring 3 in claim, both match source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-cow"
 claim_hash = "3094a0788c"
 result = "ok"
-detail = "wiki-cow revid 526814 (2011-05-18, before the 2011-05-23 build date). The DropsLine rows at lines 51-55, in page order, are: Cowhide Quantity=1 Always; Raw beef Quantity=1 Always; Bones Quantity=1 Always; Sling Quantity=1 Uncommon; Staff of air Quantity=1 Uncommon. Every row matches the claim. The Charm template is not expanded in the table, which is consistent with the claim omitting it. Numbers in the claim: 1 (x5 rows), all found as Quantity=1. Line 57 confirms the Staff of Air and Sling drops but gives no separate rate."
+detail = "wiki Cow revid 526814 (2011-05-18), Drops section lines 51-55 in page order: Cowhide Quantity=1 Always; Raw beef Quantity=1 Always; Bones Quantity=1 Always; Sling Quantity=1 Uncommon; Staff of air Quantity=1 Uncommon. Charms template {{Charm:Cow}} at line 64 is not expanded, consistent with the claim. Numbers: x1 on each row in claim, Quantity=1 in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

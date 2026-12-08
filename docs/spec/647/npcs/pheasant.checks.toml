@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f932759f0e"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 7: |LP = 50; line 23: 'Pheasants have 50 life points and the first blow to them always hits for 50 life points'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "be0b979618"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 11: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "de4885bda3"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 16: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6c819cdcc1"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 13: |immune to poison = N/A."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e0c5f49569"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 14: |attack style = N/A (No retaliation)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b572cdd1b0"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 15: |max hit = N/A (No retaliation). Our computed max hit from [proc,npc_melee_maxhit] was not compared, per generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "d94badf4b1"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 19: |weakness = All attacks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "877fdabb8e"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 18: |examine = A brightly coloured game bird."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8983ce0b97"
-result = "ok"
-detail = "wiki Pheasant revid 547050, 2011-02-12, line 9: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2224633938"
-result = "ok"
-detail = "wiki Pheasant revid 547050 (2011-02-12, before build 2011-05-23): line 10 '|members = No' in Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ff07123a7b"
-result = "ok"
-detail = "wiki Pheasant revid 547050 (2011-02-12, before build 2011-05-23): line 12 '|always drops = [[Raw pheasant]]' (wikilink to Raw pheasant). Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ba60ccf072"
-result = "ok"
-detail = "wiki Pheasant, revid 547050, 2011-02-12 (before build), line 6: '|level = 3' in Infobox Monster. Cache all.npc also has vislevel=3 for the pheasant entries, but this check rests on the wiki line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pheasant-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -156,5 +59,101 @@ fact = "pheasant_13250-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache npc:pheasant_13250 line 274779: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ba60ccf072"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 6: |level = 3. Numbers in claim: 3 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f932759f0e"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 7: |LP = 50; line 23: 'Pheasants have 50 life points'. Numbers in claim: 50 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "be0b979618"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "de4885bda3"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6c819cdcc1"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 13: |immune to poison = N/A."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e0c5f49569"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 14: |attack style = N/A (No retaliation)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b572cdd1b0"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 15: |max hit = N/A (No retaliation). Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d94badf4b1"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 19: |weakness = All attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "877fdabb8e"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 18: |examine = A brightly coloured game bird."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8983ce0b97"
+result = "ok"
+detail = "wiki Pheasant revid 547050, 2011-02-12, line 9: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2224633938"
+result = "ok"
+detail = "wiki Pheasant revid 547050 (2011-02-12), infobox line 10: |members = No. Claim number check: no numeric values beyond the build date. Revid date precedes build date 2011-05-23, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ff07123a7b"
+result = "ok"
+detail = "wiki Pheasant revid 547050 (2011-02-12), infobox line 12: |always drops = [[Raw pheasant]], which is the item 'Raw pheasant' in the claim (wiki link markup). Claim number check: none. Revid date precedes build date 2011-05-23, so not source-late."
 checked = "2026-12-07"
 by = "haiku-5.5"

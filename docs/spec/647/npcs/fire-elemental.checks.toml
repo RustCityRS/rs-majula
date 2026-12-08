@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "70b9914948"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|LP = 300, 310' (line 7)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "02354bb1e0"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|aggressive = No' (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "699699ab1b"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|poisonous = No' (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6ca37d8a69"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|immune to poison = No' (line 12), found in the full text after the shown lines did not include it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ced636872e"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|attack style = Melee' (line 13), found in the full text after the shown lines did not include it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "de38fdda25"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|max hit = 60 (approx)' (line 14). Wiki-level claim only; our computed max hit from strength/strengthbonus is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1fd7206628"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|weakness = Water spells' (line 15)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5e4bcd0cd3"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|examine = A fire elemental.' (line 17)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "db5856030c"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18): '|slaylvl = No' (line 8)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a6599e1cb4"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18), line 9: |members = Yes. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4ba63fb5f9"
-result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18), line 16: |always drops = [[Ashes]]; line 32: DropsLine Name=Ashes Quantity=1 Rarity=Always under the 100% table. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1a57059828"
-result = "ok"
-detail = "Wiki Fire elemental revid 532265 (2011-05-18, before build 2011-05-23), infobox line 6: '|level = 34, 35'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "elemental_fire-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -103,10 +7,107 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1a57059828"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 6: |level = 34, 35. Numbers 34 and 35 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "70b9914948"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 7: |LP = 300, 310. Numbers 300 and 310 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "02354bb1e0"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "699699ab1b"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6ca37d8a69"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 12 of the full text: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ced636872e"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 13 of the full text: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "de38fdda25"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 14: |max hit = 60 (approx). Number 60 matches. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1fd7206628"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 15: |weakness = Water spells."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5e4bcd0cd3"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 17: |examine = A fire elemental."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "db5856030c"
+result = "ok"
+detail = "wiki Fire elemental revid 532265 (2011-05-18), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a6599e1cb4"
+result = "ok"
+detail = "wiki Fire elemental, revid 532265 (2011-05-18, before build date 2011-05-23), wiki-532265.txt line 9: |members = Yes. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4ba63fb5f9"
+result = "ok"
+detail = "wiki Fire elemental, revid 532265 (2011-05-18, before build date 2011-05-23), wiki-532265.txt line 16: |always drops = [[Ashes]]. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-elemental_fire"
 claim_hash = "67531cc070"
 result = "ok"
-detail = "wiki Fire elemental revid 532265 (2011-05-18, before build date 2011-05-23), full text wiki-532265.txt. Every row matches the claim in item, rarity, section and quantity: ===100%=== Ashes 1 Always (line 32); ===Herbs=== Grimy irit 1 Uncommon, avantoe 1 Rare, guam 1 Common, ranarr 1 Uncommon, marrentill 1 Common, harralander 1 Common, tarromin 1 Common, cadantine 1 Uncommon, lantadyme 1 Rare, dwarf weed 1 Rare, kwuarm 1 Rare (lines 37-47); ===Runes=== Fire rune 10-20 Common, Chaos rune 2 Common, Death rune 1 Uncommon, Nature rune 2 Uncommon, Law rune 1 Uncommon, Blood rune 1 Uncommon (lines 52-57); ===Gems=== Uncut sapphire 1 Common, emerald 1 Uncommon, ruby 1 Uncommon, diamond 1 Rare, dragonstone 1 Very rare (lines 62-66); ===Other=== Coins 12-42 Common, Staff of fire 1 Common, Chaos talisman 1 Uncommon, Starved ancient effigy 1 Rare (lines 75-78). Charms are the unexpanded template {{Charm:Fire_elemental}} (line 71), so not checked. Numbers in claim (100%, 1, 10-20, 2, 12-42) all found in source with the same values."
+detail = "wiki Fire elemental, revid 532265 (2011-05-18, before build date 2011-05-23), wiki-532265.txt lines 29-79. All 27 rows match in page order and under the claimed headings: 100% Ashes x1 Always (line 32); Herbs, Grimy irit x1 Uncommon (37), avantoe x1 Rare (38), guam x1 Common (39), ranarr x1 Uncommon (40), marrentill x1 Common (41), harralander x1 Common (42), tarromin x1 Common (43), cadantine x1 Uncommon (44), lantadyme x1 Rare (45), dwarf weed x1 Rare (46), kwuarm x1 Rare (47); Runes, Fire rune x10-20 Common (52), Chaos rune x2 Common (53), Death rune x1 Uncommon (54), Nature rune x2 Uncommon (55), Law rune x1 Uncommon (56), Blood rune x1 Uncommon (57); Gems, Uncut sapphire x1 Common (62), emerald x1 Uncommon (63), ruby x1 Uncommon (64), diamond x1 Rare (65), dragonstone x1 Very rare (66); Other, Coins x12-42 Common (75), Staff of fire x1 Common (76), Chaos talisman x1 Uncommon (77), Starved ancient effigy x1 Rare (78). Charms row is the unexpanded {{Charm:Fire_elemental}} template (line 71), consistent with the claim. Numbers checked: all quantities (1, 10-20, 2, 12-42) match."
 checked = "2026-12-07"
 by = "haiku-5.5"

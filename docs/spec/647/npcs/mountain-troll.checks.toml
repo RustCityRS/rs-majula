@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c5e011cf34"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 7: |LP = 900, 910."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2c99f57522"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 13: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2a29741b8d"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 16: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dae93970ee"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 17: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "c65578fb27"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 14: |attack style = Melee. Body line 43 also says Mountain Trolls attack with melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b55b1fdea0"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 18: |max hit = 121, 134. Formula check not done here, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c8b06d06e2"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 15: |weakness = [[Poison]], [[Slash]]. Body line 51 says trolls are susceptible to poison."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "b2e8c60847"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 12: |attack speed = 5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "125b6638ca"
-result = "ok"
-detail = "wiki Mountain troll revid 544295, dated 2011-05-01. Infobox line 20: |examine = Small for a troll, but mean and ugly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "683d8c3965"
-result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01), line 8: |slaylvl = 1"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "82d3545811"
-result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01), line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ef28c1d5c3"
-result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01), line 19: |always drops = [[Big bones]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "652c269e51"
-result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01), lines 38-40 under ==Locations==: * [[Trollheim]], * The tunnel outside of [[Keldagrim]], * On [[Death Plateau (area)|Death Plateau]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "7fa25176d0"
-result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01) line 6: '|level = 69, 71'. Line 25 repeats level 69 and 71."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "death_troll_melee1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -176,10 +62,123 @@ detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7fa25176d0"
+result = "ok"
+detail = "revid 544295, 2011-05-01 (before build 2011-05-23): line 6 '|level = 69, 71'; line 25 prose 'level 69 and 71'. Numbers 69 and 71 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c5e011cf34"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 7 '|LP = 900, 910'. Numbers 900 and 910 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2c99f57522"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 13 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2a29741b8d"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 16 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dae93970ee"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 17 '|immune to poison = No'. Line 17 was not among the lines shown; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c65578fb27"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 14 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b55b1fdea0"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 18 '|max hit = 121, 134'. Numbers 121 and 134 both match. Max-hit formula not checked here (generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c8b06d06e2"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 15 '|weakness = [[Poison]], [[Slash]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b2e8c60847"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 12 '|attack speed = 5'. Number 5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "125b6638ca"
+result = "ok"
+detail = "revid 544295, 2011-05-01: line 20 '|examine = Small for a troll, but mean and ugly.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "683d8c3965"
+result = "ok"
+detail = "wiki Mountain troll, revid 544295, 2011-05-01: line 8 '|slaslvl' reads '|slaylvl = 1'. Numbers in claim: 1; source: 1. Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "82d3545811"
+result = "ok"
+detail = "wiki Mountain troll, revid 544295, 2011-05-01: line 11 reads '|members = Yes'. Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ef28c1d5c3"
+result = "ok"
+detail = "wiki Mountain troll, revid 544295, 2011-05-01: line 19 reads '|always drops = [[Big bones]]'. Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "652c269e51"
+result = "ok"
+detail = "wiki Mountain troll, revid 544295, 2011-05-01, section '==Locations==' lines 38-40: '* [[Trollheim]]', '* The tunnel outside of [[Keldagrim]]', '* On [[Death Plateau (area)|Death Plateau]]'. Match, in the same order. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-death_troll_melee1"
 claim_hash = "4f3ec15973"
 result = "ok"
-detail = "wiki Mountain troll revid 544295 (2011-05-01): Drops section lines 56-172 (100%, Talismans, Herbs, Seeds, Weapons/Armour, Gems, Other) match every row of the claim in page order, with the same quantities and rarities. Blank rarity where the wiki has none; 'common' lowercase for Grimy tarromin; Troll bone note 'Only dropped during Rag and Bone Man quest' present."
+detail = "wiki Mountain troll, revid 544295, 2011-05-01, '==Drops==' lines 53-173, in page order. Every row checked against its DropsLine: Big bones (58, Always, under 100%); Nature talisman (63) and Chaos talisman (64) with empty Rarity under Talismans; 13 herbs (70-103) with Common/Uncommon/Rare or empty rarity as claimed, including 'common' lower-case at line 82; 27 seeds (108-132), including Strawberry seed Quantity 1-2 Common (122) and Torstol seed Very rare (132); 10 weapons/armour (137-146), Rune javelin Quantity 5 Rare (144); 4 gems (151-154); Other (159-172): Coins 8, 35, 50, 100, 250 Common; Nature rune 7 Common; Earth rune 25, 45, 60 Common; Law rune 2 Uncommon; Coal 3 (noted) Common; Raw mackerel 3 (noted) Common; Long bone, Curved bone Uncommon; Court summons Rare; Troll bone Common with ref note 'Only dropped during Rag and Bone Man quest' (168); Loop/Tooth half of a key and Shield left half Rare; Rare drop table Varies Rare. Numbers in claim (1, 5, 1-2, 8, 35, 50, 100, 250, 25, 45, 60, 7, 2, 3, 100%) all match the source. Rarity wording matches each row."
 checked = "2026-12-07"
 by = "haiku-5.5"

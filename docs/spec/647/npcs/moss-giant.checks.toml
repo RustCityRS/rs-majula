@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d7eb1426ed"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 7: |LP = 600, 850, 1200. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8e5c8d07ae"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 12: |aggressive = Yes. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e0d24cdaa7"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 13: |poisonous = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "fc364f6b09"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 14: |immune to poison = No. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6186e3ea03"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 15: |attack style = [[Melee]] ([[Crush]]) [[Magic]] (Level 84's only). Matches the claim once wiki link markup is removed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7f6c1632b7"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 17: |max hit = 80 (approx) (level 42 and 48), 140 (level 84). Matches the claim exactly. Wiki value only; the computed max hit from proc,npc_melee_maxhit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "5e38c72291"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 18: |weakness = Fire spells, stab attacks. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "01dfea7a24"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 16: |attack speed = 4. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "fadb643481"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), full text line 20: |examine = '''Level 42 & 48:''' His beard seems to have a life of its own.<br>'''Level 84:''' Bigger than your average moss giant. Matches the claim once bold and <br> markup is removed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8b16e9c681"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), line 8: '|slaylvl = 1'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "94d9044724"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), line 11: '|members = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6bbebd7c78"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), line 19: '|always drops = [[Big bones]]'; line 49: '{{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "7ae7bfed26"
-result = "ok"
-detail = "wiki Moss giant revid 544258 (2011-05-20), lines 28-34: 'Level 42 Moss giants may be found in the following locations:' then Brimhaven Dungeon (Members only, hatchet/Saniboch/Karamja Gloves 3 note), Chaos Tunnels (Members only), Crandor Isle (3 moss giants), West of Fishing Guild (Members only), Moss Giant Island (10 Agility required, five giants, Slice of Cake respawns). All match. The stored claim is cut off after 'Slice of ', so it does not assert anything about lines 35-44 (Wilderness, Varrock Sewers, Level 48 and 84 lists)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "36d063e9cf"
-result = "ok"
-detail = "Wiki Moss giant revid 544258 (2011-05-20), line 6: '|level = 42, 48, 84'. Matches the claim and is dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "mossgiant-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -161,10 +47,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "36d063e9cf"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 6: |level = 42, 48, 84. Numbers in claim: 42, 48, 84; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d7eb1426ed"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 7: |LP = 600, 850, 1200. Numbers in claim: 600, 850, 1200; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8e5c8d07ae"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e0d24cdaa7"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "fc364f6b09"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6186e3ea03"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 15: |attack style = [[Melee]] ([[Crush]]) [[Magic]] (Level 84's only), which is Melee (Crush) Magic (Level 84's only) with link markup removed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7f6c1632b7"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 17: |max hit = 80 (approx) (level 42 and 48), 140 (level 84). Numbers in claim: 80, 42, 48, 140, 84; all match. Our max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5e38c72291"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 18: |weakness = Fire spells, stab attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "01dfea7a24"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 16: |attack speed = 4. Number in claim: 4; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8b16e9c681"
+result = "ok"
+detail = "wiki Moss giant, revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 8: |slaylvl = 1. Claim number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "94d9044724"
+result = "ok"
+detail = "wiki Moss giant, revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 11: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6bbebd7c78"
+result = "ok"
+detail = "wiki Moss giant, revid 544258, 2011-05-20 (before build 2011-05-23). Infobox line 19: always drops = [[Big bones]]. Drops section line 49: {{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}} under '100% drop'. The lines shown in the summary (179, 23, 25) did not settle this; the full text did."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "7ae7bfed26"
+result = "ok"
+detail = "wiki Moss giant, revid 544258, 2011-05-20 (before build 2011-05-23). Locations section lines 28-37 match the claim text I received: 'Level 42 Moss giants may be found in the following locations' (line 28); Brimhaven Dungeon, Members only, hatchet/Karamja Gloves 3 (line 30); Chaos Tunnels, Members only (line 31); Crandor Isle (3 moss giants) (line 32); West of Fishing Guild, Members only (line 33); Moss Giant Island, west of Brimhaven, 10 Agility required, five moss giants, two Slice of Cake respawns (line 34); The Wilderness, north of the pond (line 35); Varrock Sewers (4 moss giants) (line 36); Varrock Sewers resource dungeon, 65 Dungeoneering required, 8 moss giants, 6 magic trees (line 37). Numbers in the claim as received: 42, 10, 3, 4, 65, 8, five, two. All match. Caveat: the claim text I received ends at 'Slice of', so wording after that point was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-mossgiant"
 claim_hash = "135f611129"
 result = "ok"
-detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23), full text file. Every listed row matches its section: '100% drop' Big bones x1 Always (line 49); Weapons (lines 57-65, members marks on lines 58, 62, 64, 65); Armour (lines 71-77, Shield left half members on line 77); Runes (lines 82-90, Law 3-6 on line 86, Death 1-3 on line 89, Soul rune with blank quantity on line 90); Gems (lines 95-99, Uncut dragonstone members on line 99); Seeds (members only) (lines 105-128, Belladonna and Spirit weed both on line 111, Consecration seed on line 116 with notes 'Only during the Roving Elves Quest' and 'Only dropped by level 84 moss giants'); Herbs (members only) (lines 134-144); Bones (members only) (lines 149-151, Moss giant bone note 'Only for Rag and Bone Man wish list' on line 149); Other drops (lines 157-168, Coins quantities and 'Larger amounts of coins are more rare' note on line 157, Rare drop table quantity Varies on line 168). Numbers in the claim all found: 1, 2, 3, 5, 6, 7, 10, 15, 18, 27, 30, 37, 108, 119, 300, 419, ranges 3-6 and 1-3, level 84 (line 116). Charms section correctly not listed."
+detail = "wiki Moss giant, revid 544258, 2011-05-20 (before build 2011-05-23). Every row in the claim matches the Drops section, with the same section, rarity, quantity and members note. Sections and lines: 100% drop line 49 (Big bones x1 Always); Weapons lines 57-65 (Magic staff, Mithril spear (m), Mithril sword, Steel arrow x30, Iron arrow x15, Rune javelin x5 (m), Adamant sword, Rune spear (m), Dragon spear (m)); Armour lines 71-77 (Black full helm, Black sq shield, Steel med helm, Steel kiteshield, Steel full helm, Steel platebody, Shield left half (m)); Runes lines 82-90 (Air x18, Cosmic x3, Earth x27, Nature x6, Law x3-6, Blood x1 (m), Chaos x7, Death x1-3, Soul rune with blank quantity, Rare); Gems lines 95-99 (uncut sapphire, emerald, ruby, diamond, dragonstone (m)); Seeds (members only) lines 105-128 (all rows match, including Consecration seed with its Roving Elves and level 84 notes); Herbs (members only) lines 134-144 (all rows match); Bones (members only) lines 149-151 (Moss giant bone with Rag and Bone Man wish list note, Curved Bone, Long Bone); Other drops lines 157-168 (Coins x2,5,7,10,37,108,119,300,419 with the rarity note; Steel bar; Spinach roll; Coal; Fire talisman; Starved ancient effigy (m); Court summons (m); Tooth half of a key (m); Loop half of a key (m); Chaos talisman (m); Nature talisman (m); Rare drop table x Varies). All quantities in the claim match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "14c190686f"
+result = "ok"
+detail = "wiki Moss giant revid 544258, 2011-05-20 (before build 2011-05-23), line 20: |examine = '''Level 42 & 48:''' His beard seems to have a life of its own.<br>'''Level 84:''' Bigger than your average moss giant. Numbers checked: 42, 48, 84 all appear in the source. Line 185 also supports the beard wording."
 checked = "2026-12-07"
 by = "haiku-5.5"

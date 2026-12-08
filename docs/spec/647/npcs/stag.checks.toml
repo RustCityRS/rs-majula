@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "3d7cbda38e"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 7 '|LP = 190'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "865ecce09d"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 10 '|aggressive = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "0980a0ab8c"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 11 '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "fc991bdeac"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 12 '|immune to poison = No' (not in the shown lines; found in the full text)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "590a89d826"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 13 '|attack style = Melee; Stab'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "c4f887a9c8"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 14 '|max hit = 27'. Our computed max hit from [proc,npc_melee_maxhit] is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "63c43d2c08"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 15 '|weakness = Slash'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f6743d8660"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 17 '|examine = A noble creature!'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "9ec3757d47"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18: line 8 '|slaylvl = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "4f72e3d960"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18 (before build 2011-05-23): line 9 '|members = Yes'. Full text file wiki-555141.txt."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "4329b45aee"
-result = "ok"
-detail = "wiki Stag revid 555141, 2010-12-18 (before build 2011-05-23): line 16 '|always drops = Bones' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "f189809a0a"
-result = "ok"
-detail = "Wiki Stag revid 555141 (2010-12-18, before the 2011-05-23 build), Infobox Monster line 6: '|level = 15'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "fairy2_stag-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 115110-115113: [fairy2_
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f189809a0a"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 6: |level = 15. Claim number 15 matches source 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3d7cbda38e"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 7: |LP = 190. Claim number 190 matches source 190."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "865ecce09d"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0980a0ab8c"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "fc991bdeac"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 12: |immune to poison = No. (The lines shown alone did not include this field; the full text file confirmed it.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "590a89d826"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 13: |attack style = Melee; Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c4f887a9c8"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 14: |max hit = 27. Claim number 27 matches source 27. Max hit formula output is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "63c43d2c08"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 15: |weakness = Slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f6743d8660"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 17: |examine = A noble creature!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9ec3757d47"
+result = "ok"
+detail = "wiki Stag revid 555141 (2010-12-18), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4f72e3d960"
+result = "ok"
+detail = "wiki Stag, revid 555141, 2010-12-18 (before build 2011-05-23). Line 9: '|members = Yes'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4329b45aee"
+result = "ok"
+detail = "wiki Stag, revid 555141, 2010-12-18 (before build 2011-05-23). Line 16: '|always drops = Bones'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "501ee75537"
 result = "ok"
-detail = "Wiki Stag revid 555141 (2010-12-18), line 25: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} is the only row in the Drops table; line 16: 'always drops = Bones'. The Drops section lists one row, Bones x1 Always. Revid date is before build 2011-05-23."
+detail = "wiki Stag, revid 555141, 2010-12-18 (before build 2011-05-23). Line 25: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Numbers: x1 in claim, Quantity=1 in source, match. The IMPL GAP note is not part of the claim and was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

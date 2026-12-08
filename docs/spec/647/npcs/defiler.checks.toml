@@ -1,93 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d0b7c90ef9"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 7: |LP = 270, 450, 620, 780, 970."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "54111269da"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 15: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f835964681"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "86b360a8e8"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 12: |immune to poison = No. (Line 9 is |slaylvl = No, a separate field.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "db16462a5e"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 13: |attack style = Ranged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "20a6906d10"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 16: |weakness = None."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5e51bd45b2"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 18: |examine = Duck!."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "a4f0aa7356"
-result = "ok"
-detail = "wiki Defiler revid 528087, 2011-05-10 (before build 2011-05-23). Line 9: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a37cffcb6e"
-result = "ok"
-detail = "wiki Defiler revid 528087 (2011-05-10, before build 2011-05-23), line 14: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f0a722b726"
-result = "ok"
-detail = "wiki Defiler revid 528087 (2011-05-10, before build 2011-05-23), line 17: '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0d86f2f016"
-result = "ok"
-detail = "wiki Defiler revid 528087, dated 2011-05-10 (before build 2011-05-23). Infobox line 6: '|level = 33, 50, 66, 80, 97'. Prose line 21: combat levels 33, 50, 66, 80, or 97. Only one source; the fact's needs field still asks for a second dated 2011 source (recording or cache)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pest_defiler_1a-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -164,5 +75,93 @@ fact = "pest_defiler_5b-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache [pest_defiler_5b] (content/647/scripts/_unpack/all.npc:100998-101001): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0d86f2f016"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 6: |level = 33, 50, 66, 80, 97. Numbers 33, 50, 66, 80, 97 all match. Line 21 also states combat levels 33, 50, 66, 80, or 97."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d0b7c90ef9"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 7: |LP = 270, 450, 620, 780, 970. Numbers 270, 450, 620, 780, 970 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "54111269da"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 15: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f835964681"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "86b360a8e8"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "db16462a5e"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 13: |attack style = Ranged"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "20a6906d10"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 16: |weakness = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5e51bd45b2"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 18: |examine = Duck!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a4f0aa7356"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 9: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a37cffcb6e"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10), raw wikitext line 14: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f0a722b726"
+result = "ok"
+detail = "wiki Defiler revid 528087 (2011-05-10, before build date 2011-05-23), infobox line 17: '|always drops = Nothing'. Claim value 'Nothing' matches. No numbers in the claim beyond the 2011 build year, which is not a source value."
 checked = "2026-12-07"
 by = "haiku-5.5"

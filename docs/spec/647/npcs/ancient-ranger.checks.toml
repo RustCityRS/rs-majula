@@ -1,84 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f169b08bf5"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 4: '|LP = 1300'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "42e40f4849"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 8: '|aggressive = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1b01ae7c68"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 9: '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "70e7c8927e"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 10: '|immune to poison = Yes'. Wiki-side only; the npc cache/poison-script gap noted in the claim is not checked here"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7d58ab33bb"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 11: '|attack style = Ranged'; line 20 prose: 'Ancient rangers are Ranged-based enemies'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "6f0fe008ef"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 13: '|weakness = Melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "167ad5e37a"
-result = "ok"
-detail = "wiki revid 518901 (2011-05-15, before build 2011-05-23), line 15: '|examine = A dangerous ranger... Dare to attack?'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "238fab2f04"
-result = "ok"
-detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 7: '|members = Yes'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c983bd23fd"
-result = "ok"
-detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 14: '|always drops = Bones'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ea4f5e72e2"
-result = "ok"
-detail = "Wiki Ancient ranger revid 518901 (2011-05-15, before build date 2011-05-23) Infobox Monster: '|level = 167' (raw wikitext line 3)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "godwars2_zaros_ranged_fighter-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -86,10 +6,91 @@ detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23),
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ea4f5e72e2"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 3: |level = 167. Numbers in claim: 167, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f169b08bf5"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 4: |LP = 1300. Numbers in claim: 1300, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "42e40f4849"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 8: |aggressive = Yes. Line 22 adds that rangers are unaggressive when the player has at least a 230 ranged defence bonus; the infobox field itself is Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1b01ae7c68"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 9: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "70e7c8927e"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 10: |immune to poison = Yes. The checker's note (npc cache has no poison-immunity param, poison scripts do not check one) is an implementation gap, not a contradiction in this source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7d58ab33bb"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 11: |attack style = Ranged. Line 20 also describes them as Ranged-based enemies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6f0fe008ef"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 13: |weakness = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "167ad5e37a"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 15: |examine = A dangerous ranger... Dare to attack?"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "238fab2f04"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 7: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c983bd23fd"
+result = "ok"
+detail = "wiki Ancient ranger revid 518901 (2011-05-15), line 14: |always drops = Bones."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "5e3c87c621"
 result = "ok"
-detail = "wiki Ancient ranger revid 518901 (2011-05-15, before build 2011-05-23), lines 29-55: all 27 DropsLine rows match the claim in the same page order, with the same quantities, rarity and (noted) tags (Rune arrow 12, 50 Uncommon through Clue scroll (hard) 1 Uncommon). The claim's 'notes elsewhere on the page' caveat is not checked here. Result covers the wiki row list only, not the implemented drop script."
+detail = "wiki-ancient-ranger, revid 518901, dated 2011-05-15 (before build 2011-05-23). Lines 29-55 list all 27 rows in the claimed order with matching quantities and rarities. Examples: line 29 Rune arrow 12, 50 Uncommon; line 30 Adamant bar 2, 3 (noted) Uncommon; line 41 Grimy torstol 1 (noted) Rare; line 52 Blue dragon scale 2 (noted) Uncommon; line 54 Coins 1337 Common; line 55 Clue scroll (hard) 1 Uncommon. Numbers in the claim, all found in the source: 12, 50, 2, 3, 23, 1, 15, 1337 (the 2 in Nature rune 1, 2 and the (2) in the potion names also match). The 'IMPL GAP' note is a code-side note, not a wiki claim, so it was not judged."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2f00326e59"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 7 '|LP = 1240'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b1decb7886"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 11 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "b7334ddc4d"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 12 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "723bb0a782"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 13 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "21fa07a7b9"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 14 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7aa68ba3e7"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 15 '|max hit = 280 (approx)'. The claim's computed-formula note is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a64a902739"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 16 '|weakness = Crush attacks, Crumble Undead, Salve Amulet (e)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "b158d1c0d1"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 18 '|examine = An opponent from the grave. He seems unimpressed by your bone rummaging.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0dd4efe8b0"
-result = "ok"
-detail = "wiki Skeleton hero revid 553670 (2011-04-05): infobox line 8 '|slaylvl = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6efcf7f3d7"
-result = "ok"
-detail = "wiki Skeleton hero, revid 553670, dated 2011-04-05 (before build 2011-05-23), raw wikitext line 10: '|members = Yes'. Infobox line 1-2 confirms the page is Skeleton hero."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f03673fb17"
-result = "ok"
-detail = "wiki Skeleton hero, revid 553670, dated 2011-04-05 (before build 2011-05-23), raw wikitext line 17: '|always drops = Bones'. Line 29 is the 100% table: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4bf6f4e462"
-result = "ok"
-detail = "Wiki Skeleton hero revid 553670, 2011-04-05 (before build 2011-05-23), line 6: '|level = 149'. Cache npc:brut_skeleton1 vislevel=149 (all.npc:153512) agrees, but it is not the cited source for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_skeleton1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc:153509-153511 ([brut_skeleto
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4bf6f4e462"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 6: '|level = 149'. Numbers: 149 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2f00326e59"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 7: '|LP = 1240'. Numbers: 1240 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b1decb7886"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "b7334ddc4d"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "723bb0a782"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 13: '|immune to poison = No'. Found in full text, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "21fa07a7b9"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 14: '|attack style = Melee'. Found in full text, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7aa68ba3e7"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 15: '|max hit = 280 (approx)'. Numbers: 280 matches. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a64a902739"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 16: '|weakness = Crush attacks, Crumble Undead, Salve Amulet (e)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b158d1c0d1"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 18: '|examine = An opponent from the grave. He seems unimpressed by your bone rummaging.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0dd4efe8b0"
+result = "ok"
+detail = "wiki Skeleton hero revid 553670 (2011-04-05), line 8: '|slaylvl = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6efcf7f3d7"
+result = "ok"
+detail = "wiki-skeleton-hero, revid 553670, 2011-04-05 (before build 2011-05-23): line 10 '|members = Yes'. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f03673fb17"
+result = "ok"
+detail = "wiki-skeleton-hero, revid 553670, 2011-04-05 (before build 2011-05-23): infobox line 17 '|always drops = Bones'. Line 21 prose says the NPC 'only drop[s] Clue scroll (medium)', but that is not the infobox field the claim describes. The claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "f7adf896ba"
 result = "ok"
-detail = "Wiki Skeleton hero revid 553670 (2011-04-05, before build 2011-05-23). Drops section: '100%' table has Bones, Quantity=1, Rarity=Always. 'Other' table, in order: Coins 323 Common; Gold ore 1 (Rarity blank); Yew logs 1 (blank); Battlestaff 1 (blank); Steel scimitar 1 (blank); Steel hasta 1 Common; Rune scimitar 1 Rare; Clue scroll (medium) 1 Rare; Ancient page 1 Uncommon. All rows, quantities, rarities and order match the claim. Note: the intro (line 21) says the Skeleton hero 'only drop[s] Clue scroll (medium)', which contradicts the table. The claim covers only the Drops section rows, so it is not marked wrong, but the intro statement is on the same page and is the kind of note the claim's parenthetical allows for."
+detail = "wiki-skeleton-hero, revid 553670, 2011-04-05 (before build 2011-05-23): the rows match in page order. Line 27 '===100%===' holds line 29 Bones x1 Rarity=Always. Line 32 '===Other===' holds: line 34 Coins x323 Common; line 35 Gold ore x1 blank rarity; line 36 Yew logs x1 blank; line 37 Battlestaff x1 blank; line 38 Steel scimitar x1 blank; line 39 Steel hasta x1 Common; line 40 Rune scimitar x1 Rare; line 41 Clue scroll (medium) x1 Rare; line 42 Ancient page x1 Uncommon. Numbers in the claim: 1 (Bones), 323 (Coins), 1 for each other row, all found in the source. Line 21 prose ('only drop Clue scroll (medium)') sits outside the Drops section and is not a statement about its rows."
 checked = "2026-12-07"
 by = "haiku-5.5"

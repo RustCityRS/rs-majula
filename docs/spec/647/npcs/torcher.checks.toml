@@ -1,85 +1,4 @@
 [[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f0959bbdf4"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 10: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "aa3bd917da"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 11: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ddf95b99b3"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 12: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "915aa19c0d"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 13: |attack style = [[Magic]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1de5a28979"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 14: |weakness = None."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ecb90316e5"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 15: |examine = Burn, baby, burn!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c4c2927dee"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 7: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "4b1ec30a21"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 9: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8fcb23cbb1"
-result = "ok"
-detail = "wiki Torcher revid 558713 (2011-05-10), line 16: |always drops = Nothing."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "612e9ed53c"
-result = "ok"
-detail = "Wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23) line 6: '|level = 33, 49, 67, 79, 91, 92'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pest_torcher_1a-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -180,5 +99,85 @@ fact = "vkq3_puzz2_torcher_magic-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache all.npc:261163-261166 [vkq3_puzz2_torcher_magic] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier but does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "612e9ed53c"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 6: '|level = 33, 49, 67, 79, 91, 92'. Line 19 also says combat levels 33, 49, 67, 79, 91 or 92. Numbers checked: 33, 49, 67, 79, 91, 92, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f0959bbdf4"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 10: '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "aa3bd917da"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 11: '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ddf95b99b3"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 12: '|immune to poison = No'. The lines shown in the report (line 7) did not contain this, so I read the full text. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "915aa19c0d"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 13: '|attack style = [[Magic]]' (wiki link markup around Magic). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1de5a28979"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 14: '|weakness = None'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ecb90316e5"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 15: '|examine = Burn, baby, burn!'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c4c2927dee"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 7: '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4b1ec30a21"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 9: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8fcb23cbb1"
+result = "ok"
+detail = "wiki Torcher revid 558713 (2011-05-10, before build 2011-05-23). Full text line 16: '|always drops = Nothing'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

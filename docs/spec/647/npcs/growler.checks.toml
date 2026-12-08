@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "dfd1d5f7c7"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 7: |LP = 1460. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2a4314c0dc"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 10: |aggressive = Yes. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "928d8403ab"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 11: |poisonous = No. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "d48c8c2a64"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 12: |immune to poison = No. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "80e7412d9b"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 13: |attack style = Magic; prose line 19 also says it attacks using a magic attack. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "10a6028932"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 14: |max hit = 160 (approx). Revid is before build date 2011-05-23. Formula comparison against [proc,npc_melee_maxhit] not performed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "86538b7413"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 15: |weakness = Ranged, Stab. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bf3ef85f5d"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 17: |examine = Defender of the faithful. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "238f4f2493"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12), infobox line 8: |slaylvl = Not assigned. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "0e1a682b57"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12, before build 2011-05-23), wikitext line 9: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1f271de7fe"
-result = "ok"
-detail = "wiki Growler revid 535796 (2011-05-12, before build 2011-05-23), wikitext line 16: |always drops = Bones"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9a0c71af63"
-result = "ok"
-detail = "Wiki Growler revid 535796 (2011-05-12, before the 2011-05-23 build date), line 6: |level = 139 in Infobox Monster. Cache all.npc:156392 also has vislevel=139 for godwars_saradomin_lion, not cited for this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "godwars_saradomin_lion-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9a0c71af63"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 6: |level = 139. Numbers in claim: 139, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dfd1d5f7c7"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 7: |LP = 1460. Numbers in claim: 1460, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2a4314c0dc"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 10: |aggressive = Yes. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "928d8403ab"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 11: |poisonous = No. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d48c8c2a64"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 12: |immune to poison = No. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "80e7412d9b"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 13: |attack style = Magic; line 19: 'It attacks using a powerful magic attack.' Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "10a6028932"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 14: |max hit = 160 (approx). Numbers in claim: 160, matches. Formula check not done by this generator."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "86538b7413"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 15: |weakness = Ranged, Stab. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bf3ef85f5d"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 17: |examine = Defender of the faithful. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "238f4f2493"
+result = "ok"
+detail = "wiki Growler revid 535796 (2011-05-12), line 8: |slaylvl = Not assigned. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0e1a682b57"
+result = "ok"
+detail = "wiki Growler revid 535796, dated 2011-05-12 (before build 2011-05-23). Line 9: |members = Yes. Claim is Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1f271de7fe"
+result = "ok"
+detail = "wiki Growler revid 535796, dated 2011-05-12 (before build 2011-05-23). Line 16: |always drops = Bones. Claim is Bones. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "64f3cd9022"
 result = "ok"
-detail = "wiki-growler (revid 535796, 2011-05-12), raw text lines 28-38 list the 12 rows in the claimed order with the claimed quantities and rarities: Bones 1 Always; Coins 1,300-1,500 Common; Steel dart 97-100 Uncommon; Steel arrow 95-100 Uncommon; Snape grass 4 Uncommon; Grimy ranarr 1 Uncommon; Summer pie 1 Uncommon; Clue scroll (elite) 1 Rare; Godsword shard 1/2/3 1 Rare; Saradomin sword 1 Very rare. The full page has no notes limiting any row. The wiki source predates build 2011-05-23."
+detail = "wiki Growler revid 535796, dated 2011-05-12 (before build 2011-05-23). Lines 28-38 DropsLine rows match the claim in order, names, quantities and rarities. Numbers checked: 1 (Bones), 1,300-1,500 (Coins), 97-100 (Steel dart), 95-100 (Steel arrow), 4 (Snape grass), 1 (Grimy ranarr), 1 (Summer pie), 1 (Clue scroll elite), 1 (Godsword shard 1), 1 (Godsword shard 2), 1 (Godsword shard 3), 1 (Saradomin sword). All match. Rarities: Always, Common, Uncommon x5, Rare x4, Very rare, all match. Source notes no drop script (IMPL GAP), which is not part of this claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

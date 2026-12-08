@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "0be4d52436"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 7: '|LP = 250'. Prose line 22 also says 'They have 250 Life points'. Line 7 was not in the listed lines; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d287a501c6"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 12: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4ada60fe35"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 13: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "44480259f8"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 14: '|immune to poison = No'. Line 14 was not in the listed lines; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "93e3e6074a"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 15: '|attack style = Melee'. Line 15 was not in the listed lines; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d760206dbb"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 17: '|max hit = 16'. Prose line 22 and line 37 also give a maximum hit of 16. The generator's note says our max hit is computed in [proc,npc_melee_maxhit]; that code was not compared here, so this check covers the wiki claim only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9658b6c040"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 18: '|weakness = Magic or Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "763d1a58a7"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 16: '|attack speed = 7'. Line 16 was not in the listed lines; found in the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c9d636902f"
-result = "ok"
-detail = "revid 532581 (2011-05-18), infobox line 20: '|examine = I don't think insect repellent will work...}}'. The claim text matches the examine text without the closing braces."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1b17d71165"
-result = "ok"
-detail = "wiki Flesh Crawler, revid 532581 (2011-05-18, before build 2011-05-23): line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "4b3cabe826"
-result = "ok"
-detail = "wiki Flesh Crawler, revid 532581 (2011-05-18, before build 2011-05-23): line 11 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b8ae66f251"
-result = "ok"
-detail = "wiki Flesh Crawler, revid 532581 (2011-05-18, before build 2011-05-23): line 19 '|always drops = None'. The lines cited (1, 2, 95) do not show this; the full text does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "58c9064124"
-result = "ok"
-detail = "wiki Flesh Crawler revid 532581 (2011-05-18, before build 2011-05-23) infobox line 6: '|level = 28, 35, 41'. Body text line 37 repeats 'The level 28, 35, and 41 flesh crawlers'. This is the only source for the value, so the spec's needs-second-source note still applies, but this source does state the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "sos_fam_fleshcrawler-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -127,10 +23,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "58c9064124"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 6 '|level = 28, 35, 41'. Numbers 28, 35, 41 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "0be4d52436"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 7 '|LP = 250'; line 22 'They have 250 Life points'. Number 250 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d287a501c6"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 12 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4ada60fe35"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "44480259f8"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 14 '|immune to poison = No'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "93e3e6074a"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 15 '|attack style = Melee'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d760206dbb"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 17 '|max hit = 16'; line 22 and line 37 also say a maximum hit of 16. Number 16 matches. Our computed max hit is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9658b6c040"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 18 '|weakness = Magic or Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "763d1a58a7"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 16 '|attack speed = 7'. Number 7 matches. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c9d636902f"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 20 '|examine = I don't think insect repellent will work...}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1b17d71165"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 8: '|slaylvl = 1'. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4b3cabe826"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 11: '|members = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b8ae66f251"
+result = "ok"
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), line 19: '|always drops = None'. The lines shown in the source list did not include this line; the full text settles it. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "a327fbbf65"
 result = "ok"
-detail = "wiki-flesh-crawler revid 532581 (2011-05-18, before build date 2011-05-23). Drops section at full text lines 49-110 matches all 35 rows on rarity and quantity: Runes and Talismans L51-67 (Body 3-12 Common; Dust 2-23 Common; Fire 42-150 Common; Nature rune 5-10 Rare; Nature talisman 1 Very rare); Gems L72-75 (sapphire 1 Uncommon; emerald 1 Uncommon; ruby 1 Rare; diamond 1 Very rare); Herbs L80-91 (guam, marrentill, tarromin, harralander 1 Common; irit, ranarr, avantoe 1 Uncommon; kwuarm, cadantine, lantadyme, dwarf weed 1 Rare; clean toadflax 1 Very Rare); Other drops L99-109 (Coins 1-101 Common; Iron ore 1-10 Common; Ashes 1 Common; Bottom of sceptre 1 Common; Silver bar 1 Common; Black full helm 1 Uncommon; Shield left half, Loop half of a key, Tooth half of a key, Starved ancient effigy 1 Very rare; Rare drop table Varies Rare). Charms row is the template {{Charm:Flesh_crawler}} at L95, not expanded, as the claim says. Numbers checked: 3, 12, 2, 23, 42, 150, 5, 10, 1, 101 all found in source; 'Varies' matches 'xVaries'. Trivia-style notes (L114 iron ore glitch etc.) were not used to limit rows."
+detail = "wiki Flesh Crawler revid 532581 (2011-05-18), Drops section lines 49-110, all 32 rows match the claim's rows, sections and rarities. Runes and Talismans (lines 51-67): Body rune 3-12 Common; Dust rune 2-23 Common; Fire rune 42-150 Common; Nature rune 5-10 Rare; Nature talisman 1 Very rare. Gems (lines 72-75): Uncut sapphire 1 Uncommon; Uncut emerald 1 Uncommon; Uncut ruby 1 Rare; Uncut diamond 1 Very rare. Herbs (Members only) (lines 80-91): Grimy guam, marrentill, tarromin, harralander Common; Grimy irit, ranarr, avantoe Uncommon; Grimy kwuarm, cadantine, lantadyme, dwarf weed Rare; Clean toadflax Very Rare; all quantity 1. Other drops (lines 99-109): Coins 1-101 Common; Iron ore 1-10 Common; Ashes 1 Common; Bottom of sceptre 1 Common; Silver bar 1 Common; Black full helm 1 Uncommon; Shield left half, Loop half of a key, Tooth half of a key, Starved ancient effigy 1 Very rare; Rare drop table Varies Rare. The Charms template at line 95 is not expanded and is not listed, as the claim says. Numbers in claim: 3, 12, 2, 23, 42, 150, 5, 10, 1, 101, 1-10 and the 'x1' quantities; all match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

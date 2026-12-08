@@ -1,8 +1,32 @@
 [[checks]]
+fact = "templetrek_tentacle_head-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:98116-98118 [templetrek_tentacle_head] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23) lines 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "templetrek_tentacle_head_spawning-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:134-136 [templetrek_tentacle_head_spawning] (line 98134-98136) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6c362c7959"
+result = "ok"
+detail = "wiki Head revid 536741 (2011-05-18), line 8: |level = 140. Numbers: 140 = 140."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-lp"
 claim_hash = "ca76563b64"
 result = "ok"
-detail = "wiki Head revid 536741 (2011-05-18), line 9: |LP = 1500"
+detail = "wiki Head revid 536741 (2011-05-18), line 9: |LP = 1500. Numbers: 1500 = 1500."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -34,7 +58,7 @@ by = "haiku-5.5"
 fact = "wiki-attack-style"
 claim_hash = "d6d76e2974"
 result = "ok"
-detail = "wiki Head revid 536741 (2011-05-18), line 15: |attack style = Melee; line 20: the parts attack only with melee"
+detail = "wiki Head revid 536741 (2011-05-18), line 15: |attack style = Melee; line 20: the parts attack only with melee."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -42,7 +66,7 @@ by = "haiku-5.5"
 fact = "wiki-max-hit"
 claim_hash = "3274189804"
 result = "ok"
-detail = "wiki Head revid 536741 (2011-05-18), line 16: |max hit = 200 (approx); line 23: the head can hit up to 200 life points. Our computed max hit is not compared here."
+detail = "wiki Head revid 536741 (2011-05-18), line 16: |max hit = 200 (approx); line 23: the head can hit up to 200 life points. Numbers: 200 = 200. Our computed max hit is not compared here."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -50,7 +74,7 @@ by = "haiku-5.5"
 fact = "wiki-examine"
 claim_hash = "26c7dc0fc8"
 result = "ok"
-detail = "wiki Head revid 536741 (2011-05-18), line 18: |examine = I'm glad I can't see the rest of it!"
+detail = "wiki Head revid 536741 (2011-05-18), line 18: |examine = I'm glad I can't see the rest of it!}}"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -74,31 +98,6 @@ by = "haiku-5.5"
 fact = "wiki-always-drops"
 claim_hash = "db9129f8e0"
 result = "ok"
-detail = "wiki Head revid 536741 (2011-05-18, before build 2011-05-23), wikitext line 17: '|always drops = None'. Also the page's Drops section (line 40) reads '* Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6c362c7959"
-result = "ok"
-detail = "Wiki Head revid 536741 (2011-05-18), line 8: '|level = 140' inside {{Infobox Monster}}. Revid date is before the 2011-05-23 build date. Cache all.npc [templetrek_tentacle_head] vislevel=140 (line 98120) agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "templetrek_tentacle_head-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.npc:98116-98118 [templetrek_tentacle_head] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23) lines 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "templetrek_tentacle_head_spawning-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.npc:134-136 [templetrek_tentacle_head_spawning] (line 98134-98136) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+detail = "wiki Head, revid 536741 (2011-05-18, before build 2011-05-23), full text line 17 of the Infobox Monster: '|always drops = None'. The claim's value None matches. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -7,103 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "e8b2de36e9"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 7 '|LP = 10'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d642439e58"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 10 '|aggressive = No (unless talked to)'. Line 26 says it attacks once when talked to."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "e5589109d2"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 11 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "66e0bed2fe"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 12 '|immune to poison = Yes'. The cache has no poison-immunity param; that gap is noted in the spec and is not part of this verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5c99e37e42"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 13 '|attack style = Magic (unblockable)'. Line 25 says the attack cannot be blocked with Protect from Magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "b28789c579"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 14 '|max hit = 300 (approx)+'. Line 25 says 'high 200s and mid-300s'. The max-hit formula output is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3d9bcaa13b"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 15 '|weakness = [[Magic ogre potion]]'. Line 23 says players must use a Magic ogre potion on them."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "05d113314a"
-result = "ok"
-detail = "Wiki Ogre shaman, revid 545855, 2011-05-18: line 17 '|examine = Seems intelligent. For an ogre.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "71b6a5ff4e"
-result = "ok"
-detail = "wiki Ogre shaman revid 545855 (2011-05-18), raw wikitext line 8: '|slaylvl = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5b92765279"
-result = "ok"
-detail = "wiki Ogre shaman revid 545855 (2011-05-18), raw wikitext line 9: '|members = Yes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "0f63eb6c14"
-result = "ok"
-detail = "wiki Ogre shaman revid 545855 (2011-05-18), raw wikitext line 16: '|always drops = [[Big bones]]'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "861ab839ea"
-result = "ok"
-detail = "Wiki Ogre shaman revid 545855 (2011-05-18), line 6: '|level = 113' within {{Infobox Monster}} (name = Ogre shaman, line 2). Source date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "qip_watchtower_ogre_shaman_01_normal-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -148,5 +51,101 @@ fact = "qip_watchtower_ogre_shaman_06_normal-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:132365 [qip_watchtower_ogre_shaman_06_normal] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "861ab839ea"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 6: |level = 113. Numbers: 113 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "e8b2de36e9"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 7: |LP = 10. Numbers: 10 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d642439e58"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 10: |aggressive = No (unless talked to). Line 26: If an Ogre shaman is talked to, it will attack once with a Magic based attack. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e5589109d2"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 11: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "66e0bed2fe"
+result = "ok"
+detail = "revid 545855 (2011-05-18), full source line 12: |immune to poison = Yes. The shown lines did not contain this field, so I read the full source. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5c99e37e42"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 13: |attack style = Magic (unblockable). Line 25 also says the attack cannot be blocked with Protect from Magic. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b28789c579"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 14: |max hit = 300 (approx)+. Numbers: 300 matches. Formula output is not compared, per the check note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3d9bcaa13b"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 15: |weakness = [[Magic ogre potion]]. Line 23: Players must use a Magic ogre potion on them to kill them. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "05d113314a"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 17: |examine = Seems intelligent. For an ogre. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "71b6a5ff4e"
+result = "ok"
+detail = "revid 545855 (2011-05-18), line 8: |slaylvl = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5b92765279"
+result = "ok"
+detail = "wiki Ogre shaman revid 545855 (2011-05-18, before build date 2011-05-23): line 9 '|members = Yes'. Numbers in claim: none besides 'Yes', which matches. Source date given as 2011-05-18 in the source list; no exact timestamp in the dump."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0f63eb6c14"
+result = "ok"
+detail = "wiki Ogre shaman revid 545855 (2011-05-18, before build date 2011-05-23): line 16 '|always drops = [[Big bones]]'. The claim 'Big bones' matches the linked text. Numbers in claim: none. Source date given as 2011-05-18 in the source list; no exact timestamp in the dump."
 checked = "2026-12-07"
 by = "haiku-5.5"

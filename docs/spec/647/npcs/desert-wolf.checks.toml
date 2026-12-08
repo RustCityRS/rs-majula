@@ -23,94 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4790b74c23"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |LP = 350 (line 7)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "536dfdb19b"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |aggressive = No (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "48c9986bd4"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |poisonous = No (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "8a7449a7d1"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |immune to poison = No (line 12). Found in the full text; not in the shown lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d79e364023"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |attack style = Melee (line 13)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "17a5d8d2bb"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18): |weakness = Slash (line 14)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "86d967df89"
-result = "ok"
-detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 16 '|examine = A vicious desert wolf.' Matches the claim. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "c69d3a18fa"
-result = "ok"
-detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 9 '|members = Yes'. Matches the claim. Revid is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "dcf07b893a"
-result = "ok"
-detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 15 '|always drops = [[Wolf bones]]'. Matches the claim. Revid is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a74adacfb6"
-result = "ok"
-detail = "Wiki Desert Wolf revid 528208, 2011-05-18, line 6: '|level = 27' in Infobox Monster. The revid date is before the build date of 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "desert_wolf-void"
-claim_hash = "a2792061b9"
-result = "ok"
-detail = "Void data/area/kharidian_desert/kharidian_desert.npcs.toml [desert_wolf] (line 124): line 131 max_hit_melee = 30 and line 136 drop_table = 'wolf_bones'. Void code only; not a 2011 source, so this is not dated against the build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "desert_wolf-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -134,10 +46,99 @@ detail = "Cache content/647/scripts/_unpack/all.npc:152240 [desert_wolf3] op2=At
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a74adacfb6"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 6 '|level = 27'. Numbers in claim: 27, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4790b74c23"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 7 '|LP = 350'. Numbers in claim: 350, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "536dfdb19b"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "48c9986bd4"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8a7449a7d1"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d79e364023"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "17a5d8d2bb"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 14 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "86d967df89"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 16 '|examine = A vicious desert wolf.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c69d3a18fa"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 9 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dcf07b893a"
+result = "ok"
+detail = "wiki Desert Wolf revid 528208, 2011-05-18: line 15 '|always drops = [[Wolf bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "71eba4f329"
 result = "ok"
-detail = "Wiki Desert Wolf revid 528208 (2011-05-18), section '===100% Drop===' (line 26) contains {{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}} (line 28). Infobox line 15: 'always drops = Wolf bones'. Only drops row on the page. Revid date is before build 2011-05-23."
+detail = "wiki-desert-wolf revid 528208 (2011-05-18, before build 2011-05-23): line 26 heading '===100% Drop===', line 28 '{{DropsLine|Name=Wolf bones|Quantity=1|Rarity=Always}}'. Wolf bones, quantity 1, Always, under 100% Drop. Numbers: 1 (Quantity=1) matches. Infobox line 15 'always drops = Wolf bones' agrees. Impl gap note is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "desert_wolf-void"
+claim_hash = "a2792061b9"
+result = "ok"
+detail = "void ~/src/void/data/area/kharidian_desert/kharidian_desert.npcs.toml (not a 2011 source, judged on code content only): line 131 'max_hit_melee = 30', line 136 'drop_table = \"wolf_bones\"' under [desert_wolf] (id 839). Numbers: 30 (max_hit_melee) matches. Line 138 'max_hit_slash = 30' also present, not in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

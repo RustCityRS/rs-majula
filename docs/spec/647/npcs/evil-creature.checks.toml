@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "42f92d4e62"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 7 '|LP = 1'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "92de089783"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 10 '|aggressive = No'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "620815d42c"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 11 '|poisonous = No'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "68d514b403"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 12 '|immune to poison = No'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d105b76936"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 13 '|attack style = Melee'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "53b062e209"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 14 '|max hit = 10 (approx)'. Single source. The max-hit formula in our code was not compared, per the spec note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "27f0f7a2af"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 15 '|weakness = [[Slash]]'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "e6df6f1279"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 17 '|examine = What is that thing?'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "7770f0d951"
-result = "ok"
-detail = "wiki Evil creature revid 531218, dated 2011-05-15: wikitext line 8 '|slaylvl = No'. Single source; the spec's second-source need is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3b2f184524"
-result = "ok"
-detail = "wiki Evil creature, revid 531218, 2011-05-15, Infobox Monster line 9: '|members = Yes'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d6cac2cb3d"
-result = "ok"
-detail = "wiki Evil creature, revid 531218, 2011-05-15, Infobox Monster line 16: '|always drops = [[Bones]]'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a3db82c139"
-result = "ok"
-detail = "wiki Evil creature revid 531218 (2011-05-15, before build 2011-05-23): Infobox Monster line 6 '|level = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "eyeglo_fluffie_evil_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -156,5 +59,101 @@ fact = "pog_fluffie_evil_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:157500-157501 [pog_fluffie_evil_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a3db82c139"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 6: |level = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "42f92d4e62"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 7: |LP = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "92de089783"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 10: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "620815d42c"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "68d514b403"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d105b76936"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "53b062e209"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 14: |max hit = 10 (approx). Numbers 10 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "27f0f7a2af"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 15: |weakness = [[Slash]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e6df6f1279"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 17: |examine = What is that thing?"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7770f0d951"
+result = "ok"
+detail = "wiki Evil creature revid 531218 (2011-05-15), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3b2f184524"
+result = "ok"
+detail = "wiki Evil creature, revid 531218 (2011-05-15), wikitext line 9: '|members = Yes'. Revid is before the 2011-05-23 build date. No numbers in the claim beyond the build year."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d6cac2cb3d"
+result = "ok"
+detail = "wiki Evil creature, revid 531218 (2011-05-15), wikitext line 16: '|always drops = [[Bones]]'. Revid is before the 2011-05-23 build date. No numbers in the claim beyond the build year."
 checked = "2026-12-07"
 by = "haiku-5.5"

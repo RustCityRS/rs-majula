@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "7aa59da745"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 8: |LP = 600. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "67f427b0ce"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 11: |aggressive = No. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "fc46f9531c"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 12: |poisonous = No. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "e1f69df9e1"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 13: |immune to poison = No. The shown lines did not include it; the full text does. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ac40be1b7e"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 14: |attack style = [[Magic]]. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "259a64eb3a"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 15: |max hit = 150(?). Claim matches. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "1976265ddf"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 16: |weakness = [[Ranged]]. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5f06403d09"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 18: |examine = A mage concentrating on holding the demon in place. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3589f9c9d7"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15). Line 9: |slaylvl = No. Claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "a60aea14ad"
-result = "ok"
-detail = "Mysterious mage revid 544704 (2011-05-15), line 10: '|members = Yes'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "bd9c86b1e7"
-result = "ok"
-detail = "Mysterious mage revid 544704 (2011-05-15), line 17: '|always drops = [[Bones]]'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "f98da4915c"
-result = "ok"
-detail = "wiki Mysterious mage revid 544704 (2011-05-15), infobox line 7: '|level = 65'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_oclt_demon_mage_1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -156,5 +59,101 @@ fact = "rand_oclt_demon_mage_8-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 254892 (rand_oclt_demon_mage_8): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f98da4915c"
+result = "ok"
+detail = "revid 544704 (2011-05-15, before build 2011-05-23), line 7: '|level = 65'. Numbers: 65 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7aa59da745"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 8: '|LP = 600'. Numbers: 600 found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "67f427b0ce"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 11: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "fc46f9531c"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e1f69df9e1"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 13 of the full text: '|immune to poison = No'. The lines shown in the source listing (line 20) did not include it; the full file was opened to confirm."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ac40be1b7e"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 14: '|attack style = [[Magic]]'. Body text line 20 also says 'They attack with [[Fire Blast]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "259a64eb3a"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 15: '|max hit = 150(?)'. Numbers: 150 found in source. Formula output in [proc,npc_melee_maxhit] not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1976265ddf"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 16: '|weakness = [[Ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5f06403d09"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 18: '|examine = A mage concentrating on holding the demon in place.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3589f9c9d7"
+result = "ok"
+detail = "revid 544704 (2011-05-15), line 9: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a60aea14ad"
+result = "ok"
+detail = "wiki Mysterious mage revid 544704, dated 2011-05-15 (before build 2011-05-23). Full text line 10: '|members = Yes'. Claim has no numbers. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bd9c86b1e7"
+result = "ok"
+detail = "wiki Mysterious mage revid 544704, dated 2011-05-15 (before build 2011-05-23). Full text line 17: '|always drops = [[Bones]]'. Claim has no numbers. Source is not late."
 checked = "2026-12-07"
 by = "haiku-5.5"

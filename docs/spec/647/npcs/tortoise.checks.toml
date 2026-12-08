@@ -1,102 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4fad1e3041"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 9: |LP = 1000, 1200."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "4aa779f2bc"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 13: |aggressive = No (The Gnomes that spawn after tortoise's death are, however)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f2ac0b52d6"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 14: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "cb1f3fc267"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 15: |immune to poison = No. The best-matching lines shown did not include this line; the full text settles it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "83697b1df7"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text lines 16-17: *Melee (level 79); *Melee, Ranged, and Magic (level 92)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "8e8d4ff436"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text lines 18-19: *104 (level 79); 114 with melee, 60 with ranged and magic (level 92). The wiki side matches the claim. Our computed max hit (npc_melee_maxhit) is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "7d592bc13f"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 20: |weakness = Stab, Crush."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ffc7aefbb6"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 22: |examine = A large tortoise. / Massive beast of War with extra Gnome.}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "f08f24f970"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 10: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6adace4fe3"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18, before build 2011-05-23): line 12 '|members = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a1dd000be1"
-result = "ok"
-detail = "wiki Tortoise revid 558763 (2011-05-18): line 21 '|always drops = [[Big bones]] + 3 [[bones]] (from Gnomes)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "9eb2fba075"
-result = "ok"
-detail = "Wiki Tortoise revid 558763 (2011-05-18), line 8: '|level = 79, 92 ( Level 5 Gnome archer, Gnome driver, and a Gnome mage after death)'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "battle_tortoise_war2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -112,10 +14,107 @@ detail = "Cache npc:battle_tortoise (content/647/scripts/_unpack/all.npc:102155)
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9eb2fba075"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 8: '|level = 79, 92 ( Level 5 [[Gnome archer]], [[Gnome driver]], and a [[Gnome mage]] after death)'. Links stripped, the text matches the claim. Numbers: 79, 92, 5 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4fad1e3041"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 9: '|LP = 1000, 1200'. Numbers: 1000, 1200 both present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4aa779f2bc"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 13: '|aggressive = No (The Gnomes that spawn after tortoise's death are, however)'. Text matches the claim. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f2ac0b52d6"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 14: '|poisonous = No'. The lines shown in the check did not include this, but the full text settles it. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cb1f3fc267"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 15: '|immune to poison = No'. The lines shown in the check did not include this, but the full text settles it. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "83697b1df7"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), lines 16-17: '*[[Melee]] (level 79)' and '*[[Melee]], [[Ranged]], and [[Magic]](level 92)'. Links stripped, both entries match the claim. Numbers: 79, 92 both present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8e8d4ff436"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), lines 18-19: '*104 (level 79)' and '*114 with melee, 60 with ranged and magic (level 92)'. Line 19 also has an HTML comment, which is not content. Numbers: 104, 79, 114, 60, 92 all present. Line 29 of the page text agrees: 114 melee, 60 ranged/magic, 104 at level 79."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7d592bc13f"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 20: '|weakness = Stab, Crush'. Text matches the claim. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ffc7aefbb6"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 22: '|examine = A large tortoise. / Massive beast of War with extra Gnome.}}'. Text matches the claim. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f08f24f970"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), line 10: '|slaylvl = No'. The lines shown in the check did not include this, but the full text settles it. No numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6adace4fe3"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18, before build 2011-05-23), raw wikitext line 12: '|members = Yes'. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a1dd000be1"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), raw wikitext line 21: '|always drops = [[Big bones]] + 3 [[bones]] (from Gnomes)'. Number 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "dc9228066a"
 result = "ok"
-detail = "Wiki Tortoise revid 558763 (2011-05-18, before build 2011-05-23) Drops section, lines 40-128, matches every row in the claim: 100% drops lines 42-43 (Big bones x1 Always; Bones x3 Always with the level 92 riders note on line 43); Seeds lines 49-62 (14 rows, including Watermelon seed x1 and Hammerstone seed x3 with blank rarity, and Rosemary/Barley/Strawberry with Unknown quantity); Herbs lines 67-77; Food lines 82-88; Runes/Talismans lines 93-96; Arrows lines 101-102; Clothing lines 109-111; Barlak XP Items lines 116-119; Other lines 126-128 (Humerus bone with the Fur 'n' Seek note). The claim describes the wiki rows only. The drop-script gap in the claim's note is not part of this check."
+detail = "wiki Tortoise revid 558763 (2011-05-18), Drops section lines 39-129; every row in the claim matches its DropsLine. 100% drops: Big bones x1 Always (l.42); Bones x3 Always with 'three riders on level 92 tortoise' note (l.43). Seeds (l.49-62): Wergali 1 Common; Cabbage 10-19 Common; Potato 4, Onion 4, Tomato 1, Marigold 1, Woad 1 Rare; Watermelon 1-2 Rare; Rosemary Unknown Rare; Asgarnian 1-3 Rare; Barley Unknown Rare; Strawberry Unknown Rare; Watermelon 1 (blank rarity); Hammerstone 3 (blank rarity). Herbs (l.67-77): guam, marrentill, tarromin Common x1; harralander, ranarr, irit, avantoe, kwuarm, lantadyme, dwarf weed, wergali Rare x1. Food (l.82-88): Cabbage 16-59 (noted) Common; Worm batta, Toad crunchies, Pineapple, Blurberry special, Swamp toad, Tangled toads' legs Uncommon x1. Runes (l.93-96): Law talisman 1 Common; Nature rune 1-3 Common; Earth rune 10-14 Uncommon; Soul rune 5-11 Rare. Arrows (l.101-102): Steel 12-23 Common; Mithril 6-13 Uncommon. Clothing (l.109-111): Pink boots, Pink robe bottoms, Pink robe top, Uncommon x1. Barlak (l.116-119): Tortoise shell 1-3, Perfect shell 1-3, Curved bone 1, Long bone 1, all Rare. Other (l.126-128): Teak logs 1,2,4 and Mahogany logs 1,2,4 Uncommon; Humerus bone 1 Uncommon with 'Fur 'n' Seek wishlist' note. All numbers in the claim match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

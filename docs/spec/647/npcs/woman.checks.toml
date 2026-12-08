@@ -111,126 +111,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "577525fe6c"
-result = "ok"
-detail = "wiki Woman revid 561839, 2011-05-18, Infobox Monster line 10: '|LP = 70'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "7d6da31b62"
-result = "ok"
-detail = "wiki Woman revid 561839, 2011-05-18, Infobox Monster line 14: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "3694f589d5"
-result = "ok"
-detail = "wiki Woman revid 561839, 2011-05-18, Infobox Monster line 15: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "b79b7284a7"
-result = "ok"
-detail = "wiki Woman revid 561839, 2011-05-18, Infobox Monster line 16: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a217b39f94"
-result = "ok"
-detail = "wiki Woman revid 561839, 2011-05-18, Infobox Monster line 17: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7a0a9ee38b"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 18: '|max hit = 15 (approx)'. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "8b478631c9"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 20: '|weakness = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "94590ac3e3"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 19: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "73b12d4d07"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 23: '|examine = One of RuneScape's many citizens.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "95b12011c4"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 12: '|slaylvl = no'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "74046784f7"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 13: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "252c9b6c50"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), line 21: '|always drops = [[Bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "71660b6966"
-result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), lines 28, 30, 32: 'Women can be found almost anywhere in RuneScape along with Men.'; 'They used to dominate the city of Lumbridge, but with the introduction of the Work-for option they were replaced by non-attackable NPCs.'; 'To date, the area most abundantly filled with Men/Women would be Edgeville, right next to the jail.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "aa07b9cfcd"
-result = "ok"
-detail = "Wiki Woman revid 561839 (2011-05-18, before build 2011-05-23) line 9: '|level = 2' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "woman-void"
-claim_hash = "95b75cc986"
-result = "ok"
-detail = "Void (later code, judged for the claim only) ~/src/void/data/entity/npc/humanoid/human/humans.npcs.toml: [woman] at line 18 has combat_def='woman' (line 22), drop_table='human' (line 23), categories=['human'] (line 24)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "woman-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -374,10 +254,131 @@ detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "aa07b9cfcd"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18 (before build 2011-05-23). Full text line 9: '|level = 2'. Numbers: 2 -> 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "577525fe6c"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 10: '|LP = 70'. Numbers: 70 -> 70."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7d6da31b62"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 14: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3694f589d5"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 15: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b79b7284a7"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 16: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a217b39f94"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 17: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7a0a9ee38b"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 18: '|max hit = 15 (approx)'. Numbers: 15 -> 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8b478631c9"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 20: '|weakness = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "94590ac3e3"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 19: '|attack speed = 6'. Numbers: 6 -> 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "73b12d4d07"
+result = "ok"
+detail = "wiki Woman revid 561839, 2011-05-18. Full text line 23: '|examine = One of RuneScape's many citizens.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "95b12011c4"
+result = "ok"
+detail = "wiki Woman revid 561839 (2011-05-18), line 12: |slaylvl = no. Claim is 'no'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "74046784f7"
+result = "ok"
+detail = "wiki Woman revid 561839 (2011-05-18), line 13: |members = No. Claim is 'No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "252c9b6c50"
+result = "ok"
+detail = "wiki Woman revid 561839 (2011-05-18), line 21 of the full text: |always drops = [[Bones]]. Lines 3, 1 and 4 shown in the summary do not contain it; the full text does. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "71660b6966"
+result = "ok"
+detail = "wiki Woman revid 561839 (2011-05-18): line 28 'Women can be found almost anywhere in RuneScape along with Men.'; line 30 'They used to dominate the city of Lumbridge, but with the introduction of the 'Work-for' option they were replaced by non-attackable NPCs.'; line 32 'To date, the area most abundantly filled with Men/Women would be Edgeville, right next to the jail.' No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-woman"
 claim_hash = "e336d907a7"
 result = "ok"
-detail = "wiki Woman revid 561839 (2011-05-18), Drops section, all 35 rows match the claim: Bones x1 Always (100% drops); Weapons and armour: Bronze arrow x7, Bronze bolts x2-12, Iron dagger x1, Bronze med helm x1 (all Uncommon), Staff of air x1 Rare; Runes: Water rune x7 Uncommon, Earth rune x4 Uncommon, Fire rune x6 Uncommon, Mind rune x9 Uncommon, Chaos rune x2 Rare, Body rune x7 Very rare; Herbs (members only): Grimy guam/marrentill/tarromin/harralander/irit/kwuarm x1 Uncommon, Grimy ranarr/avantoe/cadantine/dwarf weed/lantadyme x1 Rare; Other: Coins x1-25 Common, Cabbage x1 Uncommon, Fishing bait x1 Uncommon, Copper ore x1 Uncommon, Tin ore x1 Uncommon, Air talisman x1 Uncommon, Earth talisman x1 Uncommon, Clue scroll (easy) x1(m) Rare. Revid is dated before the 2011-05-23 build."
+detail = "wiki Woman revid 561839 (2011-05-18), full text lines 38-84, all rows match in order and section: Bones x1 Always (38); Bronze arrow x7 Uncommon (43); Bronze bolts x2-12 Uncommon (44); Iron dagger x1 Uncommon (45); Bronze med helm x1 Uncommon (46); Staff of air x1 Rare (47); Water rune x7 Uncommon (52); Earth rune x4 Uncommon (53); Fire rune x6 Uncommon (54); Mind rune x9 Uncommon (55); Chaos rune x2 Rare (56); Body rune x7 Very rare (57); Grimy guam, marrentill, tarromin, harralander, irit, kwuarm x1 Uncommon (62-67); Grimy ranarr, avantoe, cadantine, dwarf weed, lantadyme x1 Rare (68-72); Coins x1-25 Common (77); Cabbage x1 Uncommon (78); Fishing bait x1 Uncommon (79); Copper ore x1 Uncommon (80); Tin ore x1 Uncommon (81); Air talisman x1 Uncommon (82); Earth talisman x1 Uncommon (83); Clue scroll (easy) x1(m) Rare (84). All numbers in the claim (1, 7, 2-12, 4, 6, 9, 2, 1-25, 25) match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "woman-void"
+claim_hash = "95b75cc986"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/humanoid/human/humans.npcs.toml: [woman] id = 4 (line 18-19), line 23 drop_table = 'human' inside the [woman] section (line 24 categories = ['human']). Void code, not a 2011 source; judged on code content only. Claim number: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

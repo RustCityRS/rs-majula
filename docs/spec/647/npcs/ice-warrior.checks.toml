@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "a69e31e4bf"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 8: '|LP = 590'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "5e4df423b7"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 12: '|aggressive = Yes'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "6e32f91867"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 13: '|poisonous = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "99aea31d23"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 14: '|immune to poison = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e00da51c2d"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 15: '|attack style = [[Melee]]'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "dc50ba94f2"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 17: '|max hit = 61'; prose line 22 also says 'up to 61 life points'. Date is before build 2011-05-23. Formula output in [proc,npc_melee_maxhit] not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e4e96d51b3"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 18: '|weakness = Crush attacks, fire spells'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "018df063ff"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 16: '|attack speed = 6'. Prose line 28 also says attack speed is 6. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "585f3011a1"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), infobox line 20: '|examine = Others: A cold-hearted elemental warrior.<br> White Wolf mountain: The Ice Queen's Royal Guard.' The claim's text matches, with <br> rendered as a space. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "1932fb2b00"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), Infobox Monster line 9: '|slaylvl = Level 1'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f207440dcf"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), Infobox Monster line 11: '|members = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f017ee50f1"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), Infobox Monster line 19: '|always drops = Nothing'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "4ac16634ef"
-result = "ok"
-detail = "wiki Ice warrior revid 537689 (2011-05-18), '==Locations==' lines 31-34: White Wolf Mountain (with 'A few are north of the mountain as well as underneath in the caverns (You need 50 mining to access this area)'), Ice Plateau in the far north-west of the Wilderness, Asgarnian Ice Caves near the blurite ore, Chaos Tunnels. All four match. Revid is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "79fd9b8fae"
-result = "ok"
-detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23), full text line 7 Infobox Monster: '|level = 57'. This is the only source cited for this fact, so the fact file's note that it needs a second dated 2011 source is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "icewarrior-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -225,10 +111,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "79fd9b8fae"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Full wikitext line 7: |level = 57. Numbers in claim: 57, found in source as 57."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a69e31e4bf"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Full wikitext line 8: |LP = 590. Numbers in claim: 590, found in source as 590."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5e4df423b7"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 12: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6e32f91867"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 13: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "99aea31d23"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 14: |immune to poison = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e00da51c2d"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 15: |attack style = [[Melee]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dc50ba94f2"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 17: |max hit = 61; intro line 22 also says up to 61 life points. Numbers in claim: 61, found in source as 61. Our computed max hit is not compared here, per the check note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e4e96d51b3"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 18: |weakness = Crush attacks, fire spells. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "018df063ff"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 16: |attack speed = 6. Numbers in claim: 6, found in source as 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "585f3011a1"
+result = "ok"
+detail = "wiki Ice warrior revid 537689, dated 2011-05-18 (before build 2011-05-23). Wikitext line 20: |examine = Others: A cold-hearted elemental warrior.<br> White Wolf mountain: The Ice Queen's Royal Guard. The <br> is a rendered line break, so the text matches the claim. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1932fb2b00"
+result = "ok"
+detail = "wiki Ice warrior, revid 537689 (2011-05-18, before build date 2011-05-23), infobox line 9: |slaylvl = Level 1. Numbers: 1 (source 1). Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f207440dcf"
+result = "ok"
+detail = "wiki Ice warrior, revid 537689 (2011-05-18), infobox line 11: |members = No. Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f017ee50f1"
+result = "ok"
+detail = "wiki Ice warrior, revid 537689 (2011-05-18), infobox line 19: |always drops = Nothing. Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4ac16634ef"
+result = "ok"
+detail = "wiki Ice warrior, revid 537689 (2011-05-18), section Locations lines 31-34: White Wolf Mountain (north of mountain and underneath in caverns, 50 mining to access); Ice Plateau in far north-west of the Wilderness; Asgarnian Ice Caves near blurite ore; Chaos Tunnels. Numbers: 50 (source 50). Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-icewarrior"
 claim_hash = "aa117a2841"
 result = "ok"
-detail = "wiki-ice-warrior, revid 537689, 2011-05-18 (before build date 2011-05-23). Full wikitext lines 40-132 match every claimed row in name, quantity, and rarity, including blank rarity for the no-rarity-given rows: Weapons and Armour 40-52, Runes 57-64, Gems 69-72, Seeds (m) 77-101, Herbs (m) 109-119, Other 124-132. Numbers checked: quantities 1, 2, 3, 4, 5, 15, 24 all found (e.g. 1 at line 40, 15 at line 124, 24 at line 62; 2,5 at line 42 and 63; 2,4 at line 57). Charms template excluded as the claim states. No number differs."
+detail = "wiki Ice warrior, revid 537689 (2011-05-18), Drops section lines 40-132: all 25 seed rows, 11 herb rows, 9 other rows, 13 weapon/armour rows, 8 rune rows and 4 gem rows match name, quantity and rarity (including blank rarity = no rarity given, and Adamant arrow 2,5 / Death rune 2,5 / Cosmic rune 2,4 quantities). Charms row is the unexpanded template {{Charm:Ice_warrior}} at line 105, as the claim notes. Numbers checked: quantities 1, 2, 3, 4, 5, 15, 24, 2,4, 2,5, 2, 5 and 'Varies' all match the source. Match. Not source-late (2011-05-18 before 2011-05-23)."
 checked = "2026-12-07"
 by = "haiku-5.5"

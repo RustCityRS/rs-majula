@@ -1,118 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "a566d3c085"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Shown lines did not contain the value; full source line 12: '|LP = 750'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ada121405b"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 17: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "00834d0dd2"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 18: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "43cedfb9ac"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 19: '|immune to poison = No'. Shown lines did not contain it; read from full source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "4e040b3d5f"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 21: '|attack style = Melee, Dragonfire'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d61ed4976d"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 22: '|max hit = [[Melee]] - 85 [[Dragonfire]] - 500+'. Only the wiki value is checked here; our computed max hit is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c30540bcf2"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 23: '|weakness = [[Stab]], [[Ranged]], [[Magic]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "6751e81b64"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 20: '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bcd774e370"
-result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 25: '|examine = Must be related to [[Elvarg]].'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8ae7369141"
-result = "ok"
-detail = "wiki Green dragon, revid 535470, 2011-05-18 (before build 2011-05-23), raw wikitext line 13: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "42d731bf29"
-result = "ok"
-detail = "wiki Green dragon, revid 535470, 2011-05-18, raw wikitext line 16: '|members = Yes (F2P in Dungeoneering)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ac08bedb85"
-result = "ok"
-detail = "wiki Green dragon, revid 535470, 2011-05-18, raw wikitext line 24: '|always drops = [[Dragon bones]] and [[Green dragonhide]]' (link markup stripped gives 'Dragon bones and Green dragonhide')."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "3f3258fc0d"
-result = "ok"
-detail = "wiki Green dragon, revid 535470, 2011-05-18, Locations section lines 42-48 match the stored claim: the safespot note (line 42); North of Goblin Village, level 12-14, 3 dragons (line 44); East of Bone Yard, level 19-24, 'Used to be the most popular spot', 23 dragons (line 45); SE of Lava Maze, level 34-38, 5 dragons (line 46); Chaos Tunnels, 3 in one cave and 4 in the other (line 47). The stored claim is cut off mid-word at 'somewhat i' (toml line 189), so only the text shown was checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a0f5a79e3e"
-result = "ok"
-detail = "Wiki Green dragon revid 535470 (2011-05-18, before build 2011-05-23) line 11: '|level = 79'. Line 28 also says 'with a combat level of 79'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "green_dragon-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -201,10 +87,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a0f5a79e3e"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 11: |level = 79; line 28 prose: 'combat level of 79'. Numbers: 79 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a566d3c085"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 12: |LP = 750. Numbers: 750 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ada121405b"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 17: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "00834d0dd2"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 18: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "43cedfb9ac"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 19: |immune to poison = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4e040b3d5f"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 21: |attack style = Melee, Dragonfire. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d61ed4976d"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 22: |max hit = [[Melee]] - 85 [[Dragonfire]] - 500+. Numbers: 85, 500 (found). Formula output not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c30540bcf2"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 23: |weakness = [[Stab]], [[Ranged]], [[Magic]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "6751e81b64"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 20: |attack speed = 6. Numbers: 6 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bcd774e370"
+result = "ok"
+detail = "wiki Green dragon revid 535470, 2011-05-18 (before build 2011-05-23). Line 25: |examine = Must be related to [[Elvarg]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8ae7369141"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18), line 13: |slaylvl = 1. Numbers: claim 1, source 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "42d731bf29"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18), line 16: |members = Yes (F2P in Dungeoneering). Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ac08bedb85"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18), line 24: |always drops = [[Dragon bones]] and [[Green dragonhide]] (link markup only). Matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "3f3258fc0d"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Verified portion matches: line 42 (no safespots west of Dark Warriors' Fortress, dangerous for lower levels), line 44 (north of Goblin Village, level 12-14, 3 dragons), line 45 (east of Bone Yard, level 19-24, 23 dragons, most popular spot), line 46 (south-east of Lava Maze, level 34-38, 5 dragons), line 47 (Chaos Tunnels start: multicombat, baby black dragons). Numbers in the verified text: 12, 14, 3, 19, 24, 23, 34, 38, 5, all in source. Caveat: the claim text is truncated at 'somewhat i', so the rest of the Chaos Tunnels entry and the Forinthry entry (line 48) are not in the claim and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-green_dragon"
 claim_hash = "a9ff7264f6"
 result = "ok"
-detail = "wiki Green dragon revid 535470 (2011-05-18), full text wiki-535470.txt lines 52-131. All 56 rows match the claim: 100% drop (Dragon bones x1 Always, Green dragonhide x1 Always); Armour (7 rows, lines 59-65); Weapons (7 rows, lines 70-76); Runes/Talismans (Water rune x75 Common, Fire rune x37 Common, Nature rune x15, 30, 75 Common, Law rune x3 Common, Nature talisman x1 Rare, Cosmic talisman x1 Rare); Gems/Ores (5 rows, lines 95-99); Herbs (11 rows, lines 104-114); Other (Coins x11 - 440 Common, Bass x1 Common, Perfect green dragon scale x1 Common with Vannaka Slayer challenge note, Court summons x1 Very rare, Green dragon tail-bone x1 Uncommon with Fur 'n' Seek note, Dragon egg x1 Rare with 99 Summoning note, Starved ancient effigy x1 Very rare, Clue scroll (hard) x1 Rare, Loop half of a key / Tooth half of a key / Shield left half x1 Very rare, Rare drop table Varies Rare). Numbers checked: quantities 1, 3, 11, 15, 30, 37, 40-series 440, 75, 99 (Summoning), and the revid 535470 all appear in the source. Source date 2011-05-18 is before the 2011-05-23 build, so not source-late. Charm template rows are excluded as the claim states."
+detail = "wiki Green dragon revid 535470 (2011-05-18), Drops section lines 50-131. All 50 rows match in name, quantity, rarity and subsection, in page order: 100% drop (lines 53-54); Armour (59-65); Weapons (70-76); Runes/Talismans (82-87); Gems/Ores (95-99); Herbs (104-114); Other (119-130). Row notes match: Vannaka's slayer challenge (line 121), Fur 'n' Seek wish list (line 123), Must be 99 Summoning (line 124). Numbers: quantities 1, 75, 37, 15, 30, 75, 3, 11-440 (line 119), 99 (line 124), all in source; 'Varies' on line 130 matches 'xVaries'. Charms template not expanded, as the claim says."
 checked = "2026-12-07"
 by = "haiku-5.5"

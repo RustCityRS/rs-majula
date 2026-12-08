@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "74a23e97b7"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 7: |LP = 230, 380, 530, 680, 830. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "2de14130a4"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 15: |aggressive = Yes. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "283590b52a"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 11: |poisonous = No. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "bf612847cf"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 12: |immune to poison = No. The lines first shown (1, 2, 9) only contained slaylvl, but the full text settles it. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "0bdfb79806"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 13: |attack style = Melee. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d4618dfa10"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 8: |max hit =Varies. Source date is before build 2011-05-23. This verifies only the wiki text; the formula output was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "a387a9f657"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 16: |weakness = None. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "3ce22bf865"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 19: |attack speed = 6. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8ca7565e34"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), full text line 18: |examine = Nippy little thing!. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "69f00ee050"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), line 9: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "5581c7b0b0"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), line 14: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "8554d2c4af"
-result = "ok"
-detail = "wiki Shifter revid 553200 (2011-05-10), line 17: |always drops = Nothing"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "825cebe2da"
-result = "ok"
-detail = "Wiki Shifter revid 553200 (2011-05-10, before build 2011-05-23), infobox line 6: '|level = 36, 57, 76, 90, 104'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pest_shifter_1a-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -196,5 +91,109 @@ fact = "vkq3_puzz2_shifter-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc line 261138 under [vkq3_puzz2_shifter]: op2=Attack. Wiki 'Game controls' revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under the Primary button default actions."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "825cebe2da"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 6 '|level = 36, 57, 76, 90, 104'. Numbers 36, 57, 76, 90, 104 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "74a23e97b7"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 7 '|LP = 230, 380, 530, 680, 830'. Numbers 230, 380, 530, 680, 830 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2de14130a4"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 15 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "283590b52a"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bf612847cf"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 12 '|immune to poison = No' (the lines shown were line 9 '|slaylvl = No', but the full text contains line 12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0bdfb79806"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d4618dfa10"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 8 '|max hit =Varies'. No numbers in claim. Max-hit formula not compared, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a387a9f657"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 16 '|weakness = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "3ce22bf865"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 19 '|attack speed = 6'. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8ca7565e34"
+result = "ok"
+detail = "wiki Shifter revid 553200, 2011-05-10: line 18 '|examine = Nippy little thing!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "69f00ee050"
+result = "ok"
+detail = "wiki Shifter revid 553200 (2011-05-10, before build 2011-05-23): line 9 '|slaylvl = No'. Claim 'No' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5581c7b0b0"
+result = "ok"
+detail = "wiki Shifter revid 553200 (2011-05-10, before build 2011-05-23): line 14 '|members = Yes'. Claim 'Yes' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8554d2c4af"
+result = "ok"
+detail = "wiki Shifter revid 553200 (2011-05-10, before build 2011-05-23): line 17 '|always drops = Nothing'. Claim 'Nothing' matches. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

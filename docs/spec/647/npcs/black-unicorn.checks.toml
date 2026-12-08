@@ -7,127 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "258a2577ff"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 7: |LP = 280. The date is before build 2011-05-23. This fact is only what the wiki says. Cache hitpoints=290 (all.npc:4875) disagrees, which is recorded under black_unicorn-lp-conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "c761190df2"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 11: |aggressive = No (only aggressive in the Wilderness)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "8b03b8c2a4"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 12: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4b77ed5604"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 13: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "5c276b21ea"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 14: |attack style = Melee."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "7be7714cb8"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 16: |max hit = 37. Only the wiki value is checked here. The max-hit formula is not compared, per the note on this fact."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "158e2fbe17"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 17: |weakness = Slash."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "4302828328"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20) line 15: |attack speed = File:Speed4.gif."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "da02a566dc"
-result = "ok"
-detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23): infobox line 19 '|examine = A unicorn with a blackened heart.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "69e9b096b5"
-result = "ok"
-detail = "wiki Black unicorn revid 522138 (2011-05-20, before build): infobox line 8 '|slaylvl = 1'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "34f250dda5"
-result = "ok"
-detail = "wiki Black unicorn revid 522138 (2011-05-20, before build): infobox line 10 '|members = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3be65ac4b0"
-result = "ok"
-detail = "wiki Black unicorn revid 522138 (2011-05-20, before build): infobox line 18 '|always drops = [[Bones]], [[Unicorn horn]]'. Line 26 prose says a horn is not always assured; that is not the infobox field the claim quotes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "df1b5572b8"
-result = "ok"
-detail = "wiki Black unicorn revid 522138 (2011-05-20, before build): line 29 'Levels 10-17 Wilderness, southwest of the Wilderness volcano. There are around 10 unicorns here.'; line 31 'East of Rellekka, north of the Swaying tree at the rare tree icon'; line 32 'South of the mountainside entrance to Keldagrim. Only 2 here are actual unicorns, the rest are unicorn foals that might not always drop horns.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "8a30c83062"
-result = "ok"
-detail = "Wiki Black unicorn revid 522138 (2011-05-20), infobox line 6: '|level = 27'. Cache all.npc:4866 vislevel=27 agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_unicorn-void"
-claim_hash = "9e85564b65"
-result = "ok"
-detail = "Void data/area/fremennik_province/rellekka/rellekka.npcs.toml [black_unicorn] (line 438): max_hit_melee = 30 (line 445), drop_table = \"black_unicorn\" (line 447). Later code, judged only on whether it states the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_unicorn-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -136,11 +15,116 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
 [[checks]]
-fact = "drops-black_unicorn"
-claim_hash = "0b806da032"
+fact = "wiki-level"
+claim_hash = "8a30c83062"
 result = "ok"
-detail = "wiki-522138 (revid 522138, 2011-05-20), line 37 under '100% drop' (line 35): {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. Quantity 1, Always. Source is before the build date."
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 6: |level = 27. Numbers: 27 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "258a2577ff"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 7: |LP = 280. Numbers: 280 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c761190df2"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 11: |aggressive = No (only aggressive in the Wilderness). Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8b03b8c2a4"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 12: |poisonous = No. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4b77ed5604"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 13: |immune to poison = No. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5c276b21ea"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 14: |attack style = Melee. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7be7714cb8"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 16: |max hit = 37. Numbers: 37 found, matches. Formula comparison against [proc,npc_melee_maxhit] not done here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "158e2fbe17"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 17: |weakness = Slash. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4302828328"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 15: |attack speed = File:Speed4.gif. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "da02a566dc"
+result = "ok"
+detail = "wiki Black unicorn revid 522138 (2011-05-20, before build 2011-05-23). Line 19: |examine = A unicorn with a blackened heart. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "69e9b096b5"
+result = "ok"
+detail = "wiki Black unicorn, revid 522138 (2011-05-20), line 8: |slaylvl = 1. Numbers in claim: 1 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "34f250dda5"
+result = "ok"
+detail = "wiki Black unicorn, revid 522138 (2011-05-20), line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3be65ac4b0"
+result = "ok"
+detail = "wiki Black unicorn, revid 522138 (2011-05-20), line 18: |always drops = [[Bones]], [[Unicorn horn]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "df1b5572b8"
+result = "ok"
+detail = "wiki Black unicorn, revid 522138 (2011-05-20), line 29: Levels 10-17 Wilderness, southwest of the Wilderness volcano, around 10 unicorns; lines 30-31: Fremennik Province, East of Rellekka, north of the Swaying tree at the rare tree icon; line 32: South of the mountainside entrance to Keldagrim, only 2 actual unicorns, rest are foals. Numbers in claim: 10-17 (found), 10 (found), 2 (found)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -148,30 +132,14 @@ by = "haiku-5.5"
 fact = "drops-black_unicorn"
 claim_hash = "0b806da032"
 result = "ok"
-detail = "wiki-522138 (revid 522138, 2011-05-20), line 42 under 'Other' (line 40): {{DropsLine|Name=Unicorn horn|Quantity=1|Rarity=Common}}. Quantity 1, Common, no notes. Source is before the build date."
+detail = "wiki Black unicorn, revid 522138 (2011-05-20), Drops section: line 37 Bones Quantity=1 Always (under 100% drop); line 42 Unicorn horn Quantity=1 Common; line 43 Black unicorn hide Quantity=1 Uncommon, note Only dropped during the Fur 'n' Seek quest; line 44 Unicorn bone Quantity=1 Uncommon, note Only dropped during the Rag and Bone Man quest; line 45 Starved ancient effigy Quantity=1 Very rare (all under Other except Bones); line 49 Charm template not expanded. Numbers in claim: x1 for each row (all found as Quantity=1)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "drops-black_unicorn"
-claim_hash = "0b806da032"
+fact = "black_unicorn-void"
+claim_hash = "9e85564b65"
 result = "ok"
-detail = "wiki-522138 (revid 522138, 2011-05-20), line 43 under 'Other': {{DropsLine|Name=Black unicorn hide|Quantity=1|Rarity=Uncommon|Raritynotes=<ref>Only dropped during the [[Fur 'n' Seek]] quest</ref>}}. Quantity 1, Uncommon, note matches the claim. Source is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "drops-black_unicorn"
-claim_hash = "0b806da032"
-result = "ok"
-detail = "wiki-522138 (revid 522138, 2011-05-20), line 44 under 'Other': {{DropsLine|Name=Unicorn bone|Quantity=1|Rarity=Uncommon|Raritynotes=<ref>Only dropped during the [[Rag and Bone Man]] quest</ref>}}. Quantity 1, Uncommon, note matches the claim. Source is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "drops-black_unicorn"
-claim_hash = "0b806da032"
-result = "ok"
-detail = "wiki-522138 (revid 522138, 2011-05-20), line 45 under 'Other': {{DropsLine|Name=Starved ancient effigy|Quantity=1|Rarity=Very rare|gemw=no}}. Quantity 1, Very rare, no note. Source is before the build date."
+detail = "void data/area/fremennik_province/rellekka/rellekka.npcs.toml, [black_unicorn] block lines 438-449: line 445 max_hit_melee = 30; line 447 drop_table = \"black_unicorn\"; line 449 max_hit_stab = 30. Numbers in claim: 30 (found, line 445). Later code, judged only on whether code says the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

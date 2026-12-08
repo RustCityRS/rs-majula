@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4c55d62fdc"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 6: |LP = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d1157ed222"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 9: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4ec5115bd8"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 10: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "7b5240a019"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 11: |immune to poison = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "751a54344d"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 12: |attack style = [[Magic]], [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "94ed7ecea7"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 14: |max hit = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "aa6437ef7f"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 15: |weakness = [[Ranged]], Slash, [[Fire spells]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "f2a32c7725"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 13: |attack speed = Varies"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "52695cf72e"
-result = "ok"
-detail = "wiki-astea-frostweb, revid 519940 (2011-05-22), wiki-dump line 17: |examine = A summoner using a form of ancient magic."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "47acfee04c"
-result = "ok"
-detail = "wiki Astea Frostweb revid 519940, 2011-05-22 (before build 2011-05-23): line 7 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3e2cbaa9e3"
-result = "ok"
-detail = "wiki Astea Frostweb revid 519940, 2011-05-22 (before build 2011-05-23): line 8 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "b7e9a281b9"
-result = "ok"
-detail = "wiki Astea Frostweb revid 519940, 2011-05-22 (before build 2011-05-23): line 16 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b7de7790cb"
-result = "ok"
-detail = "wiki Astea Frostweb revid 519940 (2011-05-22, before build 2011-05-23), raw wikitext line 5: '|level = Varies (3, 5, 8, 16, 26, 43, 71, 97, 116, 134, 155, 189, 221, 253, 287, 331)', identical to the claim. The fact's own 'needs' (a second dated 2011 source) is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "rand_ancient_mage_0_melee-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -559,10 +454,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc:223822 (in [rand_ancient_mag
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b7de7790cb"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 5: |level = Varies (3, 5, 8, 16, 26, 43, 71, 97, 116, 134, 155, 189, 221, 253, 287, 331). Numbers checked: 3, 5, 8, 16, 26, 43, 71, 97, 116, 134, 155, 189, 221, 253, 287, 331 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4c55d62fdc"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 6: LP = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d1157ed222"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 9: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4ec5115bd8"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 10: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7b5240a019"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 11: |immune to poison = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "751a54344d"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 12: |attack style = [[Magic]], [[Melee]] (wikilinks stripped gives Magic, Melee). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "94ed7ecea7"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 14: |max hit = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "aa6437ef7f"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 15: |weakness = [[Ranged]], Slash, [[Fire spells]] (wikilinks stripped gives Ranged, Slash, Fire spells). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "f2a32c7725"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 13: |attack speed = Varies. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "52695cf72e"
+result = "ok"
+detail = "wiki revid 519940 (2011-05-22) line 17: |examine = A summoner using a form of ancient magic. Exact match. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "47acfee04c"
+result = "ok"
+detail = "wiki Astea Frostweb revid 519940 (2011-05-22), line 7: |slaylvl = No. Claim value 'No' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3e2cbaa9e3"
+result = "ok"
+detail = "wiki Astea Frostweb revid 519940 (2011-05-22), line 8: |members = No. Claim value 'No' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b7e9a281b9"
+result = "ok"
+detail = "wiki Astea Frostweb revid 519940 (2011-05-22), line 16: |always drops = Nothing. Claim value 'Nothing' matches. No other numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "877afe25fb"
 result = "ok"
-detail = "Wiki Astea Frostweb revid 519940 (2011-05-22), Drops table lines 55-67, in page order: eleven rows 'Quantity=1, Rarity=Random' (Salve, Wildercress, Blightleaf, Roseblood, Bryll, Duskweed, Soulbell, Ecto, Runic, Spiritbloom, Celestial shoes), then 'Dungeoneering journals, Various parts, Common' (line 66) and 'Astea frostweb's journal, Various parts, Common' (line 67). Matches the claim's rows and order."
+detail = "wiki Astea Frostweb revid 519940 (2011-05-22), Drops section lines 55-67, in page order: 11 shoe rows (Salve, Wildercress, Blightleaf, Roseblood, Bryll, Duskweed, Soulbell, Ectoshoes, Runic, Spiritbloom, Celestial) each Quantity=1, Rarity=Random (lines 55-65); line 66 Dungeoneering journals Quantity=Various parts, Rarity=Common; line 67 Astea frostweb's journal Quantity=Various parts, Rarity=Common. Names, order, quantities (x1) and rarities match. No page note limits these rows. Numbers: 1 (x1) matches Quantity=1 in all 11 shoe rows; 13 rows total matches claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

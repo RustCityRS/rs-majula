@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "361a23b2f1"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 8: '|LP = 70'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "22d02e383e"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 17: '|aggressive = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "74b0f27330"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 11: '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "81b013b3a8"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 12: '|immune to poison = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "f87cd0d53d"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 13: '|attack style = melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "955e856007"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 14: '|max hit = 30 (approx)'. Wiki text only; the claim is not compared to the strengthbonus formula here"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "d2a49e6e0c"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 15: '|weakness = Stab'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8be912fbd3"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 20: '|examine = Untrustworthy.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "92c03856fb"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), infobox line 16: '|members = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "dce32700c4"
-result = "ok"
-detail = "wiki Jeff revid 538687 (2011-05-18), Infobox Monster line 18: '|always drops = [[Bones]]'. Source date is before build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "232fb3bfad"
-result = "ok"
-detail = "Wiki Jeff, revid 538687, 2011-05-18 (before build 2011-05-23): line 7 of the raw text reads '|level = 2' inside {{Infobox Monster}}. Full text: wiki-dump/wiki-538687.txt."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "falador_doric_area_man4-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -95,10 +7,99 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "232fb3bfad"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 7: |level = 2. Numbers in claim: 2, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "361a23b2f1"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 8: |LP = 70. Numbers in claim: 70, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "22d02e383e"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 17: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "74b0f27330"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "81b013b3a8"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 12: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f87cd0d53d"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 13: |attack style = melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "955e856007"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 14: |max hit = 30 (approx). Numbers in claim: 30, found in source. Our computed max hit (proc npc_melee_maxhit) was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d2a49e6e0c"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 15: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8be912fbd3"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 20: |examine = Untrustworthy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "92c03856fb"
+result = "ok"
+detail = "wiki Jeff revid 538687, 2011-05-18 (before build 2011-05-23), line 16: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dce32700c4"
+result = "ok"
+detail = "wiki Jeff revid 538687 (2011-05-18), line 18: '|always drops = [[Bones]]'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-falador_doric_area_man4"
 claim_hash = "9e7137bf5d"
 result = "ok"
-detail = "wiki-538687 (Jeff, revid 538687, 2011-05-18) full text, Drops section. Every row in the claim is present in the same order, with the same quantities and no rarity except the clue scroll: Ammunition/Runes lines 31-36 (Bronze arrow 7; Bronze bolts 2-12; Chaos rune 2, 4; Earth rune 4; Fire rune 6; Mind rune 9). Herbs (m) lines 41-51 (11 Grimy herbs x1: guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed). Other lines 56-65 (Nothing 0; Coins 3, 5, 15, 25; Earth talisman 1; Bronze med helm 1; Copper ore 1; Iron dagger 1; Sling 1; Cabbage 1; Fishing bait 1; Clue scroll (easy) (m) 1, Rarity=Rare). Numbers checked: 7, 2, 12, 2, 4, 4, 6, 9, 1 (x11 herbs), 0, 3, 5, 15, 25, 1 (x7 other rows), 1 (Rare clue). All found in the source. Revid date 2011-05-18 is before the 2011-05-23 build date."
+detail = "wiki Jeff revid 538687 (2011-05-18), Drops section lines 29-66, all 27 rows match with empty Rarity except the clue scroll. Ammunition/Runes (lines 31-36): Bronze arrow 7; Bronze bolts 2-12 (line 32); Chaos rune 2, 4; Earth rune 4; Fire rune 6; Mind rune 9. Herbs (m) (lines 41-51): Grimy guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed, each x1. Other (lines 56-65): Nothing 0; Coins 3, 5, 15, 25; Earth talisman 1; Bronze med helm 1; Copper ore 1; Iron dagger 1; Sling 1; Cabbage 1; Fishing bait 1; Clue scroll (easy) (m) 1, Rarity=Rare (line 65). Numbers checked against lines 31-65: 7, 2-12, 2, 4, 6, 9, 0, 1, 3, 5, 15, 25 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

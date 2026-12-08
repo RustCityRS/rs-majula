@@ -1,125 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ad380cbb04"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 8: |LP = 1200/1340."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "69b6a062a6"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 17: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "152dd9c9bf"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 18: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "159965e6d0"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 19: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8461de818d"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 20: |attack style = [[Magical melee]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a24af9399e"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 22: |max hit = 59/80. Line 47 also gives 59 (level 76) and 80 (level 81). Our max hit computation was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b84ad2756e"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 23: |weakness = Slash attacks, [[Silverlight]], [[Darklight]], Magic (unconfirmed). Line 66 supports slash and stab weakness and the Silverlight/Darklight effects."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5daca5ffac"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 21: |attack speed = 6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "b425721146"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), line 25: |examine = The tongue of evil.}}"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "786d872daf"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), raw wikitext line 9: '|slaylvl = 50'; line 28: 'requiring level 50 Slayer to kill'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "91dbef0417"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), raw wikitext line 16: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3dd8ffdb61"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), raw wikitext line 24: '|always drops = [[Bones]]'; line 81: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' under '100% Drop'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "f0d4869493"
-result = "ok"
-detail = "wiki Bloodveld revid 522403 (2011-05-22), raw wikitext lines 74-76: '* Morytania Slayer Tower, {{FloorNumber|2}} (level 76)' (FloorNumber 2 = '1st floor'); '* God Wars Dungeon (level 81)'; '* Meiyerditch Dungeon (level 76, 126, 146) Note that the level 126 and 146 Bloodveld are the Mutated bloodveld variants.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "35e971dfac"
-result = "ok"
-detail = "Wiki Bloodveld revid 522403, 2011-05-22, line 7: '|level = 76/81'. Line 47 gives the same level 76 and 81 in the text. Both are before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bloodveld-void"
-claim_hash = "6a819652dc"
-result = "ok"
-detail = "Void data/entity/npc/monster/undead/bloodveld/bloodveld.npcs.toml line 1 [bloodveld]; line 11 drop_table = 'bloodveld' (for id 1618); line 29 drop_table = 'bloodveld' (for bloodveld_god_wars). The code says what the claim says. Void is not a 2011 source, so this is not judged for source-late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bloodveld-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -144,10 +23,131 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "35e971dfac"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 7: |level = 76/81. Numbers 76 and 81 both match. Line 47 also gives level 76 and level 81."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ad380cbb04"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 8: |LP = 1200/1340. Numbers 1200 and 1340 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "69b6a062a6"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 17: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "152dd9c9bf"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 18: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "159965e6d0"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 19: |immune to poison = No. Found in the full text file, not in the lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8461de818d"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 20: |attack style = [[Magical melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a24af9399e"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 22: |max hit = 59/80. Line 47: maximum 59 (level 76) or 80 (level 81). Numbers 59 and 80 both match. Our max hit formula was not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b84ad2756e"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 23: |weakness = Slash attacks, [[Silverlight]], [[Darklight]], Magic (unconfirmed). Line 66 also says slash, stab, Silverlight and Darklight. The claim matches line 23 with the link markup removed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5daca5ffac"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 21: |attack speed = 6. Found in the full text file, not in the lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b425721146"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23) line 25: |examine = The tongue of evil.}} Line 157 quotes the same text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "786d872daf"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22, before build 2011-05-23), infobox line 9: '|slaylvl = 50'. Numbers: 50 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "91dbef0417"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22), infobox line 16: '|members = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3dd8ffdb61"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22), infobox line 24: '|always drops = [[Bones]]'. Also Drops '100% Drop' section line 81: 'Bones Quantity=1 Rarity=Always'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "f0d4869493"
+result = "ok"
+detail = "wiki Bloodveld revid 522403 (2011-05-22), Locations section: line 74 '{{FloorNumber|2}} (level 76)' (= 1st floor per the given template mapping), line 75 'God Wars Dungeon (level 81)', line 76 'Meiyerditch Dungeon (level 76, 126, 146) Note that the level 126 and 146 Bloodveld are the Mutated bloodveld variants.' Numbers: 1st floor, 76, 81, 76, 126, 146 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "77a6b7085d"
 result = "ok"
-detail = "Source wiki-bloodveld, revid 522403, dated 2011-05-22 (before the 2011-05-23 build). Every row in the claim matches the full wikitext (wiki-522403.txt): '100% Drop' line 81 Bones x1 Always; 'Weapons' lines 89-93 (Steel hatchet 1 Common, Steel scimitar 1 Uncommon, Rune javelin 5 Rare, Rune spear 1 Rare, Dragon spear 1 Very rare); 'Armour' lines 98-104 (Steel full helm 1 Common, Mithril sq shield 1 Uncommon, Mithril chainbody 1 Uncommon, Black boots 1 Uncommon, Rune med helm 1 Uncommon, Rune full helm 1 Rare, Shield left half 1 Very rare); 'Runes' lines 109-110 (Fire rune 60 Common, Blood rune 3, 10, 30 Uncommon); 'Gems' lines 115-118 (sapphire, emerald, ruby Uncommon; diamond Rare, all x1); 'Herbs and seeds' lines 123-134 (12 rows, all x1 Uncommon); 'Other' lines 139-150 (Coin 10, 40, 120, 200, 460 Common; Gold ore 1 Common; Bones 2-3 Uncommon with the 'In addition to the 100% bones' note; Big bones 1, 4, 5 Uncommon; Chaos talisman 1 Uncommon; Meat pizza 1 Uncommon; Gold ring 1 Rare; Loop half of a key 1 Rare; Tooth half of a key 1 Rare; Starved ancient effigy 1 Rare; Nature talisman 1 Rare; Rare drop table Varies Rare). Row count is 43 in both the claim and the source. Numbers checked, all found in the source: 1, 2-3, 3, 4, 5, 10, 30, 40, 60, 120, 200, 460 and the 'Varies' value. Scope note: the claim is about the wiki Drops section only. The IMPL GAP note (no drop script) is not part of the claim and was not checked."
+detail = "wiki Bloodveld revid 522403 (2011-05-22), Drops section lines 79-150, every row matches: 100% Drop line 81 (Bones 1 Always); Weapons lines 89-93 (Steel hatchet 1 Common, Steel scimitar 1 Uncommon, Rune javelin 5 Rare, Rune spear 1 Rare, Dragon spear 1 Very rare); Armour lines 98-104 (Steel full helm Common, Mithril sq shield, Mithril chainbody, Black boots, Rune med helm Uncommon, Rune full helm Rare, Shield left half Very rare); Runes lines 109-110 (Fire rune 60 Common, Blood rune 3, 10, 30 Uncommon); Gems lines 115-118 (sapphire, emerald, ruby Uncommon, diamond Rare); Herbs lines 123-134 (11 grimy herbs and Jangerberry seed, all 1 Uncommon); Other lines 139-150 (Coin 10, 40, 120, 200, 460 Common; Gold ore 1 Common; Bones 2-3 Uncommon with ref line 141 'In addition to the 100% bones'; Big bones 1, 4, 5 Uncommon; Chaos talisman, Meat pizza Uncommon; Gold ring, Loop half of a key, Tooth half of a key, Starved ancient effigy, Nature talisman, Rare drop table Varies Rare). Numbers: all found. Charms template not expanded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bloodveld-void"
+claim_hash = "6a819652dc"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/undead/bloodveld/bloodveld.npcs.toml: line 1 '[bloodveld]', line 11 'drop_table = \"bloodveld\"' (base npc), line 29 'drop_table = \"bloodveld\"' ([bloodveld_god_wars]). Later code, judged only on whether it states the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

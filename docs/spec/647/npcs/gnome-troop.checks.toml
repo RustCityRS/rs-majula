@@ -15,103 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cd645eeb0c"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |LP = 30 (line 7)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "10009cc6cb"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |aggressive = No (line 13)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "d3fed63b21"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |poisonous = No (line 14)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "5ade5e54ca"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |immune to poison = No (line 9). The returned lines did not show this field; the value was read from the full text file."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8503161da3"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |attack style = [[Ranged]] (line 19)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ace10d41b7"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |max hit = 10 (approx) (line 18). Our computed max hit was not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e3957c1367"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18): |weakness = None (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "9fb853eab4"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18) line 17: '|examine = It's a tree gnome trooper.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "223c485fe4"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18) line 8: '|slaylvl = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1b4c3725c8"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18) line 12: '|members = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d4946e8b2f"
-result = "ok"
-detail = "wiki Gnome troop revid 534512 (2011-05-18) line 15: '|always drops = [[Bones]]'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "648c872296"
-result = "ok"
-detail = "Wiki Gnome troop revid 534512 (2011-05-18, before build date 2011-05-23), dump line 6: '|level = 3' inside {{Infobox Monster}}. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnomeknight-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -140,5 +43,101 @@ fact = "battlefield_d_skingnomeknight-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache npc:battlefield_d_skingnomeknight (all.npc line 66485) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "648c872296"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 6: |level = 3. Numbers in claim: 3, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cd645eeb0c"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 7: |LP = 30. Numbers in claim: 30, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "10009cc6cb"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 13: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d3fed63b21"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5ade5e54ca"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 9: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8503161da3"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 19: |attack style = [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ace10d41b7"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 18: |max hit = 10 (approx). Numbers in claim: 10, found in source. Not compared against our computed max hit (formula output not derived here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e3957c1367"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 10: |weakness = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9fb853eab4"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 17: |examine = It's a tree gnome trooper."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "223c485fe4"
+result = "ok"
+detail = "wiki Gnome troop revid 534512 (2011-05-18), wikitext line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1b4c3725c8"
+result = "ok"
+detail = "wiki Gnome troop, revid 534512 (2011-05-18), line 12: '|members = Yes'. Revid date is before the 2011-05-23 build date. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d4946e8b2f"
+result = "ok"
+detail = "wiki Gnome troop, revid 534512 (2011-05-18), line 15: '|always drops = [[Bones]]'. Revid date is before the 2011-05-23 build date. Claim numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

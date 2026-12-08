@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9d9a90178b"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 7 '|LP = 1590' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "583c435c02"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 11 '|aggressive = Yes' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "93a15ce895"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 12 '|poisonous = No' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "df43acbbf3"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 13 '|immune to poison = No' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "e0aa9f8792"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 14 '|attack style = [[Melee]]' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "00440a7512"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 15 '|max hit = 200' in the Infobox Monster. Revid predates build 2011-05-23. Engine max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "74ec4f4ab7"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 16 '|weakness = [[Ranged]] attacks' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "841ac68dd6"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 19 '|examine = Graceful bird-like creature.' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e8963fa1d9"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14): line 9 '|slaylvl = No' in the Infobox Monster. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3cb56779d1"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14), line 10: '|members = Yes'. Revid is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a751840789"
-result = "ok"
-detail = "wiki Flight Kilisa revid 532634 (2011-05-14), line 17: '|always drops = [[Bones]], [[feathers]]'. Revid is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "18f352e6b3"
-result = "ok"
-detail = "Wiki Flight Kilisa revid 532634 (2011-05-14), line 6: '|level = 159' inside {{Infobox Monster. Dated before build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "flight_kilisa-void"
-claim_hash = "a7b359e42d"
-result = "ok"
-detail = "Void data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml, block [flight_kilisa] (id 6227), line 30: drop_table = \"armadyl_bodyguard\". Code source, not dated against build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "flight_kilisa-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "18f352e6b3"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 6: |level = 159. Numbers: 159 in claim, 159 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9d9a90178b"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 7: |LP = 1590. Numbers: 1590 in claim, 1590 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "583c435c02"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "93a15ce895"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "df43acbbf3"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e0aa9f8792"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 14: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "00440a7512"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 15: |max hit = 200. Numbers: 200 in claim, 200 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "74ec4f4ab7"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 16: |weakness = [[Ranged]] attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "841ac68dd6"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 19: |examine = Graceful bird-like creature."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e8963fa1d9"
+result = "ok"
+detail = "wiki Flight Kilisa revid 532634 (2011-05-14), infobox line 9: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3cb56779d1"
+result = "ok"
+detail = "wiki Flight Kilisa, revid 532634 (2011-05-14), line 10: '|members = Yes'. Claim has no numbers. Source is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a751840789"
+result = "ok"
+detail = "wiki Flight Kilisa, revid 532634 (2011-05-14), line 17: '|always drops = [[Bones]], [[feathers]]'. Claim has no numbers. Source is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "47c64da29b"
 result = "ok"
-detail = "wiki-flight-kilisa, revid 532634 (2011-05-14), full text lines 28-40. Every row matches the claim in order: Armadyl chainskirt x1 Very rare (l.28); Armadyl chestplate x1 Very rare (l.29); Armadyl helmet x1 Very rare (l.30); Godsword shard 1/2/3 x1 Rare (l.31-33); Manta ray x2 Uncommon (l.34); Mushroom potato x3 Uncommon (l.35); Coins 1,006-1,500 Common (l.36); Crushed nest x2 Uncommon (l.37); Clue scroll (hard) x1 Uncommon (l.38); Clue scroll (elite) x1 Rare (l.39); Nothing, blank quantity, Rare (l.40). Numbers checked: 1, 2, 3, 1,006, 1,500 all found in source. The claim's 'Nothing x' has no number to compare. Revid date is before the 2011-05-23 build date."
+detail = "wiki Flight Kilisa, revid 532634 (2011-05-14), Drops table lines 28-40, 13 rows in the same order as the claim: lines 28-30 Armadyl chainskirt/chestplate/helmet Quantity=1 Very rare; 31-33 Godsword shard 1/2/3 Quantity=1 Rare; 34 Manta ray Quantity=2 Uncommon; 35 Mushroom potato Quantity=3 Uncommon; 36 Coins Quantity=1,006-1,500 Common; 37 Crushed nest Quantity=2 Uncommon; 38 Clue scroll (hard) Quantity=1 Uncommon; 39 Clue scroll (elite) Quantity=1 Rare; 40 Nothing Quantity empty Rarity=Rare. Numbers in claim checked against source: 1 (x1 rows), 2 (Manta ray x2, Crushed nest x2), 3 (Mushroom potato x3), 1,006 and 1,500 (Coins), 1/2/3 (Godsword shard names): all match. Page notes beyond the table were not needed to settle the rows. Source is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flight_kilisa-void"
+claim_hash = "a7b359e42d"
+result = "ok"
+detail = "Not a 2011 source (void code, judged only on whether the code says the claim). ~/src/void/data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml line 30, inside [flight_kilisa] (line 18, id = 6227): drop_table = 'armadyl_bodyguard'. Claim has no numbers other than the npc name, and the code says it."
 checked = "2026-12-07"
 by = "haiku-5.5"

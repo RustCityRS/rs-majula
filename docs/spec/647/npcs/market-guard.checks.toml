@@ -1,60 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "0e40310ced"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 9: |LP = 230. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "017152f57f"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 12: |aggressive = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "74c8994c61"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 13: |poisonous = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f0957f165e"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 14: |immune to poison = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "054920ca52"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 15: |attack style = [[Melee]]. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a76eb930c6"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 16: |max hit = 30 (approx). Matches the claim. Max hit formula not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "81bdfdfcbf"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), infobox line 17: |weakness = Crush. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_guard-level-conflict"
 claim_hash = "a6576822ad"
 result = "unresolved"
@@ -67,47 +11,6 @@ fact = "viking_guard-lp-conflict"
 claim_hash = "9ee39d25b3"
 result = "unresolved"
 detail = "Sources disagree and no third source settles it. c-viking_guard (all.npc line 44821, [viking_guard] hitpoints=500) vs wiki-market-guard (revid 542240, 2011-05-18, infobox line 9: |LP = 230)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "ec4462f8db"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), line 19: |examine = He guards the Draynor Market stalls from thieves. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "d26994548b"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), line 10: |slaylvl = No. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3540191652"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), line 11: |members = Yes. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a1bc5fa2d9"
-result = "ok"
-detail = "wiki Market Guard revid 542240 (2011-05-18), line 18 of the full text: |always drops = [[Bones]]. Line 18 was not in the matched lines; it was confirmed from the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "0caebcb97d"
-result = "ok"
-detail = "Wiki Market Guard revid 542240 (2011-05-18, before build 2011-05-23) infobox line 8: '|level = 20'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -132,5 +35,101 @@ fact = "market_guard_2571-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc line 73984 under [market_guard_2571] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29, date from the source line; the dump itself has no header) says under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0caebcb97d"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 8: |level = 20. Numbers in claim: 20 (source 20)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "0e40310ced"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 9: |LP = 230. Numbers in claim: 230 (source 230)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "017152f57f"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "74c8994c61"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f0957f165e"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "054920ca52"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 15: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a76eb930c6"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 16: |max hit = 30 (approx). Numbers in claim: 30 (source 30). Formula comparison is out of scope per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "81bdfdfcbf"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 17: |weakness = Crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ec4462f8db"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 19: |examine = He guards the Draynor Market stalls from thieves."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d26994548b"
+result = "ok"
+detail = "wiki Market Guard revid 542240, 2011-05-18. Full text line 10: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3540191652"
+result = "ok"
+detail = "wiki Market Guard, revid 542240, 2011-05-18 (before build 2011-05-23), https://wiki.runescape.tylertelis.com/index.php?oldid=542240; line 11 of the raw wikitext: '|members = Yes' in {{Infobox Monster}}. Numbers in claim: none beyond the year label 2011, which is the source date and matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a1bc5fa2d9"
+result = "ok"
+detail = "wiki Market Guard, revid 542240, 2011-05-18 (before build 2011-05-23), https://wiki.runescape.tylertelis.com/index.php?oldid=542240; line 18 of the raw wikitext: '|always drops = [[Bones]]' in {{Infobox Monster}}. Numbers in claim: none beyond the year label 2011, which is the source date and matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

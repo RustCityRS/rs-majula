@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "3d9a2f81e9"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), full text line 7 (not in the shown best-match lines): |LP = Varies. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a70c0862a4"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 10: |aggressive = Yes. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "af685c1597"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 11: |poisonous = No. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "0b67d0648d"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 12: |immune to poison = Yes. Matches the claim. The IMPL GAP note concerns the code, not the source, so it is not part of this verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2c7ed94954"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 13: |attack style = Melee, Magic, Ranged. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "112b8da82f"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), lines 15-19: |max hit = Varies (Special ~900) (multiple hits); Normal Attacks: 167 at level 99; 500 at level 417; 520 at level 437. Matches the claim. The comparison to our computed max hit was not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "3b6f462271"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 20: |weakness = Stab. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "fa5e0d60f7"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 14: |attack speed = 4. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c6e1f67940"
-result = "ok"
-detail = "wiki Runebound behemoth revid 551413 (2011-04-30), line 22: |examine = It looks like a magically enhanced behemoth!}}. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "5ac64ec80b"
-result = "ok"
-detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build 2011-05-23), line 8 of the infobox: '|slaylvl = No'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "1c0d0929ac"
-result = "ok"
-detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build 2011-05-23), line 9 of the infobox: '|members = Yes'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a4380513cd"
-result = "ok"
-detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build 2011-05-23), line 21 of the infobox: '|always drops = Nothing'. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "8ed45e0dac"
-result = "ok"
-detail = "wiki-runebound-behemoth, revid 551413, dated 2011-04-30 (before the 2011-05-23 build date). Line 6: '|level = Varies (78, 99, 122, 145, 171, 198, 249, 278, 305, 397, 417, 437, 457)', which matches the claimed level list exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_oclt_runed_behemoth_me1ma0ra1_01-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -1062,10 +958,115 @@ detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a ch
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8ed45e0dac"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30, before build 2011-05-23) line 6: |level = Varies (78, 99, 122, 145, 171, 198, 249, 278, 305, 397, 417, 437, 457). All 13 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3d9a2f81e9"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 7: |LP = Varies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a70c0862a4"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "af685c1597"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0b67d0648d"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 12: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2c7ed94954"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 13: |attack style = Melee, Magic, Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "112b8da82f"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) lines 15-19: |max hit = Varies (Special ~900) (multiple hits); Normal Attacks: 167 at level 99, 500 at level 417, 520 at level 437. All 7 numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3b6f462271"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 20: |weakness = Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fa5e0d60f7"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 14: |attack speed = 4. The claim number 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c6e1f67940"
+result = "ok"
+detail = "wiki revid 551413 (2011-04-30) line 22: |examine = It looks like a magically enhanced behemoth!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5ac64ec80b"
+result = "ok"
+detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build date 2011-05-23). Infobox line 8: |slaylvl = No. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1c0d0929ac"
+result = "ok"
+detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build date 2011-05-23). Infobox line 9: |members = Yes. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a4380513cd"
+result = "ok"
+detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build date 2011-05-23). Infobox line 21: |always drops = Nothing. Claim number: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "9b964d3244"
 result = "ok"
-detail = "wiki-runebound-behemoth, revid 551413, 2011-04-30 (before build 2011-05-23). Full text, Drops section (lines 63-76), in page order: Salve, Wildercress, Blightleaf, Roseblood, Bryll, Duskweed, Soulbell, Ecto, Runic, Spiritbloom, Celestial robe bottom, each Quantity=1 Rarity=Random (lines 65-75); then Dungeoneering journals, Quantity=Various parts, Rarity=Common (line 76). No note on the page limits any of these rows to places, levels or quests. Matches the claim row for row."
+detail = "wiki Runebound behemoth, revid 551413, 2011-04-30 (before build date 2011-05-23). Drops section lines 65-76, same 12 rows in same order: lines 65-75 are DropsLine Quantity=1 Rarity=Random for Salve, Wildercress, Blightleaf, Roseblood, Bryll, Duskweed, Soulbell, Ecto, Runic, Spiritbloom, Celestial robe bottom; line 76 is Dungeoneering journals Quantity=Various parts Rarity=Common. Claim numbers: x1 (eleven times) and 'Various parts'; all match the source quantities."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -7,166 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "ff7109c4b6"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 7: '|LP = 40 / 50 / 100 / 260 / 811'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e10f69f86f"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 10: '|aggressive = Yes except level 2 or 3, always aggressive in [[Wilderness]]'. Matches the claim (wiki link markup only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "850b730f75"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 11: '|poisonous = No'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "76993c0e99"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 12: '|immune to poison = No'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8905cdfa13"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 13: '|attack style = Melee'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2b0864ad45"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 14: '|max hit = 17/20/40/119'. Exact match. Our computed max hit is not compared (per the generator note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "2c35b6805f"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 15: '|weakness = None'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "8039dcdc5c"
-result = "ok"
-detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 17: '|examine = Overgrown vermin.'. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "01f9794524"
-result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 8: |slaylvl = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "b9dd57630d"
-result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 9: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "dd8a1d0789"
-result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 16: |always drops = [[Bones]], [[Raw rat meat]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "40182164ca"
-result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), Locations section lines 24-36 list all 13 places in the claim: Melzar's Maze (Dragon Slayer), Tutorial Island dungeon, Stronghold of Security, Varrock sewers, south-west of Port Sarim, Grand tree mine, behind Lumbridge Castle, Lumbridge Swamp, path to East Varrock Mine, Wilderness levels 1-5 north of Varrock castle (line 33: 6 rats), pen south of Varrock, Edgevile dungeon, Daemonheim (Dungeoneering only). Nothing extra or missing."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ff0c615b63"
-result = "ok"
-detail = "Wiki Giant rat revid 534166 (2011-04-17, before build), Infobox Monster line 4: '|level = 2 / 3 / 6 / 26 / 71 / 96', exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_1-void"
-claim_hash = "d326618843"
-result = "ok"
-detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_1] at line 3688, drop_table = \"dungeoneering_bones\" at line 3699. Code says the claim; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_2-void"
-claim_hash = "82e9ec73bd"
-result = "ok"
-detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_2] at line 3701, drop_table = \"dungeoneering_bones\" at line 3713. Code says the claim; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_3-void"
-claim_hash = "c1110daa24"
-result = "ok"
-detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_3] at line 3715, drop_table = \"dungeoneering_bones\" at line 3726. Code says the claim; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_4-void"
-claim_hash = "4d2d40034c"
-result = "ok"
-detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_4] at line 3728, drop_table = \"dungeoneering_bones\" at line 3739. Code says the claim; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_5-void"
-claim_hash = "ffaf41f381"
-result = "ok"
-detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_5] at line 3741, drop_table = \"dungeoneering_bones\" at line 3752. Code says the claim; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_6-void"
-claim_hash = "84da834d23"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: the [rand_giant_rat_6] block (line 3754, id 10485, clone giant_rat_lumbridge_swamp) sets drop_table = \"dungeoneering_bones\" at line 3765. The cited lines 3699, 3713 and 3726 are in the blocks above it (rand_giant_rat_1 to rand_giant_rat_3), so the citation's line numbers are wrong, but the claim itself is in the source. Void is later code, so the date rule does not apply."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_giant_rat_7-void"
-claim_hash = "5664907991"
-result = "ok"
-detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: the [rand_giant_rat_7] block (line 3767, id 10486, clone giant_rat_lumbridge_swamp) sets drop_table = \"dungeoneering_bones\" at line 3778. The cited lines 3699, 3713 and 3726 are in the blocks above it (rand_giant_rat_1 to rand_giant_rat_3), so the citation's line numbers are wrong, but the claim itself is in the source. Void is later code, so the date rule does not apply."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "giantrat-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -438,11 +278,172 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ff0c615b63"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 4: |level = 2 / 3 / 6 / 26 / 71 / 96. Numbers 2, 3, 6, 26, 71, 96 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ff7109c4b6"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 7: |LP = 40 / 50 / 100 / 260 / 811. Numbers 40, 50, 100, 260, 811 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e10f69f86f"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 10: |aggressive = Yes except level 2 or 3, always aggressive in [[Wilderness]]. Wiki link markup stripped; numbers 2 and 3 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "850b730f75"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "76993c0e99"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 12 of full text: |immune to poison = No (not in the shown lines; found in the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8905cdfa13"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 13 of full text: |attack style = Melee (not in the shown lines; found in the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2b0864ad45"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 14: |max hit = 17/20/40/119. Numbers 17, 20, 40, 119 all match. Our computed max hit from [proc,npc_melee_maxhit] was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2c35b6805f"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 15: |weakness = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8039dcdc5c"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 17: |examine = Overgrown vermin."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "01f9794524"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b9dd57630d"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23). Line 9 of the full text: '|members = No'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dd8a1d0789"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23). Line 16 of the full text: '|always drops = [[Bones]], [[Raw rat meat]]'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "40182164ca"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23). The '==Locations==' list (full text lines 24-36) matches all 13 claimed entries in order: Melzar's Maze (Dragon Slayer quest), Tutorial Island 'dungeon', Stronghold of Security, Varrock sewers, South-west of Port Sarim, Grand tree mine, Behind Lumbridge Castle, Lumbridge Swamp, path to East Varrock Mine, Wilderness Levels 1-5 north of Varrock castle - 6 rats, pen south of Varrock, Edgevile dungeon, Daemonheim (Dungeoneering only). Numbers: 1-5 and 6 both match the source ('Levels 1-5', '6 rats'); no other numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-giantrat"
 claim_hash = "fc389f766b"
 result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), Drops section lines 40-42: 'Bones, Quantity=1, Rarity=Always'; 'Raw rat meat, Quantity=1, Rarity=Always'; 'Giant rat bone, Quantity=1, Rarity=Common'. Notes at lines 46-48 (raw rat meat missing at some places, and in Stronghold of Security not always dropped) are the limiting notes the claim allows for."
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23). Drops table rows in page order (full text lines 40-42): '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}', '{{DropsLine|Name=Raw rat meat|Quantity=1|Rarity=Always}}', '{{DropsLine|Name=Giant rat bone|Quantity=1|Rarity=Common|...}}'. Numbers: quantity 1 for each row matches the claim's x1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_1-void"
+claim_hash = "d326618843"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_1] (line 3688, id = 10480) sets drop_table = \"dungeoneering_bones\" at line 3699. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_2-void"
+claim_hash = "82e9ec73bd"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_2] (line 3701, id = 10481) sets drop_table = \"dungeoneering_bones\" at line 3713. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_3-void"
+claim_hash = "c1110daa24"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_3] (line 3715, id = 10482) sets drop_table = \"dungeoneering_bones\" at line 3726. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_4-void"
+claim_hash = "4d2d40034c"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_4] (line 3728, id = 10483) sets drop_table = \"dungeoneering_bones\" at line 3739. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_5-void"
+claim_hash = "ffaf41f381"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_5] (line 3741, id = 10484) sets drop_table = \"dungeoneering_bones\" at line 3752. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_6-void"
+claim_hash = "84da834d23"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: section [rand_giant_rat_6] (line 3754, id = 10485) sets drop_table = \"dungeoneering_bones\" at line 3765. Not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_7-void"
+claim_hash = "5664907991"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_7] (line 3767, id = 10486, clone = giant_rat_lumbridge_swamp) has drop_table = \"dungeoneering_bones\" at line 3778. Numbers: 7 (in the npc name) matches the section header [rand_giant_rat_7] at line 3767. Citation defect: the cited lines 3699, 3713 and 3726 are drop_table lines in [rand_giant_rat_1] (3688), [rand_giant_rat_2] (3701) and [rand_giant_rat_3] (3715), not rand_giant_rat_7. The claim holds at line 3778, so the result is ok, but the source line numbers should be corrected to 3778. Void source, so no 2011 date check applies."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -450,7 +451,7 @@ by = "haiku-5.5"
 fact = "drops-newbiegiantrat"
 claim_hash = "fc389f766b"
 result = "ok"
-detail = "wiki Giant rat revid 534166 (2011-04-17), Drops section lines 40-42: 'Bones, Quantity=1, Rarity=Always'; 'Raw rat meat, Quantity=1, Rarity=Always'; 'Giant rat bone, Quantity=1, Rarity=Common'. Notes at lines 46-48 (raw rat meat missing at some places, and in Stronghold of Security not always dropped) are the limiting notes the claim allows for."
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23). Drops table rows in page order (full text lines 40-42): '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}', '{{DropsLine|Name=Raw rat meat|Quantity=1|Rarity=Always}}', '{{DropsLine|Name=Giant rat bone|Quantity=1|Rarity=Common|...}}'. Numbers: quantity 1 for each row matches the claim's x1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "giant-rat:drops-giantrat"

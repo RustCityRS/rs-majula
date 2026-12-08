@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f7d044ce7d"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 7: |LP = N/A. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "d437ae312d"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 11: |aggressive = Yes. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "ef0b3cf6e9"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 12: |poisonous = No. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a125af0f7a"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 13: |immune to poison = N/A. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "4f2d550138"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 14: |attack style = [[Melee]]. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "fdd651e3f3"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 15: |max hit = N/A. Only the wiki value is compared; the computed max hit is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "4942f80da0"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 16: |weakness = N/A. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "693f8cc71f"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 18: |examine = A lingering soul. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "75397bd6ba"
-result = "ok"
-detail = "wiki revid 554612 (2011-03-22), infobox line 8: |slaylvl = N/A. Single wiki source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "73dd9be4d5"
-result = "ok"
-detail = "wiki Spectral worshipper, revid 554612, 2011-03-22, line 10: |members = Yes. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a7f8835041"
-result = "ok"
-detail = "wiki Spectral worshipper, revid 554612, 2011-03-22, line 17: |always drops = [[Ashes]]. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d63838ad89"
-result = "ok"
-detail = "Wiki Spectral worshipper revid 554612 (2011-03-22), raw wikitext line 6: |level = 155 (inside {{Infobox Monster}}, lines 1-2 name = Spectral worshipper). Revid date is before build date 2011-05-23. The cache line all.npc line 215220 (vislevel=155) is not cited by this fact and was not used for the verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "nom_spectral_worshipper-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d63838ad89"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 6: |level = 155. Numbers in claim: 155, found in source at line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f7d044ce7d"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 7: |LP = N/A. Claim N/A matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d437ae312d"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 11: |aggressive = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ef0b3cf6e9"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 12: |poisonous = No. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a125af0f7a"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 13: |immune to poison = N/A. Claim N/A matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4f2d550138"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 14: |attack style = [[Melee]]. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "fdd651e3f3"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 15: |max hit = N/A. Claim N/A matches. Formula comparison not made here, per the claim note. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4942f80da0"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 16: |weakness = N/A. Claim N/A matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "693f8cc71f"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 18: |examine = A lingering soul. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "75397bd6ba"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, 2011-03-22 (before build 2011-05-23), wikitext line 8: |slaylvl = N/A. Claim N/A matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "73dd9be4d5"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, dated 2011-03-22 (before build 2011-05-23). Line 10: '|members = Yes'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a7f8835041"
+result = "ok"
+detail = "wiki Spectral worshipper revid 554612, dated 2011-03-22 (before build 2011-05-23). Line 17: '|always drops = [[Ashes]]'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "01d15b9008"
 result = "ok"
-detail = "wiki Spectral worshipper revid 554612 (2011-03-22). '100%' table line 31: Ashes, Quantity=1, Rarity=Always. 'Other' table lines 36-38, in order: Fire rune x5, Air rune x5, Blood rune x1, each with Rarity empty (no rarity given). Page order matches the claim. The page has no notes limiting these rows."
+detail = "wiki Spectral worshipper revid 554612, dated 2011-03-22 (before build 2011-05-23). Under '===100%===' (line 29): line 31 '{{DropsLine|Name=Ashes|Quantity=1|Rarity=Always}}'. Under '===Other===' (line 34): line 36 Fire rune Quantity=5 Rarity= (blank); line 37 Air rune Quantity=5 Rarity= (blank); line 38 Blood rune Quantity=1 Rarity= (blank). Page has no notes limiting these rows. Numbers in claim: 1 (Ashes), 100% (heading), 5 (Fire rune), 5 (Air rune), 1 (Blood rune). All match the source."
 checked = "2026-12-07"
 by = "haiku-5.5"

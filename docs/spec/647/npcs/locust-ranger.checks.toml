@@ -1,88 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "1a9792a745"
+fact = "scab_locust_bow-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 7: '|LP = 1000'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "6946198400"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 13: '|aggressive = Yes'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2b0c357d74"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 14: '|poisonous = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "29126be5bb"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 15: '|immune to poison = No'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6476228146"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 16: '|attack style = Range'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "d98675d3dc"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 17: '|max hit = 210 (approx)'. Our computed max hit is not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b7afbd594c"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 18: '|weakness = Melee'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5926bb4e30"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 20: '|examine = He'll have someone's eye out with that.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "e5b1c090c0"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18), wikitext line 8: '|slaylvl = 1'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d7e3e09fa2"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18, before build 2011-05-23): line 12 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "5bc24b0956"
-result = "ok"
-detail = "wiki Locust ranger revid 540989 (2011-05-18): line 19 '|always drops = Bones'; drop table line 33 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
+detail = "Cache content/647/scripts/_unpack/all.npc line 166556 under [scab_locust_bow] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Revid is before the build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -91,16 +11,95 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "36eb22a269"
 result = "ok"
-detail = "Wiki Locust ranger revid 540989 (2011-05-18) line 6: '|level = 98' inside {{Infobox Monster}} (name = Locust ranger, line 2). Revid date is before build date 2011-05-23."
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 6: '|level = 98'. Numbers: 98 in claim, 98 in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1a9792a745"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 7: '|LP = 1000'. Numbers: 1000 in claim, 1000 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "scab_locust_bow-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "6946198400"
 result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.npc line 166556 under [scab_locust_bow] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Revid is before the build date."
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 13: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2b0c357d74"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "29126be5bb"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 15: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6476228146"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 16: '|attack style = Range'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d98675d3dc"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 17: '|max hit = 210 (approx)'; line 23 text: 'have a max hit of 210'. Numbers: 210 in claim, 210 in source. Infobox value only; the computed max hit in [proc,npc_melee_maxhit] is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b7afbd594c"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 18: '|weakness = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5926bb4e30"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 20: '|examine = He'll have someone's eye out with that.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e5b1c090c0"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 8: '|slaylvl = 1'. Numbers: 1 in claim, 1 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d7e3e09fa2"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 12: '|members = Yes'. Revid date is before build date 2011-05-23. Numbers in claim: none beyond the 2011 date, which is the build date, not a source fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5bc24b0956"
+result = "ok"
+detail = "wiki Locust ranger revid 540989 (2011-05-18), line 19: '|always drops = Bones'. Revid date is before build date 2011-05-23. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -108,6 +107,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "bb1a4d13c0"
 result = "ok"
-detail = "Wiki Locust ranger revid 540989 (2011-05-18), Drops section, wiki-540989.txt lines 30-100. All 43 rows match the claim in name, quantity, and section: 100% (Bones, Rarity=Always), Armour (7), Herbs (11), Runes (4), Weapons (6), Food (5), Other drops (9). All other rows have empty Rarity, so 'no rarity given' is correct. The Scabarite notes row carries the miniquest note. The Clue scroll row is named 'Clue scroll (hard)'. The cache npc block has no drop data. Revid is before the build date."
+detail = "wiki Locust ranger revid 540989 (2011-05-18), Drops section lines 30-100, every row matched in page order and section: 100% (line 33, Bones, Rarity=Always); Armour (lines 38-44, 7 rows x1); Herbs (lines 49-59, 11 rows x1); Runes (lines 64-67: Nature x30, Lava x20, Blood x1-7, Cosmic x5); Weapons (lines 72-77: Battlestaff x1, Rune warhammer x1, Rune battleaxe x1, Rune 2h sword x1, Adamant arrow x24, Rune arrow x9); Food (lines 82-86, 5 rows x1); Other drops (lines 91-99: Coins x60-500, Scabarite notes x1 with ref 'Dropped during Dealing with Scabaras Scabarites Notes miniquest', Uncut sapphire x1-2, Uncut emerald x1-2, Dragonstone x1, Desert goat horn x3, Shield left half x1, Starved ancient effigy x1, Clue scroll (hard) x1). All other rows have empty Rarity, matching 'no rarity given'. Numbers checked: 1, 1-7, 1-2, 3, 5, 9, 20, 24, 30, 60-500, 100%, all present in source with the same values. No row in the source is missing from the claim and no extra row is in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "040e14aa8c"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 7: '|LP = 2100'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "09d6336e23"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 10: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c7615f1268"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 11: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "811cb47f75"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 12: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ae3d5c3be0"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 13: '|attack style = Melee, Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "4f7f9b2e11"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 14: '|max hit = 240 (+?)'. The page does not show a computed value; the note about the strength-based formula was not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "679643a5c2"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 15: '|weakness = Stab, Water Attacks, Ice arrows'; prose line 23 agrees (weak to Water spells, melee, Ice arrows)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "c8aeefb214"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 17: '|examine = Will give you a beating as well as indigestion.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "8a63520464"
-result = "ok"
-detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "80a08cc4e5"
-result = "ok"
-detail = "wiki Flambeed, revid 532529 (2011-05-18), infobox line 9: |members = Yes. Revid predates build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d7d852065e"
-result = "ok"
-detail = "wiki Flambeed, revid 532529 (2011-05-18), infobox line 16: |always drops = 5 Cakes. Revid predates build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b2da64effb"
-result = "ok"
-detail = "Wiki Flambeed revid 532529 (2011-05-18, before build 2011-05-23), Infobox Monster, line 6: '|level = 149'. Cache all.npc:95291 also has vislevel=149 for hundred_minion2 (Flambeed)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hundred_minion2-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "cache content/647/scripts/_unpack/all.npc:95284-95289 [hundred_minion2
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b2da64effb"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 6: |level = 149. Numbers in claim: 149 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "040e14aa8c"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 7: |LP = 2100. Numbers in claim: 2100 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "09d6336e23"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c7615f1268"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "811cb47f75"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 12: |immune to poison = No. (The lines shown did not include this field; the full text was opened to confirm it.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ae3d5c3be0"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 13: |attack style = Melee, Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4f7f9b2e11"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 14: |max hit = 240 (+?). Numbers in claim: 240 (matches). The max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "679643a5c2"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 15: |weakness = Stab, Water Attacks, Ice arrows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c8aeefb214"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 17: |examine = Will give you a beating as well as indigestion."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8a63520464"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "80a08cc4e5"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 9: '|members = Yes'. No numbers in the claim beyond none; 'Yes' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d7d852065e"
+result = "ok"
+detail = "wiki Flambeed revid 532529 (2011-05-18), infobox line 16: '|always drops = 5 Cakes'. Numbers: 5 in claim, 5 in source, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "9908e1b88b"
 result = "ok"
-detail = "Wiki Flambeed revid 532529 (2011-05-18), line 27: {{DropsLine|Name=Cake|Quantity=5|Rarity=Always}}; line 16 'always drops = 5 Cakes'. The drops table has one row, Cake x5 Always, with no limiting note."
+detail = "wiki Flambeed revid 532529 (2011-05-18), Drops section lines 25-28: the only row is '{{DropsLine|Name=Cake|Quantity=5|Rarity=Always}}' (line 27). Numbers: 5 in claim, 5 in source, match. No other drop rows on the page."
 checked = "2026-12-07"
 by = "haiku-5.5"

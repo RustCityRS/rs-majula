@@ -1,92 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4c4541c1b0"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 7: '|LP = 1900'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "537716b19e"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 11: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "609e7df061"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f21734f8e5"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 13: '|immune to poison = Yes'; prose line 21 also says it 'cannot be poisoned'. The cache-side implementation gap in the check note is not judged here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "afb600d463"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 14: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "de00840982"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 15: '|max hit = 188' with the source comment 'Confirmed by Monster Examine'. The formula output is not compared here, per the check note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "edc8f5ce4a"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 16: '|weakness = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "756c7cf950"
-result = "ok"
-detail = "revid 532123 (2011-05-01), line 18: '|examine = He looks a tad upset.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "72ff0f7797"
-result = "ok"
-detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01, before build 2011-05-23): line 10 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "15b70f6b25"
-result = "ok"
-detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01, before build 2011-05-23): line 17 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "4c1745e54a"
-result = "ok"
-detail = "Wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 6: '|level = 166'. Revid date is before the build date 2011-05-23. The cache also has vislevel=166 at all.npc:25064, which agrees, but it is not needed for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_angry_spirit_bad-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -94,10 +6,99 @@ detail = "Cache: content/647/scripts/_unpack/all.npc:25061-25063 is [brut_angry_
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4c1745e54a"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01, before build 2011-05-23), line 6: |level = 166. Number 166 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4c4541c1b0"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 7: |LP = 1900. Number 1900 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "537716b19e"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "609e7df061"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f21734f8e5"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 13: |immune to poison = Yes; line 21: 'cannot be poisoned'. The implementation gap in the check note is about our cache and scripts, not this source, so it does not change the result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "afb600d463"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "de00840982"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 15: |max hit = 188. Number 188 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "edc8f5ce4a"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 16: |weakness = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "756c7cf950"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 18: |examine = He looks a tad upset."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "72ff0f7797"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01), line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "15b70f6b25"
+result = "ok"
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01, before build 2011-05-23), wikitext line 17: '|always drops = Nothing'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "bbd5441b75"
 result = "ok"
-detail = "Wiki Ferocious barbarian spirit revid 532123 (2011-05-01), Drops section lines 26-89: all DropsLine rows match the claim in page order, under the same headings (Weapons, Armour, Arrows and runes, Other), with the same quantities. Rarity is empty for every row except Clue scroll (medium) = Rare (line 88) and Shield left half = Very rare (line 89), as claimed. Potions and Herbs and Seeds sections are bullet lists, not DropsLine rows, and are outside the claim."
+detail = "wiki Ferocious barbarian spirit, revid 532123 (2011-05-01, before build 2011-05-23), wikitext lines 28-90 (DropsLine rows under Weapons l.29-41, Armour l.46-51, Arrows and runes l.56-61, Other l.76-89). All 40 rows match name, quantity and rarity in page order: Weapons 13 x1 (Rarity empty); Armour 6 x1 (Rarity empty); Adamant knife 20-30, Rune arrow 10, Mith grapple 2, Runite bolts 10, Silver bolts 5, Death rune 7-9 (Rarity empty); Other: Coins 106,142; Tooth half of a key 1; Loop half of a key 1; Big bones 10 (noted); Raw shark ?; Silver bar 2; Shark 3; Adamant bar 1 (noted); Rune bar 1 (noted); Yew shortbow 1; Yew logs 3; Ancient page 1; Clue scroll (medium) 1 Rare (l.88); Shield left half 1 Very rare (l.89). Numbers in claim (1, 20-30, 10, 2, 5, 7-9, 106,142, 3, ?) all found in source. No page note limits these rows to places, levels or quests."
 checked = "2026-12-07"
 by = "haiku-5.5"

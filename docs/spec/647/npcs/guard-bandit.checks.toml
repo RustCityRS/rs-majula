@@ -7,86 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "655d876d2a"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 7: '|LP = 280'. The cache value differs (hitpoints=270, all.npc line 7262); that conflict is recorded under guard_bandit-lp-conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "e9601a5d8d"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 9: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "14d5a620d4"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 10: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "bbd4dc0391"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 11: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6e3743a991"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 12: '|attack style = [[Slash]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "407dcc6bbb"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 15: '|examine = Bandit Camp guard.'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f1aee8e289"
-result = "ok"
-detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 8: '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6f96dd1548"
-result = "ok"
-detail = "wiki Guard Bandit revid 535874, 2011-05-18 (before build 2011-05-23): Infobox Monster line 14 '|always drops = [[Bones]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "d946fe8999"
-result = "ok"
-detail = "wiki-guard-bandit (revid 535874, 2011-05-18, before build 2011-05-23): line 6 '|level = 22' in {{Infobox Monster}} for Guard Bandit. The date is taken from the source record; the dump file itself carries no timestamp."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "guard_bandit-void"
-claim_hash = "f32298502b"
-result = "ok"
-detail = "void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (not a 2011 source, judged on content only): line 43 [guard_bandit], line 50 'max_hit_melee = 30', line 58 'drop_table = \"guard_bandit\"'. Both values match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "guard_bandit-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -94,10 +14,91 @@ detail = "Cache content/647/scripts/_unpack/all.npc line 7237 (npc [guard_bandit
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d946fe8999"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 6: '|level = 22'. Claim number 22 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "655d876d2a"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 7: '|LP = 280'. Claim number 280 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e9601a5d8d"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 9: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "14d5a620d4"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bbd4dc0391"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 11: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6e3743a991"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 12: '|attack style = [[Slash]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "407dcc6bbb"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 15: '|examine = Bandit Camp guard.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f1aee8e289"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 8: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6f96dd1548"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), wikitext line 14: '|always drops = [[Bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "fcfe6d1d9d"
 result = "ok"
-detail = "Wiki Guard Bandit revid 535874 (2011-05-18), Drops table, full text rows in page order: Bones Quantity=1 Rarity=Always; Coins Quantity=88 Rarity=blank; Coal blank; Water rune blank; Uncut diamond Quantity=1; Grimy avantoe Quantity=1; Steel sq shield Quantity=1 (line 27); Law rune Quantity=2-5 (line 28); Death rune Quantity=2-5 (line 29). Every row, quantity, rarity and order in the claim matches. The page's Drops note text is not a row limit and was not used to change the claim."
+detail = "wiki Guard Bandit revid 535874 (2011-05-18), Drops section lines 21-29 in page order: Bones qty 1 Rarity=Always; Coins qty 88; Coal (blank); Water rune (blank); Uncut diamond qty 1; Grimy avantoe qty 1; Steel sq shield qty 1; Law rune qty 2-5; Death rune qty 2-5. Rows, order, and all numbers (1, 88, 1, 1, 1, 2-5, 2-5) match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_bandit-void"
+claim_hash = "f32298502b"
+result = "ok"
+detail = "void-guard_bandit (Void code, later than the 2011 build; judged only on whether the code says the claim): ~/src/void/data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml. Line 43 opens the [guard_bandit] block; line 50 is max_hit_melee = 30 (claim 30, matches); line 58 is drop_table = \"guard_bandit\" (claim guard_bandit, matches). Numbers checked: 30, matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

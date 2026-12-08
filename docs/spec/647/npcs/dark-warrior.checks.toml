@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "dc9fb8d535"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 9: |LP = 170"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "45cdf1132d"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f28a1d323b"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a375c05f97"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 15: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "2cd957e8e6"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 16: |attack style = Slash"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "13a6854128"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 17: |max hit = 40 (approx). Checks the wiki text only; the comparison with [proc,npc_melee_maxhit] was not done (formula output not derived)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "ca3b36f284"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 18: |weakness = Crush"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "d3b17ecc41"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 20: |examine = A warrior touched by chaos."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "a8045b32a8"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "d53be901fa"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), infobox line 12: |members = No. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6536794e04"
-result = "ok"
-detail = "wiki Dark warrior revid 527773 (2011-05-18), infobox line 19: |always drops = [[Bones]]; the 100% drop section (line 30) lists Bones, Quantity 1, Always. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "6dc7b66d3c"
-result = "ok"
-detail = "wiki-dark-warrior (revid 527773, dated 2011-05-18, before build 2011-05-23), raw wikitext line 8: '|level = 8'. This is the only dated 2011 source for this value; the spec's needs-a-second-source status still applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dark_warrior-void"
-claim_hash = "865ef4ee51"
-result = "ok"
-detail = "void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml: [dark_warrior] id = 192 (lines 11-26) has max_hit_melee = 20 (line 18) and drop_table = \"dark_warrior\" (line 26). Code only, not a 2011 source; the claim matches the code."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dark_warrior-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6dc7b66d3c"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 8 '|level = 8'. Numbers in claim: 8 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dc9fb8d535"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 9 '|LP = 170'. Numbers in claim: 170 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "45cdf1132d"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 13 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f28a1d323b"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 14 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a375c05f97"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 15 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2cd957e8e6"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 16 '|attack style = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "13a6854128"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 17 '|max hit = 40 (approx)'. Numbers in claim: 40 (found). Comparison to our strength-derived max hit not made, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ca3b36f284"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 18 '|weakness = Crush'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d3b17ecc41"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 20 '|examine = A warrior touched by chaos.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a8045b32a8"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773, 2011-05-18: line 10 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d53be901fa"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773 (2011-05-18), line 12: '|members = No'. The claim has no numbers. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6536794e04"
+result = "ok"
+detail = "wiki Dark warrior, revid 527773 (2011-05-18), line 19: '|always drops = [[Bones]]'. The claim has no numbers. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-dark_warrior"
 claim_hash = "320620f40c"
 result = "ok"
-detail = "wiki revid 527773 (2011-05-18 per the source reference; the date is not in the dump file), wikitext lines 27-75. All 25 rows are present in the stated sections with the stated quantity and rarity: Bones x1 Always under 100% drop (l.30); Armour/Weapons l.35-39 (Bronze med helm x1 Common, Black med helm x1-2 Common, Iron mace x1 Common, Black mace x1 Common, Bronze arrow x8 Common); Runes l.44-48 (Mind rune x2 Common, Water rune x1 Common, Earth rune x1 Common, Chaos rune x2 Uncommon, Nature rune x3 Rare); Herbs l.53-63 (Grimy guam x1 Common, marrentill x1 Common, tarromin x1 Uncommon, harralander x1 Uncommon, ranarr/irit/avantoe/kwuarm/cadantine/lantadyme/dwarf weed x1 Rare); Other l.72-74 (Coins x1-20 Common, Iron ore x1 Common, Sardine x1 Uncommon). Charms l.68 is the unexpanded {{Charm:Dark_warrior}} template, as the claim says. Numbers in the claim (1, 2, 3, 8, 1-2, 1-20 and every x1) all appear in the source at the matching rows."
+detail = "wiki Dark warrior, revid 527773 (2011-05-18). All 25 DropsLine rows match in page order with the same quantity and rarity: Bones x1 Always (line 30, under 100% drop); Bronze med helm x1 Common (35); Black med helm x1-2 Common (36); Iron mace x1 Common (37); Black mace x1 Common (38); Bronze arrow x8 Common (39, Armour/Weapons); Mind rune x2 Common (44); Water rune x1 Common (45); Earth rune x1 Common (46); Chaos rune x2 Uncommon (47); Nature rune x3 Rare (48, Runes); Grimy guam x1 Common (53); Grimy marrentill x1 Common (54); Grimy tarromin x1 Uncommon (55); Grimy harralander x1 Uncommon (56); Grimy ranarr x1 Rare (57); Grimy irit x1 Rare (58); Grimy avantoe x1 Rare (59); Grimy kwuarm x1 Rare (60); Grimy cadantine x1 Rare (61); Grimy lantadyme x1 Rare (62); Grimy dwarf weed x1 Rare (63, Herbs); Coins x1-20 Common (72); Iron ore x1 Common (73); Sardine x1 Uncommon (74, Other). Charms template not expanded, as the claim says. Numbers checked: 1, 2, 3, 8, 20, 1-2, 1-20 all present in their rows. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dark_warrior-void"
+claim_hash = "865ef4ee51"
+result = "ok"
+detail = "void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml, [dark_warrior] block (lines 11-27): line 18 'max_hit_melee = 20' (value 20 matches the claim) and line 26 'drop_table = \"dark_warrior\"'. The max_hit_melee = 30 at line 50 belongs to [guard_bandit], not dark_warrior, so it does not affect this claim. Void source, not a 2011 source; date rule not applied."
 checked = "2026-12-07"
 by = "haiku-5.5"

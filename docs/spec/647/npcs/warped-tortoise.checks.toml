@@ -1,110 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4dbfb20176"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 7 '|LP = 870'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "77b14b48de"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 15 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9a7ac64aee"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 16 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "a3b07234e3"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 17 '|immune to poison = No'. Line 44 says the tortoises 'can be poisoned', which is consistent."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "dd8734846b"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 18 '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "bc8b9b9e0a"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 20 '|max hit = 106'; line 29 'capable of hitting up to 106 lifepoints damage'. The max hit is the wiki value only; the formula comparison against [proc,npc_melee_maxhit] was not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "587f82d121"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 21 '|weakness = [[Crush]] > [[Slash]] > [[Ranged]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "bd1c6bd306"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 19 '|attack speed = 6'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "53d8306890"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17): line 23 '|examine = Invulnerable: \"You don't think you can harm this creature.\"<br>After cleansing: \"This tortoise looks a little more vulnerable now.\"}}'. The <br> is a line break between the two sentences, so the claim's text matches. Line 127 confirms the creature wording."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3acc80b446"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17, before build 2011-05-23), line 8: '|slaylvl = 56'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "6850137b31"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17), line 14: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3da4763185"
-result = "ok"
-detail = "wiki Warped tortoise revid 560749 (2011-05-17), line 22: '|always drops = [[Big bones]]'; line 62: DropsLine Name=Big bones, Quantity=1, Rarity=Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "16dc91cd37"
-result = "ok"
-detail = "Wiki Warped tortoise revid 560749, 2011-05-17 (before build date), infobox line 6: '|level = 96'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "pog_mutated_tortoise_invulnerable-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -121,10 +15,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "16dc91cd37"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 6: |level = 96. Numbers in claim: 96, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4dbfb20176"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 7: |LP = 870. Numbers in claim: 870, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "77b14b48de"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 15: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9a7ac64aee"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a3b07234e3"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 17: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "dd8734846b"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 18: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "bc8b9b9e0a"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 20: |max hit = 106; line 29 also says creatures can hit up to 106 lifepoints. Numbers in claim: 106, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "587f82d121"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 21: |weakness = [[Crush]] > [[Slash]] > [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "bd1c6bd306"
+result = "ok"
+detail = "wiki Warped tortoise, revid 560749 (2011-05-17), line 19: |attack speed = 6. Numbers in claim: 6, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3acc80b446"
+result = "ok"
+detail = "wiki Warped tortoise revid 560749 (2011-05-17), full text line 8: |slaylvl = 56. Numbers in claim: 56, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6850137b31"
+result = "ok"
+detail = "wiki Warped tortoise revid 560749 (2011-05-17), full text line 14: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3da4763185"
+result = "ok"
+detail = "wiki Warped tortoise revid 560749 (2011-05-17), full text line 22: |always drops = [[Big bones]]. The lines shown in the source (line 54, entrance room text) did not settle it; the full text did."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "45196514eb"
 result = "ok"
-detail = "wiki-warped-tortoise revid 560749 (2011-05-17), full text file, Drops section (lines 59-121). Every row matches in name, quantity, rarity and group, in page order: 100% (Big bones, 1, Always); Metal items (Adamant hatchet 1 Common; Mithril platebody 1 Uncommon; Mithril warhammer 1 Uncommon; Rune pickaxe 1 Uncommon; Adamantite ore 1 Uncommon; Mithril ore 3-9 (noted) Uncommon; Coal 6-16 (noted) Uncommon; Rune warhammer 1 Rare; Rune spear 1 Very rare); Runes (Law talisman 1 Common; Air rune 49 Uncommon; Law rune 3-6 Uncommon; Nature talisman 1 Uncommon); Raw materials (Swamp tar 1-32 Uncommon; Tortoise shell 1-3 Uncommon; Uncut sapphire 1 Uncommon; Uncut emerald 1 Uncommon; Uncut ruby 1 Uncommon; Uncut diamond 1 Rare); Special (Humerus bone 1 Common, ref 'only during [[Fur 'n' Seek]]'; Perfect shell 1-3 Uncommon; Long bone 1 Uncommon; Curved bone 1 Rare); Other (Sulphur 1 Common, ref 'Only dropped during [[Regicide]].'; Coins 33-177 Common; Tangled toads' legs 1-4 Common; Weapon poison 1 Common; Cabbage 2-54 (noted) Uncommon; Tooth half of a key 1 Rare; Loop half of a key 1 Rare; Starved ancient effigy 1 Rare; Court summons 1 Rare; Rare drop table Varies Rare). Charms template excluded as the claim says. Numbers checked against source: 1, 3, 9, 6, 16, 49, 6, 32, 3, 33, 177, 4, 2, 54, 100 (section heading) all match. Source date 2011-05-17 is before build 2011-05-23, so not source-late.  Note: the 'IMPL GAP' line in the claim is an implementation note, not a wiki claim, so it was not judged."
+detail = "wiki Warped tortoise revid 560749 (2011-05-17), full text lines 59-122. Every row matches the claim in name, quantity, rarity and section: 100%: Big bones 1 Always (l.62). Metal items: Adamant hatchet 1 Common, Mithril platebody 1 Uncommon, Mithril warhammer 1 Uncommon, Rune pickaxe 1 Uncommon, Adamantite ore 1 Uncommon, Mithril ore 3-9 (noted) Uncommon, Coal 6-16 (noted) Uncommon, Rune warhammer 1 Rare, Rune spear 1 Very rare (l.70-78). Runes: Law talisman 1 Common, Air rune 49 Uncommon, Law rune 3-6 Uncommon, Nature talisman 1 Uncommon (l.83-86). Raw materials: Swamp tar 1-32 Uncommon, Tortoise shell 1-3 Uncommon, Uncut sapphire 1 Uncommon, Uncut emerald 1 Uncommon, Uncut ruby 1 Uncommon, Uncut diamond 1 Rare (l.91-96). Special: Humerus bone 1 Common (note: only during Fur 'n' Seek), Perfect shell 1-3 Uncommon, Long bone 1 Uncommon, Curved bone 1 Rare (l.101-104). Other: Sulphur 1 Common (note: only during Regicide), Coins 33-177 Common, Tangled toads' legs 1-4 Common, Weapon poison 1 Common, Cabbage 2-54 (noted) Uncommon, Tooth half of a key 1 Rare, Loop half of a key 1 Rare, Starved ancient effigy 1 Rare, Court summons 1 Rare, Rare drop table Varies Rare (l.110-120). Numbers in claim (1, 3-9, 6-16, 49, 3-6, 1-32, 1-3, 33-177, 1-4, 2-54) all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "58061a53b2"
+result = "ok"
+detail = "wiki Warped tortoise revid 560749 (2011-05-17), line 23: |examine = Invulnerable: \"You don't think you can harm this creature.\"<br>After cleansing: \"This tortoise looks a little more vulnerable now.\"}}. The claim's two quoted strings match exactly; the source separates them with <br> where the claim has a space, which the claim does not specify. Revid date is before build 2011-05-23. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

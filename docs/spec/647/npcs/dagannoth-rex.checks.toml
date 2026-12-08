@@ -1,88 +1,8 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9b3c422fa0"
+fact = "dagcave_melee_boss-op2"
+claim_hash = "e355f4ea7f"
 result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 7: |LP = 2550"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "f859613530"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 11: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a6d4a26348"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 12: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "44dca3940a"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 13: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "d53177364a"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 14: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f215a164ed"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 15: |max hit = 280 (approx). Our computed max hit is not compared here (per the source note)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c84e9e2ab6"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 16: |weakness = [[Magic]] and [[Ranged]] [[Balmung]], [[Fremennik sea boots 4]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f3a57b4af2"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 18: |examine = Firstborn of the legendary Dagannoth Kings."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "15a48a0f08"
-result = "ok"
-detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), raw wikitext line 8: |slaylvl = None"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8f12d115ef"
-result = "ok"
-detail = "wiki-527552 (2011-05-18, before build date): line 10 '|members = Yes' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c5edba298c"
-result = "ok"
-detail = "wiki-527552 (2011-05-18, before build date): line 17 '|always drops = [[Dagannoth bones]], [[Dagannoth hide]]'. Matches the claim exactly."
+detail = "Cache: content/647/scripts/_unpack/all.npc:80955 under [dagcave_melee_boss] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim and predate the 2011-05-23 build."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -91,16 +11,95 @@ by = "haiku-5.5"
 fact = "wiki-level"
 claim_hash = "1c4b6a3613"
 result = "ok"
-detail = "Wiki Dagannoth Rex revid 527552, 2011-05-18 (before build): Infobox Monster line 6 '|level = 303'."
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 6: |level = 303. Numbers: 303 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9b3c422fa0"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 7: |LP = 2550. Numbers: 2550 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "dagcave_melee_boss-op2"
-claim_hash = "e355f4ea7f"
+fact = "wiki-aggressive"
+claim_hash = "f859613530"
 result = "ok"
-detail = "Cache: content/647/scripts/_unpack/all.npc:80955 under [dagcave_melee_boss] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim and predate the 2011-05-23 build."
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a6d4a26348"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "44dca3940a"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 13: |immune to poison = No. (Not in the shown lines; found in the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d53177364a"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 14: |attack style = Melee. Line 26 also says he 'attacks with melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f215a164ed"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 15: |max hit = 280 (approx). Numbers: 280 matches. Our max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c84e9e2ab6"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 16: |weakness = [[Magic]] and [[Ranged]] [[Balmung]], [[Fremennik sea boots 4]]. Plain text is 'Magic and Ranged Balmung, Fremennik sea boots 4'. Numbers: 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f3a57b4af2"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 18: |examine = Firstborn of the legendary Dagannoth Kings."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "15a48a0f08"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), wikitext line 8: |slaylvl = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8f12d115ef"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), before build date 2011-05-23. Line 10: '|members = Yes'. Numbers in claim: none beyond the build date, which is not a page fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c5edba298c"
+result = "ok"
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18). Line 17: '|always drops = [[Dagannoth bones]], [[Dagannoth hide]]'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -108,6 +107,6 @@ by = "haiku-5.5"
 fact = "drops-default"
 claim_hash = "0e9e93718c"
 result = "ok"
-detail = "Wiki Dagannoth Rex revid 527552 (2011-05-18), Drops section, lines 44-134: all 64 claimed rows match in order and in section, including name, quantity and rarity. Sections: 100% drop (lines 44-45), Weapons (52-65), Armour (71-80), Runes (85-87), Potions (92-98), Gems/Ores/Bars (103-113), Other (118-134). Body talisman has an empty rarity (line 120), as claimed. The Fremennik-boots note (line 48) concerns how bones drop and does not change any row. Predates the 2011-05-23 build. Note: no drop script exists for this NPC (IMPL GAP per the scan), which the claim does not assert."
+detail = "wiki Dagannoth Rex revid 527552 (2011-05-18), before build date 2011-05-23. Every row matches its DropsLine with the same name, quantity, rarity and section, in page order: 100% drop (lines 44-45); Weapons (52-65); Armour (71-80); Runes (85-87); Potions (92-98); Gems, Ores, and Bars (103-113); Other (118-134). Numbers checked, all match: 1, 67, 45, 45, 2 (potion dose), 50, 150, 25, 100, 23-38, 100, 156-3000, 5, 5, 5, 40-150; 'Varies' for rare drop table; Body talisman has blank rarity (line 120). Note: the wiki's Fremennik sea boots note (line 48) and the wiki's own limits are not part of the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -23,110 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "a64a9f3bae"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 6: |LP = 200. Dated before build 2011-05-23. The cache value (130) conflicts with this and is covered by the conflict entries above."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a42f64ff22"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 9: |aggressive = No (Except in Edgeville Dungeon). Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "117c2da0b9"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 10: |poisonous = No. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "db4dcfbbc1"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 11: |immune to poison = No. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a2f0e188b6"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 12: |attack style = Melee/ Magic(Weaken)<br>(Magic in Learning the Ropes). The <br> is a line break; the wording matches. Dated before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f9dd6e275f"
-result = "ok"
-detail = "wiki revid 525119, 2011-05-21, line 13: |max hit = 30 (approx). Dated before build 2011-05-23. This checks only the wiki text, not the strength formula in [proc,npc_melee_maxhit]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "9a6fac8205"
-result = "ok"
-detail = "wiki Chaos druid revid 525119, 2011-05-21, line 14: '|weakness = Ranging in [[Learning the Ropes]]'. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "2ad2ea4610"
-result = "ok"
-detail = "wiki Chaos druid revid 525119, 2011-05-21, line 16: '|examine = A crazy, evil druid.' Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "81a8573317"
-result = "ok"
-detail = "wiki Chaos druid revid 525119, 2011-05-21, line 7: '|slaylvl = Not assigned' . Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "85007bf4f1"
-result = "ok"
-detail = "wiki Chaos druid revid 525119, 2011-05-21, line 8: '|members = Yes (Except in the former tutorial [[Learning the Ropes]])'. Link markup is the only difference from the claim. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ca54b65436"
-result = "ok"
-detail = "wiki Chaos druid revid 525119, 2011-05-21, line 15: '|always drops = [[Bones]]'. The 'Bones' drop is also in the 100% Drops table, line 53. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "c983b65d21"
-result = "ok"
-detail = "Wiki Chaos druid revid 525119 (2011-05-21, before build 2011-05-23) line 5: '|level = 13' in the Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "chaos_druid-void"
-claim_hash = "6e7f43cded"
-result = "ok"
-detail = "Void code, not a 2011 source, judged on code only. ~/src/void/data/entity/npc/humanoid/chaos_druid/chaos_druid.npcs.toml: line 1 [chaos_druid], line 3 'max_hit_melee = 20', line 13 'drop_table = \"chaos_druid\"' (both inside the [chaos_druid] block, before [chaos_druid_1] at line 17)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chaos_druid-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -158,10 +54,115 @@ detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23),
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c983b65d21"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 5: '|level = 13'. Numbers in claim: 13, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a64a9f3bae"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 6: '|LP = 200'. Numbers in claim: 200, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a42f64ff22"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 9: '|aggressive = No (Except in [[Edgeville Dungeon]])', which is the claim text with wiki link markup removed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "117c2da0b9"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "db4dcfbbc1"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 11: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f9dd6e275f"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 13: '|max hit = 30 (approx)'. Numbers in claim: 30, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9a6fac8205"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 14: '|weakness = Ranging in [[Learning the Ropes]]', which is the claim text with link markup removed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2ad2ea4610"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 16: '|examine = A crazy, evil druid.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "81a8573317"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 7: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "85007bf4f1"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 8: '|members = Yes (Except in the former tutorial [[Learning the Ropes]])'. Matches the claim. Revid date is before the 2011-05-23 build. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ca54b65436"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21), line 15: 'always drops = [[Bones]]'. Matches the claim. Revid date is before the 2011-05-23 build. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-chaos_druid"
 claim_hash = "0ec22d3061"
 result = "ok"
-detail = "wiki Chaos druid revid 525119 (2011-05-21, before build 2011-05-23), wiki-dump lines 50-176. All 40 DropsLine rows match in name, quantity, rarity and page order: 100% Drops Bones x1 Always (line 53); Herbs 11 Grimy rows (lines 58-68); Runes 6 rows (lines 140-145); Gems 5 rows (lines 150-154); Other 17 rows (lines 159-175). The With/Without Macaw Familiar kill-count tables (lines 72-136) are statistics, not DropsLine rows, and the claim does not list them."
+detail = "wiki Chaos druid revid 525119 (2011-05-21), Drops section lines 50-176, every row checked against the claim. 100% Drops: Bones x1 Always (line 53). Herbs (lines 58-68): guam, marrentill, tarromin, harralander 1-2 Common; avantoe, irit, kwuarm, ranarr, lantadyme, dwarf weed, cadantine 1-2 Uncommon. Runes (lines 140-145): Law x2 Common, Body x9 Common, Air 9-36 Common, Earth x9 Common, Mind x12 Common, Nature x3 Uncommon. Gems (lines 150-154): sapphire Uncommon, jade Rare, emerald Rare, ruby Very rare, diamond Very rare, each x1. Other (lines 159-175): Coins 2-35 Common, Bronze longsword x1 Common, Mithril bolts 2-12 Common, Vial of water x1 Common, Snape grass x1 Uncommon, Nature/Cosmic/Chaos talisman x1 Rare, Iron med helm x1 Rare, Unholy mould x1 Rare, Loop half and Tooth half of a key x1 Rare, Rare drop table Varies Rare, Rune javelin 1-5 Very rare, Rune spear x1, Dragon spear x1, Shield left half x1 (all Very rare). Every number in the claim (1, 2, 9, 12, 3, 36, 35, 12, 1-2, 1-5, 2-12, 2-35, Varies) is in the source. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid-void"
+claim_hash = "6e7f43cded"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/humanoid/chaos_druid/chaos_druid.npcs.toml: line 1 '[chaos_druid]', line 3 'max_hit_melee = 20' (claim 20, matches), line 13 'drop_table = \"chaos_druid\"' (matches). Void is later code, judged only on whether the code says the claim; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3de8a9ff27"
+result = "ok"
+detail = "wiki-chaos-druid, revid 525119, dated 2011-05-21 (before the 2011-05-23 build date). Line 12 reads '|attack style = Melee/ Magic(Weaken) (Magic in Learning the Ropes)', which matches the claim exactly. The claim contains no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5890899494"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 9 '|LP = 790'; prose line 26 also says 790 life points."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "3deffa461a"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 15 '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "1cb82f7a17"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 16 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f573971ff7"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 17 '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3c75f6950e"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 18 '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "95de862453"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 19 '|max hit = 85 (approx)'. Formula-derived max hit not compared, per the generator note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "e1685ec1cf"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 20 '|weakness = Magic, Silverlight, Darklight, holy water, slash attacks' (wikilinked form on the same line)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "562e98646e"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 24 '|attack speed = 6}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a0805ca335"
-result = "ok"
-detail = "wiki Lesser demon revid 540590, 2011-05-22: infobox line 22 '|examine = Lesser, but still pretty big.' and line 23 ''During Do No Evil:'' This demon is under Eruni's influence.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "bb25df4d2a"
-result = "ok"
-detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 10: '|slaylvl = 1'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "3e7f2e32c3"
-result = "ok"
-detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 14: '|members = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f205d42d72"
-result = "ok"
-detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 21: '|always drops = Accursed ashes, Green Key (Melzar's Maze only)'. Also the 100% drops table, line 76: Accursed ashes, quantity 1, Always. Revid is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "a9c255661b"
-result = "ok"
-detail = "Wiki Lesser demon revid 540590 (2011-05-22, before build 2011-05-23), line 8: '|level = 82'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lesser_demon-void"
-claim_hash = "f4f8d1e651"
-result = "ok"
-detail = "Void ~/src/void/data/entity/npc/monster/demon/demons.npcs.toml: [lesser_demon] at line 47 (id = 82) has drop_table = 'lesser_demon' at line 54. Code only, not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "lesser_demon-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -200,11 +87,124 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a9c255661b"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 8 '|level = 82'. Numbers in claim: 82, found at line 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5890899494"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 9 '|LP = 790'; also line 26 '790 life points'. Numbers in claim: 790, found at lines 9 and 26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3deffa461a"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 15 '|aggressive = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1cb82f7a17"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 16 '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f573971ff7"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 17 '|immune to poison = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3c75f6950e"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 18 '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "95de862453"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 19 '|max hit = 85 (approx)'. Numbers in claim: 85, found at line 19. Line 26 gives a different figure ('maximum hit of 87 damage') but the claim is the infobox value, which is 85, so it matches line 19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e1685ec1cf"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 20 '|weakness = [[Magic]], [[Silverlight]], [[Darklight]], [[holy water]], [[Attack types|slash]] attacks', which after link stripping reads Magic, Silverlight, Darklight, holy water, slash attacks. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "562e98646e"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 24 '|attack speed = 6}}' in the full text (the lines shown in the source do not contain it; checked in the full text). Numbers in claim: 6, found at line 24."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a0805ca335"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22): line 22 '|examine = Lesser, but still pretty big.' and line 23 'During Do No Evil: This demon is under Eruni's influence.' (wiki markup [[Do No Evil]] and ''...'' stripped). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "bb25df4d2a"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 10: |slaylvl = 1. Numbers in claim: 1 (found in source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3e7f2e32c3"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 14: |members = No. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f205d42d72"
+result = "ok"
+detail = "wiki Lesser demon revid 540590 (2011-05-22), Infobox line 21: |always drops = Accursed ashes, Green Key (Melzar's Maze only). Exact match. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-lesser_demon"
 claim_hash = "173d8e3de6"
 result = "ok"
-detail = "Source wiki-lesser-demon, revid 540590, 2011-05-22 (before the 2011-05-23 build), full text wiki-540590.txt. Every row matches the Drops section in page order: Accursed ashes x1 Always under '100% drops' (line 76); Steel hatchet, Steel scimitar, Steel full helm x1 Common; Black 2h sword x1 Uncommon; Black kiteshield x1 Very rare; Mithril sq shield and Mithril chainbody x1 Uncommon; Rune med helm x1 Rare; Rune spear x1 Rare (m); Rune javelin x5 Very rare (m); Dragon spear x1 Very rare (m); Shield left half x1 Very rare (m) (lines 84-95). Runes: Fire rune x30, 37, 45, 60 (most common) Common; Chaos rune x7, 12, 13, 24 Common; Death rune x3-6-200 Uncommon (lines 100-102). Gems: Uncut sapphire and Uncut emerald x1 Uncommon; Uncut ruby x1 Rare; Uncut diamond x1 Very rare (lines 107-110). Herbs (members only): 10 Grimy herbs x1 Rare, guam through lantadyme (lines 115-125). Other: Coins 10-500 Common; Gold ore 1-3 (2 or 3 noted) Uncommon; Jug of wine x1 Common; Loop half of a key and Tooth half of a key x1 Rare (m); Mind, Nature, Chaos and Cosmic talismans x1 Very Rare (m); Champion scroll (lesser demon) x1 Very rare (m); Court Summons x1 Rare (m); Starved Ancient Effigy x1 Very rare (m); Rare drop table Varies Rare (lines 130-142). Numbers checked against the source: 1, 5, 30, 37, 45, 60, 7, 12, 13, 24, 3, 6, 200, 10, 500, 1, 3, 2 and 3 (noted), 10 herb rows at x1, and 'Varies'. All appear with the same values. The wiki's Charms template is not expanded, as the claim says."
+detail = "wiki Lesser demon revid 540590 (2011-05-22), Drops section (full text lines 75-143): every listed row matches in name, quantity, rarity, subsection and page order (100% drops line 76; Weapons and armour lines 84-94; Runes 100-102; Gems 107-110; Herbs 115-125; Other 130-142). Numbers in claim: quantities 1, 5, 30/37/45/60, 7/12/13/24, 3-6-200, 10-500, 1-3 (2 or 3 noted), all found in source. Charms rows omitted as the claim states."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lesser_demon-void"
+claim_hash = "f4f8d1e651"
+result = "ok"
+detail = "Void (not a 2011 source; judged only on whether the code says the claim) data/entity/npc/monster/demon/demons.npcs.toml: [lesser_demon] block at line 47, combat_def = 'lesser_demon' at line 53, drop_table = 'lesser_demon' at line 54. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -212,7 +212,7 @@ by = "haiku-5.5"
 fact = "drops-dragonslayer_demon"
 claim_hash = "173d8e3de6"
 result = "ok"
-detail = "Source wiki-lesser-demon, revid 540590, 2011-05-22 (before the 2011-05-23 build), full text wiki-540590.txt. Every row matches the Drops section in page order: Accursed ashes x1 Always under '100% drops' (line 76); Steel hatchet, Steel scimitar, Steel full helm x1 Common; Black 2h sword x1 Uncommon; Black kiteshield x1 Very rare; Mithril sq shield and Mithril chainbody x1 Uncommon; Rune med helm x1 Rare; Rune spear x1 Rare (m); Rune javelin x5 Very rare (m); Dragon spear x1 Very rare (m); Shield left half x1 Very rare (m) (lines 84-95). Runes: Fire rune x30, 37, 45, 60 (most common) Common; Chaos rune x7, 12, 13, 24 Common; Death rune x3-6-200 Uncommon (lines 100-102). Gems: Uncut sapphire and Uncut emerald x1 Uncommon; Uncut ruby x1 Rare; Uncut diamond x1 Very rare (lines 107-110). Herbs (members only): 10 Grimy herbs x1 Rare, guam through lantadyme (lines 115-125). Other: Coins 10-500 Common; Gold ore 1-3 (2 or 3 noted) Uncommon; Jug of wine x1 Common; Loop half of a key and Tooth half of a key x1 Rare (m); Mind, Nature, Chaos and Cosmic talismans x1 Very Rare (m); Champion scroll (lesser demon) x1 Very rare (m); Court Summons x1 Rare (m); Starved Ancient Effigy x1 Very rare (m); Rare drop table Varies Rare (lines 130-142). Numbers checked against the source: 1, 5, 30, 37, 45, 60, 7, 12, 13, 24, 3, 6, 200, 10, 500, 1, 3, 2 and 3 (noted), 10 herb rows at x1, and 'Varies'. All appear with the same values. The wiki's Charms template is not expanded, as the claim says."
+detail = "wiki Lesser demon revid 540590 (2011-05-22), Drops section (full text lines 75-143): every listed row matches in name, quantity, rarity, subsection and page order (100% drops line 76; Weapons and armour lines 84-94; Runes 100-102; Gems 107-110; Herbs 115-125; Other 130-142). Numbers in claim: quantities 1, 5, 30/37/45/60, 7/12/13/24, 3-6-200, 10-500, 1-3 (2 or 3 noted), all found in source. Charms rows omitted as the claim states."
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "lesser-demon:drops-lesser_demon"

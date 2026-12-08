@@ -1,117 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "c5be76350c"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 7: |LP = 670"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a18276faa5"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "f8576a8179"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "6ed1794359"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 15: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "04debb5169"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 16: |attack style = [[Melee]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "0d01b57480"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 17: |max hit = 65. Not compared to the strength-based formula in proc npc_melee_maxhit, per the generator note"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "23dc90cc2e"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 18: |weakness = [[Crush]]"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "d24d70bead"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 21: |attack speed = 6"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "3df4e9528c"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), infobox line 20: |examine = A fighter from the supernatural world. He's a shadow of his former self. (the wikitext has a <br> after 'supernatural', which renders as a line break and is not a text change)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "76fec525aa"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), Infobox line 8: '|slaylvl = Level 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "21e016e5e7"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), Infobox line 12: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "3e29f93c0a"
-result = "ok"
-detail = "wiki Shadow warrior revid 553075 (2011-05-22), Infobox line 19: '|always drops = N/A'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b2e58d184b"
-result = "ok"
-detail = "wiki Shadow warrior, revid 553075, 2011-05-22 (before build 2011-05-23): Infobox Monster line 6 '|level = 48'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "shadow_warrior-void"
-claim_hash = "bc69e24581"
-result = "ok"
-detail = "void data/area/kandarin/legends_guild/dungeon/legends_guild_dungeon.npcs.toml: [shadow_warrior] (line 1), line 15 'drop_table = \"shadow_warrior\"'. Code-only source; checked for content, not date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "shadow_warrior-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -120,10 +7,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b2e58d184b"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 6 '|level = 48'. Number 48 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c5be76350c"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 7 '|LP = 670'. Number 670 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a18276faa5"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 13 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f8576a8179"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 14 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6ed1794359"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 15 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "04debb5169"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 16 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0d01b57480"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 17 '|max hit = 65'. Number 65 matches. Our computed max hit (npc_melee_maxhit) was not compared, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "23dc90cc2e"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 18 '|weakness = [[Crush]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "d24d70bead"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 21 '|attack speed = 6'. Number 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3df4e9528c"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075, 2011-05-22: line 20 '|examine = A fighter from the supernatural<br> world. He's a shadow of his former self.' The <br> is a line break, so the text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "76fec525aa"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075 (2011-05-22), wikitext line 8: '|slaylvl     = Level 1'. Numbers: 1 (found at line 8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "21e016e5e7"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075 (2011-05-22), wikitext line 12: '|members     = Yes'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3e29f93c0a"
+result = "ok"
+detail = "wiki Shadow warrior revid 553075 (2011-05-22), wikitext line 19: '|always drops     = N/A'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-shadow_warrior"
 claim_hash = "fbdaa45042"
 result = "ok"
-detail = "Full text of wiki revid 553075 (2011-05-22, before build 2011-05-23) matches every row and heading in the Drops section. Headings: Weapons and armour (line 37), Runes (51), Herbs (60), Other (75). Weapons and armour: Black knife 1 Common (39), Mithril mace 1 Common (40), Black dagger (p) 1 Common (41), Black longsword 1 Common (42), Adamant spear 1 Uncommon (43), Black full helm 1 Uncommon (44), Black robe 1 Uncommon (45), Rune spear 1 Rare (46), Rune javelin 5 Rare (47), Dragon spear 1 Rare (48). Runes: Cosmic rune 3 Common (53), Death rune 2 Common (54), Air rune 45 Uncommon (55), Blood rune 2 Uncommon (56), Soul rune 20 Very rare (57). Herbs: Grimy guam, marrentill, tarromin, harralander Common 1 (62-65); Grimy ranarr, irit, avantoe, kwuarm Uncommon 1 (66-69); Grimy cadantine, lantadyme, dwarf weed Rare 1 (70-72). Other: Coins 6, 8, 281-439 Common (77); Mithril bar 1 Common (78); Uncut sapphire 1 Uncommon (79); Uncut emerald 1 Uncommon (80); Loop half of a key 1 Uncommon (81); Weapon poison 1 Uncommon (82); Uncut ruby 1 Rare (83); Uncut diamond 1 Rare (84); Chaos talisman 1 Rare (85); Starved ancient effigy 1 Rare (86); Tooth half of a key 1 Very rare (88); Shield left half 1 Very rare (89); Rare drop table Varies Rare (90). Charms are the unexpanded template {{Charm:Shadow_warrior}} (35), not listed, as the claim says. Numbers checked: 1, 2, 3, 5, 6, 8, 20, 45, 281, 439 all appear in the source at the lines above; no differences found."
+detail = "wiki Shadow warrior revid 553075 (2011-05-22), Drops section lines 37-91, all 49 rows match name, quantity and rarity in claim order. Weapons (lines 39-48): Black knife, Mithril mace, Black dagger (p), Black longsword Common; Adamant spear, Black full helm, Black robe Uncommon; Rune spear, Rune javelin x5, Dragon spear Rare. Runes (53-57): Cosmic rune x3, Death rune x2 Common; Air rune x45, Blood rune x2 Uncommon; Soul rune x20 Very rare. Herbs (62-72): Grimy guam, marrentill, tarromin, harralander Common; ranarr, irit, avantoe, kwuarm Uncommon; cadantine, lantadyme, dwarf weed Rare. Other (77-90): Coins x6, 8, 281-439 Common; Mithril bar Common; Uncut sapphire, Uncut emerald, Loop half of a key, Weapon poison Uncommon; Uncut ruby, Uncut diamond, Chaos talisman, Starved ancient effigy, Rare drop table xVaries Rare; Tooth half of a key, Shield left half Very rare. Numbers checked: 1, 2, 3, 5, 6, 8, 20, 45, 281-439, 'Varies', all found in those lines. Charms template not expanded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shadow_warrior-void"
+claim_hash = "bc69e24581"
+result = "ok"
+detail = "void data/area/kandarin/legends_guild/dungeon/legends_guild_dungeon.npcs.toml: line 1 '[shadow_warrior]', line 15 'drop_table = \"shadow_warrior\"' inside that section. Void is later code, judged only on whether it says the claim. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

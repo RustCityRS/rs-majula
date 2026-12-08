@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2941f843a8"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 7 '|LP = 710' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "33daee8d55"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 16 '|aggressive = Yes' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "eebf899468"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 11 '|poisonous = Yes ([[Disease]])', i.e. Yes (Disease)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "90b0b5b752"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 12 '|immune to poison = No' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "3b23962dc8"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 13 '|attack style = Melee' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "5266a087b2"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 14 '|max hit = 50 (approx)' in Infobox Monster. Only the wiki value is checked here; the derivation of our max hit from the strength stat and strengthbonus param was not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "62030542ab"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 15 '|weakness = [[Brutal arrow]]s, [[Crumble Undead]], [[Salve amulet]] ([[Salve amulet (e)|e]])', i.e. Brutal arrows, Crumble Undead, Salve amulet (e). Line 30 says Brutal arrows and Crumble Undead are effective."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "52943add37"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): Infobox Monster examine (lines 19-21) reads '*An undead skeletal ogre.', '*It's falling apart!', '*Looks like he's de-composing.'. Line 72 says the 'falling apart' text is the original examine text, which some Skogres still keep; the infobox still lists it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "a44497bad0"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18): line 10 '|slaylvl = 1' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "fcbd3b489a"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18), line 9: |members = Yes. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "a4694b6f18"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18), line 17: |always drops = [[Zogre bones]], [[Ogre coffin key]]. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "011b708b23"
-result = "ok"
-detail = "wiki Skogre revid 553779 (2011-05-18), line 27 under ==Locations==: * [[Jiggig]], south of [[Castle Wars]]. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1bd91b4fa1"
-result = "ok"
-detail = "Wiki Skogre revid 553779 (2011-05-18, before build date 2011-05-23) line 6: '|level = 44' in Infobox Monster. Not source-late. Status remains single; the second-source requirement is not met by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zogre_skele_dance-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -124,5 +19,109 @@ fact = "zogre_skele-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc line 61906 ([zogre_skele]): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1bd91b4fa1"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 6 '|level = 44'. Numbers in claim: 44 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2941f843a8"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 7 '|LP = 710'. Numbers in claim: 710 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "33daee8d55"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 16 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "eebf899468"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 11 '|poisonous = Yes ([[Disease]])'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "90b0b5b752"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3b23962dc8"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 13 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5266a087b2"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 14 '|max hit = 50 (approx)'. Numbers in claim: 50 (matches). Formula output not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "62030542ab"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 15 '|weakness = [[Brutal arrow]]s, [[Crumble Undead]], [[Salve amulet]] ([[Salve amulet (e)|e]])', which renders as Brutal arrows, Crumble Undead, Salve amulet (e). Prose line 30 agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "52943add37"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox lines 19-21 '|examine = *An undead skeletal ogre.' / '*It's falling apart!' / '*Looks like he's de-composing.'. All three claimed lines are present. Trivia line 72 is a separate historical note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a44497bad0"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18): infobox line 10 '|slaylvl = 1'. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "fcbd3b489a"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18, before build date 2011-05-23): line 9 '|members = Yes' in Infobox Monster (line 1-2 confirm the page is the Skogre infobox). Claim has no numbers other than none; matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a4694b6f18"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18, before build date 2011-05-23): line 17 '|always drops = Zogre bones, Ogre coffin key'. Claim has no numbers; matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "011b708b23"
+result = "ok"
+detail = "wiki Skogre revid 553779 (2011-05-18, before build date 2011-05-23): line 27 '* Jiggig, south of Castle Wars'; line 24 also says 'live south of Castle Wars'. Claim has no numbers; matches exactly."
 checked = "2026-12-07"
 by = "haiku-5.5"

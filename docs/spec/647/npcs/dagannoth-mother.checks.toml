@@ -47,103 +47,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "3e6531a8fd"
-result = "ok"
-detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 8: LP = 1000. The cache gives hitpoints=1200 for all six horror_dagganoth blocks, which is the conflict recorded in the six LP-conflict checks."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "63a64124b3"
-result = "ok"
-detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 12: aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "4f8491c97f"
-result = "ok"
-detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 13: poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "368e2b96d8"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 14: '|immune to poison = No'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ca4fd41406"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 15: '|attack style = Melee, Ranged'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a95a1e23db"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 16: '|max hit = 160 (approx) (Melee), 120×2 (Ranged)'. Also line 24 says she can hit up to 160 with Melee and double 120s with Ranged. Before build date 2011-05-23. Only the wiki string was compared, not the formula in [proc,npc_melee_maxhit]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "2149300b0a"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 17: '|weakness = Depends on her colour'. The Colours table (lines 31-53) lists the per-colour weaknesses. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "17e5f4d04e"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 19: '|examine = A horror from the ocean depths.' Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "73140c56cb"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 9: '|slaylvl = 1'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8b2eac0e31"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 11: '|members = Yes'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d82245a137"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 18: '|always drops = Bones, rusty casket'. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "79a4b8be94"
-result = "ok"
-detail = "wiki Dagannoth mother revid 527567 (2011-05-18, before build 2011-05-23) Infobox Monster line 7: '|level = 100'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "horror_dagganoth_air-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -252,5 +155,101 @@ fact = "evq_mother_green-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:208812-208818 [evq_mother_green]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "79a4b8be94"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 7: |level = 100. Number 100 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3e6531a8fd"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 8: |LP = 1000. Number 1000 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "63a64124b3"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 12: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4f8491c97f"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "368e2b96d8"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ca4fd41406"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 15: |attack style = Melee, Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a95a1e23db"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 16: |max hit = 160 (approx) (Melee), 120×2 (Ranged). Numbers 160, 120, 2 all match. Our computed max hit in [proc,npc_melee_maxhit] was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2149300b0a"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 17: |weakness = Depends on her colour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "17e5f4d04e"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 19: |examine = A horror from the ocean depths."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "73140c56cb"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, 2011-05-18 (before build 2011-05-23); line 9: |slaylvl = 1. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8b2eac0e31"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, dated 2011-05-18 (before build date 2011-05-23). Line 11: '|members = Yes' in {{Infobox Monster}}. Claim has no numeric values beyond the build-era label."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d82245a137"
+result = "ok"
+detail = "wiki Dagannoth mother, revid 527567, dated 2011-05-18 (before build date 2011-05-23). Line 18: '|always drops = Bones, rusty casket' in {{Infobox Monster}}. Claim has no numeric values."
 checked = "2026-12-07"
 by = "haiku-5.5"

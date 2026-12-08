@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "2530bfc0bc"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 7: |LP = 550."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1e5e7f0953"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 11: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "bb39255f54"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 12: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ca4d13adb5"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 13: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8ee2be4550"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 14: |attack style = [[Melee]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "74681b0c0a"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 16: |max hit = 60 (approx). Generator note on the npc_melee_maxhit formula is not checked here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "b9a30ccb82"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 17: |weakness = [[Slash]]."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "fa33a20a19"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 15: |attack speed = 6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "814a9536bd"
-result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 19: |examine = Eurgh! A big bug."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c3e81341cf"
-result = "ok"
-detail = "wiki Cockroach worker, revid 526013 (2011-05-22, before build 2011-05-23): Infobox Monster line 8 '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "700a4a6c92"
-result = "ok"
-detail = "wiki Cockroach worker, revid 526013 (2011-05-22, before build 2011-05-23): Infobox Monster line 10 '|members = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "52b406fcd5"
-result = "ok"
-detail = "wiki Cockroach worker, revid 526013 (2011-05-22, before build 2011-05-23): Infobox Monster line 18 '|always drops = None'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "ca6961f3eb"
-result = "ok"
-detail = "Wiki Cockroach worker revid 526013 (2011-05-22, before build 2011-05-23), line 6: '|level = 56'. Single source, so the spec's 'needs' (a second dated 2011 source) is still open."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "sops_cockroach_medium-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -111,10 +7,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ca6961f3eb"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 6: '|level = 56'. Numbers: 56 = 56."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2530bfc0bc"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 7: '|LP = 550'. Numbers: 550 = 550."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1e5e7f0953"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 11: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bb39255f54"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ca4d13adb5"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8ee2be4550"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 14: '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "74681b0c0a"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 16: '|max hit = 60 (approx)'. Numbers: 60 = 60. The formula output is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b9a30ccb82"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 17: '|weakness = [[Slash]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fa33a20a19"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 15: '|attack speed = 6'. Numbers: 6 = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "814a9536bd"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 19: '|examine = Eurgh! A big bug.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c3e81341cf"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 8: |slaylvl = No. Claim value 'No' matches. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "700a4a6c92"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 10: |members = No. Claim value 'No' matches. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "52b406fcd5"
+result = "ok"
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), line 18: |always drops = None. Claim value 'None' matches. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "ce86f5d1f5"
 result = "ok"
-detail = "wiki Cockroach worker revid 526013 (2011-05-22; before build date 2011-05-23). Full text lines 38-92 match all 37 claimed rows in page order and section: Weapons and armour (lines 38-43: Black full helm 1 Common, Mithril sq shield 1 Uncommon, Battlestaff 1(m) Uncommon, Mithril platebody 1 Rare, Rune javelin 5(m) Rare, Dragon med helm 1 Very rare); Herbs (members only) (lines 48-58: Grimy irit, guam, marrentill, tarromin, harralander Common; ranarr, cadantine, avantoe, kwuarm, lantadyme, dwarf weed Rare); Gems and ores (lines 63-68: Mithril ore 2-3 (noted) Common, Coal 1-2 (noted) Common, Uncut sapphire 1 Uncommon, Uncut emerald/ruby/diamond 1 Rare); Runes (lines 77-80: Cosmic 1-2, Nature 1-20, Chaos 1-18, Earth 2-22, all Common); Other drops (lines 85-92: Coins 5-318 Common, Nature talisman 1(m) Rare, Clue scroll (easy) 1(m) Rare, Starved ancient effigy 1(m) Rare, Tooth half of a key 1(m) Very rare, Loop half of a key 1(m) Very rare, Limpwurt root 1 Very rare, Dragon med helm 1 Very rare). Numbers checked: 1, 5, 2, 3, 1, 2, 20, 18, 22, 5, 318 and the (m)/(noted) markers all found in the source with the same values. Charms template not expanded, as the claim says."
+detail = "wiki Cockroach worker revid 526013 (2011-05-22), full text lines 37-93. All 35 rows match in name, quantity, rarity and section: Weapons and armour (lines 38-43: Black full helm 1 Common, Mithril sq shield 1 Uncommon, Battlestaff 1(m) Uncommon, Mithril platebody 1 Rare, Rune javelin 5(m) Rare, Dragon med helm 1 Very rare); Herbs (lines 48-58: irit, guam, marrentill, tarromin, harralander Common; ranarr, cadantine, avantoe, kwuarm, lantadyme, dwarf weed Rare; all quantity 1); Gems and ores (lines 63-68: Mithril ore 2-3 (noted) Common, Coal 1-2 (noted) Common, Uncut sapphire 1 Uncommon, Uncut emerald/ruby/diamond 1 Rare); Runes (lines 77-80: Cosmic 1-2 Common, Nature 1-20 Common, Chaos 1-18 Common, Earth 2-22 Common); Other drops (lines 85-92: Coins 5-318 Common, Nature talisman 1(m) Rare, Clue scroll (easy) 1(m) Rare, Starved ancient effigy 1(m) Rare, Tooth half of a key 1(m) Very rare, Loop half of a key 1(m) Very rare, Limpwurt root 1 Very rare, Dragon med helm 1 Very rare). Numbers checked: 1, 5, 2-3, 1-2, 2-22, 1-20, 1-18, 1-2, 5-318, 1 all match. Charms section not expanded, so not in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

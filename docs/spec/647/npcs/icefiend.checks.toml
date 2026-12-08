@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "4591801c4b"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 7: |LP = 150."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "a7654aa6a2"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 12: |aggressive = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "7bdfa13aa1"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 13: |poisonous = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "837719d668"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 14: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "92e0080ecf"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 17: |attack style = Magic, Melee, Ranged."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "eaf01a8dbc"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 15: |max hit = 20 (approx) (level 13), 30 (level 17). Matches the claim. Our computed max hit (npc_melee_maxhit) was not compared, per the source note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "714e8d2132"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 16: |weakness = Fire spells, Crush."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "967ddf46d5"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 19: |examine = A small ice demon."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "47398ae005"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 8: |slaylvl = 1."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9b8c1b3bd5"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18, before build 2011-05-23), line 11: |members = No (F2P in Dungeoneering)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "d9701a65b7"
-result = "ok"
-detail = "wiki Icefiend revid 537697 (2011-05-18), line 18: |always drops = [[Impious ashes]]; line 29 Always drop table entry; line 110 trivia says a hidden patch on March 8th 2011 made icefiends correctly drop impious ashes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3aed3ef56b"
-result = "ok"
-detail = "Wiki Icefiend revid 537697 (2011-05-18), line 4: '|level = 13 (Ice Mountain), 13,17,18 (God Wars Dungeon), 132 (Ghorrock)'. Matches the claim exactly and is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "icefiend-void"
-claim_hash = "aa3c2353b7"
-result = "ok"
-detail = "Void data/entity/npc/monster/fiend/icefiend/icefiend.npcs.toml: drop_table = 'icefiend' at line 10 ([icefiend]), line 26 ([icefiend_ghorrock]) and line 46 ([icefiend_god_wars]). The code says the claim. Void is later code, so no date check applies."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "icefiend-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -224,10 +119,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3aed3ef56b"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), full text line 4: '|level = 13 ([[Ice Mountain]]), 13,17,18 ([[God Wars Dungeon]]), 132 ([[Ghorrock]])'. Numbers 13, 13, 17, 18, 132 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4591801c4b"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 7: '|LP = 150'. Number 150 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a7654aa6a2"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 12: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7bdfa13aa1"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "837719d668"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 14 of the full text: '|immune to poison = No'. This line was not among the matched lines shown; it was found by opening the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "92e0080ecf"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 17: '|attack style = Magic, Melee, Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "eaf01a8dbc"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 15: '|max hit = 20 (approx) (level 13), 30 (level 17)'. Numbers 20, 13, 30, 17 all match. Per the generator note, the computed max hit from proc npc_melee_maxhit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "714e8d2132"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 16: '|weakness = Fire spells, Crush'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "967ddf46d5"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 19: '|examine = A small ice demon.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "47398ae005"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), line 8: '|slaylvl = 1'. Number 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9b8c1b3bd5"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), wikitext line 11: '|members = No (F2P in Dungeoneering)'. Matches the claim exactly. Numbers in claim: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d9701a65b7"
+result = "ok"
+detail = "wiki Icefiend revid 537697 (2011-05-18), wikitext line 18: '|always drops = [[Impious ashes]]'. Line 29 (100% drop section): '{{DropsLine|Name=Impious ashes|Quantity=1|Rarity=Always}}'. Trivia line 110 mentions a March 8th 2011 hidden patch fix, which is before the build date. Numbers in claim: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "5c2305fa09"
 result = "ok"
-detail = "Source wiki-icefiend, revid 537697, dated 2011-05-18 (before the 2011-05-23 build). All 49 rows match the wikitext lines shown: Impious ashes (L29, Always, under 100% drop); Weapons rows L34-L43 (Bronze sword, Bronze/Iron hatchet, Bronze/Iron pickaxe Common; Steel hatchet, Steel pickaxe, Staff of water, Staff of air Rare; Rune javelin x5 Rare); Runes and Ammunition rows L48-L55 (Bronze arrow 2-9 Common, Iron arrow 1-5 Common, Steel arrow 1 Common, Bronze bolts 1-10 Common, Air rune 1-10 Common, Water rune 1-11 Common, Chaos rune 1-6 Rare, Death rune 1-2 Rare); Armour L63-L66 (Bronze med helm, Bronze full helm, Iron chainbody Common; Steel med helm Uncommon); Gems, Ores and Bars L71-L76 (four Uncut gems and Silver ore, Silver bar, all Common); Food and Potions L81-L87 (Jug of wine Uncommon; Dwarven stout, Cake, Beer, Saradomin brew (1), Zamorak brew (1) Rare; Choc-ice Very rare); Other L93-L105 (Coins 1-40 Common; Holy symbol and Water talisman Uncommon; Unblessed symbol with empty Rarity at L96; Monk's robe top and bottom, Clue scroll (easy), Loop half of a key Rare; Tooth half of a key, Goblin mail, Nature talisman, Starved ancient effigy, Shield left half Very rare). The level-132 note on Saradomin brew and Zamorak brew is at L85-L86 and matches. Numbers checked: quantities 1, 5, 2-9, 1-5, 1-10, 1-11, 1-6, 1-2, 1-40 and level 132 all match. The Charms template is not expanded and is excluded from the claim."
+detail = "wiki Icefiend revid 537697 (2011-05-18), wikitext lines 26-106, every row checked against its DropsLine. Under 100% drop (line 29): Impious ashes 1 Always. Weapons (lines 34-43): Bronze sword 1 Common, Bronze hatchet 1 Common, Iron hatchet 1 Common, Bronze pickaxe 1 Common, Iron pickaxe 1 Common, Steel hatchet 1 Rare, Steel pickaxe 1 Rare, Staff of water 1 Rare, Staff of air 1 Rare, Rune javelin 5 Rare. Runes and Ammunition (lines 48-55): Bronze arrow 2-9 Common, Iron arrow 1-5 Common, Steel arrow 1 Common, Bronze bolts 1-10 Common, Air rune 1-10 Common, Water rune 1-11 Common, Chaos rune 1-6 Rare, Death rune 1-2 Rare. Armour (lines 63-66): Bronze med helm 1 Common, Bronze full helm 1 Common, Iron chainbody 1 Common, Steel med helm 1 Uncommon. Gems, Ores and Bars (lines 71-76): Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Silver ore, Silver bar, each 1 Common. Food and Potions (lines 81-87): Jug of wine 1 Uncommon, Dwarven stout 1 Rare, Cake 1 Rare, Beer 1 Rare, Saradomin brew (1) 1 Rare with ref note 'Both Zamorak Brew and Saradomin Brew are dropped only by level 132 icefiends', Zamorak brew (1) 1 Rare with ref note 'See above reference', Choc-ice 1 Very rare. Other (lines 93-105): Coins 1-40 Common, Holy symbol 1 Uncommon, Water talisman 1 Uncommon, Unblessed symbol 1 (blank rarity), Monk's robe (bottom) 1 Rare, Monk's robe (top) 1 Rare, Clue scroll (easy) 1 Rare, Loop half of a key 1 Rare, Tooth half of a key 1 Very rare, Goblin mail 1 Very rare, Nature talisman 1 Very rare, Starved ancient effigy 1 Very rare, Shield left half 1 Very rare. Every row, rarity and quantity in the claim matches the source. Numbers checked: quantities 1, 5, 2-9, 1-5, 1-10, 1-11, 1-6, 1-2, 1-40 all match. Charms rows are a template, not listed, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "icefiend-void"
+claim_hash = "aa3c2353b7"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/fiend/icefiend/icefiend.npcs.toml: line 10 'drop_table = \"icefiend\"' in [icefiend], line 26 'drop_table = \"icefiend\"' in [icefiend_ghorrock], line 46 'drop_table = \"icefiend\"' in [icefiend_god_wars]. The code says drop_table is icefiend for the icefiend entries. Numbers in claim: none. Void source, so no date check."
 checked = "2026-12-07"
 by = "haiku-5.5"

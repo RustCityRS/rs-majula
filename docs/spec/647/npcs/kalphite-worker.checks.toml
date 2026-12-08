@@ -1,116 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "810c3ece0b"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 7 '|LP = 400'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "1b2919ce95"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 16 '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "fb4972b00e"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 17 '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "f11ca6a7bc"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 18 '|immune to poison = No' (not in the shown lines; found by opening the full text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7ac71a53f6"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 19 '|attack style = Melee' (not in the shown lines; found by opening the full text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "a4eb9fe1bf"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 21 '|max hit = 34 (approx)'. Only the wiki value is checked here; the [proc,npc_melee_maxhit] formula output is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "c46cf7404f"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 22 '|weakness = [[Keris]] dagger, Crush attacks'. The [[ ]] is wikilink markup for 'Keris', so the text reads 'Keris dagger, Crush attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0ad9ab1c6f"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 20 '|attack speed = 6' (not in the shown lines; found by opening the full text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "7439a5d457"
-result = "ok"
-detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 24 '|examine = I don't think insect repellent will work...'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "5db2691bdd"
-result = "ok"
-detail = "wiki Kalphite Worker, revid 539116, 2011-05-18 (before build 2011-05-23): full text line 8 '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "11a199741d"
-result = "ok"
-detail = "wiki Kalphite Worker, revid 539116, 2011-05-18: full text line 15 '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "73556344d2"
-result = "ok"
-detail = "wiki Kalphite Worker, revid 539116, 2011-05-18: full text line 23 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "aa0b969675"
-result = "ok"
-detail = "Wiki Kalphite Worker revid 539116 (2011-05-18), infobox line 6: '|level = 28'. Source date is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kalphite_worker-void"
-claim_hash = "3194baec6a"
-result = "ok"
-detail = "Void 289/later code, data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml: [kalphite_worker] block (lines 26-38), line 36: drop_table = \"kalphite_worker\". Judged on the claim text only; not a 2011 source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kalphite_worker-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -127,10 +15,123 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "aa0b969675"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18 (before build 2011-05-23). Line 6: |level = 28. Numbers: 28 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "810c3ece0b"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 7: |LP = 400. Numbers: 400 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1b2919ce95"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 16: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "fb4972b00e"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 17: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f11ca6a7bc"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 18: |immune to poison = No. (The shown line 38 does not settle this; the full text does.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7ac71a53f6"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 19: |attack style = Melee. (The shown line 38 does not settle this; the full text does.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a4eb9fe1bf"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 21: |max hit = 34 (approx). Numbers: 34 (matches). Max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c46cf7404f"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 22: |weakness = [[Keris]] dagger, Crush attacks (the link markup is the only difference from the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0ad9ab1c6f"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 20: |attack speed = 6. Numbers: 6 (matches). (The shown line 38 does not settle this; the full text does.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7439a5d457"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116, 2011-05-18. Line 24: |examine = I don't think insect repellent will work..."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5db2691bdd"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116 (2011-05-18), line 8: '|slaylvl = 1'. Numbers in claim: 1 (found, line 8). Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "11a199741d"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116 (2011-05-18), line 15: '|members = Yes'. Numbers in claim: none. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "73556344d2"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116 (2011-05-18), line 23 of the full text (not in the shown lines): '|always drops = Nothing'. Numbers in claim: none. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-kalphite_worker"
 claim_hash = "41376fcc2d"
 result = "ok"
-detail = "Wiki Kalphite Worker revid 539116 (2011-05-18, before build 2011-05-23), full wikitext. Every row matches the claim's name, quantity and rarity, in page order: Runes and talismans (lines 53-62): Water rune 2-4 Uncommon; Fire rune 2 Uncommon; Body rune 6 Uncommon; Cosmic rune 2 Uncommon; Chaos rune 3 Uncommon; Nature rune 4 Uncommon; Law rune 2-3 Uncommon; Blood rune 1 Very rare; Nature talisman 1 Rare. Weapons and armour (lines 66-78): Hardleather body 1 Uncommon; Iron sword 1 Uncommon; Iron javelin 5 Uncommon; Steel dagger 1 Uncommon; Steel sword 1 Rare; Steel longsword 1 Rare; Mithril sq shield 1 Uncommon; Rune dagger 1 Rare; Rune spear 1 Rare; Rune javelin 5 Rare; Shield left half 1 Very rare; Dragon spear 1 Very rare. Herbs (lines 85-96): Grimy guam, marrentill, tarromin 1 Common; Grimy harralander, ranarr, irit 1 Uncommon; Grimy avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare. Other (lines 100-110): Coins 1-1000 Common; Waterskin (4) 1 Common; Uncut sapphire 1 Uncommon; Uncut emerald, ruby, diamond 1 Rare; Loop half of a key 1 Rare; Tooth half of a key 1 Rare; Starved ancient effigy 1 Rare; Rare drop table Varies Rare. Row counts per section match (9, 12, 11, 10). Numbers checked: 2, 3, 4, 5, 6, 1, 1000, 2-4, 2-3 all appear in the source at the lines above; the claim's 'Varies' matches the source's 'Varies'. The Charms template is excluded from the claim, as stated."
+detail = "wiki Kalphite Worker, revid 539116 (2011-05-18), full text lines 52-110. All 41 DropsLine rows match the claim in name, quantity, rarity and section, in page order: Runes and talismans (lines 54-62: Water 2-4 Uncommon, Fire 2 Uncommon, Body 6 Uncommon, Cosmic 2 Uncommon, Chaos 3 Uncommon, Nature 4 Uncommon, Law 2-3 Uncommon, Blood 1 Very rare, Nature talisman 1 Rare); Weapons and armour (lines 67-78: Hardleather body 1 Uncommon, Iron sword 1 Uncommon, Iron javelin 5 Uncommon, Steel dagger 1 Uncommon, Steel sword 1 Rare, Steel longsword 1 Rare, Mithril sq shield 1 Uncommon, Rune dagger 1 Rare, Rune spear 1 Rare, Rune javelin 5 Rare, Shield left half 1 Very rare, Dragon spear 1 Very rare); Herbs (lines 86-96: Grimy guam, marrentill, tarromin 1 Common; harralander, ranarr, irit 1 Uncommon; avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare); Other (lines 101-110: Coins 1-1000 Common, Waterskin (4) 1 Common, Uncut sapphire 1 Uncommon, Uncut emerald/ruby/diamond 1 Rare, Loop half of a key 1 Rare, Tooth half of a key 1 Rare, Starved ancient effigy 1 Rare, Rare drop table Varies Rare). Numbers in claim checked against the source: 2-4, 2, 6, 2, 3, 4, 2-3, 1, 5, 1-1000, (4), 1, xVaries, all present at the listed lines. Source line 50 says most drops are coins or a waterskin; the rest are in a small fraction of kills. Charms left out as the claim says. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_worker-void"
+claim_hash = "3194baec6a"
+result = "ok"
+detail = "void ~/src/void/data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml, line 36, inside the [kalphite_worker] section (line 26): 'drop_table = \"kalphite_worker\"'. Numbers in claim: none. Void is later code, judged on content only."
 checked = "2026-12-07"
 by = "haiku-5.5"

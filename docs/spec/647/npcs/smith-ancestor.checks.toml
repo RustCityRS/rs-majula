@@ -1,109 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "d4622d371a"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 7: '|LP = 500'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "bed675d9ae"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 11: '|aggressive = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "54ba892dd7"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 12: '|poisonous = No'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "9026ba637f"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 13: '|immune to poison = No'. The matched lines shown did not include this line; found in the full text. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "df289cbb1f"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 14: '|attack style = Melee'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "82d5ddc6fb"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 16: '|max hit = 54'. Revid is before the 2011-05-23 build date. The wiki value matches; the generator's formula check against [proc,npc_melee_maxhit] was not performed here, as the note says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "937d882c2f"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 17: '|weakness = Crush'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "9709b1da7c"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 15: '|attack speed = 6'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "bc54177ab2"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), full text line 19: '|examine = An ancient spirit has made itself at home within this suit of armour.'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3990c00641"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), infobox line 8: '|slaylvl = Not assigned'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "ee00dc135c"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), infobox line 10: '|members = No'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ea1aabc5f4"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17), infobox line 18: '|always drops = Nothing'. Date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "00e3c28243"
-result = "ok"
-detail = "wiki Smith ancestor revid 554097 (2011-04-17, before build 2011-05-23), Infobox Monster: '|level = 43' (line 6 of the wikitext, after '{{Infobox Monster' and '|name = Smith ancestor' at lines 1-2)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "smith_ancestor-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +11,109 @@ fact = "smith_ancestor_6661-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache npc:smith_ancestor_6661 (content/647/scripts/_unpack/all.npc:164532-164535) has op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23), primary-button list: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "00e3c28243"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 6: |level = 43. Numbers: 43 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d4622d371a"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 7: |LP = 500. Numbers: 500 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bed675d9ae"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "54ba892dd7"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "9026ba637f"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "df289cbb1f"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "82d5ddc6fb"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 16: |max hit = 54. Numbers: 54 found, matches. Formula comparison not made (per the note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "937d882c2f"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 17: |weakness = Crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "9709b1da7c"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 15: |attack speed = 6. Numbers: 6 found, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bc54177ab2"
+result = "ok"
+detail = "wiki Smith ancestor revid 554097 (2011-04-17), raw wikitext line 19: |examine = An ancient spirit has made itself at home within this suit of armour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3990c00641"
+result = "ok"
+detail = "wiki Smith ancestor, revid 554097 (2011-04-17), line 8: |slaylvl = Not assigned. Claim has no numbers. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ee00dc135c"
+result = "ok"
+detail = "wiki Smith ancestor, revid 554097 (2011-04-17), line 10: |members = No. Claim has no numbers. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ea1aabc5f4"
+result = "ok"
+detail = "wiki Smith ancestor, revid 554097 (2011-04-17), line 18: |always drops = Nothing. Claim has no numbers. Revid predates build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

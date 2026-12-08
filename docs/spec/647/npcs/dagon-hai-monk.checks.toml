@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b32365e877"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 7: |LP = 880"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "23fd890590"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 13: |aggressive = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a8f4b75e8e"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 14: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "c675410279"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 15: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "7f911cb1d1"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 9: |attack style = Magic (though they will always use Melee when attacking your familiar.)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "45e921bb88"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 11: |max hit = 110; line 23 text: Earth Bolt 'hits up to 110 LP'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "951c6877ac"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 16: |weakness = Ranged"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "5e62c6f872"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 10: |attack speed = 2"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "938c6c61f5"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), infobox line 19: |examine = A monk of the Dagon'hai."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "97a71505e7"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25, before build 2011-05-23), raw line 8: '|slaylvl = no'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "8534707fc4"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), raw line 12: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "6cfcac7c7e"
-result = "ok"
-detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), raw line 17: '|always drops = Bones'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "453c064378"
-result = "ok"
-detail = "Wiki Dagon'hai Monk revid 527612 (2011-04-25, before build 2011-05-23): Infobox Monster line '|level = 97'. Cache [dsd_dagonhai_monk1] vislevel=97 is consistent but was not needed for this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dsd_dagonhai_monk1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -126,10 +22,115 @@ detail = "Cache content/647/scripts/_unpack/all.npc [dsd_dagonhai_monk3] line 17
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "453c064378"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 6: |level = 97. Numbers in claim: 97, found. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b32365e877"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 7: |LP = 880. Numbers in claim: 880, found. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "23fd890590"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 13: |aggressive = Yes. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a8f4b75e8e"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 14: |poisonous = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c675410279"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 15 of full text: |immune to poison = No (not in the shown lines; found by opening the full source). Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7f911cb1d1"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 9: |attack style = Magic (though they will always use Melee when attacking your familiar.). Exact match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "45e921bb88"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 11: |max hit = 110 (not in the shown lines; found by opening the full source). Numbers in claim: 110, found. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "951c6877ac"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 16: |weakness = Ranged. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5e62c6f872"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 10: |attack speed = 2 (not in the shown lines; found by opening the full source). Numbers in claim: 2, found. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "938c6c61f5"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612 (2011-04-25), line 19: |examine = A monk of the Dagon'hai. Exact match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "97a71505e7"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612, 2011-04-25 (before build 2011-05-23): line 8 '|slaylvl = no'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8534707fc4"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612, 2011-04-25 (before build 2011-05-23): line 12 '|members = Yes'. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6cfcac7c7e"
+result = "ok"
+detail = "wiki Dagon'hai Monk revid 527612, 2011-04-25 (before build 2011-05-23): line 17 '|always drops = Bones' (not in the shown lines, found in the full text). Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "04b6eae757"
 result = "ok"
-detail = "Wiki Dagon'hai Monk revid 527612 (2011-04-25), Drops section lines 28-57. All 19 rows appear in page order with the claimed quantities and rarities: Runes and talismans (lines 31-41): Earth 10/18/36 Common, Air 10/36 Common, Body 10/36 Common, Fire 10/36 Common, Mind 10/18/36 Common, Nature 4 Uncommon, Chaos 4 Uncommon, Law 3 Uncommon, Cosmic 2 Uncommon, Blood 2 Uncommon, Fire talisman 1 Uncommon. Armour and weapons (lines 46-52): Wizard hat (black) 1 Uncommon, Black robe 1 Uncommon, Dagon'hai robe bottom 1 Rare, Dagon'hai robe top 1 Rare, Dagon'hai hat 1 Rare, Staff 1 Uncommon, Rune dagger 1 Uncommon. Other (line 56): Coins 1/2/4 Common. Line 52 has an HTML comment saying the rune dagger drop is uncertain and needs confirmation; the row itself is still present. The page has no note that limits these rows by place, level or quest."
+detail = "wiki Dagon'hai Monk revid 527612, 2011-04-25 (before build 2011-05-23). All 19 rows match the DropsLine entries in page order: lines 31-41 (runes and talismans: Earth 10/18/36, Air 10/36, Body 10/36, Fire 10/36, Mind 10/18/36 Common; Nature 4, Chaos 4, Law 3, Cosmic 2, Blood 2, Fire talisman 1 Uncommon), lines 46-52 (Wizard hat (black) 1 Uncommon, Black robe 1 Uncommon, Dagon'hai robe bottom 1 Rare, Dagon'hai robe top 1 Rare, Dagon'hai hat 1 Rare, Staff 1 Uncommon, Rune dagger 1 Uncommon), line 56 (Coins 1, 2, 4 Common). Line 52 carries an HTML comment saying the rune dagger drop is uncertain and needs confirmation; the row itself is present. Numbers in claim (10, 18, 36, 4, 3, 2, 1, 2, 4): all found in the rows above."
 checked = "2026-12-07"
 by = "haiku-5.5"

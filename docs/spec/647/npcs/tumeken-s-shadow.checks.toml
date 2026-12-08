@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "583f823022"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 7: '|LP = 400, 500, 500, 600, 700'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "8d9dffda22"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 11: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "147e7ced13"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "4e0226cf45"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), full text line 13: '|immune to poison = Yes'. The code-side gap in the note (npc cache has no poison-immunity param) is an implementation issue and does not affect this wiki verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ff4e9e3c70"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), full text line 14: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "3309527cb5"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 15: '|max hit = 140 (approx)'. This verifies the wiki value only; the code-side formula comparison is not covered here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "55090dcf2f"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 16: '|weakness = Crush attacks'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "305a79987c"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 18: '|examine = His usual sunny disposition is not in evidence.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "ae2b4799eb"
-result = "ok"
-detail = "wiki Tumeken's shadow revid 559251 (2011-05-21), wikitext line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "0390f9813b"
-result = "ok"
-detail = "wiki Tumeken's shadow, revid 559251 (2011-05-21), line 10: '|members = Yes'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1a3d707426"
-result = "ok"
-detail = "wiki Tumeken's shadow, revid 559251 (2011-05-21), line 17: '|always drops = Nothing'. Revid is before the 2011-05-23 build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "79f5a0b83b"
-result = "ok"
-detail = "Wiki Tumeken's shadow revid 559251 (2011-05-21, before build 2011-05-23) line 6: '|level = 41, 50, 55, 64, 72'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mom2_tumeken_none-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -132,5 +35,101 @@ fact = "mom2_tumeken_east-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache all.npc:180510 [mom2_tumeken_east] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "79f5a0b83b"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 6: |level = 41, 50, 55, 64, 72. Numbers 41, 50, 55, 64, 72 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "583f823022"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 7: |LP = 400, 500, 500, 600, 700. Numbers 400, 500, 500, 600, 700 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8d9dffda22"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 11: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "147e7ced13"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4e0226cf45"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 13: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ff4e9e3c70"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3309527cb5"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 15: |max hit = 140 (approx). Number 140 matches. Max hit is not derived from the formula here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "55090dcf2f"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 16: |weakness = Crush attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "305a79987c"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 18: |examine = His usual sunny disposition is not in evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ae2b4799eb"
+result = "ok"
+detail = "wiki Tumeken's shadow revid 559251, 2011-05-21 (before build 2011-05-23). Full text line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0390f9813b"
+result = "ok"
+detail = "wiki-tumeken-s-shadow (revid 559251, 2011-05-21): line 10 '|members = Yes' in Infobox Monster. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1a3d707426"
+result = "ok"
+detail = "wiki-tumeken-s-shadow (revid 559251, 2011-05-21): line 17 '|always drops = Nothing' in Infobox Monster. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

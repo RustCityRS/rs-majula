@@ -7,110 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "f9615a5d22"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 9: |LP = 70-100. Line 106 notes some men have 93 LP (Blue Moon Inn, Lumbridge), which is an exception and does not contradict the infobox value. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "83e12ae3c8"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 13: |aggressive = No. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "865791276e"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 14: |poisonous = No. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "30c822c6f8"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 15: |immune to poison = No. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "78cc021ec6"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 16: |attack style = Melee. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "eca7c000bc"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 17: |max hit = 10 (approx). Revision predates build 2011-05-23. Our computed max hit (proc npc_melee_maxhit) was not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "645616db88"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster line 18: |weakness = None. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "f4201e997c"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21), Infobox Monster lines 20-21: |examine text matches the claim for the default, Karamja/South of Falador, Lumbridge, Falador home, Al-Kharid, and the Intervention and Escort Duty variants. Revision predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "0e80c3a58c"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23), line 10: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "b7bb346df4"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23), line 12: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "47ba152599"
-result = "ok"
-detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23), line 19: |always drops = [[Bones]]; Drops section line 37: DropsLine Name=Bones Quantity=1 Rarity=Always"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "02a47826b9"
-result = "ok"
-detail = "Wiki Man revid 542027 (2011-05-21, before build) raw wikitext line 3 '{{Infobox Monster' and line 8 '|level = 2'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "man-void"
-claim_hash = "78832c4f37"
-result = "ok"
-detail = "Void data/entity/npc/humanoid/human/humans.npcs.toml line 6, in [man]: drop_table = 'human'. Later-code source, judged only on whether the code says the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "man-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -294,10 +190,115 @@ detail = "wiki-game-controls-533770: wiki Game controls revid 533770, dated 2011
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "02a47826b9"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 8 '|level = 2'. Numbers in claim: 2, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f9615a5d22"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 9 '|LP = 70-100'. Numbers in claim: 70, 100, both in source line 9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "83e12ae3c8"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 13 '|aggressive = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "865791276e"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 14 '|poisonous = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "30c822c6f8"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 15 '|immune to poison = No' (in the full text file; not among the lines listed in the check). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "78cc021ec6"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 16 '|attack style = Melee'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "eca7c000bc"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 17 '|max hit = 10 (approx)'. Numbers in claim: 10, matches source line 17. Max hit formula output was not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "645616db88"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 18 '|weakness = None'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0e80c3a58c"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21, before build 2011-05-23): line 10 '|slaylvl = No'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b7bb346df4"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21), line 12: |members = No. Claim number: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "47ba152599"
+result = "ok"
+detail = "wiki Man revid 542027 (2011-05-21), line 19: |always drops = [[Bones]]. Claim numbers: none. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-man"
 claim_hash = "3f3020c22c"
 result = "ok"
-detail = "wiki-man: wiki Man revid 542027, dated 2011-05-21 (before build 2011-05-23). All 32 rows are in the Drops section of the full text with matching quantity, rarity and heading: Bones (line 37, under 100% drops); Runes lines 42-47; Herbs (members only) lines 52-62; Weapons and armour lines 67-72; Other lines 77-84. Page order matches the claim."
+detail = "wiki Man revid 542027 (2011-05-21), Drops section, full text lines 34-85. All 32 rows match name, quantity and rarity, and each row sits under the stated heading: Bones 1 Always (line 37, '100% drops'); Runes lines 42-47 (Water 7 Uncommon, Earth 4 Uncommon, Fire 6 Uncommon, Mind 9 Uncommon, Chaos 2 Rare, Body 7 Very rare); Herbs lines 52-62 (Grimy guam 1 Common, marrentill/tarromin/harralander/ranarr/kwuarm/irit 1 Uncommon, avantoe/cadantine/dwarf weed/lantadyme 1 Rare); Weapons and armour lines 67-72 (Sling 1 Common, Bronze bolts 2-12 Common, Bronze arrow 7 Uncommon, Iron dagger 1 Uncommon, Bronze med helm 1 Uncommon, Staff of air 1 Rare); Other lines 77-84 (Coins 1-40 Common, Air talisman 1 Uncommon, Earth talisman 1 Uncommon, Cabbage 1 Uncommon, Fishing bait 1 Uncommon, Copper ore 1 Uncommon, Tin ore 1 Uncommon, Clue scroll (level 1) 1 Very rare). Every number in the claim (1, 7, 4, 6, 9, 2, 12, 40, 7, and the rest) appears in the source. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "man-void"
+claim_hash = "78832c4f37"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/humanoid/human/humans.npcs.toml, line 6 in the [man] block: drop_table = \"human\". Void is later code, cited on purpose, so no source-late check applies. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f9da2a8fab"
+result = "ok"
+detail = "wiki Man revid 542027, 2011-05-21 (before build 2011-05-23). Line 20 is the infobox |examine = parameter: 'One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid.' Line 21 has 'For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties.' The claim ends at 'One of RuneScape's many citizens,' which is a verbatim prefix of that line. The claim contains no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

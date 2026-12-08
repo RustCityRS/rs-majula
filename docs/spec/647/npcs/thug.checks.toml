@@ -1,108 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "cb0aff64c4"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 7: '|LP = 180'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "225ad375c0"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 10: '|aggressive = Yes'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9bad872f1d"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 11: '|poisonous = No'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "ed584c88de"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 12: '|immune to poison = No'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "94de9831db"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 14: '|attack style = [[Stab]]'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ca003d1430"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 13: '|max hit = 25 (approx)'. Revid date is before the 2011-05-23 build. Formula output is not compared here, per the source note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "0dfde0640d"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 16: '|examine = Low on brains, high on aggression.' Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "26844b64ef"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 8: '|slaylvl = No'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2da2edcca8"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21), full text line 9: '|members = Yes'. Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "1c76f77054"
-result = "ok"
-detail = "wiki Thug revid 557875, 2011-05-21 (before build 2011-05-23): line 15 '|always drops = [[Bones]]' in Infobox Monster."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "117da417b5"
-result = "ok"
-detail = "wiki Thug revid 557875, 2011-05-21 (before build 2011-05-23): line 22 '* Level 1-11 [[Wilderness]] (In [[Edgeville Dungeon]])' and line 23 '* Level 6-8 [[Wilderness]] (North of the Grand Exchange)' under ==Locations==."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "e11cffdd7a"
-result = "ok"
-detail = "wiki Thug revid 557875 (2011-05-21, before the 2011-05-23 build): line 6 '|level = 10' in the Infobox Monster. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "thug-void"
-claim_hash = "b06e3ef438"
-result = "ok"
-detail = "void data/entity/npc/humanoid/thug/thug.npcs.toml, [thug] block (line 1): line 10 'drop_table = \"thug\"'. Void is later code, judged only on whether it says the claim; it does."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "thug-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -183,10 +79,115 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e11cffdd7a"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 6: |level = 10. Numbers in claim: 10, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cb0aff64c4"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 7: |LP = 180. Numbers in claim: 180, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "225ad375c0"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9bad872f1d"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ed584c88de"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 12: |immune to poison = No. The lines shown in the listing were only the slaylvl line; the full text confirms this field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "94de9831db"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 14: |attack style = [[Stab]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ca003d1430"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 13: |max hit = 25 (approx). Numbers in claim: 25, matches. The max hit formula comparison is out of scope per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0dfde0640d"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 16: |examine = Low on brains, high on aggression."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "26844b64ef"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2da2edcca8"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before build 2011-05-23), wikitext line 9: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1c76f77054"
+result = "ok"
+detail = 'wiki Thug revid 557875 (2011-05-21), full text line 15: |always drops = [[Bones]]. Matches the claim. No numbers in the claim.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "117da417b5"
+result = "ok"
+detail = 'wiki Thug revid 557875 (2011-05-21), full text lines 22-23: * Level 1-11 Wilderness (In Edgeville Dungeon) and * Level 6-8 Wilderness (North of the Grand Exchange). Numbers 1, 11, 6, 8 all found in source.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-thug"
 claim_hash = "92415cba30"
 result = "ok"
-detail = "wiki-thug revid 557875 (2011-05-21, before build 2011-05-23). Every row matches wikitext lines 28-84: Bones x1 Always (l.28); Steel hatchet x1 Common, Iron med helm x1 Common, Iron battleaxe x1 Uncommon, Bronze med helm x1 Uncommon, Iron 2h sword x1 Very rare, Iron dagger x1 Very rare (l.33-38); Nature rune x2 Common, Chaos/Cosmic/Death rune x2 Uncommon, Law rune x1 Uncommon (l.43-47); Grimy guam/marrentill/tarromin x1 Common, harralander/ranarr/irit/avantoe/lantadyme x1 Uncommon, dwarf weed/kwuarm x1 Rare, cadantine x1 Very rare (l.52-62); Coins Common with blank quantity, Iron bar x1 Common, Iron ore and Coal x1 with blank rarity, Clue scroll (easy) x1 Rare, four Uncut gems x1 Very rare, Loop/Tooth half of a key x1 Very rare, Shield left half x1 Very rare, Super defence (1) and Super strength (1) x1 Very rare, Starved ancient effigy x1 Very rare (l.70-84). Numbers checked: 1, 2 (quantities), (1) (super potions), (easy) (clue tier): all present with the same values. Charms row is the unexpanded {{Charm:Thug}} template, correctly not listed. The IMPL GAP note is about our table, not the wiki, so it does not affect this result."
+detail = 'wiki Thug revid 557875 (2011-05-21), full text lines 28-85: all 38 DropsLine rows match the claim in page order, with the same section headings, names, quantities, and rarities. Quantities: x1 for all rows except Nature, Chaos, Cosmic and Death runes at x2 (lines 43-46). Coins has blank Quantity in source (line 70), matching the claim with no number. Iron ore (line 72) and Coal (line 73) have blank Rarity, as claimed. Confirmed lines 84 (Starved ancient effigy, Very rare) and 74 (Clue scroll (easy), Rare). Charms template not expanded, so not judged.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "thug-void"
+claim_hash = "b06e3ef438"
+result = "ok"
+detail = 'void data/entity/npc/humanoid/thug/thug.npcs.toml line 10: drop_table = "thug", inside the [thug] block (line 1). Code says the claim. Void source, not a 2011 source, so no date check.'
 checked = "2026-12-07"
 by = "haiku-5.5"

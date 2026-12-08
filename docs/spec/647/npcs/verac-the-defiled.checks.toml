@@ -1,44 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "1f70c5e82d"
-result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 9: '|LP = 1000'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "b11f1eae27"
-result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 15: '|aggressive = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "c42ff46a73"
-result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 16: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "87bd4ac968"
-result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 11: '|immune to poison = No'. Not in the shown lines; found by opening the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "a68d2eca27"
-result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 12: '|attack style = [[Melee]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-max-hit"
 claim_hash = "a927190f7f"
 result = "unresolved"
@@ -47,10 +7,66 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "barrows_verac-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:barrows_verac (content/647/scripts/_unpack/all.npc, lines 61359-61361, section '// 2030'): op2=Attack. Wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b4b1f9f874"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 8: |level = 115; line 25 prose also says 'He is level 115'. Numbers: 115 = 115."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1f70c5e82d"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 9: |LP = 1000. Numbers: 1000 = 1000."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b11f1eae27"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 15: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c42ff46a73"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 16: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "87bd4ac968"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 11: |immune to poison = No. (Not in the shown lines; found in the full text file.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a68d2eca27"
+result = "ok"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 12: |attack style = [[Melee]]; line 23 prose: 'He attacks with melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-weakness"
 claim_hash = "20aca484ab"
 result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 13: '|weakness = [[Magic]]'."
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 13: |weakness = [[Magic]]."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -58,7 +74,7 @@ by = "haiku-5.5"
 fact = "wiki-examine"
 claim_hash = "90bf975808"
 result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 19: '|examine = A vengeful spirit corrupted by dark magic.'"
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 19: |examine = A vengeful spirit corrupted by dark magic."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -66,7 +82,7 @@ by = "haiku-5.5"
 fact = "wiki-slaylvl"
 claim_hash = "42f32114d4"
 result = "ok"
-detail = "wiki Verac the Defiled revid 560169 (2011-05-21), infobox line 10: '|slaylvl = No'."
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 10: |slaylvl = No."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -74,7 +90,7 @@ by = "haiku-5.5"
 fact = "wiki-members"
 claim_hash = "cb0fc3fa37"
 result = "ok"
-detail = "wiki Verac the Defiled, revid 560169, 2011-05-21 (before build 2011-05-23): infobox line 14 '|members = Yes'."
+detail = "wiki Verac the Defiled revid 560169 (2011-05-21), raw wikitext line 14: |members = Yes."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,23 +98,6 @@ by = "haiku-5.5"
 fact = "wiki-always-drops"
 claim_hash = "157ebf6328"
 result = "ok"
-detail = "wiki Verac the Defiled, revid 560169, 2011-05-21 (before build 2011-05-23): infobox line 18 '|always drops = Nothing'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "b4b1f9f874"
-result = "ok"
-detail = "Wiki Verac the Defiled revid 560169, dated 2011-05-21 (before build 2011-05-23, so not source-late). Infobox line 8: '|level = 115'. Body line 25: 'He is level 115 and is relatively vulnerable to magic attacks.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "barrows_verac-op2"
-claim_hash = "e355f4ea7f"
-result = "ok"
-detail = "Cache npc:barrows_verac (content/647/scripts/_unpack/all.npc, lines 61359-61361, section '// 2030'): op2=Attack. Wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported."
+detail = "wiki Verac the Defiled, revid 560169, dated 2011-05-21 (before build 2011-05-23). Infobox Monster line 18: '|always drops = Nothing'. The claim has no numbers to compare."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,101 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "5549898940"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 8: |LP = 450 (each head)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "27e4bc3a15"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 11: |aggressive = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "258bfd0749"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 12: |poisonous = Yes. Line 20: 'poisonous'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "dac19e6975"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 13: |immune to poison = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "ab6ac0a5bf"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 14: |attack style = Melee and Magic. Line 26: 'The heads may attack with melee and magic.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "977d060f42"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 18: |weakness = Melee}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "0b7a312bde"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 17: |attack speed = 6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "476d0605a2"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 16: |examine = Is that really Tolna?"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "b1c77cfb85"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20. Line 9: |slaylvl = Not assigned."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "e23972e40a"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20: line 10 '|members = Yes'. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "c2b816ca3c"
-result = "ok"
-detail = "wiki Tolna (monster), revid 558537, 2011-01-20: line 15 '|always drops = None'. Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "1059de82cf"
-result = "ok"
-detail = "Wiki Tolna (monster) revid 558537, 2011-01-20, line 7: '|level = 46'; line 20: 'Each is level 46 and poisonous'. Cache all.npc:98906 vislevel=46 for soulbane_final_tolna1 agrees (not cited by the entry)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "soulbane_final_tolna1-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -116,5 +19,101 @@ fact = "soulbane_final_tolna3-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:98926-98929 [soulbane_final_tolna3]: op2=Attack. The wiki's 'usually of a higher level' qualifier is not in the claim and is not contradicted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1059de82cf"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 7: '|level = 46'; line 20 also says 'Each is level 46'. Numbers in claim: 46, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5549898940"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 8: '|LP = 450 (each head)'. Numbers in claim: 450, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "27e4bc3a15"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "258bfd0749"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 12: '|poisonous = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dac19e6975"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ab6ac0a5bf"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 14: '|attack style = Melee and Magic'; line 26: 'The heads may attack with melee and magic.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "977d060f42"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 18: '|weakness = Melee}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0b7a312bde"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 17: '|attack speed = 6'. Numbers in claim: 6, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "476d0605a2"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 16: '|examine = Is that really Tolna?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b1c77cfb85"
+result = "ok"
+detail = "wiki Tolna (monster), revid 558537, 2011-01-20, line 9: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e23972e40a"
+result = "ok"
+detail = "wiki-tolna, revid 558537, 2011-01-20 (before build 2011-05-23). Line 10: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c2b816ca3c"
+result = "ok"
+detail = "wiki-tolna, revid 558537, 2011-01-20 (before build 2011-05-23). Line 15: |always drops = None. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

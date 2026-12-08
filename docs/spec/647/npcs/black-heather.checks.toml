@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "04312827ef"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 10: |LP = 370"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ca50e4b458"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 12: |aggressive = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "91b5d291e9"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 8: |poisonous = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "b2cd5c6354"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 9: |immune to poison = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "1a3931b11c"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 13: |attack style = Melee"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "2a39f90222"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 14: |max hit = 100 (approx). Code comparison (npc_melee_maxhit formula) not performed by this check."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "5928ea1bf9"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 16: |examine = Has a fearsome scowl."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "3c319afacf"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 7: |slaylvl = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "9b45d6bd03"
-result = "ok"
-detail = "wiki revid 521716, 2011-05-18 (before build 2011-05-23); full text line 11: |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ca30e24661"
-result = "ok"
-detail = "wiki Black Heather revid 521716 (2011-05-18), infobox line 15: 'always drops = [[Bones]]'; the 100% drop section (line 27) lists Bones x1 Always."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2fec263ba1"
-result = "ok"
-detail = "wiki Black Heather revid 521716 (2011-05-18, before build date 2011-05-23): infobox line 6 says '|level = 34'. Single source, so the value is only confirmed by this one wiki revision."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_heather-void"
-claim_hash = "1f7ba9a2d9"
-result = "ok"
-detail = "Void code (not a 2011 source, judged only on what the code says): data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml, [black_heather] block starting line 61, has max_hit_melee = 40 at lines 68, 84 and 100, and drop_table = 'wilderness_bandit' at lines 73, 89 and 105."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_heather-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -102,10 +6,107 @@ detail = "Cache content/647/scripts/_unpack/all.npc:7498-7502 ([black_heather]) 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2fec263ba1"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 6: |level = 34. Number 34 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "04312827ef"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 10: |LP = 370. Number 370 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ca50e4b458"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "91b5d291e9"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 8: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b2cd5c6354"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 9: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "1a3931b11c"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 13: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2a39f90222"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 14: |max hit = 100 (approx). Numbers 100 match. Our computed max hit from the strength stat is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5928ea1bf9"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 16: |examine = Has a fearsome scowl."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3c319afacf"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 7: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9b45d6bd03"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18), full text line 11: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ca30e24661"
+result = "ok"
+detail = "wiki Black Heather revid 521716 (2011-05-18, before build 2011-05-23), infobox line 15: '|always drops = [[Bones]]'. Matches the claim. Numbers in claim: none besides the implicit single item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-black_heather"
 claim_hash = "d65499e01c"
 result = "ok"
-detail = "Wiki Black Heather revid 521716 (2011-05-18) Drops section matches all 20 rows in page order: 100% drop Bones x1 Always (line 27); Runes Body rune x12 Uncommon, Chaos rune x3 Rare, Law rune x3 Rare, Nature rune x3 Rare, Water rune x30 Uncommon (lines 32-36); Weapons and Armour Iron sq shield x1 Uncommon, Steel scimitar x1 Rare, Steel full helm x1 Rare, Steel hatchet x1 Uncommon, Steel sq shield x1 Uncommon, Black 2h sword x1 Rare (lines 41-46); Herbs Grimy ranarr x1 ??? (line 51); Other Coins x??? Common, Silver ore x1 Uncommon, Swordfish x5 (noted) Rare, Tooth half of a key x1 Very rare, Loop half of a key x1 Very rare, Clue scroll (Level 2) x1 Very rare (lines 56-61). Revid is dated before the 2011-05-23 build."
+detail = "wiki Black Heather revid 521716 (2011-05-18, before build 2011-05-23), Drops section lines 24-62, all 19 rows in the same order with matching quantity, rarity and section: 100% drop line 27 Bones x1 Always; Runes lines 32-36 Body rune x12 Uncommon, Chaos rune x3 Rare, Law rune x3 Rare, Nature rune x3 Rare, Water rune x30 Uncommon; Weapons and Armour lines 41-46 Iron sq shield x1 Uncommon, Steel scimitar x1 Rare, Steel full helm x1 Rare, Steel hatchet x1 Uncommon, Steel sq shield x1 Uncommon, Black 2h sword x1 Rare; Herbs line 51 Grimy ranarr x1 ???; Other lines 56-61 Coins x??? Common, Silver ore x1 Uncommon, Swordfish x5 (noted) Rare, Tooth half of a key x1 Very rare, Loop half of a key x1 Very rare, Clue scroll (Level 2) x1 Very rare. Numbers in claim (1, 12, 3, 3, 3, 30, 1 x7 for the weapon/armour/herb/other single items, 5 for swordfish, ??? for coins and ranarr) all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_heather-void"
+claim_hash = "1f7ba9a2d9"
+result = "ok"
+detail = "void ~/src/void/data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml, section [black_heather] (line 61): line 68 max_hit_melee = 40 and line 73 drop_table = \"wilderness_bandit\". Both match the claim (number 40 found). Void code, not a 2011 source; not marked source-late."
 checked = "2026-12-07"
 by = "haiku-5.5"

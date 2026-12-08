@@ -39,111 +39,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "b4ca29cbd8"
-result = "ok"
-detail = "wiki-undead-one revid 559633 (2010-12-11) line 7: '|LP = 470, 600'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "82b103d51d"
-result = "ok"
-detail = "wiki-undead-one revid 559633 (2010-12-11) line 11: '|aggressive = Yes (only level 73)'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "2bec4cca67"
-result = "ok"
-detail = "wiki-undead-one revid 559633 (2010-12-11) line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "423278f38d"
-result = "ok"
-detail = "wiki-undead-one revid 559633 (2010-12-11) line 13: '|immune to poison = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "8209648196"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 14: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "ed5a4850c2"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 16: '|max hit = 77 (approx) (68), 84 (73)'; line 6: '|level = 68, 73'. Formula not compared here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "bfb7af1424"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 17: '|weakness = [[Salve amulet (unenchanted)|Salve Amulet]] [[Salve Amulet|(e)]], [[Crumble Undead]]', which renders as Salve Amulet (e), Crumble Undead."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-speed"
-claim_hash = "8c71b27027"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 15: '|attack speed = 10'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "a6cd7564eb"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 19: '|examine = The animated dead; a minion of [[Rashiliya]].', which renders as 'The animated dead; a minion of Rashiliya.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "6d898e9a48"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 8: '|slaylvl = 1'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "32f23b2175"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 10: '|members = Yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "ea503f3cee"
-result = "ok"
-detail = "wiki Undead one revid 559633 (2010-12-11), line 18: '|always drops = Nothing'; line 24 text: 'They do not drop anything'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "3fc3a3bc6d"
-result = "ok"
-detail = "wiki Undead one, revid 559633, dated 2010-12-11 (before build 2011-05-23). Infobox line 6 reads '|level = 68, 73', matching the claim exactly. This is the only source for the value; the fact's second-source requirement is not met, but the cited source says exactly the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zqskeleton_unarmed-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -220,5 +115,109 @@ fact = "zqzombie_armed3-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc:137301 ([zqzombie_armed3]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3fc3a3bc6d"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 6: '|level = 68, 73'. Numbers 68, 73 both match. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b4ca29cbd8"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 7: '|LP = 470, 600'. Numbers 470, 600 both match. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "82b103d51d"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 11: '|aggressive = Yes (only level 73)'. Matches exactly. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2bec4cca67"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 12: '|poisonous = No'. Matches. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "423278f38d"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 13: '|immune to poison = No'. Matches. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8209648196"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 14: '|attack style = Melee'. Matches. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ed5a4850c2"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 16: '|max hit = 77 (approx) (68), 84 (73)'. Matches; numbers 77, 68, 84, 73 all match. Source predates build 2011-05-23. Formula output vs. [proc,npc_melee_maxhit] not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "bfb7af1424"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 17: '|weakness = [[Salve amulet (unenchanted)|Salve Amulet]] [[Salve Amulet|(e)]], [[Crumble Undead]]'. With link markup stripped this reads 'Salve Amulet (e), Crumble Undead'. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8c71b27027"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 15: '|attack speed = 10'. Number 10 matches. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a6cd7564eb"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 19: '|examine = The animated dead; a minion of [[Rashiliya]].' With link markup stripped this matches 'The animated dead; a minion of Rashiliya.' Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6d898e9a48"
+result = "ok"
+detail = "wiki Undead one, revid 559633 (2010-12-11), infobox line 8: |slaylvl = 1. Numbers in claim: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "32f23b2175"
+result = "ok"
+detail = "wiki Undead one, revid 559633 (2010-12-11), infobox line 10: |members = Yes. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ea503f3cee"
+result = "ok"
+detail = "wiki Undead one, revid 559633 (2010-12-11), infobox line 18: |always drops = Nothing; prose line 24: 'They do not drop anything, though'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

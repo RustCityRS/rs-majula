@@ -1,93 +1,4 @@
 [[checks]]
-fact = "wiki-level"
-claim_hash = "3054229f2f"
-result = "ok"
-detail = "wiki Zombie swab revid 563058 (2011-05-18, before build 2011-05-23) raw wikitext line 6: '|level = 55'. Only one source; the toml's needs-a-second-source note is not a dispute of this claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-lp"
-claim_hash = "3aaa6599d9"
-result = "ok"
-detail = "wiki Zombie swab revid 563058 (2011-05-18) raw wikitext line 7: '|LP = 500'. Only one source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "9d92b3101d"
-result = "ok"
-detail = "wiki Zombie swab revid 563058 (2011-05-18) raw wikitext line 10: '|aggressive = Yes'. Only one source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "9c1f3b217b"
-result = "ok"
-detail = "wiki Zombie swab revid 563058 (2011-05-18) raw wikitext line 11: '|poisonous = No'. Only one source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "cef4dfc277"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 12 '|max hit = 60 (approx)' matches exactly. Only the wiki value is checked here; the [proc,npc_melee_maxhit] formula output is not compared."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "14eefcf1ce"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 13 '|weakness = Salve amulet/Salve amulet(e)' matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "6533002ea1"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 15 '|examine = He talks a good fight.' matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "80e1f7adea"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 8 '|slaylvl = 1' matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "f30afa0710"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 9 '|members = No' matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-always-drops"
-claim_hash = "f37b1d4c41"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: line 14 '|always drops = [[Bones]]' matches. Line 14 was not among the shown lines; read from the full text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-locations"
-claim_hash = "c18eb6ab96"
-result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18: lines 23-24 under ==Locations== list '*[[Braindeath Island]]' and '*[[Harmony Island]]'. Names only; no spawn coordinates checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "deal_pirate_a-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -135,10 +46,99 @@ detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23):
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3054229f2f"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 6: |level = 55. Numbers: 55 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3aaa6599d9"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 7: |LP = 500. Numbers: 500 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9d92b3101d"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9c1f3b217b"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "cef4dfc277"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 12: |max hit = 60 (approx). Numbers: 60 (matches). Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "14eefcf1ce"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 13: |weakness = Salve amulet/Salve amulet(e)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6533002ea1"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 15: |examine = He talks a good fight."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "80e1f7adea"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 8: |slaylvl = 1. Numbers: 1 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f30afa0710"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 9: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f37b1d4c41"
+result = "ok"
+detail = "wiki Zombie swab revid 563058 (2011-05-18), line 14: |always drops = [[Bones]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "c18eb6ab96"
+result = "ok"
+detail = "wiki Zombie swab, revid 563058, 2011-05-18 (https://wiki.runescape.tylertelis.com/index.php?oldid=563058). Full text lines 22-24 under '==Locations==': '*[[Braindeath Island]]' and '*[[Harmony Island]]'. Claim has no numbers. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "3e30fda617"
 result = "ok"
-detail = "wiki Zombie swab revid 563058, 2011-05-18 (before build 2011-05-23). Full text (wiki-563058.txt, lines 27-59) has four sections with the claim's headings: ===Runes=== Water rune 17, Cosmic rune 2, Chaos rune 4, Body rune 3, Air rune 3; ===Gems=== Uncut sapphire 1, Uncut emerald 1; ===Herbs=== Grimy guam, marrentill, tarromin, harralander, ranarr, avantoe, each 1; ===Other=== Coins 10-40, Karamthulhu 1, Fishing bait 7, Steel scimitar 1, Iron dagger 1, Rusty scimitar 1. Every Rarity field is empty, and row order matches the claim. Lines 54-59 (the shown lines) agree."
+detail = "wiki Zombie swab, revid 563058, 2011-05-18 (https://wiki.runescape.tylertelis.com/index.php?oldid=563058). Full text lines 29-33 (Runes), 38-39 (Gems), 44-49 (Herbs), 54-59 (Other), in the same order as the claim, 19 rows total. All rarity fields are empty. Numbers checked against source: Water rune 17, Cosmic rune 2, Chaos rune 4, Body rune 3, Air rune 3, Uncut sapphire 1, Uncut emerald 1, six Grimy herbs 1 each, Coins 10-40, Karamthulhu 1, Fishing bait 7, Steel scimitar 1, Iron dagger 1, Rusty scimitar 1. All match. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

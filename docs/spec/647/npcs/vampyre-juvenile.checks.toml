@@ -1,100 +1,4 @@
 [[checks]]
-fact = "wiki-lp"
-claim_hash = "9d91c3ec38"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 7: '|LP = 600'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-aggressive"
-claim_hash = "ae4c67758d"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 14: '|aggressive = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-poisonous"
-claim_hash = "a7c00fbce8"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 12: '|poisonous = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-immune-to-poison"
-claim_hash = "1e6e256971"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 13: '|immune to poison = Yes'. The cache-side implementation gap in the source note is not part of this verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-attack-style"
-claim_hash = "6ea24341b1"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 15: '|attack style = Melee'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-max-hit"
-claim_hash = "f238047d4e"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster lines 10 and 16: '|max hit = 40 (approx)' (both occurrences). The cache-side formula comparison in the source note was not done here."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-weakness"
-claim_hash = "09cadee4d0"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 17: '|weakness = [[Silver weapons]]'. Body line 24 also names silver weapons."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-examine"
-claim_hash = "de31042660"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster lines 20-21: '|examine = *A juvenile vampyre.' and '*He looks really hungry!'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-slaylvl"
-claim_hash = "c348c697ac"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), Infobox Monster line 8: '|slaylvl = No'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-members"
-claim_hash = "2c6586939e"
-result = "ok"
-detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23), line 11: |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-level"
-claim_hash = "2780d8671c"
-result = "ok"
-detail = "Wiki Vampyre Juvenile revid 559951, dated 2011-05-18 (before build 2011-05-23). Infobox Monster line 6: '|level = 45'. Matches the claim's value of 45."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vampyre_juvenile-void"
-claim_hash = "f7addb12cf"
-result = "ok"
-detail = "Void code only, not a 2011 source: ~/src/void/data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml, [vampyre_juvenile] (id 3531) line 66 'drop_table = \"empty\"'. The same is true for [vampyre_juvenile_2] line 79 and [vampyre_juvenile_3] line 91. The code says the claim. It does not supply the May 2011 evidence the entry still needs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "vampyre_juvenile-op2"
 claim_hash = "e355f4ea7f"
 result = "ok"
@@ -134,10 +38,107 @@ detail = "Cache all.npc:123951 [sang_myq3_female_juvenile] has op2=Attack. Wiki 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2780d8671c"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 6: |level = 45. Numbers in claim: 45, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9d91c3ec38"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 7: |LP = 600. Numbers in claim: 600, found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ae4c67758d"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 14: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a7c00fbce8"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1e6e256971"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 13: |immune to poison = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6ea24341b1"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 15: |attack style = Melee. Line was not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f238047d4e"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 10: |max hit = 40 (approx); line 16: |max hit = 40 (approx). Numbers in claim: 40, 40, both found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "09cadee4d0"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 17: |weakness = [[Silver weapons]]. Line 24 also says the Meiyerditch juveniles must be damaged with silver weapons."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "de31042660"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 20: |examine = *A juvenile vampyre.; line 21: *He looks really hungry!"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c348c697ac"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951, 2011-05-18 (before build 2011-05-23). Line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2c6586939e"
+result = "ok"
+detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), line 11: '|members = Yes'. Revid date is before the 2011-05-23 build. The claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "drops-default"
 claim_hash = "1218cf4f53"
 result = "ok"
-detail = "Wiki Vampyre Juvenile revid 559951 (dated 2011-05-18 in the request), line 32: {{DropsLine|Name = Vampire dust|Quantity = 1|Rarity = Always|MinDropQty = 1|MaxDropQty = 1}}. It is the only row in the Drops table, so the page order matches the claim. Line 18 'always drops =' is blank in the infobox and is not a row."
+detail = "wiki Vampyre Juvenile revid 559951 (2011-05-18), line 32 in the ==Drops== table: '{{DropsLine|Name = Vampire dust|Quantity = 1|Rarity = Always|...}}'. It is the only row in the table (lines 31-33). Numbers: Quantity 1 matches x1. Line 18 '|always drops =' is empty in the infobox. Revid date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vampyre_juvenile-void"
+claim_hash = "f7addb12cf"
+result = "ok"
+detail = "void ~/src/void/data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml: line 62 '[vampyre_juvenile]' (id 3531), line 66 'drop_table = \"empty\"'. The same value appears at line 79 for [vampyre_juvenile_2] and line 91 for [vampyre_juvenile_3]. Line 66 is the entry for 'vampyre_juvenile', so the claim matches. Void is not a 2011 source; this checks only that the code says the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
