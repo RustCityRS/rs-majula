@@ -1,0 +1,151 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "dc8e92103f"
+result = "ok"
+detail = "cache quest:tbwt (content/647/scripts/_unpack/all.quest lines 555-559): questpoints=2. wiki revid 556610, 2011-05-14, line 121: '* 2 quest points'. Both dated before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, infobox line 7: '| members = Yes' (also line 29 '|members = Yes'). Single dated source; the claim is supported by it."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "5c8b047208"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, line 36: '* Ability to defeat a level 53 Jogre (optional, as you can buy the Jogre bones.)'. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "ac604cf6f5"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, Items list lines 38-49 (Small fishing net, Pestle and mortar, Spear better than steel with hobgoblin note, One Agility potion(4), Spells or bow and arrows for level 3 monkey, about 90 coins, Seaweed NOT Edible seaweed, Knife, Banana, Karamjan rum, Jogre bones with furnace note, antipoisons and food) and Optionally list lines 52-55 (Mithril grapple, Brimhaven house with Construction 40 and Home teleport, Spirit Graahk, Fairy Ring CKR). All match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "ea7a850c39"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, kills field lines 57-58: '* Monkey (level 3)' and '* Jogre (level 53) (Not required. You can buy the Jogre bones from the grand exchange.)'. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "dad25093b0"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, line 25: '|start = Talk to [[Timfraku]] in his house in [[Tai Bwo Wannai]].' Matches the claim once link markup is removed."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "0fccc2f4fd"
+result = "wrong"
+detail = "wiki revid 556610, 2011-05-14, lines 30-36 (requirements field) differ from the claim. The source lists {{Questreq|Tai Bwo Wannai Trio}}, {{Skillreq|Agility|15}}, {{Skillreq|Cooking|30}}, {{Skillreq|Fishing|5}} with the level-65 Karambwan note, {{Skillreq|Firemaking|30}} OR {{Skillreq|Magic|43}}, and the bullet '* Ability to defeat a level 53 Jogre (optional...)'. The claim keeps only the fishing note and the Jogre bullet, joined by 'OR', and drops the Questreq, Agility, Cooking, and Firemaking/Magic lines. The description, start, difficulty, items, optional list, inventory, and walkthrough prose match lines 18-22, 25, 26-29, 38-55, 61-111."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-finishing-the-quest"
+claim_hash = "e7b89fd5c7"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, line 114: 'talk to the village chief ([[Timfraku]]) to finish the quest (Teleport to your house if it is in [[Brimhaven]]). Regardless of your response to him, you'll get a 2,000 coin reward.' Line 116: 'talk to each of the three brothers in their local shops for an additional reward! The brothers are located in a row of three huts at the southern edge of Tai Bwo Wannai Village.' Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "738f379ccf"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, line 122: '* 2000 [[Coins]]' under ==Reward==. Matches '2000 Coins'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "f7a40c4f81"
+result = "ok"
+detail = "wiki revid 556610, 2011-05-14, line 123: '* Ability to pray at the newly repaired tribal statue (works like a regular [[altar]])'. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "956a9bf9e4"
+result = "ok"
+detail = "wiki Tai Bwo Wannai Trio revid 556610 (2011-05-14), wikitext line 124 under ==Reward==: '* Ability to fight [[The Shaikahan]] (level 83, must use a ([[karambwan paste|kp]]) spear to hit it).' Matches the claim. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "93e5bc2d86"
+result = "ok"
+detail = "wiki Tai Bwo Wannai Trio revid 556610 (2011-05-14), wikitext line 125 under ==Reward==: '* Ability to take part in the [[smithing]] section of [[Otto Godblessed|Otto]]'s [[Barbarian Training|Barbarian training]].' Matches the claim. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "ac3a201087"
+result = "ok"
+detail = "wiki Tai Bwo Wannai Trio revid 556610 (2011-05-14), wikitext line 128 under ==Required for Completing==: '* Elite [[Fremennik Province Tasks]]'. The section heading reads 'Required for Completing' rather than 'Required for:', but the list item matches the claim. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "45036f668d"
+result = "ok"
+detail = "wiki Tai Bwo Wannai Trio revid 556610 (2011-05-14), wikitext line 129 under ==Required for Completing==: '* Medium and Hard [[Karamja Tasks]]'. Matches the claim. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "96e4271f8f"
+result = "ok"
+detail = "wiki-quest revid 556610 (2011-05-14), lines 32-36: 15 Agility, 30 Cooking, 5 Fishing with the level-65 Karambwan parenthetical, 30 Firemaking OR 43 Magic, optional level 53 Jogre. Quests: wiki-questreq revid 592591 (2011-04-30) line 649 maps 'Tai Bwo Wannai Trio' to '*[[Jungle Potion]]', and line 347 maps 'Jungle Potion' to '*[[Druidic Ritual]]'. The claim's Druidic Ritual is therefore the nested prerequisite of Jungle Potion, shown in the Questreq expansion rather than listed directly under Tai Bwo Wannai Trio."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "d9343451d9"
+result = "ok"
+detail = "wiki-quest revid 556610 (2011-05-14), lines 38-49 match the required-items list verbatim, including the spear, Agility potion(4), spells/bow, about 90 coins, seaweed, knife, banana, Karamjan rum, Jogre bones and antipoisons/food. Lines 51-55 (Optionally) match the optional items: Mithril grapple, Brimhaven house with Construction 40 and Home runes/tabs, Spirit Graahk, Fairy Ring CKR."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "281d198182"
+result = "ok"
+detail = "wiki-quest revid 556610 (2011-05-14), lines 17-111 (Quest details template plus walkthrough prose). Every sentence checked matches the source text; differences are only template link markup stripped ([[14 September]] to 14 September) and whitespace. The claim ends before the '===Finishing the Quest===' section (lines 113-116), which is covered by the separate step-finishing-the-quest fact."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "856e008520"
+result = "ok"
+detail = "Single source: wiki Tai Bwo Wannai Trio, revid 556610, 2011-05-14 (before build date 2011-05-23, so not source-late). Every paragraph of the claim matches the wikitext in the full text file: Musa Point prep and inventory (lines 61-63), Timfraku/Tamayu start (67-69), low-agility note (73), Cairn Isle 23 Agility (75), banana/rum/Tinsay (77), Lubufu and karambwanji (79), lake and vessel with drop trick (81), Tiadeche (87), karambwan note and return to bank (89-91), inventory (93), cooking/poison/paste/spear (95), Tamayu fight (97), monkey skin (101), seaweed sandwich and bridge (103), jogre bone burning and pasty bones (105-107), Tinsay return (109), vessel and crafting manual (111). Wikitext link markup was ignored. No conflicting statements found."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "6fac0d2ad4"
+result = "ok"
+detail = "wiki-quest revid 556610 (2011-05-14), template lines 31-36: {{Questreq|Tai Bwo Wannai Trio}} (31), {{Skillreq|Agility|15}} (32), {{Skillreq|Cooking|30}} (33), {{Skillreq|Fishing|5}} with the same parenthetical text as the claim (34), {{Skillreq|Firemaking|30}} OR {{Skillreq|Magic|43}} (35), and the optional level 53 Jogre line (36). wiki-questreq revid 592591 (2011-04-30), lines 649-650: Tai Bwo Wannai Trio lists [[Jungle Potion]] with a deeper bullet [[Druidic Ritual]], so Jungle Potion needs Druidic Ritual. Both revids are dated before the 2011-05-23 build date."
+checked = "2026-12-04"
+by = "haiku-5.5"
