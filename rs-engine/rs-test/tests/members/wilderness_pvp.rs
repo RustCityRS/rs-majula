@@ -24,7 +24,9 @@ const OUTSIDE: (u16, u16) = (3090, 3500);
 /// Level 11 (Z 3600 is (3600 - 3520) / 8 + 1).
 const DEEP: (u16, u16) = (3090, 3600);
 /// A wall of 2011 ("wilderness_wall_var1", loc 1440): 3 tiles along, 2 across, on Z 3521-3522.
-const WALL: (u16, u16) = (2950, 3521);
+/// This one has no NPC within 20 tiles: at (2950, 3521) the Chaos Temple's Monks of
+/// Zamorak (hunt cowardly) zap a passer-by, and the hit closes the warning.
+const WALL: (u16, u16) = (3163, 3521);
 const WALL_LOC: i32 = 1440;
 /// Stats, as `PlayerStat` indexes them.
 const ATTACK: usize = 0;
