@@ -180,6 +180,8 @@ if(testbit(%emote_access, ^macro_mime_glass_box) = ^false) {
 }
 return (true);
 
+// 2011's: recording vt02eG04yIM (20 December 2010) @ 1:32: the unlock is a
+// game message, "You can now use the Glass Wall emote!", not 289's mesbox.
 [proc,unlock_mime_emote]
 def_int $missing_count = 0;
 
@@ -202,7 +204,7 @@ def_int $current = 0;
 if (testbit(%emote_access, ^macro_mime_climb_rope) = ^false) {
     if ($current = $pick) {
         %emote_access = setbit(%emote_access, ^macro_mime_climb_rope);
-        ~mesbox("You can now use the Climb Rope emote!");
+        mes("You can now use the Climb Rope emote!");
         return;
     }
     $current = add($current, 1);
@@ -210,7 +212,7 @@ if (testbit(%emote_access, ^macro_mime_climb_rope) = ^false) {
 if (testbit(%emote_access, ^macro_mime_lean) = ^false) {
     if ($current = $pick) {
         %emote_access = setbit(%emote_access, ^macro_mime_lean);
-        ~mesbox("You can now use the Lean emote!"); // https://i.imgur.com/b7WvfEH.png (2005)
+        mes("You can now use the Lean emote!"); // https://i.imgur.com/b7WvfEH.png (2005)
         return;
     }
     $current = add($current, 1);
@@ -218,7 +220,7 @@ if (testbit(%emote_access, ^macro_mime_lean) = ^false) {
 if (testbit(%emote_access, ^macro_mime_glass_wall) = ^false) {
     if ($current = $pick) {
         %emote_access = setbit(%emote_access, ^macro_mime_glass_wall);
-        ~mesbox("You can now use the Glass Wall emote!");
+        mes("You can now use the Glass Wall emote!");
         return;
     }
     $current = add($current, 1);
@@ -226,7 +228,7 @@ if (testbit(%emote_access, ^macro_mime_glass_wall) = ^false) {
 if (testbit(%emote_access, ^macro_mime_glass_box) = ^false) {
     if ($current = $pick) {
         %emote_access = setbit(%emote_access, ^macro_mime_glass_box);
-        ~mesbox("You can now use the Glass Box emote!");
+        mes("You can now use the Glass Box emote!");
         return;
     }
 }
