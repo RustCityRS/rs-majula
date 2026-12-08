@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-bandit-looter-uzer"
+claim_hash = "8b3aa81724"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 2: { id = 'bandit_looter_uzer', x = 3488, y = 3028 }. Local = (3488-3456, 3028-3008) = (32,20). Only one row with this id in Void (grep of ~/src/void). No level field. Working tree read; commit e235f58 not verified (Bash disabled). Void is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-looter-uzer-2"
+claim_hash = "d41e49861b"
+result = "ok"
+detail = "Void uzer.npc-spawns.toml line 3: { id = 'bandit_looter_uzer_2', x = 3489, y = 3032 }. Local = (33,24). One row in Void. No level field. Working tree read; e235f58 not verified. Void is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-looter-uzer-3"
+claim_hash = "318e66223c"
+result = "ok"
+detail = "Void uzer.npc-spawns.toml line 4: { id = 'bandit_looter_uzer_3', x = 3496, y = 3042 }. Local = (40,34). One row in Void. No level field. Working tree read; e235f58 not verified. Void is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-looter-uzer-4"
+claim_hash = "3d82fa33d4"
+result = "ok"
+detail = "Void uzer.npc-spawns.toml line 5: { id = 'bandit_looter_uzer_4', x = 3490, y = 3040 }. Local = (34,32). One row in Void. No level field. Working tree read; e235f58 not verified. Void is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-looter-uzer-5"
+claim_hash = "ba7d79161a"
+result = "ok"
+detail = "Void uzer.npc-spawns.toml line 6: { id = 'bandit_looter_uzer_5', x = 3500, y = 3040 }. Local = (44,32). One row in Void. No level field. Working tree read; e235f58 not verified. Void is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mom2-bandit1"
+claim_hash = "74c02df6a0"
+result = "ok"
+detail = "void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 2: { id = \"bandit_looter_uzer\", x = 3488, y = 3028 }. Local = (3488-3456, 3028-3008) = (32,20). No row named mom2_bandit1 in the Void tree (grep). Numbers checked: 3456, 3519, 3008, 3071, 32, 20, line 2. Caveat: read from the working tree, not commit e235f58 (Bash disabled, could not check out the pinned commit)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mom2-bandit2"
+claim_hash = "7185e44a31"
+result = "ok"
+detail = "void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 3: { id = \"bandit_looter_uzer_2\", x = 3489, y = 3032 }. Local = (33,24). No row named mom2_bandit2 in the Void tree (grep). Numbers checked: 3456, 3008, 33, 24, line 3. Caveat: working-tree read, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mom2-bandit3"
+claim_hash = "c4dfe80e83"
+result = "ok"
+detail = "void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 4: { id = \"bandit_looter_uzer_3\", x = 3496, y = 3042 }. Local = (40,34). No row named mom2_bandit3 in the Void tree (grep). Numbers checked: 3456, 3008, 40, 34, line 4. Caveat: working-tree read, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mom2-bandit4"
+claim_hash = "ff1dd8d3d5"
+result = "ok"
+detail = "void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 5: { id = \"bandit_looter_uzer_4\", x = 3490, y = 3040 }. Local = (34,32). No row named mom2_bandit4 in the Void tree (grep). Numbers checked: 3456, 3008, 34, 32, line 5. Caveat: working-tree read, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mom2-bandit5"
+claim_hash = "bf970d5f2b"
+result = "ok"
+detail = "void data/area/kharidian_desert/uzer/uzer.npc-spawns.toml line 6: { id = \"bandit_looter_uzer_5\", x = 3500, y = 3040 }. Local = (44,32). No row named mom2_bandit5 in the Void tree (grep). Numbers checked: 3456, 3008, 44, 32, line 6. Caveat: working-tree read, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

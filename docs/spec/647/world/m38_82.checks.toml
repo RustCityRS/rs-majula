@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-cockroach-easter-2008"
+claim_hash = "0220add409"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (clone at e235f58), lines 56-63: 8 cockroach_easter_2008 entries inside the square. Local = world x minus 2432, z minus 5248: 2446,5270 -> 14,22 (line 56); 2450,5278 -> 18,30 (57); 2452,5290 -> 20,42 (58); 2453,5259 -> 21,11 (59); 2463,5266 -> 31,18 (60); 2467,5273 -> 35,25 (61); 2475,5279 -> 43,31 (62); 2479,5287 -> 47,39 (63). Lines 64-66 (z 5319, 5337, 5327) are outside the square. Numbers checked: count 8 (matches); 14,22 18,30 20,42 21,11 31,18 35,25 43,31 47,39 (all match); lines 56-63 (match). Bounds 2432-2495 and 5248-5311 are the square definition, not in the file. Rows have no level field, so no prefix. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mouse-easter-2008"
+claim_hash = "3ecd73f8b1"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml lines 44-51: 8 mouse_easter_2008 entries inside the square. Local = world minus 2432 / 5248: 2445,5286 -> 13,38 (line 44); 2446,5278 -> 14,30 (45); 2447,5289 -> 15,41 (46); 2453,5262 -> 21,14 (47); 2462,5264 -> 30,16 (48); 2479,5294 -> 47,46 (49); 2481,5283 -> 49,35 (50); 2483,5280 -> 51,32 (51). Lines 52-55 (z 5347, 5336, 5327, 5346) are outside. Numbers checked: count 8 (match); all 8 tile pairs and lines 44-51 (match). Bounds are the square definition, not in the file. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-2-easter-2008"
+claim_hash = "4751da3b1b"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml lines 40-43: 4 rat_2_easter_2008 entries, all inside the square. Local = world minus 2432 / 5248: 2470,5274 -> 38,26 (line 40); 2482,5289 -> 50,41 (41); 2483,5258 -> 51,10 (42); 2486,5289 -> 54,41 (43). Numbers checked: count 4 (match); all 4 tile pairs and lines 40-43 (match). Bounds are the square definition, not in the file. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-easter-2008"
+claim_hash = "6bc86efdff"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 (Void code, not a wiki source; judged on content only). Rows with id exactly rat_easter_2008 inside x 2432-2495, z 5248-5311: lines 30-37 (8 rows). Local = world - (2432, 5248): line 30 (2449,5267)->17,19; line 31 (2454,5270)->22,22; line 32 (2455,5277)->23,29; line 33 (2458,5272)->26,24; line 34 (2458,5278)->26,30; line 35 (2475,5286)->43,38; line 36 (2480,5271)->48,23; line 37 (2481,5265)->49,17. Lines 38-39 (z 5328, 5323) fall outside the mapsquare and rat_2_easter_2008 rows are a different id. Numbers: count 8 matches; all 16 local coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-easter-2009"
+claim_hash = "6cce3fdd19"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 (Void code, judged on content only). Rows with id rat_easter_2009 in bounds: lines 2-6 (5 rows). Local = world - (2432, 5248): line 2 (2440,5287)->8,39; line 3 (2441,5284)->9,36; line 4 (2446,5298)->14,50; line 5 (2474,5300)->42,52; line 6 (2474,5305)->42,57. Numbers: count 5 matches; all 10 local coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snail-easter-2008"
+claim_hash = "b810df1c93"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 (Void code, judged on content only). Rows with id snail_easter_2008 in bounds: lines 90-98 (9 rows); line 99 (2491,5325) has z 5325, outside the mapsquare. Local = world - (2432, 5248): line 90 (2439,5278)->7,30; line 91 (2441,5281)->9,33; line 92 (2444,5300)->12,52; line 93 (2451,5256)->19,8; line 94 (2468,5263)->36,15; line 95 (2472,5260)->40,12; line 96 (2473,5268)->41,20; line 97 (2481,5298)->49,50; line 98 (2485,5301)->53,53. Numbers: count 9 matches; all 18 local coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-easter-2008"
+claim_hash = "cc4d912c0f"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 (Void code, judged on content only). Rows with id spider_easter_2008 in bounds: lines 67-83 (17 rows); lines 84-89 have z 5329-5342 and fall outside the mapsquare. Local = world - (2432, 5248): line 67 (2439,5291)->7,43; line 68 (2440,5273)->8,25; line 69 (2440,5290)->8,42; line 70 (2443,5270)->11,22; line 71 (2451,5266)->19,18; line 72 (2452,5293)->20,45; line 73 (2455,5266)->23,18; line 74 (2459,5265)->27,17; line 75 (2462,5271)->30,23; line 76 (2463,5262)->31,14; line 77 (2470,5280)->38,32; line 78 (2472,5294)->40,46; line 79 (2475,5295)->43,47; line 80 (2482,5271)->50,23; line 81 (2484,5277)->52,29; line 82 (2487,5270)->55,22; line 83 (2489,5277)->57,29. Numbers: count 17 matches; all 34 local coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-easter08-cockroach"
+claim_hash = "b60d0ad880"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_cockroach. Lines 56-63 are id cockroach_easter_2008 at the same 8 tiles as ours (local 14,22 18,30 20,42 21,11 31,18 35,25 43,31 47,39; world 2446,5270 2450,5278 2452,5290 2453,5259 2463,5266 2467,5273 2475,5279 2479,5287). Lines 64-66 (2477,5319 2481,5337 2488,5327) fall outside z 5248-5311. Numbers: 8 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-mousey"
+claim_hash = "a42dd95038"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_mousey. Lines 44-51 are id mouse_easter_2008 at the same 8 tiles as ours (local 13,38 14,30 15,41 21,14 30,16 47,46 49,35 51,32; world 2445,5286 2446,5278 2447,5289 2453,5262 2462,5264 2479,5294 2481,5283 2483,5280). Lines 52-55 fall outside z 5248-5311. Numbers: 8 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-rat"
+claim_hash = "3b824f0d8c"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_rat. Lines 30-37 are id rat_easter_2008 at the same 8 tiles as ours (local 17,19 22,22 23,29 26,24 26,30 43,38 48,23 49,17; world 2449,5267 2454,5270 2455,5277 2458,5272 2458,5278 2475,5286 2480,5271 2481,5265). Lines 38-39 fall outside z 5248-5311. Numbers: 8 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-rat2"
+claim_hash = "d9603ddf95"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_rat2. Lines 2-6 are id rat_easter_2009 at the same 5 tiles as ours (local 8,39 9,36 14,50 42,52 42,57; world 2440,5287 2441,5284 2446,5298 2474,5300 2474,5305). Numbers: 5 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-rat3"
+claim_hash = "90f39bfcb2"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_rat3. Lines 40-43 are id rat_2_easter_2008 at the same 4 tiles as ours (local 38,26 50,41 51,10 54,41; world 2470,5274 2482,5289 2483,5258 2486,5289). Numbers: 4 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-snails"
+claim_hash = "53ac92a9c9"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_snails. Lines 90-98 are id snail_easter_2008 at 9 tiles (local 7,30 9,33 12,52 19,8 36,15 40,12 41,20 49,50 53,53), all in bounds and matching ours. Line 99 (2491,5325) falls outside z 5248-5311. Numbers: 9 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-spider"
+claim_hash = "645ad973ac"
+result = "wrong"
+detail = "Void easter_2009.npc-spawns.toml (working-tree copy; e235f58 not re-checked, no shell): no row named easter08_spider. Lines 67-83 are id spider_easter_2008 at 17 tiles, all in bounds and matching ours (local 7,43 8,25 8,42 11,22 19,18 20,45 23,18 27,17 30,23 31,14 38,32 40,46 43,47 50,23 52,29 55,22 57,29). Lines 84-89 fall outside z 5248-5311 or belong to other squares. Numbers: 17 rows in bounds, all coordinates match; id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"

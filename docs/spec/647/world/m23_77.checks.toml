@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-golem-guard-uzer-mastaba"
+claim_hash = "a0d323bd33"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml line 2: { id = golem_guard_uzer_mastaba, x = 1483, y = 4950 }. Local x = 1483-1472 = 11, local z = 4950-4928 = 22, so [11,22] matches. Count 1: this is the only golem_guard_uzer_mastaba row in the file. The row has no level field, so no level prefix. The square bounds 1472-1535 and 4928-4991 are mapsquare arithmetic (23x64, 77x64) and are not stated in the source; the row lies inside them. Read from the working tree; the @e235f58 pin was not verified because git is not available in this session. Void code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golems-remains-uzer-mastaba"
+claim_hash = "8db14bf97a"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml line 3: { id = golems_remains_uzer_mastaba, x = 1523, y = 4957, members = true }. Local x = 1523-1472 = 51, local z = 4957-4928 = 29, so [51,29] matches. Count 1: the only row for this id in the file. The members = true flag is not part of the claim. Square bounds are mapsquare arithmetic and not stated in the source; the row lies inside them. Read from the working tree; the @e235f58 pin was not verified because git is not available in this session. Void code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mom2-golem-head"
+claim_hash = "8dce721846"
+result = "ok"
+detail = "Void source uzer_mastaba.npc-spawns.toml (read from the working tree in ~/src/void; I could not check out commit e235f58 to confirm it matches). Grep for mom2_ across ~/src/void finds no row named mom2_golem_head. Line 3 is { id = \"golems_remains_uzer_mastaba\", x = 1523, y = 4957, members = true }. Local coords against the square origin (1472, 4928): 1523-1472 = 51, 4957-4928 = 29, so [51,29] matches. The row has no level field, so no level prefix. Numbers checked: 1472, 1535, 4928, 4991 (square bounds, from the task), 51, 29 (derived local coords, verified by subtraction), line 3. All match. Void is code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mom2-stone-golem"
+claim_hash = "3ba107056e"
+result = "ok"
+detail = "Void source uzer_mastaba.npc-spawns.toml (read from the working tree in ~/src/void; I could not check out commit e235f58 to confirm it matches). Grep for mom2_ across ~/src/void finds no row named mom2_stone_golem. Line 2 is { id = \"golem_guard_uzer_mastaba\", x = 1483, y = 4950 }. Local coords against the square origin (1472, 4928): 1483-1472 = 11, 4950-4928 = 22, so [11,22] matches. The row has no level field, so no level prefix. Numbers checked: 1472, 1535, 4928, 4991 (square bounds, from the task), 11, 22 (derived local coords, verified by subtraction), line 2. All match. Void is code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

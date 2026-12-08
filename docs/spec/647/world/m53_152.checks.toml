@@ -1,0 +1,16 @@
+[[checks]]
+fact = "item-druid-pouch-empty"
+claim_hash = "76bce0d21e"
+result = "ok"
+detail = "content/289/maps/o53_152.jm2 (289 code, not date-judged) has two lines: `0 51 13: druid_pouch_empty 1` and `1 51 13: druid_pouch_empty 1`. That is two spawns, at level 0 and level 1, both at local 51,13, matching the claim's count of 2 and tiles [0:51,13 1:51,13]. Lines match the cited '> 1:' and '> 2:' lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-druid-pouch"
+claim_hash = "5c2c1030a8"
+result = "ok"
+detail = "Void data/quest/members/nature_spirit/nature_spirit.item-spawns.toml line 3: { id = \"druid_pouch\", x = 3443, y = 9741, delay = 100, members = true }. The file has one spawn row, so Void 1 holds. Local x = 3443 - 3392 = 51 and local z = 9741 - 9728 = 13, matching 51,13. The row has no level field, so no level prefix. delay = 100 matches. Inside the mapsquare bounds (x 3392-3455, z 9728-9791). Caveat: Bash is disabled in this session, so I could not run git show e235f58. I read the working-tree copy of the file, which matches the claim; I did not confirm it is byte-identical to the e235f58 blob. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"

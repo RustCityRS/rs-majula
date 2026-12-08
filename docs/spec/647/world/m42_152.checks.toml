@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "eb77e9c377"
+result = "ok"
+detail = "289 content/289/maps/n42_152.jm2: 5 bat lines, at lines 8 (0 15 6), 33 (0 42 41), 34 (0 43 35), 35 (0 43 46), 36 (0 46 42). Matches the claimed count of 5 and the tiles. Full file read; no other bat lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smallscorpion"
+claim_hash = "15ba0f2817"
+result = "ok"
+detail = "289 content/289/maps/n42_152.jm2: 20 smallscorpion lines (13-32), tiles 0 22 25, 0 23 18, 0 24 13, 0 24 21, 0 24 26, 0 25 14, and so on. Matches 289 20 and the listed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-shadow-warrior"
+claim_hash = "20e19b0ab6"
+result = "ok"
+detail = "void data/area/kandarin/legends_guild/dungeon/legends_guild_dungeon.npc-spawns.toml lines 2-20 (working tree, not checked at e235f58): 19 shadow_warrior entries, world to local with base 2688,9728 = 5,48 9,45 9,51 12,42 12,46 12,49 13,53 15,42 15,46 15,51 17,29 17,32 17,38 18,25 18,35 18,44 19,28 19,33 20,30, matching the claim exactly and the line numbers 2-20. 289 n42_152.jm2: shadow_warrior at lines 1-7 and 9-12 = 11 entries, level 0, tiles 5,48 9,45 9,51 12,42 12,46 12,49 13,53 15,42 15,46 15,51 18,44 (the claim's first six plus +5). Line 8 is bat, not shadow_warrior. Later code only, not a 2011 source. Bounds 2688/2751/9728/9791 are the square frame, not in the cited text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "5405305615"
+result = "unresolved"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 94-98 are id giant_bat at world (2703,9734), (2730,9769), (2731,9763), (2731,9774), (2734,9770). Relative to base 2688,9728 these are local (15,6), (42,41), (43,35), (43,46), (46,42). Rows have no level field. These are the only giant_bat rows in the square (5 total), so Void 5 matches. 289 content/289/maps/n42_152.jm2 lines 8, 33, 34, 35, 36 place the same five local tiles at level 0 but name them 'bat'; there is no giant_bat row. Void says giant_bat and 289 says bat for the same tiles, and no third source settles the name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pit-scorpion"
+claim_hash = "81c9089168"
+result = "unresolved"
+detail = "Void data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml lines 113-132 are id pit_scorpion (Legends' Guild Dungeon block). Their world coords map to the claimed local tiles in order: (22,25), (23,18), (24,13), (24,21), (24,26), (25,14), (27,21), (28,16), (30,23), (32,14), (32,31), (33,18), (33,26), (35,10), (35,16), (36,21), (37,30), (39,13), (39,19), (40,16), with base 2688,9728. That is 20 rows with no level field, and no other pit_scorpion rows fall in the square. Void count 20 matches. 289 content/289/maps/n42_152.jm2 lines 13-32 place the same 20 local tiles at level 0 but name them 'smallscorpion'; there is no pit_scorpion row. Void says pit_scorpion and 289 says smallscorpion for the same tiles, and no third source settles the name."
+checked = "2026-12-08"
+by = "haiku-5.5"

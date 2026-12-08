@@ -200,22 +200,28 @@ def load_void(kind):
     """{(mx, mz): [dict(id,x,z,level,delay,amount,members,file)]} from Void's *.{kind}-spawns.toml."""
     out = collections.defaultdict(list)
     for f in sorted((VOID / "data").rglob(f"*.{kind}-spawns.toml")):
-        for line in f.read_text(errors="replace").splitlines():
-            m = SPAWN_RE.search(line)
-            if not m:
+        for ln, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+            if line.lstrip().startswith("#"):
                 continue
-            rest = m.group(2)
-
-            def num(k):
-                mm = re.search(rf"\b{k}\s*=\s*(-?\d+)", rest)
-                return int(mm.group(1)) if mm else None
-            x, y = num("x"), num("y")
-            if x is None or y is None:
-                continue
-            out[(x >> 6, y >> 6)].append(dict(
-                id=m.group(1), x=x & 63, z=y & 63, level=num("level") or 0, delay=num("delay"),
-                amount=num("amount"), members="members = true" in rest, file=f.relative_to(VOID).as_posix()))
+            # a line can hold more than one { ... } row (Void line 55 of stronghold_of_security)
+            for m in SPAWN_RE.finditer(line):
+                load_void_row(out, f, m, ln)
     return out
+
+
+def load_void_row(out, f, m, ln=0):
+    """Add one Void { id = ... } row to out."""
+    rest = m.group(2)
+
+    def num(k):
+        mm = re.search(rf"\b{k}\s*=\s*(-?\d+)", rest)
+        return int(mm.group(1)) if mm else None
+    x, y = num("x"), num("y")
+    if x is None or y is None:
+        return
+    out[(x >> 6, y >> 6)].append(dict(
+        id=m.group(1), x=x & 63, z=y & 63, level=num("level") or 0, lg=num("level") is not None, delay=num("delay"),
+        amount=num("amount"), members="members = true" in rest, file=f.relative_to(VOID).as_posix(), line=ln))
 
 
 # ---------------------------------------------------------------- maps
@@ -780,6 +786,23 @@ def write_music(out, rows, regions, scripts):
 
 
 # ---------------------------------------------------------------- squares
+def fmt_void(rows, n=20):
+    """Void tiles as local x,z with the Void file line of each row (and the file when rows come from
+    more than one, as Void sometimes files a row under another area's file); the level only where
+    the Void row has a level field."""
+    rows = sorted(rows, key=lambda r: (r["level"], r["x"], r["z"]))
+    many = len({r["file"] for r in rows}) > 1
+    s = " ".join((f"{r['level']}:" if r["lg"] else "") + f"{r['x']},{r['z']}"
+                 + (f" ({r['file'].rsplit('/', 1)[-1]}:{r['line']})" if many else f" (line {r['line']})") for r in rows[:n])
+    return "Void local x,z (level: prefix only where the Void row has a level field) [" + s + (f" +{len(rows) - n} more" if len(rows) > n else "") + "]"
+
+
+def bounds(sq):
+    """World tile bounds of a mapsquare, so a reader counts only the rows inside it."""
+    x0, z0 = sq[0] * 64, sq[1] * 64
+    return f"world x {x0}-{x0 + 63}, z {z0}-{z0 + 63}; Void rows outside these bounds belong to other squares"
+
+
 def fmt_tiles(tiles, n=6):
     s = " ".join(f"{l}:{x},{z}" for l, x, z in tiles[:n])
     return s + (f" +{len(tiles) - n}" if len(tiles) > n else "")
@@ -963,22 +986,50 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
         for nm, d in sorted(names.items()):
             o, a, v = d["ours"], d["289"], d["void"]
             srcs = []
-            claim = f"Spawns of {nm}: 647 file {len(o)}"
-            if a:
-                claim += f", 289 {len(a)}"
-            if v:
-                claim += f", Void {len(v)}"
-            claim += ". Tiles (level:x,z): "
-            claim += f"647 [{fmt_tiles(sorted(o))}]" if o else "647 none"
-            note = []
-            if sq in n289 and (a or o):
+            parts = ([f"289 {len(a)}"] if a else []) + ([f"Void {len(v)}"] if v else [])
+            claim = f"Spawns of {nm} inside this mapsquare ({bounds(sq)}): {', '.join(parts)}. Tiles: " if parts else ""
+            note = [f"ours (647 spawn file, impl): {len(o)} at [{fmt_tiles(sorted(o))}]" if o else "ours (647 spawn file): none"]
+            if sq in n289:
                 srcs.append(w.source("s289-n", "289", ref=rel(n289[sq])))
             if v:
-                srcs.append(w.source("void-npc", "void", ref=f"{vfiles[0]}@{vhash}" if len(vfiles) == 1 else f"{vfiles[0]}@{vhash} (+{len(vfiles) - 1} more)"))
-            if a:
-                claim += f"; 289 [{fmt_tiles(sorted(a))}]"
-            if v:
-                claim += f"; Void [{fmt_tiles(sorted(v))}]"
+                nvf = sorted({x["file"] for x in voidn if x["id"] == nm})
+                srcs.append(w.source(f"void-npc-{slug(nm)}", "void", ref=f"{nvf[0]}@{vhash}" + (f" (+{len(nvf) - 1} more: {', '.join(nvf[1:])})" if len(nvf) > 1 else "")))
+            # name each tile: which other spawn the 289 file has there (only tiles where it has one)
+            # a name found on one of these tiles is then listed with every row it has in the file,
+            # so the list reads as complete (a reader counts the whole file)
+            hit289 = {n for (lv, x, z, n, c) in theirs289 if (lv, x, z) in set(o) | set(v) and n != nm}
+            by289 = collections.defaultdict(list)
+            for (lv, x, z, n, c) in theirs289:
+                if n in hit289:
+                    by289[n].append((lv, x, z))
+            hitv = {r["id"] for r in voidn if r["id"] != nm and (r["level"], r["x"], r["z"]) in set(o)}
+            vby = collections.defaultdict(list)
+            for r in voidn:
+                if r["id"] in hitv:
+                    vby[r["id"]].append(r)
+            if vby and not v:
+                avf = sorted({r["file"] for rs in vby.values() for r in rs})
+                srcs.append(w.source(f"void-npc-{slug(nm)}", "void", ref=f"{avf[0]}@{vhash}" + (f" (+{len(avf) - 1} more: {', '.join(avf[1:])})" if len(avf) > 1 else "")))
+            valias = ("; it has rows named " + "; rows named ".join(f"{n} (not {nm}) at {fmt_void(rs)}" for n, rs in sorted(vby.items()))
+                      if vby else "")
+            alias = ("; it has rows named " + "; rows named ".join(f"{n} (not {nm}) at level:x,z [{fmt_tiles(sorted(set(ts)), 40)}] ({len(ts)} rows in the file)" for n, ts in sorted(by289.items()))
+                     if by289 and not a else "")
+            if parts:
+                claim += "; ".join(([f"289 level:x,z [{fmt_tiles(sorted(a))}]"] if a else []) + ([fmt_void([x for x in voidn if x["id"] == nm])] if v else []))
+                if not a and sq in n289:
+                    claim += f". The 289 map file for this square has no spawn named {nm}" + alias
+            elif sq in n289:
+                claim = f"The 289 map file for this square has no spawn named {nm}" + alias
+                if vby:
+                    claim += f". Void's spawn rows for this square have no row named {nm}" + valias
+                else:
+                    note.append(f"Void has no row named {nm} on this square")
+            elif vby:
+                # no 289 map file for this square: that absence is a note, the claim keeps what Void shows
+                claim = f"Void's spawn rows for this square ({bounds(sq)}) have no row named {nm}" + valias
+                note.append("content/289/maps has no n file for this square")
+            else:
+                claim = f"Spawns of {nm}: no 289 or Void source on this square"
             if a:
                 miss = sorted(set(a) - set(o))
                 extra = sorted(set(o) - set(a))
@@ -994,7 +1045,7 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
             if cache_n:
                 srcs.append(w.source(f"c-npc-{nm}", "cache", ref=f"npc:{nm}"))
                 if cache_n.get("members") == "yes":
-                    note.append("members npc (skipped on a free world)")
+                    note.append("all.npc members=yes, so a free world skips it (cache, not Void or 289)")
             elif o or a:
                 note.append("IMPL BUG: spawn names an npc missing from all.npc" if o else "npc name not in all.npc")
             gap_srcs = [s for s in srcs if not s.startswith("c-npc")]
@@ -1032,24 +1083,30 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
             if date <= CUTOFF:
                 wsrcs.append(w.source(f"wiki-{r}", "wiki", ref=f"{title}, revid {r}", date=date,
                                       url=f"https://wiki.runescape.tylertelis.com/index.php?oldid={r}"))
-        if head:
-            srcs = list(wsrcs) + ([w.source("s289-o", "289", ref=rel(o289[sq]))] if sq in o289 else [])
-            status = "single" if wsrcs else ("gap" if srcs else "unknown")
-            w.fact("ground-provenance", "spawns", "Provenance written in the 647 o-file header: " + htxt[:900],
-                   srcs, status, impl=f"{rel(opath)}:1", needs="check each quoted wiki line against the revision" if status != "unknown" else "a 2011 source for these spawns")
+        quotes = [q.strip() for q in re.findall(r'"([^"]+)"', htxt)]
+        if head and wsrcs and quotes:
+            # Only the quoted wiki lines are 2011 claims; the rest of the header is our own
+            # commentary (tile counts, cache notes), kept as a note for the reviewer.
+            titles = "; ".join(f"{wiki_revs[r][0]} rev {r}" for r in revs if wiki_revs[r][1] <= CUTOFF)
+            w.fact("ground-provenance", "spawns",
+                   f"The 2011 wiki ({titles}) writes of these ground item spawns: " + " / ".join(f'"{q}"' for q in quotes)[:900],
+                   wsrcs, "single", impl=f"{rel(opath)}:1",
+                   note="the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): " + htxt[:900],
+                   needs="a second 2011 source naming these spawns")
         for nm, d in sorted(items.items()):
             o, a, v = d["ours"], d["289"], d["void"]
             srcs, note = [], []
-            claim = f"Ground spawns of {nm}: 647 {len(o)}" + (f", 289 {len(a)}" if a else "") + (f", Void {len(v)}" if v else "")
-            claim += f". Tiles (level:x,z): 647 [{fmt_tiles(sorted(o))}]" if o else ". 647 has none"
+            note.append(f"ours (647 o-file, impl): {len(o)} at [{fmt_tiles(sorted(o))}]" if o else "ours (647 o-file): none")
+            parts = ([f"289 {len(a)}"] if a else []) + ([f"Void {len(v)}"] if v else [])
+            claim = f"Ground spawns of {nm} inside this mapsquare ({bounds(sq)}): {', '.join(parts)}. Tiles: " if parts else (f"Ground spawn of {nm} on this square, named by the 2011 wiki line quoted in the o-file header" if (o and wsrcs) else f"Ground spawns of {nm}: none in 289 or Void on this square")
             if a:
-                claim += f"; 289 [{fmt_tiles(sorted(a))}]"
+                claim += f"289 level:x,z [{fmt_tiles(sorted(a))}]"
                 srcs.append(w.source("s289-o", "289", ref=rel(o289[sq])))
             if v:
-                vf = sorted({x["file"] for x in vitems})
-                srcs.append(w.source("void-item", "void", ref=f"{vf[0]}@{vhash}" + (f" (+{len(vf) - 1} more)" if len(vf) > 1 else "")))
+                vf = sorted({x["file"] for x in vitems if x["id"] == nm})
+                srcs.append(w.source(f"void-item-{slug(nm)}", "void", ref=f"{vf[0]}@{vhash}" + (f" (+{len(vf) - 1} more)" if len(vf) > 1 else "")))
                 dl = sorted({x["delay"] for x in vitems if x["id"] == nm and x["delay"]})
-                claim += f"; Void [{fmt_tiles(sorted(v))}]" + (f" respawn delay {short(dl, 3)} ticks (Void's unit)" if dl else "")
+                claim += ("; " if a else "") + fmt_void([x for x in vitems if x["id"] == nm]) + (f"; Void rows give delay = {short(dl, 3)}" if dl else "")
             others = set(a) | set(v)
             if others - set(o):
                 note.append(f"IMPL GAP: ground spawn(s) in {'289' if a else 'Void'} missing from 647: {fmt_tiles(sorted(others - set(o)))}")

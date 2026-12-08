@@ -15,7 +15,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-gull-wilderness"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lobster-wilderness"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-rook"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rook-temple-trekking"
 kind = "void"
 ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
 
@@ -30,38 +45,40 @@ impl = "content/647/maps/l53_56.jm2:1"
 [[facts]]
 id = "npc-gull-wilderness"
 section = "spawns"
-claim = "Spawns of gull_wilderness: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:0,19 0:24,24 0:39,40]"
-sources = ["void-npc"]
+claim = "Spawns of gull_wilderness inside this mapsquare (world x 3392-3455, z 3584-3647; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,19 (line 24) 24,24 (line 26) 39,40 (line 27)]"
+sources = ["void-npc-gull-wilderness"]
 status = "gap"
 see = "npcs/gull_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:0,19 0:24,24 0:39,40"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:0,19 0:24,24 0:39,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lobster-wilderness"
 section = "spawns"
-claim = "Spawns of lobster_wilderness: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:11,30 0:19,41 0:47,49]"
-sources = ["void-npc"]
+claim = "Spawns of lobster_wilderness inside this mapsquare (world x 3392-3455, z 3584-3647; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,30 (line 44) 19,41 (line 45) 47,49 (line 46)]"
+sources = ["void-npc-lobster-wilderness"]
 status = "gap"
 see = "npcs/lobster_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,30 0:19,41 0:47,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,30 0:19,41 0:47,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-surface-rook"
 section = "spawns"
-claim = "Spawns of rand_surface_rook: 647 file 3. Tiles (level:x,z): 647 [0:4,30 0:14,47 0:25,60]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named rand_surface_rook; it has rows named rook_temple_trekking (not rand_surface_rook) at Void local x,z (level: prefix only where the Void row has a level field) [4,30 (line 39) 14,47 (line 40) 25,60 (line 41)]"
+sources = ["void-npc-rand-surface-rook"]
+status = "gap"
 see = "npcs/rand_surface_rook"
 impl = "content/647/maps/n53_56.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:4,30 0:14,47 0:25,60]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rook-temple-trekking"
 section = "spawns"
-claim = "Spawns of rook_temple_trekking: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:4,30 0:14,47 0:25,60]"
-sources = ["void-npc"]
+claim = "Spawns of rook_temple_trekking inside this mapsquare (world x 3392-3455, z 3584-3647; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,30 (line 39) 14,47 (line 40) 25,60 (line 41)]"
+sources = ["void-npc-rook-temple-trekking"]
 status = "gap"
 see = "npcs/rook_temple_trekking"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

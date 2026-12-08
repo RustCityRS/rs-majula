@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-dagannoth-prime"
+claim_hash = "43609b6bec"
+result = "ok"
+detail = "void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml line 62: { id = 'dagannoth_prime', x = 2911, y = 4451 }, the only prime row in the file. Local = 2911-2880 = 31, 4451-4416 = 35, so [31,35] and line 62 match. Row has no level field, so no level prefix. Count 1 matches 'Void 1'. Bounds 2880/2943/4416/4479 are the square origin (45*64, 69*64) from the spec header, not text in the Void file. Read from working tree; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-rex"
+claim_hash = "efd8f6e7cb"
+result = "ok"
+detail = "void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml line 63: { id = 'dagannoth_rex', x = 2913, y = 4445 }, the only rex row. Local = 2913-2880 = 33, 4445-4416 = 29, so [33,29] and line 63 match. No level field. Count 1 matches. Bounds are the square origin from the spec header, not in the Void file. Read from working tree; e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-supreme"
+claim_hash = "801a00eb4c"
+result = "ok"
+detail = "void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml line 61: { id = 'dagannoth_supreme', x = 2906, y = 4448 }, the only supreme row. Local = 2906-2880 = 26, 4448-4416 = 32, so [26,32] and line 61 match. No level field. Count 1 matches. Bounds are the square origin from the spec header, not in the Void file. Read from working tree; e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spinolyp"
+claim_hash = "4a056bdcd4"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 lines 129-132: spinolyp at (2903,2464)->local 23,48; (2919,4464)->39,48; (2922,4464)->42,48; (2928,4457)->48,41. Count 4. Matches claim (4 tiles, no level field)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spinolyp-2"
+claim_hash = "1db00692d1"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 lines 137-141: spinolyp_2 at (2898,4455)->18,39; (2900,4437)->20,21; (2906,4433)->26,17; (2910,4432)->30,16; (2916,4465)->36,49. Count 5. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spinolyp-3"
+claim_hash = "6a8dc86292"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 line 149: spinolyp_3 at (2926,4460)->46,44. Count 1. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suspicious-water"
+claim_hash = "7443930347"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 lines 126-128: suspicious_water at (2899,4459)->19,43; (2907,4465)->27,49; (2932,4453)->52,37. Count 3. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suspicious-water-2"
+claim_hash = "10eff1159e"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 lines 133-136: suspicious_water_2 at (2896,4440)->16,24; (2896,4452)->16,36; (2918,4432)->38,16; (2933,4441)->53,25. Count 4. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suspicious-water-3"
+claim_hash = "f4ccffbe21"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml@e235f58 lines 142-148: suspicious_water_3 at (2898,4437)->18,21; (2901,4461)->21,45; (2911,4466)->31,50; (2915,4432)->35,16; (2927,4432)->47,16; (2931,4446)->51,30; (2932,4450)->52,34. Count 7. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x1"
+claim_hash = "d3e95ad3f8"
+result = "ok"
+detail = "Void waterbirth_island.npc-spawns.toml (main = e235f58) lines 129-132: spinolyp at (2903,4464), (2919,4464), (2922,4464), (2928,4457) = local (23,48), (39,48), (42,48), (48,41). No dagannoth_water_creature* row anywhere in the file. In-bounds rows (x 2880-2943, z 4416-4479) are only lines 61-63 and 126-149."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x12"
+claim_hash = "d49d11aaf3"
+result = "ok"
+detail = "Void lines 137-141: spinolyp_2 at (2898,4455), (2900,4437), (2906,4433), (2910,4432), (2916,4465) = local (18,39), (20,21), (26,17), (30,16), (36,49). Five rows. No dagannoth_water_creature* row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x13"
+claim_hash = "16185e755e"
+result = "ok"
+detail = "Void line 149: spinolyp_3 at (2926,4460) = local (46,44). One row. No dagannoth_water_creature* row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x1-invisible"
+claim_hash = "b50356d2ee"
+result = "ok"
+detail = "Void lines 126-128: suspicious_water at (2899,4459), (2907,4465), (2932,4453) = local (19,43), (27,49), (52,37). No dagannoth_water_creature* row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x1-invisible2"
+claim_hash = "189b9ac98a"
+result = "ok"
+detail = "Void lines 133-136: suspicious_water_2 at (2896,4440), (2896,4452), (2918,4432), (2933,4441) = local (16,24), (16,36), (38,16), (53,25). Four rows. No dagannoth_water_creature* row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-water-creature-1x1-invisible3"
+claim_hash = "f0f02a9155"
+result = "ok"
+detail = "Void lines 142-148: suspicious_water_3 at (2898,4437), (2901,4461), (2911,4466), (2915,4432), (2927,4432), (2931,4446), (2932,4450) = local (18,21), (21,45), (31,50), (35,16), (47,16), (51,30), (52,34). Seven rows. No dagannoth_water_creature* row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagcave-magic-boss"
+claim_hash = "66a7cb520a"
+result = "ok"
+detail = "Void line 62: dagannoth_prime at (2911,4451) = local (31,35). One row. No dagcave_magic_boss row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagcave-melee-boss"
+claim_hash = "09247bbdf5"
+result = "ok"
+detail = "Void line 63: dagannoth_rex at (2913,4445) = local (33,29). One row. No dagcave_melee_boss row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagcave-ranged-boss"
+claim_hash = "5b9a9c32bc"
+result = "ok"
+detail = "Void line 61: dagannoth_supreme at (2906,4448) = local (26,32). One row. No dagcave_ranged_boss row in file."
+checked = "2026-12-08"
+by = "haiku-5.5"

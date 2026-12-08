@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-rook-temple-trekking"
+claim_hash = "b37a0a856e"
+result = "ok"
+detail = "Void data/minigame/temple_trekking/temple_trekking.npc-spawns.toml line 3: { id = \"rook_temple_trekking\", x = 2035, y = 5044 }. Grep finds exactly one rook_temple_trekking row, so 'Void 1' matches. Local x = 2035 - 1984 = 51 and local z = 5044 - 4992 = 52, so 'Tiles [51,52 (line 3)]' matches. The row has no level field, so no level prefix is needed. The square bounds 1984, 2047, 4992 and 5055 come from the mapsquare header in the task, not from the Void file; the row's x and z fall inside them. The spec's claim was checked against the working-tree file, not the e235f58 commit (see the first entry's note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-surface-rook"
+claim_hash = "9cc2b77719"
+result = "ok"
+detail = "void data/minigame/temple_trekking/temple_trekking.npc-spawns.toml line 3: { id = \"rook_temple_trekking\", x = 2035, y = 5044 }. Local x 2035-1984 = 51, local z 5044-4992 = 52, so [51,52] at line 3 matches. A whole-repo grep of ~/src/void for rand_surface_rook returns no matches, so no such row exists. The other rows in the file are outside the square's bounds (x 2599, 3481, 3480, 3482, 3515 and y values far outside 4992-5055, except zombie at y 5045 which has x 2599, outside 1984-2047). Caveat: git is disabled in this session, so I read the working-tree file rather than the e235f58 blob; the content matched the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

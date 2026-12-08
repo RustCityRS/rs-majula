@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:barrows_short_grass_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chuck-desert-island"
+kind = "void"
+ref = "data/quest/members/hunt_for_red_raktuber/desert_island/desert_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-rak-polar-bear-palm-tree"
 kind = "void"
 ref = "data/quest/members/hunt_for_red_raktuber/desert_island/desert_island.npc-spawns.toml@e235f58"
 
@@ -39,18 +44,20 @@ impl = "content/647/maps/l44_40.jm2:1"
 [[facts]]
 id = "npc-chuck-desert-island"
 section = "spawns"
-claim = "Spawns of chuck_desert_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,22]"
-sources = ["void-npc"]
+claim = "Spawns of chuck_desert_island inside this mapsquare (world x 2816-2879, z 2560-2623; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,22 (line 2)]"
+sources = ["void-npc-chuck-desert-island"]
 status = "gap"
 see = "npcs/chuck_desert_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-rak-polar-bear-palm-tree"
 section = "spawns"
-claim = "Spawns of peng_rak_polar_bear_palm_tree: 647 file 1. Tiles (level:x,z): 647 [0:49,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 2560-2623; Void rows outside these bounds belong to other squares) have no row named peng_rak_polar_bear_palm_tree; it has rows named chuck_desert_island (not peng_rak_polar_bear_palm_tree) at Void local x,z (level: prefix only where the Void row has a level field) [49,22 (line 2)]"
+sources = ["void-npc-peng-rak-polar-bear-palm-tree"]
+status = "gap"
 see = "npcs/peng_rak_polar_bear_palm_tree"
 impl = "content/647/maps/n44_40.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

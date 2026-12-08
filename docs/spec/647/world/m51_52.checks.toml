@@ -1,0 +1,217 @@
+[[checks]]
+fact = "npc-artist2"
+claim_hash = "a385793abd"
+result = "ok"
+detail = "content/289/maps/n51_52.jm2 line 5: '0 10 62: artist2' (one spawn, level 0, x 10, z 62). Matches the 289 count and tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "dca09c3a58"
+result = "ok"
+detail = "content/289/maps/n51_52.jm2 line 11: '0 32 19: darkbear' (one spawn, level 0, x 32, z 19)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunk2"
+claim_hash = "cb2bc0a905"
+result = "ok"
+detail = "content/289/maps/n51_52.jm2 line 3: '0 4 61: drunk2' (one spawn, level 0, x 4, z 61)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler2"
+claim_hash = "8d32e5485e"
+result = "ok"
+detail = "content/289/maps/n51_52.jm2 line 4: '0 6 63: gambler2' (one spawn, level 0, x 6, z 63)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "c17f105840"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2 lines 1, 2, 10: giantrat1 at 0 0 55, 0 2 53, 0 28 49 (3 spawns; the file has 12 entries in total). 289 code, undated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "2058af06d2"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2 line 12: goblin_armed at 0 47 47 (only goblin spawn in the file). 289 code, undated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cadavaberries"
+claim_hash = "13095135ae"
+result = "ok"
+detail = "s289-o content/289/maps/o51_52.jm2 lines 1, 4, 5: '0 2 33: cadavaberries 1', '0 9 47: cadavaberries 1', '0 13 42: cadavaberries 1'. Three ground spawns, level 0, at the tiles the claim lists. 289 is later code, judged only for whether it says the claim. The 'IMPL GAP' note is an implementation note, not a claim about the sources, so it is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-redberries"
+claim_hash = "cb412524ab"
+result = "ok"
+detail = "s289-o content/289/maps/o51_52.jm2 lines 2, 3, 6: '0 3 43: redberries 1', '0 7 38: redberries 1', '0 14 46: redberries 1'. Three ground spawns, level 0, at the tiles the claim lists. 289 is later code, judged only for whether it says the claim. The 'IMPL GAP' note is an implementation note, not a claim about the sources, so it is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chancy"
+claim_hash = "e2bf5e457a"
+result = "ok"
+detail = "289 n51_52.jm2 has no chancy. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 180: chancy x=3271 y=3388 gives local 7,60 (3271-3264, 3388-3328). It is the only chancy spawn row in the Void repo. Count 1 matches. Bounds are derived as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-da-vinci"
+claim_hash = "a4826e30fc"
+result = "ok"
+detail = "289 n51_52.jm2 has no da_vinci. Void varrock.npc-spawns.toml line 179: da_vinci x=3272 y=3389 gives local 8,61 (3272-3264, 3389-3328). It is the only da_vinci spawn row in the Void repo. Count 1 matches. Bounds are derived as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-lumbridge-swamp"
+claim_hash = "a6eadddb37"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml in-bounds rows: line 128 x=3264 y=3351 gives local 0,23; line 134 x=3265 y=3346 gives 1,18; line 138 x=3269 y=3351 gives 5,23; line 139 x=3265 y=3355 gives 1,27. Count 4 matches. Other rows at lines 129-133, 135-137 and 140 have x<3264 and are out of bounds. Sewer rows have y>=9863 and are out of bounds. 289 n51_52.jm2 has no giant_rat_lumbridge_swamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guidor"
+claim_hash = "29792e85be"
+result = "ok"
+detail = "289 n51_52.jm2 line 8: '0 21 53: guidor' (one spawn; count 1 matches). Void varrock.npc-spawns.toml line 183: guidor at x=3284,y=3382 -> local 20,54 (count 1 in bounds; line 182 is guidors_wife, not guidor). Numbers checked: 3264/3327/3328/3391 bounds (arithmetic for mapsquare 51,52), 289 count 1, Void count 1, 289 tile 21,53, Void tile 20,54, line 183 - all match. 289 and Void are later code, not dated sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guidors-wife"
+claim_hash = "40344b3e3d"
+result = "ok"
+detail = "289 n51_52.jm2 line 6: '0 17 55: guidors_wife' (one spawn; count 1 matches). Void varrock.npc-spawns.toml line 182: guidors_wife at x=3281,y=3383 -> local 17,55 (count 1). Numbers checked: 289 count 1, Void count 1, tile 17,55, line 182 - all match. No dated source; later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-gower-farm"
+claim_hash = "299ffb8512"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 101: musician_gower_farm at x=3289,y=3339 -> local 25,11 (count 1 in bounds). 289 n51_52.jm2: no line named musician_gower_farm (grep). Numbers checked: Void count 1, tile 25,11, line 101 - all match. No dated source; later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-burgiss"
+claim_hash = "dabaa8976d"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 201: rat_burgiss at x=3267,y=3333 -> local 3,5 (count 1 in bounds). 289 n51_52.jm2: no line named rat_burgiss (grep). Numbers checked: Void count 1, tile 3,5, line 201 - all match. No dated source; later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-defender-of-varrock"
+claim_hash = "d750082b97"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 92: stray_dog_defender_of_varrock at x=3277,y=3381 -> local 13,53 (count 1 in bounds; lines 90, 91 at x=3200 and x=3262 are outside the mapsquare, and lines 93-94 are the _2 id). 289 n51_52.jm2: no line named stray_dog_defender_of_varrock (grep). Numbers checked: Void count 1, tile 13,53, line 92 - all match. No dated source; later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "d5dead92ee"
+result = "ok"
+detail = "289 n51_52.jm2 lines 7 and 9: '0 19 27: unicorn' and '0 22 21: unicorn' (count 2 matches). Void varrock.npc-spawns.toml lines 365 and 366: unicorn at x=3283,y=3355 -> local 19,27 and x=3286,y=3349 -> local 22,21 (count 2 in bounds). Numbers checked: 289 count 2, Void count 2, tiles 19,27 and 22,21, lines 365 and 366 - all match. No dated source; later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-bear"
+claim_hash = "dcd0573472"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml:48 is black_bear at x=3296,y=3347, local 32,19 (local = world - 3264 / world - 3328). It is the only black_bear in the square, so 'Void 1' holds. 289 content/289/maps/n51_52.jm2:11 is '0 32 19: darkbear', the only row in the file, with no black_bear. Numbers: 32, 19, 48, 1, 0 all found; the bounds 3264-3327 and 3328-3391 are the square definition."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-goblin-armed-1"
+claim_hash = "0c00993dda"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2:12 is '0 47 47: goblin_armed', the only row at that tile, with no fai_barbarian_goblin_armed_1. Void data/area/misthalin/varrock/varrock.npc-spawns.toml has no fai_barbarian_goblin_armed_1; goblin_orange_hat_spear is at line 102 (3311,3375 = local 47,47) and line 176 (3312,3370 = local 48,42). Numbers: 47, 47, 102, 48, 42, 176, 1, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-12348"
+claim_hash = "0e599e69af"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2 lines 1-12 name only giantrat1 (x3), drunk2, gambler2, artist2, guidors_wife, unicorn (x2), guidor, darkbear and goblin_armed; there is no giant_rat_12348. The number 12348 is part of the absent name and appears in neither the 289 file nor the Void varrock file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8829"
+claim_hash = "7f4e1454f8"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2: no giant_rat_8829; giantrat1 at lines 1 (0 0 55), 2 (0 2 53) and 10 (0 28 49), so 3 rows. Void varrock.npc-spawns.toml:103 is giant_rat_dark_injured at 3266,3381 = local 2,53; no giant_rat_8829 exists in the file. Numbers: 0, 55, 2, 53, 28, 49, 103, 3 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "a328dc89d2"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml:103 is giant_rat_dark_injured at 3266,3381 = local 2,53; it is the only such row, so 'Void 1' holds. 289 content/289/maps/n51_52.jm2 has no giant_rat_dark_injured; giantrat1 at lines 1 (0 0 55), 2 (0 2 53) and 10 (0 28 49), so 3 rows. Numbers: 1, 2, 53, 103, 0, 55, 28, 49, 3 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-varrock"
+claim_hash = "1bf111259f"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml:155 giant_rat_varrock at 3264,3383 = local 0,55, and line 156 at 3297,3379 = local 33,51; 2 rows in the square, so 'Void 2' holds. 289 content/289/maps/n51_52.jm2 has no giant_rat_varrock; giantrat1 at lines 1, 2 and 10 (3 rows). Numbers: 2, 0, 55, 155, 33, 51, 156, 3 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-orange-hat-spear"
+claim_hash = "09f087a295"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml:102 goblin_orange_hat_spear at 3311,3375 = local 47,47 and line 176 at 3312,3370 = local 48,42. Line 70 (3259,3338) is outside the square and excluded, so 'Void 2' holds. 289 content/289/maps/n51_52.jm2:12 is '0 47 47: goblin_armed' (1 row), with no goblin_orange_hat_spear. Numbers: 2, 47, 47, 102, 48, 42, 176, 1, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hops"
+claim_hash = "05dd3f9625"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml:181 hops at 3268,3389 = local 4,61; it is the only hops row in the file, so 'Void 1' holds. 289 content/289/maps/n51_52.jm2:3 is '0 4 61: drunk2' (1 row), with no hops. Numbers: 1, 4, 61, 181, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-varrock-southeast"
+claim_hash = "55197aa29a"
+result = "ok"
+detail = "289 content/289/maps/n51_52.jm2 has no rest_musician_varrock_southeast. Void varrock.npc-spawns.toml:101 is musician_gower_farm at 3289,3339 = local 25,11, and no rest_musician_varrock_southeast exists in the file. Numbers: 25, 11, 101 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-rat"
+claim_hash = "26654f572d"
+result = "ok"
+detail = "s289-n: content/289/maps/n51_52.jm2 has no match for 'surok' (case-insensitive, 0 matches), so no surok_rat spawn. void-npc-surok-rat: data/area/misthalin/varrock/varrock.npc-spawns.toml line 201 is { id = \"rat_burgiss\", x = 3267, y = 3333 } with no level field. Local coords 3267-3264=3, 3333-3328=5, so [3,5] and line 201 match. The only 'surok' hits in that file are surok_magis at lines 98 and 335, not surok_rat. Numbers checked: 3, 5, 201, 3267, 3333, 3264, 3328 all match. Caveat: Bash was unavailable, so the Void file was read from the working tree, not blob e235f58. The working-tree line 201 matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

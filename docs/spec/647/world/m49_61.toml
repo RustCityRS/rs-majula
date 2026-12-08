@@ -45,7 +45,17 @@ kind = "289"
 ref = "content/289/maps/n49_61.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hellhound"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magic-axe"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magicaxe"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -123,28 +133,31 @@ impl = "content/647/maps/l49_61.jm2:1"
 [[facts]]
 id = "npc-hellhound"
 section = "spawns"
-claim = "Spawns of hellhound: 647 file 5, Void 4. Tiles (level:x,z): 647 [0:39,2 0:42,25 0:50,9 0:57,22 0:59,11]; Void [0:40,2 0:44,5 0:53,11 0:57,5]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of hellhound inside this mapsquare (world x 3136-3199, z 3904-3967; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,2 (line 294) 44,5 (line 295) 53,11 (line 297) 57,5 (line 296)]. The 289 map file for this square has no spawn named hellhound"
+sources = ["s289-n", "void-npc-hellhound"]
 status = "gap"
 see = "npcs/hellhound"
 impl = "content/647/maps/n49_61.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:39,2 0:42,25 0:50,9 0:57,22 0:59,11]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-axe"
 section = "spawns"
-claim = "Spawns of magic_axe: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3]"
-sources = ["void-npc"]
+claim = "Spawns of magic_axe inside this mapsquare (world x 3136-3199, z 3904-3967; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,55 (line 201) 52,57 (line 202) 53,56 (line 203) 54,55 (line 204) 55,55 (line 205) 55,57 (line 206) 56,56 (line 207) 57,54 (line 208) 58,56 (line 209)]. The 289 map file for this square has no spawn named magic_axe; it has rows named magicaxe (not magic_axe) at level:x,z [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 0:56,56 0:57,54 0:58,56] (9 rows in the file)"
+sources = ["s289-n", "void-npc-magic-axe"]
 status = "gap"
 see = "npcs/magic_axe"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magicaxe"
 section = "spawns"
-claim = "Spawns of magicaxe: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3]; 289 [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3]"
-sources = ["s289-n"]
+claim = "Spawns of magicaxe inside this mapsquare (world x 3136-3199, z 3904-3967; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3]"
+sources = ["s289-n", "void-npc-magicaxe"]
 status = "gap"
 see = "npcs/magicaxe"
 impl = "content/647/maps/n49_61.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-chaosmonk3"
+claim_hash = "b9b13e7981"
+result = "ok"
+detail = "s289-n content/289/maps/n44_153.jm2 lines 1 (0 9 18), 2 (0 12 13), 3 (0 13 16), 4 (0 13 20), 6 (0 17 16), 7 (0 18 22): 6 chaosmonk3 spawns, tiles match the claim. Line 1 is not in the lines the source listed but is in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "4d6673d1cd"
+result = "ok"
+detail = "s289-n n44_153.jm2 lines 9 (0 34 16), 11 (0 41 30), 13 (0 43 10), 14 (0 43 22), 16 (0 48 27), 19 (0 54 7), 20 (0 55 0), 21 (0 60 14): 8 poisonspider spawns, tiles match the claim (+2 = 55,0 and 60,14)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-questscorpiona"
+claim_hash = "a4d684a88d"
+result = "ok"
+detail = "s289-n n44_153.jm2 line 22 (0 61 4 questscorpiona): 1 spawn, tile [0:61,4] matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-dragon"
+claim_hash = "4bacb36379"
+result = "ok"
+detail = "Numbers: square bounds 2816-2879 / 9792-9855; 289 count 2; Void count 1; 289 tiles 0:13,34 and 0:19,32; Void line 39. 289 content/289/maps/n44_153.jm2 has black_dragon at lines 5 (0 13 34) and 8 (0 19 32), so count 2 and both tiles match. Void taverley_dungeon.npc-spawns.toml@e235f58 line 39 is {id black_dragon, x 2835, y 9824}, which is in bounds and gives local 19,32 (2835-2816, 9824-9792). It is the only black_dragon row in bounds, so Void count 1 matches. Void line 38 is black_dragon_dark, not black_dragon. Source is 289 and Void code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hellhound"
+claim_hash = "7f415e95ca"
+result = "ok"
+detail = "Numbers: 289 count 5; Void count 13; 289 tiles 0:40,55 0:41,49 0:45,45 0:48,59 0:51,48; Void lines 81-93 with local tiles 35,57 39,45 40,55 41,49 43,60 45,45 48,59 51,48 52,41 53,37 54,34 55,27 55,30. 289 n44_153.jm2 has hellhound at lines 10, 12, 15, 17 and 18, giving those five tiles, so count 5 matches. Void taverley_dungeon.npc-spawns.toml@e235f58 lines 81-93 are in bounds (x 2851-2871, z 9819-9852). Each converts to the local tile listed: for example line 81 is 2851,9849 gives 35,57, and line 93 is 2871,9822 gives 55,30. Void lines 96-107 are at x 1362-1380 and fall outside the square. The count of 13 matches. Source is 289 and Void code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kharid-scorpion-taverley-dungeon"
+claim_hash = "fb6b308bc6"
+result = "ok"
+detail = "Numbers: Void count 1; Void line 108; local 59,5. Void taverley_dungeon.npc-spawns.toml@e235f58 line 108 is {id kharid_scorpion_taverley_dungeon, x 2875, y 9797}, which is in bounds and gives local 59,5 (2875-2816, 9797-9792). It is the only such row, so count 1 matches. The 289 file n44_153.jm2 has no kharid_scorpion_taverley_dungeon line, as claimed. Source is 289 and Void code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-black-dragon2"
+claim_hash = "1361514aee"
+result = "ok"
+detail = "289 content/289/maps/n44_153.jm2 (22 rows, read in full): no row named black_dragon2. Rows named black_dragon at 0 13 34 (line 5) and 0 19 32 (line 8), so 2 rows at [0:13,34 0:19,32]. Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml (working copy, not checked at e235f58): line 38 is black_dragon_dark at x=2829,y=9826, local (13,34); no black_dragon2 anywhere in data/. Numbers checked: 13, 34, 19, 32, level 0, 2 rows, line 38, all match. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-dark"
+claim_hash = "4ba7088d90"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 38: black_dragon_dark at x=2829,y=9826, local (13,34), inside the square (2816-2879, 9792-9855). It is the only black_dragon_dark spawn in all of void/data, so the count is 1. 289 n44_153.jm2: no black_dragon_dark; rows named black_dragon at 0 13 34 (line 5) and 0 19 32 (line 8), 2 rows. Numbers checked: 2816, 2879, 9792, 9855, count 1, 13, 34, line 38, 2 rows, all match. Void and 289 are judged on content only. The 647 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-zamorak"
+claim_hash = "06c1010ff1"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml lines 21-26: monk_of_zamorak at (2825,9810),(2828,9805),(2829,9808),(2829,9812),(2833,9808),(2834,9814). Local (x-2816, y-9792) gives (9,18),(12,13),(13,16),(13,20),(17,16),(18,22), all inside the square. Count 6. 289 n44_153.jm2: chaosmonk3 at 0 9 18 (line 1), 0 12 13 (2), 0 13 16 (3), 0 13 20 (4), 0 17 16 (6), 0 18 22 (7), so 6 rows. No monk_of_zamorak row in the 289 file. Numbers checked: 2816, 2879, 9792, 9855, count 6, all listed coordinates, lines 21-26, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "46813818b9"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 252-259: poison_spider at (2850,9808),(2857,9822),(2859,9802),(2859,9814),(2864,9819),(2870,9799),(2871,9792),(2876,9806). Local gives (34,16),(41,30),(43,10),(43,22),(48,27),(54,7),(55,0),(60,14). Count 8. Other poison_spider rows (lines 229-231, 3088-3090,9943-9945) are outside the square. 289 n44_153.jm2: poisonspider at 0 34 16 (line 9), 0 41 30 (11), 0 43 10 (13), 0 43 22 (14), 0 48 27 (16), 0 54 7 (19), 0 55 0 (20), 0 60 14 (21), so 8 rows. No poison_spider row in the 289 file. Numbers checked: 2816, 2879, 9792, 9855, count 8, the listed coordinates, lines 252-259, all match. Void and 289 are judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

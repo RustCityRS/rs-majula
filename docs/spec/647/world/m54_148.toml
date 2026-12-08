@@ -40,14 +40,49 @@ kind = "cache"
 ref = "loc:hole_56865"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n54_148.jm2"
+
+[[sources]]
+id = "void-npc-kalphite-guardian"
 kind = "void"
 ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n54_148.jm2"
+id = "void-npc-kalphite-guardian-2"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-larva"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-lord"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-lord-chamber"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-queen"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-soldier"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-worker"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-539108"
@@ -83,7 +118,7 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "void-item"
+id = "void-item-potato-cactus"
 kind = "void"
 ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.item-spawns.toml@e235f58"
 
@@ -142,110 +177,118 @@ impl = "content/647/maps/l54_148.jm2:1"
 [[facts]]
 id = "npc-kalphite-guardian"
 section = "spawns"
-claim = "Spawns of kalphite_guardian: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:49,21 2:55,27]"
-sources = ["void-npc"]
+claim = "Spawns of kalphite_guardian inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:49,21 (line 24) 2:55,27 (line 23)]. The 289 map file for this square has no spawn named kalphite_guardian; it has rows named kalphite_lord (not kalphite_guardian) at level:x,z [2:49,21 2:55,27] (2 rows in the file)"
+sources = ["s289-n", "void-npc-kalphite-guardian"]
 status = "gap"
 see = "npcs/kalphite_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-guardian-2"
 section = "spawns"
-claim = "Spawns of kalphite_guardian_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,17 0:40,30]"
-sources = ["void-npc"]
+claim = "Spawns of kalphite_guardian_2 inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,17 (line 26) 40,30 (line 25)]. The 289 map file for this square has no spawn named kalphite_guardian_2; it has rows named kalphite_lord_chamber (not kalphite_guardian_2) at level:x,z [0:39,17 0:40,30] (2 rows in the file)"
+sources = ["s289-n", "void-npc-kalphite-guardian-2"]
 status = "gap"
 see = "npcs/kalphite_guardian_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-larva"
 section = "spawns"
-claim = "Spawns of kalphite_larva: 647 file 6, 289 10, Void 6. Tiles (level:x,z): 647 [0:16,18 0:19,32 0:28,38 0:35,26 0:37,20 0:39,36]; 289 [0:16,18 0:19,32 0:28,38 0:35,26 0:37,20 0:39,36 +4]; Void [0:16,18 0:19,32 0:28,38 0:35,26 0:37,20 0:39,36]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of kalphite_larva inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 10, Void 6. Tiles: 289 level:x,z [0:16,18 0:19,32 0:28,38 0:35,26 0:37,20 0:39,36 +4]; Void local x,z (level: prefix only where the Void row has a level field) [16,18 (line 37) 19,32 (line 38) 28,38 (line 39) 35,26 (line 40) 37,20 (line 41) 39,36 (line 42)]"
+sources = ["s289-n", "void-npc-kalphite-larva"]
 status = "gap"
 see = "npcs/kalphite_larva"
 impl = "content/647/maps/n54_148.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 2:11,13 2:11,31 2:30,28 2:49,52"
+note = "ours (647 spawn file, impl): 6 at [0:16,18 0:19,32 0:28,38 0:35,26 0:37,20 0:39,36]; IMPL GAP: 289 spawns not in 647: 2:11,13 2:11,31 2:30,28 2:49,52"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-lord"
 section = "spawns"
-claim = "Spawns of kalphite_lord: 647 file 2, 289 2. Tiles (level:x,z): 647 [2:49,21 2:55,27]; 289 [2:49,21 2:55,27]"
-sources = ["s289-n"]
+claim = "Spawns of kalphite_lord inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [2:49,21 2:55,27]"
+sources = ["s289-n", "void-npc-kalphite-lord"]
 status = "gap"
 see = "npcs/kalphite_lord"
 impl = "content/647/maps/n54_148.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:49,21 2:55,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-lord-chamber"
 section = "spawns"
-claim = "Spawns of kalphite_lord_chamber: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:39,17 0:40,30]; 289 [0:39,17 0:40,30]"
-sources = ["s289-n"]
+claim = "Spawns of kalphite_lord_chamber inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:39,17 0:40,30]"
+sources = ["s289-n", "void-npc-kalphite-lord-chamber"]
 status = "gap"
 see = "npcs/kalphite_lord_chamber"
 impl = "content/647/maps/n54_148.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:39,17 0:40,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-queen"
 section = "spawns"
-claim = "Spawns of kalphite_queen: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:18,24]; 289 [0:18,24]; Void [0:18,24]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of kalphite_queen inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:18,24]; Void local x,z (level: prefix only where the Void row has a level field) [18,24 (line 36)]"
+sources = ["s289-n", "void-npc-kalphite-queen"]
 status = "gap"
 see = "npcs/kalphite_queen"
 impl = "content/647/maps/n54_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-soldier"
 section = "spawns"
-claim = "Spawns of kalphite_soldier: 647 file 7, 289 7, Void 7. Tiles (level:x,z): 647 [2:7,9 2:9,14 2:10,4 2:11,17 2:13,9 2:21,29 +1]; 289 [2:7,9 2:9,14 2:10,4 2:11,17 2:13,9 2:21,29 +1]; Void [2:7,9 2:9,14 2:10,4 2:11,17 2:13,9 2:21,29 +1]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of kalphite_soldier inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 7, Void 7. Tiles: 289 level:x,z [2:7,9 2:9,14 2:10,4 2:11,17 2:13,9 2:21,29 +1]; Void local x,z (level: prefix only where the Void row has a level field) [2:7,9 (line 22) 2:9,14 (line 21) 2:10,4 (line 20) 2:11,17 (line 19) 2:13,9 (line 18) 2:21,29 (line 17) 2:38,19 (line 16)]"
+sources = ["s289-n", "void-npc-kalphite-soldier"]
 status = "gap"
 see = "npcs/kalphite_soldier"
 impl = "content/647/maps/n54_148.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [2:7,9 2:9,14 2:10,4 2:11,17 2:13,9 2:21,29 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-worker"
 section = "spawns"
-claim = "Spawns of kalphite_worker: 647 file 13, 289 13, Void 13. Tiles (level:x,z): 647 [2:9,30 2:16,44 2:23,6 2:26,54 2:32,18 2:37,38 +7]; 289 [2:9,30 2:16,44 2:23,6 2:26,54 2:32,18 2:37,38 +7]; Void [2:9,30 2:16,44 2:23,6 2:26,54 2:32,18 2:37,38 +7]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of kalphite_worker inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 13, Void 13. Tiles: 289 level:x,z [2:9,30 2:16,44 2:23,6 2:26,54 2:32,18 2:37,38 +7]; Void local x,z (level: prefix only where the Void row has a level field) [2:9,30 (line 15) 2:16,44 (line 14) 2:23,6 (line 13) 2:26,54 (line 12) 2:32,18 (line 11) 2:37,38 (line 10) 2:39,29 (line 9) 2:41,4 (line 8) 2:43,39 (line 7) 2:44,48 (line 6) 2:47,55 (line 5) 2:49,48 (line 4) 2:52,53 (line 3)]"
+sources = ["s289-n", "void-npc-kalphite-worker"]
 status = "gap"
 see = "npcs/kalphite_worker"
 impl = "content/647/maps/n54_148.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [2:9,30 2:16,44 2:23,6 2:26,54 2:32,18 2:37,38 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (54,148), the Kharidian Desert and the Digsite, at 2011 (rev 647). The Kalphite Hive's potato cactus: on the 1st level \"3 spawn in the south-west room where the Kalphite Soldiers are found\", on the 2nd \"7 spawn on the west wall next to the lethal Kalphite Queen\" (2011 wiki, Potato cactus, rev 547854; Kalphite Hive, rev 539108). 289 has 3 and 5. Cache 786's rebuilt hive blocks 6 of 289's tiles, so those are on Void-634's tiles beside them. No source places the Queen's other 2, or the 4 of the 3rd level (opened by Do No Evil)."
-sources = ["wiki-539108", "wiki-547854", "s289-o"]
+claim = "The 2011 wiki (Kalphite Hive rev 539108; Potato cactus rev 547854) writes of these ground item spawns: \"3 spawn in the south-west room where the Kalphite Soldiers are found\" / \"7 spawn on the west wall next to the lethal Kalphite Queen\""
+sources = ["wiki-539108", "wiki-547854"]
 status = "single"
 impl = "content/647/maps/o54_148.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (54,148), the Kharidian Desert and the Digsite, at 2011 (rev 647). The Kalphite Hive's potato cactus: on the 1st level \"3 spawn in the south-west room where the Kalphite Soldiers are found\", on the 2nd \"7 spawn on the west wall next to the lethal Kalphite Queen\" (2011 wiki, Potato cactus, rev 547854; Kalphite Hive, rev 539108). 289 has 3 and 5. Cache 786's rebuilt hive blocks 6 of 289's tiles, so those are on Void-634's tiles beside them. No source places the Queen's other 2, or the 4 of the 3rd level (opened by Do No Evil)."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-cactus-potato"
 section = "spawns"
-claim = "Ground spawns of cactus_potato: 647 8, 289 8. Tiles (level:x,z): 647 [0:13,20 0:13,26 0:18,37 0:24,11 0:31,45 2:4,12 +2]; 289 [0:10,20 0:13,30 0:17,38 0:23,10 0:29,46 2:4,8 +2]"
+claim = "Ground spawns of cactus_potato inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:10,20 0:13,30 0:17,38 0:23,10 0:29,46 2:4,8 +2]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/cactus_potato"
 impl = "content/647/maps/o54_148.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:10,20 0:13,30 0:17,38 0:23,10 0:29,46 2:4,8"
+note = "ours (647 o-file, impl): 8 at [0:13,20 0:13,26 0:18,37 0:24,11 0:31,45 2:4,12 +2]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:10,20 0:13,30 0:17,38 0:23,10 0:29,46 2:4,8"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-potato-cactus"
 section = "spawns"
-claim = "Ground spawns of potato_cactus: 647 0, Void 8. 647 has none; Void [0:13,20 0:13,26 0:18,37 0:24,11 0:31,45 2:4,12 +2] respawn delay 65 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of potato_cactus inside this mapsquare (world x 3456-3519, z 9472-9535; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,20 (line 8) 13,26 (line 9) 18,37 (line 10) 24,11 (line 7) 31,45 (line 11) 2:4,12 (line 3) 2:5,8 (line 4) 2:9,5 (line 5)]; Void rows give delay = 65"
+sources = ["void-item-potato-cactus"]
 status = "gap"
 see = "items/potato_cactus"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:13,20 0:13,26 0:18,37 0:24,11 0:31,45 2:4,12 +2; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:13,20 0:13,26 0:18,37 0:24,11 0:31,45 2:4,12 +2; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

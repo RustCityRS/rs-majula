@@ -1,0 +1,186 @@
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "afe938ae0a"
+result = "ok"
+detail = "289 content/289/maps/n40_47.jm2 line 15: '0 46 0: darkbear' = 1 spawn at level 0, (46,0). No other darkbear in the file. 289 code, not 2011: not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "0d341b1cbc"
+result = "ok"
+detail = "289 content/289/maps/n40_47.jm2 lines 11, 12, 14, 16: '0 36 48: dwarf_normal', '0 40 54: dwarf_normal', '0 45 49: dwarf_normal', '0 48 53: dwarf_normal' = 4 spawns at level 0, matching the claimed tiles. 289 code, not 2011: not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gorad"
+claim_hash = "f5d4ce59c9"
+result = "ok"
+detail = "289 content/289/maps/n40_47.jm2 line 8: '0 17 13: gorad' = 1 spawn at level 0, (17,13). 289 code, not 2011: not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre"
+claim_hash = "190994752a"
+result = "ok"
+detail = "289 content/289/maps/n40_47.jm2 lines 1-2: '0 1 12: ogre' and '0 7 38: ogre' = 2 spawns at level 0, (1,12) and (7,38). 289 code, not 2011: not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre2"
+claim_hash = "b458ac95f8"
+result = "ok"
+detail = "289 content/289/maps/n40_47.jm2 lines 3, 5, 6, 9: '0 11 19: ogre2', '0 12 23: ogre2', '0 15 16: ogre2', '0 18 23: ogre2' = 4 spawns at level 0, matching the claimed tiles. 289 code, not 2011: not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyardworker2"
+claim_hash = "505546a035"
+result = "ok"
+detail = "289 n40_47.jm2 full file line 13: '0 44 50: shipyardworker2'. It is the only shipyardworker2 row, so count 1 at level 0 (44,50), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-toban"
+claim_hash = "e833f635cd"
+result = "ok"
+detail = "289 n40_47.jm2 full file line 7: '0 16 19: toban'. It is the only toban row, so count 1 at level 0 (16,19), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-digsitearrow"
+claim_hash = "cc7769e1ea"
+result = "ok"
+detail = "289 o40_47.jm2 full file lines 4 and 6: '0 13 48: digsitearrow 1' and '0 16 43: digsitearrow 1'; count 2 at level 0 (13,48) and (16,43), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ogre-cook-jiggig"
+claim_hash = "e8c7ddee88"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 51: ogre_cook_jiggig x=2563 y=3009 (local 3,1), members=true. Count 1. The 289 file (n40_47.jm2 lines 1-16) has no ogre_cook_jiggig row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "e55692f226"
+result = "ok"
+detail = "289 n40_47.jm2 line 4 '0 11 50: unicorn' and line 10 '0 19 58: unicorn' (count 2). Void gu_tanoth.npc-spawns.toml (working-tree copy) line 92 x=2570 y=3058 = local 10,50 and line 93 x=2579 y=3066 = local 19,58 (count 2). Numbers checked: 2 (289), 2 (Void), 11,50 / 19,58 (289 tiles), 10,50 (line 92), 19,58 (line 93), 2560/3008 bounds from task header. All match; local coords derived by subtraction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "065ec4123f"
+result = "ok"
+detail = "289 o40_47.jm2 bones at lines 2 (0 11 22), 3 (0 11 28), 5 (0 14 27), 7 (0 17 21): count 4. Void gu_tanoth.item-spawns.toml (working-tree copy) bones rows at lines 37-42: 17,21 (37), 11,22 (38), 14,27 (39), 11,28 (40), 2,4 (41), 3,3 (42): count 6. All six Void rows and all four 289 tiles match; delay = 100 on every Void bones row. Numbers checked: 4, 6, 100, lines 37-42, 2560/3008 bounds from task header. Local coords derived by subtraction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-broken-arrow"
+claim_hash = "99acbb7948"
+result = "ok"
+detail = "Void gu_tanoth.item-spawns.toml (working-tree copy) broken_arrow rows: line 34 x=2576 y=3051 = local 16,43; line 35 x=2573 y=3056 = local 13,48 (count 2). Both delay = 100. Numbers checked: 2 (count), 16,43 and 13,48 (local), lines 34/35, delay 100, bounds from task header. All match; local coords derived by subtraction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rope"
+claim_hash = "f716187ac5"
+result = "ok"
+detail = "289 o40_47.jm2 line 1 '0 11 18: rope 1' (count 1). Void gu_tanoth.item-spawns.toml (working-tree copy) line 36 rope x=2571 y=3026 = local 11,18, delay = 100 (count 1). Numbers checked: 1 (both counts), 11,18, line 36, delay 100, bounds from task header. All match; local coords derived by subtraction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-bear"
+claim_hash = "f567d80fb6"
+result = "ok"
+detail = "Void bear.npc-spawns.toml line 50: black_bear x=2606 y=3008 is the only black_bear in the square (2560-2623, 3008-3071), local 46,0 (2606-2560, 3008-3008). Numbers in claim: 1, 46, 0, 50, 0, 46 all match. 289 n40_47.jm2 line 15 '0 46 0: darkbear' (1 row) and no black_bear row. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "8b64044190"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml lines 86-89 are the only in-square dwarf rows: 2596,3056 (local 36,48); 2600,3062 (40,54); 2605,3057 (45,49); 2608,3061 (48,53). Count 4 matches. 289 n40_47.jm2 lines 11, 12, 14, 16 are dwarf_normal at 0 36 48, 0 40 54, 0 45 49, 0 48 53 (4 rows); no row named dwarf. Numbers 4, 36, 48, 86, 40, 54, 87, 45, 49, 88, 48, 53, 89, 4 rows all match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gorad-gu-tanoth"
+claim_hash = "acd8690d2b"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 65: gorad_gu_tanoth x=2577 y=3021 (local 17,13); only in-square gorad_gu_tanoth row. 289 n40_47.jm2 line 8 '0 17 13: gorad' (1 row), no gorad_gu_tanoth row. Numbers 1, 17, 13, 65, 1 row match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre3"
+claim_hash = "a672d8b317"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml has no ogre3 row anywhere in the file. In-square ogre_feldip_hills_2 row is line 33: x=2578 y=3031 (local 18,23). 289 n40_47.jm2 has no ogre3; ogre2 rows at lines 3, 5, 6, 9 = 0 11 19, 0 12 23, 0 15 16, 0 18 23 (4 rows). Numbers 18, 23, 33, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre4"
+claim_hash = "86f5daa1b7"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml has no ogre4 row anywhere in the file. In-square ogre_underground_pass_2 row is line 82: x=2575 y=3024 (local 15,16); the other two ogre_underground_pass_2 rows (lines 80, 81) are at x=2526 and x=2541, outside the square. 289 n40_47.jm2 has no ogre4; ogre2 rows at 4 positions as above (4 rows). Numbers 82, 15, 16, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills"
+claim_hash = "2afb7d6ee2"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 23: ogre_feldip_hills x=2572 y=3031 (local 12,23) is the only in-square ogre_feldip_hills row (lines 22 and 21 are x=2550 and x=2510, outside). 289 n40_47.jm2 has no ogre_feldip_hills; ogre2 rows at lines 3, 5, 6, 9 (4 rows). Numbers 1, 12, 23, 23, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills-2"
+claim_hash = "33fb1d1d82"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 33: ogre_feldip_hills_2 x=2578 y=3031 (local 18,23) is the only in-square row (lines 30-32 are x=2520, 2529, 2553, outside). 289 n40_47.jm2 has no ogre_feldip_hills_2; ogre2 rows at lines 3, 5, 6, 9 (4 rows). Numbers 1, 18, 23, 33, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass"
+claim_hash = "d185af4752"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml lines 27, 28, 29: ogre_underground_pass at x=2561 y=3020 (local 1,12), x=2567 y=3046 (local 7,38), x=2571 y=3027 (local 11,19); 3 in-square rows, others (lines 24-26) are at x<2560. 289 n40_47.jm2 has no ogre_underground_pass; 'ogre' rows at lines 1-2 = 0 1 12 and 0 7 38 (2 rows); ogre2 rows at lines 3, 5, 6, 9 (4 rows). Numbers 3, 1, 12, 27, 7, 38, 28, 11, 19, 29, 2 rows, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass-2"
+claim_hash = "6837df7afc"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 82: ogre_underground_pass_2 x=2575 y=3024 (local 15,16) is the only in-square row (lines 80-81 are x=2526, 2541). 289 n40_47.jm2 has no ogre_underground_pass_2; ogre2 rows at lines 3, 5, 6, 9 (4 rows). Numbers 1, 15, 16, 82, 4 rows match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-toban-gu-tanoth"
+claim_hash = "9d9add1453"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 64: toban_gu_tanoth x=2576 y=3027 (local 16,19); the only toban_gu_tanoth row. 289 n40_47.jm2 line 7 '0 16 19: toban' (1 row), no toban_gu_tanoth row. Numbers 1, 16, 19, 64, 1 row match. Void read is working-tree copy, not checked against e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

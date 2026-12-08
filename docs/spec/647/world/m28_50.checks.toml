@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-avatar-of-creation-soul-wars"
+claim_hash = "504ddc3d7c"
+result = "ok"
+detail = "Void data/minigame/soul_wars/soul_wars.npc-spawns.toml line 16: { id = \"avatar_of_creation_soul_wars\", x = 1805, y = 3208 }. Square origin 1792,3200 gives local 13,8. It is the only avatar_of_creation_soul_wars row in the file. Numbers checked: count 1, local 13,8, line 16, square bounds 1792-1855 and 3200-3263. Read from the working tree; the e235f58 commit could not be checked because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-soul-wars"
+claim_hash = "bdb665da7f"
+result = "ok"
+detail = "Void soul_wars.npc-spawns.toml lines 17-22 are inside the square and match the claim: 1841,3249 -> local 49,49; 1845,3253 -> 53,53; 1848,3245 -> 56,45; 1848,3250 -> 56,50; 1850,3254 -> 58,54; 1852,3248 -> 60,48. Lines 23-28 are at x 1921-1931, outside the square. Numbers checked: count 6, the six local tiles, lines 17-22, square origin 1792,3200. Working tree only; e235f58 not checked because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-pyrefiend-8598"
+claim_hash = "f7439fa1fe"
+result = "ok"
+detail = "Whole ~/src/void grep finds no pyrefiend_8598 (absence holds). /data/minigame/soul_wars/soul_wars.npc-spawns.toml lines 17-22 are pyrefiend_soul_wars at x,y 1841,3249 / 1845,3253 / 1848,3245 / 1848,3250 / 1850,3254 / 1852,3248. Minus square origin 1792,3200 these give local 49,49 / 53,53 / 56,45 / 56,50 / 58,54 / 60,48, matching the claim. Rows have no level field, so no level prefix is needed. Numbers checked: 1792, 1855, 3200, 3263, 49, 53, 56, 45, 50, 58, 54, 60, 48, lines 17-22, all matched. Void commit e235f58 read as working tree (reflog shows clone at e235f58, no later HEAD move; uncommitted state not checked). Void is later code: no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snp-blue-boss"
+claim_hash = "7361ffc25e"
+result = "ok"
+detail = "Whole ~/src/void grep finds no snp_blue_boss (absence holds). /data/minigame/soul_wars/soul_wars.npc-spawns.toml line 16 is avatar_of_creation_soul_wars at x,y 1805,3208. Minus square origin 1792,3200 gives local 13,8, matching the claim. Row has no level field, so no level prefix is needed. Numbers checked: 1792, 1855, 3200, 3263, 13, 8, line 16, all matched. Void commit e235f58 read as working tree (same reflog basis as above). Void is later code: no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

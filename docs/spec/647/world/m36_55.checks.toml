@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-chinchompa"
+claim_hash = "aaaf587d14"
+result = "ok"
+detail = "Void spawn file lines 18-28 are the chinchompa rows inside x 2304-2367, z 3520-3583; lines 29-39 are at z 3590 or higher, outside. Local = world minus (2304,3520): 11,25 / 11,29 / 13,19 / 18,25 / 46,20 / 47,14 / 50,16 / 52,20 / 56,49 / 57,41 / 60,45 all match. Numbers: count 11 = 11 rows; line numbers 18-28 = 11 rows. Void code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-kebbit"
+claim_hash = "23de758855"
+result = "ok"
+detail = "Void spawn file line 121: dark_kebbit x 2365, y 3579 -> local 61,59, inside the square. Numbers: count 1 = 1 row; tile 61,59 and line 121 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dashing-kebbit"
+claim_hash = "bb4e3632d3"
+result = "ok"
+detail = "Void spawn file line 122: dashing_kebbit x 2367, y 3576 -> local 63,56, inside the square (x 2367 is the edge). Numbers: count 1 = 1 row; tile 63,56 and line 122 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ruby-harvest"
+claim_hash = "ff28fef0b0"
+result = "ok"
+detail = "Void spawn file lines 40-64 are the ruby_harvest rows inside the square; lines 65-80 are at z 3586 or higher, outside. The first 20 claimed tiles (lines 40-59) all match: 9,18 / 10,31 / 10,52 / 10,62 / 14,59 / 16,15 / 19,32 / 21,23 / 22,7 / 27,20 / 30,24 / 35,26 / 35,37 / 38,20 / 39,5 / 44,14 / 45,34 / 48,20 / 48,29 / 48,63. The '+5 more' rows are lines 60-64 (50,53 / 54,43 / 57,29 / 58,37 / 61,49). Numbers: count 25 = 25 rows (lines 40-64); 20 listed + 5 more = 25."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wild-kebbit"
+claim_hash = "c3abedaca5"
+result = "ok"
+detail = "Void spawn file lines 101-120 are the wild_kebbit rows inside the square; all 20 claimed tiles match: 2,21 / 3,21 / 3,57 / 5,57 / 11,3 / 11,6 / 12,40 / 14,40 / 26,30 / 26,32 / 38,24 / 39,24 / 44,3 / 45,3 / 46,43 / 47,43 / 58,57 / 58,58 / 59,17 / 59,20. Numbers: count 20 = 20 rows; line numbers 101-120 = 20 rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-ruby"
+claim_hash = "efaf89e6c5"
+result = "ok"
+detail = "Void file data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled). No row named butterfly_ruby (grep: no match). In-square rows named ruby_harvest are lines 40-64 (z 3520-3583); lines 65-80 are outside (z 3598+). Local coords match lines 40-59 exactly: 9,18 (l40) 10,31 (l41) 10,52 (l42) 10,62 (l43) 14,59 (l44) 16,15 (l45) 19,32 (l46) 21,23 (l47) 22,7 (l48) 27,20 (l49) 30,24 (l50) 35,26 (l51) 35,37 (l52) 38,20 (l53) 39,5 (l54) 44,14 (l55) 45,34 (l56) 48,20 (l57) 48,29 (l58) 48,63 (l59); the +5 are lines 60-64 (50,53; 54,43; 57,29; 58,37; 61,49). Total 25. No level fields. Numbers checked: bounds 2304/2367/3520/3583 (square 36,55), all local coords, lines 40-59, 25 total: all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-chinchompa"
+claim_hash = "7a87bea3d5"
+result = "ok"
+detail = "Void file piscatoris_hunter_area.npc-spawns.toml (working-tree copy; e235f58 not checked). No row named hunting_chinchompa (grep: no match). Rows named chinchompa at lines 18-28 are in-square; lines 29-39 are outside (z 3590+). Local coords: 11,25 (l18) 11,29 (l19) 13,19 (l20) 18,25 (l21) 46,20 (l22) 47,14 (l23) 50,16 (l24) 52,20 (l25) 56,49 (l26) 57,41 (l27) 60,45 (l28). No level fields. Numbers checked: bounds, all 22 local coords, lines 18-28, count 11: all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-claws"
+claim_hash = "2b08314b7f"
+result = "ok"
+detail = "Void file piscatoris_hunter_area.npc-spawns.toml (working-tree copy; e235f58 not checked). No row named huntingbeast_claws (grep: no match). Rows named wild_kebbit at lines 101-120, all in-square (z 3523-3578). Local coords match exactly: 2,21 (l101) 3,21 (l102) 3,57 (l103) 5,57 (l104) 11,3 (l105) 11,6 (l106) 12,40 (l107) 14,40 (l108) 26,30 (l109) 26,32 (l110) 38,24 (l111) 39,24 (l112) 44,3 (l113) 45,3 (l114) 46,43 (l115) 47,43 (l116) 58,57 (l117) 58,58 (l118) 59,17 (l119) 59,20 (l120). No level fields. Numbers checked: bounds, all 40 local coords, lines 101-120, count 20: all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-silent"
+claim_hash = "f7869a348d"
+result = "ok"
+detail = "Void file piscatoris_hunter_area.npc-spawns.toml (working-tree copy; e235f58 not checked). No row named huntingbeast_silent (grep: no match). Row named dark_kebbit at line 121: x=2365, y=3579 → local 61,59, in-square. No level field. Numbers checked: bounds, local 61,59, line 121: all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-speedy2"
+claim_hash = "12898177ae"
+result = "ok"
+detail = "Void file piscatoris_hunter_area.npc-spawns.toml (working-tree copy; e235f58 not checked). No row named huntingbeast_speedy2 (grep: no match). Row named dashing_kebbit at line 122: x=2367, y=3576 → local 63,56, in-square. No level field. Numbers checked: bounds, local 63,56, line 122: all found."
+checked = "2026-12-08"
+by = "haiku-5.5"

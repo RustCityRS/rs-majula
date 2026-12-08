@@ -1,0 +1,26 @@
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "99998ae6ef"
+result = "ok"
+detail = "content/289/maps/n51_59.jm2 (289 code, not source-late): a case-sensitive grep for poisonspider finds exactly 62 lines (1-62), each 'level x z: poisonspider' with level 0. Listed tiles 0:4,47 0:5,48 0:6,46 0:7,19 0:7,21 0:8,22 are lines 1-6, and the remaining 56 are the other lines, so the claim's 289 62 and tile list match. Lines 24 (0 22 47) and 58 (0 56 22) are among the +56. The 'members npc' note is an implementation note and is not a source claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bloodrune"
+claim_hash = "ab2ecacc14"
+result = "ok"
+detail = "content/289/maps/o51_59.jm2 (289 code, not source-late): a case-sensitive grep for bloodrune finds exactly 3 lines: '1: 0 19 43: bloodrune 1', '2: 0 26 30: bloodrune 1', '3: 0 41 40: bloodrune 1'. These match the claimed count of 3 and tiles 0:19,43 0:26,30 0:41,40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-black-demon"
+claim_hash = "51295c5c46"
+result = "ok"
+detail = "content/289/maps/n51_59.jm2 (s289-n, 289 code) has 62 spawn lines (lines 1-62), all 'poisonspider' (e.g. line 1 '0 4 47: poisonspider', line 62 '0 59 18: poisonspider'). Case-insensitive grep for 'black_demon' and 'black demon' returns no matches, so the file has no spawn named black_demon. The claim has no numbers to compare."
+checked = "2026-12-08"
+by = "haiku-5.5"

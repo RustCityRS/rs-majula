@@ -1,0 +1,169 @@
+[[checks]]
+fact = "take-seaweed"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (web.archive.org/web/20100124163844), line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) only lists F1 Backpack inventory and does not state pickup. Respawn time and full-inventory message are not asserted by any source; the claim itself says no 2011 source yet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-inactive"
+claim_hash = "20d2348347"
+result = "ok"
+detail = "289 content/289/maps/n42_58.jm2 full file: horror_rockcrab_inactive on lines 4, 7, 9, 12, 15, 19 at level 0 and (x,z) (12,6) (14,8) (16,15) (20,7) (24,7) (28,9). Count 6 and all six claimed tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-small-inactive"
+claim_hash = "02b5882024"
+result = "ok"
+detail = "289 content/289/maps/n42_58.jm2 full file: horror_rockcrab_small_inactive on lines 1, 6, 8, 11, 14, 16, 18, 20 at level 0. Tiles (6,12) (13,16) (15,4) (17,13) (23,3) (24,13) (27,17) (31,7). Count 8 matches; the six listed and the +2 (27,17), (31,7) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-seagull"
+claim_hash = "c5b804fb27"
+result = "ok"
+detail = "289 content/289/maps/n42_58.jm2 full-file grep for viking_seagull: 6 spawns at lines 2,3,5,10,13,17 = 0 6 40, 0 9 43, 0 12 46, 0 16 48, 0 20 48, 0 26 48. Matches the claim's count and tiles. 289 is later code, judged on the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-cerulean-twitch"
+claim_hash = "834407be29"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml (working tree; e235f58 not confirmed) lines 161-168 are cerulean_twitch at world x,z 2714,3765 / 2716,3775 / 2719,3769 / 2727,3772 / 2731,3767 / 2733,3775 / 2736,3765 / 2740,3770, which give local 26,53 / 28,63 / 31,57 / 39,60 / 43,55 / 45,63 / 48,53 / 52,58. All are inside 2688-2751 x 3712-3775. Count 8 matches. Void rows have no level field, so no level prefix. 289 n42_58.jm2 has no cerulean_twitch line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-erjolf-rellekka"
+claim_hash = "ae6ce4ad01"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml (working tree; e235f58 not confirmed) line 183: erjolf_rellekka at 2736,3730, local 48,18. Count 1 matches. 289 n42_58.jm2 has no erjolf line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry-rellekka"
+claim_hash = "3091f0b543"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml (working tree; e235f58 not confirmed) line 186: larry_rellekka at 2707,3733, local 19,21. Count 1 matches. 289 n42_58.jm2 has no larry line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry-rellekka-2"
+claim_hash = "0813d42f20"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml (working tree; e235f58 not confirmed) line 191: larry_rellekka_2 at 2707,3734, local 19,22. Count 1 matches. 289 n42_58.jm2 has no larry line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf-hradson-rellekka"
+claim_hash = "feffe4d080"
+result = "ok"
+detail = "289 n42_58.jm2 has no olaf_hradson_rellekka line. Void rellekka.npc-spawns.toml (working tree; e235f58 not confirmed) line 155: olaf_hradson_rellekka at 2724,3729, local 36,17. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sabre-toothed-kebbit"
+claim_hash = "9ce2f4d8e7"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 lines 169-176: eight sabre_toothed_kebbit rows, all inside the square, at local 19,62 (L169), 23,56 (L170), 24,61 (L171), 26,58 (L172), 27,52 (L173), 27,54 (L174), 28,58 (L175), 32,52 (L176). Count 8 matches. 289 content/289/maps/n42_58.jm2: no match for sabre, kebbit, peng or larry. Void file is later code; no source-late test applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "8b1452f318"
+result = "ok"
+detail = "289 content/289/maps/o42_58.jm2: nine 'seaweed 1' spawns at 0 5 15, 0 11 17, 0 13 19, 0 20 16, 0 24 20, 0 26 21, 0 31 21, 0 33 19, 0 37 19. Count 9 matches; the first six and the '+3' (31,21, 33,19, 37,19) match. Void data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58 lines 31-39: nine seaweed rows at local 5,15 (L31), 13,19 (L32), 11,17 (L33), 20,16 (L34), 24,20 (L35), 26,21 (L36), 31,21 (L37), 33,19 (L38), 37,19 (L39). Count 9 matches. Every Void row has delay = 100, matching the claim. Void file is later code; no source-late test applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "a972076a4d"
+result = "ok"
+detail = "wiki-549802 (Rellekka, revid 549802, 2011-05-14, before build 2011-05-23): line 232 reads 'Even faster, though, is the method which involves the north-eastern beach... a large beach swarming with rock crabs (which drop seaweed), as well as many seaweed respawns.' The quoted phrase 'many seaweed respawns' is exact. Caveat: the wiki gives no coordinates or mapsquare, so the tie of these ground spawns to mapsquare (42,58) comes from the o-file note, not from this source. Numbers: revid 549802 matches the source; year 2011 matches the 2011-05-14 revid date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-gull-rellekka"
+claim_hash = "55ea218622"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 lines 103-108 are gull_rellekka at abs (2694,3752) (2697,3755) (2700,3758) (2704,3760) (2708,3760) (2714,3760), i.e. local (6,40) (9,43) (12,46) (16,48) (20,48) (26,48) with base 2688,3712. That is 6 rows in the square. gull_rellekka_2 and _3 are at x 2624-2639, outside it. 289 content/289/maps/n42_58.jm2 has no gull_rellekka name; viking_seagull is at lines 2,3,5,10,13,17 = 0 6 40, 0 9 43, 0 12 46, 0 16 48, 0 20 48, 0 26 48 (6 rows). Numbers checked: 6, 6/40, 9/43, 12/46, 16/48, 20/48, 26/48, lines 103-108, base 2688/3712, bounds 2688-2751 and 3712-3775, all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-bird-polar"
+claim_hash = "0aa7189a10"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 161-168 are cerulean_twitch at abs (2714,3765) (2716,3775) (2719,3769) (2727,3772) (2731,3767) (2733,3775) (2736,3765) (2740,3770), i.e. local (26,53) (28,63) (31,57) (39,60) (43,55) (45,63) (48,53) (52,58). That is 8 rows and none carry a level field. Void has no hunting_bird_polar row. 289 n42_58.jm2 has no hunting_bird_polar name (only viking_seagull and horror_rockcrab_*). Numbers checked: 8, lines 161-168, all 16 coordinates, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-sabreteeth"
+claim_hash = "f31f51daee"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 169-176 are sabre_toothed_kebbit at abs (2707,3774) (2711,3768) (2712,3773) (2714,3770) (2715,3764) (2715,3766) (2716,3770) (2720,3764), i.e. local (19,62) (23,56) (24,61) (26,58) (27,52) (27,54) (28,58) (32,52). That is 8 rows. Void has no huntingbeast_sabreteeth row. 289 n42_58.jm2 has no huntingbeast_sabreteeth name. Numbers checked: 8, lines 169-176, all 16 coordinates, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah1-erjolf-outside-multi"
+claim_hash = "c9cd068c48"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 183 is erjolf_rellekka at abs (2736,3730) = local (48,18), the only in-square row with that name. Void has no mah1_erjolf_outside_multi row. 289 n42_58.jm2 has no mah1_erjolf_outside_multi name. Numbers checked: 48, 18, line 183, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf"
+claim_hash = "4740308473"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 155 is olaf_hradson_rellekka at abs (2724,3729) = local (36,17). Void has no row named olaf. 289 n42_58.jm2 has no olaf name. Numbers checked: 36, 17, line 155, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-multi-larry-rell"
+claim_hash = "a8d8a238c9"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 191 is larry_rellekka_2 at abs (2707,3734) = local (19,22). Void has no peng_multi_larry_rell row. 289 n42_58.jm2 has no peng_multi_larry_rell name. Numbers checked: 19, 22, line 191, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-multi-larry-rell"
+claim_hash = "587094164f"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 186 is larry_rellekka at abs (2707,3733) = local (19,21). Void has no peng_rak_multi_larry_rell row. 289 n42_58.jm2 has no peng_rak_multi_larry_rell name. Numbers checked: 19, 21, line 186, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock"
+claim_hash = "b2b2f8928c"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58 lines 68-73 are rock at abs (2700,3718) (2702,3721) (2704,3726) (2708,3719) (2712,3719) (2716,3721), i.e. local (12,6) (14,9) (16,14) (20,7) (24,7) (28,9). That is 6 rows. The other rock entries in this file (lines 47-66) fall outside the square. 289 n42_58.jm2 has no rock name; horror_rockcrab_inactive is at lines 4, 7, 9, 12, 15, 19 = 0 12 6, 0 14 8, 0 16 15, 0 20 7, 0 24 7, 0 28 9. The 289 row at 14,8 differs from Void's 14,9 for the same entry. Numbers checked: 6, lines 68-73, all 12 coordinates, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-1"
+claim_hash = "8539f30eab"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58 lines 74-81 are rock_1 at abs (2694,3724) (2703,3716) (2701,3728) (2705,3725) (2711,3715) (2712,3725) (2715,3729) (2719,3719), i.e. local (6,12) (15,4) (13,16) (17,13) (23,3) (24,13) (27,17) (31,7). That is 8 rows. 289 n42_58.jm2 has no rock_1 name; horror_rockcrab_small_inactive is at lines 1, 6, 8, 11, 14, 16, 18, 20 = 0 6 12, 0 13 16, 0 15 4, 0 17 13, 0 23 3, 0 24 13, 0 27 17, 0 31 7 (8 rows). Numbers checked: 8, lines 74-81, all 16 coordinates, base 2688/3712 — all found."
+checked = "2026-12-08"
+by = "haiku-5.5"

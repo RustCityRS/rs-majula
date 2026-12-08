@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-fishing-spot-river-elid-cave"
+claim_hash = "0551292b60"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml@e235f58 lines 2-8 are fishing_spot_river_elid_cave at world (3350,9567) (3354,9566) (3356,9566) (3360,9567) (3362,9588) (3371,9576) (3371,9578), i.e. local (22,31) (26,30) (28,30) (32,31) (34,52) (43,40) (43,42) from origin 3328,9536. That is 7 rows, all inside the square. No level field. Numbers checked: 7; 22,31; 26,30; 28,30; 32,31; 34,52; 43,40; 43,42; lines 2-8. The bounds 3328-3391 and 9536-9599 are not written in the file; they are the square origin (52*64=3328, 149*64=9536) plus 63, and all Void rows fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hallak-river-elid-cave"
+claim_hash = "8e94501282"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml@e235f58 line 11 is hallak_river_elid_cave at world (3368,9585), i.e. local (40,49). That is 1 row, inside the square, no level field. Numbers checked: 1; 40,49; line 11. The bounds are not written in the file; they are the square arithmetic (3328-3391, 9536-9599), and the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nirrie-river-elid-cave"
+claim_hash = "9275c95cbe"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml@e235f58 line 9 is nirrie_river_elid_cave at world (3367,9586), i.e. local (39,50). That is 1 row, inside the square, no level field. Numbers checked: 1; 39,50; line 9. The bounds are not written in the file; they are the square arithmetic (3328-3391, 9536-9599), and the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-target-river-elid-cave"
+claim_hash = "cc66bec0c7"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml@e235f58 line 12 is target_river_elid_cave at world (3379,9556), i.e. local (51,20). That is 1 row, inside the square, no level field. Numbers checked: 1; 51,20; line 12. The bounds are not written in the file; they are the square arithmetic (3328-3391, 9536-9599), and the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tirrie-river-elid-cave"
+claim_hash = "48f5987781"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml@e235f58 line 10 is tirrie_river_elid_cave at world (3368,9587), i.e. local (40,51). That is 1 row, inside the square, no level field. Numbers checked: 1; 40,51; line 10. The bounds are not written in the file; they are the square arithmetic (3328-3391, 9536-9599), and the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-52-149-freshfish"
+claim_hash = "7e746f37af"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml (working-tree copy, lines 2-8; e235f58 blob not confirmed, Bash unavailable): no row named 0_52_149_freshfish (grep across void data/: none). Seven rows named fishing_spot_river_elid_cave at absolute x,y 3350,9567 / 3354,9566 / 3356,9566 / 3360,9567 / 3362,9588 / 3371,9576 / 3371,9578 = local 22,31 / 26,30 / 28,30 / 32,31 / 34,52 / 43,40 / 43,42 (mapsquare origin 3328,9536). No level fields. Void code only: does not establish a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-ranging-target-multinpc"
+claim_hash = "bf0d5149ab"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml (working-tree copy, line 12; e235f58 blob not confirmed): no row named elid_ranging_target_multinpc (grep across void data/: none). Line 12 is target_river_elid_cave at absolute 3379,9556 = local 51,20. No level field. Void code only: does not establish a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-waterspirit"
+claim_hash = "ad03545a3c"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml (working-tree copy, line 9; e235f58 blob not confirmed): no row named elid_waterspirit (grep: none). Line 9 is nirrie_river_elid_cave at absolute 3367,9586 = local 39,50. No level field. Void code only: does not establish a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-waterspirit-male"
+claim_hash = "33c417dbe7"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml (working-tree copy, line 11; e235f58 blob not confirmed): no row named elid_waterspirit_male (grep: none). Line 11 is hallak_river_elid_cave at absolute 3368,9585 = local 40,49. No level field. Void code only: does not establish a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-waterspirit-sitting"
+claim_hash = "445bad5c98"
+result = "ok"
+detail = "Void river_elid_cave.npc-spawns.toml (working-tree copy, line 10; e235f58 blob not confirmed): no row named elid_waterspirit_sitting (grep: none). Line 10 is tirrie_river_elid_cave at absolute 3368,9587 = local 40,51. No level field. Void code only: does not establish a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"

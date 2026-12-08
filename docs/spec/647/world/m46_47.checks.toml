@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-grandtree-foreman"
+claim_hash = "d0edc29bdb"
+result = "ok"
+detail = "289 n46_47.jm2 line 21: grandtree_foreman at 0 55 35, the only grandtree_foreman row (count 1). Later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grandtree-shipyardguard"
+claim_hash = "7d7136ab3a"
+result = "ok"
+detail = "289 n46_47.jm2 line 1: grandtree_shipyardguard at 0 0 32, the only such row (count 1). Later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-caranock"
+claim_hash = "744d6b786e"
+result = "ok"
+detail = "289 n46_47.jm2 line 5: mm_caranock at 0 12 17, the only mm_caranock row (count 1). Later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird1"
+claim_hash = "31fd529fe5"
+result = "ok"
+detail = "289 n46_47.jm2 lines 10, 12, 15, 18, 19: seabird1 at 0 30 60, 0 33 44, 0 43 26, 0 46 17, 0 48 32 = five rows, same order as the claim. Later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark"
+claim_hash = "04504d3704"
+result = "ok"
+detail = "289 n46_47.jm2 lines 23-24: shark at 0 59 61 and 0 63 55 = two rows. Later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyardworker1"
+claim_hash = "895b1c06e1"
+result = "ok"
+detail = "289 content/289/maps/n46_47.jm2 lines 2, 3, 6, 8, 13 are shipyardworker1 at level 0 (9,48), (9,53), (13,24), (25,26), (39,41). That is 5 spawns with the claimed tiles, in the claimed order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyardworker2"
+claim_hash = "9a76c666b1"
+result = "ok"
+detail = "289 content/289/maps/n46_47.jm2 lines 4, 7, 9, 11, 14, 16, 17, 20, 22 are shipyardworker2 at level 0 (11,21), (13,47), (25,34), (32,56), (39,53), (43,41), (44,50), (51,53), (57,41). That is 9 spawns; the claim lists 6 plus +3 and matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-trader-crewmember-grey"
+claim_hash = "860252137b"
+result = "ok"
+detail = "Void line 2: trader_crewmember_grey at 3001,3033, local 57,25 (count 1). 289 n46_47.jm2 has no trader_crewmember row. Code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-pink"
+claim_hash = "f391557802"
+result = "ok"
+detail = "Void data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58 line 3: trader_crewmember_pink at x=3001, y=3034, which is local 57,26 from base 2944,3008 and inside the square. It is the only pink row, so count 1 matches. Grep of content/289/maps/m46_47.jm2, n46_47.jm2 and o46_47.jm2 for trader_crewmember, pink, and 57 26 finds nothing, so the no-289-spawn statement holds. Numbers checked: 1, 57, 26, line 3, bounds 2944-3007 / 3008-3071 (the Void row falls inside)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "9d9befbb34"
+result = "ok"
+detail = "289 content/289/maps/o46_47.jm2 lines 2, 4, 6, 7: hammer 1 at 0 10 52, 0 19 50, 0 42 40, 0 45 53 (4 rows, level 0). Void data/area/karamja/ship_yard/karamja_ship_yard.item-spawns.toml@e235f58 lines 4, 5, 7, 6: hammer at local 10,52 / 19,50 / 42,40 / 45,53 (base 2944,3008), 4 rows, delay = 100 on every row. All numbers in the claim match (289 count 4, Void count 4, coordinates, line numbers, delay 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "3340af1cdc"
+result = "ok"
+detail = "289 content/289/maps/o46_47.jm2 lines 1, 3, 5: seaweed 1 at 0 3 59, 0 11 2, 0 31 5 (3 rows, level 0). Void data/area/karamja/ship_yard/karamja_ship_yard.item-spawns.toml@e235f58 line 3: seaweed at local 3,59 (base 2944,3008), delay = 100. All numbers in the claim match (289 count 3, Void count 1, coordinates, line 3, delay 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-foreman-karamja-ship-yard"
+claim_hash = "ddae34aa28"
+result = "ok"
+detail = "void e235f58 data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml line 28: foreman_karamja_ship_yard at 2999,3043 = local 55,35 (1 row in square). 289 content/289/maps/n46_47.jm2 line 21: 0 55 35 grandtree_foreman (1 row); no foreman_karamja_ship_yard row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-glo-caranock-karamja-ship-yard"
+claim_hash = "c88249c72d"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml line 6: glo_caranock_karamja_ship_yard at 2956,3025 = local 12,17 (1 row in square). 289 n46_47.jm2 line 5: 0 12 17 mm_caranock (1 row); no glo_caranock row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-karamja-2"
+claim_hash = "35a3dc73f5"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml lines 7-11: gull_karamja_2 at 2974,3068 / 2977,3052 / 2987,3034 / 2990,3025 / 2992,3040 = local 30,60 / 33,44 / 43,26 / 46,17 / 48,32 (5 rows in square). 289 n46_47.jm2 lines 10, 12, 15, 18, 19: seabird1 at 0 30 60 / 0 33 44 / 0 43 26 / 0 46 17 / 0 48 32 (5 rows); no gull_karamja_2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man2"
+claim_hash = "5c046c69da"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml line 2: trader_crewmember_grey at 3001,3033 = local 57,25; no sailing_transport_trader_stan_crew_man2 row in Void file. 289 n46_47.jm2: no sailing_transport_trader_stan_crew_man2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman1"
+claim_hash = "8f27dec0bd"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml line 3: trader_crewmember_pink at 3001,3034 = local 57,26; no sailing_transport_trader_stan_crew_woman1 row in Void file. 289 n46_47.jm2: no sailing_transport_trader_stan_crew_woman1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-karamja-ship-yard"
+claim_hash = "c901e085dd"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml lines 26-27: shark_karamja_ship_yard at 3003,3069 / 3007,3063 = local 59,61 / 63,55 (2 rows in square). 289 n46_47.jm2 lines 23-24: 0 59 61 shark, 0 63 55 shark (2 rows); no shark_karamja_ship_yard row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyard-guard"
+claim_hash = "8a4d017832"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml line 5: shipyard_guard at 2944,3040 = local 0,32 (1 row in square). 289 n46_47.jm2 line 1: 0 0 32 grandtree_shipyardguard (1 row); no shipyard_guard row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyard-worker-karamja-ship-yard"
+claim_hash = "c48a755079"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml lines 12-16: shipyard_worker_karamja_ship_yard at 2953,3056 / 2953,3061 / 2957,3032 / 2969,3034 / 2983,3049 = local 9,48 / 9,53 / 13,24 / 25,26 / 39,41 (5 rows in square). 289 n46_47.jm2 lines 2, 3, 6, 8, 13: shipyardworker1 at 0 9 48 / 0 9 53 / 0 13 24 / 0 25 26 / 0 39 41 (5 rows); no shipyard_worker_karamja_ship_yard row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipyard-worker-karamja-ship-yard-2"
+claim_hash = "f953e63949"
+result = "ok"
+detail = "void e235f58 karamja_ship_yard.npc-spawns.toml lines 17-25: shipyard_worker_karamja_ship_yard_2 at 2955,3029 / 2957,3055 / 2969,3042 / 2976,3064 / 2983,3061 / 2987,3049 / 2988,3058 / 2995,3061 / 3001,3049 = local 11,21 / 13,47 / 25,34 / 32,56 / 39,53 / 43,41 / 44,50 / 51,53 / 57,41 (9 rows in square). 289 n46_47.jm2 lines 4, 7, 9, 11, 14, 16, 17, 20, 22: shipyardworker2 at the same 9 local coordinates (9 rows); no shipyard_worker_karamja_ship_yard_2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"

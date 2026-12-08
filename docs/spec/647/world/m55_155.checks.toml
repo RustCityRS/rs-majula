@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-experiment-dog"
+claim_hash = "d28a2d41e3"
+result = "ok"
+detail = "Void file data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml (read from working tree; could not confirm commit e235f58, Bash unavailable). In-bounds experiment_dog rows (x 3520-3583, y 9920-9983 world): line 4 (3525,9932)->local 5,12; line 5 (3529,9968)->9,48; line 6 (3554,9928)->34,8; line 7 (3554,9948)->34,28. Count 4. Out-of-bounds rows at lines 2 (3481,9943) and 3 (3493,9925). Numbers checked: 4, 5,12, 9,48, 34,8, 34,28, lines 4-7, bounds 3520/3583/9920/9983. No level fields, so no prefix. Void source: code matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-experiment-sheep"
+claim_hash = "8e494566cc"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not confirmed). In-bounds experiment_sheep rows: line 16 (3534,9926)->14,6; line 17 (3549,9957)->29,37; line 18 (3552,9940)->32,20; line 19 (3565,9951)->45,31. Count 4. Out-of-bounds rows at lines 13-15 and 17 are not applicable here (lines 13, 14, 15 have x 3473, 3488, 3498). Numbers checked: 4, 14,6, 29,37, 32,20, 45,31, lines 16-19, bounds. No level fields. Void source: code matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-experiment-spider"
+claim_hash = "f9d3c042e1"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not confirmed). In-bounds experiment_spider rows: line 10 (3539,9958)->19,38; line 11 (3547,9933)->27,13; line 12 (3565,9960)->45,40. Count 3. Out-of-bounds rows at lines 8 (3474,9933) and 9 (3487,9935). Numbers checked: 3, 19,38, 27,13, 45,40, lines 10-12, bounds. No level fields. Void source: code matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fenk-experiment-1"
+claim_hash = "0a29354990"
+result = "ok"
+detail = "Void data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml (working tree; e235f58 not re-checked): no fenk_experiment_* name exists in ~/src/void. Rows inside x 3520-3583, y 9920-9983 named experiment_dog at file lines 4-7: (3525,9932)->local 5,12; (3529,9968)->9,48; (3554,9928)->34,8; (3554,9948)->34,28. Numbers checked: 3520, 3583, 9920, 9983, 5, 12, 9, 48, 34, 8, 28, lines 4, 5, 6, 7 all found. Rows with x 3481 and 3493 fall outside the square. No level field on any row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-experiment-2"
+claim_hash = "7cbb2ec222"
+result = "ok"
+detail = "Void data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml (working tree; e235f58 not re-checked): no fenk_experiment_* name exists in ~/src/void. Rows inside the square named experiment_spider at file lines 10-12: (3539,9958)->local 19,38; (3547,9933)->27,13; (3565,9960)->45,40. Numbers checked: 3520, 3583, 9920, 9983, 19, 38, 27, 13, 45, 40, lines 10, 11, 12 all found. Rows at 3474 and 3487 fall outside the square. No level field on any row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-experiment-3"
+claim_hash = "920c79c184"
+result = "ok"
+detail = "Void data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml (working tree; e235f58 not re-checked): no fenk_experiment_* name exists in ~/src/void. Rows inside the square named experiment_sheep at file lines 16-19: (3534,9926)->local 14,6; (3549,9957)->29,37; (3552,9940)->32,20; (3565,9951)->45,31. Numbers checked: 3520, 3583, 9920, 9983, 14, 6, 29, 37, 32, 20, 45, 31, lines 16, 17, 18, 19 all found. Rows at 3473, 3488 and 3498 fall outside the square. No level field on any row."
+checked = "2026-12-08"
+by = "haiku-5.5"

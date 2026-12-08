@@ -95,7 +95,42 @@ kind = "289"
 ref = "content/289/maps/n43_73.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fisher-king"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fisherman-fisher-realm"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grail-fisherman"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grail-maiden"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grail-maiden-fisher-realm"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peasant-fisher-realm"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-the-fisher-king-fisher-realm"
+kind = "void"
+ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-unhappy-peasant"
 kind = "void"
 ref = "data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58"
 
@@ -205,95 +240,103 @@ impl = "content/647/maps/l43_73.jm2:1"
 [[facts]]
 id = "npc-black-knight-titan"
 section = "spawns"
-claim = "Spawns of black_knight_titan: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:39,50]"
+claim = "Spawns of black_knight_titan inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:39,50]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/black_knight_titan"
-note = "IMPL GAP: 289 spawns not in 647: 0:39,50"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:39,50"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fisher-king"
 section = "spawns"
-claim = "Spawns of fisher_king: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:10,16]; 289 [1:10,16]"
-sources = ["s289-n"]
+claim = "Spawns of fisher_king inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:10,16]"
+sources = ["s289-n", "void-npc-fisher-king"]
 status = "gap"
 see = "npcs/fisher_king"
 impl = "content/647/maps/n43_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:10,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fisherman-fisher-realm"
 section = "spawns"
-claim = "Spawns of fisherman_fisher_realm: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,34]"
-sources = ["void-npc"]
+claim = "Spawns of fisherman_fisher_realm inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,34 (line 65)]. The 289 map file for this square has no spawn named fisherman_fisher_realm; it has rows named grail_fisherman (not fisherman_fisher_realm) at level:x,z [0:50,34] (1 rows in the file)"
+sources = ["s289-n", "void-npc-fisherman-fisher-realm"]
 status = "gap"
 see = "npcs/fisherman_fisher_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grail-fisherman"
 section = "spawns"
-claim = "Spawns of grail_fisherman: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:50,34]; 289 [0:50,34]"
-sources = ["s289-n"]
+claim = "Spawns of grail_fisherman inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:50,34]"
+sources = ["s289-n", "void-npc-grail-fisherman"]
 status = "gap"
 see = "npcs/grail_fisherman"
 impl = "content/647/maps/n43_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grail-maiden"
 section = "spawns"
-claim = "Spawns of grail_maiden: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:8,16 0:11,18 0:14,8 0:17,14]; 289 [0:8,16 0:11,18 0:14,8 0:17,14]"
-sources = ["s289-n"]
+claim = "Spawns of grail_maiden inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:8,16 0:11,18 0:14,8 0:17,14]"
+sources = ["s289-n", "void-npc-grail-maiden"]
 status = "gap"
 see = "npcs/grail_maiden"
 impl = "content/647/maps/n43_73.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:8,16 0:11,18 0:14,8 0:17,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grail-maiden-fisher-realm"
 section = "spawns"
-claim = "Spawns of grail_maiden_fisher_realm: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:8,16 0:11,18 0:14,8 0:17,14]"
-sources = ["void-npc"]
+claim = "Spawns of grail_maiden_fisher_realm inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,16 (line 56) 11,18 (line 57) 14,8 (line 58) 17,14 (line 59)]. The 289 map file for this square has no spawn named grail_maiden_fisher_realm; it has rows named grail_maiden (not grail_maiden_fisher_realm) at level:x,z [0:8,16 0:11,18 0:14,8 0:17,14] (4 rows in the file)"
+sources = ["s289-n", "void-npc-grail-maiden-fisher-realm"]
 status = "gap"
 see = "npcs/grail_maiden_fisher_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peasant-fisher-realm"
 section = "spawns"
-claim = "Spawns of peasant_fisher_realm: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26]"
-sources = ["void-npc"]
+claim = "Spawns of peasant_fisher_realm inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,50 (line 60) 24,46 (line 61) 25,31 (line 62) 36,49 (line 63) 37,26 (line 64)]. The 289 map file for this square has no spawn named peasant_fisher_realm; it has rows named unhappy_peasant (not peasant_fisher_realm) at level:x,z [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26] (5 rows in the file)"
+sources = ["s289-n", "void-npc-peasant-fisher-realm"]
 status = "gap"
 see = "npcs/peasant_fisher_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-the-fisher-king-fisher-realm"
 section = "spawns"
-claim = "Spawns of the_fisher_king_fisher_realm: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:10,16]"
-sources = ["void-npc"]
+claim = "Spawns of the_fisher_king_fisher_realm inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:10,16 (line 66)]. The 289 map file for this square has no spawn named the_fisher_king_fisher_realm; it has rows named fisher_king (not the_fisher_king_fisher_realm) at level:x,z [1:10,16] (1 rows in the file)"
+sources = ["s289-n", "void-npc-the-fisher-king-fisher-realm"]
 status = "gap"
 see = "npcs/the_fisher_king_fisher_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-unhappy-peasant"
 section = "spawns"
-claim = "Spawns of unhappy_peasant: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26]; 289 [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26]"
-sources = ["s289-n"]
+claim = "Spawns of unhappy_peasant inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26]"
+sources = ["s289-n", "void-npc-unhappy-peasant"]
 status = "gap"
 see = "npcs/unhappy_peasant"
 impl = "content/647/maps/n43_73.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:13,50 0:24,46 0:25,31 0:36,49 0:37,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-magic-whistle"
 section = "spawns"
-claim = "Ground spawns of magic_whistle: 647 0, 289 4. 647 has none; 289 [0:3,56 0:9,17 0:54,38 1:10,5]"
+claim = "Ground spawns of magic_whistle inside this mapsquare (world x 2752-2815, z 4672-4735; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:3,56 0:9,17 0:54,38 1:10,5]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/magic_whistle"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:3,56 0:9,17 0:54,38 1:10,5"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:3,56 0:9,17 0:54,38 1:10,5"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

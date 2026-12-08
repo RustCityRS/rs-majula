@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-bork-sigmundson-ice-troll-caves"
+claim_hash = "bca7be9db5"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/ice_troll_caves/ice_troll_caves.npc-spawns.toml line 20: { id = bork_sigmundson_ice_troll_caves, x = 2397, y = 10294, level = 1 }. This is the only bork_sigmundson row in the file and it is inside the square. Local tile 2397-2368 = 29, 10294-10240 = 54, so 1:29,54. Count 1 and line 20 match. Checked the working-tree copy; could not run git show for e235f58 in this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honour-guard-ice-troll-caves"
+claim_hash = "8a9bf3b4a5"
+result = "ok"
+detail = "Void file has 6 honour_guard_ice_troll_caves rows, all level = 1, inside the square. Local = world minus (2368,10240): line 21 (2389,10290)->21,50; line 22 (2391,10290)->23,50; line 23 (2393,10290)->25,50; line 24 (2395,10290)->27,50; line 25 (2396,10295)->28,55; line 26 (2397,10289)->29,49. Numbers checked: count 6, level 1 (matches the '1:' prefix), all tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-fremennik-isle"
+claim_hash = "1a6e80ad5c"
+result = "ok"
+detail = "Void file has 2 ice_troll_female_fremennik_isle rows, level = 1, inside the square: line 31 (2416,10272)->48,32; line 32 (2418,10282)->50,42. Numbers checked: count 2, level 1, both tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-ice-troll-caves"
+claim_hash = "a90909c9bd"
+result = "ok"
+detail = "Void file has 7 ice_troll_female_ice_troll_caves rows, level = 1, inside the square: line 10 (2381,10285)->13,45; line 11 (2382,10275)->14,35; line 12 (2387,10283)->19,43; line 13 (2388,10271)->20,31; line 14 (2392,10280)->24,40; line 15 (2398,10278)->30,38; line 16 (2420,10274)->52,34. Numbers checked: count 7, level 1, all seven tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-grunt-fremennik-isle"
+claim_hash = "71d76857ab"
+result = "ok"
+detail = "Void file has 3 ice_troll_grunt_fremennik_isle rows, level = 1, inside the square: line 33 (2413,10265)->45,25; line 34 (2414,10276)->46,36; line 35 (2420,10270)->52,30. Numbers checked: count 3, level 1, all three tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-grunt-ice-troll-caves"
+claim_hash = "b622052adb"
+result = "ok"
+detail = "Void file has 3 ice_troll_grunt_ice_troll_caves rows, level = 1, inside the square: line 17 (2383,10281)->15,41; line 18 (2388,10277)->20,37; line 19 (2394,10274)->26,34. Numbers checked: count 3, level 1, all three tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-fremennik-isle"
+claim_hash = "04d31d581f"
+result = "ok"
+detail = "Void file has 2 ice_troll_male_fremennik_isle rows, level = 1, inside the square: line 29 (2415,10284)->47,44; line 30 (2421,10266)->53,26. Numbers checked: count 2, level 1, both tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-ice-troll-caves"
+claim_hash = "9c05eb1ef3"
+result = "ok"
+detail = "Void file has 5 ice_troll_male_ice_troll_caves rows, level = 1, inside the square: line 5 (2376,10280)->8,40; line 6 (2378,10271)->10,31; line 7 (2386,10268)->18,28; line 8 (2397,10271)->29,31; line 9 (2401,10285)->33,45. Numbers checked: count 5, level 1, all five tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-fremennik-isle"
+claim_hash = "df1864911b"
+result = "ok"
+detail = "Void file has 2 ice_troll_runt_fremennik_isle rows, level = 1, inside the square: line 27 (2406,10259)->38,19; line 28 (2414,10257)->46,17. Numbers checked: count 2, level 1, both tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-ice-troll-caves"
+claim_hash = "ecf1fb0581"
+result = "ok"
+detail = "Void file has 3 ice_troll_runt_ice_troll_caves rows, level = 1, inside the square: line 2 (2390,10286)->22,46; line 3 (2393,10286)->25,46; line 4 (2396,10286)->28,46. Numbers checked: count 3, level 1, all three tiles. Read from the working tree; commit e235f58 not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fris-baby-troll-lowxp"
+claim_hash = "ee9da1d3e4"
+result = "ok"
+detail = "void-npc-fris-baby-troll-lowxp (ice_troll_caves.npc-spawns.toml, working-tree copy; e235f58 not confirmed): no row named fris_* or frisb_* in the file (0 matches). Lines 2,3,4 are ice_troll_runt_ice_troll_caves at 2390,10286 / 2393,10286 / 2396,10286 = local 1:22,46 / 1:25,46 / 1:28,46; level = 1 on each row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-baby-troll-pc"
+claim_hash = "d9e7b4ac0b"
+result = "ok"
+detail = "void-npc-fris-baby-troll-pc (working-tree copy; e235f58 not confirmed): no fris_*/frisb_* row in the file. Lines 27,28 are ice_troll_runt_fremennik_isle at 2406,10259 / 2414,10257 = local 1:38,19 / 1:46,17; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-troll-bodyguard-lowxp"
+claim_hash = "605a4fef69"
+result = "ok"
+detail = "void-npc-fris-troll-bodyguard-lowxp (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 17,18,19 are ice_troll_grunt_ice_troll_caves at 2383,10281 / 2388,10277 / 2394,10274 = local 1:15,41 / 1:20,37 / 1:26,34; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-troll-bodyguard-pc"
+claim_hash = "19a9fff260"
+result = "ok"
+detail = "void-npc-fris-troll-bodyguard-pc (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 33,34,35 are ice_troll_grunt_fremennik_isle at 2413,10265 / 2414,10276 / 2420,10270 = local 1:45,25 / 1:46,36 / 1:52,30; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf-lowxp"
+claim_hash = "2fd9377bb5"
+result = "ok"
+detail = "void-npc-fris-trollf-lowxp (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 10-16 are ice_troll_female_ice_troll_caves at 2381,10285 / 2382,10275 / 2387,10283 / 2388,10271 / 2392,10280 / 2398,10278 / 2420,10274 = local 1:13,45 / 1:14,35 / 1:19,43 / 1:20,31 / 1:24,40 / 1:30,38 / 1:52,34; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf-pc"
+claim_hash = "ee991bd760"
+result = "ok"
+detail = "void-npc-fris-trollf-pc (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 31,32 are ice_troll_female_fremennik_isle at 2416,10272 / 2418,10282 = local 1:48,32 / 1:50,42; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm-lowxp"
+claim_hash = "935aab5b35"
+result = "ok"
+detail = "void-npc-fris-trollm-lowxp (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 5-9 are ice_troll_male_ice_troll_caves at 2376,10280 / 2378,10271 / 2386,10268 / 2397,10271 / 2401,10285 = local 1:8,40 / 1:10,31 / 1:18,28 / 1:29,31 / 1:33,45; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm-pc"
+claim_hash = "c03e6abb80"
+result = "ok"
+detail = "void-npc-fris-trollm-pc (working-tree copy; e235f58 not confirmed): no fris_* row. Lines 29,30 are ice_troll_male_fremennik_isle at 2415,10284 / 2421,10266 = local 1:47,44 / 1:53,26; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-brg-grd-troll-cave"
+claim_hash = "f74d46cfb1"
+result = "ok"
+detail = "void-npc-frisb-n-brg-grd-troll-cave (working-tree copy; e235f58 not confirmed): no frisb_* row. Lines 21-26 are honour_guard_ice_troll_caves at 2389,10290 / 2391,10290 / 2393,10290 / 2395,10290 / 2396,10295 / 2397,10289 = local 1:21,50 / 1:23,50 / 1:25,50 / 1:27,50 / 1:28,55 / 1:29,49; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-phy"
+claim_hash = "80e017571b"
+result = "ok"
+detail = "void-npc-frisb-n-phy (working-tree copy; e235f58 not confirmed): no frisb_* row. Line 20 is bork_sigmundson_ice_troll_caves at 2397,10294 = local 1:29,54; level = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"

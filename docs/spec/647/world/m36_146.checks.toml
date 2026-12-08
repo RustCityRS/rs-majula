@@ -1,0 +1,120 @@
+[[checks]]
+fact = "npc-goblin-light-grey-bald-spear"
+claim_hash = "57e0252b6c"
+result = "ok"
+detail = "Void e235f58 observatory_dungeon.npc-spawns.toml lines 7-19 hold 13 goblin_light_grey_bald_spear rows, all inside x 2304-2367, z 9344-9407. Local x,z (x-2304, z-9344) with line numbers: 3,59 (7); 20,60 (8); 35,59 (9); 6,52 (10); 31,49 (11); 55,48 (12); 1,41 (13); 13,39 (14); 13,27 (15); 29,22 (16); 3,15 (17); 47,15 (18); 38,3 (19). Numbers checked: count 13 = 'Void 13'; 13 tile pairs; line numbers 7-19. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-observatory-dungeon"
+claim_hash = "30fa440a8b"
+result = "ok"
+detail = "Void e235f58 observatory_dungeon.npc-spawns.toml line 23: goblin_observatory_dungeon at x 2323, y 9377, which is local 19,33 (2323-2304, 9377-9344). Numbers checked: count 1 ('Void 1'), tile 19,33, line 23. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-observatory-dungeon-2"
+claim_hash = "a066e8e6b2"
+result = "ok"
+detail = "Void e235f58 observatory_dungeon.npc-spawns.toml line 24: goblin_observatory_dungeon_2 at x 2351, y 9358 (members = true), which is local 47,14 (2351-2304, 9358-9344). Numbers checked: count 1 ('Void 1'), tile 47,14, line 24. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-naghead-observatory-dungeon"
+claim_hash = "c0e2072558"
+result = "ok"
+detail = "Void e235f58 observatory_dungeon.npc-spawns.toml line 21: naghead_observatory_dungeon at x 2364, y 9399, which is local 60,55 (2364-2304, 9399-9344). Numbers checked: count 1 ('Void 1'), tile 60,55, line 21. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "ddef4a0fb7"
+result = "ok"
+detail = "Void data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml (working tree; commit e235f58 not verified): 4 rat rows at file lines 3-6 (2361,9403 / 2354,9390 / 2339,9356 / 2362,9347). Local = x-2304, z-9344: 57,59 (line 3); 50,46 (line 4); 35,12 (line 5); 58,3 (line 6). All inside the mapsquare bounds. Numbers checked: count 4, lines 3/4/5/6, tiles 35,12 50,46 57,59 58,3, bounds 2304/2367/9344/9407. Void code only; not judged for 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sleeping-guard-observatory-dungeon"
+claim_hash = "989a943887"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml line 20: sleeping_guard_observatory_dungeon x=2327 y=9394 -> local 23,50. Only row with that id. Numbers checked: count 1, line 20, tile 23,50. Void code only; not judged for 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wagchin-observatory-dungeon"
+claim_hash = "6e6ad2be99"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml line 22: wagchin_observatory_dungeon x=2364 y=9398 -> local 60,54. Only row with that id. Numbers checked: count 1, line 22, tile 60,54. Void code only; not judged for 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "bb1cbbde83"
+result = "ok"
+detail = "Void data/quest/members/observatory_quest/observatory_dungeon.item-spawns.toml: 22 bones rows at file lines 3-24, all delay = 100, all inside the mapsquare. Local tiles: line 3 58,60; line 4 55,41; line 5 45,17; line 6 46,16; line 7 44,15; line 8 35,52; line 9 33,49; line 10 25,55; line 11 23,61; line 12 27,31; line 13 3,53; line 14 5,52; line 15 22,15; line 16 22,13; line 17 23,13; line 18 4,1; line 19 7,1; line 20 6,2; line 21 4,3; line 24 59,11. Lines 22-23 (61,7 and 61,10) are the '+2 more'. Numbers checked: count 22, delay 100, lines 3-24, all listed tiles. Void code only; not judged for 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "b69a7925d5"
+result = "ok"
+detail = "Void observatory_dungeon.item-spawns.toml line 25: hammer x=2351 y=9383 delay = 100 -> local 47,39. Only hammer row. Numbers checked: count 1, line 25, tile 47,39, delay 100. Void code only; not judged for 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-goblin-12361"
+claim_hash = "845d2d1b8c"
+result = "ok"
+detail = "Void data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml: no row named goblin_12361. The goblin rows are named goblin_light_grey_bald_spear on lines 7-19 (13 rows), all inside 2304-2367 x 9344-9407. Local x,z (world minus 2304/9344) match the claim: 1,41 (L13) 3,15 (L17) 3,59 (L7) 6,52 (L10) 13,27 (L15) 13,39 (L14) 20,60 (L8) 29,22 (L16) 31,49 (L11) 35,59 (L9) 38,3 (L19) 47,15 (L18) 55,48 (L12). No level fields. Caveat: I read the working-tree file; Bash was unavailable, so I could not confirm the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-observatory-goblin-patrol1"
+claim_hash = "15074449b4"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml: no row named observatory_goblin_patrol1. Line 23 is { id = \"goblin_observatory_dungeon\", x = 2323, y = 9377 }, which gives local 19,33 (2323-2304, 9377-9344). Same caveat: working-tree file, e235f58 blob not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-observatory-goblin-patrol2"
+claim_hash = "947132ba35"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml: no row named observatory_goblin_patrol2. Line 24 is { id = \"goblin_observatory_dungeon_2\", x = 2351, y = 9358, members = true }, which gives local 47,14 (2351-2304, 9358-9344). Same caveat: working-tree file, e235f58 blob not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-obs-goblin-female1"
+claim_hash = "bd70b18774"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml: no row named qip_obs_goblin_female1. Line 21 is { id = \"naghead_observatory_dungeon\", x = 2364, y = 9399 }, which gives local 60,55 (2364-2304, 9399-9344). Same caveat: working-tree file, e235f58 blob not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-obs-goblin-female2"
+claim_hash = "642e69d3da"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml: no row named qip_obs_goblin_female2. Line 22 is { id = \"wagchin_observatory_dungeon\", x = 2364, y = 9398 }, which gives local 60,54 (2364-2304, 9398-9344). Same caveat: working-tree file, e235f58 blob not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-obs-goblin-guard"
+claim_hash = "29ba0abb7f"
+result = "ok"
+detail = "Void observatory_dungeon.npc-spawns.toml: no row named qip_obs_goblin_guard. Line 20 is { id = \"sleeping_guard_observatory_dungeon\", x = 2327, y = 9394 }, which gives local 23,50 (2327-2304, 9394-9344). Same caveat: working-tree file, e235f58 blob not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

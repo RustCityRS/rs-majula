@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-enchanted-bucket"
+claim_hash = "668fa88cf0"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (read from the working tree, not the e235f58 blob; line numbers match the claim): line 19 is { id = 'enchanted_bucket', x = 2085, y = 3890 }, no level field, one row for this id. Local = 2085-2048 = 37, 3890-3840 = 50, inside the square. Numbers checked: 1 (one row), 37, 50, line 19, bounds 2048-2111 and 3840-3903. Void code, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enchanted-bucket-2"
+claim_hash = "52d703aef9"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree): line 20 is { id = 'enchanted_bucket_2', x = 2090, y = 3889, members = true }, no level field, one row for this id. Local = 2090-2048 = 42, 3889-3840 = 49, inside the square. Numbers checked: 1, 42, 49, line 20, bounds 2048-2111 and 3840-3903. Void code, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meteora"
+claim_hash = "e7de44bf4e"
+result = "ok"
+detail = "void lunar_isle.npc-spawns.toml (working tree): line 10 is { id = 'meteora', x = 2082, y = 3894 }, one row. Local = 2082-2048 = 34, 3894-3840 = 54, inside the square. Numbers checked: 1, 34, 54, line 10, bounds 2048-2111 and 3840-3903. Void code, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah"
+claim_hash = "176a2af751"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 22: { id = "suqah", x = 2079, y = 3882 } -> local 31,42 (2079-2048, 3882-3840). Other suqah rows have x 2122-2155 (outside 2048-2111), so count 1 holds. No level field, so no prefix. Numbers: 2048/2111/3840/3903 are the mapsquare bounds from the spec header, not in the Void file; 2079/3882 are the source numbers and 31/42 derive from them; count 1; line 22. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-2"
+claim_hash = "a800796744"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 31: { id = "suqah_2", x = 2070, y = 3878 } -> local 22,38 (2070-2048, 3878-3840). Other suqah_2 rows: 2093,3942 (z outside 3840-3903) and 2120,3856 (x outside 2048-2111), so count 1 holds. No level field. Numbers: bounds from spec header (not in file); 2070/3878 are source numbers; 22/38 derive from them; count 1; line 31. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-3"
+claim_hash = "a33afbace3"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 34: { id = "suqah_3", x = 2106, y = 3866, members = true } -> local 58,26 (2106-2048, 3866-3840). Other suqah_3 rows: 2132,3871 and 2122,3949 (x outside 2048-2111), so count 1 holds. No level field. Numbers: bounds from spec header (not in file); 2106/3866 are source numbers; 58/26 derive from them; count 1; line 34. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-4"
+claim_hash = "1f8b795581"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 37: { id = "suqah_4", x = 2064, y = 3880 } -> local 16,40 (2064-2048, 3880-3840). Other suqah_4 rows: 2125,3950; 2133,3949; 2141,3933 (all x outside 2048-2111), so count 1 holds. No level field. Numbers: bounds from spec header (not in file); 2064/3880 are source numbers; 16/40 derive from them; count 1; line 37. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-5"
+claim_hash = "1205a03951"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 41: { id = "suqah_5", x = 2075, y = 3886 } -> local 27,46 (2075-2048, 3886-3840). Other suqah_5 rows: 2136,3853 and 2147,3944 (x outside 2048-2111), so count 1 holds. No level field. Numbers: bounds from spec header (not in file); 2075/3886 are source numbers; 27/46 derive from them; count 1; line 41. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-6"
+claim_hash = "31561a0e0e"
+result = "ok"
+detail = 'lunar_isle.npc-spawns.toml line 44: { id = "suqah_6", x = 2101, y = 3871 } -> local 53,31 (2101-2048, 3871-3840). Other suqah_6 rows: 2141,3856 and 2160,3937 (x outside 2048-2111), so count 1 holds. No level field. Numbers: bounds from spec header (not in file); 2101/3871 are source numbers; 53/31 derive from them; count 1; line 44. Working-tree copy, not checked against @e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk2"
+claim_hash = "1e18327c33"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_moonclan_monk2 (grep finds no match, full 66-line file read). Row 'meteora' at line 10, world x=2082 z=3894, which is inside the square bounds, so the row name and in-square membership are supported. The local x,z [34,54] and the bounds 2048/3840 are not in the source; they are derived and cannot be confirmed from the cited file. No level field, so no prefix is needed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka"
+claim_hash = "73fce7e07b"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka (grep finds no match). Row 'suqah' at line 22, world x=2079 z=3882, inside the square, so the row name is supported. Local [31,42] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka2"
+claim_hash = "1c116a11d5"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka2 (grep finds no match). Row 'suqah_2' at line 31, world x=2070 z=3878, inside the square, so the row name is supported. Local [22,38] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka3"
+claim_hash = "034f370119"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka3 (grep finds no match). Row 'suqah_3' at line 34, world x=2106 z=3866 (members=true, no level), inside the square, so the row name is supported. Local [58,26] and bounds 2048/3840 are not in the source and are derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka4"
+claim_hash = "09cdd93c15"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka4 (grep finds no match). Row 'suqah_4' at line 37, world x=2064 z=3880, inside the square, so the row name is supported. Local [16,40] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka5"
+claim_hash = "1681a2d4d5"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka5 (grep finds no match). Row 'suqah_5' at line 41, world x=2075 z=3886, inside the square, so the row name is supported. Local [27,46] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka6"
+claim_hash = "bbc3102307"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named lunar_suqka6 (grep finds no match). Row 'suqah_6' at line 44, world x=2101 z=3871, inside the square, so the row name is supported. Local [53,31] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-quest-lunar-magic-bucket1"
+claim_hash = "0e3d40c176"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named quest_lunar_magic_bucket1 (grep finds no match). Row 'enchanted_bucket' at line 19, world x=2085 z=3890, inside the square, so the row name is supported. Local [37,50] and bounds 2048/3840 are not in the source and are derived. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-quest-lunar-magic-bucket2"
+claim_hash = "aa59557330"
+result = "unsupported"
+detail = "Void lunar_isle.npc-spawns.toml (working tree; blob e235f58 not checked): no row named quest_lunar_magic_bucket2 (grep finds no match). Row 'enchanted_bucket_2' at line 20, world x=2090 z=3889 (members=true, no level), inside the square, so the row name is supported. Local [42,49] and bounds 2048/3840 are not in the source and are derived."
+checked = "2026-12-08"
+by = "haiku-5.5"

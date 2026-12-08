@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-grim-reaper-halloween-2009"
+claim_hash = "4da5ceb0d7"
+result = "ok"
+detail = "Void spawn file (working-tree copy; commit e235f58 not verified) line 19: { id = grim_reaper_halloween_2009, x = 3807, y = 5150, direction = SOUTH }, no level field. Inside the square; local x 3807-3776 = 31, z 5150-5120 = 30, so [31,30]. Only one grim_reaper_halloween_2009 row, so Void 1. Numbers checked: 3807, 5150, 31, 30, 19, 1 all match. Bounds 3776-3839/5120-5183 are from the square header, not the file. Void source, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-muncher-halloween-2009"
+claim_hash = "2c60efc284"
+result = "ok"
+detail = "Void spawn file (working-tree copy; commit e235f58 not verified) line 21: { id = muncher_halloween_2009, x = 3818, y = 5140 }, no level field. Inside the square; local x 3818-3776 = 42, z 5140-5120 = 20, so [42,20]. Only one muncher_halloween_2009 row, so Void 1. Numbers checked: 3818, 5140, 42, 20, 21, 1 all match. Void source, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-halloween-2009"
+claim_hash = "ea780a1fab"
+result = "ok"
+detail = "Void spawn file (working-tree copy; commit e235f58 not verified) line 20: { id = spider_halloween_2009, x = 3811, y = 5156, level = 1 }. Inside the square; local x 3811-3776 = 35, z 5156-5120 = 36, level 1, so [1:35,36]. Only one spider_halloween_2009 row, so Void 1. Numbers checked: 3811, 5156, 1, 35, 36, 20, 1 all match. Void source, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hw09-grim-reaper"
+claim_hash = "ba17d35556"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml (working tree, not verified at e235f58; Bash disabled). Line 19: { id = \"grim_reaper_halloween_2009\", x = 3807, y = 5150, direction = \"SOUTH\" }. No row named hw09_grim_reaper in the file. Local 3807-3776=31, 5150-5120=30 -> [31,30]. No level field, so no prefix. Numbers checked: 31, 30, line 19, square origin 3776/5120."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-skeletal-hellhound"
+claim_hash = "6d28d11f6c"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml (working tree, not verified at e235f58; Bash disabled). Line 21: { id = \"muncher_halloween_2009\", x = 3818, y = 5140 }. No row named hw09_skeletal_hellhound in the file. Local 3818-3776=42, 5140-5120=20 -> [42,20]. No level field, so no prefix. Numbers checked: 42, 20, line 21, square origin 3776/5120."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-in-bath"
+claim_hash = "be3fc14a2f"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml (working tree, not verified at e235f58; Bash disabled). Line 20: { id = \"spider_halloween_2009\", x = 3811, y = 5156, level = 1 }. No row named hw09_spider_in_bath in the file. Local 3811-3776=35, 5156-5120=36 -> [35,36]; level = 1 -> prefix \"1:\". Numbers checked: 1, 35, 36, line 20, square origin 3776/5120."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-dunce-surprise-exam"
+claim_hash = "9ca5b3b0fc"
+result = "ok"
+detail = "Void data/activity/event/random/random_event.npc-spawns.toml line 32: { id = 'dunce_surprise_exam', x = 1890, y = 5018 }. Local x 1890-1856=34, z 5018-4992=26, matching [34,26 (line 32)]. Row has no level field, so no prefix. One row, so 'Void 1' matches. Working tree read; pin e235f58 not verified. Frame bounds 1856-1919 / 4992-5055 are the mapsquare (29,78) x 64, not stated in Void; the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-surprise-exam"
+claim_hash = "d72e7c916d"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 28: { id = 'giant_surprise_exam', x = 1885, y = 5029 }. Local 1885-1856=29, 5029-4992=37, matching [29,37 (line 28)]. No level field. 'Void 1' matches one row. Working tree read; pin e235f58 not verified. Frame bounds are mapsquare-derived, not in Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-2-surprise-exam"
+claim_hash = "1d882bab28"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 29: { id = 'goblin_2_surprise_exam', x = 1883, y = 5026 }. Local 1883-1856=27, 5026-4992=34, matching [27,34 (line 29)]. No level field. 'Void 1' matches one row. Working tree read; pin e235f58 not verified. Frame bounds are mapsquare-derived, not in Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-surprise-exam"
+claim_hash = "cce868bf47"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 30: { id = 'goblin_surprise_exam', x = 1883, y = 5029 }. Local 1883-1856=27, 5029-4992=37, matching [27,37 (line 30)]. No level field. 'Void 1' matches one row. Working tree read; pin e235f58 not verified. Frame bounds are mapsquare-derived, not in Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mr-mordau"
+claim_hash = "4634f1ae31"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 26: { id = 'mr_mordau', x = 1884, y = 5020 }. Local 1884-1856=28, 5020-4992=28, matching [28,28 (line 26)]. No level field. 'Void 1' matches one row. Working tree read; pin e235f58 not verified. Frame bounds are mapsquare-derived, not in Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-surprise-exam"
+claim_hash = "05a8c88ae2"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 31: { id = 'mummy_surprise_exam', x = 1887, y = 5026 }. Local 1887-1856=31, 5026-4992=34, matching [31,34 (line 31)]. No level field. 'Void 1' matches one row. Working tree read; pin e235f58 not verified. Frame bounds are mapsquare-derived, not in Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-surprise-exam"
+claim_hash = "f2496c1939"
+result = "ok"
+detail = "Void data/activity/event/random/random_event.npc-spawns.toml line 27 (working-tree copy): { id = \"zombie_surprise_exam\", x = 1885, y = 5026, direction = \"SOUTH\" }. Local tile = (1885-1856, 5026-4992) = (29,34), and 1856 = 29*64 and 4992 = 78*64 give the square origin. 1856-1919 and 4992-5055 are the square bounds, and 1885 and 5026 fall inside them. The file has one zombie_surprise_exam row, so the count is 1. The Void row has no level field, so no level prefix is expected. Numbers checked: 1, 29, 34, 27, 1856, 1919, 4992, 5055, 1885, 5026. The pinned revision e235f58 was not separately confirmed (git is unavailable in this session); the line numbers match the spec's generated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-pattern-giant-desk"
+claim_hash = "60f9140827"
+result = "ok"
+detail = "Void data/activity/event/random/random_event.npc-spawns.toml line 28: { id = \"giant_surprise_exam\", x = 1885, y = 5029 }. No pattern_giant_desk row exists in the file. Local coords: 1885-1856 = 29, 5029-4992 = 37, so [29,37]. Caveats: read the working-tree copy (git unavailable to confirm blob e235f58); bounds 1856/1919/4992/5055 are the square's own bounds (29*64, 78*64), not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-goblin1-desk"
+claim_hash = "412761c544"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 30: { id = \"goblin_surprise_exam\", x = 1883, y = 5029 }. No pattern_goblin1_desk row exists. Local: 1883-1856 = 27, 5029-4992 = 37, so [27,37]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-goblin2-desk"
+claim_hash = "9e6bc588ee"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 29: { id = \"goblin_2_surprise_exam\", x = 1883, y = 5026 }. No pattern_goblin2_desk row exists. Local: 1883-1856 = 27, 5026-4992 = 34, so [27,34]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-imp-dunce"
+claim_hash = "f09d0bc52b"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 32: { id = \"dunce_surprise_exam\", x = 1890, y = 5018 }. No pattern_imp_dunce row exists. Local: 1890-1856 = 34, 5018-4992 = 26, so [34,26]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-mummy-desk"
+claim_hash = "562cacdc84"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 31: { id = \"mummy_surprise_exam\", x = 1887, y = 5026 }. No pattern_mummy_desk row exists. Local: 1887-1856 = 31, 5026-4992 = 34, so [31,34]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-teacher"
+claim_hash = "c8e658d7ce"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 26: { id = \"mr_mordau\", x = 1884, y = 5020 }. No pattern_teacher row exists. Local: 1884-1856 = 28, 5020-4992 = 28, so [28,28]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pattern-zombie-desk"
+claim_hash = "5d21cfdc7c"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml line 27: { id = \"zombie_surprise_exam\", x = 1885, y = 5026 }. No pattern_zombie_desk row exists. Local: 1885-1856 = 29, 5026-4992 = 34, so [29,34]. Caveats: working-tree copy read (e235f58 not confirmed via git); bounds are the square's own bounds, not literals in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

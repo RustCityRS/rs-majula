@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-kalphite-oldman"
+claim_hash = "cabcca9b27"
+result = "ok"
+detail = "289 content/289/maps/n50_48.jm2 line 7: '0 27 34: kalphite_oldman' = 1 spawn at level 0, (27,34), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-desert-wolf"
+claim_hash = "ea9e249fe3"
+result = "ok"
+detail = "289 n50_48.jm2 has 10 desert_wolf (lines 1,2,4,5,8,9,12,13,16,17); tiles 0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:35,2 0:50,54 0:52,53 0:58,6 0:60,5 match the claim's first six plus +4. Void kharidian_desert.npc-spawns.toml@e235f58 desert_wolf rows inside x 3200-3263, z 3072-3135: lines 119 (3223,3092 -> 23,20), 120 (3235,3074 -> 35,2), 121 (3252,3125 -> 52,53), 122 (3258,3078 -> 58,6); count 4. Numbers 10, 4, 0, 15, 20, 17, 52, 19, 53, 33, 3, 35, 2, 50, 54, 52, 53, 58, 6, 60, 5, 23, 20, 119-122, 3200-3263, 3072-3135 all match. Code-only settlement; no 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat"
+claim_hash = "38effdfcde"
+result = "ok"
+detail = "Void kalphite_hive.npc-spawns.toml@e235f58 goat rows inside the square: lines 45 (3205,3109 -> 5,37), 46 (3206,3108 -> 6,36), 47 (3207,3107 -> 7,35); count 3. 289 n50_48.jm2 has no spawn named goat (lines 1-17 contain none). Numbers 3, 5,37, 6,36, 7,35, 45, 46, 47 all match. Code-only settlement; no 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-2"
+claim_hash = "3c9e5f01ad"
+result = "ok"
+detail = "Void kalphite_hive.npc-spawns.toml@e235f58 goat_2 rows inside the square: lines 48 (3206,3110 -> 6,38), 49 (3207,3109 -> 7,37), 50 (3208,3108 -> 8,36); count 3. 289 n50_48.jm2 has no spawn named goat_2. Numbers 3, 6,38, 7,37, 8,36, 48, 49, 50 all match. Code-only settlement; no 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ugthanki"
+claim_hash = "9471aed381"
+result = "ok"
+detail = "289 n50_48.jm2 ugthanki lines 3 (0 17 39), 6 (0 22 14), 10 (0 38 29), 11 (0 44 8), 14 (0 53 44), 15 (0 55 23); count 6, matching the claim's tiles. Void kalphite_hive.npc-spawns.toml@e235f58 ugthanki rows: lines 51 (3222,3105 -> 22,33), 52 (3226,3083 -> 26,11), 53 (3238,3101 -> 38,29), 54 (3244,3080 -> 44,8), 55 (3253,3116 -> 53,44), 56 (3255,3095 -> 55,23); count 6. Numbers 6, 6, 17,39, 22,14, 38,29, 44,8, 53,44, 55,23, 22,33, 26,11, 38,29, 44,8, 53,44, 55,23, 51-56 all match. Code-only settlement; no 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-weird-old-man"
+claim_hash = "662993651d"
+result = "ok"
+detail = "Void kalphite_hive.npc-spawns.toml@e235f58 line 44: weird_old_man at 3232,3108 -> local 32,36; count 1. 289 n50_48.jm2 has no spawn named weird_old_man. Numbers 1, 32,36, 44 all match. Code-only settlement; no 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-desert-goat-white1"
+claim_hash = "5b0aedee5b"
+result = "ok"
+detail = "289 content/289/maps/n50_48.jm2 (full file, 17 rows): no desert_goat_white1; rows are desert_wolf, ugthanki, kalphite_oldman only. Void data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58: no desert_goat_white1 row; goat rows at lines 45 (3205,3109), 46 (3206,3108), 47 (3207,3107) = local 5,37 / 6,36 / 7,35 (world minus 3200,3072); no level field, so no prefix. Numbers 5,37,6,36,7,35,45,46,47 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white2"
+claim_hash = "742f857761"
+result = "ok"
+detail = "289 content/289/maps/n50_48.jm2 (full file): no desert_goat_white2. Void data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58: no desert_goat_white2 row; goat_2 rows at lines 48 (3206,3110), 49 (3207,3109), 50 (3208,3108) = local 6,38 / 7,37 / 8,36; no level field. Numbers 6,38,7,37,8,36,48,49,50 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf3"
+claim_hash = "adb2d0c60d"
+result = "ok"
+detail = "289 content/289/maps/n50_48.jm2 (full file, 17 rows): no desert_wolf3; desert_wolf rows at 0 15 20, 0 17 20, 0 17 52, 0 19 53, 0 33 3, 0 35 2, 0 50 54, 0 52 53, 0 58 6, 0 60 5 = 10 rows, as claimed. Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58: no desert_wolf3 row; desert_wolf_brown rows at lines 138 (3233,3075)=33,3; 139 (3236,3118)=36,46; 140 (3250,3126)=50,54; 153 (3221,3092)=21,20; 154 (3234,3117)=34,45; 155 (3260,3077)=60,5 (world minus 3200,3072). Numbers 10,15,20,17,52,19,53,33,3,35,2,50,54,58,6,60,5,21,34,36,45,46,138,139,140,153,154,155 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf-brown"
+claim_hash = "3afafddba9"
+result = "unsupported"
+detail = "Counts and tiles match. Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 has 6 desert_wolf_brown rows inside the square, at lines 138 (33,3), 139 (36,46), 140 (50,54), 153 (21,20), 154 (34,45), 155 (60,5); all other brown rows fall outside x 3200-3263 / z 3072-3135. 289 content/289/maps/n50_48.jm2 (full file): no desert_wolf_brown; 10 desert_wolf rows as listed. Not found in any cited source: the scope 'world x 3200-3263, z 3072-3135'. The sources give only the square name n50_48 and absolute Void coordinates, so the bounds are unsupported as written."
+checked = "2026-12-08"
+by = "haiku-5.5"

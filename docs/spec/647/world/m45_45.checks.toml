@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-jungle-savage"
+claim_hash = "b43031c517"
+result = "ok"
+detail = "289 content/289/maps/n45_45.jm2 lines 5, 11, 19, 24, 25, 28 are jungle_savage at 0 7 34, 0 21 27, 0 36 34, 0 45 43, 0 50 23, 0 59 34. That is 6 spawns at the claimed tiles. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-wolf"
+claim_hash = "83c0bb76b8"
+result = "ok"
+detail = "289 content/289/maps/n45_45.jm2 lines 6, 9, 15, 18, 21, 22, 29 are jungle_wolf at 0 7 49, 0 13 13, 0 31 14, 0 35 26, 0 38 47, 0 39 27, 0 61 7. That is 7 spawns; the claim's '+1' is 0 61 7. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird"
+claim_hash = "a13930029a"
+result = "ok"
+detail = "289 content/289/maps/n45_45.jm2 lines 4, 7, 8, 10, 12, 13, 20, 23, 26, 27 are oomlie_bird at 0 5 46, 0 8 16, 0 10 27, 0 18 46, 0 24 12, 0 30 26, 0 38 16, 0 41 44, 0 56 30, 0 57 13. That is 10 spawns; the claim's '+4' is the last four. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "7987d633f4"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml (working tree; commit e235f58 not checked): 6 monkey_brown rows inside the square at lines 54-59 = (2880,2934) (2909,2900) (2934,2915) (2937,2898) (2937,2911) (2939,2907) = local 0,54 29,20 54,35 57,18 57,31 59,27; no level field. 289 n45_45.jm2 (full file read) has no monkey_brown spawn. Numbers checked: 6, 0, 54, 29, 20, 35, 57, 18, 31, 59, 27, lines 54-59 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "3e1151e804"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml (working tree; commit e235f58 not checked): 6 snake rows inside the square at lines 3-8 = (2880,2922) (2884,2921) (2881,2919) (2910,2919) (2912,2916) (2913,2913) = local 0,42 4,41 1,39 30,39 32,36 33,33; no level field. 289 n45_45.jm2 snake rows: 0 0 42 (line 1), 0 1 39 (line 2), 0 4 41 (line 3), 0 30 39 (line 14), 0 32 36 (line 16), 0 33 33 (line 17) = 6. Numbers checked: 6, 6, 0, 42, 1, 39, 4, 41, 30, 39, 32, 36, 33, 33, lines 3-8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-jungle-wolf-kharazi-jungle"
+claim_hash = "8b4a1edea1"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml@e235f58 lines 69-75 are jungle_wolf_kharazi_jungle rows inside x 2880-2943, z 2880-2943; local x,z = 7,49 / 13,13 / 31,14 / 35,26 / 38,47 / 39,27 / 61,7 (7 rows, count 7). Void rows have no level field, and the claim has no level prefix. 289 content/289/maps/n45_45.jm2 has no jungle_wolf_kharazi_jungle name; it has jungle_wolf at 0:7,49 (line 6), 0:13,13 (line 9), 0:31,14 (line 15), 0:35,26 (line 18), 0:38,47 (line 21), 0:39,27 (line 22), 0:61,7 (line 29) = 7 rows, matching the claim. Numbers checked: 7 (count), tile coordinates, line numbers 69-75, 7 rows, level 0. All match. Void and 289 are later code, not dated, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "f4ce98b05a"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml@e235f58 has no row named monkey; it has monkey_brown rows inside the square at lines 54-59: local x,z 0,54 / 29,20 / 54,35 / 57,18 / 57,31 / 59,27 (6 rows, matching the claim). 289 content/289/maps/n45_45.jm2 has no monkey spawn of any name (its rows are snake, oomlie_bird, jungle_savage, jungle_wolf only). Numbers checked: 6 monkey_brown rows, line numbers 54-59, tile coordinates. All match. Void and 289 are later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird-kharazi-jungle"
+claim_hash = "41601a3370"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml@e235f58 lines 104-113 are oomlie_bird_kharazi_jungle rows inside the square; local x,z = 5,46 / 8,16 / 10,27 / 18,46 / 24,12 / 30,26 / 38,16 / 41,44 / 56,30 / 57,13 (10 rows, count 10). Void rows have no level field. 289 content/289/maps/n45_45.jm2 has no oomlie_bird_kharazi_jungle name; it has oomlie_bird at 0:5,46 (line 4), 0:8,16 (line 7), 0:10,27 (line 8), 0:18,46 (line 10), 0:24,12 (line 12), 0:30,26 (line 13), 0:38,16 (line 20), 0:41,44 (line 23), 0:56,30 (line 26), 0:57,13 (line 27) = 10 rows, matching the claim. Numbers checked: 10 (count), tile coordinates, line numbers 104-113, level 0. All match. Void and 289 are later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

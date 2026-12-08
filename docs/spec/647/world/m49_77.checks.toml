@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-mining-tutor-lumbridge-swamp-mine"
+claim_hash = "02252d34df"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58 line 2: { id = mining_tutor_lumbridge_swamp_mine, x = 3179, y = 4962 }. Inside the square (x 3136-3199, z 4928-4991). Local x = 3179-3136 = 43, local z = 4962-4928 = 34, so [43,34] matches. One row for this id in the file, so count 1 matches. The row has no level field, so no level prefix. Void is code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smithing-tutor-lumbridge-swamp-mine"
+claim_hash = "22ead5e813"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58 line 3: { id = smithing_tutor_lumbridge_swamp_mine, x = 3182, y = 4947 }. Inside the square. Local x = 3182-3136 = 46, local z = 4947-4928 = 19, so [46,19] matches. One row, so count 1 matches. No level field. Void is code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-tutorial2-mining"
+claim_hash = "8a135b76d8"
+result = "unsupported"
+detail = "void data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled): line 2 is { id = \"mining_tutor_lumbridge_swamp_mine\", x = 3179, y = 4962 }, with no level field. 3179-3136=43 and 4962-4928=34, so local [43,34] matches. No row named tutorial2_mining exists in the file or anywhere in ~/src/void (grep). The claim's square bounds 3136, 3199, 4928 and 4991 are not in the source; they are the mapsquare frame, so the claim is not fully supported by the cited source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tutorial2-smithing-master"
+claim_hash = "513bbc0e6e"
+result = "unsupported"
+detail = "void data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled): line 3 is { id = \"smithing_tutor_lumbridge_swamp_mine\", x = 3182, y = 4947 }, with no level field. 3182-3136=46 and 4947-4928=19, so local [46,19] matches. No row named tutorial2_smithing_master exists in the file or anywhere in ~/src/void (grep). The claim's square bounds 3136, 3199, 4928 and 4991 are not in the source; they are the mapsquare frame, so the claim is not fully supported by the cited source."
+checked = "2026-12-08"
+by = "haiku-5.5"

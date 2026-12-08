@@ -25,9 +25,54 @@ kind = "289"
 ref = "content/289/maps/n51_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-giant-rat-8828"
 kind = "void"
-ref = "data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-dark"
+kind = "void"
+ref = "data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-varrock"
+kind = "void"
+ref = "data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-helmet-1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-shield-helmet-1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-unagressive"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-unagressive3"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-unarmed2"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-unarmed-1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-526060"
@@ -83,126 +128,137 @@ impl = "content/647/maps/l51_154.jm2:1"
 [[facts]]
 id = "npc-giant-rat-8828"
 section = "spawns"
-claim = "Spawns of giant_rat_8828: 647 file 1. Tiles (level:x,z): 647 [0:15,38]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giant_rat_8828; it has rows named giantrat1 (not giant_rat_8828) at level:x,z [0:15,38 0:19,40] (2 rows in the file). Void's spawn rows for this square have no row named giant_rat_8828; it has rows named giant_rat_dark (not giant_rat_8828) at Void local x,z (level: prefix only where the Void row has a level field) [15,38 (line 47)]"
+sources = ["s289-n", "void-npc-giant-rat-8828"]
 status = "gap"
 see = "npcs/giant_rat_8828"
 impl = "content/647/maps/n51_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-dark"
 section = "spawns"
-claim = "Spawns of giant_rat_dark: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,38]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_dark inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,38 (line 47)]. The 289 map file for this square has no spawn named giant_rat_dark; it has rows named giantrat1 (not giant_rat_dark) at level:x,z [0:15,38 0:19,40] (2 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-dark"]
 status = "gap"
 see = "npcs/giant_rat_dark"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-varrock"
 section = "spawns"
-claim = "Spawns of giant_rat_varrock: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,40]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_varrock inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,40 (line 49)]. The 289 map file for this square has no spawn named giant_rat_varrock; it has rows named giantrat1 (not giant_rat_varrock) at level:x,z [0:15,38 0:19,40] (2 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-varrock"]
 status = "gap"
 see = "npcs/giant_rat_varrock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat1"
 section = "spawns"
-claim = "Spawns of giantrat1: 647 file 0, 289 2. Tiles (level:x,z): 647 none; 289 [0:15,38 0:19,40]"
+claim = "Spawns of giantrat1 inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:15,38 0:19,40]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/giantrat1"
-note = "IMPL GAP: 289 spawns not in 647: 0:15,38 0:19,40"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:15,38 0:19,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 6, 289 6, Void 6. Tiles (level:x,z): 647 [0:5,13 0:10,17 0:11,9 0:12,15 0:13,7 0:13,16]; 289 [0:5,13 0:10,17 0:11,9 0:12,15 0:13,7 0:13,16]; Void [0:5,13 0:10,17 0:11,9 0:12,15 0:13,7 0:13,16]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): 289 6, Void 6. Tiles: 289 level:x,z [0:5,13 0:10,17 0:11,9 0:12,15 0:13,7 0:13,16]; Void local x,z (level: prefix only where the Void row has a level field) [5,13 (line 41) 10,17 (line 42) 11,9 (line 45) 12,15 (line 44) 13,7 (line 46) 13,16 (line 43)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n51_154.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:5,13 0:10,17 0:11,9 0:12,15 0:13,7 0:13,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-helmet-1"
 section = "spawns"
-claim = "Spawns of skeleton_helmet_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:10,57]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_helmet_1 inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,57 (line 77)]. The 289 map file for this square has no spawn named skeleton_helmet_1; it has rows named skeleton_unagressive (not skeleton_helmet_1) at level:x,z [0:6,58 0:10,57 0:11,53 0:11,55] (4 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-helmet-1"]
 status = "gap"
 see = "npcs/skeleton_helmet_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-shield-helmet-1"
 section = "spawns"
-claim = "Spawns of skeleton_shield_helmet_1: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:6,58 0:11,53]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_shield_helmet_1 inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,58 (line 76) 11,53 (line 79)]. The 289 map file for this square has no spawn named skeleton_shield_helmet_1; it has rows named skeleton_unagressive (not skeleton_shield_helmet_1) at level:x,z [0:6,58 0:10,57 0:11,53 0:11,55] (4 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-shield-helmet-1"]
 status = "gap"
 see = "npcs/skeleton_shield_helmet_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-unagressive"
 section = "spawns"
-claim = "Spawns of skeleton_unagressive: 647 file 2, 289 4. Tiles (level:x,z): 647 [0:6,58 0:11,53]; 289 [0:6,58 0:10,57 0:11,53 0:11,55]"
-sources = ["s289-n"]
+claim = "Spawns of skeleton_unagressive inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:6,58 0:10,57 0:11,53 0:11,55]"
+sources = ["s289-n", "void-npc-skeleton-unagressive"]
 status = "gap"
 see = "npcs/skeleton_unagressive"
 impl = "content/647/maps/n51_154.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:10,57 0:11,55"
+note = "ours (647 spawn file, impl): 2 at [0:6,58 0:11,53]; IMPL GAP: 289 spawns not in 647: 0:10,57 0:11,55"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-unagressive3"
 section = "spawns"
-claim = "Spawns of skeleton_unagressive3: 647 file 1. Tiles (level:x,z): 647 [0:11,55]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeleton_unagressive3; it has rows named skeleton_unagressive (not skeleton_unagressive3) at level:x,z [0:6,58 0:10,57 0:11,53 0:11,55] (4 rows in the file). Void's spawn rows for this square have no row named skeleton_unagressive3; it has rows named skeleton_unarmed_1 (not skeleton_unagressive3) at Void local x,z (level: prefix only where the Void row has a level field) [11,55 (line 78)]"
+sources = ["s289-n", "void-npc-skeleton-unagressive3"]
 status = "gap"
 see = "npcs/skeleton_unagressive3"
 impl = "content/647/maps/n51_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-unarmed2"
 section = "spawns"
-claim = "Spawns of skeleton_unarmed2: 647 file 1. Tiles (level:x,z): 647 [0:10,57]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeleton_unarmed2; it has rows named skeleton_unagressive (not skeleton_unarmed2) at level:x,z [0:6,58 0:10,57 0:11,53 0:11,55] (4 rows in the file). Void's spawn rows for this square have no row named skeleton_unarmed2; it has rows named skeleton_helmet_1 (not skeleton_unarmed2) at Void local x,z (level: prefix only where the Void row has a level field) [10,57 (line 77)]"
+sources = ["s289-n", "void-npc-skeleton-unarmed2"]
 status = "gap"
 see = "npcs/skeleton_unarmed2"
 impl = "content/647/maps/n51_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:10,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-unarmed-1"
 section = "spawns"
-claim = "Spawns of skeleton_unarmed_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,55]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_unarmed_1 inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,55 (line 78)]. The 289 map file for this square has no spawn named skeleton_unarmed_1; it has rows named skeleton_unagressive (not skeleton_unarmed_1) at level:x,z [0:6,58 0:10,57 0:11,53 0:11,55] (4 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-unarmed-1"]
 status = "gap"
 see = "npcs/skeleton_unarmed_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (51,154), Misthalin, at 2011 (rev 647). Varrock Sewers' coin (2011 wiki, Coins, rev 526060: \"There is a 1-coin spawn in Varrock Sewers\"). 289's tile."
-sources = ["wiki-526060", "s289-o"]
+claim = "The 2011 wiki (Coins rev 526060) writes of these ground item spawns: \"There is a 1-coin spawn in Varrock Sewers\""
+sources = ["wiki-526060"]
 status = "single"
 impl = "content/647/maps/o51_154.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (51,154), Misthalin, at 2011 (rev 647). Varrock Sewers' coin (2011 wiki, Coins, rev 526060: \"There is a 1-coin spawn in Varrock Sewers\"). 289's tile."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-coins"
 section = "spawns"
-claim = "Ground spawns of coins: 647 1, 289 1. Tiles (level:x,z): 647 [0:10,14]; 289 [0:10,14]"
+claim = "Ground spawns of coins inside this mapsquare (world x 3264-3327, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:10,14]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/coins"
 impl = "content/647/maps/o51_154.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:10,14]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

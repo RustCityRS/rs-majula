@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-memory-block-korasis-dream"
+claim_hash = "d481c85ecb"
+result = "ok"
+detail = "void data/area/realm/dream_world/korasis_dream/korasis_dream.npc-spawns.toml line 15: { id = 'memory_block_korasis_dream', x = 4323, y = 5530, level = 1, members = true }. Local x = 4323-4288 = 35, local z = 5530-5504 = 26. Level field present (1), so the '1:' prefix is correct. Numbers checked: mapsquare 67,86; bounds 4288-4351 and 5504-5567; 1 row; 35; 26; line 15. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-2"
+claim_hash = "2f0cd53ba9"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 16: { id = 'memory_block_korasis_dream_2', x = 4321, y = 5530, level = 1 }. Local 4321-4288 = 33, 5530-5504 = 26. Level prefix correct. Numbers checked: 33; 26; line 16; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-3"
+claim_hash = "b80f74d393"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 17: { id = 'memory_block_korasis_dream_3', x = 4319, y = 5530, level = 1 }. Local 4319-4288 = 31, 5530-5504 = 26. Level prefix correct. Numbers checked: 31; 26; line 17; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-4"
+claim_hash = "3decaca709"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 18: { id = 'memory_block_korasis_dream_4', x = 4323, y = 5532, level = 1 }. Local 4323-4288 = 35, 5532-5504 = 28. Level prefix correct. Numbers checked: 35; 28; line 18; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-5"
+claim_hash = "a74c2a9081"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 19: { id = 'memory_block_korasis_dream_5', x = 4321, y = 5532, level = 1 }. Local 4321-4288 = 33, 5532-5504 = 28. Level prefix correct. Numbers checked: 33; 28; line 19; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-6"
+claim_hash = "817c655492"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 20: { id = 'memory_block_korasis_dream_6', x = 4319, y = 5532, level = 1 }. Local 4319-4288 = 31, 5532-5504 = 28. Level prefix correct. Numbers checked: 31; 28; line 20; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-7"
+claim_hash = "ca5de7da89"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 21: { id = 'memory_block_korasis_dream_7', x = 4323, y = 5534, level = 1 }. Local 4323-4288 = 35, 5534-5504 = 30. Level prefix correct. Numbers checked: 35; 30; line 21; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-8"
+claim_hash = "66041df56f"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 22: { id = 'memory_block_korasis_dream_8', x = 4321, y = 5534, level = 1 }. Local 4321-4288 = 33, 5534-5504 = 30. Level prefix correct. Numbers checked: 33; 30; line 22; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-memory-block-korasis-dream-9"
+claim_hash = "c5084a53e5"
+result = "ok"
+detail = "void korasis_dream.npc-spawns.toml line 23: { id = 'memory_block_korasis_dream_9', x = 4319, y = 5534, level = 1 }. Local 4319-4288 = 31, 5534-5504 = 30. Level prefix correct. Numbers checked: 31; 30; line 23; 1 row. All match. Working-tree file, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq1-slide-1a"
+claim_hash = "839ec94fe2"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 15: { id = \"memory_block_korasis_dream\", x = 4323, y = 5530, level = 1 } = local 35,26 (4323-4288, 5530-5504). No vkq1_slide row anywhere in ~/src/void. Numbers checked: 1, 35, 26, line 15, bounds 4288/4351/5504/5567 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-1b"
+claim_hash = "5a4ec1b70c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 16: { id = \"memory_block_korasis_dream_2\", x = 4321, y = 5530, level = 1 } = local 33,26. No vkq1_slide row in ~/src/void. Numbers checked: 1, 33, 26, line 16, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-1c"
+claim_hash = "be0b50ffa7"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 17: { id = \"memory_block_korasis_dream_3\", x = 4319, y = 5530, level = 1 } = local 31,26. No vkq1_slide row in ~/src/void. Numbers checked: 1, 31, 26, line 17, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-2a"
+claim_hash = "11de5179f4"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 18: { id = \"memory_block_korasis_dream_4\", x = 4323, y = 5532, level = 1 } = local 35,28. No vkq1_slide row in ~/src/void. Numbers checked: 1, 35, 28, line 18, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-2b"
+claim_hash = "1ee27477b5"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 19: { id = \"memory_block_korasis_dream_5\", x = 4321, y = 5532, level = 1 } = local 33,28. No vkq1_slide row in ~/src/void. Numbers checked: 1, 33, 28, line 19, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-2c"
+claim_hash = "a68b600549"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 20: { id = \"memory_block_korasis_dream_6\", x = 4319, y = 5532, level = 1 } = local 31,28. No vkq1_slide row in ~/src/void. Numbers checked: 1, 31, 28, line 20, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-3a"
+claim_hash = "5c958790a2"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 21: { id = \"memory_block_korasis_dream_7\", x = 4323, y = 5534, level = 1 } = local 35,30. No vkq1_slide row in ~/src/void. Numbers checked: 1, 35, 30, line 21, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-3b"
+claim_hash = "602648a98c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 22: { id = \"memory_block_korasis_dream_8\", x = 4321, y = 5534, level = 1 } = local 33,30. No vkq1_slide row in ~/src/void. Numbers checked: 1, 33, 30, line 22, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-slide-3c"
+claim_hash = "bb4df7eb51"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (main = e235f58), line 23: { id = \"memory_block_korasis_dream_9\", x = 4319, y = 5534, level = 1 } = local 31,30. No vkq1_slide row in ~/src/void. Numbers checked: 1, 31, 30, line 23, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

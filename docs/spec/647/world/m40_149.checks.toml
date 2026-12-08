@@ -1,0 +1,26 @@
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "5501643166"
+result = "ok"
+detail = "content/289/maps/n40_149.jm2 lines 1-18: 18 'poisonspider' rows at level 0, tiles 10,31 15,42 17,44 18,47 19,41 19,47 21,47 22,41 24,39 30,38 34,33 36,20 38,34 39,19 39,29 40,16 41,23 43,22. This matches the claim's '[0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]' and the count of 18. Later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-lockpick"
+claim_hash = "29bb2a70ab"
+result = "ok"
+detail = "289 content/289/maps/o40_149.jm2 has one line '0 55 35: lockpick 1' (1 ground spawn, tile level 0 x 55 z 35). Void yanille_agility_dungeon.item-spawns.toml (working tree, not checked against e235f58) has one lockpick row at x 2615, y 9569, delay = 100, which is local 55,33 (2615-2560, 9569-9536), the only lockpick row in the file (line 6). Numbers checked: 289 count 1, Void count 1, tile 0:55,35 (289), tile 55,33 (Void), delay 100 (Void), level 0 (289). The 289 o-file has no other lockpick line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "b7cf4efa5c"
+result = "ok"
+detail = "Void (~/src/void, data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npc-spawns.toml, lines 2-19): 18 poison_spider rows. Converted with mapsquare origin (2560, 9536), local = world - origin: (2570,9567)=10,31; (2575,9578)=15,42; (2577,9580)=17,44; (2578,9583)=18,47; (2579,9577)=19,41; (2579,9583)=19,47; (2581,9583)=21,47; (2582,9577)=22,41; (2584,9575)=24,39; (2590,9574)=30,38; (2594,9569)=34,33; (2596,9556)=36,20; (2598,9570)=38,34; (2599,9555)=39,19; (2599,9565)=39,29; (2600,9552)=40,16; (2601,9559)=41,23; (2603,9558)=43,22. All 18 match the claim's tiles, and all 18 fall inside x 2560-2623, z 9536-9599. Void has no level field, so no level prefix applies. Numbers checked: 18 spawns, mapsquare (40,149) bounds 2560-2623 / 9536-9599 (40*64, 149*64), all 36 tile coordinates. 289 cross-check (content/289/maps/n40_149.jm2 lines 1-18, level 0): rows 0 10 31 through 0 43 22 are named poisonspider, same 18 tiles, same order. Caveat: I read the Void file from the working tree; Bash is disabled here, so I could not confirm the working tree matches commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

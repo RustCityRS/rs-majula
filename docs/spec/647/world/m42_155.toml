@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:cavewall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-aquanite"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-aquanite"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml@e235f58"
 
@@ -39,18 +44,20 @@ impl = "content/647/maps/l42_155.jm2:1"
 [[facts]]
 id = "npc-aquanite"
 section = "spawns"
-claim = "Spawns of aquanite: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:22,51 0:29,47 0:29,54 0:36,46 0:36,53 0:39,59 +3]"
-sources = ["void-npc"]
+claim = "Spawns of aquanite inside this mapsquare (world x 2688-2751, z 9920-9983; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,51 (line 67) 29,47 (line 68) 29,54 (line 69) 36,46 (line 70) 36,53 (line 71) 39,59 (line 72) 43,51 (line 73) 47,58 (line 74) 53,62 (line 75)]"
+sources = ["void-npc-aquanite"]
 status = "gap"
 see = "npcs/aquanite"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slayer-aquanite"
 section = "spawns"
-claim = "Spawns of slayer_aquanite: 647 file 9. Tiles (level:x,z): 647 [0:22,51 0:29,47 0:29,54 0:36,46 0:36,53 0:39,59 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 9920-9983; Void rows outside these bounds belong to other squares) have no row named slayer_aquanite; it has rows named aquanite (not slayer_aquanite) at Void local x,z (level: prefix only where the Void row has a level field) [22,51 (line 67) 29,47 (line 68) 29,54 (line 69) 36,46 (line 70) 36,53 (line 71) 39,59 (line 72) 43,51 (line 73) 47,58 (line 74) 53,62 (line 75)]"
+sources = ["void-npc-slayer-aquanite"]
+status = "gap"
 see = "npcs/slayer_aquanite"
 impl = "content/647/maps/n42_155.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:22,51 0:29,47 0:29,54 0:36,46 0:36,53 0:39,59 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

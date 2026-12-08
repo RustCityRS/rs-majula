@@ -1,0 +1,201 @@
+[[checks]]
+fact = "npc-guard1"
+claim_hash = "643f245fd5"
+result = "ok"
+detail = "289 n46_51.jm2:3 `0 62 57: guard1`, :4 `0 62 59: guard1`, :6 `0 63 59: guard1` -> local 0:62,57 0:62,59 0:63,59 and count 3. Line 5 is highwayman, not guard1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman"
+claim_hash = "3206d7b977"
+result = "ok"
+detail = "289 content/289/maps/n46_51.jm2 (whole file, 6 lines) line 5: '0 63 9: highwayman'. One highwayman, level 0, local (63,9) = world (3007,3273), inside the mapsquare. 289 is later code, so this confirms the code only, not a May 2011 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "bc3a6337c9"
+result = "ok"
+detail = "289 content/289/maps/n46_51.jm2 line 1: '0 15 43: man2'. Level 0, local (15,43), count 1, the only man2 line in the file. No Void row is cited for man2. 289 is later code, so this confirms the code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-air-wizard"
+claim_hash = "a740c0c02b"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 128: air_wizard x=2999 y=3264 -> local 55,0 (2999-2944, 3264-3264); only air_wizard row in file; no level field. 289 n46_51.jm2 lines 1-6 have no air_wizard. Numbers checked: 1, 55, 0, 128, 0 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-cream"
+claim_hash = "3917c1703c"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 209: baby_squirrel_cream x=2954 y=3268 -> local 10,4; lines 210-214 are at y=3444-3452, outside the square. No level field. 289 n46_51.jm2 has no baby_squirrel_cream. Numbers checked: 1, 10, 4, 209 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-golden"
+claim_hash = "b14738044c"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 225: baby_squirrel_golden x=2948 y=3282 -> local 4,18; only row for this name. No level field. 289 n46_51.jm2 has no baby_squirrel_golden. Numbers checked: 1, 4, 18, 225 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-grey"
+claim_hash = "9a2301e469"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 227: baby_squirrel_grey x=2955 y=3276 -> local 11,12; only row for this name. No level field. 289 n46_51.jm2 has no baby_squirrel_grey. Numbers checked: 1, 11, 12, 227 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-orange"
+claim_hash = "402bbecc6f"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 228: baby_squirrel_orange x=2947 y=3265 -> local 3,1; only row for this name. No level field. 289 n46_51.jm2 has no baby_squirrel_orange. Numbers checked: 1, 3, 1, 228 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-white"
+claim_hash = "8493cce25e"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 226: baby_squirrel_white x=2945 y=3275 -> local 1,11; only row for this name. No level field. 289 n46_51.jm2 has no baby_squirrel_white. Numbers checked: 1, 1, 11, 226 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earth-wizard"
+claim_hash = "069d859c06"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 127: earth_wizard x=3003 y=3268 -> local 59,4; only row for this name. No level field. 289 n46_51.jm2 lines 1-6 have no earth_wizard (lines 4-6 are guard1/highwayman). Numbers checked: 1, 59, 4, 127 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-wizard"
+claim_hash = "ad63f23197"
+result = "ok"
+detail = "void falador.npc-spawns.toml line 125: fire_wizard x=3003 y=3266 -> local 59,2; only row for this name. No level field. 289 n46_51.jm2 has no fire_wizard. Numbers checked: 1, 59, 2, 125 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-malignius-mortifer"
+claim_hash = "3309d6d565"
+result = "ok"
+detail = "Void line 129: malignius_mortifer x=3001 y=3267 -> local 57,3 (3001-2944, 3267-3264), inside the square. Only Void row with that name. 289 n46_51.jm2 has no malignius_mortifer spawn (lines 3-6 are guard1, guard1, highwayman, guard1). Numbers checked: 57, 3, 129, 1. Void blob at e235f58 not re-read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-falador-2"
+claim_hash = "36dcba4460"
+result = "ok"
+detail = "Void line 93: man_falador_2 x=2966 y=3267 -> local 22,3, inside the square. Only man_falador_2 row in the Void file. 289 n46_51.jm2 has no man_falador_2 spawn (it has man2 at 0 15 43, a different name). Numbers checked: 22, 3, 93, 1. Void blob at e235f58 not re-read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-water-wizard"
+claim_hash = "c21a87cb17"
+result = "ok"
+detail = "void falador.npc-spawns.toml@e235f58 line 126: { id = 'water_wizard', x = 3000, y = 3266 } (no level field) → local x 3000-2944 = 56, z 3266-3264 = 2; the only water_wizard row in the file, so Void 1. 289 content/289/maps/n46_51.jm2 has 6 spawn lines (lines 1-6: man2, wayne, guard1 x3, highwayman) and none is water_wizard, so 289 has no spawn. Numbers checked: 2944, 3007, 3264, 3327 (square bounds, 46*64 and 51*64 with +63), 56, 2, 126, 1; all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wayne"
+claim_hash = "367b5dfc65"
+result = "ok"
+detail = "289 content/289/maps/n46_51.jm2 line 2: '0 29 48: wayne' → level 0, x 29, z 48; one wayne spawn, so 289 1. void falador.npc-spawns.toml@e235f58 line 200: { id = 'wayne', x = 2973, y = 3312 } (no level field) → local x 2973-2944 = 29, z 3312-3264 = 48; the only wayne row, so Void 1. Numbers checked: 2944, 3007, 3264, 3327 (square bounds), 29, 48, 200, 289 count 1, Void count 1, level 0; all match the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-elemental-wizard-boss"
+claim_hash = "6afcb00ca4"
+result = "ok"
+detail = "289 content/289/maps/n46_51.jm2 lines 1-6 (level x z: name): 0 15 43 man2; 0 29 48 wayne; 0 62 57 guard1; 0 62 59 guard1; 0 63 9 highwayman; 0 63 59 guard1. No elemental_wizard_boss. Void data/area/asgarnia/falador/falador.npc-spawns.toml (working tree; commit e235f58 not confirmed): no elemental_wizard_boss row anywhere in the file; line 129 { id = malignius_mortifer, x = 3001, y = 3267 } = local 57,3 (square origin 2944,3264). Numbers checked: 57, 3, 129 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-8"
+claim_hash = "f977c9dcd9"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): lines 259 { guard_falador_8, x = 3006, y = 3321 } = local 62,57; line 260 { x = 3006, y = 3323 } = local 62,59; line 261 { x = 3007, y = 3323 } = local 63,59. Lines 262-266 are at z 3391-3398, outside the square. Count 3 in square matches. 289 n46_51.jm2: guard1 at 0 62 57, 0 62 59, 0 63 59 (3 rows, lines 3, 4, 6); no guard_falador_8. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman-falador"
+claim_hash = "8dd863c749"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 231 { highwayman_falador, x = 3007, y = 3273 } = local 63,9 is the only row in the square. Lines 229 (x 3049) and 230 (x 3009, y 3280) are outside x 2944-3007. Count 1 matches. 289 n46_51.jm2: highwayman at 0 63 9 (line 5), 1 row, no highwayman_falador. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-1"
+claim_hash = "9940b3cd9a"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 209 { baby_squirrel_cream, x = 2954, y = 3268 } = local 10,4. No hunting_ rows in the file. 289 n46_51.jm2: no hunting_baby_squirrel_1. Numbers 209, 10, 4 match. Other baby_squirrel_cream rows (lines 210-214) are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-2"
+claim_hash = "763867b34d"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 225 { baby_squirrel_golden, x = 2948, y = 3282 } = local 4,18. No hunting_ rows in the file. 289 n46_51.jm2: no hunting_baby_squirrel_2. Numbers 225, 4, 18 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-3"
+claim_hash = "b0bc828d6b"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 226 { baby_squirrel_white, x = 2945, y = 3275 } = local 1,11. No hunting_ rows in the file. 289 n46_51.jm2: no hunting_baby_squirrel_3. Numbers 226, 1, 11 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-4"
+claim_hash = "2834888865"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 227 { baby_squirrel_grey, x = 2955, y = 3276 } = local 11,12. No hunting_ rows in the file. 289 n46_51.jm2: no hunting_baby_squirrel_4. Numbers 227, 11, 12 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-5"
+claim_hash = "bd9e95162e"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 228 { baby_squirrel_orange, x = 2947, y = 3265 } = local 3,1. No hunting_ rows in the file. 289 n46_51.jm2: no hunting_baby_squirrel_5. Numbers 228, 3, 1 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man4"
+claim_hash = "2013ad9cc8"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree; e235f58 not confirmed): line 93 { man_falador_2, x = 2966, y = 3267 } = local 22,3. 289 n46_51.jm2: no man4 (rows are man2, wayne, guard1, highwayman). Numbers 93, 22, 3 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-granny-2"
+claim_hash = "08abede231"
+result = "ok"
+detail = "289 n46_51.jm2 lines 1-6 contain only man2, wayne, guard1 (x3), highwayman. No varrock_granny_2. The claim cites only the 289 file. Void falador.npc-spawns.toml has no varrock_ or hunting_ rows, consistent with the note but not part of the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

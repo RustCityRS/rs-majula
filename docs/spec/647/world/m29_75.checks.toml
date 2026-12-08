@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-gull1"
+claim_hash = "64f02c148f"
+result = "ok"
+detail = "289 content/289/maps/n29_75.jm2 lines 1, 5, 6 are '0 28 15: gull1', '0 37 32: gull1', '0 40 19: gull1'. That is 3 gull1 spawns at level 0 with local x,z matching the claim. 289 is later code, so only the content was checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull2"
+claim_hash = "91177192dc"
+result = "ok"
+detail = "289 content/289/maps/n29_75.jm2 lines 3, 4 are '0 32 31: gull2' and '0 33 18: gull2'. That is 2 gull2 spawns at level 0 with local x,z matching the claim. 289 is later code, so only the content was checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murphy-normal"
+claim_hash = "8e248cffa7"
+result = "ok"
+detail = "289 content/289/maps/n29_75.jm2 line 2 is '0 29 25: murphy_normal'. That is 1 spawn at level 0 with local x,z matching the claim. 289 is later code, so only the content was checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-gull-fishing-trawler"
+claim_hash = "03e0e105d3"
+result = "ok"
+detail = "Void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml (working-tree copy; the pinned commit e235f58 could not be confirmed with the tools available) has 10 gull_fishing_trawler rows. Three fall inside x 1856-1919, z 4800-4863: line 2 (1884,4815) = local 28,15; line 3 (1893,4832) = local 37,32; line 4 (1896,4819) = local 40,19. The other seven are outside the square. No level field, so no level prefix. Count 3 matches. 289 content/289/maps/n29_75.jm2 has no gull_fishing_trawler name. Its rows are gull1 at 0 28 15 (line 1), 0 37 32 (line 5), 0 40 19 (line 6), so the 3 rows match the claim. Numbers checked: 3, 28, 15, 2, 37, 32, 3, 40, 19, 4, 1856, 4800. Void is later code cited to fill a gap, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-fishing-trawler-2"
+claim_hash = "204d54df8b"
+result = "ok"
+detail = "Void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml (working-tree copy; commit e235f58 not confirmed) has 9 gull_fishing_trawler_2 rows. Two fall inside x 1856-1919, z 4800-4863: line 12 (1888,4831) = local 32,31; line 13 (1889,4818) = local 33,18. The other seven are outside the square. No level field. Count 2 matches. 289 content/289/maps/n29_75.jm2 has no gull_fishing_trawler_2 name. Its rows are gull2 at 0 32 31 (line 3) and 0 33 18 (line 4), so the 2 rows match the claim. Numbers checked: 2, 32, 31, 33, 18, 12, 13, 1856, 4800. Void is later code cited to fill a gap, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murphy-fishing-trawler"
+claim_hash = "4964c5e9dd"
+result = "ok"
+detail = "Void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml (working-tree copy; commit e235f58 not confirmed) has one murphy_fishing_trawler row inside x 1856-1919, z 4800-4863: line 21 (1885,4825) = local 29,25. The other two murphy rows (murphy_fishing_trawler_2 at 2013,4825 and murphy_fishing_trawler_3 at 1947,4827) are outside the square. No level field. Count 1 matches. 289 content/289/maps/n29_75.jm2 has no murphy_fishing_trawler name. Its row is murphy_normal at 0 29 25 (line 2), which matches the claim. Numbers checked: 1, 29, 25, 21, 1856, 4800. Void is later code cited to fill a gap, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

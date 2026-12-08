@@ -65,14 +65,19 @@ kind = "cache"
 ref = "loc:dugupsoil1_light"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n37_153.jm2"
+
+[[sources]]
+id = "void-npc-brimstail"
 kind = "void"
 ref = "data/area/kandarin/tree_gnome_stronghold/brimstails_home/brimstails_home.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n37_153.jm2"
+id = "void-npc-gnome-brimstail"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/brimstails_home/brimstails_home.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -80,7 +85,7 @@ kind = "289"
 ref = "content/289/maps/o37_153.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-premade-chocolate-saturday"
 kind = "void"
 ref = "data/area/kandarin/tree_gnome_stronghold/brimstails_home/brimstails_home.item-spawns.toml@e235f58"
 
@@ -158,39 +163,40 @@ impl = "content/647/maps/l37_153.jm2:1"
 [[facts]]
 id = "npc-brimstail"
 section = "spawns"
-claim = "Spawns of brimstail: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,25]"
-sources = ["void-npc"]
+claim = "Spawns of brimstail inside this mapsquare (world x 2368-2431, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,25 (line 3)]. The 289 map file for this square has no spawn named brimstail"
+sources = ["s289-n", "void-npc-brimstail"]
 status = "gap"
 see = "npcs/brimstail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gnome-brimstail"
 section = "spawns"
-claim = "Spawns of gnome_brimstail: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:41,25]; 289 [0:22,18]"
-sources = ["s289-n"]
+claim = "Spawns of gnome_brimstail inside this mapsquare (world x 2368-2431, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:22,18]"
+sources = ["s289-n", "void-npc-gnome-brimstail"]
 status = "gap"
 see = "npcs/gnome_brimstail"
 impl = "content/647/maps/n37_153.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:22,18; 647 spawns not in 289: 0:41,25"
+note = "ours (647 spawn file, impl): 1 at [0:41,25]; IMPL GAP: 289 spawns not in 647: 0:22,18; 647 spawns not in 289: 0:41,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-premade-choc-saturday"
 section = "spawns"
-claim = "Ground spawns of premade_choc_saturday: 647 0, 289 1. 647 has none; 289 [0:19,18]"
+claim = "Ground spawns of premade_choc_saturday inside this mapsquare (world x 2368-2431, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:19,18]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/premade_choc_saturday"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:19,18"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:19,18"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-premade-chocolate-saturday"
 section = "spawns"
-claim = "Ground spawns of premade_chocolate_saturday: 647 0, Void 1. 647 has none; Void [0:43,26] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of premade_chocolate_saturday inside this mapsquare (world x 2368-2431, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,26 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-premade-chocolate-saturday"]
 status = "gap"
 see = "items/premade_chocolate_saturday"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:43,26; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:43,26; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

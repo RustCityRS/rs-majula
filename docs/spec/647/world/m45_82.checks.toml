@@ -1,0 +1,185 @@
+[[checks]]
+fact = "npc-commander-zilyana"
+claim_hash = "586f03bb21"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not re-checked) line 166: { id = 'commander_zilyana', x = 2899, y = 5265, members = true }, no level field. Square origin 2880,5248 gives local 19,17. Only commander_zilyana row in the file, so count 1 in square. Numbers 1, 19, 17, line 166 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gorak-god-wars"
+claim_hash = "57b8b69a1e"
+result = "ok"
+detail = "Void npc-spawns.toml line 363: { id = 'gorak_god_wars', x = 2911, y = 5270, members = true }, no level field. Local 31,22 (2911-2880, 5270-5248). Other gorak rows are outside the square (e.g. line 372 y 5313, line 374 x 2864). Count 1. Numbers 1, 31, 22, line 363 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hellhound-god-wars"
+claim_hash = "176fe50519"
+result = "ok"
+detail = "Void npc-spawns.toml line 361: { id = 'hellhound_god_wars', x = 2892, y = 5302, level = 2, members = true }. Local 12,54 with level prefix 2. Other hellhound rows are outside the square (lines 358, 359, 360, 362 have y 5324, 5329, x 2837, y 5345). Count 1. Numbers 1, 2, 12, 54, line 361 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icefiend-god-wars"
+claim_hash = "111f978178"
+result = "ok"
+detail = "Void npc-spawns.toml line 288: { id = 'icefiend_god_wars', x = 2918, y = 5273, members = true }, no level field. Local 38,25 (2918-2880, 5273-5248). Other icefiend rows are outside the square (lines 286, 287 have x 2854, 2875; lines 289, 290 have y 5312, 5315). Count 1. Numbers 1, 38, 25, line 288 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-of-saradomin"
+claim_hash = "caddfd6333"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 6 rows in square, lines 225, 228, 230, 232, 235, 236. Local = world - (2880,5248). Line 225 = 3,39 L2; 228 = 11,44 L2; 230 = 14,50 L2; 232 = 19,56 L2; 235 = 38,45 L1; 236 = 38,23 no level. Count 6 and all tiles and level prefixes match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-of-saradomin-female"
+claim_hash = "fc0064a39e"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 9 rows in square, lines 226, 227, 229, 231, 233, 234, 237, 238, 239. Local = world - (2880,5248). Line 234 = 37,36 L1; 237 = 43,41 L1; 238 = 43,47 L1; 239 = 51,45 L1; 226 = 6,43 L2; 227 = 6,53 L2; 229 = 11,49 L2; 231 = 19,39 L2; 233 = 27,53 L2. Count 9 and all tiles and levels match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-saradomin-priest"
+claim_hash = "17f5e43db2"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 8 rows in square, lines 240-247, all L2. Local = world - (2880,5248). 240 = 1,39; 241 = 3,60; 242 = 6,36; 243 = 8,42; 244 = 10,56; 245 = 19,47; 246 = 22,52; 247 = 28,51. Count 8 and all tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spiritual-mage-saradomin"
+claim_hash = "44029507a3"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 19 rows in square, lines 183-201 (L2 at 183-190, no level at 191, L1 at 192-201) plus 194 (no level) and sibling rows. Local = world - (2880,5248). Lines 194 = 30,19 and 191 = 32,21 (no level); 192 = 1:36,40; 193 = 1:40,31; 195 = 1:43,49; 196 = 1:44,38; 197 = 1:44,44; 198 = 1:46,37; 199 = 1:48,41; 200 = 1:48,46; 201 = 1:49,45; 183 = 2:1,44; 184 = 2:3,55; 185 = 2:7,63; 186 = 2:10,35; 187 = 2:17,39; 188 = 2:18,59; 189 = 2:23,44; 190 = 2:25,54. Count 19 and all tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spiritual-ranger-saradomin"
+claim_hash = "1be5527f05"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 16 rows in square, lines 167-182. Local = world - (2880,5248). 177 = 35,19 (no level); 178-182 are L1 (39,41; 41,37; 41,50; 47,43; 47,45); 167-176 are L2 (1,33; 3,37; 4,49; 8,47; 8,52; 11,39; 11,61; 16,49; 16,55; 30,51). Count 16 and all tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spiritual-warrior-saradomin"
+claim_hash = "93e2b2257d"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 23 rows in square, lines 202-224. Local = world - (2880,5248). 218 = 33,19 (no level); 219-224 are L1 (38,38; 39,48; 40,33; 41,42; 46,41; 50,44); 202-214 are L2 (0,42; 0,59; 1,36; 2,45; 4,62; 5,57; 6,40; 6,63; 8,33; 16,44; 17,63; 18,63; 20,36). The 3 unlisted rows are 215-217 (L2 24,51; 26,43; 28,48). Count 23 and all listed tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-god-wars"
+claim_hash = "70ad352719"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 2 rows in square: line 333 = 2891,5285 L2 -> 2:11,37; line 336 = 2915,5269 no level -> 35,21. Other werewolf_god_wars rows (324, 326, 330, 339, 341, 343, 344) are outside x 2880-2943 or z 5248-5311. Count 2 and tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-god-wars-male"
+claim_hash = "5de3e62554"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, working-tree copy (e235f58 not confirmed, Bash unavailable). 5 rows in square: line 332 = 2884,5295 L2 -> 2:4,47; 334 = 2909,5297 L2 -> 2:29,49; 335 = 2919,5293 L1 -> 1:39,45; 337 = 2925,5295 L1 -> 1:45,47; 338 = 2927,5287 L1 -> 1:47,39. Other rows (323-331, 340-357) are outside the bounds. Count 5 and all tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-godwars-ancient-hellhound"
+claim_hash = "3ac23ee0ae"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_ancient_hellhound row. In-square hellhound_god_wars rows: line 361 x=2892 y=5302 level=2 -> local 2:12,54. Lines 358, 359, 360 and 362 fall outside z 5248-5311."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-ancient-saradomin-wizard"
+claim_hash = "f8d6a454ae"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_ancient_saradomin_wizard row. saradomin_priest rows lines 240-247, all level=2: (2881,5287)->2:1,39; (2883,5308)->2:3,60; (2886,5284)->2:6,36; (2888,5290)->2:8,42; (2890,5304)->2:10,56; (2899,5295)->2:19,47; (2902,5300)->2:22,52; (2908,5299)->2:28,51. All 8 match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-ancient-werewolf1"
+claim_hash = "d1f1a870be"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_ancient_werewolf1 row. In-square werewolf_god_wars rows: line 336 (2915,5269, no level) -> 35,21; line 333 (2891,5285, level=2) -> 2:11,37. Other werewolf_god_wars rows lie outside the square's x or z bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-ancient-werewolf2"
+claim_hash = "93862f47d3"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_ancient_werewolf2 row. In-square werewolf_god_wars_male rows: line 335 (2919,5293, level=1) -> 1:39,45; line 337 (2925,5295, level=1) -> 1:45,47; line 338 (2927,5287, level=1) -> 1:47,39; line 332 (2884,5295, level=2) -> 2:4,47; line 334 (2909,5297, level=2) -> 2:29,49. All 5 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-saradomin-knight-1"
+claim_hash = "7b9b04f83a"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_saradomin_knight_1 row. knight_of_saradomin (non-female) rows: line 236 (2918,5271, no level) -> 0:38,23; line 235 (2918,5293, level=1) -> 1:38,45; line 225 (2883,5287, level=2) -> 2:3,39; line 228 (2891,5292, level=2) -> 2:11,44; line 230 (2894,5298, level=2) -> 2:14,50; line 232 (2899,5304, level=2) -> 2:19,56. All 6 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-saradomin-knight-2"
+claim_hash = "6569676850"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_saradomin_knight_2 row. knight_of_saradomin_female rows: line 234 (2917,5284, level=1) -> 1:37,36; line 237 (2923,5289, level=1) -> 1:43,41; line 238 (2923,5295, level=1) -> 1:43,47; line 239 (2931,5293, level=1) -> 1:51,45; line 226 (2886,5291, level=2) -> 2:6,43; line 227 (2886,5301, level=2) -> 2:6,53; line 229 (2891,5297, level=2) -> 2:11,49; line 231 (2899,5287, level=2) -> 2:19,39; line 233 (2907,5301, level=2) -> 2:27,53. All 9 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-spiritual-saradomin-mage"
+claim_hash = "e730fae05a"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_spiritual_saradomin_mage row. spiritual_mage_saradomin rows: lines 191 (2912,5269, no level) -> 32,21 and 194 (2910,5267, no level) -> 30,19; lines 192, 193, 195-201 (level=1) -> 1:36,40, 1:40,31, 1:43,49, 1:44,38, 1:44,44, 1:46,37, 1:48,41, 1:48,46, 1:49,45; lines 183-190 (level=2) -> 2:1,44, 2:3,55, 2:7,63, 2:10,35, 2:17,39, 2:18,59, 2:23,44, 2:25,54. Total 19 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-spiritual-saradomin-ranger"
+claim_hash = "db64fb71ce"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_spiritual_saradomin_ranger row. spiritual_ranger_saradomin rows: line 177 (2915,5267, no level) -> 35,19; lines 178-182 (level=1) -> 1:39,41, 1:41,37, 1:41,50, 1:47,43, 1:47,45; lines 167-176 (level=2) -> 2:1,33, 2:3,37, 2:4,49, 2:8,47, 2:8,52, 2:11,39, 2:11,61, 2:16,49, 2:16,55, 2:30,51. Total 16 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars-spiritual-saradomin-warrior"
+claim_hash = "8e1ae1f3ca"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no godwars_spiritual_saradomin_warrior row. spiritual_warrior_saradomin rows: line 218 (2913,5267, no level) -> 33,19; lines 219-224 (level=1) -> 1:38,38, 1:39,48, 1:40,33, 1:41,42, 1:46,41, 1:50,44; lines 202-217 (level=2) -> 2:0,42, 2:0,59, 2:1,36, 2:2,45, 2:4,62, 2:5,57, 2:6,40, 2:6,63, 2:8,33, 2:16,44, 2:17,63, 2:18,63, 2:20,36 plus lines 215-217 (the claim's '+3 more'). Total 23 rows (lines 202-224), all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gorak-6218"
+claim_hash = "69ce3771b3"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked): grep finds no gorak_6218 row. In-square gorak_god_wars rows: line 363 (2911,5270, no level) -> 31,22. The other gorak_god_wars rows lie outside z 5248-5311. Matches the claim's single row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icefiend"
+claim_hash = "6b1aebf1d8"
+result = "ok"
+detail = "Void file data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml, line 288: { id = 'icefiend_god_wars', x = 2918, y = 5273, members = true } (no level field, so no 'level:' prefix). Working tree only; I could not check out e235f58 to confirm it matches that commit. Rows named 'icefiend' (bare) in the file: none. Rows in the square (x 2880-2943, y 5248-5311): only line 288. Lines 286 and 287 (x 2854, 2875) are outside on x; lines 289 (y 5312) and 290 (y 5315) are outside on y. Local coords: 2918-2880 = 38, 5273-5248 = 25, giving [38,25]. Numbers checked: 288 (line), 38, 25 all found; 2880, 2943, 5248, 5311 are the square bounds, consistent with the row offsets and the 64-tile square. Void code is later than the build date, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

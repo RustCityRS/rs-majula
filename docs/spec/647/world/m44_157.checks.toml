@@ -1,0 +1,579 @@
+[[checks]]
+fact = "npc-death-troll-melee1"
+claim_hash = "c99585f39f"
+result = "ok"
+detail = "289 n44_157.jm2 line 19: '1 13 31: death_troll_melee1' (level 1, local x 13, z 31). Only occurrence of death_troll_melee1 in the file, so count 1 and tile [1:13,31] match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee2"
+claim_hash = "20621a6dd1"
+result = "ok"
+detail = "289 n44_157.jm2 line 23: '1 20 41: death_troll_melee2' (level 1, local x 20, z 41). Only occurrence of death_troll_melee2 in the file, so count 1 and tile [1:20,41] match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee3"
+claim_hash = "f9db8e9bae"
+result = "ok"
+detail = "289 n44_157.jm2 line 44: '2 39 6: death_troll_melee3' (level 2, local x 39, z 6). Only occurrence of death_troll_melee3 in the file, so count 1 and tile [2:39,6] match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee4"
+claim_hash = "83a013022f"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 has death_troll_melee4 at lines 14 (1 9 38), 22 (1 20 29) and 41 (2 22 50). That is 3 spawns at the claimed tiles. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee5"
+claim_hash = "73208c6768"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 has death_troll_melee5 at lines 20 (1 13 35), 40 (2 20 47) and 43 (2 36 59). That is 3 spawns at the claimed tiles. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee6"
+claim_hash = "eed4d9c83a"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 has death_troll_melee6 at lines 24 (1 23 53), 39 (2 20 39) and 42 (2 35 4). That is 3 spawns at the claimed tiles. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee7"
+claim_hash = "c0a404b973"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 has death_troll_melee7 at lines 21 (1 14 38) and 37 (2 20 26). That is 2 spawns at the claimed tiles. Line 14 is death_troll_melee4, not melee7. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eadgar-storeroom-guard"
+claim_hash = "4ca8a6c9c2"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 10 is 0 41 27 eadgar_storeroom_guard, and it is the only such line. That is 1 spawn at the claimed tile. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eadgar-troll-chief-cook"
+claim_hash = "67c37efe14"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 27 is 1 28 9 eadgar_troll_chief_cook, and it is the only such line. That is 1 spawn at the claimed tile. The 289 code is later than the build date, so it is judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-aga-troll-stronghold-tunnels"
+claim_hash = "ec7b7b8fef"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked, Bash unavailable), line 54: { id = 'aga_troll_stronghold_tunnels', x = 2828, y = 10103, level = 1 }. Local = (2828-2816, 10103-10048) = 12,55. One row. Numbers: bounds 2816/2879/10048/10111, 1 row, 12, 55, line 54 all match. 289 n44_157.jm2: whole-file grep finds no aga_troll_stronghold_tunnels."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-my-arm-troll-stronghold-tunnels"
+claim_hash = "f5c6edb230"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml@e235f58 line 56: my_arm_troll_stronghold_tunnels x=2855 y=10052 level=1 (local 39,4); the only my_arm row, so inside count = 1. 289 content/289/maps/n44_157.jm2: no my_arm name (grep). Numbers checked: 1, 39, 4, 56. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-cook"
+claim_hash = "ae02c7da0b"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 26 '1 26 8: troll_cook'. It is the only exact troll_cook match; lines 25 (troll_cook2) and 28 (troll_cook3) are other names. Count = 1. Numbers checked: 1, 26, 8. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-cook2"
+claim_hash = "2277423990"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 25 '1 24 6: troll_cook2'; only exact match, count = 1. Numbers checked: 1, 24, 6. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-cook3"
+claim_hash = "c7284b0bbd"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 28 '1 30 7: troll_cook3'; only exact match, count = 1. Numbers checked: 1, 30, 7. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-eadgar"
+claim_hash = "66a6417779"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 2 '0 13 35: troll_eadgar'; only exact match, count = 1. Numbers checked: 0, 13, 35, 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general"
+claim_hash = "d09233a101"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 36 '2 15 38: troll_general'; exact-name match only (lines 34 and 35 are troll_general2 and troll_general3), count = 1. Numbers checked: 2, 15, 38, 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general2"
+claim_hash = "60635f1a69"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 34 '2 6 25: troll_general2'; only exact match, count = 1. Numbers checked: 2, 6, 25, 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general3"
+claim_hash = "47ae428d28"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 35 '2 13 52: troll_general3'; only exact match, count = 1. Numbers checked: 2, 13, 52, 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-godric"
+claim_hash = "92ce71b01a"
+result = "ok"
+detail = "289 n44_157.jm2 line 1: '0 11 29: troll_godric'; the only troll_godric row in the file (count 1), tile level 0 11,29."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-melee1"
+claim_hash = "3a8ebf324b"
+result = "ok"
+detail = "289 n44_157.jm2 line 16: '1 11 33: troll_melee1' and line 38: '2 20 34: troll_melee1'; count 2, tiles 1:11,33 and 2:20,34 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat"
+claim_hash = "af6f9be566"
+result = "ok"
+detail = "289 n44_157.jm2 lines 29, 32, 33: '1 40 8', '1 42 10', '1 43 7' troll_mountain_goat; count 3, tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat-smaller"
+claim_hash = "3482c4ec61"
+result = "ok"
+detail = "289 n44_157.jm2 lines 30 and 31: '1 41 7' and '1 41 11' troll_mountain_goat_smaller; count 2, tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-prison-guard1"
+claim_hash = "7302e6091f"
+result = "ok"
+detail = "289 n44_157.jm2 line 3: '0 16 31: troll_prison_guard1'; count 1, tile 0:16,31 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-prison-guard2"
+claim_hash = "b7a76b7fd8"
+result = "ok"
+detail = "289 n44_157.jm2 line 4: '0 16 35: troll_prison_guard2'; count 1, tile 0:16,35 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard1"
+claim_hash = "d59ece9e54"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 7 '0 34 44: troll_sguard1' is the only troll_sguard1 line (count 1, level 0, x 34, z 44). Void data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml@e235f58 has no troll_sguard1 row; the same tile (34,44, line 43) is named guard_troll_stronghold_tunnels. 289 is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard2"
+claim_hash = "7270488e7c"
+result = "ok"
+detail = "289 n44_157.jm2 line 6 '0 34 41: troll_sguard2' is the only troll_sguard2 line (count 1, level 0, x 34, z 41). Void@e235f58 has no troll_sguard2 row; the same tile (34,41, line 44) is named guard_troll_stronghold_tunnels_2. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard3"
+claim_hash = "5428fdae72"
+result = "ok"
+detail = "289 n44_157.jm2 line 9 '0 39 41: troll_sguard3' is the only troll_sguard3 line (count 1, level 0, x 39, z 41). Void@e235f58 has no troll_sguard3 row; the same tile (39,41, line 45) is named guard_troll_stronghold_tunnels_3. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard4"
+claim_hash = "eb30702827"
+result = "ok"
+detail = "289 n44_157.jm2 line 5 '0 34 38: troll_sguard4' is the only troll_sguard4 line (count 1, level 0, x 34, z 38). Void@e235f58 has no troll_sguard4 row; the same tile (34,38, line 46) is named guard_troll_stronghold_tunnels_4. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard5"
+claim_hash = "1b403ec491"
+result = "ok"
+detail = "289 n44_157.jm2 line 12 '0 45 32: troll_sguard5' is the only troll_sguard5 line (count 1, level 0, x 45, z 32). Void@e235f58 has no troll_sguard5 row; the same tile (45,32, line 47) is named guard_troll_stronghold_tunnels_5. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard6"
+claim_hash = "aee0f30515"
+result = "ok"
+detail = "289 n44_157.jm2 line 8 '0 39 34: troll_sguard6' is the only troll_sguard6 line (count 1, level 0, x 39, z 34). Void@e235f58 has no troll_sguard6 row; the same tile (39,34, line 48) is named guard_troll_stronghold_tunnels_6. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard7"
+claim_hash = "92874c0871"
+result = "ok"
+detail = "289 n44_157.jm2 line 11 '0 42 28: troll_sguard7' is the only troll_sguard7 line (count 1, level 0, x 42, z 28). Void@e235f58 has no troll_sguard7 row; the same tile (42,28, line 49) is named guard_troll_stronghold_tunnels_7. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-sguard8"
+claim_hash = "12349e8896"
+result = "ok"
+detail = "289 n44_157.jm2 line 13 '0 48 37: troll_sguard8' is the only troll_sguard8 line (count 1, level 0, x 48, z 37). Void@e235f58 has no troll_sguard8 row; the same tile (48,37, line 50) is named guard_troll_stronghold_tunnels_8. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-aga"
+claim_hash = "7910c366f2"
+result = "ok"
+detail = "289 n44_157.jm2 line 18 '1 12 56: trollromance_aga' is the only trollromance_aga line (count 1, level 1, x 12, z 56). Void@e235f58 has no trollromance_aga row; its aga_troll_stronghold_tunnels row is at 2828,10103 (local 12,55), a different name and tile, which does not bear on the 289 claim. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-arrg"
+claim_hash = "6ff9a5870a"
+result = "ok"
+detail = "289 n44_157.jm2 line 17 '1 12 47: trollromance_arrg' is the only trollromance_arrg line (count 1, level 1, x 12, z 47). Void@e235f58 has no trollromance_arrg row; its arrg_troll_stronghold_tunnels row is at 2828,10095 (local 12,47), a different name at the same tile. 289 is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-ug"
+claim_hash = "1152cda3fd"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 line 15 is '1 11 16: trollromance_ug' (level 1, x 11, z 16), and it is the only trollromance_ug line in the file, so the count is 1. The 289 tile matches the claim's [1:11,16]. The cited void file (data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml, read from the working tree, not the pinned e235f58) has no trollromance_ug entry, so it is silent on this claim. Numbers checked: count 1, level 1, x 11, z 16. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-arrg-troll-stronghold-tunnels"
+claim_hash = "e0cc9ce8fb"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 55: { id = arrg_troll_stronghold_tunnels, x = 2828, y = 10095, level = 1 }. Local (2828-2816, 10095-10048) = (12,47), level 1, the only in-bounds row with this id. Numbers: count 1, 12, 47, line 55, level 1, origin 2816/10048 (44*64, 157*64); all match. 289 n44_157.jm2 line 17 is '1 12 47: trollromance_arrg' (1 row, no arrg_troll_stronghold_tunnels row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-berry-troll-sleeping"
+claim_hash = "55c7874d60"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 32: { id = berry_troll_sleeping, x = 2832, y = 10083 } with no level field. Local (2832-2816, 10083-10048) = (16,35), no level prefix. Numbers: count 1, 16, 35, line 32, origin 2816/10048; all match. 289 n44_157.jm2 line 4 is '0 16 35: troll_prison_guard2' (1 row, no berry_troll_sleeping row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-burntmeat-troll-stronghold-tunnels"
+claim_hash = "5b6b285457"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 52: { id = burntmeat_troll_stronghold_tunnels, x = 2844, y = 10057, level = 1 }. Local (2844-2816, 10057-10048) = (28,9), level 1. Numbers: count 1, 28, 9, line 52, level 1, origin 2816/10048; all match. 289 n44_157.jm2 line 27 is '1 28 9: eadgar_troll_chief_cook' (1 row, no burntmeat row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-troll-stronghold-tunnels"
+claim_hash = "6d541f597f"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 33: { id = cook_troll_stronghold_tunnels, x = 2842, y = 10056, level = 1 }. Local (2842-2816, 10056-10048) = (26,8), level 1. Numbers: count 1, 26, 8, line 33, level 1, origin 2816/10048; all match. 289 n44_157.jm2 line 26 is '1 26 8: troll_cook' (1 row, no cook_troll_stronghold_tunnels row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-troll-stronghold-tunnels-2"
+claim_hash = "22d439650a"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 34: { id = cook_troll_stronghold_tunnels_2, x = 2840, y = 10054, level = 1 }. Local (2840-2816, 10054-10048) = (24,6), level 1. Numbers: count 1, 24, 6, line 34, level 1, origin 2816/10048; all match. 289 n44_157.jm2 line 25 is '1 24 6: troll_cook2' (1 row, no cook_..._2 row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-troll-stronghold-tunnels-3"
+claim_hash = "014ad07461"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 35: { id = cook_troll_stronghold_tunnels_3, x = 2846, y = 10055, level = 1 }. Local (2846-2816, 10055-10048) = (30,7), level 1. Numbers: count 1, 30, 7, line 35, level 1, origin 2816/10048; all match. 289 n44_157.jm2 line 28 is '1 30 7: troll_cook3' (1 row, no cook_..._3 row). Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eadgar"
+claim_hash = "15786b3496"
+result = "ok"
+detail = "Void line 26: { id = eadgar_troll_stronghold_tunnels, x = 2829, y = 10083, members = true } with no level field. Local (2829-2816, 10083-10048) = (13,35). No Void row has id exactly 'eadgar'. 289 n44_157.jm2 line 2 is '0 13 35: troll_eadgar' (1 row, no eadgar row). Numbers: 13, 35, line 26, origin 2816/10048; all match. Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eadgar-troll-stronghold-tunnels"
+claim_hash = "7a3ac33f38"
+result = "ok"
+detail = "Void line 26: { id = eadgar_troll_stronghold_tunnels, x = 2829, y = 10083, members = true }, no level field. Local (13,35). Count 1 in bounds. 289 n44_157.jm2 line 2 is '0 13 35: troll_eadgar' (1 row, no eadgar_troll_stronghold_tunnels row). Numbers: 13, 35, line 26, origin 2816/10048; all match. Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godric"
+claim_hash = "fedd85ea5c"
+result = "ok"
+detail = "Void line 27: { id = godric_troll_stronghold_tunnels, x = 2827, y = 10077, members = true }, no level field. Local (2827-2816, 10077-10048) = (11,29). No Void row has id exactly 'godric'. 289 n44_157.jm2 line 1 is '0 11 29: troll_godric' (1 row, no godric row). Numbers: 11, 29, line 27, origin 2816/10048; all match. Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godric-troll-stronghold-tunnels"
+claim_hash = "8eab316f91"
+result = "ok"
+detail = "Void line 27: { id = godric_troll_stronghold_tunnels, x = 2827, y = 10077, members = true }, no level field. Local (11,29). Count 1 in bounds. 289 n44_157.jm2 line 1 is '0 11 29: troll_godric' (1 row, no godric_troll_stronghold_tunnels row). Numbers: 11, 29, line 27, origin 2816/10048; all match. Void read from working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels"
+claim_hash = "a7401e2bc0"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml@e235f58 line 43: guard_troll_stronghold_tunnels x=2850 y=10092 -> local 34,44, no level; the only row with this id. 289 n44_157.jm2 line 7: '0 34 44: troll_sguard1' (1 row); no guard_troll* row in the 289 file. Numbers checked: 2816/10048 offsets, 34, 44, line 43, count 1, 0 and 1 rows. Void and 289 are later code, so this confirms only what the code says, not a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-2"
+claim_hash = "fa66d0c7c2"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 44: guard_troll_stronghold_tunnels_2 x=2850 y=10089 -> local 34,41, no level; the only row with this id. 289 n44_157.jm2 line 6: '0 34 41: troll_sguard2' (1 row); no guard_troll* row in 289. Numbers checked: 34, 41, line 44, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-3"
+claim_hash = "0aafdfcf3d"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 45: guard_troll_stronghold_tunnels_3 x=2855 y=10089 -> local 39,41, no level; only row with this id. 289 n44_157.jm2 line 9: '0 39 41: troll_sguard3' (1 row); no guard_troll* row in 289. Numbers checked: 39, 41, line 45, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-4"
+claim_hash = "a1fff4461c"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 46: guard_troll_stronghold_tunnels_4 x=2850 y=10086 -> local 34,38, no level; only row with this id. 289 n44_157.jm2 line 5: '0 34 38: troll_sguard4' (1 row); no guard_troll* row in 289. Numbers checked: 34, 38, line 46, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-5"
+claim_hash = "23209e14db"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 47: guard_troll_stronghold_tunnels_5 x=2861 y=10080 -> local 45,32, no level; only row with this id. 289 n44_157.jm2 line 12: '0 45 32: troll_sguard5' (1 row); no guard_troll* row in 289. Numbers checked: 45, 32, line 47, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-6"
+claim_hash = "ae3925a7aa"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 48: guard_troll_stronghold_tunnels_6 x=2855 y=10082 -> local 39,34, no level; only row with this id. 289 n44_157.jm2 line 8: '0 39 34: troll_sguard6' (1 row); no guard_troll* row in 289. Numbers checked: 39, 34, line 48, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-7"
+claim_hash = "955dee5498"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 49: guard_troll_stronghold_tunnels_7 x=2858 y=10076 -> local 42,28, no level; only row with this id. 289 n44_157.jm2 line 11: '0 42 28: troll_sguard7' (1 row); no guard_troll* row in 289. Numbers checked: 42, 28, line 49, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-8"
+claim_hash = "6eb9585054"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 50: guard_troll_stronghold_tunnels_8 x=2864 y=10085 -> local 48,37, no level; only row with this id. 289 n44_157.jm2 line 13: '0 48 37: troll_sguard8' (1 row); no guard_troll* row in 289. Numbers checked: 48, 37, line 50, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-troll-stronghold-tunnels-9"
+claim_hash = "09f326ef21"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 51: guard_troll_stronghold_tunnels_9 x=2857 y=10075 -> local 41,27, no level; only row with this id. 289 n44_157.jm2 line 10: '0 41 27: eadgar_storeroom_guard' is the row at that tile; the troll_sguard names in the claim do not apply here. The claim says the 289 file has rows named eadgar_storeroom_guard at [0:41,27] (1 row); confirmed by line 10. No guard_troll* row in 289. Numbers checked: 41, 27, line 51, count 1. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss"
+claim_hash = "b9eccd7088"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 39: mountain_goat_trollweiss x=2856 y=10056 level=1 -> local 40,8; line 40: mountain_goat_trollweiss x=2858 y=10058 level=1 -> local 42,10. 2 rows with this exact id (the _2 and _3 ids are separate). 289 n44_157.jm2 lines 29 (1 40 8), 32 (1 42 10), 33 (1 43 7) are troll_mountain_goat (3 rows, matching the claim); no mountain_goat_trollweiss in 289. Numbers checked: 2, levels 1, 40, 8, 42, 10, 43, 7, lines 39 and 40, count 3. Later code only; not a May 2011 proof."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss-2"
+claim_hash = "baeefaa983"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, commit e235f58 not re-checked, no git access) lines 41 and 42: mountain_goat_trollweiss_2 at 2857,10055 level 1 (local 41,7) and 2857,10059 level 1 (local 41,11). Count 2 in bounds. 289 content/289/maps/n44_157.jm2 lines 30 and 31: '1 41 7' and '1 41 11' troll_mountain_goat_smaller (count 2). Full-file grep for mountain_goat_trollweiss finds no row in 289. Numbers checked: 2, 1, 41, 7, 41, 11, lines 41, 42, 30, 31, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss-3"
+claim_hash = "6401183b1d"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) line 57: mountain_goat_trollweiss_3 at 2859,10055 level 1, local 43,7. Count 1 in bounds. 289 content/289/maps/n44_157.jm2 lines 29, 32, 33: '1 40 8', '1 42 10', '1 43 7' troll_mountain_goat (count 3). Full-file grep for mountain_goat_trollweiss finds no row in 289. Numbers checked: 1, 43, 7, 40, 8, 42, 10, 3, line 57, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels"
+claim_hash = "90daffb89d"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) line 4: mountain_troll_troll_stronghold_tunnels at 2829,10079 level 1, local 13,31. Lines 2 and 3 are outside the square (x 2769 and 2777). Count 1 in bounds. 289 content/289/maps/n44_157.jm2 line 19: '1 13 31: death_troll_melee1', the only death_troll_melee1 row. Full-file grep for mountain_troll finds no row in 289. Numbers checked: 1, 13, 31, line 4, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-2"
+claim_hash = "a5cafb586a"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) line 6: mountain_troll_troll_stronghold_tunnels_2 at 2836,10089 level 1, local 20,41. Line 5 is outside the square (y 10143). Count 1 in bounds. 289 content/289/maps/n44_157.jm2 line 23: '1 20 41: death_troll_melee2', the only death_troll_melee2 row. Full-file grep finds no mountain_troll row in 289. Numbers checked: 1, 20, 41, line 6, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-3"
+claim_hash = "803e2ea266"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) line 8: mountain_troll_troll_stronghold_tunnels_3 at 2855,10054 level 2, local 39,6. Line 7 is outside the square (y 10140). Count 1 in bounds. 289 content/289/maps/n44_157.jm2 line 44: '2 39 6: death_troll_melee3', the only death_troll_melee3 row. Full-file grep finds no mountain_troll row in 289. Numbers checked: 1, 2, 39, 6, line 8, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-4"
+claim_hash = "f39957ebd3"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) lines 10, 11, 12: mountain_troll_troll_stronghold_tunnels_4 at 2825,10086 level 1 (local 9,38), 2836,10077 level 1 (local 20,29), 2838,10098 level 2 (local 22,50). Line 9 (y 10134) and line 13 (x 2921) are outside the square. Count 3 in bounds. 289 content/289/maps/n44_157.jm2 lines 14, 22, 41: '1 9 38', '1 20 29', '2 22 50' death_troll_melee4 (count 3). Full-file grep finds no mountain_troll row in 289. Numbers checked: 3, 1, 9, 38, 20, 29, 2, 22, 50, lines 10, 11, 12, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-5"
+claim_hash = "5a71cb4604"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) lines 15, 16, 17: mountain_troll_troll_stronghold_tunnels_5 at 2829,10083 level 1 (local 13,35), 2836,10095 level 2 (local 20,47), 2852,10107 level 2 (local 36,59). Line 14 (x 2771) is outside the square. Count 3 in bounds. 289 content/289/maps/n44_157.jm2 lines 20, 40, 43: '1 13 35', '2 20 47', '2 36 59' death_troll_melee5 (count 3). Full-file grep finds no mountain_troll row in 289. Numbers checked: 3, 1, 13, 35, 2, 20, 47, 36, 59, lines 15, 16, 17, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-6"
+claim_hash = "5d324e399e"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) lines 19, 20, 21: mountain_troll_troll_stronghold_tunnels_6 at 2839,10101 level 1 (local 23,53), 2836,10087 level 2 (local 20,39), 2851,10052 level 2 (local 35,4). Lines 18 (y 10131) and 22 (x 2924) are outside the square. Count 3 in bounds. 289 content/289/maps/n44_157.jm2 lines 24, 39, 42: '1 23 53', '2 20 39', '2 35 4' death_troll_melee6 (count 3). Full-file grep finds no mountain_troll row in 289. Numbers checked: 3, 1, 23, 53, 2, 20, 39, 35, 4, lines 19, 20, 21, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-7"
+claim_hash = "79de4180d5"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) lines 23, 24: mountain_troll_troll_stronghold_tunnels_7 at 2830,10086 level 1 (local 14,38), 2836,10074 level 2 (local 20,26). Line 25 (x 2924) is outside the square. Count 2 in bounds. 289 content/289/maps/n44_157.jm2 lines 21, 37: '1 14 38', '2 20 26' death_troll_melee7 (count 2). Full-file grep finds no mountain_troll row in 289. Numbers checked: 2, 1, 14, 38, 2, 20, 26, lines 23, 24, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-8"
+claim_hash = "1176be78ac"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working-tree copy, e235f58 not re-checked) lines 36, 37: mountain_troll_troll_stronghold_tunnels_8 at 2827,10081 level 1 (local 11,33), 2836,10082 level 2 (local 20,34). Line 38 (x 2921) is outside the square. Count 2 in bounds. 289 content/289/maps/n44_157.jm2 lines 16, 38: '1 11 33' and '2 20 34' troll_melee1 (count 2). Full-file grep finds no mountain_troll row in 289. Numbers checked: 2, 1, 11, 33, 2, 20, 34, lines 36, 37, origin 2816/10048. All match. 289 is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm-multi-kitchen"
+claim_hash = "ac04ff8474"
+result = "ok"
+detail = "289 content/289/maps/n44_157.jm2 (44 rows, lines 1-44) has no row named myarm_multi_kitchen. Void data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml@e235f58 line 56 is { id = my_arm_troll_stronghold_tunnels, x = 2855, y = 10052, level = 1 }, which is local 1:39,4 (2855-2816=39, 10052-10048=4). Numbers checked: level 1, local x 39, local z 4, line 56. No Void row named myarm_multi_kitchen."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general-troll-stronghold-tunnels"
+claim_hash = "0b073b3f61"
+result = "ok"
+detail = "Void e235f58 troll_stronghold_tunnels.npc-spawns.toml line 28: { id = troll_general_troll_stronghold_tunnels, x = 2831, y = 10086, level = 2 }, local 2:15,38 (2831-2816=15, 10086-10048=38). It is the only Void row with that exact id, so Void 1 holds. 289 n44_157.jm2 line 36: '2 15 38: troll_general'. That is the only troll_general row (1 row), and no row is named troll_general_troll_stronghold_tunnels. Numbers checked: 1, level 2, 15, 38, line 28."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general-troll-stronghold-tunnels-2"
+claim_hash = "316c514cfb"
+result = "ok"
+detail = "Void e235f58 line 29: { id = troll_general_troll_stronghold_tunnels_2, x = 2822, y = 10073, level = 2 }, local 2:6,25 (2822-2816=6, 10073-10048=25). Only one Void row with that id. 289 n44_157.jm2 line 34: '2 6 25: troll_general2' (1 row, no row named troll_general_troll_stronghold_tunnels_2). Numbers checked: 1, level 2, 6, 25, line 29."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-general-troll-stronghold-tunnels-3"
+claim_hash = "fcf19ea881"
+result = "ok"
+detail = "Void e235f58 line 30: { id = troll_general_troll_stronghold_tunnels_3, x = 2829, y = 10100, level = 2 }, local 2:13,52 (2829-2816=13, 10100-10048=52). Only one Void row with that id. 289 n44_157.jm2 line 35: '2 13 52: troll_general3' (1 row, no row named troll_general_troll_stronghold_tunnels_3). Numbers checked: 1, level 2, 13, 52, line 30."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat2"
+claim_hash = "d8fc176692"
+result = "ok"
+detail = "289 n44_157.jm2 has 3 rows named troll_mountain_goat: line 29 '1 40 8', line 32 '1 42 10', line 33 '1 43 7', matching level:x,z [1:40,8 1:42,10 1:43,7]. No row named troll_mountain_goat2. Void e235f58 line 57: { id = mountain_goat_trollweiss_3, x = 2859, y = 10055, level = 1 }, local 1:43,7 (2859-2816=43, 10055-10048=7). No Void row named troll_mountain_goat2. Numbers checked: 3 rows, levels 1, coordinates 40,8 / 42,10 / 43,7, line 57, local 43,7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-twig-troll-stronghold-tunnels"
+claim_hash = "e01608b220"
+result = "ok"
+detail = "Void e235f58 line 31: { id = twig_troll_stronghold_tunnels, x = 2832, y = 10079, members = true } has no level field. Local 16,31 (2832-2816=16, 10079-10048=31). Only one Void row with that id, so Void 1. 289 n44_157.jm2 line 3: '0 16 31: troll_prison_guard1' (1 row, no row named twig_troll_stronghold_tunnels). Numbers checked: 1, 16, 31, line 31, level 0 (prefix omitted, correct since Void has no level field)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ug"
+claim_hash = "0908daa19f"
+result = "ok"
+detail = "Void e235f58 line 53: { id = ug, x = 2827, y = 10064, level = 1, members = true }, local 1:11,16 (2827-2816=11, 10064-10048=16). Only one Void row named exactly ug. 289 n44_157.jm2 line 15: '1 11 16: trollromance_ug' (1 row, no row named ug). Numbers checked: 1, level 1, 11, 16, line 53."
+checked = "2026-12-08"
+by = "haiku-5.5"

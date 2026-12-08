@@ -50,7 +50,37 @@ kind = "289"
 ref = "content/289/maps/n45_45.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-jungle-wolf"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-wolf-kharazi-jungle"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-brown"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-oomlie-bird"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-oomlie-bird-kharazi-jungle"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake"
 kind = "void"
 ref = "data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml@e235f58"
 
@@ -101,76 +131,83 @@ impl = "content/647/maps/l45_45.jm2:1"
 [[facts]]
 id = "npc-jungle-savage"
 section = "spawns"
-claim = "Spawns of jungle_savage: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:7,34 0:21,27 0:36,34 0:45,43 0:50,23 0:59,34]"
+claim = "Spawns of jungle_savage inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:7,34 0:21,27 0:36,34 0:45,43 0:50,23 0:59,34]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/jungle_savage"
-note = "IMPL GAP: 289 spawns not in 647: 0:7,34 0:21,27 0:36,34 0:45,43 0:50,23 0:59,34"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:7,34 0:21,27 0:36,34 0:45,43 0:50,23 0:59,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-wolf"
 section = "spawns"
-claim = "Spawns of jungle_wolf: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 +1]; 289 [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 +1]"
-sources = ["s289-n"]
+claim = "Spawns of jungle_wolf inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 +1]"
+sources = ["s289-n", "void-npc-jungle-wolf"]
 status = "gap"
 see = "npcs/jungle_wolf"
 impl = "content/647/maps/n45_45.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-wolf-kharazi-jungle"
 section = "spawns"
-claim = "Spawns of jungle_wolf_kharazi_jungle: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 +1]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_wolf_kharazi_jungle inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,49 (line 69) 13,13 (line 70) 31,14 (line 71) 35,26 (line 72) 38,47 (line 73) 39,27 (line 74) 61,7 (line 75)]. The 289 map file for this square has no spawn named jungle_wolf_kharazi_jungle; it has rows named jungle_wolf (not jungle_wolf_kharazi_jungle) at level:x,z [0:7,49 0:13,13 0:31,14 0:35,26 0:38,47 0:39,27 0:61,7] (7 rows in the file)"
+sources = ["s289-n", "void-npc-jungle-wolf-kharazi-jungle"]
 status = "gap"
 see = "npcs/jungle_wolf_kharazi_jungle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey"
 section = "spawns"
-claim = "Spawns of monkey: 647 file 6. Tiles (level:x,z): 647 [0:0,54 0:29,20 0:54,35 0:57,18 0:57,31 0:59,27]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named monkey. Void's spawn rows for this square have no row named monkey; it has rows named monkey_brown (not monkey) at Void local x,z (level: prefix only where the Void row has a level field) [0,54 (line 54) 29,20 (line 55) 54,35 (line 56) 57,18 (line 57) 57,31 (line 58) 59,27 (line 59)]"
+sources = ["s289-n", "void-npc-monkey"]
 status = "gap"
 see = "npcs/monkey"
 impl = "content/647/maps/n45_45.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:0,54 0:29,20 0:54,35 0:57,18 0:57,31 0:59,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-brown"
 section = "spawns"
-claim = "Spawns of monkey_brown: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:0,54 0:29,20 0:54,35 0:57,18 0:57,31 0:59,27]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_brown inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,54 (line 54) 29,20 (line 55) 54,35 (line 56) 57,18 (line 57) 57,31 (line 58) 59,27 (line 59)]. The 289 map file for this square has no spawn named monkey_brown"
+sources = ["s289-n", "void-npc-monkey-brown"]
 status = "gap"
 see = "npcs/monkey_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-oomlie-bird"
 section = "spawns"
-claim = "Spawns of oomlie_bird: 647 file 10, 289 10. Tiles (level:x,z): 647 [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 +4]; 289 [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 +4]"
-sources = ["s289-n"]
+claim = "Spawns of oomlie_bird inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): 289 10. Tiles: 289 level:x,z [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 +4]"
+sources = ["s289-n", "void-npc-oomlie-bird"]
 status = "gap"
 see = "npcs/oomlie_bird"
 impl = "content/647/maps/n45_45.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 +4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-oomlie-bird-kharazi-jungle"
 section = "spawns"
-claim = "Spawns of oomlie_bird_kharazi_jungle: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 +4]"
-sources = ["void-npc"]
+claim = "Spawns of oomlie_bird_kharazi_jungle inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,46 (line 104) 8,16 (line 105) 10,27 (line 106) 18,46 (line 107) 24,12 (line 108) 30,26 (line 109) 38,16 (line 110) 41,44 (line 111) 56,30 (line 112) 57,13 (line 113)]. The 289 map file for this square has no spawn named oomlie_bird_kharazi_jungle; it has rows named oomlie_bird (not oomlie_bird_kharazi_jungle) at level:x,z [0:5,46 0:8,16 0:10,27 0:18,46 0:24,12 0:30,26 0:38,16 0:41,44 0:56,30 0:57,13] (10 rows in the file)"
+sources = ["s289-n", "void-npc-oomlie-bird-kharazi-jungle"]
 status = "gap"
 see = "npcs/oomlie_bird_kharazi_jungle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake"
 section = "spawns"
-claim = "Spawns of snake: 647 file 6, 289 6, Void 6. Tiles (level:x,z): 647 [0:0,42 0:1,39 0:4,41 0:30,39 0:32,36 0:33,33]; 289 [0:0,42 0:1,39 0:4,41 0:30,39 0:32,36 0:33,33]; Void [0:0,42 0:1,39 0:4,41 0:30,39 0:32,36 0:33,33]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of snake inside this mapsquare (world x 2880-2943, z 2880-2943; Void rows outside these bounds belong to other squares): 289 6, Void 6. Tiles: 289 level:x,z [0:0,42 0:1,39 0:4,41 0:30,39 0:32,36 0:33,33]; Void local x,z (level: prefix only where the Void row has a level field) [0,42 (line 3) 1,39 (line 5) 4,41 (line 4) 30,39 (line 6) 32,36 (line 7) 33,33 (line 8)]"
+sources = ["s289-n", "void-npc-snake"]
 status = "gap"
 see = "npcs/snake"
 impl = "content/647/maps/n45_45.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:0,42 0:1,39 0:4,41 0:30,39 0:32,36 0:33,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

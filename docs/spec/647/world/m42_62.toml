@@ -85,7 +85,32 @@ kind = "cache"
 ref = "loc:bgsound_icy_wind_3_15"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hunting-boxtrap-penguin"
+kind = "void"
+ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-deadfall-penguin"
+kind = "void"
+ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-net-penguin"
+kind = "void"
+ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penguin-iceberg-5"
+kind = "void"
+ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penguin-iceberg-6"
+kind = "void"
+ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penguin-iceberg-7"
 kind = "void"
 ref = "data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58"
 
@@ -163,56 +188,62 @@ impl = "content/647/maps/l42_62.jm2:1"
 [[facts]]
 id = "npc-hunting-boxtrap-penguin"
 section = "spawns"
-claim = "Spawns of hunting_boxtrap_penguin: 647 file 9. Tiles (level:x,z): 647 [1:20,33 1:20,36 1:23,33 1:24,30 1:27,33 1:44,57 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares) have no row named hunting_boxtrap_penguin; it has rows named penguin_iceberg_5 (not hunting_boxtrap_penguin) at Void local x,z (level: prefix only where the Void row has a level field) [1:20,33 (line 55) 1:20,36 (line 56) 1:23,33 (line 57) 1:24,30 (line 58) 1:27,33 (line 59) 1:44,57 (line 60) 1:47,54 (line 61) 1:50,56 (line 62) 1:51,52 (line 63)]"
+sources = ["void-npc-hunting-boxtrap-penguin"]
+status = "gap"
 see = "npcs/hunting_boxtrap_penguin"
 impl = "content/647/maps/n42_62.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [1:20,33 1:20,36 1:23,33 1:24,30 1:27,33 1:44,57 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hunting-deadfall-penguin"
 section = "spawns"
-claim = "Spawns of hunting_deadfall_penguin: 647 file 17. Tiles (level:x,z): 647 [1:3,47 1:5,48 1:6,53 1:6,56 1:10,57 1:11,59 +11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares) have no row named hunting_deadfall_penguin; it has rows named penguin_iceberg_6 (not hunting_deadfall_penguin) at Void local x,z (level: prefix only where the Void row has a level field) [1:3,47 (line 64) 1:5,48 (line 65) 1:6,53 (line 66) 1:6,56 (line 67) 1:10,57 (line 68) 1:11,59 (line 69) 1:15,57 (line 70) 1:16,32 (line 71) 1:20,31 (line 72) 1:32,28 (line 73) 1:35,28 (line 74) 1:37,30 (line 75) 1:46,60 (line 76) 1:51,54 (line 77) 1:56,41 (line 78) 1:57,46 (line 79) 1:60,43 (line 80)]"
+sources = ["void-npc-hunting-deadfall-penguin"]
+status = "gap"
 see = "npcs/hunting_deadfall_penguin"
 impl = "content/647/maps/n42_62.jm2:1"
+note = "ours (647 spawn file, impl): 17 at [1:3,47 1:5,48 1:6,53 1:6,56 1:10,57 1:11,59 +11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hunting-net-penguin"
 section = "spawns"
-claim = "Spawns of hunting_net_penguin: 647 file 12. Tiles (level:x,z): 647 [1:17,34 1:21,35 1:24,34 1:28,30 1:41,44 1:45,53 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares) have no row named hunting_net_penguin; it has rows named penguin_iceberg_7 (not hunting_net_penguin) at Void local x,z (level: prefix only where the Void row has a level field) [1:17,34 (line 81) 1:21,35 (line 82) 1:24,34 (line 83) 1:28,30 (line 84) 1:41,44 (line 85) 1:45,53 (line 86) 1:47,45 (line 87) 1:47,57 (line 88) 1:48,48 (line 89) 1:49,55 (line 90) 1:50,42 (line 91) 1:52,45 (line 92)]"
+sources = ["void-npc-hunting-net-penguin"]
+status = "gap"
 see = "npcs/hunting_net_penguin"
 impl = "content/647/maps/n42_62.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [1:17,34 1:21,35 1:24,34 1:28,30 1:41,44 1:45,53 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-penguin-iceberg-5"
 section = "spawns"
-claim = "Spawns of penguin_iceberg_5: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [1:20,33 1:20,36 1:23,33 1:24,30 1:27,33 1:44,57 +3]"
-sources = ["void-npc"]
+claim = "Spawns of penguin_iceberg_5 inside this mapsquare (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:20,33 (line 55) 1:20,36 (line 56) 1:23,33 (line 57) 1:24,30 (line 58) 1:27,33 (line 59) 1:44,57 (line 60) 1:47,54 (line 61) 1:50,56 (line 62) 1:51,52 (line 63)]"
+sources = ["void-npc-penguin-iceberg-5"]
 status = "gap"
 see = "npcs/penguin_iceberg_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penguin-iceberg-6"
 section = "spawns"
-claim = "Spawns of penguin_iceberg_6: 647 file 0, Void 17. Tiles (level:x,z): 647 none; Void [1:3,47 1:5,48 1:6,53 1:6,56 1:10,57 1:11,59 +11]"
-sources = ["void-npc"]
+claim = "Spawns of penguin_iceberg_6 inside this mapsquare (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares): Void 17. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:3,47 (line 64) 1:5,48 (line 65) 1:6,53 (line 66) 1:6,56 (line 67) 1:10,57 (line 68) 1:11,59 (line 69) 1:15,57 (line 70) 1:16,32 (line 71) 1:20,31 (line 72) 1:32,28 (line 73) 1:35,28 (line 74) 1:37,30 (line 75) 1:46,60 (line 76) 1:51,54 (line 77) 1:56,41 (line 78) 1:57,46 (line 79) 1:60,43 (line 80)]"
+sources = ["void-npc-penguin-iceberg-6"]
 status = "gap"
 see = "npcs/penguin_iceberg_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penguin-iceberg-7"
 section = "spawns"
-claim = "Spawns of penguin_iceberg_7: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [1:17,34 1:21,35 1:24,34 1:28,30 1:41,44 1:45,53 +6]"
-sources = ["void-npc"]
+claim = "Spawns of penguin_iceberg_7 inside this mapsquare (world x 2688-2751, z 3968-4031; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:17,34 (line 81) 1:21,35 (line 82) 1:24,34 (line 83) 1:28,30 (line 84) 1:41,44 (line 85) 1:45,53 (line 86) 1:47,45 (line 87) 1:47,57 (line 88) 1:48,48 (line 89) 1:49,55 (line 90) 1:50,42 (line 91) 1:52,45 (line 92)]"
+sources = ["void-npc-penguin-iceberg-7"]
 status = "gap"
 see = "npcs/penguin_iceberg_7"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

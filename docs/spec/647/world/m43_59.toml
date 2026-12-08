@@ -117,40 +117,44 @@ impl = "content/647/maps/l43_59.jm2:1"
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (43,59), the Fremennik Province and Troll Country, at 2011 (rev 647). Trollweiss Mountain's slope: \"several item respawns, such as sapphires, chaos runes, and extra sleds\" (2011 wiki, Trollweiss Mountain, rev 559200): 289's chaos rune and sled, and bones."
-sources = ["wiki-559200", "s289-o"]
+claim = "The 2011 wiki (Trollweiss Mountain rev 559200) writes of these ground item spawns: \"several item respawns, such as sapphires, chaos runes, and extra sleds\""
+sources = ["wiki-559200"]
 status = "single"
 impl = "content/647/maps/o43_59.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (43,59), the Fremennik Province and Troll Country, at 2011 (rev 647). Trollweiss Mountain's slope: \"several item respawns, such as sapphires, chaos runes, and extra sleds\" (2011 wiki, Trollweiss Mountain, rev 559200): 289's chaos rune and sled, and bones."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 1, 289 1. Tiles (level:x,z): 647 [0:24,5]; 289 [0:24,5]"
+claim = "Ground spawns of bones inside this mapsquare (world x 2752-2815, z 3776-3839; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:24,5]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bones"
 impl = "content/647/maps/o43_59.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:24,5]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-chaosrune"
 section = "spawns"
-claim = "Ground spawns of chaosrune: 647 1, 289 1. Tiles (level:x,z): 647 [0:50,4]; 289 [0:50,4]"
+claim = "Ground spawns of chaosrune inside this mapsquare (world x 2752-2815, z 3776-3839; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:50,4]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/chaosrune"
 impl = "content/647/maps/o43_59.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:50,4]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-trollromance-toboggon-waxed"
 section = "spawns"
-claim = "Ground spawns of trollromance_toboggon_waxed: 647 1, 289 1. Tiles (level:x,z): 647 [0:52,9]; 289 [0:52,9]"
+claim = "Ground spawns of trollromance_toboggon_waxed inside this mapsquare (world x 2752-2815, z 3776-3839; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:52,9]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/trollromance_toboggon_waxed"
 impl = "content/647/maps/o43_59.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:52,9]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

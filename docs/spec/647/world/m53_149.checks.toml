@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-boulder-eagles-eyrie"
+claim_hash = "669260ec4b"
+result = "ok"
+detail = "Void eagles_eyrie.npc-spawns.toml line 6: { id = 'boulder_eagles_eyrie', x = 3419, y = 9564 }. Local x,z = 3419-3392=27, 9564-9536=28, so [27,28] matches and is the only boulder row (Void 1). No level field, so no prefix. Claim numbers 3392/3455/9536/9599 are the mapsquare bounds from the spec header; they do not appear in the source, but the row is inside them. Pinned commit e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-eagle-eagles-eyrie"
+claim_hash = "435bd2a5c0"
+result = "ok"
+detail = "Void eagles_eyrie.npc-spawns.toml line 2: x = 3422, y = 9568 gives local [30,32]; line 3: x = 3428, y = 9565 gives local [36,29]. Both inside the mapsquare, so Void 2 matches. No level field, so no prefix. Claim bounds 3392/3455/9536/9599 are from the spec header, not the source. Pinned commit e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-eaglepeak-desert-boulder"
+claim_hash = "bbdbfd5bcb"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml (working tree; commit e235f58 not verified, Bash unavailable) line 6: { id = \"boulder_eagles_eyrie\", x = 3419, y = 9564 } with no level field. Grep found no row named eaglepeak_desert_boulder. Local coords: 3419-3392=27, 9564-9536=28, matching [27,28] on line 6. Square bounds 3392/3455/9536/9599 come from the task header, not the Void file; they do not conflict with the file's rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-desert"
+claim_hash = "7fdc323e08"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml (working tree; commit e235f58 not verified, Bash unavailable) line 2: { id = \"desert_eagle_eagles_eyrie\", x = 3422, y = 9568, members = true } gives local 3422-3392=30, 9568-9536=32, matching [30,32 (line 2)]. Line 3: { id = \"desert_eagle_eagles_eyrie\", x = 3428, y = 9565, members = true } gives local 3428-3392=36, 9565-9536=29, matching [36,29 (line 3)]. Grep found no row named eaglepeak_eagle_desert. Lines 4-5 (jungle_eagle_eagles_eyrie at 2516/2523, 9322/9317) fall outside this square and are excluded. Square bounds 3392/3455/9536/9599 come from the task header."
+checked = "2026-12-08"
+by = "haiku-5.5"

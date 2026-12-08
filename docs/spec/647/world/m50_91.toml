@@ -60,18 +60,24 @@ kind = "cache"
 ref = "loc:dng_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-nom-rotate-puzzle-rightangle-piece-npc"
 kind = "void"
 ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 289-296 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-nom-rotate-puzzle-straight-piece-npc"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-statue-nomads-temple-10"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-statue-nomads-temple-9"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-desolate-ruins"
@@ -129,37 +135,41 @@ impl = "content/647/maps/l50_91.jm2:1"
 [[facts]]
 id = "npc-nom-rotate-puzzle-rightangle-piece-npc"
 section = "spawns"
-claim = "Spawns of nom_rotate_puzzle_rightangle_piece_npc: 647 file 2. Tiles (level:x,z): 647 [0:15,14 0:15,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 5824-5887; Void rows outside these bounds belong to other squares) have no row named nom_rotate_puzzle_rightangle_piece_npc; it has rows named statue_nomads_temple_9 (not nom_rotate_puzzle_rightangle_piece_npc) at Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 10) 15,20 (line 11)]"
+sources = ["void-npc-nom-rotate-puzzle-rightangle-piece-npc"]
+status = "gap"
 see = "npcs/nom_rotate_puzzle_rightangle_piece_npc"
 impl = "content/647/maps/n50_91.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:15,14 0:15,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-nom-rotate-puzzle-straight-piece-npc"
 section = "spawns"
-claim = "Spawns of nom_rotate_puzzle_straight_piece_npc: 647 file 1. Tiles (level:x,z): 647 [0:15,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 5824-5887; Void rows outside these bounds belong to other squares) have no row named nom_rotate_puzzle_straight_piece_npc; it has rows named statue_nomads_temple_10 (not nom_rotate_puzzle_straight_piece_npc) at Void local x,z (level: prefix only where the Void row has a level field) [15,26 (line 12)]"
+sources = ["void-npc-nom-rotate-puzzle-straight-piece-npc"]
+status = "gap"
 see = "npcs/nom_rotate_puzzle_straight_piece_npc"
 impl = "content/647/maps/n50_91.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-statue-nomads-temple-10"
 section = "spawns"
-claim = "Spawns of statue_nomads_temple_10: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,26]"
-sources = ["void-npc"]
+claim = "Spawns of statue_nomads_temple_10 inside this mapsquare (world x 3200-3263, z 5824-5887; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,26 (line 12)]"
+sources = ["void-npc-statue-nomads-temple-10"]
 status = "gap"
 see = "npcs/statue_nomads_temple_10"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-statue-nomads-temple-9"
 section = "spawns"
-claim = "Spawns of statue_nomads_temple_9: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:15,14 0:15,20]"
-sources = ["void-npc"]
+claim = "Spawns of statue_nomads_temple_9 inside this mapsquare (world x 3200-3263, z 5824-5887; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 10) 15,20 (line 11)]"
+sources = ["void-npc-statue-nomads-temple-9"]
 status = "gap"
 see = "npcs/statue_nomads_temple_9"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

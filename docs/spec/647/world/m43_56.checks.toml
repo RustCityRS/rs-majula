@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-viking-golden-sheepsheered"
+claim_hash = "94f2968a29"
+result = "ok"
+detail = "289 content/289/maps/n43_56.jm2 (full file, 8 lines): viking_golden_sheepsheered at line 2 '0 11 26', line 4 '0 12 22', line 6 '0 16 26'. Exactly 3 rows, matching the claim's count of 3 and tiles [0:11,26 0:12,22 0:16,26]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-golden-sheepunsheered"
+claim_hash = "77baedb0af"
+result = "ok"
+detail = "289 content/289/maps/n43_56.jm2 (full file, 8 lines): viking_golden_sheepunsheered at line 1 '0 9 24', line 3 '0 11 28', line 5 '0 14 21', line 7 '0 17 23'. Exactly 4 rows, matching the claim's count of 4 and tiles [0:9,24 0:11,28 0:14,21 0:17,23]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-lalli-troll"
+claim_hash = "98902e65c8"
+result = "ok"
+detail = "289 content/289/maps/n43_56.jm2 (full file, 8 lines): viking_lalli_troll at line 8 '0 18 38'. Exactly 1 row, matching the claim's count of 1 and tile [0:18,38]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-musician-mountain-camp"
+claim_hash = "fc790572fc"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml line 22 (musician_mountain_camp x=2760,y=3644 -> local 8,60): 1 row, matching 'Void 1'. The 289 n43_56.jm2 file (lines 1-8) has no musician_mountain_camp spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-golden-sheep-rellekka-2"
+claim_hash = "396b8e96cd"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 28 (x2761,y3608 -> local 9,24) and 29 (x2766,y3605 -> local 14,21): 2 rows, matches Void 2. No level field. 289 content/289/maps/n43_56.jm2 (full file) has no golden_sheep_rellekka_2 row. Numbers checked: 2, 9, 24, 14, 21 match; square bounds 2752-2815 / 3584-3647 are not stated in the Void source but all tiles fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golden-sheep-rellekka-3"
+claim_hash = "36499a3168"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 177 (x2764,y3606 -> local 12,22): 1 row, matches Void 1. No level field. 289 content/289/maps/n43_56.jm2 (full file) has no golden_sheep_rellekka_3 row. Numbers checked: 1, 12, 22 match; square bounds not stated in Void but tile is inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golden-sheep-rellekka-4"
+claim_hash = "b993ac1e89"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 178 (x2763,y3612 -> local 11,28) and 179 (x2769,y3607 -> local 17,23): 2 rows, matches Void 2. No level field. 289 content/289/maps/n43_56.jm2 (full file) has no golden_sheep_rellekka_4 row. Numbers checked: 2, 11, 28, 17, 23 match; square bounds not stated in Void but tiles are inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lalli-rellekka"
+claim_hash = "0f41c7ce67"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 25 (x2770,y3622 -> local 18,38): 1 row, matches Void 1. No level field. 289 content/289/maps/n43_56.jm2 (full file) has viking_lalli_troll at 0 18 38 and no lalli_rellekka row. Numbers checked: 1, 18, 38 match; square bounds not stated in Void but tile is inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-golden-apple-tree"
+claim_hash = "5921857195"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 22 is musician_mountain_camp at x2760,y3644 (local 8,60). A grep of the Void file finds no rest_musician* row. 289 content/289/maps/n43_56.jm2 (full file) has no rest_musician_golden_apple_tree row. Numbers checked: 8, 60 match; square bounds not stated in Void but tile is inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-golden-sheepsheered2"
+claim_hash = "39a99a462a"
+result = "ok"
+detail = "289 content/289/maps/n43_56.jm2 (full file): viking_golden_sheepsheered at 0 11 26, 0 12 22, 0 16 26 (3 rows, matches); no viking_golden_sheepsheered2 row. Void rellekka.npc-spawns.toml@e235f58 (grep): no viking_golden_sheep* row; line 177 is golden_sheep_rellekka_3 at x2764,y3606 (local 12,22), matches. Numbers checked: 3, 11, 26, 12, 22, 16, 26 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-golden-sheepunsheered2"
+claim_hash = "2a24320b32"
+result = "ok"
+detail = "289 content/289/maps/n43_56.jm2 (full file): viking_golden_sheepunsheered at 0 9 24, 0 11 28, 0 14 21, 0 17 23 (4 rows, matches); no viking_golden_sheepunsheered2 row. Void rellekka.npc-spawns.toml@e235f58 (grep): no viking_golden_sheep* row; lines 178 (local 11,28) and 179 (local 17,23) are golden_sheep_rellekka_4, matches. Numbers checked: 4, 9, 24, 11, 28, 14, 21, 17, 23 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golden-sheep-rellekka"
+claim_hash = "0ebba3fc87"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml (working-tree copy, not confirmed at e235f58): line 26 { id = \"golden_sheep_rellekka\", x = 2763, y = 3610 } and line 27 { id = \"golden_sheep_rellekka\", x = 2768, y = 3610 }, no level field. Local coords vs bounds 2752/3584: (2763-2752, 3610-3584) = (11,26); (2768-2752, 3610-3584) = (16,26). Both inside 2752-2815 x 3584-3647. Exact id matches are only these 2 rows; golden_sheep_rellekka_2/_3/_4 rows are other ids. Numbers checked: count 2, lines 26 and 27, tiles 11,26 and 16,26, bounds 2752, 2815, 3584, 3647, 2763, 2768, 3610. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,209 @@
+[[checks]]
+fact = "npc-lathas-shopkeeper"
+claim_hash = "fe55405129"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 line 12 '0 18 57: lathas_shopkeeper' (only match, count 1, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lathastrainer1"
+claim_hash = "d8ab4f0ac7"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 lathastrainer1 lines: 7 (0 14 50), 8 (0 15 55), 13 (0 19 28), 17 (0 23 28), 20 (0 25 55), 23 (0 28 34), 27 (0 29 55). Count 7; the claim's +1 is 0:29,55. Matches claim tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lathastrainer2"
+claim_hash = "7cc628b50d"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 lathastrainer2 lines: 18 (0 23 38), 25 (0 29 41), 37 (0 35 40). Count 3, matches claim tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lathastrainer3"
+claim_hash = "caae32c1f6"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 lathastrainer3 lines: 6 (0 12 42), 9 (0 16 46), 16 (0 22 43), 26 (0 29 52). Count 4, matches claim tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lathastrainingogre"
+claim_hash = "71496973e7"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 lathastrainingogre lines: 21 (0 27 45), 22 (0 27 48), 28 (0 30 45), 29 (0 30 48), 31 (0 33 45), 32 (0 33 48), 38 (0 35 48), 40 (0 36 45). Count 8; the claim's +2 is 0:35,48 and 0:36,45. Matches the claim as written. The note's 'IMPL GAP' lines are not part of this claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milli"
+claim_hash = "d87e8087df"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 line 47 '1 35 2: milli' is the only milli line in the file (grep). Level 1, x 35, z 2 gives [1:35,2]. Count 1 matches. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner1"
+claim_hash = "c8f65ed80f"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 line 43 '0 50 2: mourner1' is the only mourner1 line (grep). Gives [0:50,2], count 1 matches. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner2"
+claim_hash = "2cfa1bfdf2"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 line 42 '0 47 1: mourner2' is the only mourner2 line (grep). Gives [0:47,1], count 1 matches. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner3"
+claim_hash = "cb48a347e1"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 lines 44, 45, 46: '0 54 4', '0 57 0', '0 58 3' mourner3 (grep finds exactly these three). Gives [0:54,4 0:57,0 0:58,3], count 3 matches. The 289 file is later code and says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rottenapples"
+claim_hash = "76156ecacb"
+result = "ok"
+detail = "289 content/289/maps/o39_52.jm2 line 4: '0 39 5: rottenapples 1' (1 ground spawn, level 0, [39,5])."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-billy-rehnison"
+claim_hash = "8e1bbf1cac"
+result = "ok"
+detail = "289 content/289/maps/n39_52.jm2 line 33: '0 34 3: billy_rehnison' (count 1, level 0, local 34,3). Void west_ardougne.npc-spawns.toml line 4: billy_rehnison x=2530, y=3331 -> local 34,3 (count 1 in square). Numbers checked: 289 count 1, Void count 1, level 0, 34, 3, line 4. Void and 289 are code sources, so no date check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-martha-rehnison"
+claim_hash = "8705339401"
+result = "ok"
+detail = "289 n39_52.jm2 line 36: '0 35 5: martha_rehnison' (count 1). Void west_ardougne.npc-spawns.toml line 3: martha_rehnison x=2531, y=3333 -> local 35,5 (count 1). Numbers checked: 1, 1, level 0, 35, 5, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "71f623cbb6"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml@e235f58 lines 3-17 give 15 rats in the square, matching the claimed local tiles 3,2 (line 5), 4,3 (line 4), 7,2 (line 6), 10,3 (line 3), 12,2 (line 7), 18,2 (line 10), 18,6 (line 8), 21,4 (line 9), 22,1 (line 11), 25,1 (line 12), 29,6 (line 13), 33,0 (line 17), 34,4 (line 14), 36,2 (line 16), 39,4 (line 15). s289-n content/289/maps/n39_52.jm2 has 15 rat lines (1, 2, 3, 4, 5, 10, 11, 14, 15, 19, 24, 30, 34, 39, 41), matching 0:3,2 0:4,3 0:7,2 0:7,5 0:12,2 0:18,2 and the other 9 claimed tiles. Counts 15 and 15 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ted-rehnison"
+claim_hash = "4976163508"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 2: ted_rehnison at (2531,3331) = local 35,3, the only ted_rehnison in the square. s289-n content/289/maps/n39_52.jm2 line 35: '0 35 3: ted_rehnison' (1 spawn, level 0, 35,3). Counts 1 and 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-beer"
+claim_hash = "e7d95e65da"
+result = "ok"
+detail = "Void combat_training_camp.item-spawns.toml@e235f58 lines 3-5: beer at (2525,3365)=29,37 (line 3), (2517,3378)=21,50 (line 4), (2521,3379)=25,51 (line 5), all delay = 100. s289-o content/289/maps/o39_52.jm2 lines 1-3: '0 21 50: beer 1', '0 25 51: beer 1', '0 29 37: beer 1' (3 beer). Line 4 is rottenapples, not beer. Counts 3 and 3 match, and delay = 100 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rotten-apple"
+claim_hash = "2fb6dc69f3"
+result = "ok"
+detail = "Void combat_training_camp.item-spawns.toml@e235f58 line 6: rotten_apple at (2535,3333) = local 39,5, delay = 100, the only rotten_apple in the square. Count 1 matches. Line 6 and delay 100 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-guard-combat-training-camp"
+claim_hash = "f69197b8a3"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml (working-tree copy; commit e235f58 blob not checked) lines 26-32: 7 guard_combat_training_camp rows, no level field, all inside the square, local (14,50) (15,55) (19,28) (23,28) (25,55) (28,34) (29,55). Claim count 7 and line numbers 26-32 match. 289 n39_52.jm2 lines 7,8,13,17,20,23,27: lathastrainer1 at level 0 on the same tiles, 7 rows total in the file, no guard_combat_training_camp row (file is 47 rows, read in full)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-combat-training-camp-2"
+claim_hash = "ca77d64783"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml (working-tree copy; commit e235f58 not checked) lines 33-35: 3 guard_combat_training_camp_2 rows at local (23,38) (29,41) (35,40). Claim count 3 and lines 33-35 match. 289 n39_52.jm2 lines 18,25,37: lathastrainer2 level 0 on the same tiles, 3 rows, no guard_combat_training_camp_2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-combat-training-camp-3"
+claim_hash = "7544159a5a"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml (working-tree copy; commit e235f58 not checked) lines 36-39: 4 guard_combat_training_camp_3 rows at local (12,42) (16,46) (22,43) (29,52). Claim count 4 and lines 36-39 match. 289 n39_52.jm2 lines 6,9,16,26: lathastrainer3 level 0 on the same tiles, 4 rows, no guard_combat_training_camp_3 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milli-rehnison"
+claim_hash = "19afc71732"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml (working-tree copy; commit e235f58 not checked) line 5: milli_rehnison x=2531 y=3330 level=1, local (35,2) in the square, 1 row. Claim count 1, level 1, line 5 match. 289 n39_52.jm2 line 47: milli at 1 35 2, 1 row, no milli_rehnison row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner"
+claim_hash = "4aaccb9da1"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml (working-tree copy; commit e235f58 not checked): no row named mourner has a tile inside the square; the mourner rows at x 2037-2044, y 4628-4644 are outside it. Line 55 mourner_4 at x=2543 y=3329 gives local (47,1), matching the claim. 289 n39_52.jm2 line 42: mourner2 at 0 47 1, 1 row, no mourner row. Claim count 1 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-4"
+claim_hash = "509dd7af3e"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml (working-tree copy; commit e235f58 not checked): mourner_4 rows at y 3292, 3294, 3321 are outside the square; line 55 at x=2543 y=3329 gives local (47,1). Claim count 1 and line 55 match. 289 n39_52.jm2 line 42: mourner2 at 0 47 1, no mourner_4 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-5"
+claim_hash = "4f40a87d70"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml (working-tree copy; commit e235f58 not checked) lines 62-64: mourner_5 at (2550,3332) (2553,3328) (2554,3331) give local (54,4) (57,0) (58,3); the other six mourner_5 rows are outside the square. Claim count 3 and lines 62-64 match. 289 n39_52.jm2 lines 44-46: mourner3 level 0 on the same tiles, 3 rows, no mourner_5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-vial-1"
+claim_hash = "b3d18178e2"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml (working-tree copy; commit e235f58 not checked) line 31: mourner_vial_1 at x=2546 y=3330 gives local (50,2). The other mourner_vial_1 rows are outside the square. Claim count 1 and line 31 match. 289 n39_52.jm2 line 43: mourner1 at 0 50 2, 1 row, no mourner_vial_1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-combat-training-camp"
+claim_hash = "531173a160"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml (working-tree copy; commit e235f58 not checked) lines 18-25: 8 ogre_combat_training_camp rows, local (27,45) (27,48) (30,45) (30,48) (33,45) (33,48) (36,45) (36,48), all inside the square. Claim count 8 and lines 18-25 match. 289 n39_52.jm2 lines 21,22,28,29,31,32,38,40: lathastrainingogre at level 0 on the same 8 tiles, 8 rows, no ogre_combat_training_camp row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-combat-training-camp"
+claim_hash = "7cd7a92c68"
+result = "ok"
+detail = "Void combat_training_camp.npc-spawns.toml (working-tree copy; commit e235f58 not checked) line 40: shopkeeper_combat_training_camp at x=2514 y=3385 gives local (18,57), 1 row. Claim count 1 and line 40 match. 289 n39_52.jm2 line 12: lathas_shopkeeper at 0 18 57, 1 row, no shopkeeper_combat_training_camp row."
+checked = "2026-12-08"
+by = "haiku-5.5"

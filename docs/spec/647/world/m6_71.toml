@@ -80,7 +80,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-poltergeist-dungeoneering"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-ghost-with-key-ghost"
 kind = "void"
 ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
 
@@ -167,18 +172,20 @@ impl = "content/647/maps/l6_71.jm2:1"
 [[facts]]
 id = "npc-poltergeist-dungeoneering"
 section = "spawns"
-claim = "Spawns of poltergeist_dungeoneering: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:39,6 0:39,22 0:39,38]"
-sources = ["void-npc"]
+claim = "Spawns of poltergeist_dungeoneering inside this mapsquare (world x 384-447, z 4544-4607; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,6 (line 173) 39,22 (line 174) 39,38 (line 175)]"
+sources = ["void-npc-poltergeist-dungeoneering"]
 status = "gap"
 see = "npcs/poltergeist_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-ghost-with-key-ghost"
 section = "spawns"
-claim = "Spawns of rand_ghost_with_key_ghost: 647 file 3. Tiles (level:x,z): 647 [0:39,6 0:39,22 0:39,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 384-447, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named rand_ghost_with_key_ghost; it has rows named poltergeist_dungeoneering (not rand_ghost_with_key_ghost) at Void local x,z (level: prefix only where the Void row has a level field) [39,6 (line 173) 39,22 (line 174) 39,38 (line 175)]"
+sources = ["void-npc-rand-ghost-with-key-ghost"]
+status = "gap"
 see = "npcs/rand_ghost_with_key_ghost"
 impl = "content/647/maps/n6_71.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:39,6 0:39,22 0:39,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

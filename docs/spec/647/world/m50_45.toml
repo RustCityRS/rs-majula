@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crocodile"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile-kharidian-desert"
 kind = "void"
 ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
 
@@ -92,18 +97,20 @@ impl = "content/647/maps/l50_45.jm2:1"
 [[facts]]
 id = "npc-crocodile"
 section = "spawns"
-claim = "Spawns of crocodile: 647 file 2. Tiles (level:x,z): 647 [0:53,5 0:57,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named crocodile; it has rows named crocodile_kharidian_desert (not crocodile) at Void local x,z (level: prefix only where the Void row has a level field) [53,5 (line 47) 57,12 (line 48)]"
+sources = ["void-npc-crocodile"]
+status = "gap"
 see = "npcs/crocodile"
 impl = "content/647/maps/n50_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:53,5 0:57,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crocodile-kharidian-desert"
 section = "spawns"
-claim = "Spawns of crocodile_kharidian_desert: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:53,5 0:57,12]"
-sources = ["void-npc"]
+claim = "Spawns of crocodile_kharidian_desert inside this mapsquare (world x 3200-3263, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,5 (line 47) 57,12 (line 48)]"
+sources = ["void-npc-crocodile-kharidian-desert"]
 status = "gap"
 see = "npcs/crocodile_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

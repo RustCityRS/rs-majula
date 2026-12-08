@@ -40,18 +40,14 @@ kind = "cache"
 ref = "loc:dugupsoil1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-big-snake"
 kind = "void"
 ref = "data/area/kandarin/ape_atoll/crash_island/snake_pit/snake_pit.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 241-248 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-hundred-ilm-snake"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/snake_pit/snake_pit.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-marooned"
@@ -109,18 +105,20 @@ impl = "content/647/maps/l47_85.jm2:1"
 [[facts]]
 id = "npc-big-snake"
 section = "spawns"
-claim = "Spawns of big_snake: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:13,48 0:15,46 0:17,49]"
-sources = ["void-npc"]
+claim = "Spawns of big_snake inside this mapsquare (world x 3008-3071, z 5440-5503; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,48 (line 2) 15,46 (line 3) 17,49 (line 4)]"
+sources = ["void-npc-big-snake"]
 status = "gap"
 see = "npcs/big_snake"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hundred-ilm-snake"
 section = "spawns"
-claim = "Spawns of hundred_ilm_snake: 647 file 3. Tiles (level:x,z): 647 [0:13,48 0:15,46 0:17,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named hundred_ilm_snake; it has rows named big_snake (not hundred_ilm_snake) at Void local x,z (level: prefix only where the Void row has a level field) [13,48 (line 2) 15,46 (line 3) 17,49 (line 4)]"
+sources = ["void-npc-hundred-ilm-snake"]
+status = "gap"
 see = "npcs/hundred_ilm_snake"
 impl = "content/647/maps/n47_85.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:13,48 0:15,46 0:17,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

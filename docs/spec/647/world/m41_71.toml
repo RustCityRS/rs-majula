@@ -25,14 +25,49 @@ kind = "cache"
 ref = "loc:bamboo_bridge1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n41_71.jm2"
+
+[[sources]]
+id = "void-npc-awowogei"
 kind = "void"
 ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n41_71.jm2"
+id = "void-npc-glo-caranock-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-awowogei-cutscene"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-caranock-cutscene"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-cutscene-spider"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-waydar-cutscene"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-ape-atoll-unattackable"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waydar-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-misc_c"
@@ -63,78 +98,83 @@ impl = "content/647/maps/l41_71.jm2:1"
 [[facts]]
 id = "npc-awowogei"
 section = "spawns"
-claim = "Spawns of awowogei: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:54,35]"
-sources = ["void-npc"]
+claim = "Spawns of awowogei inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:54,35 (line 4)]. The 289 map file for this square has no spawn named awowogei; it has rows named mm_awowogei_cutscene (not awowogei) at level:x,z [1:54,35] (1 rows in the file)"
+sources = ["s289-n", "void-npc-awowogei"]
 status = "gap"
 see = "npcs/awowogei"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-glo-caranock-ape-atoll"
 section = "spawns"
-claim = "Spawns of glo_caranock_ape_atoll: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:53,36]"
-sources = ["void-npc"]
+claim = "Spawns of glo_caranock_ape_atoll inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:53,36 (line 3)]. The 289 map file for this square has no spawn named glo_caranock_ape_atoll; it has rows named mm_caranock_cutscene (not glo_caranock_ape_atoll) at level:x,z [0:48,15 1:53,36] (2 rows in the file)"
+sources = ["s289-n", "void-npc-glo-caranock-ape-atoll"]
 status = "gap"
 see = "npcs/glo_caranock_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-awowogei-cutscene"
 section = "spawns"
-claim = "Spawns of mm_awowogei_cutscene: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:54,35]; 289 [1:54,35]"
-sources = ["s289-n"]
+claim = "Spawns of mm_awowogei_cutscene inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:54,35]"
+sources = ["s289-n", "void-npc-mm-awowogei-cutscene"]
 status = "gap"
 see = "npcs/mm_awowogei_cutscene"
 impl = "content/647/maps/n41_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:54,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-caranock-cutscene"
 section = "spawns"
-claim = "Spawns of mm_caranock_cutscene: 647 file 1, 289 2. Tiles (level:x,z): 647 [1:53,36]; 289 [0:48,15 1:53,36]"
-sources = ["s289-n"]
+claim = "Spawns of mm_caranock_cutscene inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:48,15 1:53,36]"
+sources = ["s289-n", "void-npc-mm-caranock-cutscene"]
 status = "gap"
 see = "npcs/mm_caranock_cutscene"
 impl = "content/647/maps/n41_71.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:48,15"
+note = "ours (647 spawn file, impl): 1 at [1:53,36]; IMPL GAP: 289 spawns not in 647: 0:48,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-cutscene-spider"
 section = "spawns"
-claim = "Spawns of mm_cutscene_spider: 647 file 3, 289 6. Tiles (level:x,z): 647 [1:53,32 1:53,38 1:55,35]; 289 [0:47,14 0:47,15 0:47,16 1:53,32 1:53,38 1:55,35]"
-sources = ["s289-n"]
+claim = "Spawns of mm_cutscene_spider inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:47,14 0:47,15 0:47,16 1:53,32 1:53,38 1:55,35]"
+sources = ["s289-n", "void-npc-mm-cutscene-spider"]
 status = "gap"
 see = "npcs/mm_cutscene_spider"
 impl = "content/647/maps/n41_71.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:47,14 0:47,15 0:47,16"
+note = "ours (647 spawn file, impl): 3 at [1:53,32 1:53,38 1:55,35]; IMPL GAP: 289 spawns not in 647: 0:47,14 0:47,15 0:47,16"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-waydar-cutscene"
 section = "spawns"
-claim = "Spawns of mm_waydar_cutscene: 647 file 1, 289 2. Tiles (level:x,z): 647 [1:53,34]; 289 [0:46,15 1:53,34]"
-sources = ["s289-n"]
+claim = "Spawns of mm_waydar_cutscene inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:46,15 1:53,34]"
+sources = ["s289-n", "void-npc-mm-waydar-cutscene"]
 status = "gap"
 see = "npcs/mm_waydar_cutscene"
 impl = "content/647/maps/n41_71.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:46,15"
+note = "ours (647 spawn file, impl): 1 at [1:53,34]; IMPL GAP: 289 spawns not in 647: 0:46,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-ape-atoll-unattackable"
 section = "spawns"
-claim = "Spawns of spider_ape_atoll_unattackable: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [1:53,32 1:53,38 1:55,35]"
-sources = ["void-npc"]
+claim = "Spawns of spider_ape_atoll_unattackable inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:53,32 (line 5) 1:53,38 (line 6) 1:55,35 (line 7)]. The 289 map file for this square has no spawn named spider_ape_atoll_unattackable; it has rows named mm_cutscene_spider (not spider_ape_atoll_unattackable) at level:x,z [0:47,14 0:47,15 0:47,16 1:53,32 1:53,38 1:55,35] (6 rows in the file)"
+sources = ["s289-n", "void-npc-spider-ape-atoll-unattackable"]
 status = "gap"
 see = "npcs/spider_ape_atoll_unattackable"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waydar-ape-atoll"
 section = "spawns"
-claim = "Spawns of waydar_ape_atoll: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:53,34]"
-sources = ["void-npc"]
+claim = "Spawns of waydar_ape_atoll inside this mapsquare (world x 2624-2687, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:53,34 (line 2)]. The 289 map file for this square has no spawn named waydar_ape_atoll; it has rows named mm_waydar_cutscene (not waydar_ape_atoll) at level:x,z [0:46,15 1:53,34] (2 rows in the file)"
+sources = ["s289-n", "void-npc-waydar-ape-atoll"]
 status = "gap"
 see = "npcs/waydar_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -75,14 +75,24 @@ kind = "cache"
 ref = "loc:gravel_brown_2"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/wilderness/rogues_castle/rogues_castle.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n51_61.jm2"
+
+[[sources]]
+id = "void-npc-mysterious-ghost-wilderness-5"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rogue-castle"
+kind = "void"
+ref = "data/area/wilderness/rogues_castle/rogues_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rogue-wilderness"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -90,7 +100,17 @@ kind = "289"
 ref = "content/289/maps/o51_61.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bronze-sq-shield"
+kind = "void"
+ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-gold-ore"
+kind = "void"
+ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-iron-dagger"
 kind = "void"
 ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
 
@@ -185,69 +205,69 @@ impl = "content/647/maps/l51_61.jm2:1"
 [[facts]]
 id = "npc-mysterious-ghost-wilderness-5"
 section = "spawns"
-claim = "Spawns of mysterious_ghost_wilderness_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:30,30]"
-sources = ["void-npc"]
+claim = "Spawns of mysterious_ghost_wilderness_5 inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,30 (line 265)]. The 289 map file for this square has no spawn named mysterious_ghost_wilderness_5"
+sources = ["s289-n", "void-npc-mysterious-ghost-wilderness-5"]
 status = "gap"
 see = "npcs/mysterious_ghost_wilderness_5"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:30,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:30,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rogue"
 section = "spawns"
-claim = "Spawns of rogue: 647 file 0, 289 20. Tiles (level:x,z): 647 none; 289 [0:12,26 0:12,29 0:14,23 0:17,30 0:20,25 0:21,29 +14]"
+claim = "Spawns of rogue inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): 289 20. Tiles: 289 level:x,z [0:12,26 0:12,29 0:14,23 0:17,30 0:20,25 0:21,29 +14]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/rogue"
-note = "IMPL GAP: 289 spawns not in 647: 0:12,26 0:12,29 0:14,23 0:17,30 0:20,25 0:21,29 +14"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:12,26 0:12,29 0:14,23 0:17,30 0:20,25 0:21,29 +14"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rogue-castle"
 section = "spawns"
-claim = "Spawns of rogue_castle: 647 file 0, Void 31. Tiles (level:x,z): 647 none; Void [0:12,26 0:12,29 0:12,35 0:14,23 0:15,37 0:17,30 +25]"
-sources = ["void-npc"]
+claim = "Spawns of rogue_castle inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): Void 31. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,26 (line 3) 12,29 (line 4) 12,35 (line 5) 14,23 (line 6) 15,37 (line 7) 17,30 (line 8) 18,27 (line 21) 20,25 (line 9) 20,42 (line 10) 21,29 (line 11) 21,35 (line 12) 21,39 (line 13) 22,23 (line 23) 23,26 (line 14) 23,29 (line 22) 24,42 (line 15) 26,34 (line 16) 27,28 (line 17) 28,20 (line 18) 32,35 (line 19) +11 more]. The 289 map file for this square has no spawn named rogue_castle; it has rows named rogue (not rogue_castle) at level:x,z [0:12,26 0:12,29 0:14,23 0:17,30 0:20,25 0:21,29 0:21,35 0:23,26 0:27,28 0:28,20 1:24,27 1:25,26 2:22,35 2:23,25 2:25,28 2:26,27 2:29,29 2:32,30 3:17,30 3:18,34] (20 rows in the file)"
+sources = ["s289-n", "void-npc-rogue-castle"]
 status = "gap"
 see = "npcs/rogue_castle"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,35 0:15,37 0:20,42 0:21,39 0:24,42 0:26,34 +5"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,35 0:15,37 0:20,42 0:21,39 0:24,42 0:26,34 +5"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rogue-wilderness"
 section = "spawns"
-claim = "Spawns of rogue_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,36]"
-sources = ["void-npc"]
+claim = "Spawns of rogue_wilderness inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,36 (line 365)]. The 289 map file for this square has no spawn named rogue_wilderness"
+sources = ["s289-n", "void-npc-rogue-wilderness"]
 status = "gap"
 see = "npcs/rogue_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,36"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bronze-sq-shield"
 section = "spawns"
-claim = "Ground spawns of bronze_sq_shield: 647 0, 289 1, Void 1. 647 has none; 289 [1:30,31]; Void [1:30,31] respawn delay 230 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bronze_sq_shield inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [1:30,31]; Void local x,z (level: prefix only where the Void row has a level field) [1:30,31 (line 204)]; Void rows give delay = 230"
+sources = ["s289-o", "void-item-bronze-sq-shield"]
 status = "gap"
 see = "items/bronze_sq_shield"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 1:30,31"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 1:30,31"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-gold-ore"
 section = "spawns"
-claim = "Ground spawns of gold_ore: 647 0, 289 5, Void 5. 647 has none; 289 [0:25,22 0:26,24 0:28,29 1:23,28 3:19,32]; Void [0:25,22 0:26,24 0:28,29 1:23,28 3:19,32] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of gold_ore inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:25,22 0:26,24 0:28,29 1:23,28 3:19,32]; Void local x,z (level: prefix only where the Void row has a level field) [25,22 (line 201) 26,24 (line 199) 28,29 (line 200) 1:23,28 (line 202) 3:19,32 (line 203)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-gold-ore"]
 status = "gap"
 see = "items/gold_ore"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,22 0:26,24 0:28,29 1:23,28 3:19,32"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,22 0:26,24 0:28,29 1:23,28 3:19,32"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-iron-dagger"
 section = "spawns"
-claim = "Ground spawns of iron_dagger: 647 0, 289 1, Void 1. 647 has none; 289 [3:15,34]; Void [3:15,34] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of iron_dagger inside this mapsquare (world x 3264-3327, z 3904-3967; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [3:15,34]; Void local x,z (level: prefix only where the Void row has a level field) [3:15,34 (line 205)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-iron-dagger"]
 status = "gap"
 see = "items/iron_dagger"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 3:15,34"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 3:15,34"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

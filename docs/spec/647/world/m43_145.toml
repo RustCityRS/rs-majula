@@ -105,14 +105,19 @@ kind = "cache"
 ref = "loc:di2_cave_wall_exit_light_brown"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n43_145.jm2"
+
+[[sources]]
+id = "void-npc-death-wing-kharazi-caves"
 kind = "void"
 ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n43_145.jm2"
+id = "void-npc-ungadulu-kharazi-caves"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -214,37 +219,39 @@ impl = "content/647/maps/l43_145.jm2:1"
 [[facts]]
 id = "npc-death-wing-kharazi-caves"
 section = "spawns"
-claim = "Spawns of death_wing_kharazi_caves: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 +2]"
-sources = ["void-npc"]
+claim = "Spawns of death_wing_kharazi_caves inside this mapsquare (world x 2752-2815, z 9280-9343; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,24 (line 40) 47,28 (line 41) 48,21 (line 42) 51,16 (line 43) 54,12 (line 44) 56,28 (line 45) 59,16 (line 46) 59,21 (line 47)]. The 289 map file for this square has no spawn named death_wing_kharazi_caves; it has rows named deathwing (not death_wing_kharazi_caves) at level:x,z [0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 0:59,16 0:59,21] (8 rows in the file)"
+sources = ["s289-n", "void-npc-death-wing-kharazi-caves"]
 status = "gap"
 see = "npcs/death_wing_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-deathwing"
 section = "spawns"
-claim = "Spawns of deathwing: 647 file 0, 289 8. Tiles (level:x,z): 647 none; 289 [0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 +2]"
+claim = "Spawns of deathwing inside this mapsquare (world x 2752-2815, z 9280-9343; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 +2]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/deathwing"
-note = "IMPL GAP: 289 spawns not in 647: 0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 +2"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:44,24 0:47,28 0:48,21 0:51,16 0:54,12 0:56,28 +2"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ungadulu-good"
 section = "spawns"
-claim = "Spawns of ungadulu_good: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:40,47]"
+claim = "Spawns of ungadulu_good inside this mapsquare (world x 2752-2815, z 9280-9343; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,47]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/ungadulu_good"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,47"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:40,47"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ungadulu-kharazi-caves"
 section = "spawns"
-claim = "Spawns of ungadulu_kharazi_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,47]"
-sources = ["void-npc"]
+claim = "Spawns of ungadulu_kharazi_caves inside this mapsquare (world x 2752-2815, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,47 (line 48)]. The 289 map file for this square has no spawn named ungadulu_kharazi_caves; it has rows named ungadulu_good (not ungadulu_kharazi_caves) at level:x,z [0:40,47] (1 rows in the file)"
+sources = ["s289-n", "void-npc-ungadulu-kharazi-caves"]
 status = "gap"
 see = "npcs/ungadulu_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

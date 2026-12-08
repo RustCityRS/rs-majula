@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-king-black-dragon"
+claim_hash = "7d0126605e"
+result = "ok"
+detail = "Void data/entity/npc/boss/king_black_dragon/king_black_dragons_lair.npc-spawns.toml (cited commit e235f58; read from the working tree, commit hash not checked) has one row, line 3: { id = \"king_black_dragon\", x = 2269, y = 4697, members = true }. Local tile: 2269-2240 = 29, 4697-4672 = 25, so [29,25] matches line 3. The row has no level field, so no level prefix. Count is 1 and it is the only spawn row in the file. Void code, so no source-late judgement. Numbers checked: 1, 29, 25, line 3, 2240, 2303, 4672, 4735 (bounds). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-king-dragon"
+claim_hash = "ba14651d9b"
+result = "ok"
+detail = "void-npc-king-dragon, data/entity/npc/boss/king_black_dragon/king_black_dragons_lair.npc-spawns.toml line 3: { id = \"king_black_dragon\", x = 2269, y = 4697, members = true }. Local coords: 2269-2240 = 29, 4697-4672 = 25, so [29,25] matches. Line 3 matches. The row has no level field, so no level prefix applies. Grep over void data finds no row with id king_dragon. The square bounds 2240-2303 / 4672-4735 are the square's own definition, not text in this file; 2269 and 4697 fall inside them. Caveat: I read the working-tree file at ~/src/void, not commit e235f58 directly, because git commands were unavailable, so I could not confirm the working tree is at e235f58. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

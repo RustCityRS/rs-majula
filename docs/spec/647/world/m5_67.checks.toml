@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "f4ac2f3159"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from working tree, not verified at e235f58; git show unavailable): lines 3-37 list magic_construct_dungeoneering at x=379 with y values 4227...4835. Inside the square (z 4288-4351) only lines 7, 8, 9 qualify: {id=\"magic_construct_dungeoneering\", x=379, y=4291} (line 7), y=4307 (line 8), y=4323 (line 9). Local = world minus (320, 4288): 59,3 / 59,19 / 59,35, matching the claim. Count inside = 3, matching 'Void 3'. Spawn rows have no level field, so no level prefix, matching the claim. Numbers checked: 59, 3, 19, 35, 3 spawns, lines 7/8/9, world bounds 320/4288/4351 all consistent with the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "b586dabbc7"
+result = "ok"
+detail = "Read ~/src/void/data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; git is unavailable here, so the @e235f58 commit was not checked directly). The spawns list has no rand_bc_golem_active row. Its only rows at x=379 in the square are magic_construct_dungeoneering at y=4291 (line 7), 4307 (line 8) and 4323 (line 9). Local coordinates: 379-320=59 and 4291-4288=3, 4307-4288=19, 4323-4288=35, so 59,3 / 59,19 / 59,35 match. Neighbouring rows y=4275 (line 6) and y=4355 (line 10) fall outside z 4288-4351, as the claim implies. Numbers checked: square bounds 320, 383, 4288, 4351 (bounds from the claim's square, not from the source); lines 7, 8, 9; coordinates 59,3, 59,19, 59,35. All match. The string rand_bc_golem appears only in dungeon_monster.npcs.toml as NPC definitions (rand_bc_golem_broken_arm/_broken_head/_broken_leg/_dormant), not as spawn rows, so the claim's scope holds."
+checked = "2026-12-08"
+by = "haiku-5.5"

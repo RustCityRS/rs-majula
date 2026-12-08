@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-maisa-sophanem-dungeon"
+claim_hash = "5efd982458"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml (cited at e235f58; read from the working tree, commit not pinned) line 68: { id = \"maisa_sophanem_dungeon\", x = 3218, y = 9246, members = true }. That is the only maisa_sophanem_dungeon row in the file, so 'Void 1' matches. Local coords: 3218-3200 = 18 and 9246-9216 = 30, giving [18,30], which matches 'line 68'. The row has no level field, so no level prefix is needed. The square bounds 3200, 3263, 9216, 9279 come from the square definition in the task, not from the source; the source point lies inside them. Source is void (later code), so no source-late verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-contact-maisa-multi"
+claim_hash = "d7cf0c1ea9"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml line 68: { id = \"maisa_sophanem_dungeon\", x = 3218, y = 9246, members = true }. Local coords are 3218-3200 = 18 and 9246-9216 = 30, so [18,30] matches. The row has no level field, so no level prefix, as the claim says. The file has no row named contact_maisa_multi, and a repo-wide grep of ~/src/void for 'contact_maisa' returns nothing. Caveat: I read the working-tree file and could not check it at commit e235f58 (Bash is disabled in this session), so the revision itself is unverified."
+checked = "2026-12-08"
+by = "haiku-5.5"

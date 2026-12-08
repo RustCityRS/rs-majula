@@ -20,14 +20,19 @@ kind = "cache"
 ref = "loc:dugupsoil2_light2"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n47_58.jm2"
+
+[[sources]]
+id = "void-npc-chaos-dwarf"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n47_58.jm2"
+id = "void-npc-dwarf-chaos"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-wilderness"
@@ -67,18 +72,20 @@ impl = "content/647/maps/l47_58.jm2:1"
 [[facts]]
 id = "npc-chaos-dwarf"
 section = "spawns"
-claim = "Spawns of chaos_dwarf: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:11,48 0:11,54 0:13,43 0:17,51]"
-sources = ["void-npc"]
+claim = "Spawns of chaos_dwarf inside this mapsquare (world x 3008-3071, z 3712-3775; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,48 (line 180) 11,54 (line 181) 13,43 (line 182) 17,51 (line 183)]. The 289 map file for this square has no spawn named chaos_dwarf; it has rows named dwarf_chaos (not chaos_dwarf) at level:x,z [0:11,48 0:11,54 0:13,43 0:17,51] (4 rows in the file)"
+sources = ["s289-n", "void-npc-chaos-dwarf"]
 status = "gap"
 see = "npcs/chaos_dwarf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-chaos"
 section = "spawns"
-claim = "Spawns of dwarf_chaos: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:11,48 0:11,54 0:13,43 0:17,51]; 289 [0:11,48 0:11,54 0:13,43 0:17,51]"
-sources = ["s289-n"]
+claim = "Spawns of dwarf_chaos inside this mapsquare (world x 3008-3071, z 3712-3775; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:11,48 0:11,54 0:13,43 0:17,51]"
+sources = ["s289-n", "void-npc-dwarf-chaos"]
 status = "gap"
 see = "npcs/dwarf_chaos"
 impl = "content/647/maps/n47_58.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:11,48 0:11,54 0:13,43 0:17,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

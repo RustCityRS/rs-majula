@@ -70,7 +70,42 @@ kind = "cache"
 ref = "loc:dugupsoil2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-brew-monkey"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-game-brew-blue-parrot-helper"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-game-brew-red-parrot-helper"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ii-impling-type-11-tb"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-trouble-brewing"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-parrot-trouble-brewing"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-parrot-trouble-brewing-2"
+kind = "void"
+ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-impling-trouble-brewing"
 kind = "void"
 ref = "data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml@e235f58"
 
@@ -148,75 +183,83 @@ impl = "content/647/maps/l59_46.jm2:1"
 [[facts]]
 id = "npc-brew-monkey"
 section = "spawns"
-claim = "Spawns of brew_monkey: 647 file 5. Tiles (level:x,z): 647 [0:9,30 0:30,31 0:34,28 0:36,32 0:56,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named brew_monkey; it has rows named monkey_trouble_brewing (not brew_monkey) at Void local x,z (level: prefix only where the Void row has a level field) [9,30 (line 41) 30,31 (line 42) 34,28 (line 43) 36,32 (line 44) 56,30 (line 45)]"
+sources = ["void-npc-brew-monkey"]
+status = "gap"
 see = "npcs/brew_monkey"
 impl = "content/647/maps/n59_46.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:9,30 0:30,31 0:34,28 0:36,32 0:56,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-game-brew-blue-parrot-helper"
 section = "spawns"
-claim = "Spawns of game_brew_blue_parrot_helper: 647 file 1. Tiles (level:x,z): 647 [0:46,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named game_brew_blue_parrot_helper; it has rows named parrot_trouble_brewing (not game_brew_blue_parrot_helper) at Void local x,z (level: prefix only where the Void row has a level field) [46,10 (line 46)]"
+sources = ["void-npc-game-brew-blue-parrot-helper"]
+status = "gap"
 see = "npcs/game_brew_blue_parrot_helper"
 impl = "content/647/maps/n59_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-game-brew-red-parrot-helper"
 section = "spawns"
-claim = "Spawns of game_brew_red_parrot_helper: 647 file 1. Tiles (level:x,z): 647 [0:46,61]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named game_brew_red_parrot_helper; it has rows named parrot_trouble_brewing_2 (not game_brew_red_parrot_helper) at Void local x,z (level: prefix only where the Void row has a level field) [46,61 (line 47)]"
+sources = ["void-npc-game-brew-red-parrot-helper"]
+status = "gap"
 see = "npcs/game_brew_red_parrot_helper"
 impl = "content/647/maps/n59_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,61]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ii-impling-type-11-tb"
 section = "spawns"
-claim = "Spawns of ii_impling_type_11_tb: 647 file 3. Tiles (level:x,z): 647 [0:10,31 0:33,33 0:59,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named ii_impling_type_11_tb; it has rows named pirate_impling_trouble_brewing (not ii_impling_type_11_tb) at Void local x,z (level: prefix only where the Void row has a level field) [10,31 (line 48) 33,33 (line 49) 59,32 (line 50)]"
+sources = ["void-npc-ii-impling-type-11-tb"]
+status = "gap"
 see = "npcs/ii_impling_type_11_tb"
 impl = "content/647/maps/n59_46.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:10,31 0:33,33 0:59,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-monkey-trouble-brewing"
 section = "spawns"
-claim = "Spawns of monkey_trouble_brewing: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:9,30 0:30,31 0:34,28 0:36,32 0:56,30]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_trouble_brewing inside this mapsquare (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,30 (line 41) 30,31 (line 42) 34,28 (line 43) 36,32 (line 44) 56,30 (line 45)]"
+sources = ["void-npc-monkey-trouble-brewing"]
 status = "gap"
 see = "npcs/monkey_trouble_brewing"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-parrot-trouble-brewing"
 section = "spawns"
-claim = "Spawns of parrot_trouble_brewing: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,10]"
-sources = ["void-npc"]
+claim = "Spawns of parrot_trouble_brewing inside this mapsquare (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,10 (line 46)]"
+sources = ["void-npc-parrot-trouble-brewing"]
 status = "gap"
 see = "npcs/parrot_trouble_brewing"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-parrot-trouble-brewing-2"
 section = "spawns"
-claim = "Spawns of parrot_trouble_brewing_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,61]"
-sources = ["void-npc"]
+claim = "Spawns of parrot_trouble_brewing_2 inside this mapsquare (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,61 (line 47)]"
+sources = ["void-npc-parrot-trouble-brewing-2"]
 status = "gap"
 see = "npcs/parrot_trouble_brewing_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-impling-trouble-brewing"
 section = "spawns"
-claim = "Spawns of pirate_impling_trouble_brewing: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:10,31 0:33,33 0:59,32]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_impling_trouble_brewing inside this mapsquare (world x 3776-3839, z 2944-3007; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,31 (line 48) 33,33 (line 49) 59,32 (line 50)]"
+sources = ["void-npc-pirate-impling-trouble-brewing"]
 status = "gap"
 see = "npcs/pirate_impling_trouble_brewing"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-billy"
+kind = "void"
+ref = "data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-death-mountain-goat"
 kind = "void"
 ref = "data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l43_55.jm2:1"
 [[facts]]
 id = "npc-billy"
 section = "spawns"
-claim = "Spawns of billy: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:62,38 0:62,43]"
-sources = ["void-npc"]
+claim = "Spawns of billy inside this mapsquare (world x 2752-2815, z 3520-3583; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [62,38 (line 11) 62,43 (line 8)]"
+sources = ["void-npc-billy"]
 status = "gap"
 see = "npcs/billy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-mountain-goat"
 section = "spawns"
-claim = "Spawns of death_mountain_goat: 647 file 2. Tiles (level:x,z): 647 [0:62,38 0:62,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2752-2815, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named death_mountain_goat; it has rows named billy (not death_mountain_goat) at Void local x,z (level: prefix only where the Void row has a level field) [62,38 (line 11) 62,43 (line 8)]"
+sources = ["void-npc-death-mountain-goat"]
+status = "gap"
 see = "npcs/death_mountain_goat"
 impl = "content/647/maps/n43_55.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:62,38 0:62,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

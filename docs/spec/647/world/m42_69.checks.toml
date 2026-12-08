@@ -1,0 +1,18 @@
+[[checks]]
+fact = "npc-possessed-pickaxe-stationary"
+claim_hash = "fac8895464"
+result = "ok"
+detail = "289 content/289/maps/n42_69.jm2 lines 1-8 are all level 0 possessed_pickaxe_stationary at local x,z: 25,22 (l1) 28,27 (l2) 31,26 (l3) 36,26 (l4) 40,29 (l5) 41,31 (l6) 47,19 (l7) 50,23 (l8). That is 8 spawns, matching the claimed level:x,z list [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]. The 289 source is later code, so it is judged only on whether the code says the claim, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-iron-pickaxe-abandoned-mine"
+claim_hash = "70c51f45a8"
+result = "unresolved"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml (read from working tree, not e235f58; git unavailable) lines 2-9: 8 rows with id iron_pickaxe_abandoned_mine at world (2713,4438) (2716,4443) (2719,4442) (2724,4442) (2728,4445) (2729,4447) (2735,4435) (2738,4439). Minus mapsquare origin (2688,4416) these are local (25,22) (28,27) (31,26) (36,26) (40,29) (41,31) (47,19) (50,23), matching all 8 claimed tiles. Void rows have no level field, so no level prefix. Count 8 matches. The Void file's other rows (x 2769+) lie outside this square. 289 content/289/maps/n42_69.jm2 lines 1-8 (later code): same 8 tiles at level 0 but named possessed_pickaxe_stationary, not iron_pickaxe_abandoned_mine. Conflict on the spawn id; no third source settles it, so unresolved. Bounds 2688-2751 / 4416-4479 taken from the task header, not from a source."
+checked = "2026-12-08"
+by = "haiku-5.5"

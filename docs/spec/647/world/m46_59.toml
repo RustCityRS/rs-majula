@@ -60,7 +60,7 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mysterious-ghost-wilderness-2"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -146,19 +146,20 @@ impl = "content/647/maps/l46_59.jm2:1"
 [[facts]]
 id = "npc-blue-dragon"
 section = "spawns"
-claim = "Spawns of blue_dragon: 647 file 8. Tiles (level:x,z): 647 [0:19,18 0:26,9 0:33,29 0:35,17 0:36,9 0:44,34 +2]"
+claim = "Spawns of blue_dragon: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/blue_dragon"
 impl = "content/647/maps/n46_59.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:19,18 0:26,9 0:33,29 0:35,17 0:36,9 0:44,34 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-mysterious-ghost-wilderness-2"
 section = "spawns"
-claim = "Spawns of mysterious_ghost_wilderness_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,44]"
-sources = ["void-npc"]
+claim = "Spawns of mysterious_ghost_wilderness_2 inside this mapsquare (world x 2944-3007, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,44 (line 262)]"
+sources = ["void-npc-mysterious-ghost-wilderness-2"]
 status = "gap"
 see = "npcs/mysterious_ghost_wilderness_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,44"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

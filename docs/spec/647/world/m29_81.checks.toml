@@ -1,0 +1,208 @@
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "51632a463a"
+result = "ok"
+detail = "void stronghold_of_security.npc-spawns.toml@e235f58: numbers checked: Void 2 = lines 4 and 5, the only butterfly_1 rows in the file; bounds 1856-1919 x 5184-5247 (mapsquare 29,81); line 4 (1906,5223) = local 50,39; line 5 (1907,5221) = local 51,37. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-2"
+claim_hash = "5767150d7e"
+result = "ok"
+detail = "void stronghold_of_security.npc-spawns.toml@e235f58: numbers checked: Void 1 = line 3, the only butterfly_2 row; bounds 1856-1919 x 5184-5247; line 3 (1908,5222) = local 52,38. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-minotaur"
+claim_hash = "3e025b2c00"
+result = "ok"
+detail = "void minotaur/minotaur.npc-spawns.toml@e235f58: numbers checked: Void 16 = lines 3-6 and 23-34 (4 + 12 rows), all inside bounds 1856-1919 x 5184-5247. Local tiles, each matched to its line: 6,6 (3); 7,5 (4); 11,4 (5); 15,7 (6); 14,51 (23); 15,58 (24); 16,43 (25); 17,28 (26); 17,54 (27); 18,32 (28); 19,30 (29); 19,34 (30); 22,32 (31); 23,34 (32); 24,33 (33); 24,36 (34). All 16 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-minotaur-strong"
+claim_hash = "f5ba6c21a0"
+result = "ok"
+detail = "void minotaur/minotaur.npc-spawns.toml@e235f58: numbers checked: Void 23 = lines 7-22 (16 rows) and 35-41 (7 rows), all inside bounds 1856-1919 x 5184-5247. The 20 listed tiles match their lines (34,11 line 7; 34,59 line 35; 37,5 line 8; 37,14 line 9; 37,54 line 36; 37,57 line 37; 38,59 line 38; 41,12 line 10; 41,60 line 39; 43,14 line 11; 43,58 line 40; 44,24 line 12; 44,26 line 13; 45,7 line 14; 45,13 line 15; 45,17 line 16; 45,22 line 17; 46,9 line 18; 46,15 line 19; 46,20 line 20). The '+3 more' are lines 21, 22 and 41 (46,23; 48,7; 46,58), giving 23 in total."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-armed"
+claim_hash = "41d33cd5fb"
+result = "ok"
+detail = "Cited void stronghold_of_security.npc-spawns.toml (working copy) lines 24,26,27,29 are stronghold_of_security_goblin_armed at world 1860,5205 / 1860,5222 / 1860,5226 / 1862,5201, i.e. local 4,21 / 4,38 / 4,42 / 6,17. Numbers checked: Void 4 (4 rows found), lines 24/26/27/29, tiles 4,21 4,38 4,42 6,17, all match. Bounds 1856-1919 and 5184-5247 are the square definition (29*64, 81*64), not in the source; all rows fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-green-armed"
+claim_hash = "c0f277e3bb"
+result = "ok"
+detail = "Cited void stronghold_of_security.npc-spawns.toml (working copy) lines 39,40,42,45,50,55 are stronghold_of_security_goblin_green_armed at world 1884,5207 / 1885,5203 / 1891,5236 / 1894,5229 / 1910,5236 / 1913,5239, i.e. local 28,23 / 29,19 / 35,52 / 38,45 / 54,52 / 57,55. Numbers checked: Void 6 (6 rows found), lines 39/40/42/45/50/55, all six tiles, all match. Bounds 1856-1919 and 5184-5247 are the square definition (29*64, 81*64), not in the source; all rows fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-green-hat"
+claim_hash = "2feb759df8"
+result = "ok"
+detail = "Cited void stronghold_of_security.npc-spawns.toml (working copy) lines 23,28,31,34 are stronghold_of_security_goblin_green_hat at world 1859,5219 / 1861,5224 / 1862,5228 / 1864,5204, i.e. local 3,35 / 5,40 / 6,44 / 8,20. Numbers checked: Void 4 (4 rows found), lines 23/28/31/34, tiles 3,35 5,40 6,44 8,20, all match. Bounds 1856-1919 and 5184-5247 are the square definition (29*64, 81*64), not in the source; all rows fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-green-helmet"
+claim_hash = "2056f1d4db"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (read from the working tree; Bash was unavailable so I could not diff against blob e235f58). goblin_green_helmet rows at file lines 37, 43, 46, 49, 52 = 5 rows, all inside the square. Local tiles: (1877,5199)=21,15 line 37; (1892,5226)=36,42 line 43; (1894,5233)=38,49 line 46; (1905,5235)=49,51 line 49; (1912,5242)=56,58 line 52. Numbers checked: 5 spawns, lines 37/43/46/49/52, tiles 21,15 36,42 38,49 49,51 56,58 all match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-hat"
+claim_hash = "8e94ff818b"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; blob e235f58 not diffed). goblin_hat rows at file lines 36, 38, 41, 44, 47, 48, 51, 53, 54 = 9 rows, all inside the square. Local tiles: 20,14 (line 36); 28,17 (38); 31,21 (41); 37,51 (44); 39,44 (47); 40,48 (48); 55,56 (51); 56,60 (53); 57,52 (54). Numbers checked: 9 spawns and all 9 tile pairs/lines match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-of-security-goblin-helmet"
+claim_hash = "75ec3d55d5"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; blob e235f58 not diffed). goblin_helmet rows at file lines 22, 25, 30, 32, 33, 35 = 6 rows, all inside the square. Local tiles: (1859,5201)=3,17 line 22; (1860,5215)=4,31 line 25; (1862,5220)=6,36 line 30; (1863,5215)=7,31 line 32; (1863,5217)=7,33 line 33; (1864,5218)=8,34 line 35. Numbers checked: 6 spawns and all 6 tile pairs/lines match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-rat"
+claim_hash = "c2fd20223c"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; blob e235f58 not diffed). stronghold_rat rows (not the stronghold_rat_2 id) at file lines 55 to 110 = 56 rows, all inside the square. First 20 local tiles: 3,9; 3,19; 5,8; 5,16; 5,45; 5,47; 6,4; 6,20; 7,43; 8,18; 9,4; 10,20; 12,5; 13,42; 14,8; 15,48; 16,6; 16,34; 16,55; 17,4 (lines 55 to 74), all match. Numbers checked: 56 total, 20 listed, 36 more = 56. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-stronghold-of-security"
+claim_hash = "d9a6f98454"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; blob e235f58 not diffed). wolf_stronghold_of_security rows at file lines 6 to 10 = 5 rows, all inside the square. Local tiles: 17,55 (line 6); 15,52 (line 7); 16,49 (line 8); 15,45 (line 9); 14,42 (line 10). Numbers checked: 5 spawns and all 5 tile pairs/lines match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-stronghold-of-security-2"
+claim_hash = "0122c6d6e1"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; blob e235f58 not diffed). wolf_stronghold_of_security_2 rows at file lines 11 to 21 = 11 rows, all inside the square. Local tiles: 34,40 (line 11); 31,37 (12); 36,36 (13); 33,33 (14); 36,33 (15); 33,30 (16); 38,9 (17); 33,7 (18); 41,5 (19); 30,4 (20); 33,3 (21). Numbers checked: 11 spawns and all 11 tile pairs/lines match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "d1d44e5ea0"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked, no shell). No id 'butterfly' in file. id 'butterfly_1' at line 4 (1906,5223) = local 50,39 and line 5 (1907,5221) = local 51,37. Count 2 matches. Local = world minus 1856,5184. Bounds 1856/1919/5184/5247 are the mapsquare bounds (29*64, 81*64), not from the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly2"
+claim_hash = "579f49d30a"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'butterfly2'. id 'butterfly_2' at line 3 (1908,5222) = local 52,38. Count 1 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-armed"
+claim_hash = "1bc6b62b9d"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_armed'; grep of all Void data for 'sos_war_' returns nothing. id 'stronghold_of_security_goblin_armed' at line 24 (1860,5205) = 4,21; line 26 (1860,5222) = 4,38; line 27 (1860,5226) = 4,42; line 29 (1862,5201) = 6,17. Count 4 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-armed2"
+claim_hash = "8cacf6dfce"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_armed2'. id 'stronghold_of_security_goblin_green_armed' at line 39 (1884,5207) = 28,23; line 40 (1885,5203) = 29,19; line 42 (1891,5236) = 35,52; line 45 (1894,5229) = 38,45; line 50 (1910,5236) = 54,52; line 55 (1913,5239) = 57,55. Count 6 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-green-soldier-1"
+claim_hash = "d3d226d892"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_green_soldier_1'. id 'stronghold_of_security_goblin_green_hat' at line 23 (1859,5219) = 3,35; line 28 (1861,5224) = 5,40; line 31 (1862,5228) = 6,44; line 34 (1864,5204) = 8,20. Count 4 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-green-soldier-2"
+claim_hash = "3e0dc9fdbb"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_green_soldier_2'. id 'stronghold_of_security_goblin_green_helmet' at line 37 (1877,5199) = 21,15; line 43 (1892,5226) = 36,42; line 46 (1894,5233) = 38,49; line 49 (1905,5235) = 49,51; line 52 (1912,5242) = 56,58. Count 5 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-helmet"
+claim_hash = "980219c660"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_helmet'. id 'stronghold_of_security_goblin_helmet' at line 22 (1859,5201) = 3,17; line 25 (1860,5215) = 4,31; line 30 (1862,5220) = 6,36; line 32 (1863,5215) = 7,31; line 33 (1863,5217) = 7,33; line 35 (1864,5218) = 8,34. Count 6 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-goblin-helmet2"
+claim_hash = "1cc8161917"
+result = "ok"
+detail = "Working-tree stronghold_of_security.npc-spawns.toml (e235f58 not checked). No id 'sos_war_goblin_helmet2'. id 'stronghold_of_security_goblin_hat' at line 36 (1876,5198) = 20,14; line 38 (1884,5201) = 28,17; line 41 (1887,5205) = 31,21; line 44 (1893,5235) = 37,51; line 47 (1895,5228) = 39,44; line 48 (1896,5232) = 40,48; line 51 (1911,5240) = 55,56; line 53 (1912,5244) = 56,60; line 54 (1913,5236) = 57,52. Count 9 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-minotaur"
+claim_hash = "9cd11a24b7"
+result = "ok"
+detail = "Working-tree minotaur/minotaur.npc-spawns.toml (e235f58 not checked). No id 'sos_war_minotaur'. id 'minotaur' at lines 3 (1862,5190) = 6,6; 4 (1863,5189) = 7,5; 5 (1867,5188) = 11,4; 6 (1871,5191) = 15,7; 23 (1870,5235) = 14,51; 24 (1871,5242) = 15,58; 25 (1872,5227) = 16,43; 26 (1873,5212) = 17,28; 27 (1873,5238) = 17,54; 28 (1874,5216) = 18,32; 29 (1875,5214) = 19,30; 30 (1875,5218) = 19,34; 31 (1878,5216) = 22,32; 32 (1879,5218) = 23,34; 33 (1880,5217) = 24,33; 34 (1880,5220) = 24,36. Count 16 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-minotaur3"
+claim_hash = "8e049d1b92"
+result = "ok"
+detail = "Working-tree minotaur/minotaur.npc-spawns.toml (e235f58 not checked). No id 'sos_war_minotaur3'. id 'minotaur_strong' occurs 23 times in the square (lines 7-22 and 35-41). The 20 listed in the claim all match (e.g. line 7 (1890,5195) = 34,11; line 35 (1890,5243) = 34,59; line 20 (1902,5204) = 46,20). The 3 unlisted are line 21 (1902,5207) = 46,23, line 22 (1904,5191) = 48,7, line 41 (1902,5242) = 46,58. Total 23 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-rat"
+claim_hash = "5cf4cdf7a4"
+result = "unsupported"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree of ~/src/void; I did not confirm it is at e235f58). Lines 55-110 hold 56 rows named stronghold_rat, all inside x 1856-1919, z 5184-5247. Their local coordinates match the claim's 56 tiles exactly (e.g. line 55 = 1859,5193 = 3,9; line 110 = 1913,5235 = 57,51). No row is named sos_war_rat. Void's id is stronghold_rat, so the sos_war_rat name is not supported by this source. Void is later code, so the source-late rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-wolf"
+claim_hash = "1ac06ac0c1"
+result = "unsupported"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree of ~/src/void; I did not confirm it is at e235f58). Lines 6-10 hold 5 rows named wolf_stronghold_of_security, all inside the square. Their local coordinates match the claim's 5 tiles exactly (line 6 = 1873,5239 = 17,55; line 7 = 1871,5236 = 15,52; line 8 = 1872,5233 = 16,49; line 9 = 1871,5229 = 15,45; line 10 = 1870,5226 = 14,42). No row is named sos_war_wolf. Void's id is wolf_stronghold_of_security, so the sos_war_wolf name is not supported by this source. Void is later code, so the source-late rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-war-wolf2"
+claim_hash = "49a600001e"
+result = "unsupported"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree of ~/src/void; I did not confirm it is at e235f58). Lines 11-21 hold 11 rows named wolf_stronghold_of_security_2, all inside the square. Their local coordinates match the claim's 11 tiles exactly (e.g. line 11 = 1890,5224 = 34,40; line 19 = 1897,5189 = 41,5; line 21 = 1889,5187 = 33,3). No row is named sos_war_wolf2. Void's id is wolf_stronghold_of_security_2, so the sos_war_wolf2 name is not supported by this source. Void is later code, so the source-late rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

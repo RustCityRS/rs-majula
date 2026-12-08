@@ -20,7 +20,42 @@ kind = "cache"
 ref = "loc:mining_site_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fishing-spot-cavefish-shoal"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-rocktail-shoal"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-living-rock-protector"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-living-rock-striker"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-fishing-spot-cavefish"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-fishing-spot-rocktail"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-rock-creature-melee"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-rock-creature-ranged"
 kind = "void"
 ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
 
@@ -53,75 +88,83 @@ impl = "content/647/maps/l57_80.jm2:1"
 [[facts]]
 id = "npc-fishing-spot-cavefish-shoal"
 section = "spawns"
-claim = "Spawns of fishing_spot_cavefish_shoal: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:4,26 0:9,24 0:48,22]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_cavefish_shoal inside this mapsquare (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,26 (line 69) 9,24 (line 70) 48,22 (line 71)]"
+sources = ["void-npc-fishing-spot-cavefish-shoal"]
 status = "gap"
 see = "npcs/fishing_spot_cavefish_shoal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-rocktail-shoal"
 section = "spawns"
-claim = "Spawns of fishing_spot_rocktail_shoal: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,21]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_rocktail_shoal inside this mapsquare (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,21 (line 77)]"
+sources = ["void-npc-fishing-spot-rocktail-shoal"]
 status = "gap"
 see = "npcs/fishing_spot_rocktail_shoal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-living-rock-protector"
 section = "spawns"
-claim = "Spawns of living_rock_protector: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:4,16 0:14,6 0:23,9 0:23,31 0:29,34 0:32,22 +1]"
-sources = ["void-npc"]
+claim = "Spawns of living_rock_protector inside this mapsquare (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,16 (line 22) 14,6 (line 23) 23,9 (line 24) 23,31 (line 25) 29,34 (line 26) 32,22 (line 27) 40,21 (line 28)]"
+sources = ["void-npc-living-rock-protector"]
 status = "gap"
 see = "npcs/living_rock_protector"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-living-rock-striker"
 section = "spawns"
-claim = "Spawns of living_rock_striker: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:6,7 0:19,26 0:20,2 0:25,18 0:30,4 0:30,13 +2]"
-sources = ["void-npc"]
+claim = "Spawns of living_rock_striker inside this mapsquare (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,7 (line 43) 19,26 (line 44) 20,2 (line 45) 25,18 (line 46) 30,4 (line 47) 30,13 (line 48) 30,28 (line 49) 36,10 (line 50)]"
+sources = ["void-npc-living-rock-striker"]
 status = "gap"
 see = "npcs/living_rock_striker"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lrc-fishing-spot-cavefish"
 section = "spawns"
-claim = "Spawns of lrc_fishing_spot_cavefish: 647 file 3. Tiles (level:x,z): 647 [0:4,26 0:9,24 0:48,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named lrc_fishing_spot_cavefish; it has rows named fishing_spot_cavefish_shoal (not lrc_fishing_spot_cavefish) at Void local x,z (level: prefix only where the Void row has a level field) [4,26 (line 69) 9,24 (line 70) 48,22 (line 71)]"
+sources = ["void-npc-lrc-fishing-spot-cavefish"]
+status = "gap"
 see = "npcs/lrc_fishing_spot_cavefish"
 impl = "content/647/maps/n57_80.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:4,26 0:9,24 0:48,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-fishing-spot-rocktail"
 section = "spawns"
-claim = "Spawns of lrc_fishing_spot_rocktail: 647 file 1. Tiles (level:x,z): 647 [0:5,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named lrc_fishing_spot_rocktail; it has rows named fishing_spot_rocktail_shoal (not lrc_fishing_spot_rocktail) at Void local x,z (level: prefix only where the Void row has a level field) [5,21 (line 77)]"
+sources = ["void-npc-lrc-fishing-spot-rocktail"]
+status = "gap"
 see = "npcs/lrc_fishing_spot_rocktail"
 impl = "content/647/maps/n57_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-rock-creature-melee"
 section = "spawns"
-claim = "Spawns of lrc_rock_creature_melee: 647 file 7. Tiles (level:x,z): 647 [0:4,16 0:14,6 0:23,9 0:23,31 0:29,34 0:32,22 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named lrc_rock_creature_melee; it has rows named living_rock_protector (not lrc_rock_creature_melee) at Void local x,z (level: prefix only where the Void row has a level field) [4,16 (line 22) 14,6 (line 23) 23,9 (line 24) 23,31 (line 25) 29,34 (line 26) 32,22 (line 27) 40,21 (line 28)]"
+sources = ["void-npc-lrc-rock-creature-melee"]
+status = "gap"
 see = "npcs/lrc_rock_creature_melee"
 impl = "content/647/maps/n57_80.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:4,16 0:14,6 0:23,9 0:23,31 0:29,34 0:32,22 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-rock-creature-ranged"
 section = "spawns"
-claim = "Spawns of lrc_rock_creature_ranged: 647 file 8. Tiles (level:x,z): 647 [0:6,7 0:19,26 0:20,2 0:25,18 0:30,4 0:30,13 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named lrc_rock_creature_ranged; it has rows named living_rock_striker (not lrc_rock_creature_ranged) at Void local x,z (level: prefix only where the Void row has a level field) [6,7 (line 43) 19,26 (line 44) 20,2 (line 45) 25,18 (line 46) 30,4 (line 47) 30,13 (line 48) 30,28 (line 49) 36,10 (line 50)]"
+sources = ["void-npc-lrc-rock-creature-ranged"]
+status = "gap"
 see = "npcs/lrc_rock_creature_ranged"
 impl = "content/647/maps/n57_80.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:6,7 0:19,26 0:20,2 0:25,18 0:30,4 0:30,13 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

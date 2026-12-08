@@ -1,0 +1,360 @@
+[[checks]]
+fact = "npc-giant-skeleton-lair-of-tarn-razorlor"
+claim_hash = "4a3c48ca35"
+result = "ok"
+detail = "Void data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml lines 3-4 (working tree; Bash unavailable, so commit e235f58 not separately checked): giant_skeleton_lair_of_tarn_razorlor at x=3165,y=4598 (local 29,54) and x=3167,y=4577 (local 31,33). Both inside 3136-3199 / 4544-4607. Count 2, no level fields, matches claim. Numbers checked: 2, 29, 54, 31, 33, lines 3 and 4, bounds 3136/3199/4544/4607 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-odovacar-lair-of-tarn-razorlor"
+claim_hash = "54a6901e08"
+result = "ok"
+detail = "data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml (working tree, not pinned e235f58) line 2: { id = odovacar_lair_of_tarn_razorlor, x = 3194, y = 4569 }, no level. Local 3194-3136 = 58 and 4569-4544 = 25, giving 0:58,25. It is the only odovacar row, so the count is 1. Numbers checked: count 1, tile 58,25, line 2, bounds 3136-3199 and 4544-4607 (the bounds come from the claim header, not the source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-chaos-tunnels"
+claim_hash = "91230ad43a"
+result = "ok"
+detail = "Void data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read; git not run), lines 7-12, skeleton_chaos_tunnels world x,y: 3143,4595; 3145,4598; 3182,4577; 3187,4578; 3158,4589 level=1; 3194,4599 level=1. Minus origin 3136,4544 gives local 7,51; 9,54; 46,33; 51,34; 1:22,45; 1:58,55. Count 6 matches claim 'Void 6'. Line numbers 7-12 match. Origin 3136,4544 is mapsquare (49,71) x64, not stated in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor"
+claim_hash = "8c76a7fafa"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), lines 5-6, skeleton_lair_of_tarn_razorlor: 3191,4595 level=1; 3191,4601 level=1. Local 1:55,51 and 1:55,57. Count 2 matches claim 'Void 2'. Line numbers 5 and 6 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor-2"
+claim_hash = "e118754cc3"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), lines 13-16, skeleton_lair_of_tarn_razorlor_2: 3158,4584; 3159,4577; 3169,4587; 3152,4569 level=1. Local 22,40; 23,33; 33,43; 1:16,25. Count 4 matches claim 'Void 4'. Line numbers 13-16 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor-3"
+claim_hash = "5656c9d76a"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), line 17, skeleton_lair_of_tarn_razorlor_3: 3156,4567 level=2. Local 2:20,23. Count 1 matches claim 'Void 1'. Line 17 matches. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor-4"
+claim_hash = "cd1633ceb9"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), lines 18-19, skeleton_lair_of_tarn_razorlor_4: 3157,4568; 3185,4562. Local 21,24; 49,18. Count 2 matches claim 'Void 2'. Line numbers 18-19 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor-5"
+claim_hash = "e2461957bf"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), lines 20-21, skeleton_lair_of_tarn_razorlor_5: 3182,4562; 3185,4560. Local 46,18; 49,16. Count 2 matches claim 'Void 2'. Line numbers 20-21 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-lair-of-tarn-razorlor-6"
+claim_hash = "a15ed5da3c"
+result = "ok"
+detail = "Void lair_of_tarn_razorlor.npc-spawns.toml@e235f58 (working-tree copy read), lines 22-28, skeleton_lair_of_tarn_razorlor_6: 3158,4552; 3163,4569; 3177,4549; 3184,4550; 3158,4560 level=1; 3174,4566 level=1; 3195,4577 level=1. Local 22,8; 27,25; 41,5; 48,6; 1:22,16; 1:38,22; 1:59,33. Count 7 matches claim 'Void 7'. Line numbers 22-28 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-armour"
+claim_hash = "42c7425dac"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 (working-tree copy read), line 185, zombie_tarns_lair_armour: 3151,4573 level=1. Local 1:15,29. Count 1 matches claim 'Void 1'. Line 185 matches. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-blue-shirt"
+claim_hash = "2c3db50b8e"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 (working-tree copy read), lines 191-194, zombie_tarns_lair_blue_shirt: 3143,4555; 3144,4549 level=1; 3190,4587 level=1; 3186,4576 level=2. Local 7,11; 1:8,5; 1:54,43; 2:50,32. Count 4 matches claim 'Void 4'. Line numbers 191-194 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-blue-trousers"
+claim_hash = "29692bda33"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 (working-tree copy read), lines 201-202, zombie_tarns_lair_blue_trousers: 3173,4550; 3190,4551. Local 37,6; 54,7. Count 2 matches claim 'Void 2'. Line numbers 201-202 match. Origin 3136,4544 is the mapsquare origin, not in the Void row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-brown-top"
+claim_hash = "02b167ec41"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 3 in-square rows. Line 182 x3175,y4579 level 1 -> local 1:39,35; line 183 x3142,y4560 level 2 -> 2:6,16; line 184 x3159,y4569 level 2 -> 2:23,25. Local = world minus 3136,4544. Count 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-brown-trousers"
+claim_hash = "b4479800aa"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 1 in-square row. Line 200 x3170,y4559 level 1 -> local 1:34,15. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-green-boots-hair"
+claim_hash = "8f78b00b17"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 2 in-square rows. Line 178 x3145,y4574 level 1 -> local 1:9,30; line 179 x3182,y4586 level 1 -> local 1:46,42. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-green-trousers"
+claim_hash = "ac5d96d6b3"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 1 in-square row. Line 199 x3141,y4547 level 1 -> local 1:5,3. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-grey-boots"
+claim_hash = "e10c553b00"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 3 in-square rows. Line 172 x3141,y4598 no level -> local 5,54; line 173 x3170,y4592 no level -> local 34,48; line 174 x3144,y4589 level 1 -> local 1:8,45. Count 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-grey-shirt"
+claim_hash = "14f433bd99"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 2 in-square rows. Line 189 x3141,y4557 no level -> local 5,13; line 190 x3182,y4577 level 2 -> local 2:46,33. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-grey-trousers"
+claim_hash = "3d04f7b68f"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 1 in-square row. Line 198 x3159,y4603 level 1 -> local 1:23,59. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-light-grey-trousers"
+claim_hash = "bb2da91e20"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 1 in-square row. Line 203 x3190,y4561 no level -> local 54,17. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-red-boots"
+claim_hash = "d3e6e98b91"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 3 in-square rows in lines 167-169. Line 167 x3146,y4596 no level -> local 10,52; line 168 x3163,y4598 no level -> local 27,54; line 169 x3155,y4591 level 1 -> local 1:19,47. Lines 157-165 are at y 5447-5495, outside the square. Count 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-red-boots-hat"
+claim_hash = "00c1b29ded"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; not checked against e235f58): 1 in-square row. Line 175 x3145,y4583 level 1 -> local 1:9,39. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-red-top"
+claim_hash = "6b8799e2eb"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not separately read): line 180 zombie_tarns_lair_red_top x=3140 y=4557 level=2 -> local 4,13 level 2; line 181 x=3188 y=4578 level=2 -> local 52,34 level 2. Count 2, both inside 3136-3199 / 4544-4607. No other zombie_tarns_lair_red_top rows in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-tan-boots"
+claim_hash = "b63f8700f1"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not separately read): line 170 zombie_tarns_lair_tan_boots x=3167 y=4589 no level -> local 31,45; line 171 x=3172 y=4598 no level -> local 36,54. Count 2, both inside bounds. No other rows for this id in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-tan-boots-hair"
+claim_hash = "9ad2aa5946"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not separately read): line 176 zombie_tarns_lair_tan_boots_hair x=3155 y=4583 no level -> local 19,39; line 177 x=3176 y=4576 level=1 -> local 40,32 level 1. Count 2, both inside bounds. No other rows for this id in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-tan-trousers"
+claim_hash = "a873e2800e"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not separately read): line 195 zombie_tarns_lair_tan_trousers x=3163 y=4559 no level -> local 27,15; line 196 x=3146 y=4565 level=1 -> local 10,21 level 1; line 197 x=3195 y=4582 level=1 -> local 59,38 level 1. Count 3, all inside bounds. No other rows for this id in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-yellow-shirt"
+claim_hash = "2d41b1f364"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not separately read): line 186 zombie_tarns_lair_yellow_shirt x=3154 y=4559 no level -> local 18,15; line 187 x=3171 y=4571 level=1 -> local 35,27 level 1; line 188 x=3179 y=4586 level=1 -> local 43,42 level 1. Count 3, all inside bounds. No other rows for this id in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-18"
+claim_hash = "448de82e00"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203 (in-bounds block; absolute x 3136-3199, y 4544-4607). grep 'lotr' = 0 hits. Line 200: zombie_tarns_lair_brown_trousers x3170 y4559 level 1 -> 1:34,15. Working tree read, e235f58 not verified (Bash disabled). Bounds 3136/3199/4544/4607 are the m49_71 square (49x64, 71x64, +63), not a Void value; local coords = absolute minus 3136/4544."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-24"
+claim_hash = "7f4ca79ee0"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 195: tan_trousers x3163 y4559 -> 27,15. Line 196: tan_trousers x3146 y4565 level 1 -> 1:10,21. Line 197: tan_trousers x3195 y4582 level 1 -> 1:59,38. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-25"
+claim_hash = "f213271eef"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 186: yellow_shirt x3154 y4559 -> 18,15. Line 187: yellow_shirt x3171 y4571 level 1 -> 1:35,27. Line 188: yellow_shirt x3179 y4586 level 1 -> 1:43,42. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-30"
+claim_hash = "9b6040699d"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 180: red_top x3140 y4557 level 2 -> 2:4,13. Line 181: red_top x3188 y4578 level 2 -> 2:52,34. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-44"
+claim_hash = "c716806106"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 175: red_boots_hat x3145 y4583 level 1 -> 1:9,39. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-53"
+claim_hash = "c7091233ae"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 167: red_boots x3146 y4596 -> 10,52. Line 168: red_boots x3163 y4598 -> 27,54. Line 169: red_boots x3155 y4591 level 1 -> 1:19,47. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-18"
+claim_hash = "3c03a8e3b3"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 201: blue_trousers x3173 y4550 -> 37,6. Line 202: blue_trousers x3190 y4551 -> 54,7. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-24"
+claim_hash = "4715a71924"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 198: grey_trousers x3159 y4603 level 1 -> 1:23,59. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-25"
+claim_hash = "20d34545d8"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 189: grey_shirt x3141 y4557 -> 5,13. Line 190: grey_shirt x3182 y4577 level 2 -> 2:46,33. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-30"
+claim_hash = "a13372798c"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 167-203; grep 'lotr' = 0 hits. Line 182: brown_top x3175 y4579 level 1 -> 1:39,35. Line 183: brown_top x3142 y4560 level 2 -> 2:6,16. Line 184: brown_top x3159 y4569 level 2 -> 2:23,25. Working tree read, e235f58 not verified. Bounds are the m49_71 square, not a Void value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-44"
+claim_hash = "a5adc0e004"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 176 zombie_tarns_lair_tan_boots_hair x=3155,y=4583 -> local 19,39 (no level). Line 177 zombie_tarns_lair_tan_boots_hair x=3176,y=4576 level=1 -> 1:40,32. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie2-lvl-53"
+claim_hash = "fba472d9ab"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 170 zombie_tarns_lair_tan_boots x=3167,y=4589 -> 31,45 (no level). Line 171 zombie_tarns_lair_tan_boots x=3172,y=4598 -> 36,54 (no level). Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-18"
+claim_hash = "6b2758bd4f"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 203 zombie_tarns_lair_light_grey_trousers x=3190,y=4561 -> 54,17 (no level). Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-24"
+claim_hash = "76864c6ce3"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 199 zombie_tarns_lair_green_trousers x=3141,y=4547 level=1 -> 1:5,3. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-25"
+claim_hash = "3093de2d5c"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 191 zombie_tarns_lair_blue_shirt x=3143,y=4555 (no level) -> 7,11. Line 192 x=3144,y=4549 level=1 -> 1:8,5. Line 193 x=3190,y=4587 level=1 -> 1:54,43. Line 194 x=3186,y=4576 level=2 -> 2:50,32. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-30"
+claim_hash = "61be46d31b"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 185 zombie_tarns_lair_armour x=3151,y=4573 level=1 -> 1:15,29. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-44"
+claim_hash = "0f3b835dde"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 178 zombie_tarns_lair_green_boots_hair x=3145,y=4574 level=1 -> 1:9,30. Line 179 x=3182,y=4586 level=1 -> 1:46,42. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie3-lvl-53"
+claim_hash = "a56c9b94e0"
+result = "ok"
+detail = "void zombie.npc-spawns.toml@e235f58 (working tree): no line contains 'lotr_zombie'. Line 172 zombie_tarns_lair_grey_boots x=3141,y=4598 (no level) -> 5,54. Line 173 x=3170,y=4592 (no level) -> 34,48. Line 174 x=3144,y=4589 level=1 -> 1:8,45. Bounds 3136-3199/4544-4607 are from the task square header, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

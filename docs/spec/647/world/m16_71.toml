@@ -40,7 +40,12 @@ kind = "cache"
 ref = "loc:bgsound_underground_river_smallrange"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dwarf"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-normal"
 kind = "void"
 ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
 
@@ -82,18 +87,20 @@ impl = "content/647/maps/l16_71.jm2:1"
 [[facts]]
 id = "npc-dwarf"
 section = "spawns"
-claim = "Spawns of dwarf: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:24,28 0:30,30 0:34,29 0:39,30 0:41,27]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf inside this mapsquare (world x 1024-1087, z 4544-4607; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,28 (line 43) 30,30 (line 44) 34,29 (line 45) 39,30 (line 46) 41,27 (line 47)]"
+sources = ["void-npc-dwarf"]
 status = "gap"
 see = "npcs/dwarf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-normal"
 section = "spawns"
-claim = "Spawns of dwarf_normal: 647 file 5. Tiles (level:x,z): 647 [0:24,28 0:30,30 0:34,29 0:39,30 0:41,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1024-1087, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named dwarf_normal; it has rows named dwarf (not dwarf_normal) at Void local x,z (level: prefix only where the Void row has a level field) [24,28 (line 43) 30,30 (line 44) 34,29 (line 45) 39,30 (line 46) 41,27 (line 47)]"
+sources = ["void-npc-dwarf-normal"]
+status = "gap"
 see = "npcs/dwarf_normal"
 impl = "content/647/maps/n16_71.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:24,28 0:30,30 0:34,29 0:39,30 0:41,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

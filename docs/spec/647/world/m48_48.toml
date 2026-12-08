@@ -130,7 +130,112 @@ kind = "289"
 ref = "content/289/maps/n48_48.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-48-48-newbiefishing"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-banker-tutorial-island"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-brother-brace"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-brother-noob"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly2"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-1"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-2"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-3"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-bluemorpo"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-financial-advisor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-tutorial-island"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-master-chef"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-basics-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-cook-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-fatigue-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-financial-advisor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-quest-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-noobbanker"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-quest-guide"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-runescape-guide"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-survival-expert"
 kind = "void"
 ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
 
@@ -244,228 +349,250 @@ impl = "content/647/maps/l48_48.jm2:1"
 [[facts]]
 id = "npc-0-48-48-newbiefishing"
 section = "spawns"
-claim = "Spawns of 0_48_48_newbiefishing: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:27,18 0:29,20 0:31,20]; 289 [0:27,18 0:29,20 0:31,20]"
-sources = ["s289-n"]
+claim = "Spawns of 0_48_48_newbiefishing inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:27,18 0:29,20 0:31,20]"
+sources = ["s289-n", "void-npc-0-48-48-newbiefishing"]
 status = "gap"
 see = "npcs/0_48_48_newbiefishing"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:27,18 0:29,20 0:31,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-banker-tutorial-island"
 section = "spawns"
-claim = "Spawns of banker_tutorial_island: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:48,53 0:50,53]"
-sources = ["void-npc"]
+claim = "Spawns of banker_tutorial_island inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,53 (line 21) 50,53 (line 22)]. The 289 map file for this square has no spawn named banker_tutorial_island; it has rows named noobbanker (not banker_tutorial_island) at level:x,z [0:48,53 0:50,53] (2 rows in the file)"
+sources = ["s289-n", "void-npc-banker-tutorial-island"]
 status = "gap"
 see = "npcs/banker_tutorial_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brother-brace"
 section = "spawns"
-claim = "Spawns of brother_brace: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,34]"
-sources = ["void-npc"]
+claim = "Spawns of brother_brace inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,34 (line 10)]. The 289 map file for this square has no spawn named brother_brace; it has rows named brother_noob (not brother_brace) at level:x,z [0:53,34] (1 rows in the file)"
+sources = ["s289-n", "void-npc-brother-brace"]
 status = "gap"
 see = "npcs/brother_brace"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brother-noob"
 section = "spawns"
-claim = "Spawns of brother_noob: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:53,34]; 289 [0:53,34]"
-sources = ["s289-n"]
+claim = "Spawns of brother_noob inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:53,34]"
+sources = ["s289-n", "void-npc-brother-noob"]
 status = "gap"
 see = "npcs/brother_noob"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly"
 section = "spawns"
-claim = "Spawns of butterfly: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:10,5 0:20,10 0:37,18 0:40,21]; 289 [0:10,5 0:20,10 0:37,18 0:40,21]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:10,5 0:20,10 0:37,18 0:40,21]"
+sources = ["s289-n", "void-npc-butterfly"]
 status = "gap"
 see = "npcs/butterfly"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:10,5 0:20,10 0:37,18 0:40,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly2"
 section = "spawns"
-claim = "Spawns of butterfly2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:53,12]; 289 [0:53,12]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly2 inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:53,12]"
+sources = ["s289-n", "void-npc-butterfly2"]
 status = "gap"
 see = "npcs/butterfly2"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-1"
 section = "spawns"
-claim = "Spawns of butterfly_1: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,5 0:20,10 0:37,18 0:40,21]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_1 inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,5 (line 20) 20,10 (line 19) 37,18 (line 18) 40,21 (line 17)]. The 289 map file for this square has no spawn named butterfly_1; it has rows named butterfly (not butterfly_1) at level:x,z [0:10,5 0:20,10 0:37,18 0:40,21] (4 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-1"]
 status = "gap"
 see = "npcs/butterfly_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-2"
 section = "spawns"
-claim = "Spawns of butterfly_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,12]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_2 inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,12 (line 16)]. The 289 map file for this square has no spawn named butterfly_2; it has rows named butterfly2 (not butterfly_2) at level:x,z [0:53,12] (1 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-2"]
 status = "gap"
 see = "npcs/butterfly_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-3"
 section = "spawns"
-claim = "Spawns of butterfly_3: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:21,14 0:25,13 0:57,19 0:63,12]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_3 inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,14 (line 12) 25,13 (line 13) 57,19 (line 14) 63,12 (line 15)]. The 289 map file for this square has no spawn named butterfly_3; it has rows named butterfly_bluemorpo (not butterfly_3) at level:x,z [0:21,14 0:25,13 0:57,19 0:63,12] (4 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-3"]
 status = "gap"
 see = "npcs/butterfly_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-bluemorpo"
 section = "spawns"
-claim = "Spawns of butterfly_bluemorpo: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:21,14 0:25,13 0:57,19 0:63,12]; 289 [0:21,14 0:25,13 0:57,19 0:63,12]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly_bluemorpo inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:21,14 0:25,13 0:57,19 0:63,12]"
+sources = ["s289-n", "void-npc-butterfly-bluemorpo"]
 status = "gap"
 see = "npcs/butterfly_bluemorpo"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:21,14 0:25,13 0:57,19 0:63,12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-financial-advisor"
 section = "spawns"
-claim = "Spawns of financial_advisor: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,52]"
-sources = ["void-npc"]
+claim = "Spawns of financial_advisor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,52 (line 9)]. The 289 map file for this square has no spawn named financial_advisor; it has rows named newbie_account_instructor (not financial_advisor) at level:x,z [0:55,52] (1 rows in the file)"
+sources = ["s289-n", "void-npc-financial-advisor"]
 status = "gap"
 see = "npcs/financial_advisor"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-tutorial-island"
 section = "spawns"
-claim = "Spawns of fishing_spot_tutorial_island: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:27,18 0:29,20 0:31,20]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_tutorial_island inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,18 (line 5) 29,20 (line 6) 31,20 (line 7)]. The 289 map file for this square has no spawn named fishing_spot_tutorial_island; it has rows named 0_48_48_newbiefishing (not fishing_spot_tutorial_island) at level:x,z [0:27,18 0:29,20 0:31,20] (3 rows in the file)"
+sources = ["s289-n", "void-npc-fishing-spot-tutorial-island"]
 status = "gap"
 see = "npcs/fishing_spot_tutorial_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-master-chef"
 section = "spawns"
-claim = "Spawns of master_chef: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:3,13]"
-sources = ["void-npc"]
+claim = "Spawns of master_chef inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,13 (line 11)]. The 289 map file for this square has no spawn named master_chef; it has rows named newbie_cook_instructor (not master_chef) at level:x,z [0:3,13] (1 rows in the file)"
+sources = ["s289-n", "void-npc-master-chef"]
 status = "gap"
 see = "npcs/master_chef"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-account-instructor"
 section = "spawns"
-claim = "Spawns of newbie_account_instructor: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:55,52]"
+claim = "Spawns of newbie_account_instructor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:55,52]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/newbie_account_instructor"
-note = "IMPL GAP: 289 spawns not in 647: 0:55,52; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:55,52; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-basics-instructor"
 section = "spawns"
-claim = "Spawns of newbie_basics_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:22,35]; 289 [0:22,35]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_basics_instructor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:22,35]"
+sources = ["s289-n", "void-npc-newbie-basics-instructor"]
 status = "gap"
 see = "npcs/newbie_basics_instructor"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-cook-instructor"
 section = "spawns"
-claim = "Spawns of newbie_cook_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:3,13]; 289 [0:3,13]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_cook_instructor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:3,13]"
+sources = ["s289-n", "void-npc-newbie-cook-instructor"]
 status = "gap"
 see = "npcs/newbie_cook_instructor"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:3,13]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-fatigue-instructor"
 section = "spawns"
-claim = "Spawns of newbie_fatigue_instructor: 647 file 1. Tiles (level:x,z): 647 [0:31,23]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named newbie_fatigue_instructor; it has rows named newbie_survival_instructor (not newbie_fatigue_instructor) at level:x,z [0:31,23] (1 rows in the file). Void's spawn rows for this square have no row named newbie_fatigue_instructor; it has rows named survival_expert (not newbie_fatigue_instructor) at Void local x,z (level: prefix only where the Void row has a level field) [31,23 (line 4)]"
+sources = ["s289-n", "void-npc-newbie-fatigue-instructor"]
 status = "gap"
 see = "npcs/newbie_fatigue_instructor"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-financial-advisor"
 section = "spawns"
-claim = "Spawns of newbie_financial_advisor: 647 file 1. Tiles (level:x,z): 647 [0:55,52]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named newbie_financial_advisor; it has rows named newbie_account_instructor (not newbie_financial_advisor) at level:x,z [0:55,52] (1 rows in the file). Void's spawn rows for this square have no row named newbie_financial_advisor; it has rows named financial_advisor (not newbie_financial_advisor) at Void local x,z (level: prefix only where the Void row has a level field) [55,52 (line 9)]"
+sources = ["s289-n", "void-npc-newbie-financial-advisor"]
 status = "gap"
 see = "npcs/newbie_financial_advisor"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-quest-instructor"
 section = "spawns"
-claim = "Spawns of newbie_quest_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:13,50]; 289 [0:13,50]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_quest_instructor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:13,50]"
+sources = ["s289-n", "void-npc-newbie-quest-instructor"]
 status = "gap"
 see = "npcs/newbie_quest_instructor"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-survival-instructor"
 section = "spawns"
-claim = "Spawns of newbie_survival_instructor: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:31,23]"
+claim = "Spawns of newbie_survival_instructor inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,23]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/newbie_survival_instructor"
-note = "IMPL GAP: 289 spawns not in 647: 0:31,23; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:31,23; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-noobbanker"
 section = "spawns"
-claim = "Spawns of noobbanker: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:48,53 0:50,53]; 289 [0:48,53 0:50,53]"
-sources = ["s289-n"]
+claim = "Spawns of noobbanker inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:48,53 0:50,53]"
+sources = ["s289-n", "void-npc-noobbanker"]
 status = "gap"
 see = "npcs/noobbanker"
 impl = "content/647/maps/n48_48.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:48,53 0:50,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-quest-guide"
 section = "spawns"
-claim = "Spawns of quest_guide: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,50]"
-sources = ["void-npc"]
+claim = "Spawns of quest_guide inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,50 (line 8)]. The 289 map file for this square has no spawn named quest_guide; it has rows named newbie_quest_instructor (not quest_guide) at level:x,z [0:13,50] (1 rows in the file)"
+sources = ["s289-n", "void-npc-quest-guide"]
 status = "gap"
 see = "npcs/quest_guide"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-runescape-guide"
 section = "spawns"
-claim = "Spawns of runescape_guide: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,35]"
-sources = ["void-npc"]
+claim = "Spawns of runescape_guide inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,35 (line 3)]. The 289 map file for this square has no spawn named runescape_guide; it has rows named newbie_basics_instructor (not runescape_guide) at level:x,z [0:22,35] (1 rows in the file)"
+sources = ["s289-n", "void-npc-runescape-guide"]
 status = "gap"
 see = "npcs/runescape_guide"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-survival-expert"
 section = "spawns"
-claim = "Spawns of survival_expert: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,23]"
-sources = ["void-npc"]
+claim = "Spawns of survival_expert inside this mapsquare (world x 3072-3135, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,23 (line 4)]. The 289 map file for this square has no spawn named survival_expert; it has rows named newbie_survival_instructor (not survival_expert) at level:x,z [0:31,23] (1 rows in the file)"
+sources = ["s289-n", "void-npc-survival-expert"]
 status = "gap"
 see = "npcs/survival_expert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,185 @@
+[[checks]]
+fact = "take-leather-gloves"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24 20:38:44): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) lists the ground-item 'Take' default but does not say the backpack. Respawn time and full-inventory message are not asserted by any cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-net"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24 20:38:44): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) lists the ground-item 'Take' default but does not say the backpack. Respawn time and full-inventory message are not asserted by any cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "af1cb87611"
+result = "ok"
+detail = "289 content/289/maps/n50_49.jm2 lines 1-7: giantrat1 at 0 0 38, 0 6 39, 0 11 51, 0 11 59, 0 14 45, 0 15 36, 0 15 41 (count 7; claim lists six and +1). No Void source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-father-urhney"
+claim_hash = "ac01751920"
+result = "ok"
+detail = "289 content/289/maps/n50_49.jm2 line 8 is '0 35 17: father_urhney' (count 1, local 35,17). Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58 line 5 is father_urhney at 3208,3150 = local 8,14, the only father_urhney row in any Void npc-spawns file. Numbers checked: 1, 1, 0, 35, 17, 8, 14, line 5 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-al-kharid"
+claim_hash = "d5b1c2b2a8"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58 lines 24-25 are fishing_spot_al_kharid at 3255,3163 and 3256,3177 = local 55,27 and 56,41; these are the only two such rows in any Void npc-spawns file, so the count 2 matches. 289 content/289/maps/n50_49.jm2 has no fishing_spot_al_kharid spawn. Numbers checked: 2, 55, 27, 56, 41, lines 24, 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-small-net-bait-lumbridge"
+claim_hash = "96faecd1ca"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58 lines 6-9 are four fishing_spot_small_net_bait_lumbridge rows = local 46,19 / 45,16 / 44,14 / 40,11, the only such rows in any Void npc-spawns file, so the count 4 matches. 289 content/289/maps/n50_49.jm2 has no spawn with this name. Numbers checked: 4, 40, 11, 44, 14, 45, 16, 46, 19, lines 9, 8, 7, 6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fremennik-shipmaster-al-kharid"
+claim_hash = "3be980d79f"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58 line 24 is fremennik_shipmaster_al_kharid at 3254,3170 = local 54,34, the only such row in the square (count 1). 289 content/289/maps/n50_49.jm2 has no spawn with this name. Numbers checked: 1, 54, 34, line 24 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ilona"
+claim_hash = "dc0c1fbc4a"
+result = "ok"
+detail = "Numbers checked: Void count 1; tile 44,61 (line 16, ilona at 3244,3197 = 3244-3200, 3197-3136). n50_49.jm2 has no ilona spawn. Void file read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xenia"
+claim_hash = "7335c89644"
+result = "ok"
+detail = "Numbers checked: Void count 1; tile 44,62 (line 270, xenia at 3244,3198 = 3244-3200, 3198-3136). n50_49.jm2 has no xenia spawn. Void file read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-gloves"
+claim_hash = "a24404cbfe"
+result = "ok"
+detail = "Numbers checked: 289 count 1 (o50_49.jm2 line 1, 0 34 15: leather_gloves 1), tile 0:34,15; Void count 1; Void local 6,11 (line 22, leather_gloves at 3206,3147 = 3206-3200, 3147-3136); delay = 100 (line 22). Void file read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-small-fishing-net"
+claim_hash = "54032a637c"
+result = "ok"
+detail = "Numbers checked: Void count 1; tile 44,21 (line 21, small_fishing_net at 3244,3157 = 3244-3200, 3157-3136); delay = 10 (line 21). Void file read from working tree, not e235f58. The claim's note that the item name is absent from all.obj was not checked; it is not a fact in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-50-49-saltfish"
+claim_hash = "95fdef7ec5"
+result = "ok"
+detail = "289 content/289/maps/n50_49.jm2 has 8 rows (giantrat1 x7 at 0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41; father_urhney 0:35,17), none named 0_50_49_saltfish. Void lumbridge_swamp.npc-spawns.toml@e235f58 has no row named 0_50_49_saltfish; fishing_spot_small_net_bait_lumbridge rows at lines 6-9 = world (3246,3155) (3245,3152) (3244,3150) (3240,3147) = local 46,19 45,16 44,14 40,11, matching the claim. Square bounds 3200-3263 / 3136-3199 match mapsquare (50,49)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-51-49-saltfish"
+claim_hash = "1bcbb92fb2"
+result = "ok"
+detail = "289 n50_49.jm2 has no row named 0_51_49_saltfish. Void kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58 has no row named 0_51_49_saltfish; fishing_spot_al_kharid at lines 24-25 = world (3255,3163) (3256,3177) = local 55,27 and 56,41, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-12348"
+claim_hash = "0e599e69af"
+result = "ok"
+detail = "289 content/289/maps/n50_49.jm2 lines 1-8 name only giantrat1 (7 rows) and father_urhney (1 row); no row named giant_rat_12348. The claim cites only the 289 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8828"
+claim_hash = "cacd823dd5"
+result = "ok"
+detail = "289 n50_49.jm2: no giant_rat_8828; giantrat1 rows at 0 0 38, 0 6 39, 0 11 51, 0 11 59, 0 14 45, 0 15 36, 0 15 41 (7 rows), matching the claim. Void lumbridge_swamp.npc-spawns.toml@e235f58: no giant_rat_8828; giant_rat_dark at lines 23, 12, 13 = world (3201,3174) (3211,3187) (3215,3177) = local 1,38 11,51 15,41, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8829"
+claim_hash = "0da93945d4"
+result = "ok"
+detail = "289 n50_49.jm2: no giant_rat_8829; the same 7 giantrat1 rows as listed in the claim. Void lumbridge_swamp.npc-spawns.toml@e235f58: no giant_rat_8829; giant_rat_dark_injured at lines 14, 15 = world (3214,3181) (3215,3172) = local 14,45 and 15,36, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark"
+claim_hash = "82568fbd86"
+result = "ok"
+detail = "Void lumbridge_swamp.npc-spawns.toml@e235f58 has 3 giant_rat_dark rows (lines 12, 13, 23) = local 11,51 15,41 1,38, all within 3200-3263 / 3136-3199, matching 'Void 3'. 289 n50_49.jm2: no giant_rat_dark; 7 giantrat1 rows as in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "66294ed6f9"
+result = "ok"
+detail = "Void lumbridge_swamp.npc-spawns.toml@e235f58 has 2 giant_rat_dark_injured rows (lines 14, 15) = local 14,45 and 15,36, matching 'Void 2'. 289 n50_49.jm2: no giant_rat_dark_injured; 7 giantrat1 rows as in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-tutorial-island"
+claim_hash = "671d12db9d"
+result = "ok"
+detail = "Void lumbridge_swamp.npc-spawns.toml@e235f58 has 2 giant_rat_tutorial_island rows (lines 10, 11) = world (3207,3187) (3206,3175) = local 7,51 and 6,39, matching the claim. 289 n50_49.jm2: no giant_rat_tutorial_island; 7 giantrat1 rows as in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "b94128a983"
+result = "ok"
+detail = "289 n50_49.jm2: no row named giantrat (the rows are named giantrat1, 7 of them). Void lumbridge_swamp.npc-spawns.toml@e235f58: no row named giantrat; giant_rat_tutorial_island at lines 10, 11 = local 7,51 and 6,39, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-prisoner-outside"
+claim_hash = "b71e998131"
+result = "ok"
+detail = "289 n50_49.jm2: no row named lumbcat_prisoner_outside. Void lumbridge_swamp.npc-spawns.toml@e235f58: no row named lumbcat_prisoner_outside; ilona at line 16 = world (3244,3197) = local 44,61, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-xenia-at-entrance"
+claim_hash = "f1838d67ae"
+result = "ok"
+detail = "s289-n content/289/maps/n50_49.jm2 has 8 spawn lines (e.g. '0 35 17: father_urhney'), none named lumbcat_xenia_at_entrance or xenia, so the 289 gap holds. void data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml line 270: { id = \"xenia\", x = 3244, y = 3198 }; no row named lumbcat_xenia_at_entrance in the file. Local coords: 3244-3200 = 44, 3198-3136 = 62, matching 44,62 and line 270. Void row has no level field, so no level prefix. Checked the working-tree file, not commit e235f58 (git could not be run in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-ship-horn-man-kharid"
+claim_hash = "e10acae713"
+result = "ok"
+detail = "s289-n content/289/maps/n50_49.jm2 has 8 spawn lines, none named rand_ship_horn_man_kharid, so the 289 gap holds. void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 24: { id = \"fremennik_shipmaster_al_kharid\", x = 3254, y = 3170, direction = \"NORTH_EAST\", members = true }; no row named rand_ship_horn_man_kharid in the file. Local coords: 3254-3200 = 54, 3170-3136 = 34, matching 54,34 and line 24. Void row has no level field, so no level prefix. Checked the working-tree file, not commit e235f58 (git could not be run in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"

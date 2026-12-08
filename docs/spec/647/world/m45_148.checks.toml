@@ -1,0 +1,170 @@
+[[checks]]
+fact = "npc-zqskeleton-armed"
+claim_hash = "3f9022ed87"
+result = "ok"
+detail = "content/289/maps/n45_148.jm2 (full file read) has zqskeleton_armed at line 3 '0 22 10', line 6 '0 31 3', and line 20 '0 57 19': three spawns, matching the claimed count and level-0 tiles 22,10 / 31,3 / 57,19. Line 22 '0 57 31' is zqskeleton_unarmed, not armed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqskeleton-unarmed"
+claim_hash = "ff271b1645"
+result = "ok"
+detail = "content/289/maps/n45_148.jm2 (full file read) has zqskeleton_unarmed at line 4 '0 23 36', line 10 '0 32 16', line 13 '0 35 57', line 19 '0 56 15', and line 22 '0 57 31': five spawns, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed"
+claim_hash = "34bf936766"
+result = "ok"
+detail = "content/289/maps/n45_148.jm2 (full file read) has zqzombie_armed at lines 2 '0 21 9', 5 '0 25 37', 8 '0 31 16', 9 '0 32 3', 12 '0 35 56', 17 '0 52 8', and 18 '0 52 35': seven spawns, matching the claimed count; the claim's '+1' is 0:52,35."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed"
+claim_hash = "04333e1b8e"
+result = "ok"
+detail = "content/289/maps/n45_148.jm2 (full file read) has zqzombie_unarmed at line 7 '0 31 4', line 11 '0 34 57', line 15 '0 43 35', and line 16 '0 45 10': four spawns, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fake-coins"
+claim_hash = "cbc16dfc5c"
+result = "ok"
+detail = "content/289/maps/o45_148.jm2 (full file read) has one line: '1  0 35 31: fake_coins 1'. That is one ground spawn at level 0, tile 35,31, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "af182babe2"
+result = "ok"
+detail = "289 content/289/maps/n45_148.jm2 rows 1, 21, 23 are rat at 0 19 48, 0 57 22, 0 58 24 (3 rats). Void data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml lines 3, 4, 5 are rat at 2899,9520 / 2938,9496 / 2938,9494, which are local 19,48 / 58,24 / 58,22 (3 rats). Claim counts (289 3, Void 3) and per-source tiles and line numbers match. Caveat not asserted by the claim: 289 places a rat at 57,22 and Void at 58,22, so the two sources disagree on that rat's tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "e5b9f545bc"
+result = "ok"
+detail = "289 n45_148.jm2 row 14 is spider at 0 40 14 (1 spider). Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml line 130 is spider at 2920,9486 (under the Rashiliyia's Tomb comment), which is local 40,14 (1 spider in square). Counts, tile and line number match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves"
+claim_hash = "325cf04b8b"
+result = "ok"
+detail = "Void rashiliyias_tomb.npc-spawns.toml lines 6 and 7: undead_one_kharazi_caves at world (2912,9488) and (2937,9503), local (32,16) and (57,31), count 2. Numbers 2880/2943/9472/9535 (square bounds), 2, 32, 16, 57, 31, 6, 7 all found. 289 n45_148.jm2 has no undead_one_kharazi_caves row; zqskeleton_unarmed rows at 0 23 36, 0 32 16, 0 35 57, 0 56 15, 0 57 31 (lines 4,10,13,19,22) = 5 rows. Void revision e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-2"
+claim_hash = "603ac47375"
+result = "ok"
+detail = "Void lines 8 and 9: undead_one_kharazi_caves_2 at world (2902,9482) and (2937,9491), local (22,10) and (57,19), count 2. Numbers 2880/2943/9472/9535, 2, 22, 10, 57, 19, 8, 9 all found. 289 n45_148.jm2 has no undead_one_kharazi_caves_2 row; zqskeleton_armed rows at 0 22 10, 0 31 3, 0 57 19 (lines 3,6,20) = 3 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-3"
+claim_hash = "e6ed526cb7"
+result = "ok"
+detail = "Void lines 15, 16, 17: undead_one_kharazi_caves_3 at world (2903,9508), (2915,9529), (2936,9487), local (23,36), (35,57), (56,15), count 3. Numbers 2880/2943/9472/9535, 3, 23, 36, 35, 57, 56, 15, 15-17 all found. 289 n45_148.jm2 has no undead_one_kharazi_caves_3 row; zqskeleton_unarmed rows (lines 4,10,13,19,22) = 5 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-4"
+claim_hash = "307b3e5e37"
+result = "ok"
+detail = "Void line 18: undead_one_kharazi_caves_4 at world (2911,9475), local (31,3), count 1. Numbers 2880/2943/9472/9535, 1, 31, 3, 18 all found. 289 n45_148.jm2 has no undead_one_kharazi_caves_4 row; zqskeleton_armed rows at 0 22 10, 0 31 3, 0 57 19 (lines 3,6,20) = 3 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village"
+claim_hash = "035f3ed9b1"
+result = "ok"
+detail = "Void lines 10 and 11: undead_one_shilo_village at world (2911,9476) and (2925,9482), local (31,4) and (45,10), count 2. Numbers 2880/2943/9472/9535, 2, 31, 4, 45, 10, 10, 11 all found. 289 n45_148.jm2 has no undead_one_shilo_village row; zqzombie_unarmed rows at 0 31 4, 0 34 57, 0 43 35, 0 45 10 (lines 7,11,15,16) = 4 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-2"
+claim_hash = "4507e3fbd6"
+result = "ok"
+detail = "Void lines 12, 13, 14: undead_one_shilo_village_2 at world (2901,9481), (2915,9528), (2932,9480), local (21,9), (35,56), (52,8), count 3. Numbers 2880/2943/9472/9535, 3, 21, 9, 35, 56, 52, 8, 12-14 all found. 289 n45_148.jm2 has no undead_one_shilo_village_2 row; zqzombie_armed rows at 0 21 9, 0 25 37, 0 31 16, 0 32 3, 0 35 56, 0 52 8, 0 52 35 (lines 2,5,8,9,12,17,18) = 7 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-3"
+claim_hash = "6b9a3e8d63"
+result = "ok"
+detail = "Void line 19: undead_one_shilo_village_3 at world (2923,9507), local (43,35), count 1. Numbers 2880/2943/9472/9535, 1, 43, 35, 19 all found. 289 n45_148.jm2 has no undead_one_shilo_village_3 row; zqzombie_unarmed rows (lines 7,11,15,16) = 4 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-4"
+claim_hash = "3d32831532"
+result = "ok"
+detail = "Void line 20: undead_one_shilo_village_4 at world (2914,9529), local (34,57), count 1. Numbers 2880/2943/9472/9535, 1, 34, 57, 20 all found. 289 n45_148.jm2 has no undead_one_shilo_village_4 row; zqzombie_unarmed rows (lines 7,11,15,16) = 4 rows. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-5"
+claim_hash = "6dab315a96"
+result = "ok"
+detail = "Void lines 21 and 22: undead_one_shilo_village_5 at world (2905,9509) and (2911,9488), local (25,37) and (31,16), count 2. Numbers 2880/2943/9472/9535, 2, 25, 37, 31, 16, 21, 22 all found. 289 n45_148.jm2 has no undead_one_shilo_village_5 row; zqzombie_armed rows (7 rows, lines 2,5,8,9,12,17,18) present. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-6"
+claim_hash = "4ebaf3225b"
+result = "ok"
+detail = "Void lines 23 and 24: undead_one_shilo_village_6 at world (2912,9475) and (2932,9507), local (32,3) and (52,35), count 2. Numbers 2880/2943/9472/9535, 2, 32, 3, 52, 35, 23, 24 all found. 289 n45_148.jm2 has no undead_one_shilo_village_6 row; zqzombie_armed rows (7 rows) present. Void revision e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed2"
+claim_hash = "e52f7136c8"
+result = "ok"
+detail = "289 content/289/maps/n45_148.jm2 has no spawn named zqzombie_armed2. Its zqzombie_armed rows are at lines 2,5,8,9,12,17,18 = 0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35 (7 rows, matching the claim). Void data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml has no zqzombie rows. Its undead_one_shilo_village_5 rows are at line 21 (x=2905,y=9509 = local 25,37) and line 22 (x=2911,y=9488 = local 31,16), using base 2880,9472. Void was read from the working tree; the @e235f58 revision was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed3"
+claim_hash = "236db707e5"
+result = "ok"
+detail = "289 content/289/maps/n45_148.jm2 has no spawn named zqzombie_armed3. Its zqzombie_armed rows are the same 7 as above (lines 2,5,8,9,12,17,18). Void data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml has no zqzombie rows. Its undead_one_shilo_village_6 rows are at line 23 (x=2912,y=9475 = local 32,3) and line 24 (x=2932,y=9507 = local 52,35), using base 2880,9472. Void was read from the working tree; the @e235f58 revision was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed2"
+claim_hash = "4682c9ebc8"
+result = "ok"
+detail = "289 content/289/maps/n45_148.jm2 has no spawn named zqzombie_unarmed2. Its zqzombie_unarmed rows are at lines 7,11,15,16 = 0:31,4 0:34,57 0:43,35 0:45,10 (4 rows, matching the claim). Void data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml has no zqzombie rows. Its undead_one_shilo_village_3 row is at line 19 (x=2923,y=9507 = local 43,35), using base 2880,9472. Void was read from the working tree; the @e235f58 revision was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed3"
+claim_hash = "3e3e02b351"
+result = "ok"
+detail = "289 content/289/maps/n45_148.jm2 has no spawn named zqzombie_unarmed3. Its zqzombie_unarmed rows are the same 4 as above (lines 7,11,15,16). Void data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml has no zqzombie rows. Its undead_one_shilo_village_4 row is at line 20 (x=2914,y=9529 = local 34,57), using base 2880,9472. Void was read from the working tree; the @e235f58 revision was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"

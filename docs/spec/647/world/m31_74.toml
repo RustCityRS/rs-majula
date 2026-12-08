@@ -25,7 +25,42 @@ kind = "289"
 ref = "content/289/maps/n31_74.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-macro-mime"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-macro-theatre-guthix"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-macro-theatre-saradomin"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-macro-theatre-zamorak"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mime"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strange-watcher"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strange-watcher-2"
+kind = "void"
+ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strange-watcher-3"
 kind = "void"
 ref = "data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml@e235f58"
 
@@ -58,75 +93,83 @@ impl = "content/647/maps/l31_74.jm2:1"
 [[facts]]
 id = "npc-macro-mime"
 section = "spawns"
-claim = "Spawns of macro_mime: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:27,26]; 289 [0:27,26]"
-sources = ["s289-n"]
+claim = "Spawns of macro_mime inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,26]"
+sources = ["s289-n", "void-npc-macro-mime"]
 status = "gap"
 see = "npcs/macro_mime"
 impl = "content/647/maps/n31_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-macro-theatre-guthix"
 section = "spawns"
-claim = "Spawns of macro_theatre_guthix: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:28,18]; 289 [0:28,18]"
-sources = ["s289-n"]
+claim = "Spawns of macro_theatre_guthix inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,18]"
+sources = ["s289-n", "void-npc-macro-theatre-guthix"]
 status = "gap"
 see = "npcs/macro_theatre_guthix"
 impl = "content/647/maps/n31_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-macro-theatre-saradomin"
 section = "spawns"
-claim = "Spawns of macro_theatre_saradomin: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:31,20]; 289 [0:31,20]"
-sources = ["s289-n"]
+claim = "Spawns of macro_theatre_saradomin inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,20]"
+sources = ["s289-n", "void-npc-macro-theatre-saradomin"]
 status = "gap"
 see = "npcs/macro_theatre_saradomin"
 impl = "content/647/maps/n31_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-macro-theatre-zamorak"
 section = "spawns"
-claim = "Spawns of macro_theatre_zamorak: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:22,19]; 289 [0:22,19]"
-sources = ["s289-n"]
+claim = "Spawns of macro_theatre_zamorak inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:22,19]"
+sources = ["s289-n", "void-npc-macro-theatre-zamorak"]
 status = "gap"
 see = "npcs/macro_theatre_zamorak"
 impl = "content/647/maps/n31_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mime"
 section = "spawns"
-claim = "Spawns of mime: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,26]"
-sources = ["void-npc"]
+claim = "Spawns of mime inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,26 (line 2)]. The 289 map file for this square has no spawn named mime; it has rows named macro_mime (not mime) at level:x,z [0:27,26] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mime"]
 status = "gap"
 see = "npcs/mime"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strange-watcher"
 section = "spawns"
-claim = "Spawns of strange_watcher: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,20]"
-sources = ["void-npc"]
+claim = "Spawns of strange_watcher inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,20 (line 3)]. The 289 map file for this square has no spawn named strange_watcher; it has rows named macro_theatre_saradomin (not strange_watcher) at level:x,z [0:31,20] (1 rows in the file)"
+sources = ["s289-n", "void-npc-strange-watcher"]
 status = "gap"
 see = "npcs/strange_watcher"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strange-watcher-2"
 section = "spawns"
-claim = "Spawns of strange_watcher_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,18]"
-sources = ["void-npc"]
+claim = "Spawns of strange_watcher_2 inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,18 (line 4)]. The 289 map file for this square has no spawn named strange_watcher_2; it has rows named macro_theatre_guthix (not strange_watcher_2) at level:x,z [0:28,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-strange-watcher-2"]
 status = "gap"
 see = "npcs/strange_watcher_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strange-watcher-3"
 section = "spawns"
-claim = "Spawns of strange_watcher_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,19]"
-sources = ["void-npc"]
+claim = "Spawns of strange_watcher_3 inside this mapsquare (world x 1984-2047, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,19 (line 5)]. The 289 map file for this square has no spawn named strange_watcher_3; it has rows named macro_theatre_zamorak (not strange_watcher_3) at level:x,z [0:22,19] (1 rows in the file)"
+sources = ["s289-n", "void-npc-strange-watcher-3"]
 status = "gap"
 see = "npcs/strange_watcher_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

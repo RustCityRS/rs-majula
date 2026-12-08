@@ -1,0 +1,217 @@
+[[checks]]
+fact = "npc-brother-cedric"
+claim_hash = "b182ce6987"
+result = "ok"
+detail = "s289-n content/289/maps/n40_50.jm2 line 5: '0 54 59: brother_cedric'. Only brother_cedric line in the file, so count 1 at level 0, (54,59) matches the claim. 289 code only, not dated (not source-late)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-kojo"
+claim_hash = "bd3154152d"
+result = "ok"
+detail = "s289-n content/289/maps/n40_50.jm2 line 1: '0 9 49: brother_kojo'. Count 1 at level 0, (9,49) matches. 289 code only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-omad"
+claim_hash = "b2614327b9"
+result = "ok"
+detail = "s289-n content/289/maps/n40_50.jm2 line 2: '0 44 9: brother_omad'. Count 1 at level 0, (44,9) matches. 289 code only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-ardougne"
+claim_hash = "97df0c9462"
+result = "ok"
+detail = "289 n40_50.jm2 lines 3, 4, 6, 7: '0 46 17', '0 48 9', '0 58 9', '1 35 10' all monk_ardougne; 4 entries total, matching the claim's tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "0dfec969ea"
+result = "ok"
+detail = "289 o40_50.jm2 line 3: '0 56 55: bucket_empty 1' (full file has 3 lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-purpledye"
+claim_hash = "35420b3358"
+result = "ok"
+detail = "289 o40_50.jm2 line 1: '0 3 61: purpledye 1' (full file has 3 lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brother-cedric-monastery"
+claim_hash = "182e9181c7"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/monastery/ardougne_monastery.npc-spawns.toml line 6: brother_cedric_monastery x=2618 y=3244 gives local 58,44; the only row with that id (count 1; no level field, so no prefix). 289 content/289/maps/n40_50.jm2 has no brother_cedric_monastery (only brother_cedric at line 5, '0 54 59'). Numbers checked: count 1, tiles 58,44, line 6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chuck-monastery"
+claim_hash = "b2414f1be4"
+result = "ok"
+detail = "Void spawns toml line 14: chuck_monastery x=2615 y=3259 gives local 55,59; count 1. 289 n40_50.jm2 has no chuck_monastery (line 5 is brother_cedric). Numbers checked: count 1, tile 55,59, line 14 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-monastery"
+claim_hash = "c943a8fe36"
+result = "ok"
+detail = "Void spawns toml line 11: ferret_monastery x=2607 y=3260 gives local 47,60; count 1. 289 n40_50.jm2 has no ferret_monastery. Numbers checked: count 1, tile 47,60, line 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeremy-servil"
+claim_hash = "9e5db185a1"
+result = "ok"
+detail = "Void spawns toml line 15: jeremy_servil x=2565 y=3200 gives local 5,0; count 1. 289 n40_50.jm2 has no jeremy_servil. Numbers checked: count 1, tile 5,0, line 15 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-justin-servil-monastery"
+claim_hash = "171b2f9afd"
+result = "ok"
+detail = "Void spawns toml line 12: justin_servil_monastery x=2567 y=3200 gives local 7,0; count 1. 289 n40_50.jm2 has no justin_servil_monastery. Numbers checked: count 1, tile 7,0, line 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lady-servil-monastery"
+claim_hash = "abc948db7c"
+result = "ok"
+detail = "Void ardougne_monastery.npc-spawns.toml line 4: lady_servil_monastery x=2566 y=3201 -> local 6,1, the only such row, inside the square bounds (2560-2623, 3200-3263). 289 n40_50.jm2 has no lady_servil_monastery spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-monastery"
+claim_hash = "aaf1304488"
+result = "ok"
+detail = "Void npc-spawns line 13: tool_leprechaun_monastery x=2618 y=3223 -> local 58,23; count 1 in bounds. 289 n40_50.jm2 has no tool_leprechaun_monastery spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-torrell"
+claim_hash = "d2662b65c0"
+result = "ok"
+detail = "Void npc-spawns line 3: torrell x=2617 y=3227 -> local 57,27; count 1 in bounds. 289 n40_50.jm2 has no torrell spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "00b80e2bfe"
+result = "ok"
+detail = "Void edgeville/monastery/monastery.item-spawns.toml line 4: bucket x=2616 y=3255 -> local 56,55, delay = 100; count 1 in bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-lit-candle"
+claim_hash = "68998a62da"
+result = "ok"
+detail = "Void item-spawns line 5: lit_candle x=2598 y=3211 -> local 38,11, delay = 100. 289 o40_50.jm2 line 2: '0 38 11: lit_candle 1', one lit_candle spawn at 0:38,11; line 3 is bucket_empty at 0 56 55."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-purple-dye"
+claim_hash = "f647a1ce60"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/monastery/monastery.item-spawns.toml@e235f58, read from the working tree because git show was unavailable, so the commit itself was not checked. Line 3: { id = \"purple_dye\", x = 2563, y = 3261, delay = 100, members = true }. It is the only purple_dye row in the monastery directory and the row has no level field. Numbers: count 1 (one row); local x = 2563 - 2560 = 3; local z = 3261 - 3200 = 61; delay 100. All match the claim. Void code is later code cited to fill a gap; it is not dated and was not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brother-kojo-monastery"
+claim_hash = "69cd09a224"
+result = "ok"
+detail = "Void ardougne_monastery.npc-spawns.toml@e235f58 line 2: brother_kojo_monastery at (2569,3249), which is local (9,49) with no level field, so level 0; it is the only such row in the square (count 1). 289 n40_50.jm2 line 1: '0 9 49: brother_kojo'. Local tile is derived by subtracting 2560/3200."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-omad-monastery"
+claim_hash = "cc44444d65"
+result = "ok"
+detail = "Void @e235f58 line 5: brother_omad_monastery at (2604,3209), local (44,9), no level field (level 0); count 1. 289 n40_50.jm2 line 2: '0 44 9: brother_omad'."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-ferret-zoo"
+claim_hash = "8609c73eb0"
+result = "ok"
+detail = "Void @e235f58 line 11: ferret_monastery at (2607,3260), local (47,60); no row named eaglepeak_ferret_zoo in the Void file. 289 n40_50.jm2 (lines 1-7) has no name eaglepeak_ferret_zoo."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-gardener-bush-4"
+claim_hash = "0194eb6f67"
+result = "ok"
+detail = "Void @e235f58 line 3: torrell at (2617,3227), local (57,27). No row named farming_gardener_bush_4 in Void. 289 n40_50.jm2 has no name farming_gardener_bush_4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-monk"
+claim_hash = "66874925c4"
+result = "ok"
+detail = "Void @e235f58 line 13: tool_leprechaun_monastery at (2618,3223), local (58,23). No row named farming_tools_leprechaun_monk in Void. 289 n40_50.jm2 has no name farming_tools_leprechaun_monk."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lady-servil"
+claim_hash = "a472d0c8d6"
+result = "ok"
+detail = "Void @e235f58 line 4: lady_servil_monastery at (2566,3201), local (6,1), members = true. No row named lady_servil in Void. 289 n40_50.jm2 has no name lady_servil."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-monastery"
+claim_hash = "8ae0a0167e"
+result = "ok"
+detail = "Void @e235f58 lines 7-10: monk_monastery at (2606,3217)=local (46,17); (2608,3209)=(48,9); (2618,3209)=(58,9); (2595,3210) level=1 = level 1 (35,10). Count 4, all inside the square. 289 n40_50.jm2 lines 3,4,6,7: '0 46 17', '0 48 9', '0 58 9', '1 35 10' (monk_ardougne). No name monk_monastery in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-7533"
+claim_hash = "97ec5fcc28"
+result = "ok"
+detail = "Void @e235f58 line 15: jeremy_servil at (2565,3200), local (5,0). No row named npc_7533 in Void. 289 n40_50.jm2 has no name npc_7533."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-7541"
+claim_hash = "a35ba3f312"
+result = "ok"
+detail = "Void @e235f58 line 12: justin_servil_monastery at (2567,3200), local (7,0). No row named npc_7541 in Void. 289 n40_50.jm2 has no name npc_7541."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-polar-bear-multi"
+claim_hash = "f8810f9c9a"
+result = "ok"
+detail = "Void @e235f58 line 14: chuck_monastery at (2615,3259), local (55,59). No row named peng_rak_polar_bear_multi in Void. 289 n40_50.jm2 has no name peng_rak_polar_bear_multi."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-commander-colby-wilderness"
+claim_hash = "c89ba08f10"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 line 187: { id = \"commander_colby_wilderness\", x = 3023, y = 3545, members = true }. Local = (3023-3008, 3545-3520) = (15,25), no level field. This is the only commander_colby_wilderness spawn in the Void data tree. 289 content/289/maps/n47_55.jm2: grep finds no commander_colby_wilderness line. Numbers checked: Void 1, 15, 25, line 187, origin 3008/3520. Void and 289 are later code, so this confirms only what the code says; no May 2011 source was cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "f3142ef065"
+result = "ok"
+detail = "289 content/289/maps/n47_55.jm2 lines 1-10: 'level x y: scorpion' at 0 17 48, 0 20 57, 0 24 50, 0 32 61, 0 33 52, 0 39 47, 0 47 54, 0 48 46, 0 54 35, 0 54 50 (10 total). Void scorpion.npc-spawns.toml lines 86-95 give the same 10 tiles in local coords (3025,3568)->(17,48) through (3062,3570)->(54,50). Void wilderness.npc-spawns.toml lines 178-179 add two more: (3044,3571)->(36,51) and (3044,3581)->(36,61). Void total 12. Numbers checked: 289 10, Void 12, origin 3008/3520, the listed tiles, the '+4' (6 shown + 4 = 10), the '+6' in the note (6 shown + 6 = 12), and the two 647-only tiles 36,51 and 36,61. Void and 289 are later code, so this confirms only what the code says; no May 2011 source was cited."
+checked = "2026-12-07"
+by = "haiku-5.5"

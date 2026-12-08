@@ -1,0 +1,66 @@
+[[checks]]
+fact = "npc-death-troll-melee4"
+claim_hash = "544728fce5"
+result = "ok"
+detail = "289 content/289/maps/n45_156.jm2 line 2 is '0 41 48: death_troll_melee4', exactly one spawn of this NPC. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee6"
+claim_hash = "731e8b4da9"
+result = "ok"
+detail = "289 content/289/maps/n45_156.jm2 line 4 is '0 45 50: death_troll_melee6', exactly one spawn of this NPC. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee7"
+claim_hash = "ab3296039f"
+result = "ok"
+detail = "289 content/289/maps/n45_156.jm2 line 3 is '0 44 47: death_troll_melee7', exactly one spawn of this NPC. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-melee1"
+claim_hash = "4381cb2f2c"
+result = "ok"
+detail = "289 content/289/maps/n45_156.jm2 line 1 is '0 41 43: troll_melee1', exactly one spawn of this NPC. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-6"
+claim_hash = "d12652831f"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml line 22: mountain_troll_troll_stronghold_tunnels_6 at x=2924, y=10033, no level. It is the only _6 row inside the square (others at x 2788, 2836, 2839, 2851), so count 1. Local 44,49 = (2924-2880, 10033-9984). 289 n45_156.jm2 has no mountain_troll_troll_stronghold_tunnels_6 name, and its lines are the same death_troll_melee7, death_troll_melee6, troll_melee1 and death_troll_melee4 entries cited in the claim. Read the Void working tree, not the e235f58 blob (git was unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-4"
+claim_hash = "a9e60d377a"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml line 13: { id = \"mountain_troll_troll_stronghold_tunnels_4\", x = 2921, y = 10032 } (no level field). Local = (2921-2880, 10032-9984) = (41, 48), inside the square. Only _4 row in the square (the other _4 rows at lines 9-12 are outside x 2880-2943 or z 9984-10047). Count 1 matches. The 289 lines shown agree: 289 n45_156.jm2 line 2 is 0 41 48 death_troll_melee4, and it is the only 289 row at 41,48. Void cited at e235f58; I read the working-tree copy with the Read tool, not the e235f58 blob (Bash was unavailable to diff them)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-7"
+claim_hash = "87ba9af143"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml line 25: { id = \"mountain_troll_troll_stronghold_tunnels_7\", x = 2924, y = 10031 } (no level field). Local = (2924-2880, 10031-9984) = (44, 47). The other _7 rows (lines 23-24, x 2830 and 2836) are outside the square. Count 1 matches. The 289 lines shown agree: 289 n45_156.jm2 line 3 is 0 44 47 death_troll_melee7. Void cited at e235f58; I read the working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-8"
+claim_hash = "2d9f8f2085"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml line 38: { id = \"mountain_troll_troll_stronghold_tunnels_8\", x = 2921, y = 10027 } (no level field). Local = (2921-2880, 10027-9984) = (41, 43). The other _8 rows (lines 36-37, x 2827 and 2836) are outside the square. Count 1 matches. The 289 lines shown agree: 289 n45_156.jm2 line 1 is 0 41 43 troll_melee1. Void cited at e235f58; I read the working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"

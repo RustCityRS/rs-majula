@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-longramble-poison-waste"
+kind = "void"
+ref = "data/area/tirannwn/poison_waste/poison_waste.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pog-gnome-longramble"
 kind = "void"
 ref = "data/area/tirannwn/poison_waste/poison_waste.npc-spawns.toml@e235f58"
 
@@ -101,18 +106,20 @@ impl = "content/647/maps/l36_48.jm2:1"
 [[facts]]
 id = "npc-longramble-poison-waste"
 section = "spawns"
-claim = "Spawns of longramble_poison_waste: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,24]"
-sources = ["void-npc"]
+claim = "Spawns of longramble_poison_waste inside this mapsquare (world x 2304-2367, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,24 (line 2)]"
+sources = ["void-npc-longramble-poison-waste"]
 status = "gap"
 see = "npcs/longramble_poison_waste"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pog-gnome-longramble"
 section = "spawns"
-claim = "Spawns of pog_gnome_longramble: 647 file 1. Tiles (level:x,z): 647 [0:36,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named pog_gnome_longramble; it has rows named longramble_poison_waste (not pog_gnome_longramble) at Void local x,z (level: prefix only where the Void row has a level field) [36,24 (line 2)]"
+sources = ["void-npc-pog-gnome-longramble"]
+status = "gap"
 see = "npcs/pog_gnome_longramble"
 impl = "content/647/maps/n36_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

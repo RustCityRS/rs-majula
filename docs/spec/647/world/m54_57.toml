@@ -20,7 +20,77 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chicken-daemonheim-2"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cormorant-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fremennik-shipmaster-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-wilderness"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-listless-dead"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-listless-dead-2"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fremenik-camp-chicken-brown"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-ship-horn-man-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-cormorant"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-ghost-01"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-ghost-02"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-rook"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-seagull"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rook-temple-trekking"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sonje"
 kind = "void"
 ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
 
@@ -53,142 +123,157 @@ impl = "content/647/maps/l54_57.jm2:1"
 [[facts]]
 id = "npc-chicken-daemonheim-2"
 section = "spawns"
-claim = "Spawns of chicken_daemonheim_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,30]"
-sources = ["void-npc"]
+claim = "Spawns of chicken_daemonheim_2 inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,30 (line 4)]"
+sources = ["void-npc-chicken-daemonheim-2"]
 status = "gap"
 see = "npcs/chicken_daemonheim_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cormorant-daemonheim"
 section = "spawns"
-claim = "Spawns of cormorant_daemonheim: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:36,0 0:54,57]"
-sources = ["void-npc"]
+claim = "Spawns of cormorant_daemonheim inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,0 (line 35) 54,57 (line 36)]"
+sources = ["void-npc-cormorant-daemonheim"]
 status = "gap"
 see = "npcs/cormorant_daemonheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fremennik-shipmaster-daemonheim"
 section = "spawns"
-claim = "Spawns of fremennik_shipmaster_daemonheim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,46]"
-sources = ["void-npc"]
+claim = "Spawns of fremennik_shipmaster_daemonheim inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,46 (line 5)]"
+sources = ["void-npc-fremennik-shipmaster-daemonheim"]
 status = "gap"
 see = "npcs/fremennik_shipmaster_daemonheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-wilderness"
 section = "spawns"
-claim = "Spawns of gull_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,31]"
-sources = ["void-npc"]
+claim = "Spawns of gull_wilderness inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,31 (line 29)]"
+sources = ["void-npc-gull-wilderness"]
 status = "gap"
 see = "npcs/gull_wilderness"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-listless-dead"
 section = "spawns"
-claim = "Spawns of listless_dead: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:0,35 0:7,23 0:54,17]"
-sources = ["void-npc"]
+claim = "Spawns of listless_dead inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,35 (line 13) 7,23 (line 12) 54,17 (line 14)]"
+sources = ["void-npc-listless-dead"]
 status = "gap"
 see = "npcs/listless_dead"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-listless-dead-2"
 section = "spawns"
-claim = "Spawns of listless_dead_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,7 0:16,33]"
-sources = ["void-npc"]
+claim = "Spawns of listless_dead_2 inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,7 (line 19) 16,33 (line 18)]"
+sources = ["void-npc-listless-dead-2"]
 status = "gap"
 see = "npcs/listless_dead_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-fremenik-camp-chicken-brown"
 section = "spawns"
-claim = "Spawns of rand_fremenik_camp_chicken_brown: 647 file 1. Tiles (level:x,z): 647 [0:18,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_fremenik_camp_chicken_brown; it has rows named chicken_daemonheim_2 (not rand_fremenik_camp_chicken_brown) at Void local x,z (level: prefix only where the Void row has a level field) [18,30 (line 4)]"
+sources = ["void-npc-rand-fremenik-camp-chicken-brown"]
+status = "gap"
 see = "npcs/rand_fremenik_camp_chicken_brown"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-ship-horn-man-daemonheim"
 section = "spawns"
-claim = "Spawns of rand_ship_horn_man_daemonheim: 647 file 1. Tiles (level:x,z): 647 [0:57,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_ship_horn_man_daemonheim; it has rows named fremennik_shipmaster_daemonheim (not rand_ship_horn_man_daemonheim) at Void local x,z (level: prefix only where the Void row has a level field) [57,46 (line 5)]"
+sources = ["void-npc-rand-ship-horn-man-daemonheim"]
+status = "gap"
 see = "npcs/rand_ship_horn_man_daemonheim"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-surface-cormorant"
 section = "spawns"
-claim = "Spawns of rand_surface_cormorant: 647 file 2. Tiles (level:x,z): 647 [0:36,0 0:54,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_surface_cormorant; it has rows named cormorant_daemonheim (not rand_surface_cormorant) at Void local x,z (level: prefix only where the Void row has a level field) [36,0 (line 35) 54,57 (line 36)]"
+sources = ["void-npc-rand-surface-cormorant"]
+status = "gap"
 see = "npcs/rand_surface_cormorant"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:36,0 0:54,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-surface-ghost-01"
 section = "spawns"
-claim = "Spawns of rand_surface_ghost_01: 647 file 3. Tiles (level:x,z): 647 [0:0,35 0:7,23 0:54,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_surface_ghost_01; it has rows named listless_dead (not rand_surface_ghost_01) at Void local x,z (level: prefix only where the Void row has a level field) [0,35 (line 13) 7,23 (line 12) 54,17 (line 14)]"
+sources = ["void-npc-rand-surface-ghost-01"]
+status = "gap"
 see = "npcs/rand_surface_ghost_01"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:0,35 0:7,23 0:54,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-surface-ghost-02"
 section = "spawns"
-claim = "Spawns of rand_surface_ghost_02: 647 file 2. Tiles (level:x,z): 647 [0:3,7 0:16,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_surface_ghost_02; it has rows named listless_dead_2 (not rand_surface_ghost_02) at Void local x,z (level: prefix only where the Void row has a level field) [3,7 (line 19) 16,33 (line 18)]"
+sources = ["void-npc-rand-surface-ghost-02"]
+status = "gap"
 see = "npcs/rand_surface_ghost_02"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:3,7 0:16,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-surface-rook"
 section = "spawns"
-claim = "Spawns of rand_surface_rook: 647 file 2. Tiles (level:x,z): 647 [0:18,43 0:41,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_surface_rook; it has rows named rook_temple_trekking (not rand_surface_rook) at Void local x,z (level: prefix only where the Void row has a level field) [18,43 (line 42) 41,49 (line 43)]"
+sources = ["void-npc-rand-surface-rook"]
+status = "gap"
 see = "npcs/rand_surface_rook"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:18,43 0:41,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-surface-seagull"
 section = "spawns"
-claim = "Spawns of rand_surface_seagull: 647 file 1. Tiles (level:x,z): 647 [0:50,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_surface_seagull; it has rows named gull_wilderness (not rand_surface_seagull) at Void local x,z (level: prefix only where the Void row has a level field) [50,31 (line 29)]"
+sources = ["void-npc-rand-surface-seagull"]
+status = "gap"
 see = "npcs/rand_surface_seagull"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rook-temple-trekking"
 section = "spawns"
-claim = "Spawns of rook_temple_trekking: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:18,43 0:41,49]"
-sources = ["void-npc"]
+claim = "Spawns of rook_temple_trekking inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,43 (line 42) 41,49 (line 43)]"
+sources = ["void-npc-rook-temple-trekking"]
 status = "gap"
 see = "npcs/rook_temple_trekking"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sonje"
 section = "spawns"
-claim = "Spawns of sonje: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:45,48]; Void [0:45,48]"
-sources = ["void-npc"]
+claim = "Spawns of sonje inside this mapsquare (world x 3456-3519, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,48 (line 10)]"
+sources = ["void-npc-sonje"]
 status = "gap"
 see = "npcs/sonje"
 impl = "content/647/maps/n54_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

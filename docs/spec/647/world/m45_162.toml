@@ -40,9 +40,24 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-icefiend-ghorrock"
 kind = "void"
-ref = "data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/entity/npc/monster/fiend/icefiend/icefiend.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah4-icefiend"
+kind = "void"
+ref = "data/entity/npc/monster/fiend/icefiend/icefiend.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend-9054"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend-ghorrock-fortress-dungeon"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-containers"
@@ -100,37 +115,41 @@ impl = "content/647/maps/l45_162.jm2:1"
 [[facts]]
 id = "npc-icefiend-ghorrock"
 section = "spawns"
-claim = "Spawns of icefiend_ghorrock: 647 file 0, Void 24. Tiles (level:x,z): 647 none; Void [1:13,17 1:15,13 1:15,40 1:16,23 1:16,32 1:16,46 +18]"
-sources = ["void-npc"]
+claim = "Spawns of icefiend_ghorrock inside this mapsquare (world x 2880-2943, z 10368-10431; Void rows outside these bounds belong to other squares): Void 24. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:13,17 (line 30) 1:15,13 (line 32) 1:15,40 (line 22) 1:16,23 (line 28) 1:16,32 (line 27) 1:16,46 (line 16) 1:17,49 (line 15) 1:19,17 (line 31) 1:24,46 (line 17) 1:27,48 (line 18) 1:28,33 (line 25) 1:29,17 (line 33) 1:30,13 (line 35) 1:31,37 (line 24) 1:32,48 (line 19) 1:35,15 (line 34) 1:35,31 (line 26) 1:43,15 (line 36) 1:45,17 (line 37) 1:45,48 (line 20) +4 more]"
+sources = ["void-npc-icefiend-ghorrock"]
 status = "gap"
 see = "npcs/icefiend_ghorrock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mah4-icefiend"
 section = "spawns"
-claim = "Spawns of mah4_icefiend: 647 file 24. Tiles (level:x,z): 647 [1:13,17 1:15,13 1:15,40 1:16,23 1:16,32 1:16,46 +18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 10368-10431; Void rows outside these bounds belong to other squares) have no row named mah4_icefiend; it has rows named icefiend_ghorrock (not mah4_icefiend) at Void local x,z (level: prefix only where the Void row has a level field) [1:13,17 (line 30) 1:15,13 (line 32) 1:15,40 (line 22) 1:16,23 (line 28) 1:16,32 (line 27) 1:16,46 (line 16) 1:17,49 (line 15) 1:19,17 (line 31) 1:24,46 (line 17) 1:27,48 (line 18) 1:28,33 (line 25) 1:29,17 (line 33) 1:30,13 (line 35) 1:31,37 (line 24) 1:32,48 (line 19) 1:35,15 (line 34) 1:35,31 (line 26) 1:43,15 (line 36) 1:45,17 (line 37) 1:45,48 (line 20) +4 more]"
+sources = ["void-npc-mah4-icefiend"]
+status = "gap"
 see = "npcs/mah4_icefiend"
 impl = "content/647/maps/n45_162.jm2:1"
+note = "ours (647 spawn file, impl): 24 at [1:13,17 1:15,13 1:15,40 1:16,23 1:16,32 1:16,46 +18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-waterfiend-9054"
 section = "spawns"
-claim = "Spawns of waterfiend_9054: 647 file 22. Tiles (level:x,z): 647 [0:14,16 0:14,21 0:16,33 0:18,14 0:20,23 0:20,46 +16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 10368-10431; Void rows outside these bounds belong to other squares) have no row named waterfiend_9054; it has rows named waterfiend_ghorrock_fortress_dungeon (not waterfiend_9054) at Void local x,z (level: prefix only where the Void row has a level field) [14,16 (line 3) 14,21 (line 4) 16,33 (line 5) 18,14 (line 6) 20,23 (line 7) 20,46 (line 8) 21,37 (line 9) 22,44 (line 10) 23,35 (line 11) 23,48 (line 12) 27,16 (line 13) 28,23 (line 14) 32,16 (line 15) 37,47 (line 16) 42,23 (line 17) 43,16 (line 18) 45,18 (line 19) 46,50 (line 20) 47,38 (line 21) 48,17 (line 22) +2 more]"
+sources = ["void-npc-waterfiend-9054"]
+status = "gap"
 see = "npcs/waterfiend_9054"
 impl = "content/647/maps/n45_162.jm2:1"
+note = "ours (647 spawn file, impl): 22 at [0:14,16 0:14,21 0:16,33 0:18,14 0:20,23 0:20,46 +16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-waterfiend-ghorrock-fortress-dungeon"
 section = "spawns"
-claim = "Spawns of waterfiend_ghorrock_fortress_dungeon: 647 file 0, Void 22. Tiles (level:x,z): 647 none; Void [0:14,16 0:14,21 0:16,33 0:18,14 0:20,23 0:20,46 +16]"
-sources = ["void-npc"]
+claim = "Spawns of waterfiend_ghorrock_fortress_dungeon inside this mapsquare (world x 2880-2943, z 10368-10431; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,16 (line 3) 14,21 (line 4) 16,33 (line 5) 18,14 (line 6) 20,23 (line 7) 20,46 (line 8) 21,37 (line 9) 22,44 (line 10) 23,35 (line 11) 23,48 (line 12) 27,16 (line 13) 28,23 (line 14) 32,16 (line 15) 37,47 (line 16) 42,23 (line 17) 43,16 (line 18) 45,18 (line 19) 46,50 (line 20) 47,38 (line 21) 48,17 (line 22) +2 more]"
+sources = ["void-npc-waterfiend-ghorrock-fortress-dungeon"]
 status = "gap"
 see = "npcs/waterfiend_ghorrock_fortress_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

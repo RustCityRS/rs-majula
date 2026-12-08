@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:crystal_inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fish-ramarnos-forge"
+kind = "void"
+ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fish-ramarnos-forge-2"
+kind = "void"
+ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ramarno-ramarnos-forge"
+kind = "void"
+ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zemo-fish-jumping-1"
+kind = "void"
+ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zemo-fish-jumping-2"
+kind = "void"
+ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zemo-ramarno"
 kind = "void"
 ref = "data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml@e235f58"
 
@@ -53,56 +78,62 @@ impl = "content/647/maps/l47_154.jm2:1"
 [[facts]]
 id = "npc-fish-ramarnos-forge"
 section = "spawns"
-claim = "Spawns of fish_ramarnos_forge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,36]"
-sources = ["void-npc"]
+claim = "Spawns of fish_ramarnos_forge inside this mapsquare (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,36 (line 3)]"
+sources = ["void-npc-fish-ramarnos-forge"]
 status = "gap"
 see = "npcs/fish_ramarnos_forge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fish-ramarnos-forge-2"
 section = "spawns"
-claim = "Spawns of fish_ramarnos_forge_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,40]"
-sources = ["void-npc"]
+claim = "Spawns of fish_ramarnos_forge_2 inside this mapsquare (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,40 (line 4)]"
+sources = ["void-npc-fish-ramarnos-forge-2"]
 status = "gap"
 see = "npcs/fish_ramarnos_forge_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ramarno-ramarnos-forge"
 section = "spawns"
-claim = "Spawns of ramarno_ramarnos_forge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,25]"
-sources = ["void-npc"]
+claim = "Spawns of ramarno_ramarnos_forge inside this mapsquare (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,25 (line 2)]"
+sources = ["void-npc-ramarno-ramarnos-forge"]
 status = "gap"
 see = "npcs/ramarno_ramarnos_forge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zemo-fish-jumping-1"
 section = "spawns"
-claim = "Spawns of zemo_fish_jumping_1: 647 file 1. Tiles (level:x,z): 647 [0:22,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named zemo_fish_jumping_1; it has rows named fish_ramarnos_forge (not zemo_fish_jumping_1) at Void local x,z (level: prefix only where the Void row has a level field) [22,36 (line 3)]"
+sources = ["void-npc-zemo-fish-jumping-1"]
+status = "gap"
 see = "npcs/zemo_fish_jumping_1"
 impl = "content/647/maps/n47_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zemo-fish-jumping-2"
 section = "spawns"
-claim = "Spawns of zemo_fish_jumping_2: 647 file 1. Tiles (level:x,z): 647 [0:22,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named zemo_fish_jumping_2; it has rows named fish_ramarnos_forge_2 (not zemo_fish_jumping_2) at Void local x,z (level: prefix only where the Void row has a level field) [22,40 (line 4)]"
+sources = ["void-npc-zemo-fish-jumping-2"]
+status = "gap"
 see = "npcs/zemo_fish_jumping_2"
 impl = "content/647/maps/n47_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zemo-ramarno"
 section = "spawns"
-claim = "Spawns of zemo_ramarno: 647 file 1. Tiles (level:x,z): 647 [0:37,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named zemo_ramarno; it has rows named ramarno_ramarnos_forge (not zemo_ramarno) at Void local x,z (level: prefix only where the Void row has a level field) [37,25 (line 2)]"
+sources = ["void-npc-zemo-ramarno"]
+status = "gap"
 see = "npcs/zemo_ramarno"
 impl = "content/647/maps/n47_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

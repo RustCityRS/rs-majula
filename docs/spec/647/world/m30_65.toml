@@ -60,7 +60,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-pog-mutated-tortoise-invulnerable"
+kind = "void"
+ref = "data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warped-tortoise"
 kind = "void"
 ref = "data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml@e235f58"
 
@@ -111,18 +116,20 @@ impl = "content/647/maps/l30_65.jm2:1"
 [[facts]]
 id = "npc-pog-mutated-tortoise-invulnerable"
 section = "spawns"
-claim = "Spawns of pog_mutated_tortoise_invulnerable: 647 file 2. Tiles (level:x,z): 647 [1:16,7 1:16,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4160-4223; Void rows outside these bounds belong to other squares) have no row named pog_mutated_tortoise_invulnerable; it has rows named warped_tortoise (not pog_mutated_tortoise_invulnerable) at Void local x,z (level: prefix only where the Void row has a level field) [1:16,7 (line 42) 1:16,14 (line 43)]"
+sources = ["void-npc-pog-mutated-tortoise-invulnerable"]
+status = "gap"
 see = "npcs/pog_mutated_tortoise_invulnerable"
 impl = "content/647/maps/n30_65.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [1:16,7 1:16,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-warped-tortoise"
 section = "spawns"
-claim = "Spawns of warped_tortoise: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [1:16,7 1:16,14]"
-sources = ["void-npc"]
+claim = "Spawns of warped_tortoise inside this mapsquare (world x 1920-1983, z 4160-4223; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:16,7 (line 42) 1:16,14 (line 43)]"
+sources = ["void-npc-warped-tortoise"]
 status = "gap"
 see = "npcs/warped_tortoise"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

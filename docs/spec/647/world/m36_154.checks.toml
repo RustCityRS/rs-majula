@@ -1,0 +1,66 @@
+[[checks]]
+fact = "npc-blessed-spider"
+claim_hash = "7759a1bc47"
+result = "ok"
+detail = "289 content/289/maps/n36_154.jm2 (worktree copy, no revid): 31 rows name blessed_spider, lines 54-111, local x,z 43,60 44,58 45,38 45,43 45,62 46,40 then 25 more. Count of 31 and the six listed tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalrag"
+claim_hash = "794180a066"
+result = "ok"
+detail = "289 content/289/maps/n36_154.jm2 line 87: '0 52 55: kalrag'. It is the only kalrag row in the file. Count 1 at 52,55 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-souless"
+claim_hash = "1a74aae0a6"
+result = "ok"
+detail = "289 content/289/maps/n36_154.jm2 lines 1-68: 30 rows name souless. Local tiles are 7,1 10,6 11,1 13,11 16,0 16,3 and 24 more. Count 30 and the first six tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-upass-little-spider"
+claim_hash = "d0b4e5fc87"
+result = "ok"
+detail = "289 content/289/maps/n36_154.jm2: 50 rows name upass_little_spider (for example lines 15, 17, 19, 21, 22, 23, ..., 112). Local tiles 25,42 26,58 28,38 30,22 30,31 30,44 match the first six. Count 50 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-blessed-spider-underground-pass"
+claim_hash = "98d5e589e8"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml (read from the working tree; commit e235f58 not checked, no shell). Rows with id blessed_spider_underground_pass at lines 195-225 are 31 entries, all inside x 2304-2367, z 9856-9919. Local tiles match the claim: 43,60 (L195), 44,58 (L196), 45,38 (L197), 45,43 (L198), 45,62 (L199), 46,40 (L200), 46,55 (L201), 47,39 (L202), 47,40 (L203), 47,54 (L204), 48,41 (L205), 48,43 (L206), 48,58 (L207), 49,40 (L208), 49,60 (L209), 50,46 (L210), 50,47 (L211), 51,46 (L212), 51,54 (L213), 51,55 (L214), then 11 more (L215-225: 52,53 53,46 53,60 54,60 55,56 56,55 56,56 56,58 57,50 59,52 60,56). Count 31 = claim's 31. The +11 is correct. 289 n36_154.jm2 has 31 blessed_spider rows (L54-111) at the same local tiles, matching the claim's 289 list. Numbers checked: 31, 2304, 2367, 9856, 9919, lines 195/196/197/198/199/200/201/202/203/204/205/206/207/208/209/210/211/212/213/214, +11, 289 31 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalrag-underground-pass"
+claim_hash = "ea187c8b6b"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml (working tree; commit e235f58 not checked, no shell). Only kalrag_underground_pass row in the square is line 253: x=2356, y=9911, members = true, which is local 52,55. Count 1 = claim's 1. 289 n36_154.jm2 has exactly one kalrag row, line 87 '0 52 55: kalrag'. Numbers checked: 1, 52,55, line 253, 1 row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulless-ibans-lair"
+claim_hash = "d3dadaa775"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml (working tree; commit e235f58 not checked, no shell). soulless_ibans_lair rows are lines 76-128. Lines 76-98 have z 9840-9853, outside the square (z < 9856). Lines 99-128 are in the square: 30 entries. Local tiles match the claim: 7,1 (L99), 10,6 (L100), 11,1 (L101), 13,11 (L102), 16,0 (L103), 16,3 (L104), 19,7 (L105), 20,0 (L106), 20,18 (L107), 21,3 (L108), 21,8 (L109), 21,11 (L110), 24,15 (L111), 25,0 (L112), 26,3 (L113), 27,1 (L114), 29,2 (L115), 31,12 (L116), 33,0 (L117), 33,16 (L118), then 10 more (L119-128). Count 30 = claim's 30. 289 n36_154.jm2 has 30 souless rows at the same local tiles (L5-L61 range), matching the claim's 289 list. Numbers checked: 30, lines 99-118, +10, 289 30 rows, 2304-2367, 9856-9919."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-underground-pass"
+claim_hash = "ff1068d2fe"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml (working tree; commit e235f58 not checked, no shell). spider_underground_pass rows are lines 166-215, 50 entries, all inside x 2304-2367, z 9856-9919. Local tiles match the claim: 25,42 (L166), 26,58 (L167), 28,38 (L168), 30,22 (L169), 30,31 (L170), 30,44 (L171), 32,37 (L172), 33,32 (L173), 33,42 (L174), 34,50 (L175), 35,19 (L176), 35,25 (L177), 35,37 (L178), 35,58 (L179), 37,41 (L180), 40,23 (L181), 40,49 (L182), 41,32 (L183), 42,17 (L184), 42,25 (L185), then 30 more. Count 50 = claim's 50. 289 n36_154.jm2 has 50 upass_little_spider rows at the same local tiles, matching the claim's 289 list. Numbers checked: 50, lines 166-185, +30, 289 50 rows, 2304-2367, 9856-9919."
+checked = "2026-12-08"
+by = "haiku-5.5"

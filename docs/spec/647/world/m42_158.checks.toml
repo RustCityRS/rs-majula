@@ -1,0 +1,208 @@
+[[checks]]
+fact = "npc-brine-rat"
+claim_hash = "7e53d1101a"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 22-28: seven brine_rat rows. Local tiles (world x minus 2688, z minus 10112): 14,23 (line 22) 16,19 (line 23) 17,21 (line 24) 19,25 (line 25) 20,19 (line 26) 22,22 (line 27) 24,20 (line 28), matching the claim in order. Numbers: count 7 = 7; line numbers 22-28 match. The bounds 2688/2751/10112/10175 are not in the Void file; they are the mapsquare bounds (42*64, 158*64, +63), and all seven tiles fall inside them. The bat and crab spawn files have no brine_rat rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat-brine-cavern"
+claim_hash = "221cea9a1a"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 68-72 (block '10910 Brine Rat Cavern'): five giant_bat_brine_cavern rows. Local tiles: 32,22 (line 68) 35,10 (line 69) 42,19 (line 70) 44,10 (line 71) 46,16 (line 72), matching the claim. Numbers: count 5 = 5; line numbers 68-72 match. The bounds are not in the file; they are the mapsquare bounds, and all five tiles fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf-cave-boulder"
+claim_hash = "a0d377726b"
+result = "ok"
+detail = "brine_rat_cavern.npc-spawns.toml line 29: { id = 'olaf_cave_boulder', x = 2691, y = 10124 }. Local (2691-2688, 10124-10112) = 3,12, matching [3,12 (line 29)]. It is the only olaf_cave_boulder spawn in the Void tree, so Void 1 is correct. Numbers: 1, 3, 12, 29 all found; 2691 and 10124 are the source values; the bounds 2688/2751/10112/10175 are the mapsquare frame, not in the source. Checked the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-crab"
+claim_hash = "46cd15d2fa"
+result = "ok"
+detail = "crab.npc-spawns.toml line 3: rock_crab x=2706 y=10159 gives local 18,47; line 4: rock_crab x=2748 y=10166 gives local 60,54. Only these two rock_crab spawns exist in the file, so Void 2 is correct. Numbers: 2 (count), 18, 47, 60, 54, lines 3 and 4 all found; 2706, 10159, 2748, 10166 in source. Checked the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-crab-1"
+claim_hash = "01f395084a"
+result = "ok"
+detail = "crab.npc-spawns.toml line 5: rock_crab_1 x=2710 y=10168 gives local 22,56; line 6: rock_crab_1 x=2739 y=10153 gives local 51,41. Void 2 is correct. Numbers: 2, 22, 56, 51, 41, lines 5 and 6 all found in source. Checked the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik"
+claim_hash = "8eee31ebbf"
+result = "ok"
+detail = "brine_rat_cavern.npc-spawns.toml line 2: skeleton_fremennik x=2708 y=10146 gives local 20,34; line 3: x=2727 y=10143 gives 39,31; line 4: x=2737 y=10138 gives 49,26. Exactly three skeleton_fremennik spawns, so Void 3 is correct. Numbers: 3, 20, 34, 39, 31, 49, 26, lines 2-4 all found. Checked the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-2"
+claim_hash = "45fc35d033"
+result = "ok"
+detail = "brine_rat_cavern.npc-spawns.toml line 5: skeleton_fremennik_2 x=2712 y=10142 gives local 24,30; line 6: x=2732 y=10141 gives 44,29. Void 2 is correct. Numbers: 2, 24, 30, 44, 29, lines 5 and 6 all found. Checked the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-3"
+claim_hash = "f85bdd5743"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 7, 8, 9: skeleton_fremennik_3 at (2715,10145), (2723,10142), (2729,10139) = local (27,33), (35,30), (41,27); count 3 matches claim; all inside the mapsquare bounds. Numbers checked: 3, 27, 33, 35, 30, 41, 27. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-4"
+claim_hash = "24e96ac3af"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 10, 11: skeleton_fremennik_4 at (2700,10165), (2705,10155) = local (12,53), (17,43); count 2 matches claim; all inside the mapsquare bounds. Numbers checked: 2, 12, 53, 17, 43. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-5"
+claim_hash = "f0b4e111c8"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 12, 13: skeleton_fremennik_5 at (2707,10163), (2710,10158) = local (19,51), (22,46); count 2 matches claim; all inside the mapsquare bounds. Numbers checked: 2, 19, 51, 22, 46. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-6"
+claim_hash = "e034a5e821"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 14, 15: skeleton_fremennik_6 at (2702,10160), (2715,10163) = local (14,48), (27,51); count 2 matches claim; all inside the mapsquare bounds. Numbers checked: 2, 14, 48, 27, 51. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-7"
+claim_hash = "4328c52526"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 16, 17, 18: skeleton_fremennik_7 at (2717,10160), (2742,10154), (2746,10165) = local (29,48), (54,42), (58,53); count 3 matches claim; all inside the mapsquare bounds. Numbers checked: 3, 29, 48, 54, 42, 58, 53. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-fremennik-8"
+claim_hash = "70e9672d76"
+result = "ok"
+detail = "Void brine_rat_cavern.npc-spawns.toml lines 19, 20, 21: skeleton_fremennik_8 at (2709,10168), (2734,10165), (2737,10156) = local (21,56), (46,53), (49,44); count 3 matches claim; all inside the mapsquare bounds. Numbers checked: 3, 21, 56, 46, 53, 49, 44. Read from working tree, not verified against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-horror-rockcrab"
+claim_hash = "a31636551f"
+result = "ok"
+detail = "void data/entity/npc/animal/crab/crab.npc-spawns.toml lines 3-4: rock_crab at (2706,10159) = local (18,47) and (2748,10166) = local (60,54), both inside the square. Grep of void data/ finds no horror_rockcrab row. Numbers checked: 2688, 2751, 10112, 10175, 18, 47, 60, 54, lines 3, 4. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-small"
+claim_hash = "e5c93ae7aa"
+result = "ok"
+detail = "void data/entity/npc/animal/crab/crab.npc-spawns.toml lines 5-6: rock_crab_1 at (2710,10168) = local (22,56) and (2739,10153) = local (51,41). Grep of void data/ finds no horror_rockcrab_small row. Numbers checked: 2688, 2751, 10112, 10175, 22, 56, 51, 41, lines 5, 6. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-brine-rats"
+claim_hash = "2f990abadb"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 22-28: brine_rat at (2702,10135)=(14,23), (2704,10131)=(16,19), (2705,10133)=(17,21), (2707,10137)=(19,25), (2708,10131)=(20,19), (2710,10134)=(22,22), (2712,10132)=(24,20). Grep of void data/ finds no olaf2_brine_rats row. Numbers checked: 2688, 2751, 10112, 10175, all 14 local coords, lines 22-28. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-cave-boulder"
+claim_hash = "5ce4f09a92"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml line 29: olaf_cave_boulder at (2691,10124) = local (3,12). Grep of void data/ finds no olaf2_cave_boulder row. Numbers checked: 2688, 2751, 10112, 10175, 3, 12, line 29. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-giant-bat"
+claim_hash = "59ceb07b6f"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 68-72 (10910 Brine Rat Cavern): giant_bat_brine_cavern at (2720,10134)=(32,22), (2723,10122)=(35,10), (2730,10131)=(42,19), (2732,10122)=(44,10), (2734,10128)=(46,16). Grep of void data/ finds no olaf2_giant_bat row. Numbers checked: 2688, 2751, 10112, 10175, all 10 local coords, lines 68-72. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl40"
+claim_hash = "b2d2e229ff"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 2-4: skeleton_fremennik at (2708,10146)=(20,34), (2727,10143)=(39,31), (2737,10138)=(49,26). Grep of void data/ finds no olaf2_undead_viking_lvl40 row. Numbers checked: 2688, 2751, 10112, 10175, all 6 local coords, lines 2-4. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl40-b"
+claim_hash = "fba23dae23"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 5-6: skeleton_fremennik_2 at (2712,10142)=(24,30) and (2732,10141)=(44,29). Grep of void data/ finds no olaf2_undead_viking_lvl40_b row. Numbers checked: 2688, 2751, 10112, 10175, 24, 30, 44, 29, lines 5, 6. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl40-c"
+claim_hash = "c864ad2f19"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 7-9: skeleton_fremennik_3 at (2715,10145)=(27,33), (2723,10142)=(35,30), (2729,10139)=(41,27). Grep of void data/ finds no olaf2_undead_viking_lvl40_c row. Numbers checked: 2688, 2751, 10112, 10175, all 6 local coords, lines 7-9. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl50"
+claim_hash = "1373381aaa"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 10-11: skeleton_fremennik_4 at (2700,10165)=(12,53) and (2705,10155)=(17,43). Grep of void data/ finds no olaf2_undead_viking_lvl50 row. Numbers checked: 2688, 2751, 10112, 10175, 12, 53, 17, 43, lines 10, 11. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl50-b"
+claim_hash = "78084da9e5"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml lines 12-13: skeleton_fremennik_5 at (2707,10163)=(19,51) and (2710,10158)=(22,46). Grep of void data/ finds no olaf2_undead_viking_lvl50_b row. Numbers checked: 2688, 2751, 10112, 10175, 19, 51, 22, 46, lines 12, 13. Read from the Void working tree; commit e235f58 not verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl50-c"
+claim_hash = "dcde7aa261"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml (working-tree copy; main head e235f58, not byte-compared): no row named olaf2_undead_viking_lvl50_c (grep for olaf2 finds none). skeleton_fremennik_6 rows at lines 14 (x2702,y10160 -> local 14,48) and 15 (x2715,y10163 -> local 27,51). Numbers: square origin 2688/10112; 2702-2688=14, 10160-10112=48, 2715-2688=27, 10163-10112=51; line numbers 14 and 15. No level field on these rows, so no level prefix. Void is code, not dated against the build date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl60"
+claim_hash = "fac7f62376"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml (working-tree copy; main head e235f58, not byte-compared): no row named olaf2_undead_viking_lvl60 (grep for olaf2 finds none). skeleton_fremennik_7 rows at lines 16 (x2717,y10160 -> local 29,48), 17 (x2742,y10154 -> local 54,42), 18 (x2746,y10165 -> local 58,53). Numbers: 2717-2688=29, 10160-10112=48, 2742-2688=54, 10154-10112=42, 2746-2688=58, 10165-10112=53; line numbers 16, 17, 18. No level field, so no level prefix. Void is code, not dated against the build date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf2-undead-viking-lvl60-b"
+claim_hash = "7069a8e546"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/brine_rat_cavern/brine_rat_cavern.npc-spawns.toml (working-tree copy; main head e235f58, not byte-compared): no row named olaf2_undead_viking_lvl60_b (grep for olaf2 finds none). skeleton_fremennik_8 rows at lines 19 (x2709,y10168 -> local 21,56), 20 (x2734,y10165 -> local 46,53), 21 (x2737,y10156 -> local 49,44). Numbers: 2709-2688=21, 10168-10112=56, 2734-2688=46, 10165-10112=53, 2737-2688=49, 10156-10112=44; line numbers 19, 20, 21. No level field, so no level prefix. Void is code, not dated against the build date."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -55,7 +55,37 @@ kind = "cache"
 ref = "loc:egypt_statue1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-azzanadra"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-azzanadra-jaldraocht-pyramid"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-2"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-female"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-female-2"
+kind = "void"
+ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-5-on-fire"
 kind = "void"
 ref = "data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58"
 
@@ -124,67 +154,71 @@ impl = "content/647/maps/l50_145.jm2:1"
 [[facts]]
 id = "npc-azzanadra"
 section = "spawns"
-claim = "Spawns of azzanadra: 647 file 1. Tiles (level:x,z): 647 [0:33,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named azzanadra; it has rows named azzanadra_jaldraocht_pyramid (not azzanadra) at Void local x,z (level: prefix only where the Void row has a level field) [33,37 (line 80)]"
+sources = ["void-npc-azzanadra"]
+status = "gap"
 see = "npcs/azzanadra"
 impl = "content/647/maps/n50_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-azzanadra-jaldraocht-pyramid"
 section = "spawns"
-claim = "Spawns of azzanadra_jaldraocht_pyramid: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,37]"
-sources = ["void-npc"]
+claim = "Spawns of azzanadra_jaldraocht_pyramid inside this mapsquare (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,37 (line 80)]"
+sources = ["void-npc-azzanadra-jaldraocht-pyramid"]
 status = "gap"
 see = "npcs/azzanadra_jaldraocht_pyramid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy"
 section = "spawns"
-claim = "Spawns of mummy: 647 file 0, Void 14. Tiles (level:x,z): 647 none; Void [0:1,13 0:5,23 0:6,48 0:7,30 0:11,4 0:20,9 +8]"
-sources = ["void-npc"]
+claim = "Spawns of mummy inside this mapsquare (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares): Void 14. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,13 (line 7) 5,23 (line 8) 6,48 (line 9) 7,30 (line 10) 11,4 (line 11) 20,9 (line 12) 24,54 (line 13) 49,6 (line 14) 51,23 (line 15) 52,47 (line 16) 52,52 (line 17) 55,35 (line 18) 61,16 (line 19) 61,26 (line 20)]"
+sources = ["void-npc-mummy"]
 status = "gap"
 see = "npcs/mummy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-2"
 section = "spawns"
-claim = "Spawns of mummy_2: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:5,49 0:10,12 0:21,30 0:25,43 0:43,30 0:46,10 +3]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_2 inside this mapsquare (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,49 (line 28) 10,12 (line 29) 21,30 (line 30) 25,43 (line 31) 43,30 (line 32) 46,10 (line 33) 55,21 (line 34) 55,41 (line 35) 61,51 (line 36)]"
+sources = ["void-npc-mummy-2"]
 status = "gap"
 see = "npcs/mummy_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:5,49 0:10,12 0:21,30 0:25,43 0:43,30 0:46,10 +3"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:5,49 0:10,12 0:21,30 0:25,43 0:43,30 0:46,10 +3"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-female"
 section = "spawns"
-claim = "Spawns of mummy_female: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:4,29 0:14,53 0:19,17 0:39,20 0:40,6 0:40,50 +4]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_female inside this mapsquare (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,29 (line 44) 14,53 (line 45) 19,17 (line 46) 39,20 (line 47) 40,6 (line 48) 40,50 (line 49) 45,26 (line 50) 50,36 (line 51) 50,37 (line 52) 57,10 (line 53)]"
+sources = ["void-npc-mummy-female"]
 status = "gap"
 see = "npcs/mummy_female"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:4,29 0:14,53 0:19,17 0:39,20 0:40,6 0:40,50 +4"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:4,29 0:14,53 0:19,17 0:39,20 0:40,6 0:40,50 +4"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-female-2"
 section = "spawns"
-claim = "Spawns of mummy_female_2: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:2,3 0:6,53 0:9,19 0:19,21 0:26,5 0:27,23 +7]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_female_2 inside this mapsquare (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,3 (line 67) 6,53 (line 68) 9,19 (line 69) 19,21 (line 70) 26,5 (line 71) 27,23 (line 72) 28,13 (line 73) 29,53 (line 74) 37,13 (line 75) 46,41 (line 76) 56,16 (line 77) 60,5 (line 78) 62,37 (line 79)]"
+sources = ["void-npc-mummy-female-2"]
 status = "gap"
 see = "npcs/mummy_female_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:2,3 0:6,53 0:9,19 0:19,21 0:26,5 0:27,23 +7"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:2,3 0:6,53 0:9,19 0:19,21 0:26,5 0:27,23 +7"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scab-mummy-5-on-fire"
 section = "spawns"
-claim = "Spawns of scab_mummy_5_on_fire: 647 file 14. Tiles (level:x,z): 647 [0:1,13 0:5,23 0:6,48 0:7,30 0:11,4 0:20,9 +8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named scab_mummy_5_on_fire; it has rows named mummy (not scab_mummy_5_on_fire) at Void local x,z (level: prefix only where the Void row has a level field) [1,13 (line 7) 5,23 (line 8) 6,48 (line 9) 7,30 (line 10) 11,4 (line 11) 20,9 (line 12) 24,54 (line 13) 49,6 (line 14) 51,23 (line 15) 52,47 (line 16) 52,52 (line 17) 55,35 (line 18) 61,16 (line 19) 61,26 (line 20)]"
+sources = ["void-npc-scab-mummy-5-on-fire"]
+status = "gap"
 see = "npcs/scab_mummy_5_on_fire"
 impl = "content/647/maps/n50_145.jm2:1"
+note = "ours (647 spawn file, impl): 14 at [0:1,13 0:5,23 0:6,48 0:7,30 0:11,4 0:20,9 +8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

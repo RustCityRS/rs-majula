@@ -15,7 +15,57 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-green-dragon"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon2"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon3"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon4"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon5"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon-1"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon-2"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon-3"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-green-dragon-4"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend-9078"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -48,109 +98,115 @@ impl = "content/647/maps/l52_57.jm2:1"
 [[facts]]
 id = "npc-green-dragon"
 section = "spawns"
-claim = "Spawns of green_dragon: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:10,28 0:11,46 0:18,59]; Void [0:10,28 0:11,46 0:18,59]"
-sources = ["void-npc"]
+claim = "Spawns of green_dragon inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,28 (line 369) 11,46 (line 370) 18,59 (line 371)]"
+sources = ["void-npc-green-dragon"]
 status = "gap"
 see = "npcs/green_dragon"
 impl = "content/647/maps/n52_57.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 3 at [0:10,28 0:11,46 0:18,59]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-green-dragon2"
 section = "spawns"
-claim = "Spawns of green_dragon2: 647 file 2. Tiles (level:x,z): 647 [0:5,37 0:9,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named green_dragon2; it has rows named green_dragon_1 (not green_dragon2) at Void local x,z (level: prefix only where the Void row has a level field) [5,37 (line 274) 9,53 (line 275)]"
+sources = ["void-npc-green-dragon2"]
+status = "gap"
 see = "npcs/green_dragon2"
 impl = "content/647/maps/n52_57.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 2 at [0:5,37 0:9,53]; content/289/maps has no n file for this square; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-green-dragon3"
 section = "spawns"
-claim = "Spawns of green_dragon3: 647 file 2. Tiles (level:x,z): 647 [0:5,51 0:20,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named green_dragon3; it has rows named green_dragon_2 (not green_dragon3) at Void local x,z (level: prefix only where the Void row has a level field) [5,51 (line 277) 20,37 (line 278)]"
+sources = ["void-npc-green-dragon3"]
+status = "gap"
 see = "npcs/green_dragon3"
 impl = "content/647/maps/n52_57.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 2 at [0:5,51 0:20,37]; content/289/maps has no n file for this square; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-green-dragon4"
 section = "spawns"
-claim = "Spawns of green_dragon4: 647 file 2. Tiles (level:x,z): 647 [0:4,45 0:11,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named green_dragon4; it has rows named green_dragon_3 (not green_dragon4) at Void local x,z (level: prefix only where the Void row has a level field) [4,45 (line 281) 11,35 (line 282)]"
+sources = ["void-npc-green-dragon4"]
+status = "gap"
 see = "npcs/green_dragon4"
 impl = "content/647/maps/n52_57.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 2 at [0:4,45 0:11,35]; content/289/maps has no n file for this square; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-green-dragon5"
 section = "spawns"
-claim = "Spawns of green_dragon5: 647 file 2. Tiles (level:x,z): 647 [0:3,24 0:19,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named green_dragon5; it has rows named green_dragon_4 (not green_dragon5) at Void local x,z (level: prefix only where the Void row has a level field) [3,24 (line 285) 19,46 (line 286)]"
+sources = ["void-npc-green-dragon5"]
+status = "gap"
 see = "npcs/green_dragon5"
 impl = "content/647/maps/n52_57.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 2 at [0:3,24 0:19,46]; content/289/maps has no n file for this square; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-green-dragon-1"
 section = "spawns"
-claim = "Spawns of green_dragon_1: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:5,37 0:9,53]"
-sources = ["void-npc"]
+claim = "Spawns of green_dragon_1 inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,37 (line 274) 9,53 (line 275)]"
+sources = ["void-npc-green-dragon-1"]
 status = "gap"
 see = "npcs/green_dragon_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-green-dragon-2"
 section = "spawns"
-claim = "Spawns of green_dragon_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:5,51 0:20,37]"
-sources = ["void-npc"]
+claim = "Spawns of green_dragon_2 inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,51 (line 277) 20,37 (line 278)]"
+sources = ["void-npc-green-dragon-2"]
 status = "gap"
 see = "npcs/green_dragon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-green-dragon-3"
 section = "spawns"
-claim = "Spawns of green_dragon_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:4,45 0:11,35]"
-sources = ["void-npc"]
+claim = "Spawns of green_dragon_3 inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,45 (line 281) 11,35 (line 282)]"
+sources = ["void-npc-green-dragon-3"]
 status = "gap"
 see = "npcs/green_dragon_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-green-dragon-4"
 section = "spawns"
-claim = "Spawns of green_dragon_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,24 0:19,46]"
-sources = ["void-npc"]
+claim = "Spawns of green_dragon_4 inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,24 (line 285) 19,46 (line 286)]"
+sources = ["void-npc-green-dragon-4"]
 status = "gap"
 see = "npcs/green_dragon_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waterfiend"
 section = "spawns"
-claim = "Spawns of waterfiend: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:38,1 0:44,1 0:52,3 0:54,1]"
-sources = ["void-npc"]
+claim = "Spawns of waterfiend inside this mapsquare (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,1 (line 320) 44,1 (line 321) 52,3 (line 322) 54,1 (line 323)]"
+sources = ["void-npc-waterfiend"]
 status = "gap"
 see = "npcs/waterfiend"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waterfiend-9078"
 section = "spawns"
-claim = "Spawns of waterfiend_9078: 647 file 4. Tiles (level:x,z): 647 [0:38,1 0:44,1 0:52,3 0:54,1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named waterfiend_9078; it has rows named waterfiend (not waterfiend_9078) at Void local x,z (level: prefix only where the Void row has a level field) [38,1 (line 320) 44,1 (line 321) 52,3 (line 322) 54,1 (line 323)]"
+sources = ["void-npc-waterfiend-9078"]
+status = "gap"
 see = "npcs/waterfiend_9078"
 impl = "content/647/maps/n52_57.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:38,1 0:44,1 0:52,3 0:54,1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

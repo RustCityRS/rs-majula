@@ -100,7 +100,12 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-iron-dragon"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/ghorrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-steel-dragon"
 kind = "void"
 ref = "data/area/troll_country/ghorrock/ghorrock.npc-spawns.toml@e235f58"
 
@@ -178,19 +183,21 @@ impl = "content/647/maps/l45_61.jm2:1"
 [[facts]]
 id = "npc-iron-dragon"
 section = "spawns"
-claim = "Spawns of iron_dragon: 647 file 7, Void 7. Tiles (level:x,z): 647 [0:11,15 0:21,10 0:31,10 0:40,15 0:49,15 0:49,31 +1]; Void [0:11,15 0:21,10 0:30,17 0:40,15 0:49,15 0:49,31 +1]"
-sources = ["void-npc"]
+claim = "Spawns of iron_dragon inside this mapsquare (world x 2880-2943, z 3904-3967; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,15 (line 2) 21,10 (line 3) 30,17 (line 4) 40,15 (line 5) 49,15 (line 6) 49,31 (line 7) 49,40 (line 8)]"
+sources = ["void-npc-iron-dragon"]
 status = "gap"
 see = "npcs/iron_dragon"
 impl = "content/647/maps/n45_61.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:11,15 0:21,10 0:31,10 0:40,15 0:49,15 0:49,31 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-steel-dragon"
 section = "spawns"
-claim = "Spawns of steel_dragon: 647 file 7, Void 7. Tiles (level:x,z): 647 [0:13,25 0:13,38 0:17,47 0:23,50 0:30,50 0:40,48 +1]; Void [0:13,25 0:13,38 0:17,47 0:23,50 0:30,50 0:40,48 +1]"
-sources = ["void-npc"]
+claim = "Spawns of steel_dragon inside this mapsquare (world x 2880-2943, z 3904-3967; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,25 (line 9) 13,38 (line 10) 17,47 (line 11) 23,50 (line 12) 30,50 (line 13) 40,48 (line 14) 49,48 (line 15)]"
+sources = ["void-npc-steel-dragon"]
 status = "gap"
 see = "npcs/steel_dragon"
 impl = "content/647/maps/n45_61.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:13,25 0:13,38 0:17,47 0:23,50 0:30,50 0:40,48 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

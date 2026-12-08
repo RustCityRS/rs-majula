@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-chicken-daemonheim"
+claim_hash = "404c586b8d"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 2: { id = chicken_daemonheim, x = 3429, y = 3678 }. Local x = 3429-3392 = 37, z = 3678-3648 = 30. Only in-bounds row for this id (line 4 is chicken_daemonheim_2 at x 3474, outside). Claim numbers 37, 30, line 2, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-daemonheim-2"
+claim_hash = "03d2105031"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 3: { id = chicken_daemonheim_2, x = 3426, y = 3687 }. Local x = 3426-3392 = 34, z = 3687-3648 = 39. The other row for this id (line 4, x 3474) is outside the bounds. Claim numbers 34, 39, line 3, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-estrith-daemonheim"
+claim_hash = "36d4c028e7"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 9: { id = estrith_daemonheim, x = 3433, y = 3680 }. Local x = 3433-3392 = 41, z = 3680-3648 = 32. Only row for this id. Claim numbers 41, 32, line 9, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rewards-trader"
+claim_hash = "879a76f415"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 7: { id = rewards_trader, x = 3443, y = 3698 }. Local x = 3443-3392 = 51, z = 3698-3648 = 50. Only row for this id. Claim numbers 51, 50, line 7, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thok-master-of-dungeoneering"
+claim_hash = "90e2fc575a"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 47: { id = thok_master_of_dungeoneering, x = 3439, y = 3698 }. Local x = 3439-3392 = 47, z = 3698-3648 = 50. Only row for this id. Claim numbers 47, 50, line 47, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wiglaf"
+claim_hash = "7ac0604ecc"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 line 11: { id = wiglaf, x = 3431, y = 3697 }. Local x = 3431-3392 = 39, z = 3697-3648 = 49. Only row for this id. Claim numbers 39, 49, line 11, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-frem-patrol"
+claim_hash = "1745d00dcf"
+result = "wrong"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 9: { id = \"estrith_daemonheim\", x = 3433, y = 3680 }. Local (3433-3392, 3680-3648) = [41,32], which matches the claim's coordinates. No row named rand_frem_patrol exists in the file. The source places estrith_daemonheim, not rand_frem_patrol, on this tile. Read from the working tree; not checked at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fremenik-camp-chicken-brown"
+claim_hash = "34ac45b660"
+result = "wrong"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 3: { id = \"chicken_daemonheim_2\", x = 3426, y = 3687 }. Local (3426-3392, 3687-3648) = [34,39], which matches the claim's coordinates. No row named rand_fremenik_camp_chicken_brown exists in the file. The source places chicken_daemonheim_2, not rand_fremenik_camp_chicken_brown, on this tile. Read from the working tree; not checked at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fremenik-camp-chicken-light"
+claim_hash = "a91071bc21"
+result = "wrong"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 2: { id = \"chicken_daemonheim\", x = 3429, y = 3678 }. Local (3429-3392, 3678-3648) = [37,30], which matches the claim's coordinates. No row named rand_fremenik_camp_chicken_light exists in the file. The source places chicken_daemonheim, not rand_fremenik_camp_chicken_light, on this tile. Read from the working tree; not checked at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-skillcape-npc-02"
+claim_hash = "dac61a5163"
+result = "wrong"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 47: { id = \"thok_master_of_dungeoneering\", x = 3439, y = 3698 }. Local (3439-3392, 3698-3648) = [47,50], which matches the claim's coordinates. No row named rand_skillcape_npc_02 exists in the file. The source places thok_master_of_dungeoneering, not rand_skillcape_npc_02, on this tile. Read from the working tree; not checked at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

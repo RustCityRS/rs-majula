@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-mouse-mouse-hole"
+claim_hash = "5e2cb56b9e"
+result = "ok"
+detail = "Void mouse_hole.npc-spawns.toml@e235f58 lines 2-8 are mouse_mouse_hole rows, 7 in total, all inside x 2240-2303, y 5504-5567. Local conversion (x-2240, y-5504): line 2 (2278,5549) no level = 38,45; line 3 (2267,5516) level 1 = 27,12; line 4 (2278,5545) level 1 = 38,41; line 5 (2277,5526) level 2 = 37,22; line 6 (2279,5554) level 2 = 39,50; line 7 (2278,5523) level 3 = 38,19; line 8 (2278,5544) level 3 = 38,40. Numbers checked: 2240, 2303, 5504, 5567, 7, lines 2-8, levels 1/2/3, and all coordinate pairs above match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mouse-mouse-hole-dark"
+claim_hash = "c986ee1d41"
+result = "ok"
+detail = "Void mouse_hole.npc-spawns.toml@e235f58 lines 9-14 are mouse_mouse_hole_dark rows, 6 in total, all inside the square. Local conversion: line 9 (2267,5516) no level = 27,12; line 10 (2278,5533) no level = 38,29; line 11 (2277,5525) level 1 = 37,21; line 12 (2270,5516) level 2 = 30,12; line 13 (2279,5541) level 2 = 39,37; line 14 (2264,5516) level 3 = 24,12. Numbers checked: 2240, 2303, 5504, 5567, 6, lines 9-14, levels 1/2/3, and all coordinate pairs above match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-grim-giant-mouse"
+claim_hash = "6d7920857f"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml (working-tree copy; commit e235f58 not checked, Bash unavailable). Lines 2-8 are the mouse_mouse_hole rows: (2278,5549) (2267,5516,L1) (2278,5545,L1) (2277,5526,L2) (2279,5554,L2) (2278,5523,L3) (2278,5544,L3). Local x,z = x-2240, z-5504 gives 38,45 / 1:27,12 / 1:38,41 / 2:37,22 / 2:39,50 / 3:38,19 / 3:38,40, matching the claim. Level prefixes match the level fields. No row named grim_giant_mouse exists in this file; a repo-wide Grep for grim_giant in ~/src/void returned no files. All claim numbers (38,45 27,12 1 38,41 37,22 2 39,50 38,19 3 38,40) match. Source is later void code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-giant-mouse2"
+claim_hash = "7bdd9ae2a9"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml (working-tree copy; commit e235f58 not checked, Bash unavailable). Lines 9-14 are the mouse_mouse_hole_dark rows: (2267,5516) (2278,5533) (2277,5525,L1) (2270,5516,L2) (2279,5541,L2) (2264,5516,L3). Local x,z = x-2240, z-5504 gives 27,12 / 38,29 / 1:37,21 / 2:30,12 / 2:39,37 / 3:24,12, matching the claim. Level prefixes match the level fields. No row named grim_giant_mouse2 exists; a repo-wide Grep for grim_giant in ~/src/void returned no files. All claim numbers (27,12 38,29 1 37,21 2 30,12 2 39,37 3 24,12) match. Source is later void code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-the-kendal-mountain-camp-caves"
+claim_hash = "3425633f00"
+result = "ok"
+detail = "Cited source void data/area/troll_country/mountain_camp/caves/mountain_camp_caves.npc-spawns.toml@e235f58, line 2: { id = 'the_kendal_mountain_camp_caves', x = 2786, y = 10081, members = true }. This is the file's only row, so 'Void 1' holds, and the row lies inside the square. Local tile = world minus square origin: 2786-2752 = 34, 10081-10048 = 33 (square origin 43*64 = 2752, 157*64 = 10048). Numbers checked: 1 (one row), 34 and 33 (derived from 2786 and 10081), line 2 (matches). Not found as text in the source: 2752, 2815, 10048, 10111. These are the mapsquare bounds, derived from the square index, not spawn data. No level field, so no level prefix, which matches the claim. The Void commit e235f58 is later code, so it is not checked for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mdaughter-multi-bear"
+claim_hash = "8be2321c22"
+result = "ok"
+detail = "Void file data/area/troll_country/mountain_camp/caves/mountain_camp_caves.npc-spawns.toml (working tree; commit e235f58 not verified, Bash unavailable) line 2: { id = \"the_kendal_mountain_camp_caves\", x = 2786, y = 10081, members = true }. Local x = 2786-2752 = 34, local z = 10081-10048 = 33, so [34,33] at line 2 matches. The file has only this one spawn row, with no mdaughter_multi_bear. A Grep of ~/src/void for mdaughter_multi_bear returned no files, so no Void row carries that name anywhere. Numbers checked: 34, 33, line 2, 2752, 2815, 10048, 10111 (bounds), 2786, 10081 (source coords): all consistent with the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dagannoth-guardian-dagannoth-caves"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evq-guardian"
 kind = "void"
 ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
 
@@ -77,18 +82,20 @@ impl = "content/647/maps/l69_89.jm2:1"
 [[facts]]
 id = "npc-dagannoth-guardian-dagannoth-caves"
 section = "spawns"
-claim = "Spawns of dagannoth_guardian_dagannoth_caves: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:6,46 0:10,17 0:15,26 0:17,38 0:18,49 0:25,20 +6]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_guardian_dagannoth_caves inside this mapsquare (world x 4416-4479, z 5696-5759; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,46 (line 43) 10,17 (line 44) 15,26 (line 45) 17,38 (line 46) 18,49 (line 47) 25,20 (line 48) 33,35 (line 49) 35,8 (line 50) 35,47 (line 51) 50,14 (line 52) 52,32 (line 53) 54,48 (line 54)]"
+sources = ["void-npc-dagannoth-guardian-dagannoth-caves"]
 status = "gap"
 see = "npcs/dagannoth_guardian_dagannoth_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evq-guardian"
 section = "spawns"
-claim = "Spawns of evq_guardian: 647 file 12. Tiles (level:x,z): 647 [0:6,46 0:10,17 0:15,26 0:17,38 0:18,49 0:25,20 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4416-4479, z 5696-5759; Void rows outside these bounds belong to other squares) have no row named evq_guardian; it has rows named dagannoth_guardian_dagannoth_caves (not evq_guardian) at Void local x,z (level: prefix only where the Void row has a level field) [6,46 (line 43) 10,17 (line 44) 15,26 (line 45) 17,38 (line 46) 18,49 (line 47) 25,20 (line 48) 33,35 (line 49) 35,8 (line 50) 35,47 (line 51) 50,14 (line 52) 52,32 (line 53) 54,48 (line 54)]"
+sources = ["void-npc-evq-guardian"]
+status = "gap"
 see = "npcs/evq_guardian"
 impl = "content/647/maps/n69_89.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:6,46 0:10,17 0:15,26 0:17,38 0:18,49 0:25,20 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

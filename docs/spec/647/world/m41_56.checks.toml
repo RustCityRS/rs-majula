@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-viking-town-entrance-guard1"
+claim_hash = "44b19f2563"
+result = "ok"
+detail = "289 n41_56.jm2 line 9: '0 36 62: viking_town_entrance_guard1', i.e. level 0, [36,62]; count 1. The note about 647 implementation is not a source claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-town-entrance-guard2"
+claim_hash = "99af8740e4"
+result = "ok"
+detail = "289 n41_56.jm2 line 10: '0 40 62: viking_town_entrance_guard2', i.e. level 0, [40,62]; count 1. The 289 spawn position is confirmed. The 647 implementation note (39,62 vs 40,62) is not a source claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-wolf"
+claim_hash = "4b272b3a02"
+result = "ok"
+detail = "289 n41_56.jm2 lines 1-6: viking_wolf at 0 2 49, 0 6 47, 0 6 53, 0 17 42, 0 18 38, 0 20 43; count 6, matching the claimed tiles exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vt-council-workmen"
+claim_hash = "5ae17139f9"
+result = "ok"
+detail = "289 n41_56.jm2 line 8: 'vt_council_workmen' at 0 31 8, i.e. level 0, [31,8]; count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fishing-spot-rellekka-4"
+claim_hash = "9943b76a19"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 187 and 188 are the only fishing_spot_rellekka_4 rows: 2678,3595 -> local 54,11 and 2687,3598 -> local 63,14, both in bounds. Void 2 holds. 289 n41_56.jm2 has no fishing_spot_rellekka_4 row. Numbers checked: 2, 54,11, 63,14, lines 187 and 188 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fox-rellekka"
+claim_hash = "6eeebeccae"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 lines 85-90 are in bounds: 2636,3609 -> 12,25; 2644,3604 -> 20,20; 2671,3614 -> 47,30; 2676,3606 -> 52,22; 2680,3616 -> 56,32; 2682,3607 -> 58,23. Lines 91-94 have x 2694 or more, so they are out of bounds. That is Void 6 with the claimed lines and tiles. 289 n41_56.jm2 has no fox_rellekka row. Numbers checked: 6, all six local tiles, lines 85-90 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-guard-rellekka-2"
+claim_hash = "f63d9db0f6"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 49: town_guard_rellekka_2 at 2663,3646 -> local 39,62. It is the only in-bounds row, so Void 1 holds. 289 n41_56.jm2 has no town_guard_rellekka_2 row. Numbers checked: 1, 39,62, line 49 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf"
+claim_hash = "1143d71a2c"
+result = "ok"
+detail = "289 n41_56.jm2 has three wolf rows: '0 23 0: wolf', '0 56 1: wolf', '0 58 8: wolf'. Void rellekka.npc-spawns.toml@e235f58 has three in-bounds wolf rows: line 5 at 2647,3584 -> 23,0; line 6 at 2682,3592 -> 58,8; line 7 at 2680,3585 -> 56,1. Numbers checked: 289 count 3, Void count 3, all three local tiles, lines 5, 6 and 7 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-41-56-crayfish"
+claim_hash = "86e6af356e"
+result = "ok"
+detail = "Checked numbers: 54,11 (line 187) and 63,14 (line 188) match the Void rows for fishing_spot_rellekka_4 at world (2678,3595) and (2687,3598), local = world minus (2624,3584). Both are inside x 2624-2687, z 3584-3647. Neither Void nor 289 has a row named 0_41_56_crayfish or any crayfish row. 289 n41_56.jm2 (12 rows) has no crayfish spawn. Void rows have no level field, so no level prefix. Sources read: content/289/maps/n41_56.jm2 (working tree) and the Void rellekka.npc-spawns.toml (working-tree copy, not checked against e235f58). These are later code sources, so they confirm the file contents only; they do not show a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-council-workman-rellekka"
+claim_hash = "93e032e6f1"
+result = "ok"
+detail = "Checked numbers: Void 1 and tile 31,8 (line 41). Void line 41 is council_workman_rellekka at world (2655,3592), local (31,8), inside the square. It is the only council_workman_rellekka row in the file. 289 n41_56.jm2 line 8 is '0 31 8: vt_council_workmen' (1 row), and the file has no council_workman_rellekka row. Sources read: 289 n41_56.jm2 (working tree) and the Void rellekka.npc-spawns.toml (working-tree copy, not checked against e235f58). These are later code sources, so they confirm the file contents only; they do not show a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenris-wolf-rellekka"
+claim_hash = "0815ea4dab"
+result = "ok"
+detail = "Checked numbers: Void 6 and tiles 2,49 (line 135), 6,47 (136), 6,53 (137), 17,42 (138), 18,38 (139), 20,43 (140). Those match Void rows at world (2626,3633), (2630,3631), (2630,3637), (2641,3626), (2642,3622), (2644,3627), local = world minus (2624,3584). The other six fenris_wolf_rellekka rows (lines 129-134, x 2614-2619) lie outside the square and are excluded, as the claim says. 289 n41_56.jm2 lines 1-6 are 'viking_wolf' at 0 2 49, 0 6 47, 0 6 53, 0 17 42, 0 18 38, 0 20 43 (6 rows), and the file has no fenris_wolf_rellekka row. Sources read: 289 n41_56.jm2 (working tree) and the Void rellekka.npc-spawns.toml (working-tree copy, not checked against e235f58). These are later code sources, so they confirm the file contents only; they do not show a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-guard-rellekka"
+claim_hash = "4b6805d015"
+result = "ok"
+detail = "Checked numbers: Void 1, tile 36,62 (line 48). Void line 48 is town_guard_rellekka at world (2660,3646), local (36,62), inside the square; it is the only town_guard_rellekka row in the file. Line 49 is town_guard_rellekka_2 (39,62), a different name and not counted. 289 n41_56.jm2 line 9 is '0 36 62: viking_town_entrance_guard1' (1 row), and the file has no town_guard_rellekka row. Sources read: 289 n41_56.jm2 (working tree) and the Void rellekka.npc-spawns.toml (working-tree copy, not checked against e235f58). These are later code sources, so they confirm the file contents only; they do not show a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-fox"
+claim_hash = "67eb184a72"
+result = "ok"
+detail = "Checked numbers: tiles 12,25 (line 85), 20,20 (86), 47,30 (87), 52,22 (88), 56,32 (89), 58,23 (90), and the count of 6. Void lines 85-90 are fox_rellekka at world (2636,3609), (2644,3604), (2671,3614), (2676,3606), (2680,3616), (2682,3607), local = world minus (2624,3584). Line 91 (2694,3604) is outside x 2687 and excluded. No viking_fox row in the Void file or 289 n41_56.jm2 (289 has viking_wolf rows instead). Sources read: 289 n41_56.jm2 (working tree) and the Void rellekka.npc-spawns.toml (working-tree copy, not checked against e235f58). These are later code sources, so they confirm the file contents only; they do not show a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"

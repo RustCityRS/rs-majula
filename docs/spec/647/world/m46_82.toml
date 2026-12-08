@@ -10,34 +10,32 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-vampire-6214"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vampyre-god-wars"
 kind = "void"
 ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
 
 [[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 217-224 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
-
-[[facts]]
 id = "npc-vampire-6214"
 section = "spawns"
-claim = "Spawns of vampire_6214: 647 file 2. Tiles (level:x,z): 647 [2:6,24 2:10,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2944-3007, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named vampire_6214; it has rows named vampyre_god_wars (not vampire_6214) at Void local x,z (level: prefix only where the Void row has a level field) [2:6,24 (line 291) 2:10,27 (line 292)]"
+sources = ["void-npc-vampire-6214"]
+status = "gap"
 see = "npcs/vampire_6214"
 impl = "content/647/maps/n46_82.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:6,24 2:10,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vampyre-god-wars"
 section = "spawns"
-claim = "Spawns of vampyre_god_wars: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:6,24 2:10,27]"
-sources = ["void-npc"]
+claim = "Spawns of vampyre_god_wars inside this mapsquare (world x 2944-3007, z 5248-5311; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:6,24 (line 291) 2:10,27 (line 292)]"
+sources = ["void-npc-vampyre-god-wars"]
 status = "gap"
 see = "npcs/vampyre_god_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

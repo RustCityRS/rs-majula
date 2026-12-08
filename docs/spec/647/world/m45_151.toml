@@ -75,9 +75,74 @@ kind = "289"
 ref = "content/289/maps/n45_151.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-aggressive-black-knight"
 kind = "void"
-ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-knight"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-knight-1"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-knight-void-stares-back"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-gilroy"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-normal"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jailer"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jailer-black-knights-base"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lord-daquarius"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-velrak-the-explorer"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq3-bk-captain-outside-storage-multi"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq3-bk-lackey-outside-storage-multi"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-royale"
@@ -153,135 +218,148 @@ impl = "content/647/maps/l45_151.jm2:1"
 [[facts]]
 id = "npc-aggressive-black-knight"
 section = "spawns"
-claim = "Spawns of aggressive_black_knight: 647 file 18, 289 16. Tiles (level:x,z): 647 [0:11,37 0:12,18 0:12,32 0:12,46 0:18,24 0:19,45 +12]; 289 [0:11,37 0:12,46 0:17,11 0:18,24 0:19,45 0:20,37 +10]"
-sources = ["s289-n"]
+claim = "Spawns of aggressive_black_knight inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 16. Tiles: 289 level:x,z [0:11,37 0:12,46 0:17,11 0:18,24 0:19,45 0:20,37 +10]"
+sources = ["s289-n", "void-npc-aggressive-black-knight"]
 status = "gap"
 see = "npcs/aggressive_black_knight"
 impl = "content/647/maps/n45_151.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,11 0:22,29 0:36,13 0:40,39; 647 spawns not in 289: 0:12,18 0:12,32 0:25,28 0:31,13 0:33,30 0:41,44"
+note = "ours (647 spawn file, impl): 18 at [0:11,37 0:12,18 0:12,32 0:12,46 0:18,24 0:19,45 +12]; IMPL GAP: 289 spawns not in 647: 0:17,11 0:22,29 0:36,13 0:40,39; 647 spawns not in 289: 0:12,18 0:12,32 0:25,28 0:31,13 0:33,30 0:41,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-knight"
 section = "spawns"
-claim = "Spawns of black_knight: 647 file 23, Void 23. Tiles (level:x,z): 647 [0:11,29 0:12,14 0:13,38 0:15,47 0:17,11 0:19,18 +17]; Void [0:11,29 0:12,14 0:13,38 0:15,47 0:17,11 0:19,18 +17]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_knight inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 23. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,29 (line 3) 12,14 (line 5) 13,38 (line 9) 15,47 (line 10) 17,11 (line 11) 19,18 (line 13) 19,41 (line 14) 20,14 (line 16) 21,47 (line 18) 22,29 (line 19) 24,26 (line 20) 26,9 (line 22) 26,42 (line 24) 28,30 (line 27) 28,38 (line 28) 30,27 (line 29) 32,18 (line 31) 32,24 (line 32) 35,46 (line 35) 36,13 (line 36) +3 more]. The 289 map file for this square has no spawn named black_knight; it has rows named aggressive_black_knight (not black_knight) at level:x,z [0:11,37 0:12,46 0:17,11 0:18,24 0:19,45 0:20,37 0:22,29 0:26,23 0:27,12 0:27,47 0:35,39 0:36,13 0:37,18 0:37,31 0:40,39 0:43,46] (16 rows in the file)"
+sources = ["s289-n", "void-npc-black-knight"]
 status = "gap"
 see = "npcs/black_knight"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 23 at [0:11,29 0:12,14 0:13,38 0:15,47 0:17,11 0:19,18 +17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-knight-1"
 section = "spawns"
-claim = "Spawns of black_knight_1: 647 file 0, Void 18. Tiles (level:x,z): 647 none; Void [0:11,37 0:12,18 0:12,32 0:12,46 0:18,24 0:19,45 +12]"
-sources = ["void-npc"]
+claim = "Spawns of black_knight_1 inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 18. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,37 (line 4) 12,18 (line 6) 12,32 (line 7) 12,46 (line 8) 18,24 (line 12) 19,45 (line 15) 20,37 (line 17) 25,28 (line 21) 26,23 (line 23) 27,12 (line 25) 27,47 (line 26) 31,13 (line 30) 33,30 (line 33) 35,39 (line 34) 37,18 (line 38) 37,31 (line 39) 41,44 (line 42) 43,46 (line 43)]. The 289 map file for this square has no spawn named black_knight_1; it has rows named aggressive_black_knight (not black_knight_1) at level:x,z [0:11,37 0:12,46 0:17,11 0:18,24 0:19,45 0:20,37 0:22,29 0:26,23 0:27,12 0:27,47 0:35,39 0:36,13 0:37,18 0:37,31 0:40,39 0:43,46] (16 rows in the file)"
+sources = ["s289-n", "void-npc-black-knight-1"]
 status = "gap"
 see = "npcs/black_knight_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-knight-void-stares-back"
 section = "spawns"
-claim = "Spawns of black_knight_void_stares_back: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,10]"
-sources = ["void-npc"]
+claim = "Spawns of black_knight_void_stares_back inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,10 (line 50)]. The 289 map file for this square has no spawn named black_knight_void_stares_back"
+sources = ["s289-n", "void-npc-black-knight-void-stares-back"]
 status = "gap"
 see = "npcs/black_knight_void_stares_back"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-gilroy"
 section = "spawns"
-claim = "Spawns of captain_gilroy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,10]"
-sources = ["void-npc"]
+claim = "Spawns of captain_gilroy inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,10 (line 47)]. The 289 map file for this square has no spawn named captain_gilroy"
+sources = ["s289-n", "void-npc-captain-gilroy"]
 status = "gap"
 see = "npcs/captain_gilroy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf"
 section = "spawns"
-claim = "Spawns of dwarf: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:50,35 0:51,39]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,35 (line 3) 51,39 (line 4)]. The 289 map file for this square has no spawn named dwarf; it has rows named dwarf_normal (not dwarf) at level:x,z [0:50,35 0:51,39] (2 rows in the file)"
+sources = ["s289-n", "void-npc-dwarf"]
 status = "gap"
 see = "npcs/dwarf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-normal"
 section = "spawns"
-claim = "Spawns of dwarf_normal: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:50,35 0:51,39]; 289 [0:50,35 0:51,39]"
-sources = ["s289-n"]
+claim = "Spawns of dwarf_normal inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:50,35 0:51,39]"
+sources = ["s289-n", "void-npc-dwarf-normal"]
 status = "gap"
 see = "npcs/dwarf_normal"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:50,35 0:51,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jailer"
 section = "spawns"
-claim = "Spawns of jailer: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:53,29]; 289 [0:53,29]"
-sources = ["s289-n"]
+claim = "Spawns of jailer inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:53,29]"
+sources = ["s289-n", "void-npc-jailer"]
 status = "gap"
 see = "npcs/jailer"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jailer-black-knights-base"
 section = "spawns"
-claim = "Spawns of jailer_black_knights_base: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,29]"
-sources = ["void-npc"]
+claim = "Spawns of jailer_black_knights_base inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,29 (line 46)]. The 289 map file for this square has no spawn named jailer_black_knights_base; it has rows named jailer (not jailer_black_knights_base) at level:x,z [0:53,29] (1 rows in the file)"
+sources = ["s289-n", "void-npc-jailer-black-knights-base"]
 status = "gap"
 see = "npcs/jailer_black_knights_base"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lord-daquarius"
 section = "spawns"
-claim = "Spawns of lord_daquarius: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:12,16]; 289 [0:12,16]; Void [0:12,16]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of lord_daquarius inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:12,16]; Void local x,z (level: prefix only where the Void row has a level field) [12,16 (line 48)]"
+sources = ["s289-n", "void-npc-lord-daquarius"]
 status = "gap"
 see = "npcs/lord_daquarius"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 4, 289 4, Void 4. Tiles (level:x,z): 647 [0:50,37 0:52,23 0:52,28 0:52,33]; 289 [0:50,37 0:52,23 0:52,28 0:52,33]; Void [0:50,37 0:52,23 0:52,28 0:52,33]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:50,37 0:52,23 0:52,28 0:52,33]; Void local x,z (level: prefix only where the Void row has a level field) [50,37 (line 26) 52,23 (line 29) 52,28 (line 28) 52,33 (line 27)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:50,37 0:52,23 0:52,28 0:52,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-velrak-the-explorer"
 section = "spawns"
-claim = "Spawns of velrak_the_explorer: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:51,21]; 289 [0:51,21]; Void [0:51,22]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of velrak_the_explorer inside this mapsquare (world x 2880-2943, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:51,21]; Void local x,z (level: prefix only where the Void row has a level field) [51,22 (line 49)]"
+sources = ["s289-n", "void-npc-velrak-the-explorer"]
 status = "gap"
 see = "npcs/velrak_the_explorer"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq3-bk-captain-outside-storage-multi"
 section = "spawns"
-claim = "Spawns of vkq3_bk_captain_outside_storage_multi: 647 file 1. Tiles (level:x,z): 647 [0:35,10]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named vkq3_bk_captain_outside_storage_multi. Void's spawn rows for this square have no row named vkq3_bk_captain_outside_storage_multi; it has rows named captain_gilroy (not vkq3_bk_captain_outside_storage_multi) at Void local x,z (level: prefix only where the Void row has a level field) [35,10 (line 47)]"
+sources = ["s289-n", "void-npc-vkq3-bk-captain-outside-storage-multi"]
 status = "gap"
 see = "npcs/vkq3_bk_captain_outside_storage_multi"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq3-bk-lackey-outside-storage-multi"
 section = "spawns"
-claim = "Spawns of vkq3_bk_lackey_outside_storage_multi: 647 file 1. Tiles (level:x,z): 647 [0:33,10]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named vkq3_bk_lackey_outside_storage_multi. Void's spawn rows for this square have no row named vkq3_bk_lackey_outside_storage_multi; it has rows named black_knight_void_stares_back (not vkq3_bk_lackey_outside_storage_multi) at Void local x,z (level: prefix only where the Void row has a level field) [33,10 (line 50)]"
+sources = ["s289-n", "void-npc-vkq3-bk-lackey-outside-storage-multi"]
 status = "gap"
 see = "npcs/vkq3_bk_lackey_outside_storage_multi"
 impl = "content/647/maps/n45_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

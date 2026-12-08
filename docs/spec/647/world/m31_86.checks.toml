@@ -1,0 +1,31 @@
+[[checks]]
+fact = "npc-big-monolith-yewnocks-cave"
+claim_hash = "1a6ae9612f"
+result = "ok"
+detail = "Void data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml lines 2-5 list 4 big_monolith_yewnocks_cave rows at absolute (2019,5533), (2019,5536), (2020,5525), (2022,5533). Local = x-1984, z-5504 (region 31/86 origin, all inside 1984-2047 / 5504-5567): (35,29), (35,32), (36,21), (38,29), matching the claim. Count 4 matches. No level field in the row format. Not checked: commit e235f58 (Bash is disabled, so I could not run git to confirm the working tree is at that commit)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-monolith-yewnocks-cave"
+claim_hash = "7a20de17dc"
+result = "ok"
+detail = "Void yewnocks_cave.npc-spawns.toml line 6: small_monolith_yewnocks_cave at (2023,5537), local (2023-1984, 5537-5504) = (39,33). Count 1 matches. Not checked: commit e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-golrie-crate-1x1"
+claim_hash = "d3a0f08846"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml (working tree, not the pinned e235f58; Bash unavailable so the commit could not be checked): line 6 is { id = \"small_monolith_yewnocks_cave\", x = 2023, y = 5537 }, which is local (2023-1984, 5537-5504) = (39,33). Grep of ~/src/void for pog_golrie_crate returns no matches, so no row is named pog_golrie_crate_1x1. Numbers: 1984/2047 and 5504/5567 are the square bounds (31*64, 86*64); 39, 33, 6 (line) all match. The file has no level field on this row, so no prefix is needed. Void code is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-golrie-crate-2x2"
+claim_hash = "b2af95c2df"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml (working tree, not the pinned e235f58; Bash unavailable so the commit could not be checked): line 2 (2019,5533) -> local (35,29); line 3 (2019,5536) -> (35,32); line 4 (2020,5525) -> (36,21); line 5 (2022,5533) -> (38,29). All four are named big_monolith_yewnocks_cave and have no level field. Grep of ~/src/void for pog_golrie_crate returns no matches, so no row is named pog_golrie_crate_2x2. Numbers: 1984, 5504, 35, 29, 32, 36, 21, 38, lines 2/3/4/5 all match. Void code is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

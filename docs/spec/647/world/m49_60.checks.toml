@@ -1,0 +1,89 @@
+[[checks]]
+fact = "npc-giantspider2"
+claim_hash = "e77e8584a0"
+result = "ok"
+detail = "289 content/289/maps/n49_60.jm2 lines 1,4,7,8,9,12,16,18,20,23,26,30 (all giantspider2, level 0): 0:26,42 0:27,52 0:29,49 0:29,55 0:30,43 0:32,37 0:33,48 0:35,43 0:35,54 0:37,48 0:41,37 0:45,47. Count 12; the first six tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon"
+claim_hash = "f7be20aefc"
+result = "ok"
+detail = "289 content/289/maps/n49_60.jm2 line 29: '0 45 10: red_dragon'. It is the only red_dragon in the file, so the count is 1 at 0:45,10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones-burnt"
+claim_hash = "9c55a787f2"
+result = "ok"
+detail = "289 content/289/maps/o49_60.jm2 lines 2-7: bones_burnt 1 at 0 42 12, 0 43 10, 0:43,13, 0:48,16, 0:49,10, 0:51,16. That is 6 ground spawns, and the claim's tile list matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial-empty"
+claim_hash = "4ceb64f93b"
+result = "ok"
+detail = "289 content/289/maps/o49_60.jm2 line 8: '0 60 9: vial_empty 1'. The count is 1 at 0:60,9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "08e421f50f"
+result = "ok"
+detail = "289 n49_60.jm2 has 17 spider rows (lines 2,3,5,6,10,11,13,14,15,17,19,21,22,24,25,27,28); the first six, 0:26,47 0:27,39 0:28,41 0:28,47 0:30,46 0:31,49, match the claim, and the remaining 11 are as listed. void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 101-117 (North of Red Dragon Isle) hold 17 spider rows that convert to 25,45 27,39 28,41 28,47 30,46 31,49 32,46 32,53 33,43 35,41 35,49 37,42 37,45 38,38 40,47 41,43 42,45, matching the claim's 17 Void tiles and line numbers. Numbers checked: 289 count 17, Void count 17, lines 101-117, first six 289 tiles, all coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-burnt-bones"
+claim_hash = "0399769c9f"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml lines 89-94 hold burnt_bones at 3178,3852 / 3179,3853 / 3179,3850 / 3185,3850 / 3187,3856 / 3184,3856, which convert to 42,12 / 43,13 / 43,10 / 49,10 / 51,16 / 48,16, matching the claim's 6 tiles and line numbers. Each row has delay = 100. The other burnt_bones rows in the file (lines 157-160, 190-197) fall outside x 3136-3199, z 3840-3903. Numbers checked: 6, 100, lines 89-94, all coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-sapphire"
+claim_hash = "4fb959d6b4"
+result = "ok"
+detail = "289 content/289/maps/o49_60.jm2 line 1: 0 34 45 sapphire 1, the only sapphire row in the file. void wilderness.item-spawns.toml line 95: sapphire at 3170,3885 with delay = 1000, local 34,45, the only sapphire row in the file. Numbers checked: 1, 1, 34, 45, line 95, delay 1000."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial"
+claim_hash = "c03df111ed"
+result = "ok"
+detail = "void wilderness.item-spawns.toml line 96: vial at 3196,3849 with delay = 50, local 60,9. The other vial row (line 86, 3188,3839) lies at z below 3840, outside the square. Numbers checked: 1, 60, 9, 50, line 96."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-spider-mid"
+claim_hash = "d4d77c2bfc"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (working tree, not pinned to e235f58; git could not be run here): 12 giant_spider_mid rows at lines 107-118, all inside the square. Local x,z (x-3136, z-3840) match the claim for every line: 107 29,55; 108 35,54; 109 23,50; 110 29,49; 111 33,48; 112 37,48; 113 45,47; 114 30,43; 115 35,43; 116 24,40; 117 32,37; 118 41,37. Count 12 matches. No level field, so no level prefix. Void is later code and is judged on content only. Side note, not part of the claim: 289 n49_60.jm2 has giantspider2 at 12 tiles that differ from Void's set (289-only 26,42 and 27,52; Void-only 23,50 and 24,40). The claim does not assert that the two sets agree."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon3"
+claim_hash = "b96b94ec82"
+result = "ok"
+detail = "289 content/289/maps/n49_60.jm2 line 29 is '0 45 10: red_dragon'. No red_dragon3 row exists in the file (only red_dragon, at line 29). Void wilderness.npc-spawns.toml line 269 is red_dragon_deep at 3181,3850 (local 45,10). The grep for red_dragon shows no red_dragon3 row. Both sources place a dragon at local 45,10 under different names (red_dragon in 289, red_dragon_deep in Void), so the tile is supported but the name red_dragon3 is not. The claim that neither source has a row named red_dragon3 is accurate. Numbers checked: 45,10 (both sources), 1 row (289), line 269 (Void). Void is taken from the working tree, not pinned to e235f58, because git could not be run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon-deep"
+claim_hash = "86b2601ae7"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 269: red_dragon_deep at 3181,3850, which is local 45,10 (3181-3136=45, 3850-3840=10). Count of red_dragon_deep rows in the file is 1, matching 'Void 1'. The only red_dragon_deep row is line 269. 289 n49_60.jm2 line 29 has red_dragon (not red_dragon_deep) at 0 45 10, and has no red_dragon_deep row, which matches the claim. Void is taken from the working tree, not pinned to e235f58, because git could not be run."
+checked = "2026-12-08"
+by = "haiku-5.5"

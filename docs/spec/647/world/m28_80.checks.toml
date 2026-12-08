@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-the-inadequacy-dream-world"
+claim_hash = "b9794f09df"
+result = "ok"
+detail = "void data/area/realm/dream_world/dream_world.npc-spawns.toml@e235f58 line 11: { id = \"the_inadequacy_dream_world\", x = 1823, y = 5149, level = 2, members = true }. Local x = 1823-1792 = 31 and local z = 5149-5120 = 29, so the tile is [2:31,29]. The row has a level field (level = 2), so the '2:' prefix is correct. It is the only row inside x 1792-1855, z 5120-5183: the other rows are at x < 1792 or y outside 5120-5183 (e.g. me_male at 1823,5087 is a different NPC). Count 1 matches. The bounds 1792/1855/5120/5183 come from the spec header (28x64, 80x64), not from the Void file; they are the square definition used for the test. The wander_ranges and dream_mentor files also mention the NPC but are not spawn rows and are not cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dream-inadequacy"
+claim_hash = "f326bcbbcd"
+result = "ok"
+detail = "Source: data/area/realm/dream_world/dream_world.npc-spawns.toml in ~/src/void (working-tree copy, not checked out at e235f58; Bash is unavailable, so the commit could not be verified). The file has 13 lines of spawn rows. No row is named dream_inadequacy. Line 11 is { id = \"the_inadequacy_dream_world\", x = 1823, y = 5149, level = 2, members = true }. That is the only row inside x 1792-1855, z 5120-5183. The other rows fall outside it: me_male is at z 5087, the ethereal rows are at x <= 1787 with z <= 5112 or x 1734-1787, and shooting_star is at x 2058. Numbers: 1823, 5149, level 2 and line 11 are in the source. 31 = 1823-1792 and 29 = 5149-5120 are derived from the source x,y and the square origin. The bounds 1792, 1855, 5120 and 5183 come from the square definition, not from the file; they match the mapsquare given in the task."
+checked = "2026-12-08"
+by = "haiku-5.5"

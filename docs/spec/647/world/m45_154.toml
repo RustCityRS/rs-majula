@@ -105,9 +105,24 @@ kind = "289"
 ref = "content/289/maps/n45_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bat"
 kind = "void"
-ref = "data/area/asgarnia/burthorpe/heroes_guild/heroes_guild.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon2"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/heroes_guild/heroes_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon-ocean"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/heroes_guild/heroes_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-courage"
@@ -210,48 +225,51 @@ impl = "content/647/maps/l45_154.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36]; 289 [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36]"
-sources = ["s289-n"]
+claim = "Spawns of bat inside this mapsquare (world x 2880-2943, z 9856-9919; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36]"
+sources = ["s289-n", "void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
 impl = "content/647/maps/n45_154.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 5 at [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon"
 section = "spawns"
-claim = "Spawns of blue_dragon: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:28,49]"
+claim = "Spawns of blue_dragon inside this mapsquare (world x 2880-2943, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,49]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/blue_dragon"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,49"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:28,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon2"
 section = "spawns"
-claim = "Spawns of blue_dragon2: 647 file 1. Tiles (level:x,z): 647 [0:28,49]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named blue_dragon2; it has rows named blue_dragon (not blue_dragon2) at level:x,z [0:28,49] (1 rows in the file). Void's spawn rows for this square have no row named blue_dragon2; it has rows named blue_dragon_ocean (not blue_dragon2) at Void local x,z (level: prefix only where the Void row has a level field) [28,49 (line 2)]"
+sources = ["s289-n", "void-npc-blue-dragon2"]
 status = "gap"
 see = "npcs/blue_dragon2"
 impl = "content/647/maps/n45_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,49]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon-ocean"
 section = "spawns"
-claim = "Spawns of blue_dragon_ocean: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,49]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon_ocean inside this mapsquare (world x 2880-2943, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,49 (line 2)]. The 289 map file for this square has no spawn named blue_dragon_ocean; it has rows named blue_dragon (not blue_dragon_ocean) at level:x,z [0:28,49] (1 rows in the file)"
+sources = ["s289-n", "void-npc-blue-dragon-ocean"]
 status = "gap"
 see = "npcs/blue_dragon_ocean"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-bat"
 section = "spawns"
-claim = "Spawns of giant_bat: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat inside this mapsquare (world x 2880-2943, z 9856-9919; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,51 (line 125) 16,55 (line 126) 54,31 (line 122) 56,40 (line 123) 59,36 (line 124)]. The 289 map file for this square has no spawn named giant_bat; it has rows named bat (not giant_bat) at level:x,z [0:9,51 0:16,55 0:54,31 0:56,40 0:59,36] (5 rows in the file)"
+sources = ["s289-n", "void-npc-giant-bat"]
 status = "gap"
 see = "npcs/giant_bat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

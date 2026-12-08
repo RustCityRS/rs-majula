@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "05e9aae35f"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 173-175 (read from the working tree; the pinned commit e235f58 was not re-read because Bash is unavailable): poltergeist_dungeoneering at x=423 y=4550 (line 173), x=423 y=4566 (line 174), x=423 y=4582 (line 175). Local (x-384, z-4544) = (39,6), (39,22), (39,38). The file has poltergeist_dungeoneering rows only at lines 155-189; the in-bounds ones are 173-175 (y=4534 and y=4614 fall outside 4544-4607). The rows have no level field, so no level prefix. Numbers: 423, 4550, 4566, 4582, 39, 6, 22, 38, 173, 174, 175, 3 all match. 384, 447, 4544, 4607 are the mapsquare bounds from the claim, not values in the Void file. Void code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "2c361f3de3"
+result = "ok"
+detail = "Source void-npc-rand-ghost-with-key-ghost (void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58). Verified against the working-tree copy of that file, not the commit: git show was unavailable (Bash disabled), so e235f58 itself is unchecked. The file and the whole ~/src/void tree contain no rand_ghost_with_key_ghost row (Grep, no matches). Rows in the z range 4544-4607 at x=423 are poltergeist_dungeoneering only: y=4550 (line 173), 4566 (line 174), 4582 (line 175). Local coordinates from base 384,4544 are (39,6), (39,22), (39,38), matching the claim. Adjacent rows y=4534 (line 172) and y=4614 (line 176) fall outside the square. Numbers checked: 423, 4550, 4566, 4582, 173, 174, 175 all match; 39, 6, 22, 38 are derived by subtraction and match. Square bounds 384, 447, 4544, 4607 are not stated in the file; they follow from the 64-tile mapsquare (6,71) and are not contradicted."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:farming_dirtpatch"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-farming-patch-orks-rift"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ft3-patch-empty"
 kind = "void"
 ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
 
@@ -58,18 +63,20 @@ impl = "content/647/maps/l25_64.jm2:1"
 [[facts]]
 id = "npc-farming-patch-orks-rift"
 section = "spawns"
-claim = "Spawns of farming_patch_orks_rift: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:40,24 0:48,26 0:54,33]"
-sources = ["void-npc"]
+claim = "Spawns of farming_patch_orks_rift inside this mapsquare (world x 1600-1663, z 4096-4159; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,24 (line 41) 48,26 (line 42) 54,33 (line 43)]"
+sources = ["void-npc-farming-patch-orks-rift"]
 status = "gap"
 see = "npcs/farming_patch_orks_rift"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ft3-patch-empty"
 section = "spawns"
-claim = "Spawns of ft3_patch_empty: 647 file 3. Tiles (level:x,z): 647 [0:40,24 0:48,26 0:54,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4096-4159; Void rows outside these bounds belong to other squares) have no row named ft3_patch_empty; it has rows named farming_patch_orks_rift (not ft3_patch_empty) at Void local x,z (level: prefix only where the Void row has a level field) [40,24 (line 41) 48,26 (line 42) 54,33 (line 43)]"
+sources = ["void-npc-ft3-patch-empty"]
+status = "gap"
 see = "npcs/ft3_patch_empty"
 impl = "content/647/maps/n25_64.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:40,24 0:48,26 0:54,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

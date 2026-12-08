@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-akthanakos-enakhras-temple"
+claim_hash = "0631bf732d"
+result = "ok"
+detail = "Void data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58 line 7: { id = akthanakos_enakhras_temple, x = 3105, y = 9297, level = 1 }. Local x = 3105-3072 = 33, local z = 9297-9280 = 17, level 1. Only one akthanakos row in the file; row is inside the square bounds. Matches 1:33,17 (line 7). Count 1 matches. Void source, not 289/cache; no date check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crust-of-ice-enakhras-temple"
+claim_hash = "f7c198dd77"
+result = "ok"
+detail = "Void data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58 line 4: { id = crust_of_ice_enakhras_temple, x = 3091, y = 9307, level = 1 }. Local x = 3091-3072 = 19, local z = 9307-9280 = 27, level 1. Only one crust row; inside bounds. Matches 1:19,27 (line 4). Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakhra-enakhras-temple"
+claim_hash = "f664c11068"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 6: { id = enakhra_enakhras_temple, x = 3104, y = 9286, level = 1 }. Local x = 3104-3072 = 32, local z = 9286-9280 = 6, level prefix 1. Matches 1:32,6 (line 6). Only one row for this id; all 9 rows lie inside the square. Read from the working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-furnace-grate-enakhras-temple"
+claim_hash = "730dc24819"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 5: { id = furnace_grate_enakhras_temple, x = 3115, y = 9323, level = 1 }. Local x = 3115-3072 = 43, local z = 9323-9280 = 43, level prefix 1. Matches 1:43,43 (line 5). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lazim-enakhras-temple"
+claim_hash = "768403cd8f"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 8: { id = lazim_enakhras_temple, x = 3127, y = 9325, members = true }. No level field, so no level prefix. Local x = 3127-3072 = 55, local z = 9325-9280 = 45. Matches 55,45 (line 8). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lazim-enakhras-temple-2"
+claim_hash = "12cc7bbd47"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 9: { id = lazim_enakhras_temple_2, x = 3102, y = 9311, level = 1 }. Local x = 3102-3072 = 30, local z = 9311-9280 = 31, level prefix 1. Matches 1:30,31 (line 9). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lazim-enakhras-temple-3"
+claim_hash = "41ad524e97"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 10: { id = lazim_enakhras_temple_3, x = 3108, y = 9320, level = 2 }. Local x = 3108-3072 = 36, local z = 9320-9280 = 40, level prefix 2. Matches 2:36,40 (line 10). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pentyn-enakhras-temple"
+claim_hash = "300bafd8ab"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 2: { id = pentyn_enakhras_temple, x = 3091, y = 9324, level = 1 }. Local x = 3091-3072 = 19, local z = 9324-9280 = 44, level prefix 1. Matches 1:19,44 (line 2). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pile-of-bones-enakhras-temple"
+claim_hash = "b5bc89b5a0"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 3: { id = pile_of_bones_enakhras_temple, x = 3104, y = 9307, level = 2 }. Local x = 3104-3072 = 32, local z = 9307-9280 = 27, level prefix 2. Matches 2:32,27 (line 3). Working tree read; e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-enakh-akthanakos-multinpc"
+claim_hash = "a2dea1be2e"
+result = "ok"
+detail = "Void data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml line 7: akthanakos_enakhras_temple x=3105 y=9297 level=1 -> local [1:33,17]. No row named enakh_akthanakos_multinpc (grep for 'enakh_' finds nothing). Read from working tree ~/src/void; git unavailable this session, so commit e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-dummy-fountain-multinpc"
+claim_hash = "5de5df178c"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 4: crust_of_ice_enakhras_temple x=3091 y=9307 level=1 -> local [1:19,27]. No row named enakh_dummy_fountain_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-dummy-furnace-multinpc"
+claim_hash = "62ffed8888"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 5: furnace_grate_enakhras_temple x=3115 y=9323 level=1 -> local [1:43,43]. No row named enakh_dummy_furnace_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-enakhra-multinpc"
+claim_hash = "1acbd9ddfb"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 6: enakhra_enakhras_temple x=3104 y=9286 level=1 -> local [1:32,6]. No row named enakh_enakhra_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-lazim-altar-multinpc"
+claim_hash = "ff6e26973b"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 10: lazim_enakhras_temple_3 x=3108 y=9320 level=2 -> local [2:36,40]. No row named enakh_lazim_altar_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-lazim-fallen-statue-east-multinpc"
+claim_hash = "bc43dbe98b"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 8: lazim_enakhras_temple x=3127 y=9325 has no level field -> local [55,45] with no level prefix. No row named enakh_lazim_fallen_statue_east_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-lazim-pedestal-multinpc"
+claim_hash = "a38eec1961"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 9: lazim_enakhras_temple_2 x=3102 y=9311 level=1 -> local [1:30,31]. No row named enakh_lazim_pedestal_multinpc. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enakh-pentyn"
+claim_hash = "1c0415b416"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 2: pentyn_enakhras_temple x=3091 y=9324 level=1 -> local [1:19,44]. No row named enakh_pentyn. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-3128"
+claim_hash = "70b5eaadf6"
+result = "ok"
+detail = "Void enakhras_temple.npc-spawns.toml line 3: pile_of_bones_enakhras_temple x=3104 y=9307 level=2 -> local [2:32,27]. No row named npc_3128. Working tree ~/src/void; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"

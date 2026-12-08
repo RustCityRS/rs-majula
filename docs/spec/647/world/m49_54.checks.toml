@@ -1,0 +1,296 @@
+[[checks]]
+fact = "take-bodyrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, controls_inventory, line 45): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Predates build. wiki-game-controls-533770 (revid 533770, 2011-04-29) does not mention the backpack; its only ground-item line (line 18) is the default action 'Take the most expensive (in shop value) item from the pile.' Respawn time and full-inventory message are not part of the claim text and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-earthrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, controls_inventory, line 45): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Predates build. wiki-game-controls-533770 (revid 533770, 2011-04-29) does not mention the backpack; its only ground-item line (line 18) is the default action 'Take the most expensive (in shop value) item from the pile.' Respawn time and full-inventory message are not part of the claim text and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "2720535f70"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 line 4: '0 14 51: darkbear' and line 5: '0 26 58: darkbear'. Level 0 at (14,51) and (26,58), matching the claimed 0:14,51 and 0:26,58. Count of 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "dbeada238e"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 lines 1-3: '0 9 25: giantspider1', '0 12 22: giantspider1', '0 13 26: giantspider1'. Level 0 at (9,25), (12,22), (13,26). Count of 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ikov-lucien2"
+claim_hash = "ba6c6542ce"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 line 7: \"0 40 20: ikov_lucien2\" = level 0, local (40,20). Only one ikov_lucien2 line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "c13e24bd70"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 lines 6, 8, 9: \"0 37 22: rat\", \"0 40 24: rat\", \"0 43 22: rat\". Three rat spawns at level 0: (37,22), (40,24), (43,22)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bodyrune"
+claim_hash = "394b078aa4"
+result = "ok"
+detail = "289 content/289/maps/o49_54.jm2 line 1: \"0 58 39: bodyrune 2\" = one ground spawn at level 0, (58,39). The \"2\" is the item quantity, which the claim does not state."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-earthrune"
+claim_hash = "a3c4f215aa"
+result = "ok"
+detail = "289 content/289/maps/o49_54.jm2 line 2: \"0 59 59: earthrune 1\" = one ground spawn at level 0, (59,59)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "dd736323df"
+result = "ok"
+detail = "289 n49_54.jm2 has no banker_3. Void varrock.npc-spawns.toml@e235f58 lines 46 and 47 are banker_3 at (3163,3490) and (3166,3490), both inside x 3136-3199 and z 3456-3519, so Void 2. Local tiles 27,34 and 30,34 match. No other banker_3 in this square across Void data. Numbers 2, 27, 34, 46, 30, 34, 47 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "8d2c478924"
+result = "ok"
+detail = "289 n49_54.jm2 has no banker_4. Void varrock.npc-spawns.toml@e235f58 lines 48 and 49 are banker_4 at (3163,3489) and (3166,3489), both inside the square, so Void 2. Local tiles 27,33 and 30,33 match. No other banker_4 in this square across Void data. Numbers 2, 27, 33, 48, 30, 33, 49 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bob-barter"
+claim_hash = "15a7d46876"
+result = "ok"
+detail = "289 n49_54.jm2 has no bob_barter (9 lines: giantspider1, darkbear, rat, ikov_lucien2). Void social/trade/exchange/grand_exchange.npc-spawns.toml@e235f58 line 3: bob_barter at (3156,3481), local 20,25, the only bob_barter row in Void data. Numbers 1, 20, 25, 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brugsen-bursen"
+claim_hash = "c05cf24105"
+result = "ok"
+detail = "289 n49_54.jm2 has no brugsen_bursen. Void grand_exchange.npc-spawns.toml@e235f58 line 8: brugsen_bursen at (3168,3475), local 32,19, the only such row in Void data. Numbers 1, 32, 19, 8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-short"
+claim_hash = "a36d992780"
+result = "ok"
+detail = "Void data/social/trade/exchange/grand_exchange.npc-spawns.toml line 6: grand_exchange_clerk_short x=3165 y=3491. Local 29,35 is 3165-3136 and 3491-3456; this is the only in-bounds row with that id, so count 1. 289 n49_54.jm2 has 9 unnamed spawn lines and no grand_exchange_clerk_short. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-tutor"
+claim_hash = "82b8c9b543"
+result = "ok"
+detail = "Void grand_exchange.npc-spawns.toml line 9: grand_exchange_tutor x=3161 y=3475. Local 25,19 is 3161-3136 and 3475-3456; count 1. 289 n49_54.jm2 lists only unnamed spawns, none named grand_exchange_tutor. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hofuthand"
+claim_hash = "d7d6c2a3dc"
+result = "ok"
+detail = "Void grand_exchange.npc-spawns.toml line 13: hofuthand x=3156 y=3498. Local 20,42 is 3156-3136 and 3498-3456; count 1. 289 n49_54.jm2 has no spawn named hofuthand. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murky-matt"
+claim_hash = "0f29be242b"
+result = "ok"
+detail = "Void grand_exchange.npc-spawns.toml line 12: murky_matt x=3173 y=3481. Local 37,25 is 3173-3136 and 3481-3456; count 1. 289 n49_54.jm2 has no spawn named murky_matt. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-relobo-blinyo"
+claim_hash = "a96ca6fe56"
+result = "ok"
+detail = "Void grand_exchange.npc-spawns.toml line 11: relobo_blinyo x=3152 y=3489. Local 16,33 is 3152-3136 and 3489-3456; count 1. 289 n49_54.jm2 has no spawn named relobo_blinyo. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-earth-rune"
+claim_hash = "ac55901797"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.item-spawns.toml line 34: earth_rune x=3199 y=3518 delay=100. Local 63,62 is 3199-3136 and 3518-3456; this is the only in-bounds earth_rune row, count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mind-rune"
+claim_hash = "8f1d7e78a2"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.item-spawns.toml line 36: mind_rune x=3194 y=3495 amount=2 delay=100. Local 58,39 is 3194-3136 and 3495-3456; this is the only in-bounds mind_rune row, count 1. The claim does not mention amount, and the source's amount=2 does not contradict it. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "e2e1df63d0"
+result = "ok"
+detail = "wiki-522720 (Body rune, revid 522720, 2011-05-13), line 61: 'A body rune respawns just east of the Grand Exchange, about every 40 seconds, giving you 2 runes every time it is picked up.' Matches the quoted claim. wiki-530185 (Earth rune, revid 530185, 2011-05-22), line 101: 'An earth rune respawns just north east of the Grand Exchange, near a [[wooden shield]].' Matches the quoted claim. Both revids are before the 2011-05-23 build date. Numbers: claim has 2 (2 runes); source has 2. Neither wiki text names mapsquare (49,54) or coordinates; the tie to this square is not in the cited text."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farid-morrisane"
+claim_hash = "bc33e4dc2c"
+result = "ok"
+detail = "Void data/social/trade/exchange/grand_exchange.npc-spawns.toml line 10: { id = \"farid_morrisane\", x = 3173, y = 3498 }. Local = (3173-3136, 3498-3456) = (37, 42). Matches claim [37,42 (line 10)]; only one farid row in the file. 289 content/289/maps/n49_54.jm2 lines 1-9 list giantspider1, darkbear, rat, ikov_lucien2 only; no farid_morrisane, so the 'no spawn named' claim holds. Numbers: 37, 42, line 10 all match. Void commit e235f58 not verified (Bash unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-blonde"
+claim_hash = "53e21e7c4d"
+result = "ok"
+detail = "Void data/social/trade/exchange/grand_exchange.npc-spawns.toml line 5: { id = \"grand_exchange_clerk_blonde\", x = 3165, y = 3488 }. Local = (3165-3136, 3488-3456) = (29, 32). Matches claim [29,32 (line 5)]. 289 content/289/maps/n49_54.jm2 lines 1-9 contain no grand_exchange_clerk_blonde. Numbers: 29, 32, line 5 all match. Void commit e235f58 not verified (Bash unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-brown"
+claim_hash = "2536d47a14"
+result = "ok"
+detail = "Void data/social/trade/exchange/grand_exchange.npc-spawns.toml line 7: { id = \"grand_exchange_clerk_brown\", x = 3164, y = 3491 }. Local = (3164-3136, 3491-3456) = (28, 35). Matches claim [28,35 (line 7)]. 289 content/289/maps/n49_54.jm2 lines 1-9 contain no grand_exchange_clerk_brown. Numbers: 28, 35, line 7 all match. Void commit e235f58 not verified (Bash unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-ponytail"
+claim_hash = "1e5caf9507"
+result = "ok"
+detail = "Void data/social/trade/exchange/grand_exchange.npc-spawns.toml line 4: { id = \"grand_exchange_clerk_ponytail\", x = 3164, y = 3488 }. Local = (3164-3136, 3488-3456) = (28, 32). Matches claim [28,32 (line 4)]. 289 content/289/maps/n49_54.jm2 lines 1-9 contain no grand_exchange_clerk_ponytail. Numbers: 28, 32, line 4 all match. Void commit e235f58 not verified (Bash unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "4be580dc80"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 lines 1-9 name only giantspider1, darkbear, rat, ikov_lucien2: no banker1. Void varrock.npc-spawns.toml lines 46-47 are banker_3 at abs (3163,3490) and (3166,3490); local = abs minus (3136,3456) gives 27,34 and 30,34 as claimed. No row named banker1 in the square. Read from working tree, not e235f58 (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "5d06a90929"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no banker2. Void varrock.npc-spawns.toml lines 48-49 are banker_4 at abs (3163,3489) and (3166,3489); local 27,33 and 30,33 as claimed. No row named banker2 in the square. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-bob-barter"
+claim_hash = "e1db970f64"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_bob_barter. Void grand_exchange.npc-spawns.toml line 3 is bob_barter at abs (3156,3481); local 20,25 as claimed. No row named exchange_bob_barter. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-brugsen"
+claim_hash = "83486f4149"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_brugsen. Void grand_exchange.npc-spawns.toml line 8 is brugsen_bursen at abs (3168,3475); local 32,19 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-farid-m"
+claim_hash = "da11079077"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_farid_m. Void grand_exchange.npc-spawns.toml line 10 is farid_morrisane at abs (3173,3498); local 37,42 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-hofuthand"
+claim_hash = "91f68eba19"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_hofuthand. Void grand_exchange.npc-spawns.toml line 13 is hofuthand at abs (3156,3498); local 20,42 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-murky-matt"
+claim_hash = "c7e0051165"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_murky_matt. Void grand_exchange.npc-spawns.toml line 12 is murky_matt at abs (3173,3481); local 37,25 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-exchange-tutor"
+claim_hash = "9850c5f5e7"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no exchange_tutor. Void grand_exchange.npc-spawns.toml line 9 is grand_exchange_tutor at abs (3161,3475); local 25,19 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk"
+claim_hash = "fbb8f417a5"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no grand_exchange_clerk. Void grand_exchange.npc-spawns.toml line 4 is grand_exchange_clerk_ponytail at abs (3164,3488); local 28,32 as claimed. No plain grand_exchange_clerk row in the square. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-6529"
+claim_hash = "54622bddef"
+result = "ok"
+detail = "289 n49_54.jm2 lines 1-9: no grand_exchange_clerk_6529. Void grand_exchange.npc-spawns.toml line 6 is grand_exchange_clerk_short at abs (3165,3491); local 29,35 as claimed. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-6530"
+claim_hash = "9a647682d6"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 (10 lines, npc-type entries such as 'giantspider1', 'darkbear', 'rat') has no spawn named grand_exchange_clerk_6530; a grep of content/289 for 'grand_exchange_clerk' matches nothing. Void data/social/trade/exchange/grand_exchange.npc-spawns.toml@e235f58 has no row named grand_exchange_clerk_6530; line 7 is { id = \"grand_exchange_clerk_brown\", x = 3164, y = 3491 }, which is local [28,35] for square origin (3136,3456). Line numbers, coordinates and local offsets all match. Caveat: the commit hash e235f58 could not be checked (git was unavailable); the file content was read from the working tree at ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grand-exchange-clerk-6531"
+claim_hash = "f4a7e62361"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 has no spawn named grand_exchange_clerk_6531; a grep of content/289 for 'grand_exchange_clerk' matches nothing. Void data/social/trade/exchange/grand_exchange.npc-spawns.toml has no row named grand_exchange_clerk_6531; line 5 is { id = \"grand_exchange_clerk_blonde\", x = 3165, y = 3488 }, which is local [29,32]. Line numbers and offsets match. Caveat: commit e235f58 not checked (git unavailable); working-tree file read instead."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-relobo-blinyo-logs"
+claim_hash = "42fb173719"
+result = "ok"
+detail = "289 content/289/maps/n49_54.jm2 has no spawn named relobo_blinyo__logs; a grep of content/289 for 'relobo' matches nothing. Void data/social/trade/exchange/grand_exchange.npc-spawns.toml has no row named relobo_blinyo__logs; line 11 is { id = \"relobo_blinyo\", x = 3152, y = 3489 }, which is local [16,33]. Line numbers and offsets match. Caveat: commit e235f58 not checked (git unavailable); working-tree file read instead."
+checked = "2026-12-08"
+by = "haiku-5.5"

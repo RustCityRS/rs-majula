@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-chaos-dwarf-hand-cannoneer-keldagrim-tunnels"
+claim_hash = "63c8e2ca72"
+result = "ok"
+detail = "Numbers: 5 spawns; bounds 1664-1727 and 5824-5887; lines 25-29. Void lines 25-29 give world 1691,5856 1693,5861 1695,5856 1697,5856 1701,5856 = local 27,32 29,37 31,32 33,32 37,32 (level 2). All 5 match the claim and are inside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-hand-cannoneer-keldagrim-tunnels-2"
+claim_hash = "963955f2af"
+result = "ok"
+detail = "Numbers: 5 spawns; bounds 1664-1727 and 5824-5887; lines 30-34. Void lines 30-34 give world 1691,5861 1693,5856 1695,5861 1697,5861 1699,5856 = local 27,37 29,32 31,37 33,37 35,32 (level 2). All 5 match the claim and are inside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-keldagrim-tunnels"
+claim_hash = "3f551e0de6"
+result = "ok"
+detail = "Numbers: 4 spawns; lines 2-5. Void lines 2-5 give world 1692,5855 1692,5860 1696,5855 1698,5862 = local 28,31 28,36 32,31 34,38 (level 2). All 4 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-keldagrim-tunnels-2"
+claim_hash = "313f16658a"
+result = "ok"
+detail = "Numbers: 5 spawns; lines 6-10. Void lines 6-10 give world 1691,5863 1694,5860 1695,5854 1696,5862 1700,5855 = local 27,39 30,36 31,30 32,38 36,31 (level 2). All 5 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-keldagrim-tunnels-3"
+claim_hash = "fefe5f7ce2"
+result = "ok"
+detail = "Numbers: 4 spawns; lines 11-14. Void lines 11-14 give world 1690,5855 1692,5862 1693,5863 1699,5854 = local 26,31 28,38 29,39 35,30 (level 2). All 4 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-keldagrim-tunnels-4"
+claim_hash = "77217d7026"
+result = "ok"
+detail = "Void keldagrim_tunnels.npc-spawns.toml lines 15-19 are chaos_dwarf_keldagrim_tunnels_4 at level 2: (1694,5855),(1694,5862),(1697,5854),(1697,5863),(1698,5860). Local = (30,31),(30,38),(33,30),(33,39),(34,36), matching 2:30,31 2:30,38 2:33,30 2:33,39 2:34,36. Count 5 matches 'Void 5'. Commit e235f58 not verified (Bash disabled); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-keldagrim-tunnels-5"
+claim_hash = "71bb4d83d8"
+result = "ok"
+detail = "Void keldagrim_tunnels.npc-spawns.toml lines 20-24 are chaos_dwarf_keldagrim_tunnels_5 at level 2: (1693,5854),(1695,5863),(1696,5860),(1698,5855),(1699,5863). Local = (29,30),(31,39),(32,36),(34,31),(35,39), matching 2:29,30 2:31,39 2:32,36 2:34,31 2:35,39. Count 5 matches 'Void 5'. Commit e235f58 not verified (Bash disabled); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwogre-keldagrim-tunnels"
+claim_hash = "6ba1525f2a"
+result = "ok"
+detail = "Void keldagrim_tunnels.npc-spawns.toml lines 35-40 are chaos_dwogre_keldagrim_tunnels at level 2: (1692,5864),(1693,5857),(1694,5864),(1695,5857),(1696,5864),(1697,5857). Local = (28,40),(29,33),(30,40),(31,33),(32,40),(33,33), matching all six claimed tiles. Count 6 matches 'Void 6'. Commit e235f58 not verified (Bash disabled); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-chaos-dwarf-13349"
+claim_hash = "f8906df594"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/tunnels/keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named chaos_dwarf_13349 in the file. Rows named chaos_dwarf_keldagrim_tunnels at line 2 (1692,5855 -> 2:28,31), line 3 (1692,5860 -> 2:28,36), line 4 (1696,5855 -> 2:32,31), line 5 (1698,5862 -> 2:34,38). All level = 2. Mapsquare bounds 1664-1727 / 5824-5887 are not in the Void file; they follow from square (26,91) and all rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-13350"
+claim_hash = "21f5dae50e"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named chaos_dwarf_13350. Rows named chaos_dwarf_keldagrim_tunnels_2 at line 6 (1691,5863 -> 2:27,39), line 7 (1694,5860 -> 2:30,36), line 8 (1695,5854 -> 2:31,30), line 9 (1696,5862 -> 2:32,38), line 10 (1700,5855 -> 2:36,31). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-13351"
+claim_hash = "e89cb9a918"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named chaos_dwarf_13351. Rows named chaos_dwarf_keldagrim_tunnels_3 at line 11 (1690,5855 -> 2:26,31), line 12 (1692,5862 -> 2:28,38), line 13 (1693,5863 -> 2:29,39), line 14 (1699,5854 -> 2:35,30). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-13352"
+claim_hash = "66afbba519"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named chaos_dwarf_13352. Rows named chaos_dwarf_keldagrim_tunnels_4 at line 15 (1694,5855 -> 2:30,31), line 16 (1694,5862 -> 2:30,38), line 17 (1697,5854 -> 2:33,30), line 18 (1697,5863 -> 2:33,39), line 19 (1698,5860 -> 2:34,36). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf-13353"
+claim_hash = "3d11677bdf"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named chaos_dwarf_13353. Rows named chaos_dwarf_keldagrim_tunnels_5 at line 20 (1693,5854 -> 2:29,30), line 21 (1695,5863 -> 2:31,39), line 22 (1696,5860 -> 2:32,36), line 23 (1698,5855 -> 2:34,31), line 24 (1699,5863 -> 2:35,39). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-cave-chaos-dwarf-arquebusier-female1"
+claim_hash = "87baf82235"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named ra4_cave_chaos_dwarf_arquebusier_female1. Rows named chaos_dwarf_hand_cannoneer_keldagrim_tunnels_2 at line 30 (1691,5861 -> 2:27,37), line 31 (1693,5856 -> 2:29,32), line 32 (1695,5861 -> 2:31,37), line 33 (1697,5861 -> 2:33,37), line 34 (1699,5856 -> 2:35,32). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-cave-chaos-dwarf-arquebusier-male"
+claim_hash = "acbf14365a"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named ra4_cave_chaos_dwarf_arquebusier_male. Rows named chaos_dwarf_hand_cannoneer_keldagrim_tunnels at line 25 (1691,5856 -> 2:27,32), line 26 (1693,5861 -> 2:29,37), line 27 (1695,5856 -> 2:31,32), line 28 (1697,5856 -> 2:33,32), line 29 (1701,5856 -> 2:37,32). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-cave-chaos-dwarf-dwogre"
+claim_hash = "62f1a11719"
+result = "ok"
+detail = "void keldagrim_tunnels.npc-spawns.toml (working-tree copy; commit e235f58 not checked). No row named ra4_cave_chaos_dwarf_dwogre. Rows named chaos_dwogre_keldagrim_tunnels at line 35 (1692,5864 -> 2:28,40), line 36 (1693,5857 -> 2:29,33), line 37 (1694,5864 -> 2:30,40), line 38 (1695,5857 -> 2:31,33), line 39 (1696,5864 -> 2:32,40), line 40 (1697,5857 -> 2:33,33). All level = 2. Bounds 1664-1727 / 5824-5887 are not in the Void file (see 13349)."
+checked = "2026-12-08"
+by = "haiku-5.5"

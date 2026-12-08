@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-desert-lizard-green"
+claim_hash = "e64646b14d"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml line 54: desert_lizard_green x=3438 y=3060 gives local 46,52 (3438-3392, 3060-3008). Only in-bounds row; line 49 (3384,3015) is x<3392 and excluded. Count 1. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 46, 52, 54, 1; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-lizard-orange"
+claim_hash = "694d84af29"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml line 53: desert_lizard_orange x=3414 y=3032 gives local 22,24. Only row for this type. Count 1. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 22, 24, 53, 1; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-lizard-yellow"
+claim_hash = "8dfbf8ba6c"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml: line 51 (3405,3059) gives 13,51; line 52 (3411,3034) gives 19,26; line 55 (3445,3031) gives 53,23. Line 50 (3386,3065) is x<3392 and excluded. Count 3. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 13, 51, 19, 26, 53, 23, lines 51/52/55, count 3; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-snake"
+claim_hash = "bfaef6fbaa"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml: line 29 (3396,3029) gives 4,21; line 30 (3397,3044) gives 5,36; line 31 (3398,3038) gives 6,30. Lines 27 and 28 have z<3008 and are excluded. Count 3. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 4, 21, 5, 36, 6, 30, lines 29/30/31, count 3; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "50c89814d7"
+result = "ok"
+detail = "Void data/entity/animal/dog/dog.npc-spawns.toml (path is data/entity/npc/animal/dog/dog.npc-spawns.toml): line 53 (3406,3014) gives 14,6; line 54 (3408,3013) gives 16,5; line 55 (3408,3016) gives 16,8; line 56 (3410,3015) gives 18,7. Lines 49-52 and 57 have z<3008 or x<3392 and are excluded. Count 4. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 14, 6, 16, 5, 16, 8, 18, 7, lines 53-56, count 4; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lizard"
+claim_hash = "3492bd742c"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml: line 14 (3404,3062) gives 12,54; line 15 (3441,3061) gives 49,53; line 16 (3445,3034) gives 53,26. Lines 12 and 13 have x=3387 (<3392) and are excluded. Count 3. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 12, 54, 49, 53, 53, 26, lines 14/15/16, count 3; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-lizard-green"
+claim_hash = "c64f75fbbd"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml: line 41 (3441,3059) gives 49,51; line 44 (3443,3033) gives 51,25; line 47 (3443,3059) gives 51,51. Lines 18 and 20 have x<3392 and are excluded. Count 3. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 49, 51, 51, 25, 51, 51, lines 41/44/47, count 3; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-lizard-orange"
+claim_hash = "417ec58185"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml: 24 in-bounds rows, lines 22-40, 42, 43, 45, 46, 48 (line 41 is green, lines 18-21 are x<3392). Local coordinates match every listed tile: 22=8,24; 23=10,53; 24=12,52; 25=15,59; 26=16,52; 27=19,57; 28=20,24; 29=20,41; 30=22,21; 31=25,28; 32=26,24; 33=27,26; 34=30,50; 35=32,51; 36=43,49; 37=43,54; 38=47,5; 39=47,57; 40=48,8; 42=51,4; the remaining four (43,45,46,48) are 51,9; 51,26; 51,39; 54,6. Count 24. Working tree read, not verified at e235f58 (git unavailable). Numbers checked: 24, all tile pairs, lines, count 24; bounds from header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-feud-desert-snake"
+claim_hash = "e6ce98e30c"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not separately checked). In-square rows (x 3392-3455, y 3008-3071): only three, all desert_snake: line 29 (3396,3029)->local 4,21; line 30 (3397,3044)->5,36; line 31 (3398,3038)->6,30. No row named feud_desert_snake in this file or anywhere in ~/src/void (grep). No level fields on these rows. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "a0cd27f38d"
+result = "ok"
+detail = "Void data/entity/npc/animal/dog/dog.npc-spawns.toml (working tree; e235f58 not separately checked). In-square jackal rows: line 53 (3406,3014)->14,6; line 54 (3408,3013)->16,5; line 55 (3408,3016)->16,8; line 56 (3410,3015)->18,7. No row named ics_little_jackal anywhere in ~/src/void (grep). No level fields. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-large1-green"
+claim_hash = "e0768038f9"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml (working tree; e235f58 not separately checked). Only in-square row: line 54 desert_lizard_green (3438,3060)->local 46,52. (Line 49, desert_lizard_green 3384,3015, is outside x 3392.) No row named slayer_lizard_large1_green anywhere in Void (grep). Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-large2-sandy"
+claim_hash = "8da99eea01"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (working tree; e235f58 not separately checked). In-square desert_lizard_yellow rows: line 51 (3405,3059)->13,51; line 52 (3411,3034)->19,26; line 55 (3445,3031)->53,23. (Line 50, 3386,3065, is outside x 3392.) No row named slayer_lizard_large2_sandy anywhere in Void. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-large3-sandy"
+claim_hash = "3fb2da4593"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (working tree; e235f58 not separately checked). Only in-square desert_lizard_orange row: line 53 (3414,3032)->local 22,24. No row named slayer_lizard_large3_sandy anywhere in Void. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-massive"
+claim_hash = "aadfa55648"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (working tree; e235f58 not separately checked). In-square rows named lizard: line 14 (3404,3062)->12,54; line 15 (3441,3061)->49,53; line 16 (3445,3034)->53,26. (Lines 12-13 are outside x 3392 or y 3008 range.) No row named slayer_lizard_massive anywhere in Void. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-small1-green"
+claim_hash = "cb0cfed691"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (working tree; e235f58 not separately checked). In-square small_lizard_green rows: line 41 (3441,3059)->49,51; line 44 (3443,3033)->51,25; line 47 (3443,3059)->51,51. (Lines 18 and 20 are outside x 3392.) No row named slayer_lizard_small1_green anywhere in Void. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-small2-sandy"
+claim_hash = "b792c5f417"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (working tree; e235f58 not separately checked). In-square small_lizard_orange rows, 24 total: lines 22-40 (20 of them shown in the claim, e.g. line 22 (3400,3032)->8,24 ... line 40 (3440,3016)->48,8), plus lines 42 (51,4), 43 (3443,3017)->51,9, 45 (3443,3034)->51,26, 46 (3443,3047)->51,39, 48 (3446,3014)->54,6. Every listed local coordinate matches its line. The '+4 more' are lines 43, 45, 46, 48. No row named slayer_lizard_small2_sandy anywhere in Void. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"

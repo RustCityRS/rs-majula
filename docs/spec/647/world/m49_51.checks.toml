@@ -1,0 +1,577 @@
+[[checks]]
+fact = "take-cook-egg"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29): lists F1 'Backpack inventory' and 'Take' as the default action on ground items, with no backpack wording there. Both sources predate the 2011-05-23 build. Respawn time and full-inventory message are not in either source and are not asserted by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-egg"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29): lists F1 'Backpack inventory' and 'Take' as the default action on ground items, with no backpack wording there. Both sources predate the 2011-05-23 build. Respawn time and full-inventory message are not in either source and are not asserted by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-pot-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29): lists F1 'Backpack inventory' and 'Take' as the default action on ground items, with no backpack wording there. Both sources predate the 2011-05-23 build. Respawn time and full-inventory message are not in either source and are not asserted by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-shears"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29): lists F1 'Backpack inventory' and 'Take' as the default action on ground items, with no backpack wording there. Both sources predate the 2011-05-23 build. Respawn time and full-inventory message are not in either source and are not asserted by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow"
+claim_hash = "3951429f35"
+result = "ok"
+detail = "s289-n n49_51.jm2: four plain cow lines, 0 18 61 (line 3), 0 24 54 (line 4), 0 37 59 (line 7), 0 61 56 (line 17), matching '289 4' and the tile list. No Void assertion is made here. 289 is later code, so judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer1"
+claim_hash = "593adf250c"
+result = "ok"
+detail = "s289 n49_51.jm2 line 2 '0 18 29: farmer1' and line 6 '0 29 60: farmer1' give 0:18,29 0:29,60, count 2; grep finds no other farmer1 line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fred-the-farmer"
+claim_hash = "75b4dd44a1"
+result = "ok"
+detail = "s289 n49_51.jm2 line 11 '0 53 9: fred_the_farmer' gives 0:53,9, count 1. The Void row is fred_the_farmer_lumbridge, which this claim does not cite."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "ecf452ebfd"
+result = "ok"
+detail = "289 n49_51.jm2 line 1: '0 6 33: goblin_armed' and line 5: '0 26 13: goblin_armed'. Count 2, level 0, tiles 0:6,33 and 0:26,13 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "357627f401"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 lines 14, 15, 16, 18, 19 are sheepunsheered at 0 58 3, 0 59 8, 0 61 5, 0 62 1, 0 62 8 -> local 0:58,3 0:59,8 0:61,5 0:62,1 0:62,8, count 5. Matches the claim's 289 count and tiles. (Void has no sheepunsheered entries; not needed for this claim.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-beefy-bill"
+claim_hash = "abb2e6a8a7"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58: one beefy_bill row, line 51 (3180,3320 -> 44,56), no level field. 289 n49_51.jm2 has no beefy_bill. Numbers checked: 1 (count), 44, 56, line 51. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-sheep"
+claim_hash = "773d03cd4c"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58: one black_sheep row, line 15 (3195,3275 -> 59,11), no level field. 289 n49_51.jm2 has no black_sheep. Numbers checked: 1 (count), 59, 11, line 15. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "5d68c8f689"
+result = "ok"
+detail = "289 n49_51.jm2 chicken lines 8 (0 49 13), 9 (0 50 15), 10 (0 51 14), 12 (0 53 14), 13 (0 55 13): 5 spawns, all listed. Void freds_farm.npc-spawns.toml@e235f58 chicken rows line 22 (3185,3278 -> 49,14) and line 23 (3189,3278 -> 53,14): 2 spawns, no level field. Lines 24-26 are chicken_brown, not chicken. Numbers checked: 289 count 5, Void count 2, tiles 0:49,13 0:50,15 0:51,14 0:53,14 0:55,13, Void 49,14 and 53,14, lines 22 and 23. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-2"
+claim_hash = "b6d01b1823"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 line 16 is the only cow_calf_2 row: x = 3166, y = 3321 = local 30,57 (line 16 matches). Count 1 matches. The bounds 3136-3199 / 3264-3327 do not appear in either source; they follow from square (49,51) at 64 tiles per square (49*64=3136, 51*64=3264, +63), and the only Void rows inside them are the ones listed. 289 n49_51.jm2 lines 1-19 contain no cow_calf_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-3"
+claim_hash = "601afcb096"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 line 17 is the only cow_calf_3 row: x = 3181, y = 3315 = local 45,51. Count 1 matches. Bounds are square arithmetic as in npc-cow-calf-2, not printed in either source. 289 n49_51.jm2 lines 1-19 contain no cow_calf_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drake"
+claim_hash = "62f5b383d2"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 lines 29-30: drake x 3166 y 3273 = local 30,9; drake x 3170 y 3275 = local 34,11. Count 2 matches. 289 n49_51.jm2 lines 1-19 contain no drake."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "ede362bcf5"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 line 31 is the only duck_grey_swim row: x 3170 y 3270 = local 34,6. Count 1 matches. Bounds as in npc-cow-calf-2. 289 n49_51.jm2 lines 1-19 contain no duck_grey_swim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-walk"
+claim_hash = "25182f1bf5"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 line 28 is the only duck_grey_walk row: x 3169 y 3274 = local 33,10. Count 1 matches. Bounds as in npc-cow-calf-2. 289 n49_51.jm2 lines 1-19 contain no duck_grey_walk."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "5fecc0b9d3"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 27: duck_swim x=3169,y=3270 -> local 33,6, no level field; only duck_swim row in the file, so count 1. 289 n49_51.jm2 has no duck_swim (entries: goblin_armed, farmer1, cow, chicken, fred_the_farmer, sheepunsheered)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duckling"
+claim_hash = "8d382d4cc8"
+result = "ok"
+detail = "Void count 2: line 32 duckling x=3172,y=3271 -> 36,7; line 33 duckling x=3173,y=3271 -> 37,7; no level fields. 289 n49_51.jm2 has no duckling."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-2"
+claim_hash = "a9f4020831"
+result = "ok"
+detail = "Void count 1: line 56 farmer_2 x=3149,y=3276 -> 13,12, no level field. 289 n49_51.jm2 has no farmer_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-crayfish-lumbridge"
+claim_hash = "7b5572ef5e"
+result = "ok"
+detail = "Void count 4, each with level = 0: line 3 x=3173,y=3274 -> 0:37,10; line 4 x=3174,y=3274 -> 0:38,10; line 5 x=3169,y=3266 -> 0:33,2; line 6 x=3168,y=3266 -> 0:32,2. 289 n49_51.jm2 has no fishing_spot_crayfish_lumbridge."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-machete-orange"
+claim_hash = "fe87c980b3"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 55 is the only goblin_machete_orange row: x=3142, y=3296 -> local 6,32, no level field. Count 1. 289 n49_51.jm2 has no goblin_machete_orange. Numbers checked: 1, 6, 32, line 55. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-spear-green"
+claim_hash = "d8966a6027"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 54 is the only goblin_spear_green row: x=3163, y=3279 -> local 27,15, no level field. Count 1. 289 n49_51.jm2 has no goblin_spear_green. Numbers checked: 1, 27, 15, line 54. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hay-bale"
+claim_hash = "a3bd8de00b"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml hay_bale rows are lines 36-46, 11 rows, all with level = 1 (prefix 1:). Local tiles: line 36 (3138,3303)->2,39; 37 (3139,3301)->3,37; 38 (3139,3305)->3,41; 39 (3140,3300)->4,36; 40 (3140,3303)->4,39; 41 (3140,3306)->4,42; 42 (3141,3299)->5,35; 43 (3141,3300)->5,36; 44 (3141,3302)->5,38; 45 (3141,3303)->5,39; 46 (3141,3306)->5,42. 289 n49_51.jm2 has no hay_bale. Numbers checked: 11, 1 (level), 2,39; 3,37; 3,41; 4,36; 4,39; 4,42; 5,35; 5,36; 5,38; 5,39; 5,42; lines 36-46. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hay-bales"
+claim_hash = "262b95b7da"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 34 is the only hay_bales row: x=3142, y=3303 -> local 6,39, no level field. Count 1. 289 n49_51.jm2 has no hay_bales. Numbers checked: 1, 6, 39, line 34. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry-farmer"
+claim_hash = "5316735d45"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 53 is the only larry_farmer row: x=3185, y=3292 -> local 49,28, members = true, no level field. Count 1. 289 n49_51.jm2 has no larry_farmer. Numbers checked: 1, 49, 28, line 53. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milk-seller"
+claim_hash = "57426eba0d"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 59 is the only milk_seller row: x=3189, y=3293 -> local 53,29, no level field. Count 1. 289 n49_51.jm2 has no milk_seller. Numbers checked: 1, 53, 29, line 59. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-millie-miller"
+claim_hash = "4919e8a0d5"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml line 8: millie_miller x=3169 y=3306, local 33,42 (3169-3136, 3306-3264). It is the only millie_miller row, so the count of 1 holds. Both coordinates fall inside the square bounds (3136-3199, 3264-3327). 289 n49_51.jm2: grep for 'millie' finds no spawn. Checked against the working tree of ~/src/void; the pinned commit e235f58 was not verified. Code source, not 2011, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-freds-farm"
+claim_hash = "8441223d11"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml: ram_freds_farm rows at line 47 (x=3196 y=3275, local 60,11, inside the square) and line 48 (x=3209 y=3262, outside x 3136-3199, so excluded). Count inside the square is 1. 289 n49_51.jm2: no 'ram_' spawn. Numbers 60,11, line 47 and count 1 match. Working tree of ~/src/void; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-freds-farm-2"
+claim_hash = "53ed686989"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml: ram_freds_farm_2 at line 49, x=3199 y=3270, local 63,6, count 1. 289 n49_51.jm2: no 'ram_' spawn. Numbers 63,6, line 49 and count 1 match. Working tree of ~/src/void; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-freds-farm-3"
+claim_hash = "37c6eadf35"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml: ram_freds_farm_3 at line 50, x=3195 y=3265, local 59,1, count 1. 289 n49_51.jm2: no 'ram_' spawn. Numbers 59,1, line 50 and count 1 match. Working tree of ~/src/void; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep"
+claim_hash = "72d45271a6"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml: exact id 'sheep' at line 9 (x=3197 y=3272, local 61,8) and line 10 (x=3197 y=3265, local 61,1); count 2. sheep_2, sheep_light_5 and similar ids are different names and are excluded. 289 n49_51.jm2: has 'sheepunsheered' rows but no spawn named exactly 'sheep'. Numbers 2, 61,8, 61,1, lines 9 and 10 match. Working tree of ~/src/void; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-penguin"
+claim_hash = "97131dba01"
+result = "ok"
+detail = "Void: one sheep_penguin row, line 12, x=3199,y=3267 = local 63,3 (inside the square; x=3199 is the last column). 289: no sheep_penguin. Numbers 63, 3, line 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zenevivia"
+claim_hash = "8d423ace23"
+result = "ok"
+detail = "Void: one zenevivia row, line 35, x=3143,y=3302 = local 7,38. 289: no zenevivia (grep finds none). Numbers 7, 38, line 35 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-egg"
+claim_hash = "16cda18ffd"
+result = "ok"
+detail = "void-item-egg: data/area/misthalin/lumbridge/freds_farm/freds_farm.item-spawns.toml line 4 = { id = 'egg', x = 3186, y = 3277, delay = 30 }. Local = (3186-3136, 3277-3264) = 50,13; inside the mapsquare bounds. Numbers checked: count 1 (one egg row in bounds), 50, 13, line 4, delay 30. All match. No level field, so no level prefix. Void code at working tree, not confirmed at commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-empty-pot"
+claim_hash = "9733b345a9"
+result = "ok"
+detail = "void-item-empty-pot: freds_farm.item-spawns.toml line 3 = { id = 'empty_pot', x = 3167, y = 3310, delay = 100 }. Local = (3167-3136, 3310-3264) = 31,46; inside bounds. Numbers checked: count 1, 31, 46, line 3, delay 100. All match. Working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shears"
+claim_hash = "d0c958095d"
+result = "ok"
+detail = "s289-o: content/289/maps/o49_51.jm2 line 1 = '0 16 42: shears 1' (level 0, x 16, z 42, count 1); the only shears row in the file. void-item-shears: freds_farm.item-spawns.toml line 6 = { id = 'shears', x = 3192, y = 3272, delay = 6 } -> local 56,8; line 7 = { id = 'shears', x = 3152, y = 3306, delay = 6 } -> local 16,42; both inside bounds. Numbers checked: 289 count 1, Void count 2, 289 tile 0:16,42, Void tiles 16,42 and 56,8, lines 7 and 6, delay 6 (both rows). All match. Void code at working tree, not confirmed at e235f58. 289 and Void are later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-super-large-egg"
+claim_hash = "5156159d31"
+result = "ok"
+detail = "void-item-super-large-egg: freds_farm.item-spawns.toml line 5 = { id = 'super_large_egg', x = 3191, y = 3276, delay = 100 }. Local = (3191-3136, 3276-3264) = 55,12; inside bounds. Numbers checked: count 1, 55, 12, line 5, delay 100. All match. Working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-50-50-crayfish"
+claim_hash = "ed0e91dcc1"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (complete file, 19 rows): no row named 0_50_50_crayfish and no crayfish row at all. Void data/area/misthalin/lumbridge/freds_farm/freds_farm.npc-spawns.toml (working tree): no row named 0_50_50_crayfish; rows fishing_spot_crayfish_lumbridge at file line 3 (3173,3274 -> local 37,10, level 0), line 4 (3174,3274 -> 38,10), line 5 (3169,3266 -> 33,2), line 6 (3168,3266 -> 32,2); all four inside the square. Numbers checked: level 0 (all four rows have level = 0), 32,2 / 33,2 / 37,10 / 38,10, lines 3/4/5/6: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "96fee9d160"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no chicken_brown row; 5 chicken rows at 0 49 13, 0 50 15, 0 51 14, 0 53 14, 0 55 13 (file lines 8, 9, 10, 12, 13). Void freds_farm.npc-spawns.toml: chicken_brown at file line 24 (3191,3277 -> 55,13), line 25 (3190,3278 -> 54,14), line 26 (3187,3278 -> 51,14); 3 rows, all inside the square. Numbers checked: 3, 5 rows, 51,14 (line 26), 54,14 (line 25), 55,13 (line 24), 49,13, 50,15, 53,14: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12362"
+claim_hash = "28f6d1b710"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_12362 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56 (file lines 3, 4, 7, 17). Void freds_farm.npc-spawns.toml: no cow_12362 row; cow_2 at file line 18 (3154,3325 -> 18,61) and line 19 (3197,3320 -> 61,56). Numbers checked: 4 rows, 18,61 (line 18), 61,56 (line 19), 0:24,54 and 0:37,59 as listed: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12363"
+claim_hash = "53d3e66502"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_12363 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56. Void freds_farm.npc-spawns.toml: no cow_12363 row; cow_brown_2 at file line 20 (3160,3318 -> 24,54). Numbers checked: 4 rows, 24,54, line 20: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12365"
+claim_hash = "6add93a02f"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_12365 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56. Void freds_farm.npc-spawns.toml: no cow_12365 row; cow_light_spots_2 at file line 21 (3173,3323 -> 37,59). Numbers checked: 4 rows, 37,59, line 21: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-2"
+claim_hash = "72e5dafb41"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_2 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56. Void freds_farm.npc-spawns.toml: cow_2 at file lines 18 (3154,3325 -> 18,61) and 19 (3197,3320 -> 61,56); both inside the square, so Void count 2 holds. Numbers checked: 2 rows, 4 rows, 18,61 (line 18), 61,56 (line 19): all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-brown-2"
+claim_hash = "a01dd87cd0"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_brown_2 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56. Void freds_farm.npc-spawns.toml: cow_brown_2 at file line 20 only (3160,3318 -> 24,54); count 1. Numbers checked: 1 row, 4 rows, 24,54, line 20: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12364"
+claim_hash = "946cf63792"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_calf_12364 row. Void freds_farm.npc-spawns.toml: no cow_calf_12364 row; cow_calf_2 at file line 16 (3166,3321 -> 30,57). Numbers checked: 30,57 and line 16: both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12366"
+claim_hash = "b25e9fb1f4"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_calf_12366 row. Void freds_farm.npc-spawns.toml: no cow_calf_12366 row; cow_calf_3 at file line 17 (3181,3315 -> 45,51). Numbers checked: 45,51 and line 17: both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-light-spots-2"
+claim_hash = "9e59a7c180"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows): no cow_light_spots_2 row; 4 cow rows at 0 18 61, 0 24 54, 0 37 59, 0 61 56. Void freds_farm.npc-spawns.toml: cow_light_spots_2 at file line 21 only (3173,3323 -> 37,59); count 1. Numbers checked: 1 row, 4 rows, 37,59, line 21: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "c8d0fcad65"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (19 rows, complete): no row named duck; names are goblin_armed, farmer1, cow, chicken, fred_the_farmer, sheepunsheered. Void data/area/misthalin/lumbridge/freds_farm/freds_farm.npc-spawns.toml: no row named duck; line 27 is duck_swim x=3169 y=3270 = local 33,6 (3169-3136, 3270-3264), no level field so no prefix. Numbers: 33, 6, line 27 all match. Void read from the ~/src/void working tree (grep), not the e235f58 blob (git show unavailable), so the commit match is unverified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "aee5d03531"
+result = "ok"
+detail = "289 n49_51.jm2: no row named duck_female. Void freds_farm.npc-spawns.toml: no row named duck_female; line 31 is duck_grey_swim x=3170 y=3270 = local 34,6. Numbers: 34, 6, line 31 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-ducklings"
+claim_hash = "b1e825052a"
+result = "ok"
+detail = "289 n49_51.jm2 (complete 19-row file): no row named duck_update_ducklings. The claim cites only the 289 source; no numbers in the claim. (Void also has no duck_update_ducklings row, but the claim does not assert that.)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-drake"
+claim_hash = "b25ab83aaf"
+result = "ok"
+detail = "289 n49_51.jm2: no row named duck_update_on_land_drake. Void freds_farm.npc-spawns.toml: no row named duck_update_on_land_drake; line 29 drake x=3166 y=3273 = local 30,9; line 30 drake x=3170 y=3275 = local 34,11 (no level fields). Numbers: 30, 9, 34, 11, lines 29 and 30 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-duck"
+claim_hash = "5b07bcc14c"
+result = "ok"
+detail = "289 n49_51.jm2: no row named duck_update_on_land_duck. Void freds_farm.npc-spawns.toml: no row named duck_update_on_land_duck; line 28 duck_grey_walk x=3169 y=3274 = local 33,10. Numbers: 33, 10, line 28 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer"
+claim_hash = "7ccc3f7bd3"
+result = "ok"
+detail = "289 n49_51.jm2: no row named farmer; rows named farmer1 at 0:18,29 (line 2) and 0:29,60 (line 6), 2 rows, matching the claim. Void freds_farm.npc-spawns.toml: rows named farmer at line 57 x=3154 y=3293 = local 18,29 and line 58 x=3193 y=3323 = local 57,59; both inside the square bounds; Void count 2. Numbers: 2, 18, 29, 57, 59, 0:29,60, 2 rows, lines 57 and 58 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fred-the-farmer-lumbridge"
+claim_hash = "85d0f88b08"
+result = "ok"
+detail = "289 n49_51.jm2: no row named fred_the_farmer_lumbridge; row fred_the_farmer at line 11, 0 53 9 = 0:53,9, 1 row, matching. Void freds_farm.npc-spawns.toml: line 7 fred_the_farmer_lumbridge x=3189 y=3273 = local 53,9; Void count 1. Numbers: 1, 53, 9, line 7, 1 row all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnomecopter-merchant"
+claim_hash = "458075d8bb"
+result = "ok"
+detail = "289 n49_51.jm2: no row named gnomecopter_merchant. Void freds_farm.npc-spawns.toml: no row named gnomecopter_merchant; line 51 beefy_bill x=3180 y=3320 = local 44,56. Numbers: 44, 56, line 51 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-mabel-multi"
+claim_hash = "d1d9230d5d"
+result = "ok"
+detail = "289 n49_51.jm2: no row named love_mabel_multi. Void freds_farm.npc-spawns.toml: no row named love_mabel_multi; line 34 hay_bales x=3142 y=3303 = local 6,39. Numbers: 6, 39, line 34 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-zenevivia-barn-multi"
+claim_hash = "36308e49b1"
+result = "ok"
+detail = "289 n49_51.jm2: no row named love_zenevivia_barn_multi. Void freds_farm.npc-spawns.toml: no row named love_zenevivia_barn_multi; line 35 zenevivia x=3143 y=3302 = local 7,38. Numbers: 7, 38, line 35 all match. Void read from working tree, not the e235f58 blob (unverified commit match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milkshop-keeper"
+claim_hash = "0b97de3c7f"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 has no milkshop_keeper row (names present: goblin_armed, farmer1, cow, chicken, fred_the_farmer, sheepunsheered). Void freds_farm.npc-spawns.toml@e235f58 has no milkshop_keeper row; line 59 is milk_seller x=3189,y=3293, which is local 53,29 (3189-3136, 3293-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-millie-the-miller"
+claim_hash = "08c2a490d5"
+result = "ok"
+detail = "289 n49_51.jm2 has no millie_the_miller row. Void freds_farm.npc-spawns.toml@e235f58 has no millie_the_miller row; line 8 is millie_miller x=3169,y=3306, which is local 33,42, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-multi-larry-lumb"
+claim_hash = "12438ad1d5"
+result = "ok"
+detail = "289 n49_51.jm2 has no peng_multi_larry_lumb row. Void freds_farm.npc-spawns.toml@e235f58 has no such row; line 53 is larry_farmer x=3185,y=3292, which is local 49,28, no level field (members flag only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-12369"
+claim_hash = "e132150ef2"
+result = "ok"
+detail = "289 n49_51.jm2 has no ram_12369 row. Void freds_farm.npc-spawns.toml@e235f58 has no ram_12369 row; line 47 is ram_freds_farm x=3196,y=3275, which is local 60,11, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-12370"
+claim_hash = "6489073964"
+result = "ok"
+detail = "289 n49_51.jm2 has no ram_12370 row. Void freds_farm.npc-spawns.toml@e235f58 has no ram_12370 row; line 49 is ram_freds_farm_2 x=3199,y=3270, which is local 63,6, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-12371"
+claim_hash = "7edeb9748f"
+result = "ok"
+detail = "289 n49_51.jm2 has no ram_12371 row. Void freds_farm.npc-spawns.toml@e235f58 has no ram_12371 row; line 50 is ram_freds_farm_3 x=3195,y=3265, which is local 59,1, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-1765"
+claim_hash = "0016fa8124"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_1765 row; its sheepunsheered rows are 0:58,3 0:59,8 0:61,5 0:62,1 0:62,8 (5 rows, lines 14, 15, 16, 18, 19). Void freds_farm.npc-spawns.toml@e235f58 has no sheep_1765 row; line 11 is sheep_2 x=3197,y=3269, which is local 61,5, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-2"
+claim_hash = "bf587915ef"
+result = "ok"
+detail = "Void freds_farm.npc-spawns.toml@e235f58 has exactly 1 sheep_2 row inside the square: line 11, x=3197,y=3269, which is local 61,5, no level field. 289 n49_51.jm2 has no sheep_2 row; its sheepunsheered rows are the same 5 listed above (0:58,3 0:59,8 0:61,5 0:62,1 0:62,8). The bounds 3136-3199 and 3264-3327 are the square's world range (49*64 and 51*64); the Void-to-local offset (3136, 3264) matches every row checked here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5160"
+claim_hash = "eb2428f57e"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_5160 row; its sheepunsheered rows are the same 5 listed above. Void freds_farm.npc-spawns.toml@e235f58 has no sheep_5160 row; line 13 is sheep_light_5 x=3195,y=3272, which is local 59,8, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5161"
+claim_hash = "e22144e417"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_5161 row; its sheepunsheered rows are the same 5 listed above. Void freds_farm.npc-spawns.toml@e235f58 has no sheep_5161 row; line 14 is sheep_light_6 x=3194,y=3267, which is local 58,3, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-8876"
+claim_hash = "c66d9633a3"
+result = "ok"
+detail = "289 content/289/maps/n49_51.jm2 (lines 1-19) has no sheep_8876 spawn; its names are goblin_armed, farmer1, cow, chicken, fred_the_farmer, sheepunsheered. Void freds_farm.npc-spawns.toml (read from the working tree; e235f58 not checked, Bash unavailable) has no sheep_8876 row, and a grep of void/data finds none. Its line 15 is { id = black_sheep, x = 3195, y = 3275 }, local 3195-3136=59, 3275-3264=11, so [59,11]. Numbers checked: 59, 11, line 15 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-5"
+claim_hash = "2876a45813"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_light_5 and has sheepunsheered at 0 58 3 (line 14), 0 59 8 (line 15), 0 61 5 (line 16), 0 62 1 (line 18), 0 62 8 (line 19), 5 rows. Void freds_farm.npc-spawns.toml (working tree; e235f58 not checked) line 13 is { id = sheep_light_5, x = 3195, y = 3272 }, local [59,8]; it is the only sheep_light_5 row in that file. Void lumbridge.npc-spawns.toml rows for sheep_light_5 (3197,3263 / 3202,3271) fall outside this square. Numbers checked: 1, 59, 8, line 13, 5 rows, 58,3, 59,8, 61,5, 62,1, 62,8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-6"
+claim_hash = "2bb0f9d25c"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_light_6 and has the same five sheepunsheered rows (lines 14, 15, 16, 18, 19). Void freds_farm.npc-spawns.toml (working tree; e235f58 not checked) line 14 is { id = sheep_light_6, x = 3194, y = 3267 }, local [58,3]; it is the only sheep_light_6 row in that file. Void lumbridge.npc-spawns.toml sheep_light_6 (3210,3274) falls outside this square. Numbers checked: 1, 58, 3, line 14, 5 rows, 59,8, 61,5, 62,1, 62,8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-shearer-the-thing"
+claim_hash = "98a5e9155a"
+result = "ok"
+detail = "289 n49_51.jm2 has no sheep_shearer_the_thing spawn. Void freds_farm.npc-spawns.toml (working tree; e235f58 not checked) has no sheep_shearer_the_thing row, and a grep of void/data finds none. Its line 12 is { id = sheep_penguin, x = 3199, y = 3267 }, local [63,3] (3199-3136=63, 3267-3264=3). Numbers checked: 63, 3, line 12 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-zombie-red-skirt-sword"
+claim_hash = "4504174576"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 8: { id = \"zombie_red_skirt_sword\", x = 3122, y = 9658 }. Inside the 3072-3135 / 9600-9663 bounds, this is the only row with this id (line 28 is x=3230,y=9906 and line 84 is x=3126,y=9865, both outside). Local coords: 3122-3072=50, 9658-9600=58, so [50,58]. Void 1 and line 8 match. Bounds 3072/3135/9600/9663 are the origin of mapsquare (48,150) from the feature header and do not appear in the Void file. Working tree checked, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-shorts"
+claim_hash = "170cf228ab"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 9: { id = \"zombie_tan_shorts\", x = 3124, y = 9651 }. Inside the bounds, this is the only row with this id (zombie_tan_shorts_axe rows are a different id). Local coords: 3124-3072=52, 9651-9600=51, so [52,51]. Void 1 and line 9 match. Bounds 3072/3135/9600/9663 are the mapsquare (48,150) origin from the feature header and do not appear in the Void file. Working tree checked, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-trousers"
+claim_hash = "1abd36c811"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 7: { id = \"zombie_tan_trousers\", x = 3119, y = 9647 }. Inside the bounds, this is the only row with this id (zombie_tan_trousers_axe rows are a different id). Local coords: 3119-3072=47, 9647-9600=47, so [47,47]. Void 1 and line 7 match. Bounds 3072/3135/9600/9663 are the mapsquare (48,150) origin from the feature header and do not appear in the Void file. Working tree checked, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-trousers-axe-2"
+claim_hash = "5f21b3968e"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 10: { id = \"zombie_tan_trousers_axe_2\", x = 3124, y = 9662 }. Inside the bounds, this is the only row with this id (line 25 is x=3224,y=9906 and line 83 is x=3124,y=9861, both outside). Local coords: 3124-3072=52, 9662-9600=62, so [52,62]. Void 1 and line 10 match. Bounds 3072/3135/9600/9663 are the mapsquare (48,150) origin from the feature header and do not appear in the Void file. Working tree checked, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-zombie-armed-sewer1"
+claim_hash = "59074f3f34"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58: no row named zombie_armed_sewer1 in the file. Rows inside x 3072-3135, y 9600-9663 are lines 7-10 only. Line 10 is zombie_tan_trousers_axe_2 at x=3124, y=9662, which is local (52,62), with no level field. Numbers: 3072, 3135, 9600, 9663 (square bounds, 48*64 and 150*64; not stated in the Void file), 52, 62, line 10 (matches). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer3"
+claim_hash = "df0366a72c"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58: no row named zombie_armed_sewer3 in the file. Line 8 is zombie_red_skirt_sword at x=3122, y=9658, which is local (50,58), with no level field. Numbers: 3072, 3135, 9600, 9663 (square bounds, not stated in the Void file), 50, 58, line 8 (matches). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-sewer1"
+claim_hash = "af83d0bbec"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58: no row named zombie_unarmed_sewer1 in the file. Line 7 is zombie_tan_trousers at x=3119, y=9647, which is local (47,47), with no level field. Numbers: 3072, 3135, 9600, 9663 (square bounds, not stated in the Void file), 47, 47, line 7 (matches). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-sewer3"
+claim_hash = "86e6050607"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58: no row named zombie_unarmed_sewer3 in the file. Line 9 is zombie_tan_shorts at x=3124, y=9651, which is local (52,51), with no level field. Numbers: 3072, 3135, 9600, 9663 (square bounds, not stated in the Void file), 52, 51, line 9 (matches). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -10,54 +10,79 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-man"
+kind = "void"
+ref = "data/activity/harvest_hollow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-man2"
+kind = "void"
+ref = "data/activity/harvest_hollow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-man3"
+kind = "void"
+ref = "data/activity/harvest_hollow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-man-2"
+kind = "void"
+ref = "data/activity/harvest_hollow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-man-3"
 kind = "void"
 ref = "data/activity/harvest_hollow.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "npc-man"
 section = "spawns"
-claim = "Spawns of man: 647 file 16, Void 16. Tiles (level:x,z): 647 [0:9,12 0:9,44 0:9,52 0:10,27 0:19,10 0:27,4 +10]; Void [0:9,12 0:9,44 0:9,52 0:10,27 0:19,10 0:27,4 +10]"
-sources = ["void-npc"]
+claim = "Spawns of man inside this mapsquare (world x 6208-6271, z 6272-6335; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,12 (line 23) 9,44 (line 24) 9,52 (line 25) 10,27 (line 26) 19,10 (line 27) 27,4 (line 28) 29,52 (line 29) 32,36 (line 30) 35,8 (line 31) 43,19 (line 32) 44,51 (line 33) 50,34 (line 34) 51,2 (line 35) 54,43 (line 36) 56,17 (line 37) 59,12 (line 38)]"
+sources = ["void-npc-man"]
 status = "gap"
 see = "npcs/man"
 impl = "content/647/maps/n97_98.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:9,12 0:9,44 0:9,52 0:10,27 0:19,10 0:27,4 +10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-man2"
 section = "spawns"
-claim = "Spawns of man2: 647 file 11. Tiles (level:x,z): 647 [0:14,39 0:20,53 0:21,29 0:34,26 0:36,16 0:39,2 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 6208-6271, z 6272-6335; Void rows outside these bounds belong to other squares) have no row named man2; it has rows named man_2 (not man2) at Void local x,z (level: prefix only where the Void row has a level field) [14,39 (line 77) 20,53 (line 78) 21,29 (line 79) 34,26 (line 80) 36,16 (line 81) 39,2 (line 82) 39,44 (line 83) 52,19 (line 84) 53,3 (line 85) 56,48 (line 86) 57,12 (line 87)]"
+sources = ["void-npc-man2"]
+status = "gap"
 see = "npcs/man2"
 impl = "content/647/maps/n97_98.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:14,39 0:20,53 0:21,29 0:34,26 0:36,16 0:39,2 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-man3"
 section = "spawns"
-claim = "Spawns of man3: 647 file 10. Tiles (level:x,z): 647 [0:5,55 0:7,39 0:8,22 0:13,2 0:36,54 0:41,36 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 6208-6271, z 6272-6335; Void rows outside these bounds belong to other squares) have no row named man3; it has rows named man_3 (not man3) at Void local x,z (level: prefix only where the Void row has a level field) [5,55 (line 117) 7,39 (line 118) 8,22 (line 119) 13,2 (line 120) 36,54 (line 121) 41,36 (line 122) 47,14 (line 123) 50,8 (line 124) 60,11 (line 125) 1:61,2 (line 126)]"
+sources = ["void-npc-man3"]
+status = "gap"
 see = "npcs/man3"
 impl = "content/647/maps/n97_98.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:5,55 0:7,39 0:8,22 0:13,2 0:36,54 0:41,36 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-man-2"
 section = "spawns"
-claim = "Spawns of man_2: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:14,39 0:20,53 0:21,29 0:34,26 0:36,16 0:39,2 +5]"
-sources = ["void-npc"]
+claim = "Spawns of man_2 inside this mapsquare (world x 6208-6271, z 6272-6335; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,39 (line 77) 20,53 (line 78) 21,29 (line 79) 34,26 (line 80) 36,16 (line 81) 39,2 (line 82) 39,44 (line 83) 52,19 (line 84) 53,3 (line 85) 56,48 (line 86) 57,12 (line 87)]"
+sources = ["void-npc-man-2"]
 status = "gap"
 see = "npcs/man_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-man-3"
 section = "spawns"
-claim = "Spawns of man_3: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:5,55 0:7,39 0:8,22 0:13,2 0:36,54 0:41,36 +4]"
-sources = ["void-npc"]
+claim = "Spawns of man_3 inside this mapsquare (world x 6208-6271, z 6272-6335; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,55 (line 117) 7,39 (line 118) 8,22 (line 119) 13,2 (line 120) 36,54 (line 121) 41,36 (line 122) 47,14 (line 123) 50,8 (line 124) 60,11 (line 125) 1:61,2 (line 126)]"
+sources = ["void-npc-man-3"]
 status = "gap"
 see = "npcs/man_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

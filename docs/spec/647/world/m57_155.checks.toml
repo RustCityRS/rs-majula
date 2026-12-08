@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-metarialus"
+claim_hash = "e7cec74b8e"
+result = "ok"
+detail = "void-npc-metarialus (data/area/morytania/port_phasmatys/distillery/port_phasmatys_distillery.npc-spawns.toml, read from the working tree; git was unavailable so the e235f58 commit was not confirmed). Line 2: { id = \"metarialus\", x = 3680, y = 9958 }. Local x = 3680-3648 = 32, local z = 9958-9920 = 38, so [32,38] matches, and the row lies inside the mapsquare bounds. No level field, so no level prefix. The file has one row, so the count is 1. A Grep of all of void/data finds metarialus spawns only in this file. Numbers checked: 1 (count), 32, 38, line 2, 3648, 3711, 9920, 9983 (bounds) all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"

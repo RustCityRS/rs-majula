@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-fungi-large"
+claim_hash = "9fff4da140"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 lines 85-89 are fungi_large at (2412,4370), (2416,4376), (2419,4374), (2420,4377), (2421,4370). Local coords (x-2368, z-4352) are 44,18 / 48,24 / 51,22 / 52,25 / 53,18, all inside the square. Count 5 and line numbers 85-89 match. No level field, so no level prefix. Void is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gatekeeper-2"
+claim_hash = "4733a8df73"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 line 78 is gatekeeper_2 at (2401,4378). Local coords are 33,26, inside the square. Count 1 and line 78 match. No level field. Void is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fairy-mindslayer-guard-multi"
+claim_hash = "d177ac5f88"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; commit e235f58 not verified by git): grep finds no row with id fairy_mindslayer_guard_multi. Line 78 is { id = \"gatekeeper_2\", x = 2401, y = 4378, members = true }, which is local (33,26) for square origin 2368,4352. Numbers checked: 33 and 26 (2401-2368, 4378-4352), line 78. The row has no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-mutated-zygomite-adult-cap"
+claim_hash = "d2461606c9"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; commit e235f58 not verified by git): grep finds no row with id slayer_mutated_zygomite_adult_cap. Lines 85-89 are fungi_large rows at world (2412,4370), (2416,4376), (2419,4374), (2420,4377), (2421,4370), which are local (44,18), (48,24), (51,22), (52,25), (53,18). Numbers checked: 44,18 (line 85); 48,24 (line 86); 51,22 (line 87); 52,25 (line 88); 53,18 (line 89). None of these rows has a level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

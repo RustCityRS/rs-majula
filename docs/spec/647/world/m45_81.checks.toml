@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-ancient-ranger"
+claim_hash = "2b1d65804c"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working-tree copy in ~/src/void, not checked against @e235f58): lines 379-383 are ancient_ranger at (2881,5220) (2882,5215) (2883,5223) (2887,5214) (2888,5220), which convert to local (1,36) (2,31) (3,39) (7,30) (8,36) with world x 2880-2943 and z 5184-5247. These are the only ancient_ranger rows in bounds (count 5). No level field, so no level prefix. Other ancient_ranger rows (393-397) have x<2880 and are outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ancient-warrior"
+claim_hash = "8d16103992"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working-tree copy, not checked against @e235f58): lines 376-378 are ancient_warrior at (2885,5204) (2888,5198) (2891,5203), which convert to local (5,20) (8,14) (11,19). These are the only ancient_warrior rows in bounds (count 3). Other ancient_warrior rows (387-392) have x<2880. No level field, so no level prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ashuelot-reis"
+claim_hash = "eb1dbbb4be"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working-tree copy, not checked against @e235f58): line 384 is ashuelot_reis at (2903,5206), which converts to local (23,22). It is the only ashuelot_reis row in the file (count 1). No level field, so no level prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blood-reaver"
+claim_hash = "e83cb72bb9"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working-tree copy, not checked against @e235f58): lines 385-386 are blood_reaver at (2882,5198) and (2896,5206), which convert to local (2,14) and (16,22). Rows 398-401 are blood_reaver at x 2869-2878, outside the square. Count 2 in bounds. No level field, so no level prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-godwars2-zaros-melee-fighter"
+claim_hash = "45e3be1355"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; I could not check out e235f58 because Bash is disabled here). Grep finds no row named godwars2_zaros* in the file. Rows in the square's bounds are ancient_warrior at lines 376 (2885,5204), 377 (2888,5198), 378 (2891,5203). Local coords (x-2880, z-5184) are 5,20 / 8,14 / 11,19, matching the claim. Those rows have no level field, so no prefix, as claimed. Numbers checked: 2880, 2943, 5184, 5247 (square bounds, from the task scope and not in the Void file), 376, 377, 378, 5,20, 8,14, 11,19. All coordinates and line numbers match the file; the bounds are not written in the source and were used as given."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars2-zaros-ranged-fighter"
+claim_hash = "88d0a597d3"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (working tree; e235f58 not checked out, Bash disabled). Grep finds no row named godwars2_zaros* in the file. Rows in the square's bounds are ancient_ranger at lines 379 (2881,5220), 380 (2882,5215), 381 (2883,5223), 382 (2887,5214), 383 (2888,5220). Local coords are 1,36 / 2,31 / 3,39 / 7,30 / 8,36, matching the claim. No level field, so no prefix. Numbers checked: 2880, 2943, 5184, 5247 (square bounds, from the task scope and not in the Void file), 379, 380, 381, 382, 383, 1,36, 2,31, 3,39, 7,30, 8,36. All match; the bounds are not written in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

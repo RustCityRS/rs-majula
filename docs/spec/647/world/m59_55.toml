@@ -30,7 +30,12 @@ kind = "cache"
 ref = "loc:seaweedrock_large"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ahoy-ghost-captain-1"
+kind = "void"
+ref = "data/area/morytania/dragontooth_island/dragontooth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ahoy-ghost-captain-2"
 kind = "void"
 ref = "data/area/morytania/dragontooth_island/dragontooth_island.npc-spawns.toml@e235f58"
 
@@ -72,18 +77,20 @@ impl = "content/647/maps/l59_55.jm2:1"
 [[facts]]
 id = "npc-ahoy-ghost-captain-1"
 section = "spawns"
-claim = "Spawns of ahoy_ghost_captain_1: 647 file 1. Tiles (level:x,z): 647 [0:16,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named ahoy_ghost_captain_1; it has rows named ahoy_ghost_captain_2 (not ahoy_ghost_captain_1) at Void local x,z (level: prefix only where the Void row has a level field) [16,40 (line 2)]"
+sources = ["void-npc-ahoy-ghost-captain-1"]
+status = "gap"
 see = "npcs/ahoy_ghost_captain_1"
 impl = "content/647/maps/n59_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ahoy-ghost-captain-2"
 section = "spawns"
-claim = "Spawns of ahoy_ghost_captain_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,40]"
-sources = ["void-npc"]
+claim = "Spawns of ahoy_ghost_captain_2 inside this mapsquare (world x 3776-3839, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,40 (line 2)]"
+sources = ["void-npc-ahoy-ghost-captain-2"]
 status = "gap"
 see = "npcs/ahoy_ghost_captain_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

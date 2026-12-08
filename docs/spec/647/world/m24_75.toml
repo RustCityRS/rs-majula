@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:loc_28422"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-small-scarab"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-scarab-uzer-mastaba"
 kind = "void"
 ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
 
@@ -49,18 +54,20 @@ impl = "content/647/maps/l24_75.jm2:1"
 [[facts]]
 id = "npc-small-scarab"
 section = "spawns"
-claim = "Spawns of small_scarab: 647 file 59. Tiles (level:x,z): 647 [0:14,34 0:15,27 0:16,23 0:17,37 0:18,18 0:18,22 +53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1536-1599, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named small_scarab; it has rows named small_scarab_uzer_mastaba (not small_scarab) at Void local x,z (level: prefix only where the Void row has a level field) [14,34 (line 4) 15,27 (line 5) 16,23 (line 6) 17,37 (line 7) 18,18 (line 8) 18,22 (line 9) 19,27 (line 10) 20,37 (line 11) 22,28 (line 12) 23,18 (line 13) 24,22 (line 14) 24,25 (line 15) 24,37 (line 16) 25,17 (line 17) 25,46 (line 18) 27,14 (line 19) 27,28 (line 20) 27,38 (line 21) 28,16 (line 22) 28,23 (line 23) +39 more]"
+sources = ["void-npc-small-scarab"]
+status = "gap"
 see = "npcs/small_scarab"
 impl = "content/647/maps/n24_75.jm2:1"
+note = "ours (647 spawn file, impl): 59 at [0:14,34 0:15,27 0:16,23 0:17,37 0:18,18 0:18,22 +53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-small-scarab-uzer-mastaba"
 section = "spawns"
-claim = "Spawns of small_scarab_uzer_mastaba: 647 file 0, Void 59. Tiles (level:x,z): 647 none; Void [0:14,34 0:15,27 0:16,23 0:17,37 0:18,18 0:18,22 +53]"
-sources = ["void-npc"]
+claim = "Spawns of small_scarab_uzer_mastaba inside this mapsquare (world x 1536-1599, z 4800-4863; Void rows outside these bounds belong to other squares): Void 59. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,34 (line 4) 15,27 (line 5) 16,23 (line 6) 17,37 (line 7) 18,18 (line 8) 18,22 (line 9) 19,27 (line 10) 20,37 (line 11) 22,28 (line 12) 23,18 (line 13) 24,22 (line 14) 24,25 (line 15) 24,37 (line 16) 25,17 (line 17) 25,46 (line 18) 27,14 (line 19) 27,28 (line 20) 27,38 (line 21) 28,16 (line 22) 28,23 (line 23) +39 more]"
+sources = ["void-npc-small-scarab-uzer-mastaba"]
 status = "gap"
 see = "npcs/small_scarab_uzer_mastaba"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

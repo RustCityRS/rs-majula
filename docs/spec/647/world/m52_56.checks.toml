@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "fcf747c9a0"
+result = "ok"
+detail = "Void @e235f58 (working tree HEAD = refs/heads/main = e235f58). wilderness.npc-spawns.toml:372 (3348,3612 -> local 20,28), :373 (3351,3631 -> 23,47), :374 (3380,3629 -> 52,45); daemonheim.npc-spawns.toml:25 (3390,3638 -> 62,54). Four in-bounds rows. Out of bounds: daemonheim :24 (x 3392), :26-30; wilderness :375 (z 3756). Numbers checked: 3328, 3391, 3584, 3647 (square bounds), 4, 20,28, 23,47, 52,45, 62,54, 372, 373, 374, 25 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lobster-wilderness"
+claim_hash = "9d1cdec5e7"
+result = "ok"
+detail = "Void @e235f58. wilderness.npc-spawns.toml:377 (3386,3627 -> local 58,43), :378 (3388,3608 -> local 60,24). Two in-bounds rows. daemonheim.npc-spawns.toml:44-46 (x 3403, 3411, 3439) are outside x 3328-3391. Numbers checked: 2, 58,43, 60,24, 377, 378, 3328, 3391, 3584, 3647 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rook-temple-trekking"
+claim_hash = "a6cb1daf20"
+result = "ok"
+detail = "Void @e235f58. wilderness.npc-spawns.toml:376 (3382,3617 -> local 54,33). One in-bounds row. daemonheim.npc-spawns.toml:39-43 (x 3396, 3406, 3417, 3474, 3497) are outside bounds. Numbers checked: 1, 54,33, 376, 3328, 3391, 3584, 3647 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend"
+claim_hash = "41fa010cad"
+result = "ok"
+detail = "Void @e235f58. wilderness.npc-spawns.toml:311-319 in bounds: 3362,3642 -> 34,58; 3363,3647 -> 35,63; 3365,3639 -> 37,55; 3365,3643 -> 37,59; 3368,3639 -> 40,55; 3368,3645 -> 40,61; 3375,3642 -> 47,58; 3376,3646 -> 48,62; 3383,3645 -> 55,61. Nine rows. Rows :320-323 have z 3649-3651 (outside). Numbers checked: 9, all nine local coordinates, 311-319, 3328, 3391, 3584, 3647 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-surface-rook"
+claim_hash = "f6f9938ada"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (e235f58, read via working tree): no row named rand_surface_rook anywhere in the file (grep 'rook' returns only rook_temple_trekking). Line 376: { id = \"rook_temple_trekking\", x = 3382, y = 3617 }. Local = 3382-3328=54, 3617-3584=33, so [54,33] and line 376 match. Numbers checked: 3328, 3391, 3584, 3647 (square bounds, from the task), 54, 33, 376, 3382, 3617. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend-9078"
+claim_hash = "a94e7809a3"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (e235f58, read via working tree): no row named waterfiend_9078 (grep returns only id = \"waterfiend\"). Nine waterfiend rows fall inside the square, and their local coordinates match the claim: line 311 (3362,3642)->34,58; line 312 (3363,3647)->35,63; line 313 (3365,3639)->37,55; line 314 (3365,3643)->37,59; line 315 (3368,3639)->40,55; line 316 (3368,3645)->40,61; line 317 (3375,3642)->47,58; line 318 (3376,3646)->48,62; line 319 (3383,3645)->55,61. Lines 320-323 (z 3649-3651) are outside the square and are correctly excluded. Numbers checked: 3328, 3391, 3584, 3647, 311-319, 34, 58, 35, 63, 37, 55, 37, 59, 40, 55, 40, 61, 47, 58, 48, 62, 55, 61, and the 9 row count. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

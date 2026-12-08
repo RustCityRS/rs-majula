@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-trader-crewmember-black"
+claim_hash = "9e9e10df1a"
+result = "ok"
+detail = "Cited void source data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml line 30: { id = trader_crewmember_black, x = 2144, y = 3122 }, no level field. Local: 2144-2112 = 32, 3122-3072 = 50. Count: 1 row for this NPC in the file. Numbers checked: 1 (count), 32 and 50 (local tile), 30 (line), bounds 2112-2175 and 3072-3135 (arithmetic from 33*64 and 48*64 in the title, not from the source). Pin e235f58 not checked: read the working tree, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-pink"
+claim_hash = "46d0688595"
+result = "ok"
+detail = "Cited void source data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml line 31: { id = trader_crewmember_pink, x = 2145, y = 3122 }, no level field. Local: 2145-2112 = 33, 3122-3072 = 50. Count: 1 row for this NPC in the file. Numbers checked: 1 (count), 33 and 50 (local tile), 31 (line), bounds 2112-2175 and 3072-3135 (arithmetic from the title, not from the source). Pin e235f58 not checked: read the working tree, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tyras-guard-port-tyras"
+claim_hash = "474a5cbbfa"
+result = "ok"
+detail = "Cited void source data/area/tirannwn/port_tyras/port_tyras.npc-spawns.toml lines 2-7, all tyras_guard_port_tyras, no level field. Local tile = (x-2112, y-3072): line 2 (2154,3121) gives 42,49; line 3 (2154,3123) gives 42,51; line 4 (2159,3125) gives 47,53; line 5 (2160,3122) gives 48,50; line 6 (2141,3122) gives 29,50; line 7 (2148,3122) gives 36,50. Count: 6. Numbers checked: 6 (count), all six tiles and their line numbers, bounds (arithmetic from the title). Pin e235f58 not checked: read the working tree, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man1"
+claim_hash = "cc2cc6af94"
+result = "ok"
+detail = "void data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml line 30: { id = \"trader_crewmember_black\", x = 2144, y = 3122 } = local [32,50] (2144-2112, 3122-3072). No occurrence of sailing_transport_trader_stan_crew_man1 or any stan_crew/sailing_transport string under void data/. Read from the working tree, not commit e235f58 (Bash unavailable to run git show). Numbers checked: 32, 50, line 30 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman1"
+claim_hash = "4381879edd"
+result = "ok"
+detail = "void data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml line 31: { id = \"trader_crewmember_pink\", x = 2145, y = 3122 } = local [33,50] (2145-2112, 3122-3072). No occurrence of sailing_transport_trader_stan_crew_woman1 under void data/. Read from the working tree, not commit e235f58 (Bash unavailable). Numbers checked: 33, 50, line 31 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-tyras-guard"
+claim_hash = "97f3407e71"
+result = "ok"
+detail = "void data/area/tirannwn/port_tyras/port_tyras.npc-spawns.toml: line 6 x=2141,y=3122 -> [29,50]; line 7 x=2148,y=3122 -> [36,50]; line 2 x=2154,y=3121 -> [42,49]; line 3 x=2154,y=3123 -> [42,51]; line 4 x=2159,y=3125 -> [47,53]; line 5 x=2160,y=3122 -> [48,50]; all rows are tyras_guard_port_tyras (local = world minus 2112,3072). No occurrence of sailing_transport_tyras_guard under void data/. Read from the working tree, not commit e235f58 (Bash unavailable). Numbers checked: 29,50,36,50,42,49,42,51,47,53,48,50, lines 6,7,2,3,4,5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

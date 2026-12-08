@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp"
+claim_hash = "2866a37f9a"
+result = "ok"
+detail = "Void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working-tree copy; commit e235f58 not checked, no git tool): lines 63-77 are elite_black_knight_luciens_camp inside x 3008-3071, z 9920-9983. Count 15 matches claim. Tiles match: line 63 1:8,57; 64 1:13,19; 65 1:16,34; 66 1:17,23; 67 1:17,34; 68 1:18,46; 69 1:24,32; 70 1:31,34; 71 1:36,47; 72 1:36,51; 73 1:49,16; 74 1:51,33; 75 2:33,55; 76 2:35,55; 77 2:37,55. Levels: lines 63-74 level 1, lines 75-77 level 2. Lines 78-91 have y >= 10000 and are outside the square. Numbers checked: 15 rows, 15 tiles, levels 1 and 2, lines 63-77."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-mage-black-knights-catacombs"
+claim_hash = "55141b49d9"
+result = "ok"
+detail = "Same Void file (working-tree copy; commit e235f58 not checked): lines 42-50 are elite_dark_mage_black_knights_catacombs inside the square. Count 9 matches claim. Tiles match: line 42 1:6,51; 43 1:8,49; 44 1:20,22; 45 1:21,23; 46 1:22,31; 47 1:25,30; 48 1:37,45; 49 1:53,33; 50 1:54,33. All level 1. Line 51 (y 9995) and later rows are outside the square. Numbers checked: 9 rows, 9 tiles, level 1, lines 42-50."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-ranger-black-knights-catacombs"
+claim_hash = "60f519aa56"
+result = "ok"
+detail = "Same Void file (working-tree copy; commit e235f58 not checked): lines 23-33 are elite_dark_ranger_black_knights_catacombs inside the square. Count 11 matches claim. Tiles match: line 23 1:9,52; 24 1:17,42; 25 1:22,23; 26 1:25,21; 27 1:26,30; 28 1:27,30; 29 1:28,20; 30 1:30,19; 31 1:37,48; 32 1:50,32; 33 1:55,32. All level 1. Line 34 (y 9995) is outside the square. Numbers checked: 11 rows, 11 tiles, level 1, lines 23-33."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-warrior-black-knights-catacombs"
+claim_hash = "d35cfc76f6"
+result = "ok"
+detail = "Same Void file (working-tree copy; commit e235f58 not checked): lines 2-7 are elite_dark_warrior_black_knights_catacombs inside the square. Count 6 matches claim. Tiles match: line 2 1:8,54; 3 1:13,20; 4 1:15,20; 5 1:16,39; 6 1:19,40; 7 1:35,47. All level 1. Line 8 (y 9992) is outside the square. Numbers checked: 6 rows, 6 tiles, level 1, lines 2-7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-pray-none"
+claim_hash = "a5ae031997"
+result = "ok"
+detail = "Read void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working tree; git was unavailable, so e235f58 was not confirmed, but the cited line numbers match this file). No row is named luc2_elite_black_knight_pray_none. Lines 63-77 are elite_black_knight_luciens_camp and fall in the square (local x 0-63, z 0-63). Local coords match the claim: line 63 = 8,57 (level 1); 64 = 13,19; 65 = 16,34; 66 = 17,23; 67 = 17,34; 68 = 18,46; 69 = 24,32; 70 = 31,34; 71 = 36,47; 72 = 36,51; 73 = 49,16; 74 = 51,33 (all level 1); 75 = 33,55; 76 = 35,55; 77 = 37,55 (all level 2). Count 15 matches. Lines 78-93 are outside the z range 9920-9983. Numbers checked: 15 rows, lines 63-77, all coordinates and levels listed above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-mage-pray-none"
+claim_hash = "3cd5b49128"
+result = "ok"
+detail = "Read void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working tree; e235f58 not confirmed, git unavailable). No row is named luc2_elite_dark_mage_pray_none. Lines 42-50 are elite_dark_mage_black_knights_catacombs, all level 1, in the square: line 42 = 3014,9971 -> 6,51; 43 = 3016,9969 -> 8,49; 44 = 3028,9942 -> 20,22; 45 = 3029,9943 -> 21,23; 46 = 3030,9951 -> 22,31; 47 = 3033,9950 -> 25,30; 48 = 3045,9965 -> 37,45; 49 = 3061,9953 -> 53,33; 50 = 3062,9953 -> 54,33. Count 9 matches. Line 51 (z 9995) is outside the square. Numbers checked: 9 rows, lines 42-50, all coordinates and level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-ranger-pray-none"
+claim_hash = "ab823c1469"
+result = "ok"
+detail = "Read void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working tree; e235f58 not confirmed, git unavailable). No row is named luc2_elite_dark_ranger_pray_none. Lines 23-33 are elite_dark_ranger_black_knights_catacombs, all level 1, in the square: line 23 = 3017,9972 -> 9,52; 24 = 3025,9962 -> 17,42; 25 = 3030,9943 -> 22,23; 26 = 3033,9941 -> 25,21; 27 = 3034,9950 -> 26,30; 28 = 3035,9950 -> 27,30; 29 = 3036,9940 -> 28,20; 30 = 3038,9939 -> 30,19; 31 = 3045,9968 -> 37,48; 32 = 3058,9952 -> 50,32; 33 = 3063,9952 -> 55,32. Count 11 matches. Line 34 (z 9995) and later are outside the square. Numbers checked: 11 rows, lines 23-33, all coordinates and level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-warrior-pray-none"
+claim_hash = "4ca6256ede"
+result = "ok"
+detail = "Read void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working tree; e235f58 not confirmed, git unavailable). No row is named luc2_elite_dark_warrior_pray_none. Lines 2-7 are elite_dark_warrior_black_knights_catacombs, all level 1, in the square: line 2 = 3016,9974 -> 8,54; 3 = 3021,9940 -> 13,20; 4 = 3023,9940 -> 15,20; 5 = 3024,9959 -> 16,39; 6 = 3027,9960 -> 19,40; 7 = 3043,9967 -> 35,47. Count 6 matches. Line 8 (z 9992) is outside the square. Numbers checked: 6 rows, lines 2-7, all coordinates and level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"

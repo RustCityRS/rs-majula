@@ -1,0 +1,504 @@
+[[checks]]
+fact = "npc-50-ships-mufassah"
+claim_hash = "799944aa65"
+result = "ok"
+detail = "Void e235f58 data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 233: { id = '50_ships_mufassah', x = 3666, y = 2992, level = 1 }. Only 50_ships row in the file, so count 1 matches. Local x,z = 3666-3648=18, 2992-2944=48, level 1, giving 1:18,48 as claimed. Square bounds 3648-3711 / 2944-3007 are 57*64 and 46*64 arithmetic, not from the source. Read from the working tree; e235f58 is in repo history but I could not check out that commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-mos-le-harmless"
+claim_hash = "54f01e4e1f"
+result = "ok"
+detail = "Void e235f58 mos_le_harmless.npc-spawns.toml: line 3 { id = 'banker_mos_le_harmless', x = 3682, y = 2983 } gives local 34,39; line 4 { x = 3682, y = 2981 } gives local 34,37. Two rows, so count 2 matches. No level field, matching the claim. Working-tree read, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-mos-le-harmless-2"
+claim_hash = "951c5c16d9"
+result = "ok"
+detail = "Void e235f58 mos_le_harmless.npc-spawns.toml line 5: { id = 'banker_mos_le_harmless_2', x = 3682, y = 2982 } gives local 34,38. Only banker_2 row, count 1 matches. Working-tree read, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brass-hand-harry"
+claim_hash = "36919d103c"
+result = "ok"
+detail = "Void e235f58 mos_le_harmless.npc-spawns.toml line 234: { id = 'brass_hand_harry', x = 3668, y = 2995, level = 1 } gives local 20,51 with level 1, so 1:20,51. Only brass_hand_harry row in the file, count 1 matches. Working-tree read, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charley"
+claim_hash = "def395535c"
+result = "ok"
+detail = "Void e235f58 mos_le_harmless.npc-spawns.toml line 11: { id = 'charley', x = 3673, y = 2970 } gives local 25,26, no level. Only charley row in the file, count 1 matches. Working-tree read, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-joe"
+claim_hash = "6efb78c9a6"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 13: { id = joe, x = 3666, y = 2990 } gives local 18,46 (3666-3648, 2990-2944). Count 1 in square: only one joe row in the file. Numbers: 1, 18, 46, 13 match. Square bounds 3648-3711 and 2944-3007 are not in the file; they follow from mapsquare m57_46 (57*64, 46*64, +63) and were not read from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mama"
+claim_hash = "4ca0fe5b33"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 14: { id = mama, x = 3663, y = 2980 } gives local 15,36 (3663-3648, 2980-2944). Count 1 in square. Numbers: 1, 15, 36, 14 match. Bounds as in npc-joe (derived from m57_46, not in file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mike"
+claim_hash = "61ac3d48c5"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 15: { id = mike, x = 3695, y = 2978 } gives local 47,34 (3695-3648, 2978-2944). Count 1 in square. Numbers: 1, 47, 34, 15 match. Bounds as in npc-joe (derived from m57_46, not in file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-vial-4"
+claim_hash = "81d225ccbc"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/west/west_ardougne.npc-spawns.toml line 65: { id = mourner_vial_4, x = 3667, y = 2984 } gives local 19,40 (3667-3648, 2984-2944). Lines 47-50 are also mourner_vial_4 but at x 2559-2561, outside the square, so count 1 in square. Numbers: 1, 19, 40, 65 match. Bounds as in npc-joe (derived, not in file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-patchy"
+claim_hash = "7130fbf2d3"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 232: { id = patchy, x = 3677, y = 2978 } gives local 29,34 (3677-3648, 2978-2944). Count 1 in square. Numbers: 1, 29, 34, 232 match. Bounds as in npc-joe (derived, not in file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless"
+claim_hash = "b553eaee13"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml lines 16-21 hold 6 rows with id pirate_mos_le_harmless (exact id, no suffix). Absolute x,y: line 16 (3658,2952), 17 (3664,2995), 18 (3672,2967), 19 (3695,2950), 20 (3695,2969), 21 (3675,2954). Minus 3648,2944 gives local 10,8 (l16), 16,51 (l17), 24,23 (l18), 47,6 (l19), 47,25 (l20), 27,10 (l21), matching the claim with its line refs. No level fields on these rows. Numbers checked: 6 (count), 10,8, 16,51, 24,23, 27,10, 47,6, 47,25, lines 16-21 all match. Caveats: read the working-tree copy, not confirmed identical to e235f58 (no git access this session); 3648/2944 are the square origin from the task header, not in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-10"
+claim_hash = "bf79a7bc8d"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml lines 53-55 hold 3 rows with id pirate_mos_le_harmless_10. Absolute: line 53 (3667,2963) -> local 19,19; line 54 (3665,2990, level = 1) -> 1:17,46; line 55 (3686,2955) -> 38,11. Matches claim with line refs and level prefix. Numbers checked: 3, 19,19, 38,11, 1, 17,46, lines 53/54/55 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-11"
+claim_hash = "11112f9198"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 56: { id = pirate_mos_le_harmless_11, x = 3649, y = 3004 } -> local 1,60. Only row with that id. Numbers checked: 1, 1,60, line 56 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-12"
+claim_hash = "a42cc59ffb"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 57: { id = pirate_mos_le_harmless_12, x = 3653, y = 3006 } -> local 5,62. Only row with that id. Numbers checked: 1, 5,62, line 57 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-13"
+claim_hash = "310734f1b2"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 58: { id = pirate_mos_le_harmless_13, x = 3660, y = 3005 } -> local 12,61. Only row with that id. Numbers checked: 1, 12,61, line 58 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-14"
+claim_hash = "27b53a9d2c"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 59: { id = pirate_mos_le_harmless_14, x = 3665, y = 3006 } -> local 17,62. Only row with that id. Numbers checked: 1, 17,62, line 59 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-15"
+claim_hash = "dd8c4d6d73"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 60: { id = pirate_mos_le_harmless_15, x = 3673, y = 3006 } -> local 25,62. Only row with that id. Numbers checked: 1, 25,62, line 60 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-16"
+claim_hash = "6cefb065ab"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 61: { id = pirate_mos_le_harmless_16, x = 3682, y = 3006 } -> local 34,62. Only row with that id. Numbers checked: 1, 34,62, line 61 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-17"
+claim_hash = "90bdb0760d"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 62: { id = pirate_mos_le_harmless_17, x = 3688, y = 3006 } -> local 40,62. Only row with that id. Numbers checked: 1, 40,62, line 62 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-18"
+claim_hash = "eefac1644a"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 63: { id = pirate_mos_le_harmless_18, x = 3692, y = 3005 } -> local 44,61. Only row with that id. Numbers checked: 1, 44,61, line 63 all match. Caveats: working-tree copy, not confirmed equal to e235f58; 3648/2944 origin from task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-19"
+claim_hash = "a6add54bc9"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 line 64: pirate_mos_le_harmless_19 x=3701 y=3006, local 53,62 (x-3648, y-2944). 1 row, in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-2"
+claim_hash = "b181633894"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 22-26: pirate_mos_le_harmless_2 at (3668,2994)->20,50; (3690,2979)->42,35; (3691,2984)->43,40; (3670,2979, level=1)->1:22,35; (3678,2957)->30,13. 5 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-20"
+claim_hash = "8a4c56809f"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 line 65: pirate_mos_le_harmless_20 x=3710 y=3004, local 62,60. 1 row, in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-3"
+claim_hash = "f618693f1e"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 27-29: pirate_mos_le_harmless_3 at (3666,2983)->18,39; (3691,2977)->43,33; (3665,2983, level=1)->1:17,39. 3 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-4"
+claim_hash = "c83b7377b2"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 30-32: pirate_mos_le_harmless_4 at (3655,2973)->7,29; (3670,2983)->22,39; (3663,2978, level=1)->1:15,34. 3 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-5"
+claim_hash = "29bff06f2e"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 33-37: pirate_mos_le_harmless_5 at (3667,2993)->19,49; (3676,2991)->28,47; (3697,2990)->49,46; (3683,2954)->35,10; (3684,2949, level=1)->1:36,5. 5 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-6"
+claim_hash = "c9f43fc421"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 38-42: pirate_mos_le_harmless_6 at (3656,2960)->8,16; (3666,2977)->18,33; (3656,2992, level=1)->1:8,48; (3666,2976, level=1)->1:18,32; (3682,2947, level=1)->1:34,3. 5 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-7"
+claim_hash = "d91f2affbe"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 43-45: pirate_mos_le_harmless_7 at (3665,2995, level=1)->1:17,51; (3679,2950, level=1)->1:31,6; (3698,2997, level=1)->1:50,53. 3 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-8"
+claim_hash = "a85333b21b"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 46-48: pirate_mos_le_harmless_8 at (3671,2978)->23,34; (3675,2988)->27,44; (3670,2983, level=1)->1:22,39. 3 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-mos-le-harmless-9"
+claim_hash = "04e669f984"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58 lines 49-52: pirate_mos_le_harmless_9 at (3678,3003)->30,59; (3683,2971)->35,27; (3664,2992, level=1)->1:16,48; (3676,2949, level=1)->1:28,5. 4 rows, all in bounds. Bounds are the mapsquare frame from the claim header, not stated in the source. Working-tree file read; e235f58 not verified via git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "5ce4820816"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working-tree copy; the ref e235f58 was not checked because Bash is disabled). Exactly three 'rat' rows: line 6 x=3679 y=2949 level=1 gives local 31,5 at level 1; line 7 x=3682 y=2948 gives local 34,4 at level 0; line 8 x=3688 y=2947 gives local 40,3 at level 0. All three are inside the mapsquare, and the claim's 'Void 3' matches. Numbers checked: 3648/2944 base (from the claim, not stated in the file), 3711/3007 bounds, count 3, local 34,4, 40,3, 31,5, lines 6/7/8, level 1. All match. Void source is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smith"
+claim_hash = "6495950159"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working-tree copy; ref e235f58 not checked). Exactly one 'smith' row: line 12 x=3689 y=2954 members=true, no level field, so local 41,10 at level 0 and 'Void 1' with no prefix. Inside the mapsquare. Numbers checked: 3648/2944 base, 3711/3007 bounds, count 1, local 41,10, line 12. All match. Void source is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brass-hand-harry-7857"
+claim_hash = "04c8ecea8e"
+result = "ok"
+detail = "No row named brass_hand_harry_7857 in the square's Void file (e235f58). Row line 234: { id = \"brass_hand_harry\", x = 3668, y = 2995, level = 1 }. Local 3668-3648=20, 2995-2944=51, level 1 gives 1:20,51. Numbers checked: 20, 51, 234, 1, 3648, 2944 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-banker-01"
+claim_hash = "30cf671938"
+result = "ok"
+detail = "No row named fever_banker_01. Rows named banker_mos_le_harmless: line 3 { x = 3682, y = 2983 } gives local 34,39; line 4 { x = 3682, y = 2981 } gives local 34,37. Neither row has a level field. Numbers checked: 34, 37, 39, line 3, line 4 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-banker-02"
+claim_hash = "f72c8e9436"
+result = "ok"
+detail = "No row named fever_banker_02. Row line 5, banker_mos_le_harmless_2 { x = 3682, y = 2982 } gives local 34,38. No level field. Numbers checked: 34, 38, line 5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-dodgy-mike"
+claim_hash = "3f2621eb11"
+result = "ok"
+detail = "No row named fever_dodgy_mike. Row line 15, mike { x = 3695, y = 2978 } gives local 47,34. No level field. Numbers checked: 47, 34, line 15 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-harpoon-joe"
+claim_hash = "8269d978f1"
+result = "ok"
+detail = "No row named fever_harpoon_joe. Row line 13, joe { x = 3666, y = 2990 } gives local 18,46. No level field. Numbers checked: 18, 46, line 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-mama-la-fiette"
+claim_hash = "d3140cb225"
+result = "ok"
+detail = "No row named fever_mama_la_fiette. Row line 14, mama { x = 3663, y = 2980 } gives local 15,36. No level field. Numbers checked: 15, 36, line 14 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-01"
+claim_hash = "209b42ec2b"
+result = "ok"
+detail = "No row named fever_pirate_island_01. Rows named pirate_mos_le_harmless: line 16 (3658,2952)->10,8; line 17 (3664,2995)->16,51; line 18 (3672,2967)->24,23; line 19 (3695,2950)->47,6; line 20 (3695,2969)->47,25; line 21 (3675,2954)->27,10. None has a level field. Numbers checked: all six coordinate pairs and lines 16-21 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-02"
+claim_hash = "757a311865"
+result = "ok"
+detail = "No row named fever_pirate_island_02. Rows named pirate_mos_le_harmless_2: line 22 (3668,2994)->20,50; line 23 (3690,2979)->42,35; line 24 (3691,2984)->43,40; line 25 (3670,2979, level = 1)->1:22,35; line 26 (3678,2957)->30,13. Numbers checked: all five pairs, the level 1 prefix, and lines 22-26 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-03"
+claim_hash = "1adadf1594"
+result = "ok"
+detail = "No row named fever_pirate_island_03. Rows named pirate_mos_le_harmless_3: line 27 (3666,2983)->18,39; line 28 (3691,2977)->43,33; line 29 (3665,2983, level = 1)->1:17,39. Numbers checked: all three pairs, the level 1 prefix, and lines 27-29 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-04"
+claim_hash = "e34fd17292"
+result = "ok"
+detail = "No row named fever_pirate_island_04. Rows named pirate_mos_le_harmless_4: line 30 (3655,2973)->7,29; line 31 (3670,2983)->22,39; line 32 (3663,2978, level = 1)->1:15,34. Numbers checked: all three pairs, the level 1 prefix, and lines 30-32 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-05"
+claim_hash = "d996499d50"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_05 row; pirate_mos_le_harmless_5 rows at lines 33 (3667,2993 -> 19,49), 34 (3676,2991 -> 28,47), 35 (3697,2990 -> 49,46), 36 (3683,2954 -> 35,10), 37 (3684,2949 level=1 -> 1:36,5). Claim's 5 rows, lines, coords and level match. Numbers: 5 rows, lines 33-37, local coords and level 1 all found. Bounds 3648-3711/2944-3007 are the square frame, not a Void value. Void is later code; not marked source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-06"
+claim_hash = "ba9a7f7c5b"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_06 row; pirate_mos_le_harmless_6 rows at lines 38 (3656,2960 -> 8,16), 39 (3666,2977 -> 18,33), 40 (3656,2992 level=1 -> 1:8,48), 41 (3666,2976 level=1 -> 1:18,32), 42 (3682,2947 level=1 -> 1:34,3). Claim matches all 5 rows. Numbers: 5 rows, lines 38-42, coords and level 1 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-07"
+claim_hash = "78cb3fc833"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_07 row; pirate_mos_le_harmless_7 rows at lines 43 (3665,2995 level=1 -> 1:17,51), 44 (3679,2950 level=1 -> 1:31,6), 45 (3698,2997 level=1 -> 1:50,53). Claim matches all 3 rows. Numbers: 3 rows, lines 43-45, coords and level 1 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-08"
+claim_hash = "4d1cedc83d"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_08 row; pirate_mos_le_harmless_8 rows at lines 46 (3671,2978 -> 23,34), 47 (3675,2988 -> 27,44), 48 (3670,2983 level=1 -> 1:22,39). Claim matches all 3 rows. Numbers: 3 rows, lines 46-48, coords and level 1 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-09"
+claim_hash = "56c13db067"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_09 row; pirate_mos_le_harmless_9 rows at lines 49 (3678,3003 -> 30,59), 50 (3683,2971 -> 35,27), 51 (3664,2992 level=1 -> 1:16,48), 52 (3676,2949 level=1 -> 1:28,5). Claim matches all 4 rows. Numbers: 4 rows, lines 49-52, coords and level 1 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-island-10"
+claim_hash = "d3a4f49dee"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_island_10 row; pirate_mos_le_harmless_10 rows at lines 53 (3667,2963 -> 19,19), 54 (3665,2990 level=1 -> 1:17,46), 55 (3686,2955 -> 38,11). Claim matches all 3 rows with its line order. Numbers: 3 rows, lines 53-55, coords and level 1 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-01"
+claim_hash = "0ecf6bf38a"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_millitia_01 row; pirate_mos_le_harmless_11 at line 56 (3649,3004 -> 1,60). Claim matches the 1 row. Numbers: line 56, coords 1,60 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-02"
+claim_hash = "89d5367042"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_millitia_02 row; pirate_mos_le_harmless_12 at line 57 (3653,3006 -> 5,62). Claim matches the 1 row. Numbers: line 57, coords 5,62 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-03"
+claim_hash = "647d4eb852"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_millitia_03 row; pirate_mos_le_harmless_13 at line 58 (3660,3005 -> 12,61). Claim matches the 1 row. Numbers: line 58, coords 12,61 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-04"
+claim_hash = "bb2c809c29"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml@e235f58 (working-tree copy): no fever_pirate_millitia_04 row; pirate_mos_le_harmless_14 at line 59 (3665,3006 -> 17,62). Claim matches the 1 row. Numbers: line 59, coords 17,62 found. Bounds are the square frame. Void is later code; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-05"
+claim_hash = "3ae3f3093a"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 60: { id = \"pirate_mos_le_harmless_15\", x = 3673, y = 3006 } = local 25,62 (3673-3648, 3006-2944). No row named fever_pirate_millitia_05 anywhere in the file (whole file read, lines 1-236). Row has no level field, so no prefix. Numbers: 3648/3711/2944/3007 are the square bounds (not in source; the row lies inside them); 25,62 and line 60 match; '05' and '15' are name suffixes. Caveat: read the ~/src/void working-tree copy; could not confirm it is at e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-06"
+claim_hash = "babbe3297b"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 61: { id = \"pirate_mos_le_harmless_16\", x = 3682, y = 3006 } = local 34,62. No fever_pirate_millitia_06 in the file. No level field. Numbers checked: 34,62 and line 61 match; bounds are square definitions; 06/16 are name suffixes. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-07"
+claim_hash = "f24e787f51"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 62: { id = \"pirate_mos_le_harmless_17\", x = 3688, y = 3006 } = local 40,62. No fever_pirate_millitia_07 in the file. No level field. Numbers checked: 40,62 and line 62 match; bounds are square definitions; 07/17 are name suffixes. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-08"
+claim_hash = "f68846e075"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 63: { id = \"pirate_mos_le_harmless_18\", x = 3692, y = 3005 } = local 44,61. No fever_pirate_millitia_08 in the file. No level field. Numbers checked: 44,61 and line 63 match; bounds are square definitions; 08/18 are name suffixes. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-09"
+claim_hash = "88d3c4f2f9"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 64: { id = \"pirate_mos_le_harmless_19\", x = 3701, y = 3006 } = local 53,62. No fever_pirate_millitia_09 in the file. No level field. Numbers checked: 53,62 and line 64 match; bounds are square definitions; 09/19 are name suffixes. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-millitia-10"
+claim_hash = "806304ebff"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 65: { id = \"pirate_mos_le_harmless_20\", x = 3710, y = 3004 } = local 62,60. No fever_pirate_millitia_10 in the file. No level field. Numbers checked: 62,60 and line 65 match; bounds are square definitions; 10/20 are name suffixes. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-two-feet-charley"
+claim_hash = "9a7ff6fa1f"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 11: { id = \"charley\", x = 3673, y = 2970, members = true } = local 25,26. No fever_pirate_two_feet_charley in the file. No level field. Numbers checked: 25,26 and line 11 match; bounds are square definitions. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-smithing-smith"
+claim_hash = "0cbf959773"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 12: { id = \"smith\", x = 3689, y = 2954, members = true } = local 41,10. No fever_smithing_smith in the file. No level field. Numbers checked: 41,10 and line 12 match; bounds are square definitions. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerwatchtower"
+claim_hash = "30c0daedbc"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/west/west_ardougne.npc-spawns.toml line 65: { id = \"mourner_vial_4\", x = 3667, y = 2984, members = true } = local 19,40. No row named mournerwatchtower in the file (grep 'mourner' lists none). No level field. Numbers checked: 19,40 and line 65 match; bounds are square definitions. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-patchy-the-pirate"
+claim_hash = "3349e155ae"
+result = "ok"
+detail = "void mos_le_harmless.npc-spawns.toml line 232: { id = \"patchy\", x = 3677, y = 2978 } = local 29,34. No patchy_the_pirate in the file. No level field. Numbers checked: 29,34 and line 232 match; bounds are square definitions. Caveat: working-tree copy, not confirmed at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rocko-teach-50-ships"
+claim_hash = "5833a1aaf4"
+result = "ok"
+detail = "Void spawn file data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml, line 233: { id = \"50_ships_mufassah\", x = 3666, y = 2992, level = 1, members = true }. Local x = 3666-3648 = 18, local z = 2992-2944 = 48, so 1:18,48 matches; level = 1 matches the 'level: prefix' rule. A case-insensitive search of ~/src/void for 'rocko' finds no spawn row named rocko_teach_50_ships (only a keyword in tools/src/main/resources/keywords.txt:5556). Caveat: Bash was unavailable, so I read the working tree, not the commit e235f58 itself; I did not confirm the working tree matches e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

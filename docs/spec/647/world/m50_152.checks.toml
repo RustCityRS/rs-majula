@@ -1,0 +1,66 @@
+[[checks]]
+fact = "take-grapes"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24, 20100124163844), line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) only says a ground item's default action is 'Take' (line 18); it does not mention the backpack. Respawn time and full-inventory message: not in these sources; the claim itself says no 2011 source exists for them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief1"
+claim_hash = "a7ff9adfdd"
+result = "ok"
+detail = "289 content/289/maps/n50_152.jm2 lines 1,2,3,4,6,7: thief1 at 0 37 41, 0 38 36, 0 45 41, 0 45 44, 0 47 48, 0 51 40. That is 6 spawns, exactly the claimed count and tiles. The file has 7 lines in total. This is 289 code, not a 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-grapes"
+claim_hash = "9659ff87b7"
+result = "ok"
+detail = "289 content/289/maps/o50_152.jm2 line 1: '0 37 33: grapes 1' (1 spawn at level 0, local [37,33]). Matches the claimed count and tile. This is 289 code, not a May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-straven"
+claim_hash = "37eb4ae584"
+result = "ok"
+detail = "content/289/maps/n50_152.jm2 line 5: '0 46 52: straven' (only straven in square, count 1, level 0, local 46,52). Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 325: { id = 'straven', x = 3246, y = 9780 } -> local 46,52 (3246-3200, 9780-9728); only straven row, count 1, inside bounds. Read from the working-tree copy of the void file (no shell to run git show e235f58), so the revision itself was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-thief-black-arm-gang"
+claim_hash = "e967808705"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml lines 248 (thief_black_arm_gang, x=3237, y=9769 -> local 37,41) and 249 (thief_black_arm_gang, x=3247, y=9776 -> local 47,48) are the two in-bounds spawns; counts 2 match. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n50_152.jm2 has 7 rows, none named thief_black_arm_gang; six are thief1 at 37,41 / 38,36 / 45,41 / 45,44 / 47,48 / 51,40, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-blonde"
+claim_hash = "be5e891cfd"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml lines 254 (thief_black_arm_gang_blonde, x=3238, y=9764 -> local 38,36) and 255 (x=3245, y=9772 -> local 45,44) are the two in-bounds spawns; count 2 matches. Line 253 (x=3185, y=3390) is outside the mapsquare and correctly excluded. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n50_152.jm2 has no thief_black_arm_gang_blonde; six thief1 rows as above, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-red"
+claim_hash = "788db92836"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 252 (thief_black_arm_gang_red, x=3251, y=9768 -> local 51,40) is the one in-bounds spawn; count 1 matches. Line 251 (x=3184, y=3389) is outside the mapsquare and correctly excluded. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n50_152.jm2 has no thief_black_arm_gang_red; six thief1 rows as above, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-phoenix-gang"
+claim_hash = "114bff6547"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 250 (thief_phoenix_gang, x=3245, y=9769 -> local 45,41) is the one in-bounds spawn; count 1 matches. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n50_152.jm2 has no thief_phoenix_gang; six thief1 rows as above, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-edward"
+claim_hash = "65efbc4cfe"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml line 27: { id = edward, x = 3216, y = 4184 }. Only one edward row in the file, so Void 1. Local x = 3216-3200 = 16 and local z = 4184-4160 = 24, giving [16,24] at line 27. No level field on the row, so no level prefix. The square bounds 3200/3263/4160/4223 come from the feature header, not from this file, and the file's row lies inside them. Working-tree copy, pinned e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-wilderness-capeseller-5"
+claim_hash = "f16949e18a"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml, line 27: { id = 'edward', x = 3216, y = 4184 }, no level field, so no prefix. Grep of the whole file finds no row named wilderness_capeseller_5. The only row inside this square is edward; the other rows have x < 3200 (2782-2961) or x = 3295. Local coords: 3216-3200 = 16, 4184-4160 = 24. Numbers: 16, 24 and line 27 match the source; 3200/3263/4160/4223 are the mapsquare bounds from the spec header, not source values. Caveat: Bash is disabled in this session, so I read the working-tree copy of the Void file and could not confirm it matches commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

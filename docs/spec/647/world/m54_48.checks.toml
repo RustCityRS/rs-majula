@@ -1,0 +1,104 @@
+[[checks]]
+fact = "npc-clay-golem-ruins-of-uzer"
+claim_hash = "03b6217b15"
+result = "ok"
+detail = "Void ruins_of_uzer.npc-spawns.toml line 2: { id = 'clay_golem_ruins_of_uzer', x = 3488, y = 3090 }. Local = 3488-3456 = 32, 3090-3072 = 18, so [32,18] at line 2. Only one clay_golem_ruins_of_uzer row in the file, so Void 1. Square bounds 3456-3519, 3072-3135 match mapsquare (54,48). Numbers checked: 1, 32, 18, 2, 3456, 3519, 3072, 3135. No level field on the row. Working-tree copy, not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-father-badden-ruins-of-uzer"
+claim_hash = "0f01031609"
+result = "ok"
+detail = "Void ruins_of_uzer.npc-spawns.toml line 6: { id = 'father_badden_ruins_of_uzer', x = 3483, y = 3090 }. Local = 3483-3456 = 27, 3090-3072 = 18, so [27,18] at line 6. Only one father_badden_ruins_of_uzer row in the spawns file, so Void 1. Numbers checked: 1, 27, 18, 6, 3456, 3519, 3072, 3135. No level field on the row. Working-tree copy, not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-father-reen-ruins-of-uzer"
+claim_hash = "473213d793"
+result = "ok"
+detail = "Void ruins_of_uzer.npc-spawns.toml line 5: { id = 'father_reen_ruins_of_uzer', x = 3483, y = 3093 }. Local = 3483-3456 = 27, 3093-3072 = 21, so [27,21] at line 5. Only one father_reen_ruins_of_uzer row, so Void 1. Numbers checked: 1, 27, 21, 5, 3456, 3519, 3072, 3135. No level field on the row. Working-tree copy, not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-ruins-of-uzer"
+claim_hash = "6f5ee5e7dd"
+result = "ok"
+detail = "Void ruins_of_uzer.npc-spawns.toml line 4: { id = 'monkey_ruins_of_uzer', x = 3467, y = 3109 }. Local = 3467-3456 = 11, 3109-3072 = 37, so [11,37] at line 4. Only one monkey_ruins_of_uzer row, so Void 1. Numbers checked: 1, 11, 37, 4, 3456, 3519, 3072, 3135. No level field on the row. Working-tree copy, not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-uzer"
+claim_hash = "3b62796b8b"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml line 3: { id = \"rug_merchant_uzer\", x = 3467, y = 3110 }. Local = (3467-3456, 3110-3072) = (11,38). It is the only rug_merchant_uzer row, so the count of 1 is correct. Working-tree copy only; commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sand-storm-ruins-of-uzer"
+claim_hash = "cfd16b59ef"
+result = "ok"
+detail = "Void npc-spawns.toml lines 8-11, all sand_storm_ruins_of_uzer: line 8 (3472,3086) -> local 16,14; line 9 (3475,3100) -> 19,28; line 10 (3482,3084) -> 26,12; line 11 (3489,3102) -> 33,30. All four are inside x 3456-3519, z 3072-3135, so the count of 4 is correct. No other sand_storm rows exist. Working-tree copy only; commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-letter-the-golem"
+claim_hash = "380836897d"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.item-spawns.toml line 5: { id = \"letter_the_golem\", x = 3479, y = 3092, delay = 10 }. Local = (3479-3456, 3092-3072) = (23,20). delay = 10 matches. It is the only letter_the_golem row, so the count of 1 is correct. Working-tree copy only; commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-agrith-badden-uzer"
+claim_hash = "1870d96bb2"
+result = "ok"
+detail = "Working-tree copy of void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no agrith_* row anywhere under data/area/kharidian_desert. Line 6 is { id = \"father_badden_ruins_of_uzer\", x = 3483, y = 3090 }; local = (3483-3456, 3090-3072) = 27,18. Rows have no level field. Numbers checked: 3456, 3519, 3072, 3135, 27, 18, line 6."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-agrith-reen-uzer"
+claim_hash = "d8ab1dae98"
+result = "ok"
+detail = "Working-tree copy of void ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no agrith_* row. Line 5 is { id = \"father_reen_ruins_of_uzer\", x = 3483, y = 3093 }; local = (27, 21). No level field. Numbers checked: 3456, 3519, 3072, 3135, 27, 21, line 5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-agrith-sandstorm"
+claim_hash = "8865a345ec"
+result = "ok"
+detail = "Working-tree copy of void ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no agrith_* row. Lines 8-11 are sand_storm_ruins_of_uzer at x,y = 3472,3086 (line 8); 3475,3100 (line 9); 3482,3084 (line 10); 3489,3102 (line 11). Local = 16,14; 19,28; 26,12; 33,30. No level field. Numbers checked: 3456, 3519, 3072, 3135, 16, 14, 19, 28, 26, 12, 33, 30, lines 8-11."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golem-golem"
+claim_hash = "5e6789cfc4"
+result = "ok"
+detail = "Working-tree copy of void ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no golem_golem row. Line 2 is { id = \"clay_golem_ruins_of_uzer\", x = 3488, y = 3090 }; local = (32, 18). No level field. Numbers checked: 3456, 3519, 3072, 3135, 32, 18, line 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-multi-monkey2"
+claim_hash = "5e3fd7947c"
+result = "ok"
+detail = "Working-tree copy of void ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no magic_carpet_multi_monkey2 row. Line 4 is { id = \"monkey_ruins_of_uzer\", x = 3467, y = 3109 }; local = (11, 37). No level field. Numbers checked: 3456, 3519, 3072, 3135, 11, 37, line 4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller5"
+claim_hash = "67f046b77d"
+result = "ok"
+detail = "Working-tree copy of void ruins_of_uzer.npc-spawns.toml (commit e235f58 not checked): no magic_carpet_seller5 row. Line 3 is { id = \"rug_merchant_uzer\", x = 3467, y = 3110 }; local = (11, 38). No level field. Numbers checked: 3456, 3519, 3072, 3135, 11, 38, line 3."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-grandtree-hazelmere"
+claim_hash = "31d063bcac"
+result = "ok"
+detail = "289 content/289/maps/n41_48.jm2 line 24: '1 54 14: grandtree_hazelmere' is the only grandtree_hazelmere line (1 spawn, level 1, local 54,14). Count and tile match the claim. Source is 289 code, not a 2011 source; no revid or timestamp applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "48a128ec74"
+result = "ok"
+detail = "289 content/289/maps/n41_48.jm2 lines 1-4, 6 and 8-23 are jungle_spider (21 lines). Tiles in file order start 0 43 18, 0 45 19, 0 46 15, 0 46 17, 0 48 21, 0 49 13, then 15 more (lines 9-23). Count 21 and first six tiles match. Source is 289 code, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-larry-hazelmeres-island"
+claim_hash = "5050f92aae"
+result = "ok"
+detail = "void-npc: hazelmeres_island.npc-spawns.toml@e235f58 line 21 is larry_hazelmeres_island at 2631,3076 = local 7,4 (no level field); the count is 1. s289-n: n41_48.jm2 has no larry_hazelmeres_island (all 24 lines read). Numbers checked: 1, 7, 4, 21, 2624-2687, 3072-3135 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "5811eabd52"
+result = "ok"
+detail = "s289-n: n41_48.jm2 line 5 is '0 47 35: spider' and line 7 is '0 48 37: spider', so the count is 2 at level 0. void-npc: spider.npc-spawns.toml@e235f58 line 226 is spider at 2671,3107 = local 47,35 and line 227 is spider at 2672,3109 = local 48,37; no other Void spider falls inside 2624-2687 x 3072-3135, so the count is 2. Numbers checked: 289, 2, 0, 47, 35, 48, 37, 226, 227, 2 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-grandtree-hazelmere-multi"
+claim_hash = "ab00a770ce"
+result = "ok"
+detail = "289 content/289/maps/n41_48.jm2 has no grandtree_hazelmere_multi row. Line 24 is '1 54 14: grandtree_hazelmere', the only grandtree row, so 1 row at level 1, local [54,14]. Void data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml line 22 is hazelmere_hazelmeres_island at x=2678,y=3086,level=1, which is local [54,14] (2678-2624, 3086-3072). Void has no grandtree_hazelmere_multi row. Numbers checked: 1 (level), 54, 14, 1 (row count), line 22. Caveat: I read the Void working-tree copy; Bash is disabled, so I could not confirm it matches commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hazelmere-hazelmeres-island"
+claim_hash = "95a2776084"
+result = "ok"
+detail = "Void hazelmeres_island.npc-spawns.toml has exactly one hazelmere_hazelmeres_island row, line 22: x=2678,y=3086,level=1, local [1:54,14], inside the square (2624-2687, 3072-3135). 289 n41_48.jm2 has no hazelmere_hazelmeres_island; line 24 is '1 54 14: grandtree_hazelmere' (1 row). Numbers checked: 1 (Void count), 1 (level), 54, 14, line 22, 1 (289 row count). Caveat: working-tree copy of the Void file was read; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "facf928363"
+result = "ok"
+detail = "Void hazelmeres_island.npc-spawns.toml lines 2-20 hold 19 jungle_spider_hazelmeres_island rows. Local coordinates (x-2624, y-3072) match the claimed list in order: line 2 [41,17], 3 [46,16], 4 [46,17], 5 [46,20], 6 [48,13], 7 [48,16], 8 [49,19], 9 [49,39], 10 [51,9], 11 [54,20], 12 [54,22], 13 [54,25], 14 [56,9], 15 [56,38], 16 [58,20], 17 [58,41], 18 [59,17], 19 [60,11], 20 [61,16]. All lie in the square. 289 n41_48.jm2 has no jungle_spider_hazelmeres_island; jungle_spider rows are lines 1-4, 6, 8-23 (21 rows), matching the listed 21 coordinates, e.g. line 1 '0 43 18', line 23 '0 59 16'. Line 24 is '1 54 14: grandtree_hazelmere'. Numbers checked: 19, 21, 2624, 2687, 3072, 3135, all 19 coordinate pairs, line numbers 2-20, level 0/1. Caveat: working-tree copy of Void file; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-multi-larry-yan"
+claim_hash = "f710dcdba4"
+result = "ok"
+detail = "289 n41_48.jm2 has no peng_rak_multi_larry_yan row. Void hazelmeres_island.npc-spawns.toml has no peng_rak_multi_larry_yan row, but line 21 is larry_hazelmeres_island at x=2631,y=3076, which is local [7,4] (2631-2624, 3076-3072). Numbers checked: 7, 4, line 21. Caveat: working-tree copy of Void file; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-serjeant-cole"
+claim_hash = "19707c167b"
+result = "ok"
+detail = "void data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml line 12: { id = \"serjeant_cole\", x = 2392, y = 9244, direction = \"EAST\" } with no level field. Local x = 2392 - 2368 = 24, local z = 9244 - 9216 = 28, so [24,28] matches. Only row with y in 9216-9279 and x in 2368-2431; the other 23 rows are at y 2822-2844 or 5917-5934 and fall outside this square. Count = 1. Numbers checked: 2368, 2431, 9216, 9279 (bounds), 24, 28, 2392, 9244, line 12, count 1 all match. Source commit e235f58 is the current main head in the void repo; the working-tree file was read and I could not run git show to confirm it byte-for-byte (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"

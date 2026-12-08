@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-cave-lizard"
+claim_hash = "96063244c2"
+result = "ok"
+detail = "Void data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml, working-tree copy (Bash is disabled, so commit e235f58 was not re-checked). Numbers: count 10 = 10 cave_lizard rows (lines 13-22). Lines 13,14,15,16,22,17,18,19,20,21 match the claim. Local tiles (world minus 3264,4800): line13 3266,4806 -> 2,6; line14 3266,4836 -> 2,36; line15 3269,4806 -> 5,6; line16 3270,4804 -> 6,4; line22 3270,4824 -> 6,24; line17 3271,4804 -> 7,4; line18 3284,4803 -> 20,3; line19 3288,4802 -> 24,2; line20 3289,4805 -> 25,5; line21 3301,4811 -> 37,11. All 10 fall inside x 3264-3327, z 4800-4863. Void code is later than the build date, so judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eniola"
+claim_hash = "c315998c3b"
+result = "ok"
+detail = "Void data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml, working-tree copy (e235f58 not re-checked). Numbers: count 1 = 1 eniola row (line 3). Line 3 is eniola x=3269 y=4857 -> local 5,57, matching the claim's line 3 and 5,57. Inside the square bounds. Judged on content only (Void code is later than build date)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-crafter-end"
+claim_hash = "8695fe6248"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 24: zamorak_crafter_end x=3314, y=4811. Local 3314-3264=50, 4811-4800=11, so [50,11 (line 24)]. Count 1 (one row). Row lies inside x 3264-3327, z 4800-4863. Numbers checked: 3264, 3327, 4800, 4863, 3314, 4811, 50, 11, 24, 1 all match. The Void repo has no other zamorak_crafter_end row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-crafter-start"
+claim_hash = "efbf6e7d10"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 23: zamorak_crafter_start x=3270, y=4856. Local 3270-3264=6, 4856-4800=56, so [6,56 (line 23)]. Count 1. Row inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3270, 4856, 6, 56, 23, 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-mage"
+claim_hash = "d13e40905f"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 7: zamorak_mage x=3268, y=4810. Local 3268-3264=4, 4810-4800=10, so [4,10 (line 7)]. Count 1. Row inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3268, 4810, 4, 10, 7, 1 all match. The chaos_tunnels Void file has zamorak_mage rows only at z 5461-5544, outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-mage-fancy"
+claim_hash = "46ae1959d7"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 8: zamorak_mage_fancy x=3273, y=4809 gives local [9,9 (line 8)]. Line 9: zamorak_mage_fancy x=3291, y=4813 gives local [27,13 (line 9)]. Count 2. Both rows inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3273, 4809, 3291, 4813, 9, 27, 13, 8, 9, 2 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-ranger"
+claim_hash = "57757d203d"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 10: zamorak_ranger x=3267, y=4828 gives local [3,28 (line 10)]. Line 12: zamorak_ranger x=3301, y=4808 gives local [37,8 (line 12)]. Count 2. Both rows inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3267, 4828, 3301, 4808, 3, 28, 37, 8, 10, 12, 2 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-ranger-coat"
+claim_hash = "697b212337"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 11: zamorak_ranger_coat x=3287, y=4806 gives local [23,6 (line 11)]. Count 1. Row inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3287, 4806, 23, 6, 11, 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-warrior-kite"
+claim_hash = "411994a7f8"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 4: zamorak_warrior_kite x=3271, y=4815 gives local [7,15 (line 4)]. Line 6: zamorak_warrior_kite x=3284, y=4806 gives local [20,6 (line 6)]. Count 2. Both rows inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3271, 4815, 3284, 4806, 7, 15, 20, 6, 4, 6, 2 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-warrior-square"
+claim_hash = "a505d99e63"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml@e235f58 line 5: zamorak_warrior_square x=3271, y=4838 gives local [7,38 (line 5)]. Count 1. Row inside bounds. Numbers checked: 3264, 3327, 4800, 4863, 3271, 4838, 7, 38, 5, 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rc-zmi-lizard"
+claim_hash = "a7fc50ae10"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_lizard. Ten cave_lizard rows (file lines 13-22) map to local (x,z) 2,6 / 2,36 / 5,6 / 6,4 / 7,4 / 20,3 / 24,2 / 25,5 / 37,11 / 6,24, matching the claim's ten coordinates. No level fields, so no level prefix. All 24 rows fall inside x 3264-3327, z 4800-4863 (square 51,75 bounds). Numbers: 3264, 3327, 4800, 4863 are the square bounds used as a filter, not source values; rows are inside them. Row count 10 = 10."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-mage"
+claim_hash = "ee92cfc706"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_mage. Two zamorak_mage_fancy rows (file lines 8-9) map to local 9,9 and 27,13, matching the claim. No level fields. Numbers: 9, 9, 27, 13 match; bounds 3264-3327 / 4800-4863 are the square filter and contain both rows. Row count 2 = 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-mage2"
+claim_hash = "682d4ddc74"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_mage2. One zamorak_mage row (file line 7) maps to local 4,10, matching the claim. No level fields. Numbers: 4, 10 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-melee"
+claim_hash = "ace9c78690"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_melee. Two zamorak_warrior_kite rows (file lines 4 and 6) map to local 7,15 and 20,6, matching the claim. No level fields. Numbers: 7, 15, 20, 6 match; bounds are the square filter and contain both rows. Row count 2 = 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-melee2"
+claim_hash = "e2c1981410"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_melee2. One zamorak_warrior_square row (file line 5) maps to local 7,38, matching the claim. No level fields. Numbers: 7, 38 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-ranger"
+claim_hash = "6bda66bd95"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_ranger. Two zamorak_ranger rows (file lines 10 and 12) map to local 3,28 and 37,8, matching the claim. No level fields. Numbers: 3, 28, 37, 8 match; bounds are the square filter and contain both rows. Row count 2 = 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-ranger2"
+claim_hash = "2841a7640c"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_ranger2. One zamorak_ranger_coat row (file line 11) maps to local 23,6, matching the claim. No level fields. Numbers: 23, 6 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-runerunner"
+claim_hash = "c2285241f3"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_runerunner. One zamorak_crafter_start row (file line 23) maps to local 6,56, matching the claim. No level fields. Numbers: 6, 56 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-runerunner2"
+claim_hash = "d54051c283"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_runerunner2. One zamorak_crafter_end row (file line 24) maps to local 50,11, matching the claim. No level fields. Numbers: 50, 11 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-shylock"
+claim_hash = "0ca814d188"
+result = "ok"
+detail = "Void ourania_cave.npc-spawns.toml (working tree; e235f58 not confirmed): no row named rc_zmi_shylock. One eniola row (file line 3) maps to local 5,57, matching the claim. No level field. Numbers: 5, 57 match; bounds are the square filter and contain the row. Row count 1 = 1."
+checked = "2026-12-08"
+by = "haiku-5.5"

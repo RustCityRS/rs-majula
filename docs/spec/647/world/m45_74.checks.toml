@@ -1,0 +1,40 @@
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "3be10cda48"
+result = "ok"
+detail = "Void yanille_instance.npc-spawns.toml@e235f58, line 10: { id = \"butterfly_1\", x = 2933, y = 4739 }. Local tile [53,3] (2933-2880=53, 4739-4736=3), inside the mapsquare bounds x 2880-2943 and z 4736-4799. Only one butterfly_1 row in the file, so count 1 matches. Numbers checked: 1 (count), 53 and 3 (local tile), 10 (line), bounds 2880/2943/4736/4799 (header, consistent with x=2933, z=4739)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "4c6ff605aa"
+result = "ok"
+detail = "Void yanille_instance.npc-spawns.toml@e235f58, line 7: { id = \"hill_giant\", x = 2929, y = 4744 }. Local tile [49,8] (2929-2880=49, 4744-4736=8), inside the mapsquare bounds. Only one hill_giant row, so count 1 matches. Numbers checked: 1 (count), 49 and 8 (local tile), 7 (line), bounds 2880-2943 and 4736-4799."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terrorbird"
+claim_hash = "ea32252234"
+result = "ok"
+detail = "Void yanille_instance.npc-spawns.toml@e235f58, line 8: { id = \"terrorbird\", x = 2882, y = 4741 }, local [2,5] (2882-2880=2, 4741-4736=5). Line 9: { id = \"terrorbird\", x = 2888, y = 4740 }, local [8,4] (2888-2880=8, 4740-4736=4). Both inside the mapsquare bounds. Count 2 matches. Numbers checked: 2 (count), 2,5 / 8,4 (local tiles), lines 8 and 9, bounds 2880-2943 and 4736-4799."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "dbc827457c"
+result = "wrong"
+detail = "void data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58 line 10: { id = \"butterfly_1\", x = 2933, y = 4739 }. No row with id \"butterfly\" exists in the file (grep). The rows use absolute world coords (x, y) with no local field and no level field. The claim's local [53,3] is consistent with 2933-2880 and 4739-4736, but the source says x=2933, y=4739, not 53,3. Name and no-level part match; coordinate label does not."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant"
+claim_hash = "2798799f42"
+result = "wrong"
+detail = "void data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58 line 7: { id = \"hill_giant\", x = 2929, y = 4744 }. No row with id \"giant\" exists in the file (grep). The rows use absolute world coords (x, y) with no local field and no level field. The claim's local [49,8] is consistent with 2929-2880 and 4744-4736, but the source says x=2929, y=4744, not 49,8. Name and no-level part match; coordinate label does not."
+checked = "2026-12-08"
+by = "haiku-5.5"

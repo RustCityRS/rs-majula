@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:lantern"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ahoy-crone"
+kind = "void"
+ref = "data/area/morytania/canifis/canifis.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-old-crone"
 kind = "void"
 ref = "data/area/morytania/canifis/canifis.npc-spawns.toml@e235f58"
 
@@ -95,28 +100,31 @@ impl = "content/647/maps/l54_55.jm2:1"
 [[facts]]
 id = "npc-ahoy-crone"
 section = "spawns"
-claim = "Spawns of ahoy_crone: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,38]"
-sources = ["void-npc"]
+claim = "Spawns of ahoy_crone inside this mapsquare (world x 3456-3519, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,38 (line 58)]"
+sources = ["void-npc-ahoy-crone"]
 status = "gap"
 see = "npcs/ahoy_crone"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghoul"
 section = "spawns"
-claim = "Spawns of ghoul: 647 file 15. Tiles (level:x,z): 647 [0:27,13 0:28,17 0:28,25 0:29,8 0:30,20 0:32,11 +9]"
+claim = "Spawns of ghoul: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/ghoul"
 impl = "content/647/maps/n54_55.jm2:1"
+note = "ours (647 spawn file, impl): 15 at [0:27,13 0:28,17 0:28,25 0:29,8 0:30,20 0:32,11 +9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-old-crone"
 section = "spawns"
-claim = "Spawns of old_crone: 647 file 1. Tiles (level:x,z): 647 [0:5,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named old_crone; it has rows named ahoy_crone (not old_crone) at Void local x,z (level: prefix only where the Void row has a level field) [5,38 (line 58)]"
+sources = ["void-npc-old-crone"]
+status = "gap"
 see = "npcs/old_crone"
 impl = "content/647/maps/n54_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

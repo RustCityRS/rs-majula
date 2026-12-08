@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-dark-beast"
+claim_hash = "ad7cd36337"
+result = "ok"
+detail = "void e235f58 data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml lines 4-22: 19 rows with id dark_beast, all within world x 1988-2033 and z 4632-4664. Local conversion (x-1984, z-4608) gives the 19 listed tiles in order, and the count 19 matches. No level fields. dark_beast rows in kuradals_dungeon (x 1648-1657) lie outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-temple-of-light"
+claim_hash = "b219702df7"
+result = "ok"
+detail = "void e235f58 temple_of_light.npc-spawns.toml line 2: gnome_temple_of_light x=2036 y=4630 gives local 52,22. One row; count 1 and tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-head-mourner"
+claim_hash = "a8e5615aef"
+result = "ok"
+detail = "void e235f58 data/area/kandarin/ardougne/west/west_ardougne.npc-spawns.toml line 72: head_mourner x=2044 y=4628 gives local 60,20. Only exact-id row; head_mourner_west_ardougne (line 26) is a different id and outside the square. Count 1 and tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner"
+claim_hash = "9beb9bf480"
+result = "ok"
+detail = "void e235f58 west_ardougne.npc-spawns.toml lines 68-71: mourner at x,y 2037,4636 / 2038,4644 / 2041,4638 / 2044,4642 gives local 53,28 / 54,36 / 57,30 / 60,34. Four rows; count 4 and all tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-temple-of-light"
+claim_hash = "88405550be"
+result = "ok"
+detail = "void e235f58 temple_of_light.npc-spawns.toml line 3: mourner_temple_of_light x=2036 y=4633 gives local 52,25. One row; count 1 and tile match. mourner_temple_of_light_2 (lines 23-24) is a different id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-temple-of-light-2"
+claim_hash = "7ba1b5493a"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml lines 23-24: mourner_temple_of_light_2 at (2022,4616) and (2024,4620) = local (38,8) and (40,12); 2 rows, both inside the square. Numbers checked: 2, 38, 8, 40, 12, lines 23, 24, all match. Read from working tree ~/src/void; pinned commit e235f58 not verified (git not available here). Void, not date-judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sanchez-temple-of-light"
+claim_hash = "c471b1bdee"
+result = "ok"
+detail = "temple_of_light.npc-spawns.toml line 32: sanchez_temple_of_light at (2034,4631) = local (50,23); 1 row. Numbers checked: 1, 50, 23, line 32, all match. Working tree used; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scotty-temple-of-light"
+claim_hash = "a833ccfacc"
+result = "ok"
+detail = "temple_of_light.npc-spawns.toml line 31: scotty_temple_of_light at (2038,4630) = local (54,22); 1 row. Numbers checked: 1, 54, 22, line 31, all match. Working tree used; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-temple-of-light"
+claim_hash = "cdc4fdec84"
+result = "ok"
+detail = "temple_of_light.npc-spawns.toml lines 25-26: slave_temple_of_light at (2000,4611) = local (16,3) and (2026,4613) = local (42,5); 2 rows. Numbers checked: 2, 16, 3, 42, 5, lines 25, 26, all match. Working tree used; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-temple-of-light-2"
+claim_hash = "c4a9cc56ed"
+result = "ok"
+detail = "temple_of_light.npc-spawns.toml line 27: slave_temple_of_light_2 at (2008,4613) = local (24,5); 1 row. Numbers checked: 1, 24, 5, line 27, all match. Working tree used; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-temple-of-light-3"
+claim_hash = "a6e31dfc20"
+result = "ok"
+detail = "temple_of_light.npc-spawns.toml line 28: slave_temple_of_light_3 at (2023,4612) = local (39,4); 1 row. Numbers checked: 1, 39, 4, line 28, all match. Working tree used; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-head-mourner-2372"
+claim_hash = "e2de38985a"
+result = "ok"
+detail = "void west_ardougne.npc-spawns.toml line 72: { id = 'head_mourner', x = 2044, y = 4628 } -> local 60,20 (2044-1984, 4628-4608). No row named head_mourner_2372 in the file (the only head_mourner_west_ardougne row, line 26, is at x 2540 y 3286, outside the bounds). Numbers: 1984/2047/4608/4671 are the square bounds from the square definition, not in the Void file; 60, 20, line 72 all found. Read from working tree, not verified at e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-2373"
+claim_hash = "2c19e20587"
+result = "ok"
+detail = "void west_ardougne.npc-spawns.toml lines 68-71: mourner x2037 y4636 -> 53,28; x2038 y4644 -> 54,36; x2041 y4638 -> 57,30; x2044 y4642 -> 60,34 (local = x-1984, y-4608). No row named mourner_2373 in the file. No level field on these rows. Numbers: 53,28 54,36 57,30 60,34 and lines 68,69,70,71 all found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-2374"
+claim_hash = "7326a89b07"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 3: { id = 'mourner_temple_of_light', x = 2036, y = 4633 } -> local 52,25. No row named mourner_2374. Numbers: 52,25 and line 3 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-2784"
+claim_hash = "70d83841be"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 23: mourner_temple_of_light_2 x2022 y4616 -> 38,8; line 24: x2024 y4620 -> 40,12. No row named mourner_2784. Numbers: 38,8 40,12 lines 23,24 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-hideout-gnome"
+claim_hash = "699636bd0e"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 2: { id = 'gnome_temple_of_light', x = 2036, y = 4630 } -> local 52,22. No row named mourner_hideout_gnome. Numbers: 52,22 and line 2 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourning-dark-beast"
+claim_hash = "681096a2d2"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml lines 4-22 are 19 dark_beast rows, local x,z: 4,51 (L4) 4,56 (L5) 6,43 (L6) 8,48 (L7) 9,24 (L8) 10,39 (L9) 10,52 (L10) 11,42 (L11) 12,56 (L12) 15,30 (L13) 16,37 (L14) 36,51 (L15) 37,56 (L16) 39,47 (L17) 40,53 (L18) 44,52 (L19) 45,56 (L20) 48,49 (L21) 49,54 (L22). All 19 match the claim, in order. No row named mourning_dark_beast anywhere in the west/ardougne tree. Numbers: 19, 1984/2047/4608/4671 (square bounds), all coordinates and line numbers found. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-2785"
+claim_hash = "b465bd4385"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 25: slave_temple_of_light x2000 y4611 -> 16,3; line 26: x2026 y4613 -> 42,5. No row named slave_2785. Numbers: 16,3 42,5 lines 25,26 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-2786"
+claim_hash = "1a030bea3d"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 27: slave_temple_of_light_2 x2008 y4613 -> 24,5. No row named slave_2786. Numbers: 24,5 and line 27 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-2787"
+claim_hash = "364c685460"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 28: slave_temple_of_light_3 x2023 y4612 -> 39,4. No row named slave_2787. Numbers: 39,4 and line 28 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wtl-sanchez"
+claim_hash = "48629445a3"
+result = "ok"
+detail = "void temple_of_light.npc-spawns.toml line 32: sanchez_temple_of_light x2034 y4631 -> 50,23. No row named wtl_sanchez. Numbers: 50,23 and line 32 found; bounds are the square definition. Working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wtl-scotty"
+claim_hash = "d07c7b9a2f"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml@e235f58 line 31: { id = \"scotty_temple_of_light\", x = 2038, y = 4630, members = true }. Local x = 2038-1984 = 54, local z = 4630-4608 = 22, so [54,22] matches. No row named wtl_scotty exists in the file or the directory (grep for 'scotty|wtl_scotty' finds only scotty_temple_of_light at line 31). The row has no level field, so no level prefix. Numbers checked: 54, 22, line 31, bounds 1984/2047/4608/4671 (consistent: 1984+54=2038, 4608+22=4630). The claim is the gap-type rows fact only; the npcs.toml entries (scotty_temple_of_light, scotty_temple_of_light_2) were not needed to settle it."
+checked = "2026-12-08"
+by = "haiku-5.5"

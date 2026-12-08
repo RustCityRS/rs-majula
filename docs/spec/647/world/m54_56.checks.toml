@@ -1,0 +1,25 @@
+[[checks]]
+fact = "npc-cormorant-daemonheim"
+claim_hash = "6dbd7f378b"
+result = "ok"
+detail = "Void e235f58 data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml (code, not 2011). Lines 33 (x=3456,y=3638 -> local 0,54) and 34 (x=3462,y=3587 -> local 6,3) are the only cormorant_daemonheim rows inside x 3456-3519, z 3584-3647; count 2 matches. Other cormorant rows fall outside (line 35 is z=3648). No level field, so no prefix. Numbers checked: 3456, 3519, 3584, 3647, 2, 0, 54, 6, 3, 33, 34. Void is later code and does not give a May 2011 source, so the gap is not closed by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "cc3edaa569"
+result = "ok"
+detail = "Void e235f58 data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml (code, not 2011). Line 28 (x=3477,y=3643 -> local 21,59) is the only gull_wilderness row inside x 3456-3519, z 3584-3647; count 1 matches. Other gull rows fall outside (line 29 is z=3679). No level field, so no prefix. Numbers checked: 3456, 3519, 3584, 3647, 1, 21, 59, 28. Void is later code and does not give a May 2011 source, so the gap is not closed by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-surface-cormorant"
+claim_hash = "72f3bfa0c1"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (e235f58, read from working tree; commit is on Void main, not diffed): no row named rand_surface_cormorant. Rows inside x 3456-3519, z 3584-3647 are exactly two, both id cormorant_daemonheim: line 33 (x 3456, y 3638 -> local 0,54) and line 34 (x 3462, y 3587 -> local 6,3). Rows have no level field, so no level prefix. Other cormorant rows (lines 31,32,35-38) fall outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"

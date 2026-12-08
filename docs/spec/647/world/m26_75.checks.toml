@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-grim-reaper-halloween-2007"
+claim_hash = "cf757f725e"
+result = "ok"
+detail = "Void data/activity/event/halloween/halloween_2007/halloween_2007.npc-spawns.toml line 2: { id = \"grim_reaper_halloween_2007\", x = 1707, y = 4814 }. Only one row with this id, so Void 1. Local tile 1707-1664=43, 4814-4800=14, giving [43,14], which is line 2. The row has no level field, so no level prefix. The square bounds 1664-1727 and 4800-4863 (26*64 and 75*64) are not in the Void file; the row's absolute coordinates fall inside them. Source is Void code (later code, not dated), judged on content only. Read from the working tree; git show e235f58 was unavailable (Bash disabled), so the commit ref was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-muncher-halloween-2007"
+claim_hash = "c371c317d5"
+result = "ok"
+detail = "Void halloween_2007.npc-spawns.toml line 3: { id = \"muncher_halloween_2007\", x = 1702, y = 4821 }. Only one row with this id, so Void 1. Local tile 1702-1664=38, 4821-4800=21, giving [38,21], which is line 3. The row has no level field, so no level prefix. The square bounds 1664-1727 and 4800-4863 (26*64 and 75*64) are not in the Void file; the row's absolute coordinates fall inside them. Source is Void code (later code, not dated), judged on content only. Read from the working tree; git show e235f58 was unavailable (Bash disabled), so the commit ref was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hw07-grim-reaper"
+claim_hash = "b41173923d"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2007/halloween_2007.npc-spawns.toml@e235f58 line 2: { id = \"grim_reaper_halloween_2007\", x = 1707, y = 4814}. Local coords vs square origin (1664, 4800): 1707-1664 = 43, 4814-4800 = 14. No level field, so no prefix. A grep of ~/src/void for 'hw07' returns 0 matches, so no hw07_grim_reaper row exists. The file has only two spawn rows (grim reaper and muncher). Numbers checked: 43, 14, line 2 all match. The square bounds 1664-1727 and 4800-4863 are not printed in the Void file; they are the mapsquare definition used to select rows, and both rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw07-skeletal-hellhound"
+claim_hash = "d1f60531bd"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2007/halloween_2007.npc-spawns.toml@e235f58 line 3: { id = \"muncher_halloween_2007\", x = 1702, y = 4821 }. Local coords vs square origin (1664, 4800): 1702-1664 = 38, 4821-4800 = 21. No level field, so no prefix. A grep of ~/src/void for 'hw07' returns 0 matches, so no hw07_skeletal_hellhound row exists. Numbers checked: 38, 21, line 3 all match. The square bounds 1664-1727 and 4800-4863 are not printed in the Void file; they are the mapsquare definition used to select rows, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

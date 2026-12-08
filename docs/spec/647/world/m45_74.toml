@@ -25,7 +25,27 @@ kind = "cache"
 ref = "loc:gnome_lamp2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-butterfly"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-1"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-terrorbird"
 kind = "void"
 ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
 
@@ -49,47 +69,52 @@ impl = "content/647/maps/l45_74.jm2:1"
 [[facts]]
 id = "npc-butterfly"
 section = "spawns"
-claim = "Spawns of butterfly: 647 file 1. Tiles (level:x,z): 647 [0:53,3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named butterfly; it has rows named butterfly_1 (not butterfly) at Void local x,z (level: prefix only where the Void row has a level field) [53,3 (line 10)]"
+sources = ["void-npc-butterfly"]
+status = "gap"
 see = "npcs/butterfly"
 impl = "content/647/maps/n45_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-butterfly-1"
 section = "spawns"
-claim = "Spawns of butterfly_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,3]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_1 inside this mapsquare (world x 2880-2943, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,3 (line 10)]"
+sources = ["void-npc-butterfly-1"]
 status = "gap"
 see = "npcs/butterfly_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant"
 section = "spawns"
-claim = "Spawns of giant: 647 file 1. Tiles (level:x,z): 647 [0:49,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named giant; it has rows named hill_giant (not giant) at Void local x,z (level: prefix only where the Void row has a level field) [49,8 (line 7)]"
+sources = ["void-npc-giant"]
+status = "gap"
 see = "npcs/giant"
 impl = "content/647/maps/n45_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hill-giant"
 section = "spawns"
-claim = "Spawns of hill_giant: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,8]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant inside this mapsquare (world x 2880-2943, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,8 (line 7)]"
+sources = ["void-npc-hill-giant"]
 status = "gap"
 see = "npcs/hill_giant"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-terrorbird"
 section = "spawns"
-claim = "Spawns of terrorbird: 647 file 2, Void 2. Tiles (level:x,z): 647 [0:2,5 0:8,4]; Void [0:2,5 0:8,4]"
-sources = ["void-npc"]
+claim = "Spawns of terrorbird inside this mapsquare (world x 2880-2943, z 4736-4799; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,5 (line 8) 8,4 (line 9)]"
+sources = ["void-npc-terrorbird"]
 status = "gap"
 see = "npcs/terrorbird"
 impl = "content/647/maps/n45_74.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:2,5 0:8,4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

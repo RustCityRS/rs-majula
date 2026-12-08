@@ -45,9 +45,54 @@ kind = "289"
 ref = "content/289/maps/n44_153.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-black-dragon"
 kind = "void"
-ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon2"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon-dark"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chaosmonk3"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hellhound"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kharid-scorpion-taverley-dungeon"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monk-of-zamorak"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-poison-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-poisonspider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-questscorpiona"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-arabique"
@@ -114,99 +159,105 @@ impl = "content/647/maps/l44_153.jm2:1"
 [[facts]]
 id = "npc-black-dragon"
 section = "spawns"
-claim = "Spawns of black_dragon: 647 file 1, 289 2, Void 1. Tiles (level:x,z): 647 [0:19,32]; 289 [0:13,34 0:19,32]; Void [0:19,32]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_dragon inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): 289 2, Void 1. Tiles: 289 level:x,z [0:13,34 0:19,32]; Void local x,z (level: prefix only where the Void row has a level field) [19,32 (line 39)]"
+sources = ["s289-n", "void-npc-black-dragon"]
 status = "gap"
 see = "npcs/black_dragon"
 impl = "content/647/maps/n44_153.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:13,34"
+note = "ours (647 spawn file, impl): 1 at [0:19,32]; IMPL GAP: 289 spawns not in 647: 0:13,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon2"
 section = "spawns"
-claim = "Spawns of black_dragon2: 647 file 1. Tiles (level:x,z): 647 [0:13,34]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named black_dragon2; it has rows named black_dragon (not black_dragon2) at level:x,z [0:13,34 0:19,32] (2 rows in the file). Void's spawn rows for this square have no row named black_dragon2; it has rows named black_dragon_dark (not black_dragon2) at Void local x,z (level: prefix only where the Void row has a level field) [13,34 (line 38)]"
+sources = ["s289-n", "void-npc-black-dragon2"]
 status = "gap"
 see = "npcs/black_dragon2"
 impl = "content/647/maps/n44_153.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon-dark"
 section = "spawns"
-claim = "Spawns of black_dragon_dark: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,34]"
-sources = ["void-npc"]
+claim = "Spawns of black_dragon_dark inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,34 (line 38)]. The 289 map file for this square has no spawn named black_dragon_dark; it has rows named black_dragon (not black_dragon_dark) at level:x,z [0:13,34 0:19,32] (2 rows in the file)"
+sources = ["s289-n", "void-npc-black-dragon-dark"]
 status = "gap"
 see = "npcs/black_dragon_dark"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chaosmonk3"
 section = "spawns"
-claim = "Spawns of chaosmonk3: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22]; 289 [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22]"
-sources = ["s289-n"]
+claim = "Spawns of chaosmonk3 inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22]"
+sources = ["s289-n", "void-npc-chaosmonk3"]
 status = "gap"
 see = "npcs/chaosmonk3"
 impl = "content/647/maps/n44_153.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hellhound"
 section = "spawns"
-claim = "Spawns of hellhound: 647 file 13, 289 5, Void 13. Tiles (level:x,z): 647 [0:35,57 0:39,45 0:40,55 0:41,49 0:43,60 0:45,45 +7]; 289 [0:40,55 0:41,49 0:45,45 0:48,59 0:51,48]; Void [0:35,57 0:39,45 0:40,55 0:41,49 0:43,60 0:45,45 +7]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of hellhound inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): 289 5, Void 13. Tiles: 289 level:x,z [0:40,55 0:41,49 0:45,45 0:48,59 0:51,48]; Void local x,z (level: prefix only where the Void row has a level field) [35,57 (line 81) 39,45 (line 82) 40,55 (line 83) 41,49 (line 84) 43,60 (line 85) 45,45 (line 86) 48,59 (line 87) 51,48 (line 88) 52,41 (line 89) 53,37 (line 90) 54,34 (line 91) 55,27 (line 92) 55,30 (line 93)]"
+sources = ["s289-n", "void-npc-hellhound"]
 status = "gap"
 see = "npcs/hellhound"
 impl = "content/647/maps/n44_153.jm2:1"
-note = "647 spawns not in 289: 0:35,57 0:39,45 0:43,60 0:52,41 0:53,37 0:54,34 +2"
+note = "ours (647 spawn file, impl): 13 at [0:35,57 0:39,45 0:40,55 0:41,49 0:43,60 0:45,45 +7]; 647 spawns not in 289: 0:35,57 0:39,45 0:43,60 0:52,41 0:53,37 0:54,34 +2"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kharid-scorpion-taverley-dungeon"
 section = "spawns"
-claim = "Spawns of kharid_scorpion_taverley_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:59,5]"
-sources = ["void-npc"]
+claim = "Spawns of kharid_scorpion_taverley_dungeon inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,5 (line 108)]. The 289 map file for this square has no spawn named kharid_scorpion_taverley_dungeon"
+sources = ["s289-n", "void-npc-kharid-scorpion-taverley-dungeon"]
 status = "gap"
 see = "npcs/kharid_scorpion_taverley_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monk-of-zamorak"
 section = "spawns"
-claim = "Spawns of monk_of_zamorak: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22]"
-sources = ["void-npc"]
+claim = "Spawns of monk_of_zamorak inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,18 (line 21) 12,13 (line 22) 13,16 (line 23) 13,20 (line 24) 17,16 (line 25) 18,22 (line 26)]. The 289 map file for this square has no spawn named monk_of_zamorak; it has rows named chaosmonk3 (not monk_of_zamorak) at level:x,z [0:9,18 0:12,13 0:13,16 0:13,20 0:17,16 0:18,22] (6 rows in the file)"
+sources = ["s289-n", "void-npc-monk-of-zamorak"]
 status = "gap"
 see = "npcs/monk_of_zamorak"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-poison-spider"
 section = "spawns"
-claim = "Spawns of poison_spider: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 +2]"
-sources = ["void-npc"]
+claim = "Spawns of poison_spider inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,16 (line 252) 41,30 (line 253) 43,10 (line 254) 43,22 (line 255) 48,27 (line 256) 54,7 (line 257) 55,0 (line 258) 60,14 (line 259)]. The 289 map file for this square has no spawn named poison_spider; it has rows named poisonspider (not poison_spider) at level:x,z [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 0:55,0 0:60,14] (8 rows in the file)"
+sources = ["s289-n", "void-npc-poison-spider"]
 status = "gap"
 see = "npcs/poison_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-poisonspider"
 section = "spawns"
-claim = "Spawns of poisonspider: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 +2]; 289 [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 +2]"
-sources = ["s289-n"]
+claim = "Spawns of poisonspider inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 +2]"
+sources = ["s289-n", "void-npc-poisonspider"]
 status = "gap"
 see = "npcs/poisonspider"
 impl = "content/647/maps/n44_153.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 8 at [0:34,16 0:41,30 0:43,10 0:43,22 0:48,27 0:54,7 +2]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-questscorpiona"
 section = "spawns"
-claim = "Spawns of questscorpiona: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:59,5]; 289 [0:61,4]"
-sources = ["s289-n"]
+claim = "Spawns of questscorpiona inside this mapsquare (world x 2816-2879, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:61,4]"
+sources = ["s289-n", "void-npc-questscorpiona"]
 status = "gap"
 see = "npcs/questscorpiona"
 impl = "content/647/maps/n44_153.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:61,4; 647 spawns not in 289: 0:59,5"
+note = "ours (647 spawn file, impl): 1 at [0:59,5]; IMPL GAP: 289 spawns not in 647: 0:61,4; 647 spawns not in 289: 0:59,5"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

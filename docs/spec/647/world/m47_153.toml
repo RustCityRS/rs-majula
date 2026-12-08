@@ -85,9 +85,34 @@ kind = "289"
 ref = "content/289/maps/n47_153.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-drogo"
 kind = "void"
-ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-drogo-dwarf"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-normal"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scorpion"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-cave-background"
@@ -172,57 +197,63 @@ impl = "content/647/maps/l47_153.jm2:1"
 [[facts]]
 id = "npc-drogo"
 section = "spawns"
-claim = "Spawns of drogo: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:28,54]; 289 [0:28,54]"
-sources = ["s289-n"]
+claim = "Spawns of drogo inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,54]"
+sources = ["s289-n", "void-npc-drogo"]
 status = "gap"
 see = "npcs/drogo"
 impl = "content/647/maps/n47_153.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-drogo-dwarf"
 section = "spawns"
-claim = "Spawns of drogo_dwarf: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,54]"
-sources = ["void-npc"]
+claim = "Spawns of drogo_dwarf inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,54 (line 14)]. The 289 map file for this square has no spawn named drogo_dwarf; it has rows named drogo (not drogo_dwarf) at level:x,z [0:28,54] (1 rows in the file)"
+sources = ["s289-n", "void-npc-drogo-dwarf"]
 status = "gap"
 see = "npcs/drogo_dwarf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf"
 section = "spawns"
-claim = "Spawns of dwarf: 647 file 0, Void 24. Tiles (level:x,z): 647 none; Void [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 +18]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): Void 24. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,21 (line 18) 5,19 (line 19) 6,22 (line 20) 9,27 (line 21) 9,59 (line 22) 10,17 (line 23) 10,22 (line 24) 10,43 (line 25) 11,53 (line 26) 12,57 (line 27) 14,59 (line 28) 15,28 (line 29) 17,36 (line 30) 18,41 (line 31) 20,24 (line 32) 26,56 (line 33) 29,52 (line 34) 36,38 (line 35) 40,31 (line 36) 42,21 (line 37) +4 more]. The 289 map file for this square has no spawn named dwarf; it has rows named dwarf_normal (not dwarf) at level:x,z [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 0:10,22 0:10,43 0:11,53 0:12,57 0:14,59 0:15,28 0:17,36 0:18,41 0:20,24 0:26,56 0:29,52 0:36,38 0:40,31 0:42,21 0:42,35 0:43,25 0:45,34 0:46,29] (24 rows in the file)"
+sources = ["s289-n", "void-npc-dwarf"]
 status = "gap"
 see = "npcs/dwarf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-normal"
 section = "spawns"
-claim = "Spawns of dwarf_normal: 647 file 24, 289 24. Tiles (level:x,z): 647 [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 +18]; 289 [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 +18]"
-sources = ["s289-n"]
+claim = "Spawns of dwarf_normal inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): 289 24. Tiles: 289 level:x,z [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 +18]"
+sources = ["s289-n", "void-npc-dwarf-normal"]
 status = "gap"
 see = "npcs/dwarf_normal"
 impl = "content/647/maps/n47_153.jm2:1"
+note = "ours (647 spawn file, impl): 24 at [0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 +18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 4, 289 4, Void 4. Tiles (level:x,z): 647 [0:18,45 0:25,35 0:34,26 0:35,23]; 289 [0:18,45 0:25,35 0:34,26 0:35,23]; Void [0:18,45 0:25,35 0:34,26 0:35,23]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:18,45 0:25,35 0:34,26 0:35,23]; Void local x,z (level: prefix only where the Void row has a level field) [18,45 (line 3) 25,35 (line 4) 34,26 (line 5) 35,23 (line 6)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n47_153.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:18,45 0:25,35 0:34,26 0:35,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scorpion"
 section = "spawns"
-claim = "Spawns of scorpion: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:31,10 0:34,1 0:34,8]; 289 [0:31,10 0:34,1 0:34,8]; Void [0:31,10 0:34,1 0:34,8]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of scorpion inside this mapsquare (world x 3008-3071, z 9792-9855; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:31,10 0:34,1 0:34,8]; Void local x,z (level: prefix only where the Void row has a level field) [31,10 (line 53) 34,1 (line 54) 34,8 (line 55)]"
+sources = ["s289-n", "void-npc-scorpion"]
 status = "gap"
 see = "npcs/scorpion"
 impl = "content/647/maps/n47_153.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:31,10 0:34,1 0:34,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

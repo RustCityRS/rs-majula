@@ -1,0 +1,35 @@
+[[checks]]
+fact = "npc-horror-girlfriend-prequest"
+claim_hash = "e709afab4a"
+result = "ok"
+detail = "s289-n content/289/maps/n39_56.jm2 line 1: '0 12 51: horror_girlfriend_prequest'. It is the only line naming this NPC in the file, so the count is 1 at level 0, local (12,51). The 289 source is later code, cited on purpose, so no date judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-lighthousekeeeper-well"
+claim_hash = "b9ed8f299a"
+result = "ok"
+detail = "s289-n content/289/maps/n39_56.jm2 line 2: '1 13 55: horror_lighthousekeeeper_well'. It is the only line naming this NPC in the file, so the count is 1 at level 1, local (13,55). The 289 source is later code, cited on purpose, so no date judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-jossik"
+claim_hash = "1687e2305a"
+result = "ok"
+detail = "void-npc-jossik (data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58, line 2): { id = \"jossik\", x = 2509, y = 3639, level = 1 }. Local x = 2509-2496 = 13, local z = 3639-3584 = 55, level 1, so [1:13,55] at line 2. Only one jossik row. jossik_dungeon (y = 4633) is outside z 3584-3647 and is excluded. s289-n (content/289/maps/n39_56.jm2, line 2): \"1 13 55: horror_lighthousekeeeper_well\"; no jossik row. Numbers checked: Void 1, level 1, 13, 55, line 2, 289 1 row, 1:13,55; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larrissa"
+claim_hash = "3aad1fa6e1"
+result = "ok"
+detail = "void-npc-larrissa (data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58, line 3): { id = \"larrissa\", x = 2508, y = 3635 }, no level field. Local x = 2508-2496 = 12, local z = 3635-3584 = 51, so [12,51] at line 3, with no level prefix. Only one larrissa row. s289-n (content/289/maps/n39_56.jm2, line 1): \"0 12 51: horror_girlfriend_prequest\"; no larrissa row. Numbers checked: Void 1, 12, 51, line 3, 289 level 0, 1 row; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

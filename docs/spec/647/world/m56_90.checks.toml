@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-larry-hazelmeres-island"
+claim_hash = "69a5d2004f"
+result = "ok"
+detail = "void@e235f58 data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml line 50: { id = 'larry_hazelmeres_island', x = 3609, y = 5782, members = true }. This is the only larry_hazelmeres_island row in the file, and it is the only row inside the square. Count 1 matches. Local tile: 3609-3584 = 25, 5782-5760 = 22, matching [25,22]. The row has no level field, so no prefix, as claimed. Void's second coordinate is named y; the claim's z axis is read as that field. The square bounds 3584-3647 and 5760-5823 are not written in the Void file; they follow from mapsquare (56,90) x 64 (+63), so they are a framing assumption rather than a source fact. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soldier-yanille"
+claim_hash = "3699ffc631"
+result = "ok"
+detail = "void@e235f58 data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml lines 40-45 are the six soldier_yanille rows inside the square: (3587,5779,level 1), (3588,5813,level 1), (3593,5779,level 1), (3596,5805,level 1), (3598,5783,level 1), (3598,5801,level 1). Local tiles from x-3584 and y-5760: 3,19; 4,53; 9,19; 12,45; 14,23; 14,41. All match the claim. Count 6 matches. Lines 40-45 match. Each row has level = 1, so the '1:' prefix is correct. Lines 24-39 (x 2917-2942) lie outside the square and are excluded, as claimed. The square bounds 3584-3647 and 5760-5823 are not written in the Void file; they follow from mapsquare (56,90) x 64 (+63), so they are a framing assumption rather than a source fact. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-peng-rak-multi-larry-yan"
+claim_hash = "53053c1db9"
+result = "ok"
+detail = "Void yanille_instance.npc-spawns.toml (working-tree copy read; pinned e235f58 blob not checked, no shell): line 50 is { id = \"larry_hazelmeres_island\", x = 3609, y = 5782, members = true }. Local = 3609-3584 = 25, 5782-5760 = 22, giving [25,22]. Row has no level field, so no prefix. No row named peng_rak_multi_larry_yan in the file. Numbers: 25 and 22 and line 50 match. 3584/3647/5760/5823 are the square bounds from mapsquare (56,90) arithmetic (56*64, 90*64, +63), not stated in the source; the row at 3609,5782 lies inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yanille-soldier"
+claim_hash = "61f81313d0"
+result = "ok"
+detail = "Void yanille_instance.npc-spawns.toml (working-tree copy read; pinned e235f58 blob not checked, no shell): lines 40-45 are soldier_yanille rows with level = 1 at (3587,5779), (3588,5813), (3593,5779), (3596,5805), (3598,5783), (3598,5801). Local coords (minus 3584, 5760): 3,19 / 4,53 / 9,19 / 12,45 / 14,23 / 14,41, matching the claim in line order 40-45. The '1:' prefix matches level = 1. No row named yanille_soldier exists. The other soldier_yanille rows (lines 24-39, x 2917-2942) lie outside the square. Numbers: 1, 3, 19, 4, 53, 9, 12, 45, 14, 23, 41 and lines 40-45 all match. 3584/3647/5760/5823 are the square bounds from mapsquare (56,90) arithmetic, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

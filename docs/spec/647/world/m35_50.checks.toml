@@ -1,0 +1,178 @@
+[[checks]]
+fact = "npc-0-35-50-freshfish"
+claim_hash = "8ef66aa1d9"
+result = "ok"
+detail = "content/289/maps/n35_50.jm2 lines 19, 23, 32, 33, 35 are 0_35_50_freshfish at 0 24 58, 0 27 53, 0 34 48, 0 35 40, 0 42 48: 5 spawns, tiles match the claim. 289 code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "e0f342f1af"
+result = "ok"
+detail = "content/289/maps/n35_50.jm2 lines 6, 7, 8, 11, 12, 17, 18, 20, 25, 27, 28, 29, 30 are butterfly: 13 spawns; first six tiles (0 9 60, 0 10 57, 0 10 59, 0 12 61, 0 13 56, 0 22 26) match the claim. 289 code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly2"
+claim_hash = "6574a7c11a"
+result = "ok"
+detail = "content/289/maps/n35_50.jm2 line 26 is 0 28 28: butterfly2, the only butterfly2 in the file: 1 spawn at 0:28,28. 289 code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-viceroy"
+claim_hash = "de96920273"
+result = "ok"
+detail = "content/289/maps/n35_50.jm2 lines 14, 16, 31, 37, 39, 42 are butterfly_viceroy at 0 15 16, 0 22 10, 0 31 4, 0 54 19, 0 56 6, 0 58 1: 6 spawns, matching the claim. 289 code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-bunny1"
+claim_hash = "3012fc1033"
+result = "ok"
+detail = "289 content/289/maps/n35_50.jm2 line 38: '0 55 50: regicide_bunny1'. It is the only regicide_bunny1 line in the file, so count 1 at level 0 (55,50) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-bunny2"
+claim_hash = "519727c976"
+result = "ok"
+detail = "289 content/289/maps/n35_50.jm2 line 40: '0 56 49: regicide_bunny2'. It is the only regicide_bunny2 line in the file, so count 1 at level 0 (56,49) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-rabbit"
+claim_hash = "cd5dc7a886"
+result = "ok"
+detail = "289 content/289/maps/n35_50.jm2 lines 34 ('0 39 19: regicide_rabbit') and 41 ('0 56 50: regicide_rabbit'). These are the only two regicide_rabbit lines, so count 2 at (39,19) and (56,50) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-willothewisp1"
+claim_hash = "2df0b131ce"
+result = "ok"
+detail = "289 content/289/maps/n35_50.jm2 regicide_willothewisp1 lines: 1 (7,26), 4 (9,27), 5 (9,58), 10 (11,60), 15 (19,11), 21 (27,23), 22 (27,25), 43 (58,62). That is 8 spawns, matching the claimed count and tiles (+2 = 27,25 and 58,62)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-willothewisp2"
+claim_hash = "0099217073"
+result = "ok"
+detail = "289 content/289/maps/n35_50.jm2 regicide_willothewisp2 lines: 2 (8,25), 3 (8,27), 9 (11,57), 13 (13,59), 24 (28,24), 36 (51,62). That is 6 spawns, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-grenwall"
+claim_hash = "a3a970eae4"
+result = "ok"
+detail = "Void lines 129-132 (grenwall) minus (2240,3200) give 8,52 15,62 25,47 34,36: 4 tiles, all match. Numbers checked: 4 spawns, 4 coordinate pairs. The 289 n35_50.jm2 file has no grenwall string. Void read from working tree; commit e235f58 not verified (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pawya"
+claim_hash = "fcd5faedef"
+result = "ok"
+detail = "Void lines 141-150 (pawya) minus (2240,3200) give 12,50 16,52 17,56 17,61 22,62 24,38 27,43 29,45 29,49 30,39: 10 tiles, all match. Lines 133-140 are at z 3148-3191, outside the square. Numbers checked: 10 spawns, 10 coordinate pairs. The 289 n35_50.jm2 file has no pawya string. Void read from working tree; commit e235f58 not verified (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "53ee1ef502"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml lines 67-79: 13 butterfly_1 rows inside x 2240-2303, z 3200-3263; local tiles and line numbers match the claim. 289 n35_50.jm2 lines 6,7,8,11,12,17,18,20,25,27,28,29,30: 13 rows named 'butterfly' at the same 13 tiles (level 0)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-2"
+claim_hash = "48bc225985"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml line 66: 1 butterfly_2 row inside the square at local 28,28. 289 n35_50.jm2 line 26: 'butterfly2' at 0 28 28."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-5"
+claim_hash = "a222d7ea5b"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml lines 60-65: 6 butterfly_5 rows inside the square at local 54,19 / 15,16 / 22,10 / 31,4 / 56,6 / 58,1. 289 n35_50.jm2 lines 37,14,16,31,39,42: 'butterfly_viceroy' at the same 6 tiles (level 0)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-isafdar"
+claim_hash = "cd131cc68c"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml lines 80-84: 5 fishing_spot_isafdar rows at local 24,58 / 27,53 / 34,48 / 35,40 / 42,48. 289 n35_50.jm2 lines 19,23,32,33,35: '0_35_50_freshfish' at the same 5 tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gren-grenwall"
+claim_hash = "d13f7c3d72"
+result = "ok"
+detail = "No 'gren_grenwall' in 289 n35_50.jm2 or in Void isafdar.npc-spawns.toml. Void lines 129-132: 4 'grenwall' rows at local 8,52 / 15,62 / 25,47 / 34,36, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pawya-pawya"
+claim_hash = "6a928dc567"
+result = "ok"
+detail = "No 'pawya_pawya' in 289 n35_50.jm2 or in Void isafdar.npc-spawns.toml. Void lines 141-150: 10 'pawya' rows inside the square at local 12,50 / 16,52 / 17,56 / 17,61 / 22,62 / 24,38 / 27,43 / 29,45 / 29,49 / 30,39, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-air-rune-temple"
+claim_hash = "0226f9d5fa"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml lines 93-94: 2 rabbit_air_rune_temple rows inside the square at local 39,19 and 56,50. 289 n35_50.jm2 lines 34 and 41: 'regicide_rabbit' at 0 39 19 and 0 56 50."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-isafdar"
+claim_hash = "2e07ef7cd4"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml line 98: 1 rabbit_isafdar row inside the square at local 55,50. 289 n35_50.jm2 line 38: 'regicide_bunny1' at 0 55 50."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-isafdar-2"
+claim_hash = "081903dff3"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml line 102: 1 rabbit_isafdar_2 row inside the square at local 56,49. 289 n35_50.jm2 line 40: 'regicide_bunny2' at 0 56 49."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-will-o-the-wisp"
+claim_hash = "7c74b9bb8a"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml lines 110-117: 8 will_o_the_wisp rows inside the square at local 7,26 / 9,27 / 9,58 / 11,60 / 19,11 / 27,23 / 27,25 / 58,62. 289 n35_50.jm2 lines 1,4,5,10,15,21,22,43: 'regicide_willothewisp1' at the same 8 tiles (level 0)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-will-o-the-wisp-2"
+claim_hash = "6ab8047b0e"
+result = "ok"
+detail = "void data/area/tirannwn/isafdar/isafdar.npc-spawns.toml (ref e235f58, which is main's head; read from the working tree, git unavailable): lines 119-124 are will_o_the_wisp_2 at (2248,3225) (2248,3227) (2251,3257) (2253,3259) (2268,3224) (2291,3262). Minus x 2240 and z 3200 these are local (8,25) (8,27) (11,57) (13,59) (28,24) (51,62), matching the claim. Line 118 (2282,3140) is outside the square and is excluded. Count 6 in-square. The rows have no level field, so no level prefix. Void is later code cited on purpose, so no source-late. 289 n35_50.jm2 lines 9, 13, 24 and 36 show regicide_willothewisp2 at 0 11 57, 0 13 59, 0 28 24 and 0 51 62, matching. Lines 1-8 of the 289 file were not shown, so the 289 row count of 6 was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

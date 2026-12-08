@@ -1,0 +1,186 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "f6af8bada2"
+result = "ok"
+detail = "289 content/289/maps/n44_149.jm2 lines 2, 15, 18 are 'bat' at level 0 x,z 18,32 / 40,39 / 45,32, matching the claimed 3 tiles. No Void bat rows in this square in void data/entity/npc/animal/bat/bat.npc-spawns.toml (its in-square rows are giant_bat)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-firerune"
+claim_hash = "a59651cb33"
+result = "ok"
+detail = "289 content/289/maps/o44_149.jm2 lines 4-8: firerune 1 at 0 17 25, 0 20 30, 0 22 16, 0 26 16, 0 27 24 = 5 ground spawns, matching the claim's count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "50acfa4b03"
+result = "ok"
+detail = "Void data/area/karamja/dungeon/karamja_dungeon.npc-spawns.toml lines 13-17 are deadly_red_spider at x,z 2834,9580 / 2834,9584 / 2836,9576 / 2838,9582 / 2842,9583; minus origin 2816,9536 gives local 18,44 / 18,48 / 20,40 / 22,46 / 26,47 (5 rows). 289 content/289/maps/n44_149.jm2 lines 3,4,6,8,11 are deadly_red_spider at 0 18 44 / 0 18 48 / 0 20 40 / 0 22 46 / 0 26 47 (5 spawns). Counts 5 and 5 match. Void read from working tree, not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "4df9724438"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml lines 3-4 are lesser_demon at 2831,9562 and 2840,9552; local 15,26 and 24,16 (2 rows). 289 n44_149.jm2 lines 1,5,7,9,10,12 are lesser_demon at 0 15 26 / 0 20 22 / 0 21 29 / 0 24 16 / 0 25 23 / 0 27 21 (6 spawns). Counts 6 and 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "f4b53af540"
+result = "ok"
+detail = "289 n44_149.jm2 skeleton_unarmed lines 13, 14, 16, 17, 19: 0:32,45 0:37,37 0:43,36 0:44,41 0:48,32, which is 5 spawns. Void npc-spawns.toml line 11: { id = skeleton_unarmed, x = 2860, y = 9577 }, local 44,41; only Void skeleton_unarmed row. Numbers checked: 289 count 5, Void count 1, tile 44,41, line 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "820889ea36"
+result = "ok"
+detail = "void data/area/karamja/dungeon/karamja_dungeon.item-spawns.toml line 3: { id = bones, x = 2829, y = 9564, delay = 100 }, local 13,28; line 4: { id = bones, x = 2830, y = 9565, delay = 100 }, local 14,29. 289 content/289/maps/o44_149.jm2 lines 1-2: '0 13 28: bones 1' and '0 14 29: bones 1'. Numbers checked: Void count 2, 289 count 2, tiles 13,28 and 14,29, lines 3 and 4, delay 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fire-rune"
+claim_hash = "77a8b27f65"
+result = "ok"
+detail = "void item-spawns.toml fire_rune rows: line 6 (2836,9566) local 20,30; line 7 (2833,9561) local 17,25; line 8 (2843,9560) local 27,24; line 9 (2838,9552) local 22,16; line 10 (2842,9552) local 26,16. All delay = 100. Numbers checked: Void count 5, tiles and lines 6-10 all match. The 'item name not in all.obj' remark is a note on our 647 side, not a claim, and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-red-spiders-eggs"
+claim_hash = "feb53d10d0"
+result = "ok"
+detail = "289 content/289/maps/o44_149.jm2 line 3: '0 16 50: red_spiders_eggs 1' (level 0, x 16, z 50, count 1; the only red_spiders_eggs line in the file). Void data/area/karamja/dungeon/karamja_dungeon.item-spawns.toml@e235f58 line 5: { id = \"red_spiders_eggs\", x = 2832, y = 9586, delay = 100 }. Local = (2832-2816, 9586-9536) = (16, 50), inside m44_149. Count 1 in Void, delay 100. Numbers checked: 16, 50, 0 (level), 1 (289 count), 1 (Void count), 100 (delay), line 5, 44/149 square (2816-2879 x, 9536-9599 z from 44*64 and 149*64 + 63): all match the sources. Void has no level field, so the level prefix is correctly omitted for it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "9e29316dd5"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 113-115 (working tree, claim cites e235f58): giant_bat at (2834,9568), (2856,9575), (2861,9568), i.e. local (18,32), (40,39), (45,32) with square origin (2816,9536). Grep of Void data for giant_bat in x 2810-2879, y 9530-9599 finds only these 3 rows. 289 content/289/maps/n44_149.jm2 lines 2, 15, 18 list bat at 0 18 32, 0 40 39, 0 45 32 (3 rows, no giant_bat). Numbers checked: 3, 18, 32, 40, 39, 45, 32, lines 113/114/115, bounds 2816-2879 / 9536-9599. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "54b773e914"
+result = "ok"
+detail = "Void data/area/karamja/dungeon/karamja_dungeon.npc-spawns.toml line 9 lesser_demon_2 at (2841,9559) = local (25,23); line 5 lesser_demon_2 at (2843,9559) = local (27,23). Exactly 2 lesser_demon_2 rows in the file. 289 content/289/maps/n44_149.jm2 lines 1,5,7,9,10,12 list lesser_demon at 0 15 26, 0 20 22, 0 21 29, 0 24 16, 0 25 23, 0 27 21 (6 rows); no lesser_demon_2 in the 289 file. Numbers checked: 2, 6, 25, 23, 27, 23, lines 5/9, 9559, 2816/9536 origin. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "bba7de54dc"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml line 6 lesser_demon_3 at (2837,9565) = local (21,29). Exactly 1 lesser_demon_3 row in the file. 289 n44_149.jm2 lines 1,5,7,9,10,12 list 6 lesser_demon rows (0 15 26, 0 20 22, 0 21 29, 0 24 16, 0 25 23, 0 27 21); no lesser_demon_3 in 289. Numbers checked: 1, 6, 21, 29, 6, 2816/9536 origin. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "103cbb02d6"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml line 7 lesser_demon_4 at (2836,9558) = local (20,22). Exactly 1 lesser_demon_4 row. 289 n44_149.jm2 lines 1,5,7,9,10,12 list 6 lesser_demon rows; no lesser_demon_4 in 289. Numbers checked: 1, 7, 20, 22, 6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "84f423a6bd"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml: no row named lesser_demon_4694 in the file (names present: lesser_demon, lesser_demon_2, _3, _4, _5, skeleton_helmet). lesser_demon_2 rows at line 9 (25,23) and line 5 (27,23), as claimed. 289 n44_149.jm2: no spawn named lesser_demon_4694; lesser_demon rows at lines 1,5,7,9,10,12 (6 rows) as claimed. Numbers checked: 25,23 (line 9), 27,23 (line 5), 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "27c99ead69"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml: no row named lesser_demon_4695; lesser_demon_3 is the row at line 6, (2837,9565) = local (21,29), as claimed. 289 n44_149.jm2: no spawn named lesser_demon_4695; 6 lesser_demon rows at lines 1,5,7,9,10,12 as claimed. Numbers checked: 21,29 (line 6), 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "6767a1880d"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml: no row named lesser_demon_4696; lesser_demon_4 is the row at line 7, (2836,9558) = local (20,22), as claimed. 289 n44_149.jm2: no spawn named lesser_demon_4696; 6 lesser_demon rows as claimed. Numbers checked: 20,22 (line 7), 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "a2b77e102a"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml: no row named lesser_demon_4697; lesser_demon_5 is the row at line 8, (2843,9557) = local (27,21), as claimed. 289 n44_149.jm2: no spawn named lesser_demon_4697; 6 lesser_demon rows as claimed. Numbers checked: 27,21 (line 8), 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "26155c45f2"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml line 8 lesser_demon_5 at (2843,9557) = local (27,21). Exactly 1 lesser_demon_5 row. 289 n44_149.jm2 lines 1,5,7,9,10,12 list 6 lesser_demon rows; no lesser_demon_5 in 289. Numbers checked: 1, 8, 27, 21, 6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "dc1f819676"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml line 10 skeleton_helmet at (2853,9573) = local (37,37). Exactly 1 skeleton_helmet row in the file. 289 n44_149.jm2 lines 13,14,16,17,19 list 5 skeleton_unarmed rows (32,45), (37,37), (43,36), (44,41), (48,32); no skeleton_helmet in 289. Numbers checked: 1, 10, 37, 37, 5. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "896c8216f4"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml line 12: skeleton_shield at x=2859,y=9572, local 43,36 (the only skeleton_shield row in the file). Square origin 2816,9536 follows from n44_149. 289 n44_149.jm2 has no skeleton_shield; lines 13,14,16,17,19 are skeleton_unarmed at 32,45 37,37 43,36 44,41 48,32 (5 rows). Numbers checked: Void 1, line 12, 43,36, 5 rows, 289 coords. Void read from the working tree at ~/src/void, not verified against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "4a3e4de6bd"
+result = "ok"
+detail = "Void karamja_dungeon.npc-spawns.toml lines 18 and 19: skeleton_shield_helmet at 2848,9581 (local 32,45) and 2864,9568 (local 48,32). Two rows, so Void 2 matches. 289 n44_149.jm2 has no skeleton_shield_helmet; lines 13,14,16,17,19 are skeleton_unarmed at 32,45 37,37 43,36 44,41 48,32 (5 rows). Numbers checked: Void 2, lines 18 and 19, 32,45, 48,32, 5 rows, 289 coords. Void read from the working tree, not verified against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "4820adc549"
+result = "ok"
+detail = "289 n44_149.jm2 has no skeleton_unagressive2; lines 13,14,16,17,19 are skeleton_unarmed (5 rows). Void karamja_dungeon.npc-spawns.toml has no unagressive row; line 10 is skeleton_helmet at 2853,9573 (local 37,37). Grep of the Void file for unagressive returned nothing. Numbers checked: line 10, 37,37, 5 rows, 289 coords. Void read from the working tree, not verified against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "d779e88ae1"
+result = "ok"
+detail = "289 n44_149.jm2 has no skeleton_unarmed3; lines 13,14,16,17,19 are skeleton_unarmed (5 rows). Void karamja_dungeon.npc-spawns.toml has no unarmed3 row; line 11 is skeleton_unarmed at 2860,9577 (local 44,41). Numbers checked: line 11, 44,41, 5 rows, 289 coords. Void read from the working tree, not verified against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "68d56d296d"
+result = "ok"
+detail = "289 n44_149.jm2 has no skeleton_unarmed4; lines 13,14,16,17,19 are skeleton_unarmed (5 rows). Void karamja_dungeon.npc-spawns.toml has no unarmed4 row; line 12 is skeleton_shield at 2859,9572 (local 43,36). Numbers checked: line 12, 43,36, 5 rows, 289 coords. Void read from the working tree, not verified against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -45,9 +45,104 @@ kind = "cache"
 ref = "loc:dugupsoil1_desert"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-billy-goat"
 kind = "void"
-ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-goat-white1"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-goat-white2"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-goat-white3"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goat"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goat-2"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ics-little-jackal"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-ics-little-multi-wanderer"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jackal"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-magic-carpet-multi-monkey1"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-5283"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-osman-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priest-1989"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priest-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture-agility-pyramid"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wanderer-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-sphinx"
@@ -105,189 +200,209 @@ impl = "content/647/maps/l51_44.jm2:1"
 [[facts]]
 id = "npc-billy-goat"
 section = "spawns"
-claim = "Spawns of billy_goat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,25]"
-sources = ["void-npc"]
+claim = "Spawns of billy_goat inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,25 (line 100)]"
+sources = ["void-npc-billy-goat"]
 status = "gap"
 see = "npcs/billy_goat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crocodile"
 section = "spawns"
-claim = "Spawns of crocodile: 647 file 9. Tiles (level:x,z): 647 [0:12,12 0:12,19 0:12,54 0:12,60 0:15,23 0:16,8 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named crocodile; it has rows named crocodile_kharidian_desert (not crocodile) at Void local x,z (level: prefix only where the Void row has a level field) [12,12 (line 49) 12,19 (line 50) 12,54 (line 51) 12,60 (line 52) 15,23 (line 53) 16,8 (line 54) 20,21 (line 55) 20,50 (line 56) 28,29 (line 57)]"
+sources = ["void-npc-crocodile"]
+status = "gap"
 see = "npcs/crocodile"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:12,12 0:12,19 0:12,54 0:12,60 0:15,23 0:16,8 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crocodile-kharidian-desert"
 section = "spawns"
-claim = "Spawns of crocodile_kharidian_desert: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:12,12 0:12,19 0:12,54 0:12,60 0:15,23 0:16,8 +3]"
-sources = ["void-npc"]
+claim = "Spawns of crocodile_kharidian_desert inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,12 (line 49) 12,19 (line 50) 12,54 (line 51) 12,60 (line 52) 15,23 (line 53) 16,8 (line 54) 20,21 (line 55) 20,50 (line 56) 28,29 (line 57)]"
+sources = ["void-npc-crocodile-kharidian-desert"]
 status = "gap"
 see = "npcs/crocodile_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-goat-white1"
 section = "spawns"
-claim = "Spawns of desert_goat_white1: 647 file 2. Tiles (level:x,z): 647 [0:62,31 0:63,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named desert_goat_white1; it has rows named goat (not desert_goat_white1) at Void local x,z (level: prefix only where the Void row has a level field) [62,31 (line 95) 63,28 (line 96)]"
+sources = ["void-npc-desert-goat-white1"]
+status = "gap"
 see = "npcs/desert_goat_white1"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:62,31 0:63,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-desert-goat-white2"
 section = "spawns"
-claim = "Spawns of desert_goat_white2: 647 file 2. Tiles (level:x,z): 647 [0:61,27 0:61,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named desert_goat_white2; it has rows named goat_2 (not desert_goat_white2) at Void local x,z (level: prefix only where the Void row has a level field) [61,27 (line 98) 61,29 (line 99)]"
+sources = ["void-npc-desert-goat-white2"]
+status = "gap"
 see = "npcs/desert_goat_white2"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:61,27 0:61,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-desert-goat-white3"
 section = "spawns"
-claim = "Spawns of desert_goat_white3: 647 file 1. Tiles (level:x,z): 647 [0:60,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named desert_goat_white3; it has rows named billy_goat (not desert_goat_white3) at Void local x,z (level: prefix only where the Void row has a level field) [60,25 (line 100)]"
+sources = ["void-npc-desert-goat-white3"]
+status = "gap"
 see = "npcs/desert_goat_white3"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:60,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-goat"
 section = "spawns"
-claim = "Spawns of goat: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:62,31 0:63,28]"
-sources = ["void-npc"]
+claim = "Spawns of goat inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [62,31 (line 95) 63,28 (line 96)]"
+sources = ["void-npc-goat"]
 status = "gap"
 see = "npcs/goat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goat-2"
 section = "spawns"
-claim = "Spawns of goat_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:61,27 0:61,29]"
-sources = ["void-npc"]
+claim = "Spawns of goat_2 inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,27 (line 98) 61,29 (line 99)]"
+sources = ["void-npc-goat-2"]
 status = "gap"
 see = "npcs/goat_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ics-little-jackal"
 section = "spawns"
-claim = "Spawns of ics_little_jackal: 647 file 13. Tiles (level:x,z): 647 [0:42,1 0:44,2 0:45,0 0:48,1 0:50,45 0:54,2 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named ics_little_jackal; it has rows named jackal (not ics_little_jackal) at Void local x,z (level: prefix only where the Void row has a level field) [42,1 (dog.npc-spawns.toml:35) 44,2 (dog.npc-spawns.toml:36) 45,0 (dog.npc-spawns.toml:37) 48,1 (dog.npc-spawns.toml:38) 50,45 (dog.npc-spawns.toml:25) 54,2 (kharidian_desert.npc-spawns.toml:69) 55,5 (kharidian_desert.npc-spawns.toml:70) 55,57 (dog.npc-spawns.toml:26) 57,3 (kharidian_desert.npc-spawns.toml:71) 57,55 (dog.npc-spawns.toml:27) 59,5 (kharidian_desert.npc-spawns.toml:72) 60,54 (dog.npc-spawns.toml:28) 63,42 (dog.npc-spawns.toml:29)]"
+sources = ["void-npc-ics-little-jackal"]
+status = "gap"
 see = "npcs/ics_little_jackal"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:42,1 0:44,2 0:45,0 0:48,1 0:50,45 0:54,2 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ics-little-multi-wanderer"
 section = "spawns"
-claim = "Spawns of ics_little_multi_wanderer: 647 file 1. Tiles (level:x,z): 647 [0:51,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named ics_little_multi_wanderer; it has rows named wanderer_kharidian_desert (not ics_little_multi_wanderer) at Void local x,z (level: prefix only where the Void row has a level field) [51,33 (line 80)]"
+sources = ["void-npc-ics-little-multi-wanderer"]
+status = "gap"
 see = "npcs/ics_little_multi_wanderer"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jackal"
 section = "spawns"
-claim = "Spawns of jackal: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:42,1 0:44,2 0:45,0 0:48,1 0:50,45 0:54,2 +7]"
-sources = ["void-npc"]
+claim = "Spawns of jackal inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,1 (dog.npc-spawns.toml:35) 44,2 (dog.npc-spawns.toml:36) 45,0 (dog.npc-spawns.toml:37) 48,1 (dog.npc-spawns.toml:38) 50,45 (dog.npc-spawns.toml:25) 54,2 (kharidian_desert.npc-spawns.toml:69) 55,5 (kharidian_desert.npc-spawns.toml:70) 55,57 (dog.npc-spawns.toml:26) 57,3 (kharidian_desert.npc-spawns.toml:71) 57,55 (dog.npc-spawns.toml:27) 59,5 (kharidian_desert.npc-spawns.toml:72) 60,54 (dog.npc-spawns.toml:28) 63,42 (dog.npc-spawns.toml:29)]"
+sources = ["void-npc-jackal"]
 status = "gap"
 see = "npcs/jackal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-carpet-multi-monkey1"
 section = "spawns"
-claim = "Spawns of magic_carpet_multi_monkey1: 647 file 1. Tiles (level:x,z): 647 [0:24,0]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named magic_carpet_multi_monkey1; it has rows named monkey_kharidian_desert (not magic_carpet_multi_monkey1) at Void local x,z (level: prefix only where the Void row has a level field) [24,0 (line 82)]"
+sources = ["void-npc-magic-carpet-multi-monkey1"]
+status = "gap"
 see = "npcs/magic_carpet_multi_monkey1"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,0]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-monkey-kharidian-desert"
 section = "spawns"
-claim = "Spawns of monkey_kharidian_desert: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,0]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_kharidian_desert inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,0 (line 82)]"
+sources = ["void-npc-monkey-kharidian-desert"]
 status = "gap"
 see = "npcs/monkey_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-5283"
 section = "spawns"
-claim = "Spawns of npc_5283: 647 file 1. Tiles (level:x,z): 647 [0:28,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named npc_5283; it has rows named osman_kharidian_desert (not npc_5283) at Void local x,z (level: prefix only where the Void row has a level field) [28,5 (line 101)]"
+sources = ["void-npc-npc-5283"]
+status = "gap"
 see = "npcs/npc_5283"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-osman-kharidian-desert"
 section = "spawns"
-claim = "Spawns of osman_kharidian_desert: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,5]"
-sources = ["void-npc"]
+claim = "Spawns of osman_kharidian_desert inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,5 (line 101)]"
+sources = ["void-npc-osman-kharidian-desert"]
 status = "gap"
 see = "npcs/osman_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priest-1989"
 section = "spawns"
-claim = "Spawns of priest_1989: 647 file 2. Tiles (level:x,z): 647 [0:30,4 0:36,4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named priest_1989; it has rows named priest_kharidian_desert (not priest_1989) at Void local x,z (level: prefix only where the Void row has a level field) [30,4 (line 39) 36,4 (line 40)]"
+sources = ["void-npc-priest-1989"]
+status = "gap"
 see = "npcs/priest_1989"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:30,4 0:36,4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-priest-kharidian-desert"
 section = "spawns"
-claim = "Spawns of priest_kharidian_desert: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:30,4 0:36,4]"
-sources = ["void-npc"]
+claim = "Spawns of priest_kharidian_desert inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,4 (line 39) 36,4 (line 40)]"
+sources = ["void-npc-priest-kharidian-desert"]
 status = "gap"
 see = "npcs/priest_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vulture"
 section = "spawns"
-claim = "Spawns of vulture: 647 file 3. Tiles (level:x,z): 647 [0:31,50 0:33,47 0:37,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named vulture; it has rows named vulture_agility_pyramid (not vulture) at Void local x,z (level: prefix only where the Void row has a level field) [31,50 (line 88) 33,47 (line 89) 37,48 (line 90)]"
+sources = ["void-npc-vulture"]
+status = "gap"
 see = "npcs/vulture"
 impl = "content/647/maps/n51_44.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:31,50 0:33,47 0:37,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vulture-agility-pyramid"
 section = "spawns"
-claim = "Spawns of vulture_agility_pyramid: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:31,50 0:33,47 0:37,48]"
-sources = ["void-npc"]
+claim = "Spawns of vulture_agility_pyramid inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,50 (line 88) 33,47 (line 89) 37,48 (line 90)]"
+sources = ["void-npc-vulture-agility-pyramid"]
 status = "gap"
 see = "npcs/vulture_agility_pyramid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wanderer-kharidian-desert"
 section = "spawns"
-claim = "Spawns of wanderer_kharidian_desert: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,33]"
-sources = ["void-npc"]
+claim = "Spawns of wanderer_kharidian_desert inside this mapsquare (world x 3264-3327, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,33 (line 80)]"
+sources = ["void-npc-wanderer-kharidian-desert"]
 status = "gap"
 see = "npcs/wanderer_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

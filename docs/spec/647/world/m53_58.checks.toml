@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-cormorant-daemonheim"
+claim_hash = "720ce709fd"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working-tree copy; not verified at e235f58, but line numbers match the claim): in-bounds cormorant_daemonheim rows are only line 31 (x=3393, y=3774), giving local [1,62] with base (3392,3712). Count 1 matches. Other cormorant rows (lines 32-38) fall outside x 3392-3455 / z 3712-3775. Numbers checked: count 1, local 1, 62, line 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeoneering-tutor"
+claim_hash = "9fe4d89b84"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working-tree copy; not verified at e235f58, but line numbers match the claim): line 8 dungeoneering_tutor at x=3452, y=3720 gives local [60,8]. It is the only such row. Numbers checked: count 1, local 60, 8, line 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fremennik-banker"
+claim_hash = "5b7260c767"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working-tree copy; not verified at e235f58, but line numbers match the claim): line 6 fremennik_banker at x=3448, y=3720 gives local [56,8]. It is the only such row. Numbers checked: count 1, local 56, 8, line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead"
+claim_hash = "5f7a03eb5e"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working-tree copy; not verified at e235f58, but line numbers match the claim): in-bounds listless_dead rows are line 16 (3392,3713) gives local [0,1] and line 17 (3428,3773) gives local [36,61]. Lines 12-15 fall outside the square. Numbers checked: count 2, local 0, 1, 36, 61, lines 16, 17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead-2"
+claim_hash = "a12e4d4a1f"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working-tree copy; not verified at e235f58, but line numbers match the claim): in-bounds listless_dead_2 rows are line 20 (3395,3757) gives [3,45], line 22 (3426,3753) gives [34,41], line 23 (3418,3717) gives [26,5]. Lines 18, 19, 21 fall outside the square. Numbers checked: count 3, local 3, 45, 26, 5, 34, 41, lines 20, 22, 23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-lobby-banker"
+claim_hash = "0f2d33efdc"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 6: { id = \"fremennik_banker\", x = 3448, y = 3720 }. Local = (3448-3392, 3720-3712) = (56,8). No row in the file contains 'rand_lobby_banker' (grep for 'rand' returns no matches). Numbers: 3392, 3455, 3712, 3775 (square bounds, from the claim); 56,8 (matches); line 6 (matches). Caveat: read from the void working tree; the commit e235f58 could not be checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-skillcape-npc"
+claim_hash = "690407bcdc"
+result = "ok"
+detail = "void daemonheim.npc-spawns.toml line 8: { id = \"dungeoneering_tutor\", x = 3452, y = 3720 }. Local = (3452-3392, 3720-3712) = (60,8). No 'rand_skillcape_npc' row in the file. Numbers: 3392, 3455, 3712, 3775 (square bounds, from the claim); 60,8 (matches); line 8 (matches). Caveat: working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-cormorant"
+claim_hash = "fad50217cb"
+result = "ok"
+detail = "void daemonheim.npc-spawns.toml line 31: { id = \"cormorant_daemonheim\", x = 3393, y = 3774, members = true }. Local = (3393-3392, 3774-3712) = (1,62). No 'rand_surface_cormorant' row in the file. Numbers: 3392, 3455, 3712, 3775 (square bounds, from the claim); 1,62 (matches); line 31 (matches). Caveat: working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-01"
+claim_hash = "408fd338db"
+result = "ok"
+detail = "void daemonheim.npc-spawns.toml line 16: { id = \"listless_dead\", x = 3392, y = 3713 } = local (0,1); line 17: { id = \"listless_dead\", x = 3428, y = 3773 } = local (36,61). No 'rand_surface_ghost_01' row in the file. Numbers: 3392, 3455, 3712, 3775 (square bounds, from the claim); 0,1 and 36,61 (match); lines 16 and 17 (match). Caveat: working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-02"
+claim_hash = "bde179e79a"
+result = "ok"
+detail = "void daemonheim.npc-spawns.toml line 20: { id = \"listless_dead_2\", x = 3395, y = 3757 } = local (3,45); line 22: { id = \"listless_dead_2\", x = 3426, y = 3753 } = local (34,41); line 23: { id = \"listless_dead_2\", x = 3418, y = 3717 } = local (26,5). No 'rand_surface_ghost_02' row in the file. Numbers: 3392, 3455, 3712, 3775 (square bounds, from the claim); 3,45, 34,41, 26,5 (match); lines 20, 22, 23 (match). Caveat: working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

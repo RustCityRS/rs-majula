@@ -1,0 +1,210 @@
+[[checks]]
+fact = "npc-gnomepilot"
+claim_hash = "826fcd04a5"
+result = "ok"
+detail = "289 content/289/maps/n44_54.jm2 line 16: \"0 31 43: gnomepilot\" -> level 0, local (31,43). Only one gnomepilot row, so the count of 289 1 matches. Non-2011 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "d3d05f1f0a"
+result = "ok"
+detail = "289 content/289/maps/n44_54.jm2 line 1: \"0 1 58: icegiant\" -> local (1,58); line 4: \"0 8 54: icegiant\" -> local (8,54). Two icegiant rows, matching 289 2 with tiles 0:1,58 and 0:8,54. Non-2011 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "a4009a380b"
+result = "ok"
+detail = "289 content/289/maps/n44_54.jm2 line 17: \"0 31 58: icewarrior\" -> local (31,58); line 20: \"0 34 56: icewarrior\" -> local (34,56). Two icewarrior rows, matching 289 2 with tiles 0:31,58 and 0:34,56. Non-2011 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pack-wolf"
+claim_hash = "25bd832e5f"
+result = "ok"
+detail = "s289-n content/289/maps/n44_54.jm2 lines 7-13 list pack_wolf at 0 20,39; 0 21,43; 0 23,46; 0 23,50; 0 26,48; 0 28,51 (6 spawns). Matches the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tunnel-dwarf"
+claim_hash = "844f979231"
+result = "ok"
+detail = "s289-n content/289/maps/n44_54.jm2 lines 2, 3, 25, 26 list tunnel_dwarf at 0 4,31; 0 5,31; 0 60,27; 0 61,27 (4 spawns). Matches the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-whitewolf"
+claim_hash = "2e5e485ccd"
+result = "ok"
+detail = "s289-n content/289/maps/n44_54.jm2 lines 5, 6, 18, 19, 21, 22 list whitewolf at 0 15,59; 0 17,57; 0 32,31; 0 34,28; 0 38,53; 0 40,52 (6 spawns). Matches the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-whitewolf-sentry"
+claim_hash = "e0d3d33a39"
+result = "ok"
+detail = "s289-n content/289/maps/n44_54.jm2 lines 14, 15, 23, 24 list whitewolf_sentry at 0 30,21; 0 31,18; 0 44,36; 0 49,53 (4 spawns). Matches the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolfpack-leader"
+claim_hash = "bc9a273356"
+result = "ok"
+detail = "s289-n content/289/maps/n44_54.jm2 line 11 lists wolfpack_leader at 0 24,41 (1 spawn). Matches the claimed count and tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-bleemadge"
+claim_hash = "56dc496c76"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 21: captain_bleemadge at x=2848 y=3498, local 32,42. Only such row in square. 289 n44_54.jm2 (full 26-line file) has no captain_bleemadge."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grimgnash"
+claim_hash = "19fd1bf8f7"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 22: grimgnash at x=2865 y=3496, local 49,40. Only grimgnash row in square. 289 n44_54.jm2 (full file) has no grimgnash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light"
+claim_hash = "77ca51c85d"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 23: ice_giant_light at x=2821 y=3509, local 5,53. Only such row in square. 289 n44_54.jm2 (full file) has no ice_giant_light."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "debd2e85ef"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 24: ice_giant_light_hair at x=2817 y=3512, local 1,56. Line 25 (x=2811, local -5) is outside the square. 289 n44_54.jm2 (full file) has no ice_giant_light_hair."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vanessa"
+claim_hash = "d9ac5bdb86"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 45 is the only vanessa row, at x=2820,y=3462, which is local 4,6 from base 2816,3456 and inside the square bounds. 289 n44_54.jm2 has no vanessa. Numbers 1, 4, 6, 45 all match. Void file read from working tree, @e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-austri"
+claim_hash = "325745b064"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 13: austri at x=2876,y=3483 -> local 60,27 (2876-2816, 3483-3456). Only austri row in the square. Row has no level field. 289 n44_54.jm2 line 25 '0 60 27: tunnel_dwarf', line 26 '0 61 27', line 2 '0 4 31', line 3 '0 5 31': 4 tunnel_dwarf rows, no austri. Code source at e235f58, not dated; judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-big-wolf-2"
+claim_hash = "dcf0db4095"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 9: big_wolf_2 at x=2840,y=3497 -> local 24,41 (2840-2816, 3497-3456). Only big_wolf_2 row in the square (other big_wolf_2 rows are in chaos_tunnels, outside). No level field. 289 n44_54.jm2 line 11 '0 24 41: wolfpack_leader', the only row at 0:24,41; no big_wolf_2 in the file. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-shopkeeper-2"
+claim_hash = "e8050c9f4b"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 45: vanessa at x=2820,y=3462 -> local 4,6 (2820-2816, 3462-3456). No level field. catherby file has no farming_shopkeeper_2 row. 289 n44_54.jm2 has no farming_shopkeeper_2. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-grimgnash"
+claim_hash = "86390257d1"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 22: grimgnash at x=2865,y=3496 -> local 49,40 (2865-2816, 3496-3456). No level field. No grim_grimgnash row in the Void file or the 289 file. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "2009f518e9"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 19: ice_warrior x=2847,y=3514 -> local 31,58; line 20: ice_warrior x=2850,y=3512 -> local 34,56. Two rows in the square, no level field. 289 n44_54.jm2 line 17 '0 31 58: icewarrior' and line 20 '0 34 56: icewarrior': 2 rows, no ice_warrior. Other Void ice_warrior rows are outside x 2816-2879 or z 3456-3519. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant2"
+claim_hash = "5c8ac0124b"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 23: ice_giant_light at x=2821,y=3509 -> local 5,53 (2821-2816, 3509-3456). No level field. No icegiant2 in the 289 file or in the Void row names. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "41fb108397"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 24: ice_giant_light_hair at x=2817,y=3512 -> local 1,56 (2817-2816, 3512-3456). No level field. Line 25 (x=2811) is outside the square. No icegiant3 in the 289 file. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pilot-white-wolf"
+claim_hash = "b281a3c969"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml line 21: captain_bleemadge at x=2848,y=3498 -> local 32,42 (2848-2816, 3498-3456). No level field. No pilot_white_wolf in the 289 file or the Void file. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tunnel-dwarf1"
+claim_hash = "7970b4724c"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 51: vestri at x=2820,y=3487 -> local 4,31 (2820-2816, 3487-3456). No level field. 289 n44_54.jm2 line 2 '0 4 31: tunnel_dwarf', line 3 '0 5 31', line 25 '0 60 27', line 26 '0 61 27': 4 rows, none named tunnel_dwarf1. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vestri"
+claim_hash = "6b1882f5c7"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 51: vestri at x=2820,y=3487 -> local 4,31 (2820-2816, 3487-3456). The only vestri row in the Void data. No level field. 289 n44_54.jm2 has 4 tunnel_dwarf rows (lines 2, 3, 25, 26), no vestri. Code source at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-wolf"
+claim_hash = "b38189c319"
+result = "ok"
+detail = "Void data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58 lines 10, 11, 12 are id white_wolf at world (2860,3492), (2866,3498), (2846,3477). Local = world minus (2816,3456) gives (44,36), (50,42), (30,21). Three rows, all inside x 2816-2879, z 3456-3519. Numbers checked: count 3, tiles 30,21 / 44,36 / 50,42, lines 10/11/12 all match. 289 n44_54.jm2 names no white_wolf (it has whitewolf_sentry at 30,21 and 44,36), so the count rests on Void alone. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-wolf-level-38"
+claim_hash = "197352c2d8"
+result = "ok"
+detail = "Void data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58 has 12 rows with id white_wolf_level_38, at file lines 3-8 and 13-18. Local tiles: line 3 (28,51), line 4 (23,50), line 5 (26,48), line 6 (23,46), line 7 (21,43), line 8 (20,39), line 13 (15,59), line 14 (17,57), line 15 (38,53), line 16 (40,52), line 17 (32,31), line 18 (34,28). All twelve match the claim's tiles and line numbers. Count 12 matches, and every row is inside the square. 289 n44_54.jm2 names these tiles pack_wolf and whitewolf, not white_wolf_level_38, so it is not used for the claim. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolfpack-leader-whiter"
+claim_hash = "af81805798"
+result = "wrong"
+detail = "Void data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58 line 9 is id big_wolf_2 at world (2840,3497), local (24,41). The file has no row named wolfpack_leader_whiter. 289 content/289/maps/n44_54.jm2 line 11 is '0 24 41: wolfpack_leader', also not wolfpack_leader_whiter. Both sources put a different id at 24,41 (big_wolf_2 in Void, wolfpack_leader in 289). Neither contains the claimed name. The count of 1 at [0:24,41] matches the tile in both sources."
+checked = "2026-12-08"
+by = "haiku-5.5"

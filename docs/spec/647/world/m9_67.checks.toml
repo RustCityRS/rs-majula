@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-ferret-dungeoneering"
+claim_hash = "811594aa2b"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 350-352 are ferret_dungeoneering at (629,4308), (632,4322), (633,4292). Minus origin (576,4288) these are local (53,20), (56,34), (57,4). Count 3 matches. No level field, so no prefix. Read from working tree ~/src/void, not checked against pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-2"
+claim_hash = "02488df7b5"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 385-387 are ferret_dungeoneering_2 at (627,4326), (631,4296), (631,4312). Local (51,38), (55,8), (55,24). Count 3 matches. No level field. Read from working tree, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-3"
+claim_hash = "27667934c7"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 420-422 are ferret_dungeoneering_3 at (628,4295), (631,4332), (635,4311). Local (52,7), (55,44), (59,23). Count 3 matches. No level field. Read from working tree, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-4"
+claim_hash = "4a98515dd2"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 455-457 are ferret_dungeoneering_4 at (627,4330), (633,4300), (634,4314). Local (51,42), (57,12), (58,26). Count 3 matches. No level field. Read from working tree, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-5"
+claim_hash = "cdc9e49816"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 490-492 are ferret_dungeoneering_5 at (628,4315), (636,4296), (637,4328). Local (52,27), (60,8), (61,40). Count 3 matches. No level field. Read from working tree, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-blue"
+claim_hash = "7add26c3bc"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: no row named rand_pressure_pads_critter_blue anywhere in the file, and no rand_pressure_pads match in the Void repo. Rows at lines 385-387 are ferret_dungeoneering_2 at absolute x,y 627,4326 / 631,4296 / 631,4312, which are local 51,38 / 55,8 / 55,24 with the square origin 576,4288. Numbers checked: 51,38 55,8 55,24 385 386 387. No level field on these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-green"
+claim_hash = "ca6b4ba61a"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: no row named rand_pressure_pads_critter_green in the file or repo. Rows at lines 455-457 are ferret_dungeoneering_4 at absolute 627,4330 / 633,4300 / 634,4314, which are local 51,42 / 57,12 / 58,26. Numbers checked: 51,42 57,12 58,26 455 456 457. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-orange"
+claim_hash = "6960911df4"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: no row named rand_pressure_pads_critter_orange in the file or repo. Rows at lines 490-492 are ferret_dungeoneering_5 at absolute 628,4315 / 636,4296 / 637,4328, which are local 52,27 / 60,8 / 61,40. Numbers checked: 52,27 60,8 61,40 490 491 492. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-red"
+claim_hash = "0b47cf834d"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: no row named rand_pressure_pads_critter_red in the file or repo. Rows at lines 350-352 are ferret_dungeoneering at absolute 629,4308 / 632,4322 / 633,4292, which are local 53,20 / 56,34 / 57,4. Numbers checked: 53,20 56,34 57,4 350 351 352. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-yellow"
+claim_hash = "41c5486a4d"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: no row named rand_pressure_pads_critter_yellow in the file or repo. Rows at lines 420-422 are ferret_dungeoneering_3 at absolute 628,4295 / 631,4332 / 635,4311, which are local 52,7 / 55,44 / 59,23. Numbers checked: 52,7 55,44 59,23 420 421 422. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

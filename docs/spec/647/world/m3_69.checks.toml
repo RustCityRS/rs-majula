@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-guardian-sphere-dungeoneering"
+claim_hash = "e046b0bfb0"
+result = "ok"
+detail = "Source void-npc-guardian-sphere-dungeoneering: data/skill/dungeoneering/dungeoneering.npc-spawns.toml. Three guardian_sphere_dungeoneering rows fall inside x 192-255, z 4416-4479: line 41 x=247 y=4426, line 42 x=247 y=4442, line 43 x=247 y=4458. Local coords are 55,10 / 55,26 / 55,42 (world minus 192, 4416), which matches the claim. Rows have no level field, so no level prefix. Other guardian rows (y 4298-4330, 4554+) are outside the bounds. Numbers: 3 (count), 41/42/43 (lines), 247/4426/4442/4458 (source), 55/10, 55/26, 55/42 (local coords) all match. Bounds 192, 255, 4416, 4479 come from the mapsquare scope in the task header, not from the Void file; the file's rows fall within them. Caveat: I read the Void working-tree copy; I could not confirm it matches commit e235f58 because Bash is disabled in this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-sphere-guardian"
+claim_hash = "21444ba39d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not checked out at e235f58; no git access here). Lines 41-43: { id = \"guardian_sphere_dungeoneering\", x = 247, y = 4426 / 4442 / 4458 } with no level field. Local x,z = world x,y minus the square origin (192, 4416): 55,10 / 55,26 / 55,42. Rows 38-40 (y 4298-4330) and 44-52 (y 4554+) are outside the square. Grep over ~/src/void for rand_sphere_guardian and rand_sphere finds no row with that name; the only hits are guardian_sphere_dungeoneering (npc-spawns.toml lines 38-52, npcs.toml line 9). Numbers: 41, 42, 43 (line numbers) match; 55,10 / 55,26 / 55,42 match 247-192, 4426-4416, 4442-4416, 4458-4416. Caveat: the square bounds 192, 255, 4416, 4479 are not printed in the Void spawn file. They are the extent of mapsquare (3,69) (3x64, 69x64). Void's only 4416/4479 pairs are area definitions (lighthouse.areas.toml:8, haunted_mine.areas.toml:3, music_tracks.toml:3199), not this square. The local values are derived from the origin, not stated in the file. Void is later code, so it is not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

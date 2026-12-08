@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-fenris-wolf-rellekka"
+claim_hash = "aa85e65566"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml (working tree; e235f58 not confirmed, git unavailable): 6 fenris_wolf_rellekka rows fall inside x 2560-2623, z 3584-3647. Lines 129-134: (2614,3643), (2615,3628), (2615,3632), (2617,3646), (2618,3626), (2619,3641), which are local 54,59 / 55,44 / 55,48 / 57,62 / 58,42 / 59,57. Rows have no level field, so no level prefix. Lines 135-140 (x 2626-2644) are outside this square. Numbers: count 6 matches; all six local coordinates match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-viking-wolf"
+claim_hash = "8e9689f37a"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml, working-tree copy (commit e235f58 not checked: Bash unavailable). Lines 129-134 are fenris_wolf_rellekka rows at x,y 2614,3643 / 2615,3628 / 2615,3632 / 2617,3646 / 2618,3626 / 2619,3641. Local values (x-2560, y-3584) are 54,59 / 55,44 / 55,48 / 57,62 / 58,42 / 59,57, matching the claim. Lines 135-140 (x 2626-2644) fall outside the square, as the claim says. None of the rows has a level field, so no level prefix applies. A Grep for viking_wolf across ~/src/void returns no matches, so there is no viking_wolf row anywhere. Numbers: 2560, 2623, 3584, 3647 are the square bounds from the spec header and are not printed in the source; they are the origin used for the local-coordinate subtraction. Line numbers 129, 130, 131, 132, 133, 134 match. Local coordinates 54,59 55,44 55,48 57,62 58,42 59,57 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

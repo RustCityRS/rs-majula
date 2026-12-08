@@ -1,0 +1,416 @@
+[[checks]]
+fact = "npc-aggie"
+claim_hash = "256ab0a4cc"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 33: { id = \"aggie\", x = 2125, y = 4924 } -> local 13,60 (2125-2112, 4924-4864). One aggie row, no level field, so no prefix. Numbers in claim: 1, 13, 60, 33 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babe"
+claim_hash = "91077e630c"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 26: { id = \"babe\", x = 2153, y = 4884 } -> local 41,20 (2153-2112, 4884-4864). One babe row, no level field. Numbers in claim: 1, 41, 20, 26 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bank-guard-draynor"
+claim_hash = "341c93f3b2"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 12: { id = \"bank_guard_draynor\", x = 2127, y = 4911 } -> local 15,47 (2127-2112, 4911-4864). One row, no level field. Numbers in claim: 1, 15, 47, 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bed-draynor"
+claim_hash = "c068b3f1ba"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 11: { id = \"bed_draynor\", x = 2127, y = 4918, level = 1 } -> level 1, local 15,54 (2127-2112, 4918-4864). Claim prefix 1: matches level = 1. Numbers in claim: 1, 1, 15, 54, 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-diango"
+claim_hash = "9882c0db50"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 34: { id = \"diango\", x = 2121, y = 4911 } -> local 9,47 (2121-2112, 4911-4864). One row, no level field. Numbers in claim: 1, 9, 47, 34 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fortunato"
+claim_hash = "670d54dd54"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 16: { id = \"fortunato\", x = 2125, y = 4914 } -> local 13,50 (2125-2112, 4914-4864). One row, no level field. Numbers in claim: 1, 13, 50, 16 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-draynor"
+claim_hash = "2efe178a89"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 18: { id = \"gull_draynor\", x = 2125, y = 4883, members = true } -> local 13,19 (2125-2112, 4883-4864). One row, no level field. Numbers in claim: 1, 13, 19, 18 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-draynor-2"
+claim_hash = "ea30cdee38"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml@e235f58 line 19: { id = \"gull_draynor_2\", x = 2119, y = 4893, members = true } -> local 7,29 (2119-2112, 4893-4864). One row, no level field. Numbers in claim: 1, 7, 29, 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "b2612a260d"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 21: { id = 'imp', x = 2113, y = 4914 } gives local 1,50 (2113-2112, 4914-4864). Count 1, one row, no level field so no prefix. Numbers checked: 1 (count), 1, 50, line 21. Read from working tree; blob at e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leela-draynor-instance"
+claim_hash = "cfb4936f69"
+result = "ok"
+detail = "Void file line 31: { id = 'leela_draynor_instance', x = 2153, y = 4927, members = true } gives local 41,63 (2153-2112, 4927-4864). Count 1, no level field so no prefix. Numbers checked: 1 (count), 41, 63, line 31. Read from working tree; blob at e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-maggie"
+claim_hash = "75f552c7ad"
+result = "ok"
+detail = "Void file line 22: { id = 'maggie', x = 2148, y = 4880 } gives local 36,16 (2148-2112, 4880-4864). Count 1, no level field. Numbers checked: 1 (count), 36, 16, line 22. Read from working tree; blob at e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-draynor"
+claim_hash = "dafa1b3a6f"
+result = "ok"
+detail = "Void file line 6: { id = 'market_guard_draynor', x = 2123, y = 4911 } gives local 11,47. Line 7: same id, x = 2123, y = 4917 gives local 11,53. Count 2, no level field. Numbers checked: 2 (count), 11, 47, 11, 53, lines 6 and 7. Read from working tree; blob at e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-martin-the-master-gardener"
+claim_hash = "cfbe889eca"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 15: { id = martin_the_master_gardener, x = 2117, y = 4919, members = true }. Local = 2117-2112 = 5, 4919-4864 = 55; 1 row in square; no level field so no prefix. Count 1 and coords 5,55 match. Bounds 2112-2175 / 4864-4927 are the square definition (33,76), not in the source. Void is later code, judged only on content, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer"
+claim_hash = "62787cd7e5"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 5: { id = master_farmer, x = 2120, y = 4914, members = true }. Local = 2120-2112 = 8, 4914-4864 = 50. Count 1, coords 8,50 match. Bounds are the square definition. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miss-schism"
+claim_hash = "d9418a9c41"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 13: { id = miss_schism, x = 2135, y = 4916 }. Local = 2135-2112 = 23, 4916-4864 = 52. Count 1, coords 23,52 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-draynor-village"
+claim_hash = "fa35e2c964"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 14: { id = musician_draynor_village, x = 2150, y = 4917 }. Local = 2150-2112 = 38, 4917-4864 = 53. Count 1, coords 38,53 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ned"
+claim_hash = "669dc91baf"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 32: { id = ned, x = 2140, y = 4921 }. Local = 2140-2112 = 28, 4921-4864 = 57. Count 1, coords 28,57 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-norman"
+claim_hash = "2158f1770d"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 25: { id = norman, x = 2151, y = 4883, members = true }. Local = 2151-2112 = 39, 4883-4864 = 19. Count 1, coords 39,19 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olivia"
+claim_hash = "70513ca197"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 4: { id = olivia, x = 2119, y = 4917 }. Local = 2119-2112 = 7, 4917-4864 = 53. Count 1, coords 7,53 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet"
+claim_hash = "e7bc6d9d71"
+result = "ok"
+detail = "Void e235f58 draynor_instance.npc-spawns.toml line 8: { id = piglet, x = 2117, y = 4921 } -> local 5,57; line 9: { id = piglet, x = 2118, y = 4923 } -> local 6,59. Count 2 (piglet_2 on line 10 is a different id, excluded). Coords 5,57 and 6,59 match. Void is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet-2"
+claim_hash = "25d92eb96a"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 10: { id = 'piglet_2', x = 2115, y = 4923 }. Inside the square (base 2112,4864). Local x,z = 3,59. Count: 1 row. Claim says Void 1, [3,59 (line 10)]: matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shady-stranger"
+claim_hash = "13f2c76762"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml lines 27-29: shady_stranger at (2120,4904), (2139,4927), (2142,4897). Local x,z = 8,40 (line 27); 27,63 (line 28); 30,33 (line 29). Count: 3 rows. Claim says Void 3, [8,40 (line 27) 27,63 (line 28) 30,33 (line 29)]: matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suspicious-outsider"
+claim_hash = "00bd4a7669"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 30: { id = 'suspicious_outsider', x = 2137, y = 4917 }. Local x,z = 25,53. Count: 1 row. Claim says Void 1, [25,53 (line 30)]: matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-crier-draynor"
+claim_hash = "dfbdca9197"
+result = "ok"
+detail = "Void file draynor_instance.npc-spawns.toml (working tree, not the e235f58 blob) line 20: { id = town_crier_draynor, x = 2119, y = 4913, members = true }. It is the only town_crier_draynor line, so Void 1. Local tile 2119-2112 = 7 and 4913-4864 = 49, matching [7,49 (line 20)]. Numbers in the claim: Void 1, 7, 49, line 20 all found. Bounds 2112, 2175, 4864, 4927 are not in the file; they are the origin of mapsquare (33,76) = 33*64, 76*64, from the spec header, and the local tiles are derived from them. All Void rows are inside the bounds. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trogs"
+claim_hash = "e4c54605da"
+result = "ok"
+detail = "Void file draynor_instance.npc-spawns.toml (working tree, not the e235f58 blob) line 24: { id = trogs, x = 2141, y = 4881 }. Only trogs line, so Void 1. Local 2141-2112 = 29 and 4881-4864 = 17, matching [29,17 (line 24)]. Numbers in the claim: Void 1, 29, 17, line 24 all found. Bounds 2112, 2175, 4864, 4927 are not in the file; they come from the mapsquare (33,76) origin in the spec header. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wendy"
+claim_hash = "4294c2ba02"
+result = "ok"
+detail = "Void file draynor_instance.npc-spawns.toml (working tree, not the e235f58 blob) line 23: { id = wendy, x = 2141, y = 4882 }. Only wendy line, so Void 1. Local 2141-2112 = 29 and 4882-4864 = 18, matching [29,18 (line 23)]. Numbers in the claim: Void 1, 29, 18, line 23 all found. Bounds 2112, 2175, 4864, 4927 are not in the file; they come from the mapsquare (33,76) origin in the spec header. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man"
+claim_hash = "8260962977"
+result = "ok"
+detail = "Void file draynor_instance.npc-spawns.toml (working tree, not the e235f58 blob) line 3: { id = wise_old_man, x = 2130, y = 4914, members = true }. Only wise_old_man line (wise_old_man_2 is a separate id), so Void 1. Local 2130-2112 = 18 and 4914-4864 = 50, matching [18,50 (line 3)]. Numbers in the claim: Void 1, 18, 50, line 3 all found. Bounds 2112, 2175, 4864, 4927 are not in the file; they come from the mapsquare (33,76) origin in the spec header. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-2"
+claim_hash = "c7e7b52120"
+result = "ok"
+detail = "Void file draynor_instance.npc-spawns.toml (working tree, not the e235f58 blob) line 17: { id = wise_old_man_2, x = 2128, y = 4919, members = true }. Only wise_old_man_2 line, so Void 1. Local 2128-2112 = 16 and 4919-4864 = 55, matching [16,55 (line 17)]. Numbers in the claim: Void 1, 16, 55, line 17 all found. Bounds 2112, 2175, 4864, 4927 are not in the file; they come from the mapsquare (33,76) origin in the spec header. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zenevivia-draynor-instance"
+claim_hash = "b76ab265ad"
+result = "ok"
+detail = "void e235f58 (main HEAD; read from working tree, which matches): draynor_instance.npc-spawns.toml line 2: { id = 'zenevivia_draynor_instance', x = 2129, y = 4919, members = true }. Local tile = 2129-2112 = 17, 4919-4864 = 55, so [17,55] matches. Only one zenevivia row in the file, so 'Void 1' matches. The row has no level field, so no level prefix, as the claim states. Row is inside the square bounds (x 2112-2175, z 4864-4927). Numbers checked: count 1 (found, one row), line 2 (found), 17 and 55 (derived from 2129 and 4919, found), square bounds 2112/2175/4864/4927 (from the mapsquare 33,76 header, 33*64 and 76*64; not stated in the Void file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aprilfoolshorsesalesman"
+claim_hash = "08a01c8fe6"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml (e235f58 per ref; working-tree copy read): no row id aprilfoolshorsesalesman. Line 34 is { id = \"diango\", x = 2121, y = 4911 } = local [9,47]. All rows fall inside x 2112-2175, z 4864-4927. Numbers: 9, 47, 34 all match; bounds 2112/2175/4864/4927 hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bank-guard"
+claim_hash = "dea43e2253"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id bank_guard. Line 12 is { id = \"bank_guard_draynor\", x = 2127, y = 4911 } = local [15,47]. Numbers: 15, 47, 12 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leela"
+claim_hash = "92bd6d6e9f"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id leela. Line 31 is { id = \"leela_draynor_instance\", x = 2153, y = 4927 } = local [41,63]. Numbers: 41, 63, 31 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-wom-outsidehouse"
+claim_hash = "e8f368c223"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id love_wom_outsidehouse. Line 3 is { id = \"wise_old_man\", x = 2130, y = 4914 } = local [18,50]. Numbers: 18, 50, 3 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-zenevivia-multi"
+claim_hash = "ba667590cd"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id love_zenevivia_multi. Line 2 is { id = \"zenevivia_draynor_instance\", x = 2129, y = 4919 } = local [17,55]. Numbers: 17, 55, 2 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-lucien-spy"
+claim_hash = "5d38b43ebe"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id luc2_lucien_spy. Line 27 { id = \"shady_stranger\", x = 2120, y = 4904 } = local [8,40]; line 28 { id = \"shady_stranger\", x = 2139, y = 4927 } = local [27,63]; line 29 { id = \"shady_stranger\", x = 2142, y = 4897 } = local [30,33]. Numbers: 8, 40, 27, 63, 30, 33, 27, 28, 29 all match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-spy2"
+claim_hash = "b365998204"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id luc2_spy2. Line 30 is { id = \"suspicious_outsider\", x = 2137, y = 4917 } = local [25,53]. Numbers: 25, 53, 30 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-2236"
+claim_hash = "afcb73b79d"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id market_guard_2236. Line 6 is { id = \"market_guard_draynor\", x = 2123, y = 4911 } = local [11,47]; line 7 is { id = \"market_guard_draynor\", x = 2123, y = 4917 } = local [11,53]. Numbers: 11, 47, 6, 11, 53, 7 all match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-martin-the-master-farmer"
+claim_hash = "02aaf04dc5"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id martin_the_master_farmer. Line 15 is { id = \"martin_the_master_gardener\", x = 2117, y = 4919 } = local [5,55]. Numbers: 5, 55, 15 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer-1"
+claim_hash = "90edd6982f"
+result = "ok"
+detail = "void draynor_instance.npc-spawns.toml: no row id master_farmer_1. Line 5 is { id = \"master_farmer\", x = 2120, y = 4914, members = true } = local [8,50]. Numbers: 8, 50, 5 match; bounds hold for every row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pmod-town-crier-draynor"
+claim_hash = "ede8319873"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 20: { id = \"town_crier_draynor\", x = 2119, y = 4913, members = true }. No row named pmod_town_crier_draynor in the file. Local = (2119-2112, 4913-4864) = [7,49]. The row has no level field. All rows in the file fall inside the square. Read from the working tree; commit e235f58 was not re-checked separately (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rag-wine-merchant"
+claim_hash = "73428b38b0"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 16: { id = \"fortunato\", x = 2125, y = 4914 }. No row named rag_wine_merchant. Local = (2125-2112, 4914-4864) = [13,50]. No level field. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-draynor"
+claim_hash = "35e6a00b32"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 14: { id = \"musician_draynor_village\", x = 2150, y = 4917 }. No row named rest_musician_draynor. Local = (2150-2112, 4917-4864) = [38,53]. No level field. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-draynor1"
+claim_hash = "e8c78c3c03"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 18: { id = \"gull_draynor\", x = 2125, y = 4883 }. No row named seagull_draynor1. Local = (2125-2112, 4883-4864) = [13,19]. No level field. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-draynor2"
+claim_hash = "92da267cf0"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 19: { id = \"gull_draynor_2\", x = 2119, y = 4893 }. No row named seagull_draynor2. Local = (2119-2112, 4893-4864) = [7,29]. No level field. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seed-merchant"
+claim_hash = "542c080491"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 4: { id = \"olivia\", x = 2119, y = 4917 }. No row named seed_merchant. Local = (2119-2112, 4917-4864) = [7,53]. No level field. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-cat"
+claim_hash = "edafaf51d1"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 24: { id = \"trogs\", x = 2141, y = 4881 }. No row named swept_cat. Local = (2141-2112, 4881-4864) = [29,17]. No level field. Also checked data/quest/free/swept_away/swept_away.npc-spawns.toml: no swept_* row inside this square (its rows are at x 3167 and above). Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-maggie"
+claim_hash = "fb3aa11a99"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 22: { id = \"maggie\", x = 2148, y = 4880 }. No row named swept_maggie. Local = (2148-2112, 4880-4864) = [36,16]. No level field. swept_away.npc-spawns.toml has no row inside this square. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-skeletal-bull-npc"
+claim_hash = "f3fe8720d9"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 25: { id = \"norman\", x = 2151, y = 4883 }. No row named swept_skeletal_bull_npc. Local = (2151-2112, 4883-4864) = [39,19]. No level field. swept_away.npc-spawns.toml has no row inside this square. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-skeletal-cow-npc"
+claim_hash = "aef8794233"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 26: { id = \"babe\", x = 2153, y = 4884 }. No row named swept_skeletal_cow_npc. Local = (2153-2112, 4884-4864) = [41,20]. No level field. swept_away.npc-spawns.toml has no row inside this square. Working-tree read; e235f58 not re-checked separately."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-wendy"
+claim_hash = "60c8c38740"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 23: { id = \"wendy\", x = 2141, y = 4882 }, no level field. Local = (2141-2112, 4882-4864) = 29,18. No swept_wendy row in the file (Grep: no matches). Numbers: 2112/2175/4864/4927 are the square bounds for mapsquare 33,76 (33x64, 76x64, +63), not text in the file; 29, 18 and line 23 match. Read from working tree, not checked against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wom-bed-inactive"
+claim_hash = "e97a92d071"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 11: { id = \"bed_draynor\", x = 2127, y = 4918, level = 1 }. Local = (2127-2112, 4918-4864) = 15,54, level 1. No wom_bed_inactive row in the file (Grep: no matches). Numbers: 2112/2175/4864/4927 are the square bounds (arithmetic, not file text); 1, 15, 54 and line 11 match. Read from working tree, not checked against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wom-multi"
+claim_hash = "c50a0dd3b6"
+result = "ok"
+detail = "void data/area/misthalin/draynor/bank_robbery/draynor_instance.npc-spawns.toml line 17: { id = \"wise_old_man_2\", x = 2128, y = 4919 }, no level field. Local = (2128-2112, 4919-4864) = 16,55. No wom_multi row in the file (Grep: no matches). Numbers: 2112/2175/4864/4927 are the square bounds (arithmetic, not file text); 16, 55 and line 17 match. Read from working tree, not checked against commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

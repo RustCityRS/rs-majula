@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "3aa96e073a"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; commit e235f58 not re-read because Bash is disabled). Every smuggler_dungeoneering row is inline `{ id, x, y }` with absolute world coordinates and no level field. Rows inside x 64-127, y 5184-5247: line 89 (73,5189), line 90 (87,5189), line 91 (103,5189), line 92 (119,5189). That is 4 spawns. Local coords (x-64, y-5184) = 9,5 / 23,5 / 39,5 / 55,5, matching the claim. Other smuggler rows fall outside the bounds (line 73 y=5173, line 93 x=72 y=5301). Numbers checked: count 4; bounds 64, 127, 5184, 5247; lines 89, 90, 91, 92; local tiles 9,5 23,5 39,5 55,5; world x 73, 87, 103, 119 and y 5189 all match. Void is later code cited on purpose, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "595952d488"
+result = "ok"
+detail = "Void working-tree file data/skill/dungeoneering/dungeoneering.npc-spawns.toml: 0 matches for rand_smuggler. smuggler_dungeoneering rows at lines 89-92 are x=73,y=5189 / x=87,y=5189 / x=103,y=5189 / x=119,y=5189, which are local [9,5] [23,5] [39,5] [55,5] with origin (64,5184). These are the only smuggler_dungeoneering rows inside x 64-127, y 5184-5247 (lines 88 and 93 fall outside), so the count of 4 matches. The rows have no level field, so no level prefix. Caveat: I read the working tree, not commit e235f58 (git show was unavailable in this session), so the pin is not independently confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

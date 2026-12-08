@@ -1,0 +1,83 @@
+[[checks]]
+fact = "npc-fin1"
+claim_hash = "713d045a1b"
+result = "ok"
+detail = "content/289/maps/n30_75.jm2 line 6: '0 35 33: fin1' (one fin1 spawn at level 0, x 35, z 33). Matches the claimed count of 1 and tile [0:35,33]. 289 source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fin2"
+claim_hash = "038b317297"
+result = "ok"
+detail = "content/289/maps/n30_75.jm2 line 5: '0 30 19: fin2'. Matches the claimed count of 1 and tile [0:30,19]. 289 source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull1"
+claim_hash = "a07a6be700"
+result = "ok"
+detail = "content/289/maps/n30_75.jm2 line 1: '0 20 31: gull1' and line 2: '0 24 14: gull1'. Matches the claimed count of 2 and tiles [0:20,31 0:24,14]. 289 source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull2"
+claim_hash = "0170e38360"
+result = "ok"
+detail = "content/289/maps/n30_75.jm2 line 4: '0 28 33: gull2' and line 7: '0 45 16: gull2'. Matches the claimed count of 2 and tiles [0:28,33 0:45,16]. 289 source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murphy-sunk"
+claim_hash = "fcafa360f1"
+result = "ok"
+detail = "content/289/maps/n30_75.jm2 line 3: '0 27 27: murphy_sunk'. Matches the claimed count of 1 and tile [0:27,27]. 289 source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-gull-fishing-trawler"
+claim_hash = "f7933c56b8"
+result = "ok"
+detail = "Void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml lines 5 (x=1940, y=4831, local 20,31) and 6 (x=1944, y=4814, local 24,14) are gull_fishing_trawler; no other gull_fishing_trawler row falls in x 1920-1983, z 4800-4863 (line 4 is x=1896, lines 7-10 are x>=2012). Void rows have no level field, so no prefix. 289 content/289/maps/n30_75.jm2 lines 1-2: '0 20 31: gull1' and '0 24 14: gull1' (2 rows, named gull1, none named gull_fishing_trawler). Local = world minus (1920, 4800) is arithmetic, not stated in a source. Numbers checked: 1920, 1983, 4800, 4863, 2 (count), 5, 6, 20, 31, 24, 14, 2 rows, level 0. All match. Void commit e235f58 not checked (git unavailable this session); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-fishing-trawler-2"
+claim_hash = "0fcbc82b86"
+result = "ok"
+detail = "Void fishing_trawler.npc-spawns.toml lines 14 (x=1948, y=4833, local 28,33) and 15 (x=1965, y=4816, local 45,16) are gull_fishing_trawler_2; no other gull_fishing_trawler_2 row falls in x 1920-1983, z 4800-4863 (line 13 is x=1889, line 16 is x=2013). Void rows have no level field. 289 n30_75.jm2 lines 4 and 7: '0 28 33: gull2' and '0 45 16: gull2' (2 rows, named gull2). Local = world minus (1920, 4800) is arithmetic. Numbers checked: 1920, 1983, 4800, 4863, 2 (count), 14, 15, 28, 33, 45, 16, 2 rows, level 0. All match. Void commit e235f58 not checked (git unavailable this session); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murphy-fishing-trawler-3"
+claim_hash = "85f521d1be"
+result = "ok"
+detail = "Void fishing_trawler.npc-spawns.toml line 23 (murphy_fishing_trawler_3, x=1947, y=4827, local 27,27) is the only murphy_fishing_trawler_3 row in x 1920-1983, z 4800-4863. Void rows have no level field. 289 n30_75.jm2 line 3: '0 27 27: murphy_sunk' (1 row, named murphy_sunk). Local = world minus (1920, 4800) is arithmetic. Numbers checked: 1920, 1983, 4800, 4863, 1 (count), 23, 27, 27, level 0, 1 row. All match. Void commit e235f58 not checked (git unavailable this session); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-fishing-trawler"
+claim_hash = "cf12bc244d"
+result = "ok"
+detail = "Void fishing_trawler.npc-spawns.toml line 24 (shark_fishing_trawler, x=1955, y=4833, local 35,33) is the only shark_fishing_trawler row in x 1920-1983, z 4800-4863. Void rows have no level field. 289 n30_75.jm2 line 6: '0 35 33: fin1' (1 row, named fin1). Local = world minus (1920, 4800) is arithmetic. Numbers checked: 1920, 1983, 4800, 4863, 1 (count), 24, 35, 33, level 0, 1 row. All match. Void commit e235f58 not checked (git unavailable this session); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-fishing-trawler-2"
+claim_hash = "ae756f587e"
+result = "ok"
+detail = "Void fishing_trawler.npc-spawns.toml line 25 (shark_fishing_trawler_2, x=1950, y=4819, local 30,19) is the only shark_fishing_trawler_2 row in x 1920-1983, z 4800-4863. Void rows have no level field. 289 n30_75.jm2 line 5: '0 30 19: fin2' (1 row, named fin2). Local = world minus (1920, 4800) is arithmetic. Numbers checked: 1920, 1983, 4800, 4863, 1 (count), 25, 30, 19, level 0, 1 row. All match. Void commit e235f58 not checked (git unavailable this session); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"

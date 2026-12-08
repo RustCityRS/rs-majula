@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "699d98c718"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, lines 24-27 (working-tree copy; e235f58 is in main's history but git show was unavailable to confirm the same bytes): magic_construct_dungeoneering at x=379,y=4611 / 379,4627 / 379,4643 / 379,4659. Relative to mapsquare origin (320,4608) that is local 59,3 / 59,19 / 59,35 / 59,51, all inside world x 320-383, z 4608-4671. Lines 23 (y=4579) and 28 (y=4675) are outside this square. Four spawns, no level field, so no level prefix. Void is later code, so no date check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "acf86ee736"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; git show of e235f58 unavailable, so commit match unconfirmed). No row named rand_bc_golem_active anywhere in ~/src/void (grep returned no files). Rows with x=379 (379-320=59) and y in 4608-4671 are at file lines 24-27: magic_construct_dungeoneering at y=4611 (local z 3), 4627 (19), 4643 (35), 4659 (51). Rows have no level field, so no level prefix. Numbers checked: 320, 383, 4608, 4671, 59, 3, 19, 35, 51, 24, 25, 26, 27 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

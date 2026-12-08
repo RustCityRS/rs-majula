@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-junior-cadet-mina"
+claim_hash = "d111254c38"
+result = "ok"
+detail = "void data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml line 20: { id = junior_cadet_mina, x = 3744, y = 5917 }. Local = world minus square origin (3712, 5888): 3744-3712 = 32, 5917-5888 = 29, so [32,29] matches. Only in-bounds row for this id: lines 21-23 are at x = 3872, 4000, 4128, outside x 3712-3775, so count = 1 matches. Row has no level field, so no level prefix is needed. Numbers: 1 ok, 32 ok, 29 ok, 20 ok. Void is later code, judged on content only, not source-late. Read from the working tree because Bash is unavailable; the blob at e235f58 was not checked separately, but line 20 matches the cited line."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-lazim-quarry"
+claim_hash = "6aa3dae33d"
+result = "ok"
+detail = "void data/area/kharidian_desert/quarry/quarry.npc-spawns.toml@e235f58 (read from the working-tree copy; commit not confirmed): line 2 is lazim_quarry at x=3191 y=2926, no level field. Count: 1 row, so 'Void 1' matches. Local coords: 3191-3136=55, 2926-2880=46, so [55,46 (line 2)] matches, and the spawn lies inside the square. The square bounds 3136/3199/2880/2943 come from the task header, not from the source file. Void is a later-code source, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-enakh-lazim-statue-east-multinpc"
+claim_hash = "b88d5f96cb"
+result = "ok"
+detail = "void e235f58 (= current main HEAD of ~/src/void), data/area/kharidian_desert/quarry/quarry.npc-spawns.toml line 2: { id = \"lazim_quarry\", x = 3191, y = 2926, members = true }. This is the file's only row. Repo-wide grep for enakh_lazim_statue_east_multinpc in ~/src/void returns no matches, so there is no such row. Local coords: 3191-3136 = 55, 2926-2880 = 46, giving [55,46] (inside the 3136-3199 / 2880-2943 bounds). The row has no level field, so no level prefix. Numbers: 55 and 46 are derived from the source's world coords 3191/2926 minus the square origin 3136/2880; line 2 is literal; the bounds 3136/3199/2880/2943 are not literal in the file, but the row's world coords fall inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-albino-bat"
+claim_hash = "38dd31c571"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml (read from the working tree; the e235f58 commit could not be checked, since shell access was unavailable). Lines 9-14 are albino_bat at (3720,9429), (3726,9442), (3745,9410), (3751,9425), (3763,9453), (3773,9461), which are local (8,21), (14,34), (33,2), (39,17), (51,45), (61,53) with origin (3712,9408). Lines 2-8 and 15-19 fall outside x 3712-3775 / z 9408-9471. In-bounds count: 6. Numbers checked: 6 (count), 3712/3775/9408/9471 (bounds), lines 9-14, local coordinates. All match. Void code judged on content only, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-horror"
+claim_hash = "11af6f6aee"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml (working tree; e235f58 not checked, see above). Lines 29-46 are cave_horror, 18 rows, all inside x 3712-3775 / z 9408-9471. Local coordinates with origin (3712,9408): line 29 (5,15), 30 (9,10), 31 (17,20), 32 (17,49), 33 (22,37), 34 (25,4), 35 (27,34), 36 (29,10), 37 (29,18), 38 (32,55), 39 (36,16), 40 (39,48), 41 (42,31), 42 (44,24), 43 (50,43), 44 (52,26), 45 (57,13), 46 (57,57). Lines 20-28 fall outside the z range. Numbers checked: 18 (count), bounds, lines 29-46, and all 36 local coordinates. All match. Void code judged on content only, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-harmless-island-albino-bat"
+claim_hash = "b9c62750f5"
+result = "ok"
+detail = "Void file data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58 has no row named harmless_island_albino_bat. Rows named albino_bat with no level field. Rows inside the claimed local window (world x 3712-3775, z 9408-9471) are lines 9-14 only: (3720,9429)=local 8,21 (line 9); (3726,9442)=14,34 (line 10); (3745,9410)=33,2 (line 11); (3751,9425)=39,17 (line 12); (3763,9453)=51,45 (line 13); (3773,9461)=61,53 (line 14). Line 8 (3761,9405) and line 7 (3756,9391) fall outside z 9408. Count 6 matches. Numbers checked: 3712, 3775, 9408, 9471 (square bounds) are NOT stated in the source file; they are the square's scope from the task header (58x64=3712, 147x64=9408, +63), so the scope is not verified from the file itself. Line numbers 8-14 and local coordinates all match. Other claim numbers: 6 rows, coordinates listed above, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-cave-horror-guard"
+claim_hash = "e53589c480"
+result = "ok"
+detail = "Void file data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58 has no row named harmless_island_cave_horror_guard. Rows named cave_horror with no level field. Rows inside the claimed window (world x 3712-3775, z 9408-9471) are lines 29-46, 18 rows, each converting to the claimed local coordinates: line 29 (3717,9423)=5,15; line 30 (3721,9418)=9,10; line 31 (3729,9428)=17,20; line 32 (3729,9457)=17,49; line 33 (3734,9445)=22,37; line 34 (3737,9412)=25,4; line 35 (3739,9442)=27,34; line 36 (3741,9418)=29,10; line 37 (3741,9426)=29,18; line 38 (3744,9463)=32,55; line 39 (3748,9424)=36,16; line 40 (3751,9456)=39,48; line 41 (3754,9439)=42,31; line 42 (3756,9432)=44,24; line 43 (3762,9451)=50,43; line 44 (3764,9434)=52,26; line 45 (3769,9421)=57,13; line 46 (3769,9465)=57,57. Lines 20-28 are outside z 9408. Count 18 matches. Numbers checked: 3712, 3775, 9408, 9471 (square bounds) are NOT stated in the source file; they are the square's scope from the task header, so the scope is not verified from the file itself. Line numbers 29-46 and all local coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"

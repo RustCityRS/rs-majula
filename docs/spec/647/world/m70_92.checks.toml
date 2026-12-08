@@ -1,0 +1,225 @@
+[[checks]]
+fact = "npc-agnar-thorvalds-test"
+claim_hash = "4a4984b54f"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml line 19: { id = agnar_thorvalds_test, x = 4516, y = 5919 }. Minus 4480,5888 gives local 36,31. It is the only agnar row, so count 1. Numbers 1, 19, 36, 31 match. Read from the working tree; commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brundt-the-chieftain-thorvalds-test"
+claim_hash = "b41096f8d5"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml line 4: { id = brundt_the_chieftain_thorvalds_test, x = 4507, y = 5918 }. Local 27,30. Only brundt row, count 1. Numbers 1, 4, 27, 30 match. Working-tree read, commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90-4"
+claim_hash = "48abdc2ef1"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml lines 23-30, all dagannoth_waterbirth_melee_90_4, 8 rows. Local (world minus 4480,5888): 21,33 (l23); 24,27 (l24); 27,34 (l25); 31,38 (l26); 37,34 (l27); 37,39 (l28); 40,42 (l29); 33,42 (l30). Claim count 8 and all 8 coordinate pairs with line numbers match. All in square bounds. Working-tree read, commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90-5"
+claim_hash = "bd30d33385"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml lines 38 and 39, both dagannoth_waterbirth_melee_90_5. Local: 33,39 (l38); 24,36 (l39). Count 2 matches. Numbers 2, 38, 39, 33, 39, 24, 36 match. Working-tree read, commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88-4"
+claim_hash = "09319779dc"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml lines 31-37, all dagannoth_waterbirth_range_88_4, 7 rows. Local: 19,32 (l31); 23,35 (l32); 28,28 (l33); 35,34 (l34); 38,40 (l35); 22,40 (l36); 25,39 (l37). Claim count 7 and all 7 pairs with line numbers match. Working-tree read, commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88-5"
+claim_hash = "5b813fe746"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml line 40: { id = dagannoth_waterbirth_range_88_5, x = 4510, y = 5925 }. Local 30,37. Count 1 matches. Numbers 1, 40, 30, 37 match. Working-tree read, commit e235f58 not checked out (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fremennik-warrior-thorvalds-test"
+claim_hash = "34222837f5"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml@e235f58, lines 13-18: six fremennik_warrior_thorvalds_test rows (count 6 ok). World to local (x-4480, z-5888): (4499,5917) line 13 = 19,29; (4502,5912) line 14 = 22,24; (4511,5910) line 15 = 31,22; (4519,5922) line 16 = 39,34; (4520,5911) line 17 = 40,23; (4523,5916) line 18 = 43,28. All inside x 4480-4543, z 5888-5951. Numbers checked: 6, 19, 29, 22, 24, 31, 22, 39, 34, 40, 23, 43, 28, 13-18 line numbers, 4480, 4543, 5888, 5951 all match. No level fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ingrid-hradson-rellekka"
+claim_hash = "1f15fa8790"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml@e235f58, line 3: { id = ingrid_hradson_rellekka, x = 4543, y = 5902, members = true }. Only one such row (count 1 ok). Local (4543-4480, 5902-5888) = 63,14 (matches claim). x 4543 is on the square's east edge (bound 4543 ok). Numbers checked: 1, 63, 14, line 3, 4480, 4543, 5888, 5951 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jennella-thorvalds-test"
+claim_hash = "557e1bee2d"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml line 21: jennella_thorvalds_test x=4517 y=5914 -> local (37,26). One row, so Void 1 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); 1, 37, 26, 21 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-koschei-the-deathless-thorvalds-test"
+claim_hash = "4496ffba27"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml line 5: koschei_the_deathless_thorvalds_test x=4518 y=5916 -> local (38,28). One row, Void 1 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); 1, 38, 28, 5 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-thorvalds-test"
+claim_hash = "700043a9e7"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml lines 6-12, seven market_guard_thorvalds_test rows: (4502,5918)->(22,30) line 6; (4503,5910)->(23,22) line 7; (4509,5909)->(29,21) line 8; (4510,5915)->(30,27) line 9; (4517,5909)->(37,21) line 10; (4519,5913)->(39,25) line 11; (4520,5924)->(40,36) line 12. Void 7 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); all listed coordinates and line numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pontak-thorvalds-test"
+claim_hash = "673d816bf9"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml line 20: pontak_thorvalds_test x=4506 y=5915 -> local (26,27). One row, Void 1 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); 1, 26, 27, 20 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sassilik-thorvalds-test"
+claim_hash = "005d920d7b"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml line 22: sassilik_thorvalds_test x=4507 y=5910 -> local (27,22). One row, Void 1 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); 1, 27, 22, 22 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swensen-the-navigator"
+claim_hash = "0fb3b77cf1"
+result = "ok"
+detail = "Void thorvalds_test.npc-spawns.toml line 2: swensen_the_navigator x=4519 y=5900 -> local (39,12). One row, Void 1 matches. Numbers: 4480/4543/5888/5951 are the square frame (not literal in source); 1, 39, 12, 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dagannoth-9128"
+claim_hash = "fc0c049f9c"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml (working-tree copy; I could not re-check commit e235f58): no row named dagannoth_9128 (grep: no match). Rows dagannoth_waterbirth_melee_90_4 at lines 23 x4501,z5921 (21,33), 24 (24,27), 25 (27,34), 26 (31,38), 27 (37,34), 28 (37,39), 29 (40,42), 30 (33,42), with base 4480,5888. No level fields. All 8 numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-9129"
+claim_hash = "cabda9ad7b"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named dagannoth_9129 (grep: no match). Rows dagannoth_waterbirth_range_88_4 at lines 31 (19,32), 32 (23,35), 33 (28,28), 34 (35,34), 35 (38,40), 36 (22,40), 37 (25,39), base 4480,5888. No level fields. All 7 numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-9132"
+claim_hash = "82ef2ece1d"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named dagannoth_9132 (grep: no match). Rows dagannoth_waterbirth_melee_90_5 at line 38 (33,39) and line 39 (24,36), base 4480,5888. No level fields. Both numbers pairs match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-9133"
+claim_hash = "ac60a3498a"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named dagannoth_9133 (grep: no match). Row dagannoth_waterbirth_range_88_5 at line 40, x4510,z5925 -> (30,37), base 4480,5888. No level field. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-brundt"
+claim_hash = "d6e2d14a70"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_brundt (grep: no match). Row brundt_the_chieftain_thorvalds_test at line 4, x4507,z5918 -> (27,30). No level field. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-guard"
+claim_hash = "1370d809a2"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_guard (grep: no match). Rows market_guard_thorvalds_test at lines 6 (22,30), 7 (23,22), 8 (29,21), 9 (30,27), 10 (37,21), 11 (39,25), 12 (40,36), base 4480,5888. No level fields. All 14 numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-guard2"
+claim_hash = "a3affb8780"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_guard2 (grep: no match). Rows fremennik_warrior_thorvalds_test at lines 13 (19,29), 14 (22,24), 15 (31,22), 16 (39,34), 17 (40,23), 18 (43,28), base 4480,5888. No level fields. All 12 numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-koschei"
+claim_hash = "1d637bfa80"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_koschei (grep: no match). Row koschei_the_deathless_thorvalds_test at line 5, x4518,z5916 -> (38,28). No level field. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-man"
+claim_hash = "c8943b2fd7"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_man (grep: no match). Row agnar_thorvalds_test at line 19, x4516,z5919 -> (36,31). No level field. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-man2"
+claim_hash = "cae5bb73f9"
+result = "ok"
+detail = "void thorvalds_test.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked): no row named evq_battle_man2 (grep: no match). Row pontak_thorvalds_test at line 20, x4506,z5915 -> (26,27). No level field. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-woman"
+claim_hash = "3154002a49"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml, line 21: { id = jennella_thorvalds_test, x = 4517, y = 5914 } gives local [37,26] (4517-4480=37, 5914-5888=26). Grep of the whole void tree finds no evq_battle_woman. The rows have no level field, so no level prefix. Numbers checked: 37, 26, line 21, square base 4480/5888 (arithmetic only). Caveat: I read the working-tree copy of the file, not commit e235f58, because Bash is disabled in this session."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-battle-woman2"
+claim_hash = "e45a05fd57"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml, line 22: { id = sassilik_thorvalds_test, x = 4507, y = 5910 } gives local [27,22] (4507-4480=27, 5910-5888=22). Grep of the whole void tree finds no evq_battle_woman2. The rows have no level field, so no level prefix. Numbers checked: 27, 22, line 22, square base 4480/5888 (arithmetic only). Caveat: working-tree copy read, commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olaf-ingrid"
+claim_hash = "ea4664c016"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml, line 3: { id = ingrid_hradson_rellekka, x = 4543, y = 5902, members = true } gives local [63,14] (4543-4480=63, 5902-5888=14). Grep of the whole void tree finds no olaf_ingrid. Numbers checked: 63, 14, line 3, square base 4480/5888 (arithmetic only). Caveat: working-tree copy read, commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-hallifred"
+claim_hash = "44a0eea324"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/thorvalds_test/thorvalds_test.npc-spawns.toml, line 2: { id = swensen_the_navigator, x = 4519, y = 5900 } gives local [39,12] (4519-4480=39, 5900-5888=12). Grep of the whole void tree finds no viking_hallifred. Numbers checked: 39, 12, line 2, square base 4480/5888 (arithmetic only). Caveat: working-tree copy read, commit e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

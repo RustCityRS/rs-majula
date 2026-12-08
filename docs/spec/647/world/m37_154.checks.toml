@@ -1,0 +1,42 @@
+[[checks]]
+fact = "npc-mm-bonzara"
+claim_hash = "4941ac29e0"
+result = "ok"
+detail = "289 content/289/maps/n37_154.jm2 line 3: '0 47 54: mm_bonzara', one spawn at level 0, x 47, z 54. Matches 289 1, [0:47,54]. 289 is not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-daero"
+claim_hash = "7b28c926d9"
+result = "ok"
+detail = "289 content/289/maps/n37_154.jm2 line 1: '0 24 34: mm_daero', one spawn at level 0, x 24, z 34. Matches 289 1, [0:24,34]. 289 is not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-waydar"
+claim_hash = "ef513ceca3"
+result = "ok"
+detail = "289 content/289/maps/n37_154.jm2 line 2: '0 24 39: mm_waydar', one spawn at level 0, x 24, z 39. Matches 289 1, [0:24,39]. 289 is not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-bonzara-gnome-glider-handle"
+claim_hash = "f92834ea09"
+result = "ok"
+detail = "Void data/quest/members/monkey_madness/gnome_glider_handle/gnome_glider_handle.npc-spawns.toml@e235f58 line 2 has one spawn: id bonzara_gnome_glider_handle, x=2415, y=9910. Local = (2415-2368, 9910-9856) = (47,54), inside the square bounds 2368-2431 / 9856-9919. Count of 1 matches. 289 content/289/maps/n37_154.jm2 line 3 is '0 47 54: mm_bonzara' (no bonzara_gnome_glider_handle row), so the claim's note about the 289 file is also correct. Numbers checked: 47, 54, 2368, 9856 (derived), 2415, 9910, 1, line 2, level 0 (void row has no level field, so no prefix), 289 line 3. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-daero"
+claim_hash = "a3a32c3586"
+result = "ok"
+detail = "Void data/quest/members/monkey_madness/gnome_glider_hangar.npc-spawns.toml@e235f58 line 13 has { id = \"daero\", x = 2392, y = 9895, members = true }. Local = (2392-2368, 9895-9856) = (24,39), inside the square. Count of 1 in this square matches (the other daero row at 2648,4519 is outside the bounds). 289 content/289/maps/n37_154.jm2 line 2 is '0 24 39: mm_waydar' (no daero row), so the claim's note is correct. Numbers checked: 24, 39, 2392, 9895, 2368, 9856, line 13, 1. All match. The void row has no level field, so no level prefix is expected."
+checked = "2026-12-08"
+by = "haiku-5.5"

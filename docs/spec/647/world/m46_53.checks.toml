@@ -1,0 +1,321 @@
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "5c0aeed764"
+result = "ok"
+detail = "289 content/289/maps/n46_53.jm2 line 7: '0 54 53: dwarf_normal' and line 8: '0 55 61: dwarf_normal'. That is 2 spawns at level 0 (54,53) and (55,61), matching the claim. The claim covers the 289 file only; the IMPL GAP is in the note, not the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard1"
+claim_hash = "ac04bce910"
+result = "ok"
+detail = "289 content/289/maps/n46_53.jm2 lines 3-5: '0 20 4: guard1', '0 22 6: guard1', '0 24 4: guard1'. That is 3 spawns at level 0 (20,4), (22,6), (24,4), matching the claim. The file has 8 lines in total. The IMPL GAP is in the note, not the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "bdf692b9f6"
+result = "ok"
+detail = "289 n46_53.jm2 line 2: '0 11 59: man2' -> level 0, 11,59; line 6: '0 43 34: man2' -> level 0, 43,34. Two man2 spawns, no others. The 'no spawn of ours' note is not part of the 289 claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-assistant-falador"
+claim_hash = "a8021b4366"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 234: assistant_falador x=2996 y=3451, no level field. Local: 2996-2944=52, 3451-3392=59, so 52,59. It is the only assistant_falador row in Void data, so count 1 matches. shop_assistant_falador (line 41) is a different name and is not counted. 289 n46_53.jm2 has no assistant_falador. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-cream"
+claim_hash = "a90aa580ef"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 210-214, local x,z: line 210 (2963,3450)->19,58; line 211 (2969,3452)->25,60; line 212 (2972,3445)->28,53; line 213 (2973,3444)->29,52; line 214 (2976,3452)->32,60. Line 209 (2954,3268) is outside the square (z 3268 < 3392). Count in square = 5, matching the claim. No level fields. Varrock line 332 (x=3314) is outside. 289 n46_53.jm2 has no baby_squirrel_cream. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-bordiss-falador"
+claim_hash = "c9950ec687"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 235: brother_bordiss_falador x=2996 y=3450, members=true, no level field. Local: 2996-2944=52, 3450-3392=58, so 52,58. Only row with that name in Void data, count 1. 289 n46_53.jm2 has no brother_bordiss_falador. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cuffs"
+claim_hash = "4df75d21a4"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 152: cuffs x=2986 y=3434, no level field. Local: 2986-2944=42, 3434-3392=42, so 42,42. Only cuffs row in Void data, count 1. 289 n46_53.jm2 has no cuffs. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doric"
+claim_hash = "c8d10b4dde"
+result = "ok"
+detail = "289 n46_53.jm2 line 1: '0 8 59: doric', so level 0, x 8, z 59 (the only doric line; line 2 is man2). Count 289 = 1 matches. Void falador.npc-spawns.toml line 67: doric x=2952 y=3451, no level field. Local: 2952-2944=8, 3451-3392=59, so 8,59. Only doric row in Void data, count 1 matches. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "17aa1fd378"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 49: dwarf x=3000 y=3445, no level field. Local: 3000-2944=56, 3445-3392=53, so 56,53. Other dwarf rows in the square: none (lines 50 x=3008, 51 x=3015, 55 x=3021, 57 x=3029 are outside x 2944-3007), so count 1 matches. 289 n46_53.jm2 has no spawn named dwarf; dwarf_normal (lines 7-8) is a different name. Working tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-7"
+claim_hash = "ca8091e178"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named guard_falador_7. Void falador.npc-spawns.toml (e235f58) has exactly one guard_falador_7 row, line 156 at x=2967 y=3452, which is inside the square (2944-3007, 3392-3455) and is local 23,60. The count is Void 1 and the tile matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman-sinclair-mansion"
+claim_hash = "89d524eb6e"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named highwayman_sinclair_mansion (8 lines, names doric, man2, guard1, dwarf_normal). Void falador.npc-spawns.toml line 104 is the only row with that id: x=2988, y=3419 -> local 44,27. Count 1 correct. Square bounds 2944-3007 / 3392-3455 are from mapsquare (46,53), not stated in cited sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeff"
+claim_hash = "e4b86b4415"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named jeff (line 6 shown is man2 at 43,34, matching the claim). Void falador.npc-spawns.toml: jeff is the only row with that id, line 155: x=2978, y=3443 -> local 34,51 (2978-2944=34, 3443-3392=51). Count 1 correct; no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-falador"
+claim_hash = "62b19e80c9"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named musician_falador; lines 3-8 shown match the file (guard1 20,4 / 22,6 / 24,4; man2 43,34; dwarf_normal 54,53 / 55,61). Void falador.npc-spawns.toml: musician_falador is the only row with that id, line 68: x=2967, y=3412 -> local 23,20. Count 1 correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-narf"
+claim_hash = "7f27c2e8ec"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named narf. Void falador.npc-spawns.toml: narf is the only row with that id, line 153: x=2986, y=3438 -> local 42,46 (2986-2944=42, 3438-3392=46). Count 1 correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador"
+claim_hash = "8283b019ca"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named raccoon_falador (line 8 shown is dwarf_normal at 55,61, matching the claim). Void falador.npc-spawns.toml: raccoon_falador is the only row with that id (raccoon_falador_2 and _3 are different ids), line 175: x=2973, y=3453 -> local 29,61 (2973-2944=29, 3453-3392=61). Count 1 correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador-2"
+claim_hash = "d622f337f7"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 176: { id = 'raccoon_falador_2', x = 2977, y = 3450, members = true }. Local 33,58 = 2977-2944, 3450-3392, inside the square. No level field, so no prefix. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named raccoon_falador_2 (grep for raccoon_falador|rusty|squirrel|wilfred_falador gave no matches; control grep man2|dwarf_normal matched 4 lines). Numbers checked: 33, 58, 176, 1, 2944, 3392 (all found or derived from the coordinates). Void is later code, judged on content only; no wiki revid or video date involved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador-3"
+claim_hash = "f44e6bb3b3"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 177: { id = 'raccoon_falador_3', x = 2982, y = 3444 }. Local 38,52 = 2982-2944, 3444-3392, inside the square. No level field. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named raccoon_falador_3 (same grep, no matches; control matched). Numbers checked: 38, 52, 177, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rusty"
+claim_hash = "1b8e253525"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 154: { id = 'rusty', x = 2979, y = 3436 }. Local 35,44 = 2979-2944, 3436-3392, inside the square. No level field. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named rusty (no match; control matched). Numbers checked: 35, 44, 154, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel"
+claim_hash = "44732236fb"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 172: { id = 'squirrel', x = 2967, y = 3450 }. Local 23,58 = 2967-2944, 3450-3392, inside the square. No level field. Only row with this exact id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named squirrel (no match; control matched). Numbers checked: 23, 58, 172, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel-2"
+claim_hash = "168ce2a6ad"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 173: { id = 'squirrel_2', x = 2970, y = 3441, members = true }. Local 26,49 = 2970-2944, 3441-3392, inside the square. No level field. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named squirrel_2 (no match; control matched). Numbers checked: 26, 49, 173, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel-3"
+claim_hash = "8c6ac9da91"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 174: { id = 'squirrel_3', x = 2980, y = 3438, members = true }. Local 36,46 = 2980-2944, 3438-3392, inside the square. No level field. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named squirrel_3 (no match; control matched). Numbers checked: 36, 46, 174, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilfred-falador"
+claim_hash = "a458f1a67a"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 196: { id = 'wilfred_falador', x = 2959, y = 3415, members = true }. Local 15,23 = 2959-2944, 3415-3392, inside the square. No level field. Only row with this id in the square (count 1). 289 content/289/maps/n46_53.jm2: no line named wilfred_falador (no match; control matched). Numbers checked: 15, 23, 196, 1, 2944, 3392 (all found or derived). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aide-tutor-woodsman"
+claim_hash = "f0d9edc1cc"
+result = "ok"
+detail = "289 content/289/maps/n46_53.jm2 has 8 spawn lines (no spawn names, only 'level x z: type') and no spawn at local 15,23. Void falador.npc-spawns.toml line 196: wilfred_falador at x=2959 y=3415, local 15,23, no level field. No row named aide_tutor_woodsman in the file. Numbers 15, 23, 196 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-01"
+claim_hash = "5ab89369e4"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_racoon_01 and no spawn at local 29,61 (lines are 'level x z: type'). Void falador.npc-spawns.toml line 175: raccoon_falador at x=2973 y=3453, local 29,61, no level field. No fai_* row in the file. Numbers 29, 61, 175 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-02"
+claim_hash = "bb75d619ce"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_racoon_02 and no spawn at local 33,58. Void falador.npc-spawns.toml line 176: raccoon_falador_2 at x=2977 y=3450, local 33,58, no level field. No fai_* row in the file. Numbers 33, 58, 176 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-03"
+claim_hash = "16d1f662c4"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_racoon_03 and no spawn at local 38,52. Void falador.npc-spawns.toml line 177: raccoon_falador_3 at x=2982 y=3444, local 38,52, no level field. No fai_* row in the file. Numbers 38, 52, 177 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-01"
+claim_hash = "3fe659cf93"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_squirrel_01 and no spawn at local 23,58. Void falador.npc-spawns.toml line 172: squirrel at x=2967 y=3450, local 23,58, no level field. No fai_* row in the file. Numbers 23, 58, 172 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-02"
+claim_hash = "303ab8e9e4"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_squirrel_02 and no spawn at local 26,49. Void falador.npc-spawns.toml line 173: squirrel_2 at x=2970 y=3441, local 26,49, no level field. No fai_* row in the file. Numbers 26, 49, 173 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-03"
+claim_hash = "8c0a58c9e2"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named fai_squirrel_03 and no spawn at local 36,46. Void falador.npc-spawns.toml line 174: squirrel_3 at x=2980 y=3438, local 36,46, no level field. No fai_* row in the file. Numbers 36, 46, 174 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-doric-area-man1"
+claim_hash = "8c815aff88"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named falador_doric_area_man1 and no spawn at local 42,42 (its lines are 0 8 59, 0 11 59, 0 20 4, 0 22 6, 0 24 4, 0 43 34, 0 54 53, 0 55 61). Void falador.npc-spawns.toml line 152: cuffs at x=2986 y=3434, local 42,42, no level field. No falador_doric_area_man1 row in the file. Numbers 42, 42, 152 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-doric-area-man2"
+claim_hash = "d29b6e52b5"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named falador_doric_area_man2 and no spawn at local 42,46. Void falador.npc-spawns.toml line 153: narf at x=2986 y=3438, local 42,46, no level field. No falador_doric_area_man2 row in the file. Numbers 42, 46, 153 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-doric-area-man3"
+claim_hash = "b8d6ae26a1"
+result = "ok"
+detail = "289 n46_53.jm2 has no spawn named falador_doric_area_man3 and no spawn at local 35,44. Void falador.npc-spawns.toml line 154: rusty at x=2979 y=3436, local 35,44, no level field. No falador_doric_area_man3 row in the file. Numbers 35, 44, 154 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-doric-area-man4"
+claim_hash = "395c0ed5d7"
+result = "ok"
+detail = "289 content/289/maps/n46_53.jm2 lines 1-8 are doric, man2, guard1, guard1, guard1, man2, dwarf_normal, dwarf_normal; no falador_doric_area_man4. Void falador.npc-spawns.toml line 155: { id = 'jeff', x = 2978, y = 3443 } -> local 34,51 (2978-2944, 3443-3392); no row named falador_doric_area_man4. Numbers 34, 51, 155, level prefix 0 (row has no level field) all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-3241"
+claim_hash = "52304dd745"
+result = "ok"
+detail = "289 n46_53.jm2 has no guard_3241 (lines 1-8 as above). Void falador.npc-spawns.toml line 156: { id = 'guard_falador_7', x = 2967, y = 3452, members = true } -> local 23,60 (2967-2944, 3452-3392); no row named guard_3241. Numbers 23, 60, 156 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-8"
+claim_hash = "a407da882d"
+result = "ok"
+detail = "Void falador.npc-spawns.toml guard_falador_8 rows inside x 2944-3007, z 3392-3455: line 264 (2964,3396) -> 20,4; line 265 (2965,3398) -> 21,6; line 266 (2967,3396) -> 23,4. Rows at lines 259-263 are outside (z 3321-3323 or z 3391). Count 3 and tiles match. 289 n46_53.jm2 lines 3,4,5: 0 20 4 / 0 22 6 / 0 24 4 named guard1 (3 rows); no guard_falador_8. Numbers 3, 20, 4, 21, 6, 23, 4, 264, 265, 266 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman"
+claim_hash = "184e121292"
+result = "ok"
+detail = "289 n46_53.jm2 has no highwayman. Void falador.npc-spawns.toml line 104: { id = 'highwayman_sinclair_mansion', x = 2988, y = 3419 } -> local 44,27 (2988-2944, 3419-3392). Other highwayman_falador rows (lines 229-231) are at z 3273-3280, outside the square. No row named highwayman. Numbers 44, 27, 104 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-1"
+claim_hash = "e8f646bf14"
+result = "ok"
+detail = "289 n46_53.jm2 has no hunting_baby_squirrel_1. Void falador.npc-spawns.toml baby_squirrel_cream rows: line 210 (2963,3450) -> 19,58; line 211 (2969,3452) -> 25,60; line 212 (2972,3445) -> 28,53; line 213 (2973,3444) -> 29,52; line 214 (2976,3452) -> 32,60. Line 209 (z 3268) is outside the square. No row named hunting_baby_squirrel_1. Numbers 19,58 25,60 28,53 29,52 32,60 and lines 210-214 match; no level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-bordiss-drorkar-multi"
+claim_hash = "4865fa0289"
+result = "ok"
+detail = "289 n46_53.jm2 has no icemt_bordiss_drorkar_multi. Void falador.npc-spawns.toml line 235: { id = 'brother_bordiss_falador', x = 2996, y = 3450, members = true } -> local 52,58 (2996-2944, 3450-3392). No row named icemt_bordiss_drorkar_multi. Numbers 52, 58, 235 match; no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-dwarf-worker"
+claim_hash = "de18de1431"
+result = "ok"
+detail = "289 n46_53.jm2 has no icemt_dwarf_worker. Void falador.npc-spawns.toml line 234: { id = 'assistant_falador', x = 2996, y = 3451 } -> local 52,59 (2996-2944, 3451-3392). No row named icemt_dwarf_worker. Numbers 52, 59, 234 match; no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-5442"
+claim_hash = "9347c70763"
+result = "ok"
+detail = "289 n46_53.jm2 has no musician_5442. Void falador.npc-spawns.toml line 68: { id = 'musician_falador', x = 2967, y = 3412, direction = 'SOUTH' } -> local 23,20 (2967-2944, 3412-3392). No row named musician_5442. Numbers 23, 20, 68 match; no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

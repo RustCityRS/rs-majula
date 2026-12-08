@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-albino-bat"
+claim_hash = "c95e4e1ee9"
+result = "ok"
+detail = "Void e235f58 data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml lines 2-8 are albino_bat rows inside the square: world (3718,9357) (3725,9370) (3734,9398) (3739,9385) (3747,9398) (3756,9391) (3761,9405). Lines 9-19 are albino_bat rows with z above 9407 (outside). Local = world minus (3712,9344) gives 6,13 13,26 22,54 27,41 35,54 44,47 49,61, all matching the claim. Count 7 matches. Bounds 3712-3775 and 9344-9407 equal 58*64 and 146*64 plus 63. The file has no level field, so no prefix. Void is later code; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-horror"
+claim_hash = "1fc868d28b"
+result = "ok"
+detail = "Void e235f58 data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml lines 20-28 are cave_horror rows inside the square: world (3720,9349) (3724,9391) (3726,9399) (3729,9349) (3733,9353) (3733,9367) (3741,9373) (3754,9385) (3759,9395). Lines 29-46 are cave_horror rows with z above 9407 (outside). Local values 8,5 12,47 14,55 17,5 21,9 21,23 29,29 42,41 47,51 all match the claim. Count 9 matches. Bounds match as above. No level field, so no prefix. Void is later code; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-harmless-island-albino-bat"
+claim_hash = "af9339169e"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml (working-tree copy; the e235f58 pin was not checked because git was unavailable). No row named harmless_island_albino_bat: a grep of all of void data/ finds no 'harmless_island' string. Rows named albino_bat with x 3712-3775 and y 9344-9407 (Void file lines 2-8): 3718,9357 (local 6,13); 3725,9370 (13,26); 3734,9398 (22,54); 3739,9385 (27,41); 3747,9398 (35,54); 3756,9391 (44,47); 3761,9405 (49,61). Numbers: 7 rows in bounds (claim 7); local coords match; the other 11 albino_bat rows are outside the z or x bounds. Line numbers 2-8 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-cave-horror-guard"
+claim_hash = "900e3e75bd"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml (working-tree copy; the e235f58 pin was not checked because git was unavailable). No row named harmless_island_cave_horror_guard: a grep of all of void data/ finds no 'harmless_island' string. Rows named cave_horror with x 3712-3775 and y 9344-9407 (Void file lines 20-28): 3720,9349 (local 8,5); 3724,9391 (12,47); 3726,9399 (14,55); 3729,9349 (17,5); 3733,9353 (21,9); 3733,9367 (21,23); 3741,9373 (29,29); 3754,9385 (42,41); 3759,9395 (47,51). Numbers: 9 rows in bounds (claim 9); local coords match; the other 19 cave_horror rows are outside the z or x bounds. Line numbers 20-28 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

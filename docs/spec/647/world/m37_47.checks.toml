@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-gargh-castle-wars"
+claim_hash = "d463ad39f6"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml line 33: { id = gargh_castle_wars, x = 2413, y = 3053 }. Local x = 2413-2368 = 45, local z = 3053-3008 = 45. Only gargh entry in the file (count 1). Numbers checked: 1, 45, 45, 33 all match. Read from the working-tree copy of the file; Bash was unavailable so I could not check out e235f58 to confirm that commit matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scarg-castle-wars"
+claim_hash = "520c93c53c"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml line 34: { id = scarg_castle_wars, x = 2380, y = 3043 }. Local x = 2380-2368 = 12, local z = 3043-3008 = 35. Only scarg entry in the file (count 1). Numbers checked: 1, 12, 35, 34 all match. Read from the working-tree copy of the file; Bash was unavailable so I could not check out e235f58 to confirm that commit matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-toad-feldip-hills"
+claim_hash = "f67ddb6051"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml lines 20-31 are the 12 in-square swamp_toad_feldip_hills entries. Local coordinates (x-2368, z-3008): L20 23,45; L21 24,43; L22 26,35; L23 26,37; L24 26,48; L25 27,44; L26 29,32; L27 29,45; L28 30,39; L29 31,38; L30 32,32; L31 34,34. All 12 match the claim, and the count of 12 matches. Lines 2-19 are at x 2332-2342, outside the square. Numbers checked: 12 and all 24 coordinates match. Read from the working-tree copy of the file; Bash was unavailable so I could not check out e235f58 to confirm that commit matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ogre-hunter1"
+claim_hash = "c7f860d779"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; e235f58 not confirmed): no row has id ogre_hunter1. Line 33 is { id = \"gargh_castle_wars\", x = 2413, y = 3053 }, which is local 45,45 from the square origin 2368,3008. Square bounds are the mapsquare definition (37*64, 47*64), not stated in the Void file. Claim numbers 45, 45 and line 33 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-hunter2"
+claim_hash = "1e23a099dc"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; e235f58 not confirmed): no row has id ogre_hunter2. Line 34 is { id = \"scarg_castle_wars\", x = 2380, y = 3043 }, which is local 12,35 from the square origin 2368,3008. Square bounds are the mapsquare definition (37*64, 47*64), not stated in the Void file. Claim numbers 12, 35 and line 34 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-toad"
+claim_hash = "5ce3159066"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; e235f58 not confirmed): no row has id toad. Rows swamp_toad_feldip_hills inside the square are lines 20-31 (12 rows), each converting to the local coords claimed: line 20 23,45; 21 24,43; 22 26,35; 23 26,37; 24 26,48; 25 27,44; 26 29,32; 27 29,45; 28 30,39; 29 31,38; 30 32,32; 31 34,34. Lines 5-19 (x 2332-2342) and 35 (gruh, x 2349) are outside the square. Square bounds are the mapsquare definition (37*64, 47*64), not stated in the Void file. Claim numbers 12 and all coordinates and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"

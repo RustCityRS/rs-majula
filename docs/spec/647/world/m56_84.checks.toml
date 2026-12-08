@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-soul-wars-jelly"
+claim_hash = "a8c19e37b6"
+result = "ok"
+detail = "The cited file (working-tree copy, not checked against commit e235f58; git unavailable) has 12 soul_wars_jelly rows on lines 2-13, all within x 3584-3647 and z 5376-5439. Local x,z = world x-3584, z-5376: (3603,5383)=19,7; (3606,5386)=22,10; (3608,5382)=24,6; (3610,5384)=26,8; (3614,5383)=30,7; (3619,5384)=35,8; (3619,5427)=35,51; (3620,5430)=36,54; (3624,5426)=40,50; (3625,5429)=41,53; (3631,5426)=47,50; (3631,5430)=47,54. All match the claim's list in order. Count 12 matches. The file has no level field, consistent with the claim. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-jelly-8599"
+claim_hash = "6a01bd5696"
+result = "ok"
+detail = "Void data/minigame/soul_wars/tutorial/soul_wars_tutorial.npc-spawns.toml (read from the working tree at ~/src/void; git show e235f58 could not be run here, so the commit match is unconfirmed). The file has 12 rows, lines 2-13, all id = soul_wars_jelly, with members = true and no level field, so no level prefix applies. Converted to local coords (x-3584, y-5376): line 2 19,7; line 3 22,10; line 4 24,6; line 5 26,8; line 6 30,7; line 7 35,8; line 8 35,51; line 9 36,54; line 10 40,50; line 11 41,53; line 12 47,50; line 13 47,54. All match the claim, and all 12 fall inside the bounds x 3584-3647, z 5376-5439 (mapsquare 56,84 = 56*64, 84*64). Grep of the file finds no jelly_8599 row; the only jelly ids in the soul_wars data are soul_wars_jelly. The 'Void rows outside these bounds belong to other squares' scoping clause is not checked against the rest of the Void file. Void source, so not marked source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

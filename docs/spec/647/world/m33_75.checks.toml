@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-shooting-star-2"
+claim_hash = "59823a6943"
+result = "ok"
+detail = "Void data/skill/runecrafting/runecrafting.npc-spawns.toml line 21 (working tree; not checked at @e235f58, Bash disabled): { id = \"shooting_star_2\", x = 2135, y = 4842, level = 3 }. This is the only shooting_star_2 row in the file, so 'Void 1' matches. Local x = 2135 - 2112 = 23, local z = 4842 - 4800 = 42, level 3, so '[3:23,42 (line 21)]' matches. Numbers checked: 1 (count, matches), 3 (level, matches), 23 and 42 (local tile, matches), 21 (line, matches). The square bounds 2112, 2175, 4800 and 4863 are not written in the Void file; they follow from mapsquare (33,75) as 33*64 and 75*64 with +63, and the row (2135, 4842) lies inside them. Void rows outside the bounds: none exist for this NPC."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-runecraft-cosmic-npc"
+claim_hash = "b90619181d"
+result = "ok"
+detail = "Read the Void working-tree file data/skill/runecrafting/runecrafting.npc-spawns.toml (not verified at commit e235f58; Bash is unavailable here). Line 21: { id = \"shooting_star_2\", x = 2135, y = 4842, level = 3 }. Square bounds 2112-2175 / 4800-4863 contain 2135,4842, giving local x = 2135-2112 = 23 and z = 4842-4800 = 42, level 3, so 3:23,42 matches. It is the only row in the file inside these bounds; the other rows are at x 2380-2421 or 3484-3507. Grep for runecraft_cosmic_npc returns no matches in the file or anywhere under ~/src/void, so the gap claim holds. Numbers checked: 2112, 2175, 4800, 4863 (bounds), 23, 42 (local), 3 (level), 2135, 4842 (source coords), line 21. All match. Void code is later than the build date, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"

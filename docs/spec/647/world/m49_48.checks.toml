@@ -1,0 +1,34 @@
+[[checks]]
+fact = "npc-newbie-magic-instructor"
+claim_hash = "400bad8bcb"
+result = "ok"
+detail = "289 content/289/maps/n49_48.jm2 line 6: '0 5 16: newbie_magic_instructor' = level 0, local (5,16). Count 1, matching the claim. (289 source, later code: judged on content only.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-newbiechicken"
+claim_hash = "160277fcf2"
+result = "ok"
+detail = "289 content/289/maps/n49_48.jm2 lines 1-5: newbiechicken at 0 2 21, 0 2 23, 0 4 21, 0 4 22, 0 4 24 = level 0, local (2,21), (2,23), (4,21), (4,22), (4,24). Count 5, matching the claim. (289 source, later code: judged on content only.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-chicken-tutorial-island"
+claim_hash = "3c53d01c1e"
+result = "ok"
+detail = "Void data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58 lines 41-45 (block commented 12592) list chicken_tutorial_island at world (3138,3093), (3138,3095), (3140,3093), (3140,3094), (3140,3096), which are local (2,21), (2,23), (4,21), (4,22), (4,24) for base (3136,3072). Count 5. Void rows have no level field, so no prefix. 289 content/289/maps/n49_48.jm2 lines 1-5 have newbiechicken at 0 2 21, 0 2 23, 0 4 21, 0 4 22, 0 4 24, matching the claimed tiles. The file has no chicken_tutorial_island row. Numbers checked: 5 (count), 2,21 / 2,23 / 4,21 / 4,22 / 4,24 (tiles), 3136 / 3072 (square base), 41-45 (lines). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-instructor"
+claim_hash = "df9444ccaf"
+result = "ok"
+detail = "Void data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58 line 40 lists magic_instructor at world (3141,3088), which is local (5,16) for base (3136,3072). Count 1. Void row has no level field, so no prefix. 289 content/289/maps/n49_48.jm2 line 6 has newbie_magic_instructor at 0 5 16, matching the claimed tile. The file has no magic_instructor row. Numbers checked: 1 (count), 5,16 (tile), 3141 / 3088 (world coords), 3136 / 3072 (square base), line 40. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,104 @@
+[[checks]]
+fact = "take-firerune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844), Controls - Inventory: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) line 18: 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' (no backpack wording). Respawn time and full-inventory message: not in either source, not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-waterrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844), Controls - Inventory: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) line 18: 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' (no backpack wording). Respawn time and full-inventory message: not in either source, not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-avan"
+claim_hash = "481a893095"
+result = "ok"
+detail = "content/289/maps/n51_51.jm2 line 2: '0 31 21: avan' (one spawn, level 0, local 31,21)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-camel"
+claim_hash = "62f593a175"
+result = "ok"
+detail = "content/289/maps/n51_51.jm2 line 12: '0 46 5: camel' (one spawn, level 0, local 46,5)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-firerune"
+claim_hash = "7c6e195726"
+result = "ok"
+detail = "content/289/maps/o51_51.jm2 line 2: '0 40 47: firerune 3' (one ground spawn at local 40,47)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-waterrune"
+claim_hash = "ca11de6972"
+result = "ok"
+detail = "content/289/maps/o51_51.jm2 line 1: '0 34 52: waterrune 4' (one ground spawn at local 34,52)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ali-the-leaflet-dropper"
+claim_hash = "fe86c91507"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58 line 60: ali_the_leaflet_dropper x=3282 y=3327 -> local 18,63 (only in-square Void spawn; 1 total). 289 content/289/maps/n51_51.jm2 has 12 lines, none named ali_the_leaflet_dropper. Numbers checked: 1, 18, 63, line 60, square 3264-3327."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "b322586654"
+result = "ok"
+detail = "289 n51_51.jm2 line 6: '0 35 9: imp' (1 imp). Void al_kharid.npc-spawns.toml@e235f58 line 41: imp x=3299 y=3273 -> local 35,9 (1 in-square Void imp). Numbers checked: 289 count 1, Void count 1, level 0, 35, 9, line 41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "67635e222e"
+result = "ok"
+detail = "289 n51_51.jm2 lines 1,3,4,5,7,8,9,10,11 are scorpion: 0 28 33; 0 34 35; 0 34 40; 0 34 47; 0 35 24; 0 36 51; 0 37 14; 0 38 42; 0 39 28 (9 total). Void data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58 lines 3-11 (Al Kharid mine) convert to local 28,33 (l3); 34,39 (l4); 34,47 (l5); 35,24 (l6); 36,51 (l7); 37,14 (l8); 38,42 (l9); 37,27 (l10); 33,34 (l11) = 9 in-square. Line 13 (3292,3142) is outside the square. Numbers checked: 9, 9, 0, and each coordinate in the list; the 289 '+3' entries are 37,14 / 38,42 / 39,28."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fire-rune"
+claim_hash = "f26d4d27a3"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/al_kharid.item-spawns.toml@e235f58 line 10: fire_rune amount=3 x=3304 y=3311 delay=100 -> local 40,47 (only in-square fire_rune; 1 total). Numbers checked: 1, 40, 47, delay 100, line 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-water-rune"
+claim_hash = "05c9ddc687"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/al_kharid.item-spawns.toml@e235f58 line 11: water_rune x=3298 y=3315 delay=100 -> local 34,51 (only in-square water_rune; 1 total). Numbers checked: 1, 34, 51, delay 100, line 11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "6adea71937"
+result = "ok"
+detail = "wiki-560895 (Water rune, revid 560895, 2011-04-17, https://wiki.runescape.tylertelis.com/index.php?oldid=560895), full text line 25: 'they can be found at various spawns around the game, such as the spawn in the scorpion pit north of [[Al Kharid]]'. The quoted phrase 'the scorpion pit north of Al Kharid' appears verbatim. Revid date 2011-04-17 is before the 2011-05-23 build date. Claim numbers: 560895 matches the revid in the source header."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-camel-ardougne"
+claim_hash = "e8b6e12cee"
+result = "ok"
+detail = "void-npc-camel-ardougne, data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml line 39: { id = 'camel_ardougne', x = 3310, y = 3269 } (no level field, so no prefix). Local x,z in square 51_51 (x 3264-3327, z 3264-3327) is 3310-3264=46, 3269-3264=5 -> [46,5]. It is the only camel_ardougne row in the file, so Void 1. s289-n, content/289/maps/n51_51.jm2 line 12: '0 46 5: camel' -> level 0, [0:46,5], name 'camel' (not camel_ardougne); the only camel match in the file, so 1 row and no camel_ardougne spawn. Numbers checked: 1 (count), 46, 5, 39 (line), 0 (level), 3264, 3327 (bounds), 3310, 3269 (absolute coords), 1 (289 rows): all found. Caveat: Bash is disabled in this session, so I could not run git show for commit e235f58; I read the working-tree copy of the Void file instead. Its line 39 matches the cited line, but the blob at e235f58 was not checked directly."
+checked = "2026-12-08"
+by = "haiku-5.5"

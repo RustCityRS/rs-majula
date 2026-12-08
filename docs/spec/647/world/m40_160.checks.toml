@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-armod"
+claim_hash = "fcc7f64253"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml line 95: { id = 'armod', x = 2572, y = 10277 }. Local = world minus (2560, 10240) gives 12,37. One armod row in the Void repo (grep). No level field on the row. Void code, not source-late. Checked working-tree copy, not e235f58 directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-beigarth"
+claim_hash = "15b68f85c2"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml line 96: { id = 'beigarth', x = 2573, y = 10277 }. Local = 13,37. One beigarth row in the Void repo (grep). Void code, not source-late. Checked working-tree copy, not e235f58 directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hild-miscellania"
+claim_hash = "84a50cdcb2"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml line 94: { id = 'hild_miscellania', x = 2573, y = 10278 }. Local = 13,38. One hild_miscellania spawn row in the Void repo (grep). Void code, not source-late. Checked working-tree copy, not e235f58 directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-reinn"
+claim_hash = "771894b96c"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml line 97: { id = 'reinn', x = 2572, y = 10278 }. Local = 12,38. One reinn row in the Void repo (grep). Void code, not source-late. Checked working-tree copy, not e235f58 directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sea-snake-hatchling"
+claim_hash = "b32d5054cf"
+result = "ok"
+detail = "Cited Void file lines 114-120: 7 sea_snake_hatchling rows (count 7 = claim 7), all within x 2560-2623 and z 10240-10303. Local x,z (x-2560, z-10240): 17,55 (line 114), 21,57 (115), 23,54 (116), 27,54 (117), 29,47 (118), 29,51 (119), 32,48 (120). All match the claim. Rows have no level field, so no prefix. Void code is not date-judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sea-snake-young"
+claim_hash = "4c764f9d83"
+result = "ok"
+detail = "Cited Void file lines 104-113: 10 sea_snake_young rows (count 10 = claim 10), all within bounds. Local x,z: 35,31 (line 104), 35,40 (105), 37,23 (106), 37,35 (107), 38,13 (108), 39,17 (109), 39,27 (110), 44,7 (111), 45,11 (112), 51,11 (113). All match the claim. No level field. Void code is not date-judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-signy"
+claim_hash = "a0ecb9610c"
+result = "ok"
+detail = "Cited Void file line 93: signy x 2571, y 10278, the only signy row in the file (count 1 = claim 1). Local x,z: 11,38, matching the claim. No level field. Void code is not date-judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-royal-fremennik-teen1"
+claim_hash = "610b4b96e5"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_fremennik_teen1 in the file or anywhere in void (grep: 0 matches). Line 93: { id = 'signy', x = 2571, y = 10278 } -> local 11,38 (x-2560, y-10240). No level field on the row, so no level prefix. Numbers checked: 2560/2623/10240/10303 are the square frame (row coords 2571,10278 lie inside it); 11, 38, line 93 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-fremennik-teen2"
+claim_hash = "54f0c82b1c"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_fremennik_teen2 in the file or anywhere in void (grep: 0 matches). Line 94: { id = 'hild_miscellania', x = 2573, y = 10278 } -> local 13,38. No level field. Numbers checked: frame 2560/2623/10240/10303 (row inside); 13, 38, line 94 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-fremennik-teen3"
+claim_hash = "5e41140093"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_fremennik_teen3 in the file or anywhere in void (grep: 0 matches). Line 95: { id = 'armod', x = 2572, y = 10277 } -> local 12,37. No level field. Numbers checked: frame 2560/2623/10240/10303 (row inside); 12, 37, line 95 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-fremennik-teen4"
+claim_hash = "da657c1f03"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_fremennik_teen4 in the file or anywhere in void (grep: 0 matches). Line 96: { id = 'beigarth', x = 2573, y = 10277 } -> local 13,37. No level field. Numbers checked: frame 2560/2623/10240/10303 (row inside); 13, 37, line 96 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-fremennik-teen5"
+claim_hash = "5155f3c0dc"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_fremennik_teen5 in the file or anywhere in void (grep: 0 matches). Line 97: { id = 'reinn', x = 2572, y = 10278 } -> local 12,38. No level field. Numbers checked: frame 2560/2623/10240/10303 (row inside); 12, 38, line 97 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-sea-snake-baby"
+claim_hash = "67e77a25a1"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_sea_snake_baby in the file or anywhere in void (grep: 0 matches). Lines 114-120 are sea_snake_hatchling rows: 114 (2577,10295)->17,55; 115 (2581,10297)->21,57; 116 (2583,10294)->23,54; 117 (2587,10294)->27,54; 118 (2589,10287)->29,47; 119 (2589,10291)->29,51; 120 (2592,10288)->32,48. No level fields. Numbers checked: frame 2560/2623/10240/10303; 7 rows (count 7); all 14 local coords and lines 114-120 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-sea-snake-medium"
+claim_hash = "4f05cfcb3d"
+result = "ok"
+detail = "Void miscellania.npc-spawns.toml@e235f58 (working tree). No row named royal_sea_snake_medium in the file or anywhere in void (grep: 0 matches). Lines 104-113 are sea_snake_young rows: 104 (2595,10271)->35,31; 105 (2595,10280)->35,40; 106 (2597,10263)->37,23; 107 (2597,10275)->37,35; 108 (2598,10253)->38,13; 109 (2599,10257)->39,17; 110 (2599,10267)->39,27; 111 (2604,10247)->44,7; 112 (2605,10251)->45,11; 113 (2611,10251)->51,11. No level fields. Numbers checked: frame 2560/2623/10240/10303; 10 rows (count 10); all 20 local coords and lines 104-113 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

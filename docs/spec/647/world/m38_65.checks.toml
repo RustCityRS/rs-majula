@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-general-shredflesh"
+claim_hash = "bab85e0a08"
+result = "ok"
+detail = "Void source data/area/kandarin/feldip_hills/shredfleshs_cave/shredfleshs_cave.npc-spawns.toml@e235f58 (read from the working tree, since git was unavailable), line 2: { id = \"general_shredflesh\", x = 2467, y = 4204 }. It is the only row, so the count is 1. Local tile = (2467-2432, 4204-4160) = (35, 44), which lies inside the square bounds. The row has no level field, so no level prefix is shown. The square bounds 2432-2495 and 4160-4223 are not written in the source file; they come from the mapsquare definition. No wiki or 289 source is involved, and no source date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ft3-shredflesh-ogre-cavern-multi"
+claim_hash = "c49d73cb44"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/shredfleshs_cave/shredfleshs_cave.npc-spawns.toml line 2: { id = \"general_shredflesh\", x = 2467, y = 4204, members = true }. Local coords: 2467-2432 = 35, 4204-4160 = 44, matching [35,44] on line 2. The row has no level field, so no level prefix is needed. Grep over ~/src/void finds no 'ft3_shredflesh' or 'shredflesh_ogre' string, so no row with the claimed name exists. Caveat: read from the working tree, not pinned at e235f58 (Bash unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"

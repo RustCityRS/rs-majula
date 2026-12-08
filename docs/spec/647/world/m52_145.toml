@@ -40,7 +40,22 @@ kind = "cache"
 ref = "loc:climbing_rope_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/nardah/genies_cave/genies_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elid-genie"
+kind = "void"
+ref = "data/area/kharidian_desert/nardah/genies_cave/genies_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-feud-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/nardah/genies_cave/genies_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-genie-genies-cave"
 kind = "void"
 ref = "data/area/kharidian_desert/nardah/genies_cave/genies_cave.npc-spawns.toml@e235f58"
 
@@ -91,37 +106,41 @@ impl = "content/647/maps/l52_145.jm2:1"
 [[facts]]
 id = "npc-desert-snake"
 section = "spawns"
-claim = "Spawns of desert_snake: 647 file 0, Void 14. Tiles (level:x,z): 647 none; Void [0:43,21 0:43,23 0:43,25 0:43,27 0:43,29 0:45,21 +8]"
-sources = ["void-npc"]
+claim = "Spawns of desert_snake inside this mapsquare (world x 3328-3391, z 9280-9343; Void rows outside these bounds belong to other squares): Void 14. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,21 (line 2) 43,23 (line 3) 43,25 (line 4) 43,27 (line 5) 43,29 (line 6) 45,21 (line 7) 45,23 (line 8) 45,26 (line 9) 45,28 (line 10) 47,21 (line 11) 47,23 (line 12) 47,25 (line 13) 47,27 (line 14) 47,29 (line 15)]"
+sources = ["void-npc-desert-snake"]
 status = "gap"
 see = "npcs/desert_snake"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elid-genie"
 section = "spawns"
-claim = "Spawns of elid_genie: 647 file 1. Tiles (level:x,z): 647 [0:43,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named elid_genie; it has rows named genie_genies_cave (not elid_genie) at Void local x,z (level: prefix only where the Void row has a level field) [43,40 (line 16)]"
+sources = ["void-npc-elid-genie"]
+status = "gap"
 see = "npcs/elid_genie"
 impl = "content/647/maps/n52_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-feud-desert-snake"
 section = "spawns"
-claim = "Spawns of feud_desert_snake: 647 file 14. Tiles (level:x,z): 647 [0:43,21 0:43,23 0:43,25 0:43,27 0:43,29 0:45,21 +8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named feud_desert_snake; it has rows named desert_snake (not feud_desert_snake) at Void local x,z (level: prefix only where the Void row has a level field) [43,21 (line 2) 43,23 (line 3) 43,25 (line 4) 43,27 (line 5) 43,29 (line 6) 45,21 (line 7) 45,23 (line 8) 45,26 (line 9) 45,28 (line 10) 47,21 (line 11) 47,23 (line 12) 47,25 (line 13) 47,27 (line 14) 47,29 (line 15)]"
+sources = ["void-npc-feud-desert-snake"]
+status = "gap"
 see = "npcs/feud_desert_snake"
 impl = "content/647/maps/n52_145.jm2:1"
+note = "ours (647 spawn file, impl): 14 at [0:43,21 0:43,23 0:43,25 0:43,27 0:43,29 0:45,21 +8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-genie-genies-cave"
 section = "spawns"
-claim = "Spawns of genie_genies_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,40]"
-sources = ["void-npc"]
+claim = "Spawns of genie_genies_cave inside this mapsquare (world x 3328-3391, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,40 (line 16)]"
+sources = ["void-npc-genie-genies-cave"]
 status = "gap"
 see = "npcs/genie_genies_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

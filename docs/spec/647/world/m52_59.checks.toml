@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-fishing-spot-wilderness"
+claim_hash = "db767a6466"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (working-tree copy; I could not read the e235f58 commit because git via Bash is unavailable) has three fishing_spot_wilderness rows, lines 266-268: (x=3346,y=3830), (x=3349,y=3793), (x=3350,y=3817). All three fall inside world x 3328-3391, z 3776-3839. Local coords (x-3328, y-3776) are (18,54), (21,17), (22,41), matching the claim. The rows have no level field, so no level prefix, as claimed. Numbers checked: 3 (row count), 3328/3391/3776/3839 (mapsquare bounds, from the claim), 18/54, 21/17, 22/41 (derived and matching), 266/267/268 (line numbers, confirmed by grep). Void is later code cited to fill a gap; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

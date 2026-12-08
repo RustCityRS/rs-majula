@@ -60,7 +60,82 @@ kind = "cache"
 ref = "loc:randomsound_coastal_ambience"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rcguild-wizard-acantha"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-elriss"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-female1"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-female2"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-korvac"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-male1"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-male4"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcguild-wizard-vief"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-acantha"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-elriss"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-korvak"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-runecrafting-guild"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-runecrafting-guild-2"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-runecrafting-guild-3"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-runecrafting-guild-4"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-vief"
 kind = "void"
 ref = "data/area/misthalin/wizards_tower/runecrafting_guild/runecrafting_guild.npc-spawns.toml@e235f58"
 
@@ -138,151 +213,167 @@ impl = "content/647/maps/l26_85.jm2:1"
 [[facts]]
 id = "npc-rcguild-wizard-acantha"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_acantha: 647 file 1. Tiles (level:x,z): 647 [2:28,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_acantha; it has rows named wizard_acantha (not rcguild_wizard_acantha) at Void local x,z (level: prefix only where the Void row has a level field) [2:28,31 (line 4)]"
+sources = ["void-npc-rcguild-wizard-acantha"]
+status = "gap"
 see = "npcs/rcguild_wizard_acantha"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:28,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-elriss"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_elriss: 647 file 1. Tiles (level:x,z): 647 [2:28,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_elriss; it has rows named wizard_elriss (not rcguild_wizard_elriss) at Void local x,z (level: prefix only where the Void row has a level field) [2:28,25 (line 5)]"
+sources = ["void-npc-rcguild-wizard-elriss"]
+status = "gap"
 see = "npcs/rcguild_wizard_elriss"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:28,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-female1"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_female1: 647 file 1. Tiles (level:x,z): 647 [2:28,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_female1; it has rows named wizard_runecrafting_guild_3 (not rcguild_wizard_female1) at Void local x,z (level: prefix only where the Void row has a level field) [2:28,35 (line 8)]"
+sources = ["void-npc-rcguild-wizard-female1"]
+status = "gap"
 see = "npcs/rcguild_wizard_female1"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:28,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-female2"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_female2: 647 file 1. Tiles (level:x,z): 647 [2:26,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_female2; it has rows named wizard_runecrafting_guild_4 (not rcguild_wizard_female2) at Void local x,z (level: prefix only where the Void row has a level field) [2:26,27 (line 9)]"
+sources = ["void-npc-rcguild-wizard-female2"]
+status = "gap"
 see = "npcs/rcguild_wizard_female2"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:26,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-korvac"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_korvac: 647 file 1. Tiles (level:x,z): 647 [2:37,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_korvac; it has rows named wizard_korvak (not rcguild_wizard_korvac) at Void local x,z (level: prefix only where the Void row has a level field) [2:37,34 (line 2)]"
+sources = ["void-npc-rcguild-wizard-korvac"]
+status = "gap"
 see = "npcs/rcguild_wizard_korvac"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:37,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-male1"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_male1: 647 file 1. Tiles (level:x,z): 647 [2:36,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_male1; it has rows named wizard_runecrafting_guild (not rcguild_wizard_male1) at Void local x,z (level: prefix only where the Void row has a level field) [2:36,23 (line 6)]"
+sources = ["void-npc-rcguild-wizard-male1"]
+status = "gap"
 see = "npcs/rcguild_wizard_male1"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:36,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-male4"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_male4: 647 file 1. Tiles (level:x,z): 647 [2:39,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_male4; it has rows named wizard_runecrafting_guild_2 (not rcguild_wizard_male4) at Void local x,z (level: prefix only where the Void row has a level field) [2:39,27 (line 7)]"
+sources = ["void-npc-rcguild-wizard-male4"]
+status = "gap"
 see = "npcs/rcguild_wizard_male4"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:39,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rcguild-wizard-vief"
 section = "spawns"
-claim = "Spawns of rcguild_wizard_vief: 647 file 1. Tiles (level:x,z): 647 [2:37,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named rcguild_wizard_vief; it has rows named wizard_vief (not rcguild_wizard_vief) at Void local x,z (level: prefix only where the Void row has a level field) [2:37,25 (line 3)]"
+sources = ["void-npc-rcguild-wizard-vief"]
+status = "gap"
 see = "npcs/rcguild_wizard_vief"
 impl = "content/647/maps/n26_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:37,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-wizard-acantha"
 section = "spawns"
-claim = "Spawns of wizard_acantha: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:28,31]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_acantha inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:28,31 (line 4)]"
+sources = ["void-npc-wizard-acantha"]
 status = "gap"
 see = "npcs/wizard_acantha"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-elriss"
 section = "spawns"
-claim = "Spawns of wizard_elriss: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:28,25]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_elriss inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:28,25 (line 5)]"
+sources = ["void-npc-wizard-elriss"]
 status = "gap"
 see = "npcs/wizard_elriss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-korvak"
 section = "spawns"
-claim = "Spawns of wizard_korvak: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:37,34]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_korvak inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:37,34 (line 2)]"
+sources = ["void-npc-wizard-korvak"]
 status = "gap"
 see = "npcs/wizard_korvak"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-runecrafting-guild"
 section = "spawns"
-claim = "Spawns of wizard_runecrafting_guild: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:36,23]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_runecrafting_guild inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:36,23 (line 6)]"
+sources = ["void-npc-wizard-runecrafting-guild"]
 status = "gap"
 see = "npcs/wizard_runecrafting_guild"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-runecrafting-guild-2"
 section = "spawns"
-claim = "Spawns of wizard_runecrafting_guild_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:39,27]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_runecrafting_guild_2 inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:39,27 (line 7)]"
+sources = ["void-npc-wizard-runecrafting-guild-2"]
 status = "gap"
 see = "npcs/wizard_runecrafting_guild_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-runecrafting-guild-3"
 section = "spawns"
-claim = "Spawns of wizard_runecrafting_guild_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:28,35]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_runecrafting_guild_3 inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:28,35 (line 8)]"
+sources = ["void-npc-wizard-runecrafting-guild-3"]
 status = "gap"
 see = "npcs/wizard_runecrafting_guild_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-runecrafting-guild-4"
 section = "spawns"
-claim = "Spawns of wizard_runecrafting_guild_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:26,27]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_runecrafting_guild_4 inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:26,27 (line 9)]"
+sources = ["void-npc-wizard-runecrafting-guild-4"]
 status = "gap"
 see = "npcs/wizard_runecrafting_guild_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-vief"
 section = "spawns"
-claim = "Spawns of wizard_vief: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:37,25]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_vief inside this mapsquare (world x 1664-1727, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:37,25 (line 3)]"
+sources = ["void-npc-wizard-vief"]
 status = "gap"
 see = "npcs/wizard_vief"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

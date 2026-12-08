@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-william"
+claim_hash = "256db58b40"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (working tree copy, not checked at pinned e235f58), line 245: { id = 'william', x = 3218, y = 3879 }. This is the only william row in the file, so Void count 1 matches. Local tile: 3218-3200 = 18, 3879-3840 = 39, so [18,39] matches. The row has no level field, so no level prefix. Void is later code cited on purpose, so it is not judged source-late. Numbers checked: 1, 18, 39, 245, 3218, 3879 all match; mapsquare bounds 3200/3263/3840/3903 are arithmetic from the square, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-wilderness-capeseller-1"
+claim_hash = "eccd3d3d9d"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 line 245: { id = \"william\", x = 3218, y = 3879 }, no level field. Local: 3218-3200=18, 3879-3840=39, both inside the square bounds. No row named wilderness_capeseller_1 exists: grep for 'capeseller' across ~/src/void/data returns no files. Numbers checked: 3200, 3263, 3840, 3903 (square bounds, not in the source file; used only to test that the row falls inside), 245 (line, matches), 18, 39 (match). Void is later code, cited for a gap, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-fishing-spot-cavefish-shoal"
+claim_hash = "69a3a5998c"
+result = "ok"
+detail = "void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; I could not run git to confirm the e235f58 blob). Source rows are world coordinates. Rows inside x 3648-3711, z 5120-5183: line 69 (3652,5146) -> local 4,26; line 70 (3657,5144) -> local 9,24; line 71 (3696,5142) -> local 48,22. Other cavefish rows (lines 59-68) fall outside the bounds. Count 3. Local = world minus (3648,5120). No level field on these rows, so no level prefix. Numbers checked: 3, 4, 26, 9, 24, 48, 22, lines 69/70/71, all match. The bounds 3648/3711/5120/5183 come from the claim header, not the source; the source has no mapsquare bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-rocktail-shoal"
+claim_hash = "9b83dcfcf2"
+result = "ok"
+detail = "void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree). In-bounds rows: line 77 (3653,5141) -> local 5,21. Rows 72-76 are outside the bounds (line 76 is 3683,5109, z below 5120). Count 1. No level field. Numbers checked: 1, 5, 21, line 77, all match. Bounds are from the claim header, not the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-protector"
+claim_hash = "6496f15a5c"
+result = "ok"
+detail = "void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree). In-bounds rows are lines 22-28: line 22 (3652,5136) -> 4,16; line 23 (3662,5126) -> 14,6; line 24 (3671,5129) -> 23,9; line 25 (3671,5151) -> 23,31; line 26 (3677,5154) -> 29,34; line 27 (3680,5142) -> 32,22; line 28 (3688,5141) -> 40,21. Lines 2-21 are outside the bounds. Count 7. No level field. Numbers checked: 7, 4/16, 14/6, 23/9, 23/31, 29/34, 32/22, 40/21, lines 22-28, all match. Bounds are from the claim header, not the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-striker"
+claim_hash = "2b56a06c90"
+result = "ok"
+detail = "void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree). In-bounds rows are lines 43-50: line 43 (3654,5127) -> 6,7; line 44 (3667,5146) -> 19,26; line 45 (3668,5122) -> 20,2; line 46 (3673,5138) -> 25,18; line 47 (3678,5124) -> 30,4; line 48 (3678,5133) -> 30,13; line 49 (3678,5148) -> 30,28; line 50 (3684,5130) -> 36,10. Lines 29-42 are outside the bounds. Count 8. No level field. Numbers checked: 8, 6/7, 19/26, 20/2, 25/18, 30/4, 30/13, 30/28, 36/10, lines 43-50, all match. Bounds are from the claim header, not the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-cavefish"
+claim_hash = "c9a626c9d8"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (read from the working tree at ~/src/void; commit e235f58 not compared, Bash unavailable). No row is named lrc_fishing_spot_cavefish, and no lrc_ or level field exists in the file. fishing_spot_cavefish_shoal rows in the square (x 3648-3711, z 5120-5183) are at lines 69 (3652,5146 = local 4,26), 70 (3657,5144 = 9,24) and 71 (3696,5142 = 48,22). Line numbers and local coordinates match the claim. Other cavefish rows fall outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-rocktail"
+claim_hash = "f5ac080d97"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; commit e235f58 not compared). No row is named lrc_fishing_spot_rocktail. fishing_spot_rocktail_shoal in the square is only line 77 (3653,5141 = local 5,21). The other rocktail rows (lines 72-76, 76 at y 5109) fall outside x 3648-3711 / z 5120-5183. Claim numbers 5,21 and line 77 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-melee"
+claim_hash = "7b57f8b46b"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; commit e235f58 not compared). No row is named lrc_rock_creature_melee. living_rock_protector rows in the square: line 22 (3652,5136 = local 4,16), 23 (3662,5126 = 14,6), 24 (3671,5129 = 23,9), 25 (3671,5151 = 23,31), 26 (3677,5154 = 29,34), 27 (3680,5142 = 32,22), 28 (3688,5141 = 40,21). That is 7 rows, and all claim numbers match. Other protector rows (lines 2-21) fall outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-ranged"
+claim_hash = "4719219943"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; commit e235f58 not compared). No row is named lrc_rock_creature_ranged. living_rock_striker rows in the square: line 43 (3654,5127 = local 6,7), 44 (3667,5146 = 19,26), 45 (3668,5122 = 20,2), 46 (3673,5138 = 25,18), 47 (3678,5124 = 30,4), 48 (3678,5133 = 30,13), 49 (3678,5148 = 30,28), 50 (3684,5130 = 36,10). That is 8 rows, and all claim numbers match. Other striker rows (lines 29-42) fall outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"

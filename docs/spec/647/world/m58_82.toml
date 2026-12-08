@@ -25,7 +25,82 @@ kind = "cache"
 ref = "loc:hw09_spider_realm_web_floor_01"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-grand-chamberlain-of-the-web-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-herald"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-01-east"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-01-west"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-02-northeast"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-02-southwest"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-03"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-04-northwest"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-04-southeast"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-keeper-of-the-royal-eggs-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-knight-of-the-eight-fold-seal-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-marshall-of-the-teeming-horde-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-master-web-spinner-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-royal-fly-catcher-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-courtier-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-herald-halloween-2009"
 kind = "void"
 ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
 
@@ -58,151 +133,167 @@ impl = "content/647/maps/l58_82.jm2:1"
 [[facts]]
 id = "npc-grand-chamberlain-of-the-web-halloween-2009"
 section = "spawns"
-claim = "Spawns of grand_chamberlain_of_the_web_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,33]"
-sources = ["void-npc"]
+claim = "Spawns of grand_chamberlain_of_the_web_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,33 (line 3)]"
+sources = ["void-npc-grand-chamberlain-of-the-web-halloween-2009"]
 status = "gap"
 see = "npcs/grand_chamberlain_of_the_web_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hw09-herald"
 section = "spawns"
-claim = "Spawns of hw09_herald: 647 file 1. Tiles (level:x,z): 647 [0:31,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_herald; it has rows named spider_herald_halloween_2009 (not hw09_herald) at Void local x,z (level: prefix only where the Void row has a level field) [31,32 (line 18)]"
+sources = ["void-npc-hw09-herald"]
+status = "gap"
 see = "npcs/hw09_herald"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-01-east"
 section = "spawns"
-claim = "Spawns of hw09_spider_01_east: 647 file 1. Tiles (level:x,z): 647 [0:28,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_01_east; it has rows named knight_of_the_eight_fold_seal_halloween_2009 (not hw09_spider_01_east) at Void local x,z (level: prefix only where the Void row has a level field) [28,32 (line 2)]"
+sources = ["void-npc-hw09-spider-01-east"]
+status = "gap"
 see = "npcs/hw09_spider_01_east"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-01-west"
 section = "spawns"
-claim = "Spawns of hw09_spider_01_west: 647 file 1. Tiles (level:x,z): 647 [0:35,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_01_west; it has rows named grand_chamberlain_of_the_web_halloween_2009 (not hw09_spider_01_west) at Void local x,z (level: prefix only where the Void row has a level field) [35,33 (line 3)]"
+sources = ["void-npc-hw09-spider-01-west"]
+status = "gap"
 see = "npcs/hw09_spider_01_west"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-02-northeast"
 section = "spawns"
-claim = "Spawns of hw09_spider_02_northeast: 647 file 1. Tiles (level:x,z): 647 [0:30,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_02_northeast; it has rows named marshall_of_the_teeming_horde_halloween_2009 (not hw09_spider_02_northeast) at Void local x,z (level: prefix only where the Void row has a level field) [30,31 (line 4)]"
+sources = ["void-npc-hw09-spider-02-northeast"]
+status = "gap"
 see = "npcs/hw09_spider_02_northeast"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-02-southwest"
 section = "spawns"
-claim = "Spawns of hw09_spider_02_southwest: 647 file 1. Tiles (level:x,z): 647 [0:34,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_02_southwest; it has rows named master_web_spinner_halloween_2009 (not hw09_spider_02_southwest) at Void local x,z (level: prefix only where the Void row has a level field) [34,36 (line 5)]"
+sources = ["void-npc-hw09-spider-02-southwest"]
+status = "gap"
 see = "npcs/hw09_spider_02_southwest"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-03"
 section = "spawns"
-claim = "Spawns of hw09_spider_03: 647 file 9. Tiles (level:x,z): 647 [0:27,32 0:28,34 0:30,29 0:31,37 0:32,35 0:35,29 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_03; it has rows named spider_courtier_halloween_2009 (not hw09_spider_03) at Void local x,z (level: prefix only where the Void row has a level field) [27,32 (line 6) 28,34 (line 7) 30,29 (line 8) 31,37 (line 9) 32,35 (line 10) 35,29 (line 11) 35,37 (line 12) 36,31 (line 13) 38,34 (line 14)]"
+sources = ["void-npc-hw09-spider-03"]
+status = "gap"
 see = "npcs/hw09_spider_03"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:27,32 0:28,34 0:30,29 0:31,37 0:32,35 0:35,29 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-04-northwest"
 section = "spawns"
-claim = "Spawns of hw09_spider_04_northwest: 647 file 1. Tiles (level:x,z): 647 [0:34,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_04_northwest; it has rows named royal_fly_catcher_halloween_2009 (not hw09_spider_04_northwest) at Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 15)]"
+sources = ["void-npc-hw09-spider-04-northwest"]
+status = "gap"
 see = "npcs/hw09_spider_04_northwest"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-04-southeast"
 section = "spawns"
-claim = "Spawns of hw09_spider_04_southeast: 647 file 1. Tiles (level:x,z): 647 [0:30,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_04_southeast; it has rows named keeper_of_the_royal_eggs_halloween_2009 (not hw09_spider_04_southeast) at Void local x,z (level: prefix only where the Void row has a level field) [30,36 (line 16)]"
+sources = ["void-npc-hw09-spider-04-southeast"]
+status = "gap"
 see = "npcs/hw09_spider_04_southeast"
 impl = "content/647/maps/n58_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-keeper-of-the-royal-eggs-halloween-2009"
 section = "spawns"
-claim = "Spawns of keeper_of_the_royal_eggs_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,36]"
-sources = ["void-npc"]
+claim = "Spawns of keeper_of_the_royal_eggs_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,36 (line 16)]"
+sources = ["void-npc-keeper-of-the-royal-eggs-halloween-2009"]
 status = "gap"
 see = "npcs/keeper_of_the_royal_eggs_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-knight-of-the-eight-fold-seal-halloween-2009"
 section = "spawns"
-claim = "Spawns of knight_of_the_eight_fold_seal_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,32]"
-sources = ["void-npc"]
+claim = "Spawns of knight_of_the_eight_fold_seal_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,32 (line 2)]"
+sources = ["void-npc-knight-of-the-eight-fold-seal-halloween-2009"]
 status = "gap"
 see = "npcs/knight_of_the_eight_fold_seal_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-marshall-of-the-teeming-horde-halloween-2009"
 section = "spawns"
-claim = "Spawns of marshall_of_the_teeming_horde_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,31]"
-sources = ["void-npc"]
+claim = "Spawns of marshall_of_the_teeming_horde_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,31 (line 4)]"
+sources = ["void-npc-marshall-of-the-teeming-horde-halloween-2009"]
 status = "gap"
 see = "npcs/marshall_of_the_teeming_horde_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-master-web-spinner-halloween-2009"
 section = "spawns"
-claim = "Spawns of master_web_spinner_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,36]"
-sources = ["void-npc"]
+claim = "Spawns of master_web_spinner_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,36 (line 5)]"
+sources = ["void-npc-master-web-spinner-halloween-2009"]
 status = "gap"
 see = "npcs/master_web_spinner_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-royal-fly-catcher-halloween-2009"
 section = "spawns"
-claim = "Spawns of royal_fly_catcher_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,30]"
-sources = ["void-npc"]
+claim = "Spawns of royal_fly_catcher_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 15)]"
+sources = ["void-npc-royal-fly-catcher-halloween-2009"]
 status = "gap"
 see = "npcs/royal_fly_catcher_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-courtier-halloween-2009"
 section = "spawns"
-claim = "Spawns of spider_courtier_halloween_2009: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:27,32 0:28,34 0:30,29 0:31,37 0:32,35 0:35,29 +3]"
-sources = ["void-npc"]
+claim = "Spawns of spider_courtier_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,32 (line 6) 28,34 (line 7) 30,29 (line 8) 31,37 (line 9) 32,35 (line 10) 35,29 (line 11) 35,37 (line 12) 36,31 (line 13) 38,34 (line 14)]"
+sources = ["void-npc-spider-courtier-halloween-2009"]
 status = "gap"
 see = "npcs/spider_courtier_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-herald-halloween-2009"
 section = "spawns"
-claim = "Spawns of spider_herald_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,32]"
-sources = ["void-npc"]
+claim = "Spawns of spider_herald_halloween_2009 inside this mapsquare (world x 3712-3775, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,32 (line 18)]"
+sources = ["void-npc-spider-herald-halloween-2009"]
 status = "gap"
 see = "npcs/spider_herald_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

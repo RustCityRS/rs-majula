@@ -20,12 +20,92 @@ kind = "cache"
 ref = "loc:chickenquest_skeleton_4"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-56-152-cavefish"
 kind = "void"
 ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-crawling-hand"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-hand-black"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-hand-blood"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-hand-brown"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-hand-ring"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-meiyerditch-tunnels"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mutated-bloodveld-meiyerditch-tunnels"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mutated-bloodveld-meiyerditch-tunnels-2"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-hand-skeletal"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-hand-zombie"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-hand-zombie-invis"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-mutated-bloodveld"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-mutated-bloodveld-strong"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-hand-meiyerditch-tunnels"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-hand-meiyerditch-tunnels"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-logs"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/meiyerditch_tunnels.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-tinderbox"
 kind = "void"
 ref = "data/area/morytania/meiyerditch/meiyerditch_tunnels.item-spawns.toml@e235f58"
 
@@ -58,184 +138,196 @@ impl = "content/647/maps/l56_152.jm2:1"
 [[facts]]
 id = "npc-0-56-152-cavefish"
 section = "spawns"
-claim = "Spawns of 0_56_152_cavefish: 647 file 4. Tiles (level:x,z): 647 [0:34,8 0:36,4 0:40,8 0:41,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named 0_56_152_cavefish; it has rows named fishing_spot_meiyerditch_tunnels (not 0_56_152_cavefish) at Void local x,z (level: prefix only where the Void row has a level field) [34,8 (line 62) 36,4 (line 63) 40,8 (line 64) 41,10 (line 65)]"
+sources = ["void-npc-0-56-152-cavefish"]
+status = "gap"
 see = "npcs/0_56_152_cavefish"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:34,8 0:36,4 0:40,8 0:41,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crawling-hand"
 section = "spawns"
-claim = "Spawns of crawling_hand: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:25,48 0:28,46 0:32,28]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_hand inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,48 (line 34) 28,46 (line 37) 32,28 (line 43)]"
+sources = ["void-npc-crawling-hand"]
 status = "gap"
 see = "npcs/crawling_hand"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:25,48 0:28,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:25,48 0:28,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-hand-black"
 section = "spawns"
-claim = "Spawns of crawling_hand_black: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:33,31 0:36,27]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_hand_black inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,31 (line 36) 36,27 (line 40)]"
+sources = ["void-npc-crawling-hand-black"]
 status = "gap"
 see = "npcs/crawling_hand_black"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:33,31 0:36,27"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:33,31 0:36,27"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-hand-blood"
 section = "spawns"
-claim = "Spawns of crawling_hand_blood: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,18]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_hand_blood inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,18 (line 38)]"
+sources = ["void-npc-crawling-hand-blood"]
 status = "gap"
 see = "npcs/crawling_hand_blood"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:38,18"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:38,18"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-hand-brown"
 section = "spawns"
-claim = "Spawns of crawling_hand_brown: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:24,45 0:27,43]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_hand_brown inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,45 (line 39) 27,43 (line 41)]"
+sources = ["void-npc-crawling-hand-brown"]
 status = "gap"
 see = "npcs/crawling_hand_brown"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,45 0:27,43"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,45 0:27,43"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-hand-ring"
 section = "spawns"
-claim = "Spawns of crawling_hand_ring: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,23]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_hand_ring inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,23 (line 35)]"
+sources = ["void-npc-crawling-hand-ring"]
 status = "gap"
 see = "npcs/crawling_hand_ring"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,23"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-meiyerditch-tunnels"
 section = "spawns"
-claim = "Spawns of fishing_spot_meiyerditch_tunnels: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:34,8 0:36,4 0:40,8 0:41,10]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_meiyerditch_tunnels inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,8 (line 62) 36,4 (line 63) 40,8 (line 64) 41,10 (line 65)]"
+sources = ["void-npc-fishing-spot-meiyerditch-tunnels"]
 status = "gap"
 see = "npcs/fishing_spot_meiyerditch_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mutated-bloodveld-meiyerditch-tunnels"
 section = "spawns"
-claim = "Spawns of mutated_bloodveld_meiyerditch_tunnels: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:11,14 0:13,23 0:14,8 0:20,18]"
-sources = ["void-npc"]
+claim = "Spawns of mutated_bloodveld_meiyerditch_tunnels inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,14 (line 77) 13,23 (line 78) 14,8 (line 79) 20,18 (line 80)]"
+sources = ["void-npc-mutated-bloodveld-meiyerditch-tunnels"]
 status = "gap"
 see = "npcs/mutated_bloodveld_meiyerditch_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mutated-bloodveld-meiyerditch-tunnels-2"
 section = "spawns"
-claim = "Spawns of mutated_bloodveld_meiyerditch_tunnels_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:3,9 0:8,18 0:16,12 0:21,10]"
-sources = ["void-npc"]
+claim = "Spawns of mutated_bloodveld_meiyerditch_tunnels_2 inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,9 (line 81) 8,18 (line 82) 16,12 (line 83) 21,10 (line 84)]"
+sources = ["void-npc-mutated-bloodveld-meiyerditch-tunnels-2"]
 status = "gap"
 see = "npcs/mutated_bloodveld_meiyerditch_tunnels_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myq4-hand-skeletal"
 section = "spawns"
-claim = "Spawns of myq4_hand_skeletal: 647 file 6. Tiles (level:x,z): 647 [0:24,52 0:26,49 0:29,44 0:33,20 0:33,30 0:37,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named myq4_hand_skeletal; it has rows named skeletal_hand_meiyerditch_tunnels (not myq4_hand_skeletal) at Void local x,z (level: prefix only where the Void row has a level field) [24,52 (line 66) 26,49 (line 67) 29,44 (line 68) 33,20 (line 69) 33,30 (line 70) 37,23 (line 71)]"
+sources = ["void-npc-myq4-hand-skeletal"]
+status = "gap"
 see = "npcs/myq4_hand_skeletal"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:24,52 0:26,49 0:29,44 0:33,20 0:33,30 0:37,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myq4-hand-skeletal-invis"
 section = "spawns"
-claim = "Spawns of myq4_hand_skeletal_invis: 647 file 9. Tiles (level:x,z): 647 [0:4,40 0:16,40 0:22,52 0:28,1 0:29,36 0:30,12 +3]"
+claim = "Spawns of myq4_hand_skeletal_invis: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/myq4_hand_skeletal_invis"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:4,40 0:16,40 0:22,52 0:28,1 0:29,36 0:30,12 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-myq4-hand-zombie"
 section = "spawns"
-claim = "Spawns of myq4_hand_zombie: 647 file 6. Tiles (level:x,z): 647 [0:23,48 0:26,44 0:30,50 0:31,18 0:34,25 0:35,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named myq4_hand_zombie; it has rows named zombie_hand_meiyerditch_tunnels (not myq4_hand_zombie) at Void local x,z (level: prefix only where the Void row has a level field) [23,48 (line 72) 26,44 (line 73) 30,50 (line 74) 31,18 (line 75) 34,25 (line 76) 35,20 (line 42)]"
+sources = ["void-npc-myq4-hand-zombie"]
+status = "gap"
 see = "npcs/myq4_hand_zombie"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:23,48 0:26,44 0:30,50 0:31,18 0:34,25 0:35,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myq4-hand-zombie-invis"
 section = "spawns"
-claim = "Spawns of myq4_hand_zombie_invis: 647 file 10. Tiles (level:x,z): 647 [0:8,38 0:19,42 0:21,29 0:27,21 0:27,38 0:32,9 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named myq4_hand_zombie_invis; it has rows named crawling_hand (not myq4_hand_zombie_invis) at Void local x,z (level: prefix only where the Void row has a level field) [25,48 (line 34) 28,46 (line 37) 32,28 (line 43)]"
+sources = ["void-npc-myq4-hand-zombie-invis"]
+status = "gap"
 see = "npcs/myq4_hand_zombie_invis"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:8,38 0:19,42 0:21,29 0:27,21 0:27,38 0:32,9 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myq4-mutated-bloodveld"
 section = "spawns"
-claim = "Spawns of myq4_mutated_bloodveld: 647 file 4. Tiles (level:x,z): 647 [0:11,14 0:13,23 0:14,8 0:20,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named myq4_mutated_bloodveld; it has rows named mutated_bloodveld_meiyerditch_tunnels (not myq4_mutated_bloodveld) at Void local x,z (level: prefix only where the Void row has a level field) [11,14 (line 77) 13,23 (line 78) 14,8 (line 79) 20,18 (line 80)]"
+sources = ["void-npc-myq4-mutated-bloodveld"]
+status = "gap"
 see = "npcs/myq4_mutated_bloodveld"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:11,14 0:13,23 0:14,8 0:20,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myq4-mutated-bloodveld-strong"
 section = "spawns"
-claim = "Spawns of myq4_mutated_bloodveld_strong: 647 file 4. Tiles (level:x,z): 647 [0:3,9 0:8,18 0:16,12 0:21,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named myq4_mutated_bloodveld_strong; it has rows named mutated_bloodveld_meiyerditch_tunnels_2 (not myq4_mutated_bloodveld_strong) at Void local x,z (level: prefix only where the Void row has a level field) [3,9 (line 81) 8,18 (line 82) 16,12 (line 83) 21,10 (line 84)]"
+sources = ["void-npc-myq4-mutated-bloodveld-strong"]
+status = "gap"
 see = "npcs/myq4_mutated_bloodveld_strong"
 impl = "content/647/maps/n56_152.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:3,9 0:8,18 0:16,12 0:21,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-skeletal-hand-meiyerditch-tunnels"
 section = "spawns"
-claim = "Spawns of skeletal_hand_meiyerditch_tunnels: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:24,52 0:26,49 0:29,44 0:33,20 0:33,30 0:37,23]"
-sources = ["void-npc"]
+claim = "Spawns of skeletal_hand_meiyerditch_tunnels inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,52 (line 66) 26,49 (line 67) 29,44 (line 68) 33,20 (line 69) 33,30 (line 70) 37,23 (line 71)]"
+sources = ["void-npc-skeletal-hand-meiyerditch-tunnels"]
 status = "gap"
 see = "npcs/skeletal_hand_meiyerditch_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-hand-meiyerditch-tunnels"
 section = "spawns"
-claim = "Spawns of zombie_hand_meiyerditch_tunnels: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:23,48 0:26,44 0:30,50 0:31,18 0:34,25 0:35,20]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_hand_meiyerditch_tunnels inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,48 (line 72) 26,44 (line 73) 30,50 (line 74) 31,18 (line 75) 34,25 (line 76) 35,20 (line 42)]"
+sources = ["void-npc-zombie-hand-meiyerditch-tunnels"]
 status = "gap"
 see = "npcs/zombie_hand_meiyerditch_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-logs"
 section = "spawns"
-claim = "Ground spawns of logs: 647 0, Void 3. 647 has none; Void [0:7,15 0:8,11 0:9,13] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of logs inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,15 (line 5) 8,11 (line 6) 9,13 (line 7)]; Void rows give delay = 100"
+sources = ["void-item-logs"]
 status = "gap"
 see = "items/logs"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:7,15 0:8,11 0:9,13"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:7,15 0:8,11 0:9,13"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-tinderbox"
 section = "spawns"
-claim = "Ground spawns of tinderbox: 647 0, Void 1. 647 has none; Void [0:8,14] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of tinderbox inside this mapsquare (world x 3584-3647, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,14 (line 8)]; Void rows give delay = 100"
+sources = ["void-item-tinderbox"]
 status = "gap"
 see = "items/tinderbox"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:8,14"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:8,14"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

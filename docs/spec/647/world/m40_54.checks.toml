@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "4fa6b8cfb7"
+result = "ok"
+detail = "289 content/289/maps/n40_54.jm2 lines 3,5,7,8,9,10,11 are 'bat' at 0 11 25, 0 12 16, 0 18 20, 0 26 17, 0 31 23, 0 32 28, 0 34 18 (7 spawns, matching the claimed tiles and count). No other bat rows in this square. Read the full file, not only the excerpt."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-galahad"
+claim_hash = "c4a8de4b25"
+result = "ok"
+detail = "289 content/289/maps/n40_54.jm2 line 14: '0 52 18: brother_galahad' (1 spawn at 0:52,18)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lawgof2"
+claim_hash = "797e4a1812"
+result = "ok"
+detail = "289 content/289/maps/n40_54.jm2 line 2: '0 11 7: lawgof2' (1 spawn at 0:11,7)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard"
+claim_hash = "75bb8bd854"
+result = "ok"
+detail = "289 content/289/maps/n40_54.jm2 line 1: '0 4 0: mcannonguard' and line 4: '0 12 0: mcannonguard' (2 spawns at 0:4,0 and 0:12,0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-lawgof"
+claim_hash = "1fec7e7a5f"
+result = "ok"
+detail = "Void data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58 line 6: captain_lawgof x=2567, y=3460 -> local (7,4) with origin 2560,3456; it is the only captain_lawgof row and the only in-bounds row for it (count 1). 289 content/289/maps/n40_54.jm2 has no captain_lawgof; its nearest is lawgof2 at 0 11 7 (line 2). Numbers checked: 1, 7, 4, line 6 all match. Bounds 2560-2623 / 3456-3519 are the square frame, not stated in the sources; the local coordinates were derived by subtracting the origin."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-dwarven-outpost-2"
+claim_hash = "e6e37ea4f2"
+result = "ok"
+detail = "Void dwarven_outpost.npc-spawns.toml@e235f58 line 10: guard_dwarven_outpost_2 x=2560, y=3456 -> local (0,0); only row for it (count 1). 289 n40_54.jm2 has no guard_dwarven_outpost_2 row. Numbers checked: 1, 0, 0, line 10 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "84e9aa8d97"
+result = "ok"
+detail = "289 n40_54.jm2 lines 12, 13, 15: '0 50 23: rat', '0 51 19: rat', '0 54 22: rat' (count 3). Void dwarven_outpost.npc-spawns.toml@e235f58 lines 3, 5, 4: rat at (2610,3479)->(50,23), (2611,3475)->(51,19), (2614,3478)->(54,22) (count 3). Numbers checked: 289 count 3, Void count 3, all six tile pairs, lines 3/4/5, level 0 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stankers"
+claim_hash = "27fbe95626"
+result = "ok"
+detail = "289 content/289/maps/n40_54.jm2 line 6 is '0 15 30: stankers' (level 0, x 15, z 30; one stankers row). Void data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml line 8 is { id = \"stankers\", x = 2575, y = 3486 }, which is local 15,30 in mapsquare (40,54) (2575-2560, 3486-3456); one stankers row. Numbers checked: bounds 2560-2623 / 3456-3519 (mapsquare 40,54), 289 count 1, Void count 1, tile 0:15,30, Void 15,30, Void line 8 all match. Void read from working tree, not the e235f58 pin (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "00af4e34ac"
+result = "ok"
+detail = "Void data/quest/members/dwarf_cannon/dwarven_outpost.item-spawns.toml line 3 is { id = \"hammer\", x = 2579, y = 3463, delay = 100, members = true }, which is local 19,7 in mapsquare (40,54) (2579-2560, 3463-3456); the file has one hammer row and delay = 100. Numbers checked: bounds 2560-2623 / 3456-3519, Void count 1, tile 19,7, line 3, delay 100 all match. Void read from working tree, not the e235f58 pin (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-galahad"
+claim_hash = "f3fdb9d277"
+result = "ok"
+detail = "Void data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml line 7: { id = 'galahad', x = 2612, y = 3474 } -> local 52,18 (2612-2560, 3474-3456); only galahad row in file, count 1. 289 n40_54.jm2 line 14: '0 52 18: brother_galahad'; no row named galahad, as claimed. Numbers checked: 52,18 / 1 / line 7 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "37d819bcf0"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 82-88 (10294 Coal Trucks): giant_bat at (2571,3481) (2572,3472) (2578,3476) (2586,3473) (2591,3479) (2592,3484) (2594,3474) -> local 11,25 12,16 18,20 26,17 31,23 32,28 34,18; 7 rows, all inside the mapsquare; other giant_bat rows are outside bounds (e.g. lines 74-80, 90, 185). 289 n40_54.jm2 lines 3,5,7,8,9,10,11 are 'bat' at the same tiles; no row named giant_bat. Numbers checked: 7 / line 82-88 / local coords all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-dwarven-outpost"
+claim_hash = "8074e1059d"
+result = "ok"
+detail = "Void dwarven_outpost.npc-spawns.toml line 11: { id = 'goblin_dwarven_outpost', x = 2564, y = 3456 } -> local 4,0 (2564-2560, 3456-3456); only such row, count 1. 289 n40_54.jm2 has no row named goblin_dwarven_outpost. Numbers checked: 4,0 / 1 / line 11 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-dwarven-outpost"
+claim_hash = "cfa69a8277"
+result = "ok"
+detail = "Void dwarven_outpost.npc-spawns.toml line 9: { id = 'guard_dwarven_outpost', x = 2572, y = 3456 } -> local 12,0 (2572-2560, 3456-3456); only such row, count 1. 289 n40_54.jm2 has no row named guard_dwarven_outpost. Numbers checked: 12,0 / 1 / line 9 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannon-goblin1"
+claim_hash = "fd9d6d079e"
+result = "wrong"
+detail = "The claimed spawn mcannon_goblin1 at local 4,0 is named differently in both sources: 289 n40_54.jm2 line 4 '0 4 0: mcannonguard' (also line 1 in the 289 file; the claim cites 0:4,0 via line 4 of the 289 list as 0 12 0 for the other tile); Void dwarven_outpost.npc-spawns.toml line 11 names the 2564,3456 (local 4,0) spawn goblin_dwarven_outpost. No source contains the name mcannon_goblin1. Numbers checked: 4,0 / count 1 at [0:4,0] - tile and count agree with Void and 289 but the name does not."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard1"
+claim_hash = "caeb289b65"
+result = "wrong"
+detail = "The claimed spawn mcannonguard1 at local 12,0 is named differently in both sources: 289 n40_54.jm2 line 4 '0 12 0: mcannonguard' (the 289 file's line 1 '0 4 0: mcannonguard' is the 4,0 tile); Void dwarven_outpost.npc-spawns.toml line 9 names the 2572,3456 (local 12,0) spawn guard_dwarven_outpost. No source contains the name mcannonguard1. Numbers checked: 12,0 / count 1 at [0:12,0] - tile and count agree, name does not."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard2"
+claim_hash = "f3d5c6550e"
+result = "wrong"
+detail = "Void dwarven_outpost.npc-spawns.toml line 10 has { id = 'guard_dwarven_outpost_2', x = 2560, y = 3456 } -> local 0,0; the claimed spawn mcannonguard2 at 0:0,0 is named guard_dwarven_outpost_2 in Void. 289 n40_54.jm2 has no row at 0,0 and no row named mcannonguard2. No source contains the name mcannonguard2. Numbers checked: 0,0 / count 1 - tile and count agree with Void, name does not."
+checked = "2026-12-08"
+by = "haiku-5.5"

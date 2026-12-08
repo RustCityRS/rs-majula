@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-light-creature-white"
+claim_hash = "79e7630fa0"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml lines 2-10 are nine light_creature_white rows at (2540..2542, 5884..5886). Converted to mapsquare (39,91) local coords (x-2496, z-5824) that gives 44,60 / 44,61 / 44,62 / 45,60 / 45,61 / 45,62 / 46,60 / 46,61 / 46,62 on file lines 2 through 10, matching the claim. Rows have no level field, so no level prefix. Numbers checked: count 9; lines 2-10; local coords 44-46 and 60-62 all match. Void code is not dated, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-luc2-chasm-light-creature"
+claim_hash = "da7f953e4b"
+result = "ok"
+detail = "Read void data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml in the working tree at ~/src/void (could not check out e235f58 with my tools). Lines 2-10 are light_creature_white at (2540-2542, 5884-5886), i.e. local (44-46, 60-62), with no level field. Lines 11-16 are tormented_demon_melee at z 5710-5737, outside this square. Grep for luc2_chasm_light_creature finds no match in the void repo. Numbers checked: 9 rows; local x 44, 45, 46; local z 60, 61, 62; lines 2-10; all match the source rows. Void is code, so no revid or date applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

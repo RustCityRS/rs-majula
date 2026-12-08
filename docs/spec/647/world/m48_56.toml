@@ -30,9 +30,44 @@ kind = "289"
 ref = "content/289/maps/n48_56.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-black-unicorn"
 kind = "void"
-ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-unicorn-foal"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grizzly-bear"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/bear/bear.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-head-mystic"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystic"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystic-3"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystic-4"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-darkbear"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/bear/bear.npc-spawns.toml)"
 
 [[sources]]
 id = "s289-o"
@@ -40,7 +75,7 @@ kind = "289"
 ref = "content/289/maps/o48_56.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bronze-arrow"
 kind = "void"
 ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
 
@@ -91,99 +126,102 @@ impl = "content/647/maps/l48_56.jm2:1"
 [[facts]]
 id = "npc-black-unicorn"
 section = "spawns"
-claim = "Spawns of black_unicorn: 647 file 15, Void 11. Tiles (level:x,z): 647 [0:0,41 0:7,43 0:7,53 0:10,59 0:11,48 0:14,52 +9]; Void [0:0,41 0:7,43 0:7,53 0:10,59 0:11,48 0:14,52 +5]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_unicorn inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,41 (line 211) 7,43 (line 212) 7,53 (line 213) 10,59 (line 214) 11,48 (line 215) 14,52 (line 216) 24,57 (line 217) 40,30 (line 218) 43,60 (line 219) 52,16 (line 220) 60,13 (line 221)]. The 289 map file for this square has no spawn named black_unicorn"
+sources = ["s289-n", "void-npc-black-unicorn"]
 status = "gap"
 see = "npcs/black_unicorn"
 impl = "content/647/maps/n48_56.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 15 at [0:0,41 0:7,43 0:7,53 0:10,59 0:11,48 0:14,52 +9]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-unicorn-foal"
 section = "spawns"
-claim = "Spawns of black_unicorn_foal: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:13,56]; Void [0:13,56]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_unicorn_foal inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,56 (line 210)]. The 289 map file for this square has no spawn named black_unicorn_foal"
+sources = ["s289-n", "void-npc-black-unicorn-foal"]
 status = "gap"
 see = "npcs/black_unicorn_foal"
 impl = "content/647/maps/n48_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brownbear"
 section = "spawns"
-claim = "Spawns of brownbear: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:27,18 0:28,10 0:35,24]"
+claim = "Spawns of brownbear inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:27,18 0:28,10 0:35,24]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/brownbear"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,18 0:28,10 0:35,24"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:27,18 0:28,10 0:35,24"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grizzly-bear"
 section = "spawns"
-claim = "Spawns of grizzly_bear: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:3,24 0:6,17 0:11,13 0:27,18 0:28,10 0:35,24]"
-sources = ["void-npc"]
+claim = "Spawns of grizzly_bear inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,24 (bear.npc-spawns.toml:37) 6,17 (bear.npc-spawns.toml:38) 11,13 (bear.npc-spawns.toml:39) 27,18 (wilderness.npc-spawns.toml:175) 28,10 (wilderness.npc-spawns.toml:176) 35,24 (wilderness.npc-spawns.toml:177)]. The 289 map file for this square has no spawn named grizzly_bear; it has rows named brownbear (not grizzly_bear) at level:x,z [0:27,18 0:28,10 0:35,24] (3 rows in the file)"
+sources = ["s289-n", "void-npc-grizzly-bear"]
 status = "gap"
 see = "npcs/grizzly_bear"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-head-mystic"
 section = "spawns"
-claim = "Spawns of head_mystic: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:62,49]"
-sources = ["void-npc"]
+claim = "Spawns of head_mystic inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [62,49 (line 77)]. The 289 map file for this square has no spawn named head_mystic"
+sources = ["s289-n", "void-npc-head-mystic"]
 status = "gap"
 see = "npcs/head_mystic"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:62,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:62,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystic"
 section = "spawns"
-claim = "Spawns of mystic: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,51]"
-sources = ["void-npc"]
+claim = "Spawns of mystic inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,51 (line 78)]. The 289 map file for this square has no spawn named mystic"
+sources = ["s289-n", "void-npc-mystic"]
 status = "gap"
 see = "npcs/mystic"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:54,51"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:54,51"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystic-3"
 section = "spawns"
-claim = "Spawns of mystic_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:61,42]"
-sources = ["void-npc"]
+claim = "Spawns of mystic_3 inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,42 (line 80)]. The 289 map file for this square has no spawn named mystic_3"
+sources = ["s289-n", "void-npc-mystic-3"]
 status = "gap"
 see = "npcs/mystic_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:61,42"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:61,42"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystic-4"
 section = "spawns"
-claim = "Spawns of mystic_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,40]"
-sources = ["void-npc"]
+claim = "Spawns of mystic_4 inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,40 (line 81)]. The 289 map file for this square has no spawn named mystic_4"
+sources = ["s289-n", "void-npc-mystic-4"]
 status = "gap"
 see = "npcs/mystic_4"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:49,40"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:49,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-darkbear"
 section = "spawns"
-claim = "Spawns of regicide_darkbear: 647 file 6. Tiles (level:x,z): 647 [0:3,24 0:6,17 0:11,13 0:27,18 0:28,10 0:35,24]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named regicide_darkbear; it has rows named brownbear (not regicide_darkbear) at level:x,z [0:27,18 0:28,10 0:35,24] (3 rows in the file). Void's spawn rows for this square have no row named regicide_darkbear; it has rows named grizzly_bear (not regicide_darkbear) at Void local x,z (level: prefix only where the Void row has a level field) [3,24 (bear.npc-spawns.toml:37) 6,17 (bear.npc-spawns.toml:38) 11,13 (bear.npc-spawns.toml:39) 27,18 (wilderness.npc-spawns.toml:175) 28,10 (wilderness.npc-spawns.toml:176) 35,24 (wilderness.npc-spawns.toml:177)]"
+sources = ["s289-n", "void-npc-regicide-darkbear"]
 status = "gap"
 see = "npcs/regicide_darkbear"
 impl = "content/647/maps/n48_56.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:3,24 0:6,17 0:11,13 0:27,18 0:28,10 0:35,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bronze-arrow"
 section = "spawns"
-claim = "Ground spawns of bronze_arrow: 647 0, 289 9, Void 9. 647 has none; 289 [0:26,12 0:26,16 0:29,8 0:29,22 0:31,12 0:31,16 +3]; Void [0:26,12 0:26,16 0:29,8 0:29,22 0:31,12 0:31,16 +3] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bronze_arrow inside this mapsquare (world x 3072-3135, z 3584-3647; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:26,12 0:26,16 0:29,8 0:29,22 0:31,12 0:31,16 +3]; Void local x,z (level: prefix only where the Void row has a level field) [26,12 (line 66) 26,16 (line 67) 29,8 (line 64) 29,22 (line 69) 31,12 (line 65) 31,16 (line 68) 33,23 (line 70) 37,20 (line 71) 38,27 (line 72)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bronze-arrow"]
 status = "gap"
 see = "items/bronze_arrow"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:26,12 0:26,16 0:29,8 0:29,22 0:31,12 0:31,16 +3"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:26,12 0:26,16 0:29,8 0:29,22 0:31,12 0:31,16 +3"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

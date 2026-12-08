@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-bird-black"
+claim_hash = "d38f9bae6d"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (main = e235f58): lines 14-16 are bird_black at world (2380,4839), (2392,4856), (2409,4853), i.e. local (12,39), (24,56), (41,53); 3 rows total. Numbers checked: 3, 12, 39, 14, 24, 56, 15, 41, 53, 16 all found. Bounds 2368/2431/4800/4863 are not written in the file; they are 37*64 and 75*64 and the rows fall inside them. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bird-green"
+claim_hash = "00f97cb8cb"
+result = "ok"
+detail = "void runecrafting.npc-spawns.toml (main = e235f58): lines 17-18 are bird_green at world (2396,4858), (2407,4827), i.e. local (28,58), (39,27); 2 rows total. Numbers checked: 2, 28, 58, 17, 39, 27, 18 all found. Bounds 2368/2431/4800/4863 not literal in file; rows fall inside them (37*64, 75*64). Void source, code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-karamja-2"
+claim_hash = "2d41e522fb"
+result = "ok"
+detail = "void runecrafting.npc-spawns.toml (main = e235f58): lines 7-13 are gull_karamja_2 at world (2381,4843), (2382,4858), (2405,4860), (2408,4859), (2416,4858), (2417,4832), (2421,4842), i.e. local (13,43), (14,58), (37,60), (40,59), (48,58), (49,32), (53,42); 7 rows total. Numbers checked: 7, all local coordinates and line numbers 7-13 found. Bounds not literal in file; rows fall inside them (37*64, 75*64). Void source, code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-isafdar"
+claim_hash = "49ca0c797d"
+result = "ok"
+detail = "void runecrafting.npc-spawns.toml (main = e235f58): lines 2-3 are rabbit_isafdar at world (2385,4838), (2413,4836), i.e. local (17,38), (45,36); 2 rows total. Numbers checked: 2, 17, 38, 45, 36, 2, 3 all found. Bounds not literal in file; rows fall inside them (37*64, 75*64). Void source, code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-isafdar-2"
+claim_hash = "abbd637ab8"
+result = "ok"
+detail = "void runecrafting.npc-spawns.toml (main = e235f58): lines 4-6 are rabbit_isafdar_2 at world (2387,4846), (2391,4829), (2399,4856), i.e. local (19,46), (23,29), (31,56); 3 rows total. Numbers checked: 3, 19, 46, 23, 29, 31, 56, 4, 5, 6 all found. Bounds not literal in file; rows fall inside them (37*64, 75*64). Void source, code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mm-jungle-bird-blue"
+claim_hash = "58f098d423"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (working tree, not checked at e235f58): no row named mm_jungle_bird_blue. Lines 17-18 are bird_green at x,y 2396,4858 and 2407,4827, which are local 28,58 and 39,27 after subtracting 2368,4800 (mapsquare 37,75 = 37*64, 75*64). Both are inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-bird-green"
+claim_hash = "0529be93b2"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (working tree, not checked at e235f58): no row named mm_jungle_bird_green. Lines 14-16 are bird_black at x,y 2380,4839, 2392,4856 and 2409,4853, which are local 12,39, 24,56 and 41,53. All inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-bunny1"
+claim_hash = "39be4252f0"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (working tree, not checked at e235f58): no row named regicide_bunny1. Lines 2-3 are rabbit_isafdar at x,y 2385,4838 and 2413,4836, which are local 17,38 and 45,36. Both inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-bunny2"
+claim_hash = "abc56579ac"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (working tree, not checked at e235f58): no row named regicide_bunny2. Lines 4-6 are rabbit_isafdar_2 at x,y 2387,4846, 2391,4829 and 2399,4856, which are local 19,46, 23,29 and 31,56. All inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird1"
+claim_hash = "f1c02ffbca"
+result = "ok"
+detail = "void data/skill/runecrafting/runecrafting.npc-spawns.toml (working tree, not checked at e235f58): no row named seabird1. Lines 7-13 are gull_karamja_2 at x,y 2381,4843, 2382,4858, 2405,4860, 2408,4859, 2416,4858, 2417,4832 and 2421,4842, which are local 13,43, 14,58, 37,60, 40,59, 48,58, 49,32 and 53,42. All inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"

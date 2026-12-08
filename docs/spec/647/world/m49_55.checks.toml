@@ -1,0 +1,25 @@
+[[checks]]
+fact = "npc-thug"
+claim_hash = "2562b1dbce"
+result = "ok"
+detail = "289 content/289/maps/n49_55.jm2 lines 1-9 are all 'thug' at level 0: (24,48) (31,56) (35,59) (36,41) (39,52) (43,44) (48,60) (53,43) (54,50). That is 9 spawns, matching the claim's count and its six listed tiles plus '+3'. Those three are (48,60), (53,43), (54,50). No 'waldo' in this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-waldo-wilderness"
+claim_hash = "94bb2394cd"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 363: { id = \"waldo_wilderness\", x = 3172, y = 3535, members = true }. Local = (3172-3136, 3535-3520) = 36,15, matching the claim, and the tile lies inside the square bounds 3136-3199 and 3520-3583. The line number 363 matches. Numbers checked: 1 spawn, line 363, local 36,15, bounds above. Caveat: I read the working-tree copy of the Void file, not e235f58, because Bash is disabled. A full-text search of content/289/maps/n49_55.jm2 finds no 'waldo' entry, which agrees with the claim's note that 289 has no waldo_wilderness spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-thug-9"
+claim_hash = "81c888a6c9"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml lines 156-164 are nine rows, all id = \"thug_9\": (3160,3568) (3167,3576) (3171,3579) (3172,3561) (3175,3572) (3179,3564) (3184,3580) (3189,3563) (3190,3570). Subtracting the square origin (3136,3520) gives local 24,48 / 31,56 / 35,59 / 36,41 / 39,52 / 43,44 / 48,60 / 53,43 / 54,50, matching the claim's nine tiles and count. All tiles lie inside x 3136-3199, z 3520-3583. Rows have no level field, so no level prefix is expected. 289 content/289/maps/n49_55.jm2 lines 1-9 are 'thug' (not thug_9) at level 0 with the same nine local tiles, as the claim says. Caveat: I read the working-tree copy of the Void file, not e235f58 (Bash is unavailable, so I could not diff against that commit). e235f58 does appear in the Void repo's main-branch history, but I could not confirm that the working tree matches it. Numbers checked: 9 spawns, lines 156-164, 9 coordinate pairs, origin 3136/3520, bounds 3199/3583."
+checked = "2026-12-08"
+by = "haiku-5.5"

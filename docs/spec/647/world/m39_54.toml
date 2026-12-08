@@ -140,7 +140,62 @@ kind = "289"
 ref = "content/289/maps/n39_54.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-39-54-brut-fishing-spot"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-almera-baxtorian-falls"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-almera-waterfall-quest"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-brut-otto"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-baxtorian-falls"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-baxtorian-falls"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-baxtorian-falls-2"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hudon-baxtorian-falls"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hudon-waterfall-quest"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mcannonguard3"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mcannonguard4"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-otto-godblessed-baxtorian-falls"
 kind = "void"
 ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
 
@@ -272,123 +327,135 @@ impl = "content/647/maps/l39_54.jm2:1"
 [[facts]]
 id = "npc-0-39-54-brut-fishing-spot"
 section = "spawns"
-claim = "Spawns of 0_39_54_brut_fishing_spot: 647 file 5. Tiles (level:x,z): 647 [0:4,50 0:4,56 0:8,41 0:10,37 0:24,62]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_39_54_brut_fishing_spot. Void's spawn rows for this square have no row named 0_39_54_brut_fishing_spot; it has rows named fishing_spot_baxtorian_falls (not 0_39_54_brut_fishing_spot) at Void local x,z (level: prefix only where the Void row has a level field) [4,50 (line 9) 4,56 (line 10) 8,41 (line 11) 10,37 (line 12) 24,62 (line 13)]"
+sources = ["s289-n", "void-npc-0-39-54-brut-fishing-spot"]
 status = "gap"
 see = "npcs/0_39_54_brut_fishing_spot"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:4,50 0:4,56 0:8,41 0:10,37 0:24,62]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-almera-baxtorian-falls"
 section = "spawns"
-claim = "Spawns of almera_baxtorian_falls: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,42]"
-sources = ["void-npc"]
+claim = "Spawns of almera_baxtorian_falls inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,42 (line 17)]. The 289 map file for this square has no spawn named almera_baxtorian_falls; it has rows named almera_waterfall_quest (not almera_baxtorian_falls) at level:x,z [0:26,42] (1 rows in the file)"
+sources = ["s289-n", "void-npc-almera-baxtorian-falls"]
 status = "gap"
 see = "npcs/almera_baxtorian_falls"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-almera-waterfall-quest"
 section = "spawns"
-claim = "Spawns of almera_waterfall_quest: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:26,42]; 289 [0:26,42]"
-sources = ["s289-n"]
+claim = "Spawns of almera_waterfall_quest inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:26,42]"
+sources = ["s289-n", "void-npc-almera-waterfall-quest"]
 status = "gap"
 see = "npcs/almera_waterfall_quest"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brut-otto"
 section = "spawns"
-claim = "Spawns of brut_otto: 647 file 1. Tiles (level:x,z): 647 [0:5,31]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named brut_otto. Void's spawn rows for this square have no row named brut_otto; it has rows named otto_godblessed_baxtorian_falls (not brut_otto) at Void local x,z (level: prefix only where the Void row has a level field) [5,31 (line 14)]"
+sources = ["s289-n", "void-npc-brut-otto"]
 status = "gap"
 see = "npcs/brut_otto"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,31]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-baxtorian-falls"
 section = "spawns"
-claim = "Spawns of fishing_spot_baxtorian_falls: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:4,50 0:4,56 0:8,41 0:10,37 0:24,62]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_baxtorian_falls inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,50 (line 9) 4,56 (line 10) 8,41 (line 11) 10,37 (line 12) 24,62 (line 13)]. The 289 map file for this square has no spawn named fishing_spot_baxtorian_falls"
+sources = ["s289-n", "void-npc-fishing-spot-baxtorian-falls"]
 status = "gap"
 see = "npcs/fishing_spot_baxtorian_falls"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-baxtorian-falls"
 section = "spawns"
-claim = "Spawns of guard_baxtorian_falls: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,16]"
-sources = ["void-npc"]
+claim = "Spawns of guard_baxtorian_falls inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,16 (line 25)]. The 289 map file for this square has no spawn named guard_baxtorian_falls"
+sources = ["s289-n", "void-npc-guard-baxtorian-falls"]
 status = "gap"
 see = "npcs/guard_baxtorian_falls"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-baxtorian-falls-2"
 section = "spawns"
-claim = "Spawns of guard_baxtorian_falls_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,20]"
-sources = ["void-npc"]
+claim = "Spawns of guard_baxtorian_falls_2 inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,20 (line 26)]. The 289 map file for this square has no spawn named guard_baxtorian_falls_2"
+sources = ["s289-n", "void-npc-guard-baxtorian-falls-2"]
 status = "gap"
 see = "npcs/guard_baxtorian_falls_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hudon-baxtorian-falls"
 section = "spawns"
-claim = "Spawns of hudon_baxtorian_falls: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,28]"
-sources = ["void-npc"]
+claim = "Spawns of hudon_baxtorian_falls inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,28 (line 18)]. The 289 map file for this square has no spawn named hudon_baxtorian_falls; it has rows named hudon_waterfall_quest (not hudon_baxtorian_falls) at level:x,z [0:15,28] (1 rows in the file)"
+sources = ["s289-n", "void-npc-hudon-baxtorian-falls"]
 status = "gap"
 see = "npcs/hudon_baxtorian_falls"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hudon-waterfall-quest"
 section = "spawns"
-claim = "Spawns of hudon_waterfall_quest: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:15,28]; 289 [0:15,28]"
-sources = ["s289-n"]
+claim = "Spawns of hudon_waterfall_quest inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:15,28]"
+sources = ["s289-n", "void-npc-hudon-waterfall-quest"]
 status = "gap"
 see = "npcs/hudon_waterfall_quest"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard"
 section = "spawns"
-claim = "Spawns of mcannonguard: 647 file 0, 289 2. Tiles (level:x,z): 647 none; 289 [0:58,9 0:58,13]"
+claim = "Spawns of mcannonguard inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:58,9 0:58,13]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mcannonguard"
-note = "IMPL GAP: 289 spawns not in 647: 0:58,9 0:58,13"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:58,9 0:58,13"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard3"
 section = "spawns"
-claim = "Spawns of mcannonguard3: 647 file 1. Tiles (level:x,z): 647 [0:58,16]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mcannonguard3. Void's spawn rows for this square have no row named mcannonguard3; it has rows named guard_baxtorian_falls (not mcannonguard3) at Void local x,z (level: prefix only where the Void row has a level field) [58,16 (line 25)]"
+sources = ["s289-n", "void-npc-mcannonguard3"]
 status = "gap"
 see = "npcs/mcannonguard3"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard4"
 section = "spawns"
-claim = "Spawns of mcannonguard4: 647 file 1. Tiles (level:x,z): 647 [0:58,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mcannonguard4. Void's spawn rows for this square have no row named mcannonguard4; it has rows named guard_baxtorian_falls_2 (not mcannonguard4) at Void local x,z (level: prefix only where the Void row has a level field) [58,20 (line 26)]"
+sources = ["s289-n", "void-npc-mcannonguard4"]
 status = "gap"
 see = "npcs/mcannonguard4"
 impl = "content/647/maps/n39_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-otto-godblessed-baxtorian-falls"
 section = "spawns"
-claim = "Spawns of otto_godblessed_baxtorian_falls: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,31]"
-sources = ["void-npc"]
+claim = "Spawns of otto_godblessed_baxtorian_falls inside this mapsquare (world x 2496-2559, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,31 (line 14)]. The 289 map file for this square has no spawn named otto_godblessed_baxtorian_falls"
+sources = ["s289-n", "void-npc-otto-godblessed-baxtorian-falls"]
 status = "gap"
 see = "npcs/otto_godblessed_baxtorian_falls"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

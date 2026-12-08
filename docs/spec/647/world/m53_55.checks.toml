@@ -1,0 +1,369 @@
+[[checks]]
+fact = "npc-aberrant-spectre"
+claim_hash = "5d856731d0"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 62-75: 14 aberrant_spectre entries, all level = 1. Local = world minus (3392,3520); all 14 claimed tiles match their lines (67: 19,14; 71: 21,25; 62: 21,30; 72: 28,17; 68: 31,22; 63: 32,31; 73: 35,19; 64: 36,23; 65: 36,31; 74: 39,28; 69: 43,25; 66: 46,29; 75: 50,24; 70: 50,30). Numbers: 14, level 1, 14 line refs, all verified. Caveat: Bash disabled, so I read the working tree of Void main (e235f58 is a prefix of refs/heads/main) and did not read the commit object."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-demon"
+claim_hash = "ae5b47f359"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 96-109: 14 abyssal_demon entries, all level = 2. Local = world minus (3392,3520); all 14 claimed tiles match their lines (96: 16,53; 97: 19,44; 98: 19,50; 99: 19,56; 100: 21,53; 101: 22,42; 102: 23,49; 103: 26,47; 104: 27,42; 105: 29,53; 106: 30,50; 107: 31,45; 108: 34,49; 109: 35,52). Numbers: 14, level 2, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banshee"
+claim_hash = "9f63bc60a4"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 23-30: 8 banshee entries, no level field, matching the claim's unprefixed tiles. Local = world minus (3392,3520); all 8 match (23: 37,44; 24: 41,32; 25: 44,39; 26: 47,19; 27: 47,24; 28: 48,40; 29: 51,26; 30: 52,17). Numbers: 8, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "31bb3d534f"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 3-9 are the only bat entries inside x 3392-3455, z 3520-3583: 3418,3522 / 3425,3525 / 3429,3522 / 3432,3527 / 3434,3521 / 3445,3526 / 3411,3536 (local 26,2; 33,5; 37,2; 40,7; 42,1; 53,6; 19,16). void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml line 111: bat at 3411,3550 (local 19,30). That gives 8 in-square bats, matching the claim's 8 tiles with their line refs. Numbers: 8, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bloodveld"
+claim_hash = "46d7ddce7a"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 39-45 (bloodveld, not bloodveld_small): 6 entries, all level = 1. Local = world minus (3392,3520); all 6 match (39: 25,45; 40: 27,39; 42: 30,47; 43: 32,40; 44: 32,44; 45: 34,37). Numbers: 6, level 1, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bloodveld-small"
+claim_hash = "8dd6c4e081"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 32-38, 41, 46: 9 bloodveld_small entries, all level = 1. Local = world minus (3392,3520); all 9 match (32: 17,51; 33: 19,47; 34: 19,56; 35: 20,40; 36: 24,37; 37: 24,41; 38: 24,53; 41: 29,54; 46: 34,53). Numbers: 9, level 1, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand"
+claim_hash = "3cfe8a69b6"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 6, 12, 14 (crawling_hand): 3 entries with no level field. Local = world minus (3392,3520); all 3 match (6: 19,33; 12: 23,53; 14: 24,41). Numbers: 3, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-black"
+claim_hash = "8ad90265c1"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 3, 18, 20 (crawling_hand_black): 3 entries with no level field. Local = world minus (3392,3520); all 3 match (3: 18,43; 18: 28,47; 20: 38,51). Numbers: 3, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-blood"
+claim_hash = "f8356159c5"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 4 and 19 (crawling_hand_blood): 2 entries with no level field. Local = world minus (3392,3520); both match (4: 18,48; 19: 29,44). Numbers: 2, verified. Caveat: working tree of Void main, commit object not read (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-brown"
+claim_hash = "92abe0990d"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 8 (3412,3573), 16 (3418,3543), 21 (3439,3574): 3 spawns, local 20,53 / 26,23 / 47,54, no level field. Numbers 3, 8, 16, 21 and all coordinates match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-large"
+claim_hash = "e06e7d35b1"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml line 13 (3416,3559): 1 spawn, local 24,39, no level field. Numbers 1, 13, 24, 39 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-large-black"
+claim_hash = "5d8114c496"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 9 (3413,3561) and 22 (3442,3572): 2 spawns, local 21,41 / 50,52, no level field. Numbers 2, 9, 22, 21, 41, 50, 52 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-large-blood"
+claim_hash = "13e47c4612"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml line 10 (3415,3542): 1 spawn, local 23,22, no level field. Numbers 1, 10, 23, 22 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-large-brown"
+claim_hash = "6224a537fb"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 5 (3411,3547) and 17 (3419,3572): 2 spawns, local 19,27 / 27,52, no level field. Numbers 2, 5, 17, 19, 27, 52 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-large-ring"
+claim_hash = "c97d063e6b"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml line 7 (3411,3570): 1 spawn, local 19,50, no level field. Numbers 1, 7, 19, 50 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-ring"
+claim_hash = "c5654c7cbe"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 11 (3415,3551) and 15 (3417,3572): 2 spawns, local 23,31 / 25,52, no level field. Numbers 2, 11, 15, 23, 31, 25, 52 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gargoyle"
+claim_hash = "0241b3b445"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 77-84, all level = 2 under the Second floor comment: 8 spawns. Local coords 40,20 / 43,28 / 45,17 / 47,22 / 47,28 / 51,28 / 53,21 / 54,15 match the claim's 2: prefixed tiles and line numbers 77-84. Numbers 8 and all coordinates match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage"
+claim_hash = "2129055cc5"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 47 (3433,3556), 48 (3434,3563), 52 (3438,3555), 60 (3446,3575): 4 spawns of id infernal_mage (not _mix/_purple/_red/_white), level = 1, local 41,36 / 42,43 / 46,35 / 54,55. Numbers 4, 47, 48, 52, 60, 1 and coordinates match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage-mix"
+claim_hash = "75d48ed69d"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml lines 50 (3434,3575) and 56 (3442,3556): 2 spawns of id infernal_mage_mix, level = 1, local 42,55 / 50,36. Numbers 2, 50, 56, 1 and coordinates match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage-purple"
+claim_hash = "3e2b98ea2a"
+result = "ok"
+detail = "void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 49, 51, 53 (level = 1, first-floor section) are infernal_mage_purple at x,y 3434,3570 / 3435,3559 / 3439,3569. Local (x-3392, z-3520): 42,50 / 43,39 / 47,49. Count 3. No other infernal_mage_purple rows in the file. Numbers checked: 3, 1, 42, 50, 43, 39, 47, 49, lines 49, 51, 53, bounds 3392-3455 and 3520-3583 (53*64, 55*64 squares): all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage-red"
+claim_hash = "23ff9fe2da"
+result = "ok"
+detail = "void slayer_tower.npc-spawns.toml lines 54, 55, 59, 61 (level = 1) are infernal_mage_red at 3439,3575 / 3440,3564 / 3446,3569 / 3448,3573. Local: 47,55 / 48,44 / 54,49 / 56,53. Count 4. Numbers checked: 4, 1, 47, 55, 48, 44, 54, 49, 56, 53, lines 54, 55, 59, 61, bounds 3392-3455 and 3520-3583: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage-white"
+claim_hash = "b4155acead"
+result = "ok"
+detail = "void slayer_tower.npc-spawns.toml lines 57, 58 (level = 1) are infernal_mage_white at 3443,3560 / 3443,3572. Local: 51,40 / 51,52. Count 2. Numbers checked: 2, 1, 51, 40, 51, 52, lines 57, 58, bounds 3392-3455 and 3520-3583: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-slayer-tower"
+claim_hash = "25c7436f55"
+result = "ok"
+detail = "void slayer_tower.npc-spawns.toml line 110 (level = 1) is mysterious_ghost_slayer_tower at 3438,3545. Local: 46,25. Count 1. Numbers checked: 1, 1, 46, 25, line 110: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nechryael"
+claim_hash = "f641fa4002"
+result = "ok"
+detail = "void slayer_tower.npc-spawns.toml lines 85-95 (level = 2) are nechryael at 3433,3570 / 3435,3574 / 3437,3566 / 3439,3570 / 3441,3574 / 3443,3570 / 3444,3566 / 3445,3560 / 3446,3574 / 3447,3563 / 3449,3572. Local: 41,50 / 43,54 / 45,46 / 47,50 / 49,54 / 51,50 / 52,46 / 53,40 / 54,54 / 55,43 / 57,52. Count 11. Numbers checked: 11, 2, all 22 local coordinates, lines 85-95: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-bloodveld-1619"
+claim_hash = "1cc6b01fd0"
+result = "ok"
+detail = "Void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml@e235f58 (read from the ~/src/void working tree; git was unavailable, refs/heads/main is e235f58). No id 'bloodveld_1619' anywhere in the file. Nine 'bloodveld_small' rows at lines 32,33,34,35,36,37,38,41,46, all level = 1, local x,z = 17,51 19,47 19,56 20,40 24,37 24,41 24,53 29,54 34,53, matching the claim. Numbers checked: 9 rows (claim lists 9), line numbers 32-38/41/46, level 1, local coords; square bounds 3392-3455 / 3520-3583 are the mapsquare's (rows at x 3408-3449, z 3534-3576 fall inside them)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-secret-ghost15"
+claim_hash = "947786b002"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'secret_ghost15' in the file. Line 110: id 'mysterious_ghost_slayer_tower', x 3438, y 3545, level = 1, local 46,25. Numbers checked: line 110, local 46,25, level 1; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-abberant-spectre-1"
+claim_hash = "8b181439ed"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_abberant_spectre_1' in the file. 14 'aberrant_spectre' rows at lines 62-75, all level = 1. Local coords: 62=21,30; 63=32,31; 64=36,23; 65=36,31; 66=46,29; 67=19,14; 68=31,22; 69=43,25; 70=50,30; 71=21,25; 72=28,17; 73=35,19; 74=39,28; 75=50,24. All 14 match the claim's line numbers and coords. Count 14 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-abyssal"
+claim_hash = "e0fff8b6e8"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_abyssal' in the file. 14 'abyssal_demon' rows at lines 96-109, all level = 2. Local coords: 96=16,53; 97=19,44; 98=19,50; 99=19,56; 100=21,53; 101=22,42; 102=23,49; 103=26,47; 104=27,42; 105=29,53; 106=30,50; 107=31,45; 108=34,49; 109=35,52. All match. Numbers checked: 14 rows, lines 96-109, level 2, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-banshee-1"
+claim_hash = "94a80b23c2"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_banshee_1' in the file. 8 'banshee' rows at lines 23-30, no level field (so no level prefix, as the claim has none). Local coords: 23=37,44; 24=41,32; 25=44,39; 26=47,19; 27=47,24; 28=48,40; 29=51,26; 30=52,17. All match. Numbers checked: 8 rows, lines 23-30, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-1"
+claim_hash = "edd3fbec54"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_crawling_hand_1' in the file. Rows named exactly 'crawling_hand' are at lines 6, 12, 14: local 19,33; 23,53; 24,41. Those are the only three 'crawling_hand' rows and they match the claim. Numbers checked: lines 6/12/14, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-2"
+claim_hash = "fafe2bc30e"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_crawling_hand_2' in the file. Rows named exactly 'crawling_hand_black' are at lines 3, 18, 20: local 18,43; 28,47; 38,51. Line 9 is 'crawling_hand_large_black', a different name, correctly excluded. Numbers checked: lines 3/18/20, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-3"
+claim_hash = "d62e37da67"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_crawling_hand_3' in the file. Rows named exactly 'crawling_hand_brown' are at lines 8, 16, 21: local 20,53; 26,23; 47,54. Numbers checked: lines 8/16/21, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-4"
+claim_hash = "ce9e3252c5"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_crawling_hand_4' in the file. Rows named exactly 'crawling_hand_ring' are at lines 11, 15: local 23,31; 25,52. Numbers checked: lines 11/15, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-5"
+claim_hash = "9ba4d27507"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working tree; git unavailable). No id 'slayer_crawling_hand_5' in the file. Rows named exactly 'crawling_hand_blood' are at lines 4, 19: local 18,48; 29,44. Numbers checked: lines 4/19, local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-big-1"
+claim_hash = "3a9b67451f"
+result = "ok"
+detail = "Void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml@e235f58 (checked the working-tree copy; Bash was unavailable so the commit was not compared): no row named slayer_crawling_hand_big_1 (grep for slayer_ matches only line 110, mysterious_ghost_slayer_tower). crawling_hand_large occurs only at line 13, x=3416 y=3559 -> local 24,39, no level field so no prefix. Numbers: 3392, 3455, 3520, 3583 (all Void rows fall inside), 24, 39, line 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-big-2"
+claim_hash = "6fc5f798b8"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_crawling_hand_big_2 row. crawling_hand_large_black at line 9 x=3413 y=3561 -> 21,41 and line 22 x=3442 y=3572 -> 50,52; no level fields. Numbers 21,41, 50,52, lines 9 and 22 match; no other crawling_hand_large_black rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-big-3"
+claim_hash = "7d24ae91bb"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_crawling_hand_big_3 row. crawling_hand_large_brown at line 5 x=3411 y=3547 -> 19,27 and line 17 x=3419 y=3572 -> 27,52; no level fields. Numbers 19,27, 27,52, lines 5 and 17 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-big-4"
+claim_hash = "471cfddbaf"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_crawling_hand_big_4 row. crawling_hand_large_ring at line 7 x=3411 y=3570 -> 19,50 only; no level field. Numbers 19,50 and line 7 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-crawling-hand-big-5"
+claim_hash = "ea6f472484"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_crawling_hand_big_5 row. crawling_hand_large_blood at line 10 x=3415 y=3542 -> 23,22 only; no level field. Numbers 23,22 and line 10 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-1"
+claim_hash = "d6727dd398"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_infernal_mage_1 row. infernal_mage at lines 47 (3433,3556), 48 (3434,3563), 52 (3438,3555), 60 (3446,3575), all level = 1 -> 1:41,36 1:42,43 1:46,35 1:54,55. Numbers 4 rows, level 1, lines 47/48/52/60 and local coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-2"
+claim_hash = "ea9ae97577"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_infernal_mage_2 row. infernal_mage_red at lines 54 (3439,3575), 55 (3440,3564), 59 (3446,3569), 61 (3448,3573), all level = 1 -> 1:47,55 1:48,44 1:54,49 1:56,53. Numbers 4 rows, level 1, lines and coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-3"
+claim_hash = "7a80499450"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_infernal_mage_3 row. infernal_mage_white at lines 57 (3443,3560) and 58 (3443,3572), both level = 1 -> 1:51,40 1:51,52. Numbers 2 rows, level 1, lines and coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-4"
+claim_hash = "44659ae9d0"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_infernal_mage_4 row. infernal_mage_purple at lines 49 (3434,3570), 51 (3435,3559), 53 (3439,3569), all level = 1 -> 1:42,50 1:43,39 1:47,49. Numbers 3 rows, level 1, lines and coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-5"
+claim_hash = "2b1c62df2d"
+result = "ok"
+detail = "Void slayer_tower.npc-spawns.toml@e235f58 (working-tree copy, commit not compared): no slayer_infernal_mage_5 row. infernal_mage_mix at lines 50 (3434,3575) and 56 (3442,3556), both level = 1 -> 1:42,55 1:50,36. Numbers 2 rows, level 1, lines and coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-nechryael"
+claim_hash = "44625a3503"
+result = "ok"
+detail = "Void data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml lines 85-95: 11 rows with id 'nechryael' and level = 2, at x 3433-3449, y 3560-3574, all inside the square (x 3392-3455, z 3520-3583). Local x,z match the claim for every row: 41,50 (l85), 43,54 (l86), 45,46 (l87), 47,50 (l88), 49,54 (l89), 51,50 (l90), 52,46 (l91), 53,40 (l92), 54,54 (l93), 55,43 (l94), 57,52 (l95). Grep of ~/src/void (excluding target/) finds no 'slayer_nechryael' anywhere. Checked against the working-copy files; commit e235f58 was not verified because git commands were unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "2fc5a4f416"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 3-9 (id 'bat', no level field) and data/area/morytania/slayer_tower/slayer_tower.npc-spawns.toml line 111 (id 'bat', no level field). Rows inside the square (x 3392-3455, y 3520-3583) and local x,z: bat:3 (3418,3522) 26,2; bat:4 (3425,3525) 33,5; bat:5 (3429,3522) 37,2; bat:6 (3432,3527) 40,7; bat:7 (3434,3521) 42,1; bat:8 (3445,3526) 53,6; bat:9 (3411,3536) 19,16; slayer_tower:111 (3411,3550) 19,30. That is 8 rows, all matching the claim. Other bat rows in those files lie outside the square (x 3341-3389 or y 9xxx and up). Grep of ~/src/void (excluding target/) finds no 'small_bat' anywhere. Checked against the working-copy files; commit e235f58 was not verified because git commands were unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

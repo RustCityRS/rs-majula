@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-boulder"
+claim_hash = "d58572953d"
+result = "ok"
+detail = "void crab.npc-spawns.toml (working tree, not checked at e235f58): 27 boulder rows at lines 83-109, all inside x 2496-2559 and z 10112-10175. Local tiles match: line 83 (2497,10165)->1,53; line 84 ->4,50; line 85 ->8,49; line 86 ->8,54; line 87 ->12,47; line 88 ->12,52; line 89 ->16,48; line 90 ->17,52; line 91 ->20,49; line 92 ->22,53; line 93 ->25,46; line 94 ->25,51; line 95 ->27,54; line 96 ->30,51; line 97 ->32,49; line 98 ->35,53; line 99 ->36,48; line 100 ->40,50; line 101 ->41,46; line 102 ->42,54. The 7 unlisted rows (lines 103-109) give 44,50 46,54 48,46 50,38 50,43 50,53 53,41. Count 27 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-egg"
+claim_hash = "fcad7fc4a1"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml (working tree, not checked at e235f58): 2 dagannoth_egg rows inside the square, lines 7 and 8 at (2546,10142) and (2546,10144), i.e. local 50,30 and 50,32. All other dagannoth_egg rows (lines 9-39) have x <= 2492, outside the square. Count 2 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88"
+claim_hash = "fe8889b284"
+result = "ok"
+detail = "void dagannoth.npc-spawns.toml (working tree, not checked at e235f58): dagannoth_waterbirth_range_88 rows at lines 98-136, 39 rows, all inside the square (x 2497-2550, y 10120-10134). Listed tiles match: line 98 (2497,10129)->1,17; line 99 ->3,14; line 100 ->3,16; line 101 ->4,11; line 102 ->6,13; line 103 ->8,16; line 104 ->9,14; line 105 ->12,16; line 106 ->13,13; line 107 ->15,18; line 108 ->17,17; line 109 ->19,12; line 110 ->19,15; line 111 ->22,9; line 112 ->22,17; line 113 ->23,14; line 114 ->25,10; line 115 ->26,8; line 116 ->26,13; line 117 ->27,16. 20 listed + 19 more = 39, matching the claim. The _2 variants and the other range_88 rows lie outside x 2496-2559."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-door-support-east"
+claim_hash = "4162e3171a"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml (working tree, not checked at e235f58): 1 door_support_east row, line 5 at (2543,10143), i.e. local 47,31. Count 1 and tile 47,31 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-door-support-north"
+claim_hash = "bebc278f64"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml (working tree, not checked at e235f58): 1 door_support_north row, line 6 at (2545,10141), i.e. local 49,29. Count 1 and tile 49,29 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-door-support-south"
+claim_hash = "468e15003d"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml (working tree, not checked at e235f58): 1 door_support_south row, line 4 at (2545,10145), i.e. local 49,33. Count 1 and tile 49,33 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wallasalki"
+claim_hash = "d9d21798c4"
+result = "ok"
+detail = "Source: void data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml, read from the working-tree copy. Bash is disabled in this session, so I could not run git show e235f58 and did not confirm that the working tree matches that commit. Lines 3-31 are 29 wallasalki rows with no level field (Waterbirth Dungeon sub-level 1), x 2496-2536, y 10141-10150. Local coordinates are x-2496 and y-10112; every listed tile matches (line 3 2496,10148 -> 0,36; line 22 2520,10148 -> 24,36). The 9 unlisted rows (lines 23-31) are the '+9 more'. Lines 33-51 have x 1796-1892 and y 4361-4409 and fall outside the bounds. Numbers: 29 in-bounds rows = claim 29; the bounds 2496 and 10112 match source rows; 2559 and 10175 and the square 39,158 (39x64=2496, 158x64=10112) come from the task framing, not from the void file. Source is later void code, so no source-late check was applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dagannoth-weak-door-north"
+claim_hash = "4a1ef1cf66"
+result = "ok"
+detail = "void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml line 4: { id = 'door_support_south', x = 2545, y = 10145 } = local 49,33 (2545-2496, 10145-10112). Grep of void data finds no 'dagannoth_weak_door_north' row. Numbers 49, 33, line 4 match; 2496/2559/10112/10175 are the query window, not file values. Read the working-tree copy; commit e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-weak-door-south"
+claim_hash = "10819500f2"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 6: { id = 'door_support_north', x = 2545, y = 10141 } = local 49,29 (2545-2496, 10141-10112). Grep finds no 'dagannoth_weak_door_south' row. Numbers 49, 29, line 6 match; bounds are the query window. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-weak-door-west"
+claim_hash = "7be58840f8"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 5: { id = 'door_support_east', x = 2543, y = 10143 } = local 47,31 (2543-2496, 10143-10112). Grep finds no 'dagannoth_weak_door_west' row. Numbers 47, 31, line 5 match; bounds are the query window. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-egg1"
+claim_hash = "caab937abf"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 7: { id = 'dagannoth_egg', x = 2546, y = 10142 } = local 50,30; line 8: x = 2546, y = 10144 = local 50,32. These are the only dagannoth_egg rows inside the square (all other egg rows have x outside 2496-2559). Grep finds no 'dungeon_dagganoth_egg1' row. Numbers 50, 30, 32, lines 7 and 8 match. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter"
+claim_hash = "64f9d8baf4"
+result = "ok"
+detail = "dagannoth.npc-spawns.toml lines 98-136 are all dagannoth_waterbirth_range_88 inside the square (39 rows; lines 3-96 and 137+ are outside x/y bounds). Lines 98-117 match the listed local coords, e.g. line 98 x=2497,y=10129 = 1,17; line 117 x=2523,y=10128 = 27,16. The claim's '+19 more' = lines 118-136, so 39 total matches. Grep finds no 'dungeon_dagganoth_lighter' row. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-magic-monster"
+claim_hash = "88eb11099d"
+result = "ok"
+detail = "wallasalki.npc-spawns.toml lines 3-31 are all 'wallasalki' inside the square (29 rows; lines 33+ and wallasalki_1 at line 38 are outside x bounds). Lines 3-22 match the listed local coords, e.g. line 3 x=2496,y=10148 = 0,36; line 22 x=2520,y=10148 = 24,36. The claim's '+9 more' = lines 23-31, so 29 total matches. Grep finds no 'dungeon_dagganoth_magic_monster' row. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rockcrab-hidden"
+claim_hash = "20f8c9f4f8"
+result = "ok"
+detail = "crab.npc-spawns.toml lines 83-109 are all 'boulder' inside the square (27 rows; boulder_light at 110+ and rock/rock_1 entries are outside bounds). Lines 83-102 match the listed local coords, e.g. line 83 x=2497,y=10165 = 1,53; line 102 x=2538,y=10166 = 42,54. The claim's '+7 more' = lines 103-109, so 27 total matches. Grep finds no 'giant_rockcrab_hidden' row. Working-tree copy read; e235f58 not compared (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

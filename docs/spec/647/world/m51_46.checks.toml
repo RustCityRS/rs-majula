@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-bandit-bandit-camp-6"
+claim_hash = "2c445341fa"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml lines 34-38 (working tree; commit e235f58 not checked, git was unavailable) list bandit_bandit_camp_6 at x,y 3272,2977 / 3280,2957 / 3281,2969 / 3293,2959 / 3302,2977. Minus the square origin (3264,2944) these are local 8,33 / 16,13 / 17,25 / 29,15 / 38,33, which matches the claim's five tiles and the count of 5. Numbers checked: 5, 34-38, 8,33, 16,13, 17,25, 29,15, 38,33. Bandit_camp/bandit_camp.npc-spawns.toml has 12 more bandit_bandit_camp_6 rows at x 3165-3187, outside this square, so not counted. Square bounds 3264/3327/2944/3007 come from the claim header, not the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-snake"
+claim_hash = "f98234b825"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml lines 17-26 (working tree; commit e235f58 not checked) list desert_snake at x,y 3266,2955 / 3271,2967 / 3279,2957 / 3280,2965 / 3280,2975 / 3284,2959 / 3288,2972 / 3294,2964 / 3295,2955 / 3295,2978. Minus (3264,2944) these are local 2,11 / 7,23 / 15,13 / 16,21 / 16,31 / 20,15 / 24,28 / 30,20 / 31,11 / 31,34, which match all ten claimed tiles and the count of 10. Lines 27-31 (x 3396-3429) are outside the square and were not counted. Numbers checked: 10, 17-26, and all ten coordinate pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-feud-desert-snake"
+claim_hash = "6447826d34"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml lines 17-26 (working tree; commit e235f58 not checked, git was unavailable) list ten rows named desert_snake, with no row named feud_desert_snake anywhere in the file. Absolute x,y 3266,2955 / 3271,2967 / 3279,2957 / 3280,2965 / 3280,2975 / 3284,2959 / 3288,2972 / 3294,2964 / 3295,2955 / 3295,2978 minus origin 3264,2944 give local 2,11 / 7,23 / 15,13 / 16,21 / 16,31 / 20,15 / 24,28 / 30,20 / 31,11 / 31,34, matching all ten claimed tiles. Lines 27-31 are outside the square and not counted. Rows have no level field, so no level prefix. Numbers checked: 17-26, 10, 2,11, 7,23, 15,13, 16,21, 16,31, 20,15, 24,28, 30,20, 31,11, 31,34. The square bounds 3264/3327/2944/3007 are not in the source; they are mapsquare arithmetic (51x64=3264, 46x64=2944, +63) from the claim header."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-free"
+claim_hash = "799182c33f"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml lines 34-38 (working tree; commit e235f58 not checked, git was unavailable) list five rows named bandit_bandit_camp_6, with no row named fourdiamonds_sword_bandit_free anywhere in the file. Absolute x,y 3272,2977 / 3280,2957 / 3281,2969 / 3293,2959 / 3302,2977 minus origin 3264,2944 give local 8,33 / 16,13 / 17,25 / 29,15 / 38,33, matching all five claimed tiles. Rows have no level field, so no level prefix. Numbers checked: 34-38, 5, 8,33, 16,13, 17,25, 29,15, 38,33. The square bounds 3264/3327/2944/3007 are not in the source; they are mapsquare arithmetic (51x64=3264, 46x64=2944, +63) from the claim header."
+checked = "2026-12-08"
+by = "haiku-5.5"

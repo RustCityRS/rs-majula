@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "4de2052fc5"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree (not verified at e235f58: Bash is disabled, so I could not run git show). Rows with id magic_construct_dungeoneering and x=379 in the mapsquare (x 320-383) with y in 4736-4799: line 31 (379,4739), line 32 (379,4755), line 33 (379,4771), line 34 (379,4787). Line 30 (y=4707) and line 35 (y=4803) fall outside. Local coords (x-320, y-4736): 59,3 / 59,19 / 59,35 / 59,51. Rows have no level field, so no level prefix. Numbers checked: count 4 (source 4), local x 59 (379-320), local z 3, 19, 35, 51 (4739-4736, 4755-4736, 4771-4736, 4787-4736). All match. Void is later code, so this checks only that the code says the claim. Re-check the pinned commit e235f58 before relying on this."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "8837c73e5f"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree; git was unavailable, so e235f58 itself was not compared). No row named rand_bc_golem_active exists in the Void tree (Grep for rand_bc_golem found only rand_bc_golem_broken_arm/_broken_head/_broken_leg/_dormant in dungeon_monster.npcs.toml). Lines 31-34 are magic_construct_dungeoneering rows at world (379,4739), (379,4755), (379,4771), (379,4787). Local coords: x 379-320=59; z 4739-4736=3, 4755→19, 4771→35, 4787→51, giving [59,3 59,19 59,35 59,51]. These four rows are the only ones in the square (x 320-383, z 4736-4799); the rows at 4707 and 4803 fall outside. The rows have no level field, so no level prefix. Numbers checked: 320, 383, 4736, 4799, 59, 3, 19, 35, 51, lines 31-34, four rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,154 @@
+[[checks]]
+fact = "take-big-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) has no pickup-to-backpack line; its 'Take' default action (line 18) and 'F1: Backpack inventory' (line 58) do not contradict it. Respawn time and full-inventory message are not asserted by the claim's sources and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-chaosrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) has no pickup-to-backpack line; its 'Take' default action (line 18) and 'F1: Backpack inventory' (line 58) do not contradict it. Respawn time and full-inventory message are not asserted by the claim's sources and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-uncut-sapphire"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) has no pickup-to-backpack line; its 'Take' default action (line 18) and 'F1: Backpack inventory' (line 58) do not contradict it. Respawn time and full-inventory message are not asserted by the claim's sources and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat"
+claim_hash = "203aea20a3"
+result = "ok"
+detail = "289 content/289/maps/n43_60.jm2 (worktree copy) lines 7,9,11: troll_mountain_goat at 0 46 2, 0 50 1, 0 55 3 -> 3 spawns at level 0 (46,2), (50,1), (55,3), matching the claimed 289 tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat-smaller"
+claim_hash = "4b299cd19a"
+result = "ok"
+detail = "289 content/289/maps/n43_60.jm2 (worktree copy) line 10: troll_mountain_goat_smaller at 0 52 3 -> 1 spawn at level 0 (52,3), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-ice-wolf-1"
+claim_hash = "45368a95d9"
+result = "ok"
+detail = "289 content/289/maps/n43_60.jm2 (worktree copy) lines 1,3,4,5,6,8: trollromance_ice_wolf_1 at 0 9 23, 0 17 14, 0 17 21, 0 38 12, 0 41 7, 0 49 8 -> 6 spawns, matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-ice-wolf-2"
+claim_hash = "8394b55cbc"
+result = "ok"
+detail = "289 content/289/maps/n43_60.jm2 (worktree copy) line 2: trollromance_ice_wolf_2 at 0 12 18 -> 1 spawn at level 0 (12,18), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaosrune"
+claim_hash = "6459373c13"
+result = "ok"
+detail = "s289-o content/289/maps/o43_60.jm2 line 1: '0 9 5: chaosrune 1' gives 289 level 0 at [9,5] (1 spawn). Matches claim. 289 is later code, so no source-late; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-brambickle-trollweiss"
+claim_hash = "24101b81ea"
+result = "ok"
+detail = "Void trollweiss.npc-spawns.toml@e235f58 line 5: brambickle_trollweiss x=2786 y=3862 = local 34,22 (in square 2752-2815 / 3840-3903); count 1. 289 n43_60.jm2 has no brambickle spawn. Numbers checked: Void 1, 34,22, line 5. Code-only match; no May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-big-bones"
+claim_hash = "d9fb26033b"
+result = "ok"
+detail = "Void data/area/troll_country/trollweiss/trollweiss.item-spawns.toml@e235f58 line 5 big_bones x=2766 y=3855 = local 14,15, delay = 50; count 1. 289 content/289/maps/o43_60.jm2 line 2: 0 15 15 big_bones 1. Numbers checked: 289 1, Void 1, 15,15, 14,15, line 5, delay 50. Code-only match; no May 2011 dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaos-rune"
+claim_hash = "ebe373dadd"
+result = "ok"
+detail = "Void trollweiss.item-spawns.toml@e235f58 line 4 chaos_rune x=2761 y=3845 = local 9,5, delay = 200; count 1. Numbers checked: Void 1, 9,5, line 4, delay 200. Code-only match; no May 2011 dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-uncut-sapphire"
+claim_hash = "34152e383a"
+result = "ok"
+detail = "289 source s289-o (content/289/maps/o43_60.jm2, line 3) reads `0 36 30: uncut_sapphire 1`, which matches level 0, local x 36, z 30, count 1. Void source void-item-uncut-sapphire (trollweiss.item-spawns.toml line 3) reads `{ id = \"uncut_sapphire\", x = 2788, y = 3870, delay = 500, members = true }`; local x = 2788-2752 = 36, z = 3870-3840 = 30, delay = 500, and the row has no level field, so no prefix. The file has no other uncut_sapphire row. Numbers checked: bounds 2752/2815/3840/3903 (from the mapsquare header, consistent with 43,60), 289 count 1, Void count 1, level 0, 36, 30, line 3, delay 500. Caveat: the Void file was read from the working tree at ~/src/void, not from commit e235f58 (Bash was unavailable to run git show), so the cited commit itself was not confirmed. Void is later code, so no source-late check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-explorer-mountain"
+claim_hash = "4df1c0d4e1"
+result = "ok"
+detail = "289 content/289/maps/n43_60.jm2 has 11 rows, none named aluft_gnome_explorer_mountain (names: trollromance_ice_wolf_1/2, troll_mountain_goat, troll_mountain_goat_smaller). Void trollweiss.npc-spawns.toml line 5 is brambickle_trollweiss at x=2786, y=3862, which is local 34,22 (2786-2752=34, 3862-3840=22). Numbers 34, 22 and line 5 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-wolf-trollweiss"
+claim_hash = "593263a9ed"
+result = "ok"
+detail = "Void ice_wolf.npc-spawns.toml lines 3, 5, 7 are ice_wolf_trollweiss at (2761,3863), (2769,3854), (2790,3852), which are local 9,23 / 17,14 / 38,12. In-bounds count 3 matches 'Void 3'. Tiles and line numbers match. Void rows have no level field, so no prefix. 289 has no ice_wolf_trollweiss; it has 6 trollromance_ice_wolf_1 rows (lines 1,3,4,5,6,8: 9,23; 17,14; 17,21; 38,12; 41,7; 49,8), matching the claim. Numbers 3, 6, 9,23, 17,14, 38,12 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-wolf-trollweiss-2"
+claim_hash = "b8da78825b"
+result = "ok"
+detail = "Void ice_wolf.npc-spawns.toml lines 4, 6, 8, 9 are ice_wolf_trollweiss_2 at (2764,3858), (2769,3861), (2793,3847), (2801,3848), which are local 12,18 / 17,21 / 41,7 / 49,8. In-bounds count 4 matches 'Void 4'. Line numbers and tiles match. 289 has no ice_wolf_trollweiss_2; it has 1 trollromance_ice_wolf_2 row at 0 12,18 (line 2), matching. The 6 trollromance_ice_wolf_1 rows also match. Numbers 4, 12,18, 17,21, 41,7, 49,8, 1, 6 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss"
+claim_hash = "10dfae45a3"
+result = "ok"
+detail = "Void trollweiss.npc-spawns.toml lines 2, 3 are mountain_goat_trollweiss at (2802,3841), (2807,3843), which are local 50,1 and 55,3. In-bounds count 2 matches 'Void 2'. Line numbers and tiles match. 289 has no mountain_goat_trollweiss; it has 3 troll_mountain_goat rows at 0 46,2 / 0 50,1 / 0 55,3, matching '3 rows'. Numbers 2, 3, 50,1, 55,3 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss-2"
+claim_hash = "e08bcd553b"
+result = "ok"
+detail = "Void trollweiss.npc-spawns.toml line 4 is mountain_goat_trollweiss_2 at (2804,3843), which is local 52,3. In-bounds count 1 matches 'Void 1'. 289 has no mountain_goat_trollweiss_2; it has 1 troll_mountain_goat_smaller row at 0 52,3 (line 10), matching. Numbers 1, 4, 52,3 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-goat-trollweiss-3"
+claim_hash = "a3db026f42"
+result = "ok"
+detail = "Void trollweiss.npc-spawns.toml line 6 is mountain_goat_trollweiss_3 at (2798,3842), which is local 46,2. In-bounds count 1 matches 'Void 1'. 289 has no mountain_goat_trollweiss_3; it has 3 troll_mountain_goat rows (0 46,2 / 0 50,1 / 0 55,3), matching '3 rows'. Numbers 1, 6, 46,2 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat2"
+claim_hash = "1d7a7f9d3c"
+result = "ok"
+detail = "289 n43_60.jm2 has no troll_mountain_goat2; it has 3 troll_mountain_goat rows (0 46,2 / 0 50,1 / 0 55,3), matching. Void trollweiss.npc-spawns.toml has no troll_mountain_goat2; line 6 is mountain_goat_trollweiss_3 at local 46,2, matching. Numbers 3, 6, 46,2, 50,1, 55,3 match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,225 @@
+[[checks]]
+fact = "npc-mugger"
+claim_hash = "533e2d4110"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 line 9: '0 10 49: mugger' (1 spawn, tile 10,49). Claim matches. The only Void mugger (3011,3255) is outside the square, and the claim does not count it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate1"
+claim_hash = "1eb284f567"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 line 6: '0 6 55: pirate1' (1 spawn, tile 6,55). Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief1"
+claim_hash = "43e1cecf15"
+result = "ok"
+detail = "289 n47_49.jm2 line 7: 0 6 59: thief1 (only thief1 line in the file). Claim cites 289 only, and it matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wormbrain"
+claim_hash = "cb33b87d10"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 line 5: '0 6 50: wormbrain' (level 0, x 6, z 50), the only wormbrain line in the file. Matches the claim '289 1, tiles 0:6,50'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-knight"
+claim_hash = "7d913db41e"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 80: black_knight x=3018 y=3180 gives local 10,44, no level field, count 1. 289 n47_49.jm2 line 10: '0 11 46: black_knight', count 1. Bounds 3008/3136 are the local offset (3018-3008=10, 3180-3136=44)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-capn-hand"
+claim_hash = "f894188ad1"
+result = "ok"
+detail = "Void line 32: capn_hand x=3015 y=3191 gives local 7,55, count 1. 289 n47_49.jm2 has 10 spawn lines (rat, wormbrain, pirate1, thief1, mugger, black_knight) and no capn_hand."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crab"
+claim_hash = "bed4290fba"
+result = "ok"
+detail = "Void lines 5-10, crab: line 5 (3028,3158)->20,22; line 6 (3025,3156)->17,20; line 7 (3022,3157)->14,21; line 8 (3019,3154)->11,18; line 9 (3020,3146)->12,10; line 10 (3013,3141)->5,5. Count 6. 289 n47_49.jm2 has no crab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger-port-sarim"
+claim_hash = "74adc1f14b"
+result = "ok"
+detail = "Void line 39: mugger_port_sarim x=3018 y=3189 gives local 10,53, count 1. 289 n47_49.jm2 has no mugger_port_sarim (it has 'mugger' at 0:10,49)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-port-sarim"
+claim_hash = "d75fb54868"
+result = "ok"
+detail = "Void line 37: pirate_port_sarim x=3013 y=3192 gives local 5,56, count 1. 289 n47_49.jm2 has no pirate_port_sarim (it has 'pirate1' at 0:6,55)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard"
+claim_hash = "a2d610acf5"
+result = "ok"
+detail = "Void line 75: port_sarim_guard x=3016 y=3184 level=1 gives 1:8,48, count 1. 289 n47_49.jm2 has no port_sarim_guard."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-1"
+claim_hash = "7d9417e375"
+result = "ok"
+detail = "Void line 76: port_sarim_guard_1 x=3016 y=3182 level=1 gives 1:8,46, count 1. 289 n47_49.jm2 has no port_sarim_guard_1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-2"
+claim_hash = "48ead146da"
+result = "ok"
+detail = "Void line 77: port_sarim_guard_2 x=3011 y=3181 level=1 gives 1:3,45, count 1. 289 n47_49.jm2 has no port_sarim_guard_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-3"
+claim_hash = "03f34a6a79"
+result = "ok"
+detail = "Void line 78: port_sarim_guard_3 x=3019 y=3180 level=1 gives 1:11,44, count 1. 289 n47_49.jm2 has no port_sarim_guard_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-4"
+claim_hash = "7db8800486"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml@e235f58 line 79: port_sarim_guard_4 x=3012 y=3185 level=1 -> local 1:4,49; one row, so Void 1. 289 n47_49.jm2 (10 lines) has no port_sarim_guard_4. Numbers checked: 1, 4, 49, line 79."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-6"
+claim_hash = "eeb16b54a5"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml@e235f58 line 4: port_sarim_guard_6 x=3018 y=3179 level=2 -> local 2:10,43; one row, so Void 1. 289 n47_49.jm2 has no port_sarim_guard_6. Numbers checked: 1, 2, 10, 43, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-port-sarim-guard-sleeping"
+claim_hash = "5ca2e9bd24"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml@e235f58 line 3: port_sarim_guard_sleeping x=3019 y=3185, no level field -> local 11,49; one row, so Void 1. 289 n47_49.jm2 has no port_sarim_guard_sleeping. Numbers checked: 1, 11, 49, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "43806f06ab"
+result = "ok"
+detail = "Void @e235f58 lines 11-15 (rat): 3013,3194 -> 5,58 (l11); 3013,3190 -> 5,54 (l12); 3011,3189 -> 3,53 (l13); 3013,3183 -> 5,47 (l14); 3015,3182 -> 7,46 (l15); so Void 5. 289 n47_49.jm2 lines 1,2,3,4,8 are rats at 0 3 53, 0 5 48, 0 5 54, 0 5 58, 0 7 46; so 289 5. Numbers checked: 289 5, Void 5, all 10 coordinates, lines 11-15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rick-turpentine"
+claim_hash = "e5bce449a3"
+result = "ok"
+detail = "Void @e235f58 line 31: rick_turpentine x=3017 y=3189 -> local 9,53; one row, so Void 1. 289 n47_49.jm2 has no rick_turpentine. Numbers checked: 1, 9, 53, line 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-security-guard-port-sarim"
+claim_hash = "2ac9f7851b"
+result = "ok"
+detail = "Void @e235f58 line 52: security_guard_port_sarim x=3010 y=3187 level=1 -> local 1:2,51; one row, so Void 1. 289 n47_49.jm2 has no security_guard_port_sarim. Numbers checked: 1, 2, 51, line 52."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-blue"
+claim_hash = "31c8263872"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 16 (working tree ~/src/void; @e235f58 not checked, Bash unavailable): { id = trader_crewmember_blue, x = 3039, y = 3193 }, no level field. Local x,z = 3039-3008 = 31, 3193-3136 = 57. Only trader_crewmember_blue row in the file. 289 content/289/maps/n47_49.jm2: no trader_crewmember_blue line (grep for trader|crewmember|stan|wormbrain matched only '0 6 50: wormbrain'). Numbers checked: bounds 3008/3071/3136/3199 (47*64, 49*64, +63), count 1, tile 31,57, line 16; all match. Void and 289 are later code, judged on whether the code says the claim only; no May 2011 source was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-hat"
+claim_hash = "c723cec67c"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 17 (working tree; @e235f58 not checked): { id = trader_crewmember_hat, x = 3042, y = 3192 }, no level field. Local x,z = 3042-3008 = 34, 3192-3136 = 56. Only trader_crewmember_hat row. 289 content/289/maps/n47_49.jm2: no trader_crewmember_hat line. Numbers checked: bounds 3008/3071/3136/3199, count 1, tile 34,56, line 17; all match. Void and 289 are later code, judged on code only; no May 2011 source opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-stan"
+claim_hash = "1b42f85749"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 18 (working tree; @e235f58 not checked): { id = trader_stan, x = 3033, y = 3192 }, no level field. Local x,z = 3033-3008 = 25, 3192-3136 = 56. Only trader_stan row. 289 content/289/maps/n47_49.jm2: no trader_stan line. Numbers checked: bounds 3008/3071/3136/3199, count 1, tile 25,56, line 18; all match. Void and 289 are later code, judged on code only; no May 2011 source opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wormbrain-port-sarim"
+claim_hash = "78f4ad2dfe"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 72 (working tree; @e235f58 not checked): { id = wormbrain_port_sarim, x = 3014, y = 3189 }, no level field. Local x,z = 3014-3008 = 6, 3189-3136 = 53. Only wormbrain_port_sarim row. 289 content/289/maps/n47_49.jm2: the only wormbrain line is '0 6 50: wormbrain' (grep); no wormbrain_port_sarim. Numbers checked: bounds 3008/3071/3136/3199, count 1, tile 6,53, line 72; all match. Void and 289 are later code, judged on code only; no May 2011 source opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-crab-1"
+claim_hash = "a34054d1bb"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 has 10 rows (rat, wormbrain, pirate1, thief1, mugger, black_knight), none named crab_1 or crab. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml (working-tree copy; commit e235f58 not verified) has no crab_1 row (grep). It has 6 rows named crab at lines 5-10: line 5 (3028,3158)=local 20,22; line 6 (3025,3156)=17,20; line 7 (3022,3157)=14,21; line 8 (3019,3154)=11,18; line 9 (3020,3146)=12,10; line 10 (3013,3141)=5,5. No level field on these rows. Local = world minus 3008,3136. Numbers checked: 5,5 11,18 12,10 14,21 17,20 20,22 lines 10,8,9,7,6,5, count 6, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rick-turpentine-8641"
+claim_hash = "83eb8c613c"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 has no rick_turpentine_8641 row (only rat, wormbrain, pirate1, thief1, mugger, black_knight). Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml (working-tree copy; commit e235f58 not verified) has no rick_turpentine_8641 row (grep). Line 31 is rick_turpentine at (3017,3189)=local 9,53, with members=true and no level field. Numbers checked: 9,53, line 31 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man3"
+claim_hash = "66a237315b"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 has no sailing_transport_trader_stan_crew_man3 row. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml (working-tree copy; commit e235f58 not verified) has no sailing_transport_trader_stan_crew_man3 row (grep for sailing_transport_trader_stan_crew found none). Line 17 is trader_crewmember_hat at (3042,3192)=local 34,56. Numbers checked: 34,56, line 17 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman3"
+claim_hash = "4e966a5f7c"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 has no sailing_transport_trader_stan_crew_woman3 row. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml (working-tree copy; commit e235f58 not verified) has no sailing_transport_trader_stan_crew_woman3 row. Line 16 is trader_crewmember_blue at (3039,3193)=local 31,57. Numbers checked: 31,57, line 16 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-port-sarim-2"
+claim_hash = "71214e966d"
+result = "ok"
+detail = "289 content/289/maps/n47_49.jm2 line 7 is '0 6 59: thief1' (level 0, local 6,59); it has exactly one thief1 row and no thief_port_sarim_2 row. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 38 is thief_port_sarim_2 at (3014,3195)=local 6,59, the only such row, with members=true and no level field. Numbers checked: 6,59, line 38, 1 row, level 0 all match. The mapsquare bounds (3008-3071, 3136-3199) are the square frame; the Void row's coordinates fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

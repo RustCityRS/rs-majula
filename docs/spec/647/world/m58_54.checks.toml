@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-bill-teach-port-phasmatys"
+claim_hash = "66a07ec601"
+result = "ok"
+detail = "Void data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml line 58: { id = \"bill_teach_port_phasmatys\", x = 3713, y = 3497, level = 1 }. Numbers checked: count 1 (one row); local x 3713-3712 = 1; local z 3497-3456 = 41; level 1 prefix present; line 58; inside bounds. Read from the working tree, since Bash is disabled and I could not confirm the file matches e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "5ee837dd6e"
+result = "ok"
+detail = "Void port_phasmatys.npc-spawns.toml: line 5 { id = \"rat\", x = 3713, y = 3492 } -> local 1,36; line 4 { id = \"rat\", x = 3714, y = 3498 } -> local 2,42; line 3 { id = \"rat\", x = 3715, y = 3502, level = 1 } -> local 3,46 with level 1. Numbers checked: count 3 (three rat rows in the file); local coordinates 1,36 / 2,42 / 3,46 (all computed as x-3712, z-3456); line numbers 5 / 4 / 3; level 1 on the third row; all inside bounds. Read from the working tree, since Bash is disabled and I could not confirm the file matches e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-npc-3157"
+claim_hash = "d0f0f8c9c0"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml line 58: { id = \"bill_teach_port_phasmatys\", x = 3713, y = 3497, level = 1, members = true }. For square origin (3712, 3456) that is local x 1, z 41, level 1, matching [1:1,41]. The string npc_3157 does not appear in that file or anywhere in the data/area/morytania/port_phasmatys folder. Numbers checked: 58 (line), 1 (local x and level), 41 (local z), 3712/3456 (square origin, from the claim's bounds, not stated in the source), 3713/3497 (source coordinates). The check ran against the working tree at ~/src/void; commit e235f58 was not verified because Bash is unavailable in this session."
+checked = "2026-12-08"
+by = "haiku-5.5"

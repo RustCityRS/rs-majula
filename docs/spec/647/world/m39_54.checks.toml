@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-almera-waterfall-quest"
+claim_hash = "7aac5bbbbd"
+result = "ok"
+detail = "289 content/289/maps/n39_54.jm2 line 2: '0 26 42: almera_waterfall_quest', one entry, matches '289 1 at [0:26,42]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hudon-waterfall-quest"
+claim_hash = "8ac4b30fb6"
+result = "ok"
+detail = "289 content/289/maps/n39_54.jm2 line 1: '0 15 28: hudon_waterfall_quest', one entry, matches '289 1 at [0:15,28]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard"
+claim_hash = "a26f421908"
+result = "ok"
+detail = "289 content/289/maps/n39_54.jm2 lines 3-4: '0 58 9: mcannonguard' and '0 58 13: mcannonguard', two entries, matches '289 2 at [0:58,9 0:58,13]'. The 'not in 647' gap note is a statement about the 647 file and was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fishing-spot-baxtorian-falls"
+claim_hash = "eb977c5002"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml lines 9-13 are fishing_spot_baxtorian_falls at world 2500,3506 / 2500,3512 / 2504,3497 / 2506,3493 / 2520,3518 = local 4,50 / 4,56 / 8,41 / 10,37 / 24,62; these are the only in-bounds rows of that name, so count 5 matches. 289 n39_54.jm2 has no fishing_spot_baxtorian_falls spawn. Numbers checked: 5, 4,50, 4,56, 8,41, 10,37, 24,62, lines 9-13 all match. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-baxtorian-falls"
+claim_hash = "b436a7aac7"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml line 25: guard_baxtorian_falls at world 2554,3472 = local 58,16; the only in-bounds row of that name, so count 1 matches. 289 n39_54.jm2 has no guard_baxtorian_falls (only mcannonguard at 0 58 9 and 0 58 13). Numbers checked: 1, 58,16, line 25 all match. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-baxtorian-falls-2"
+claim_hash = "673015b6e8"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml line 26: guard_baxtorian_falls_2 at world 2554,3476 = local 58,20; the only in-bounds row of that name, so count 1 matches. 289 n39_54.jm2 has no guard_baxtorian_falls_2 (only mcannonguard at 0 58 9 and 0 58 13). Numbers checked: 1, 58,20, line 26 all match. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-otto-godblessed-baxtorian-falls"
+claim_hash = "26160b874c"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml line 14: otto_godblessed_baxtorian_falls at world 2501,3487 = local 5,31; the only in-bounds row of that name, so count 1 matches. 289 n39_54.jm2 has no otto_godblessed_baxtorian_falls spawn. Numbers checked: 1, 5,31, line 14 all match. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-39-54-brut-fishing-spot"
+claim_hash = "48f946358a"
+result = "ok"
+detail = "289 content/289/maps/n39_54.jm2 lines 1-4 hold hudon_waterfall_quest, almera_waterfall_quest and two mcannonguard rows; no row named 0_39_54_brut_fishing_spot. Void data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml lines 9-13 are fishing_spot_baxtorian_falls at world (2500,3506), (2500,3512), (2504,3497), (2506,3493), (2520,3518); minus 2496/3456 these give local 4,50 / 4,56 / 8,41 / 10,37 / 24,62, as claimed. No Void row has that name and the rows have no level field. Numbers checked: lines 9-13 and the five local x,z pairs, all match. The 2496/3456 origin is not stated in either source (see the almera entry). Read the ~/src/void working tree, not a checkout at e235f58. 289 and Void are not wiki sources, so no date rule applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-almera-baxtorian-falls"
+claim_hash = "6f3f66b557"
+result = "unsupported"
+detail = "Matches: Void baxtorian_falls.npc-spawns.toml line 17 is almera_baxtorian_falls at world (2522,3498), one row, local 26,42. 289 n39_54.jm2 line 2 is 0 26 42 almera_waterfall_quest, one row, no almera_baxtorian_falls row. Not in the sources: the bounds 'world x 2496-2559, z 3456-3519'. Neither source states them (grep of the Void baxtorian_falls directory for 2496 and 3456 found nothing; the 289 file has no bounds). They match 39*64 and 54*64 plus 63, but that is arithmetic from the square name, not a cited source. Read the ~/src/void working tree, not a checkout at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brut-otto"
+claim_hash = "036def0da7"
+result = "ok"
+detail = "289 n39_54.jm2 lines 1-4 have no brut_otto row. Void baxtorian_falls.npc-spawns.toml line 14 is otto_godblessed_baxtorian_falls at world (2501,3487), local 5,31; no brut_otto row in Void. Numbers checked: line 14 and local 5,31, both match. Read the ~/src/void working tree, not a checkout at e235f58. 289 and Void are not wiki sources, so no date rule applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hudon-baxtorian-falls"
+claim_hash = "c3fa9ab2ba"
+result = "unsupported"
+detail = "Matches: Void baxtorian_falls.npc-spawns.toml line 18 is hudon_baxtorian_falls at world (2511,3484), one row, local 15,28. 289 n39_54.jm2 line 1 is 0 15 28 hudon_waterfall_quest, one row, no hudon_baxtorian_falls row. Not in the sources: the bounds 'world x 2496-2559, z 3456-3519'. Neither source states them (grep of the Void baxtorian_falls directory for 2496 and 3456 found nothing; the 289 file has no bounds). They match 39*64 and 54*64 plus 63, but that is arithmetic from the square name, not a cited source. Read the ~/src/void working tree, not a checkout at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard3"
+claim_hash = "e5e3759f7c"
+result = "ok"
+detail = "289 n39_54.jm2 lines 3-4 are mcannonguard at 0 58 9 and 0 58 13; no mcannonguard3 row. Void baxtorian_falls.npc-spawns.toml line 25 is guard_baxtorian_falls at world (2554,3472), local 58,16; no mcannonguard3 row in Void. Numbers checked: line 25 and local 58,16, both match. Read the ~/src/void working tree, not a checkout at e235f58. 289 and Void are not wiki sources, so no date rule applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard4"
+claim_hash = "98e19fe5d5"
+result = "ok"
+detail = "289 n39_54.jm2 lines 3-4 are mcannonguard at 0 58 9 and 0 58 13; no mcannonguard4 row. Void baxtorian_falls.npc-spawns.toml line 26 is guard_baxtorian_falls_2 at world (2554,3476), local 58,20; no mcannonguard4 row in Void. Numbers checked: line 26 and local 58,20, both match. Read the ~/src/void working tree, not a checkout at e235f58. 289 and Void are not wiki sources, so no date rule applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

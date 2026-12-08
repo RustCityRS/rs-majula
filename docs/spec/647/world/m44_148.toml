@@ -30,7 +30,32 @@ kind = "289"
 ref = "content/289/maps/n44_148.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-jogre"
+kind = "void"
+ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jogre-3449"
+kind = "void"
+ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jogre-3450"
+kind = "void"
+ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jogre-ardougne"
+kind = "void"
+ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jogre-pothole-dungeon"
+kind = "void"
+ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jogre-pothole-dungeon-2"
 kind = "void"
 ref = "data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml@e235f58"
 
@@ -72,57 +97,62 @@ impl = "content/647/maps/l44_148.jm2:1"
 [[facts]]
 id = "npc-jogre"
 section = "spawns"
-claim = "Spawns of jogre: 647 file 4, 289 12. Tiles (level:x,z): 647 [0:10,46 0:18,27 0:33,45 0:50,40]; 289 [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 +6]"
-sources = ["s289-n"]
+claim = "Spawns of jogre inside this mapsquare (world x 2816-2879, z 9472-9535; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 +6]"
+sources = ["s289-n", "void-npc-jogre"]
 status = "gap"
 see = "npcs/jogre"
 impl = "content/647/maps/n44_148.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:18,41 0:20,50 0:22,18 0:32,11 0:41,29 0:41,51 +2"
+note = "ours (647 spawn file, impl): 4 at [0:10,46 0:18,27 0:33,45 0:50,40]; IMPL GAP: 289 spawns not in 647: 0:18,41 0:20,50 0:22,18 0:32,11 0:41,29 0:41,51 +2"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jogre-3449"
 section = "spawns"
-claim = "Spawns of jogre_3449: 647 file 4. Tiles (level:x,z): 647 [0:20,50 0:32,11 0:41,29 0:44,45]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named jogre_3449; it has rows named jogre (not jogre_3449) at level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 0:33,45 0:41,29 0:41,51 0:44,45 0:47,21 0:50,40] (12 rows in the file). Void's spawn rows for this square have no row named jogre_3449; it has rows named jogre_pothole_dungeon (not jogre_3449) at Void local x,z (level: prefix only where the Void row has a level field) [20,50 (line 6) 32,11 (line 7) 41,29 (line 8) 44,45 (line 9)]"
+sources = ["s289-n", "void-npc-jogre-3449"]
 status = "gap"
 see = "npcs/jogre_3449"
 impl = "content/647/maps/n44_148.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:20,50 0:32,11 0:41,29 0:44,45]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jogre-3450"
 section = "spawns"
-claim = "Spawns of jogre_3450: 647 file 4. Tiles (level:x,z): 647 [0:18,41 0:22,18 0:41,51 0:47,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named jogre_3450; it has rows named jogre (not jogre_3450) at level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 0:33,45 0:41,29 0:41,51 0:44,45 0:47,21 0:50,40] (12 rows in the file). Void's spawn rows for this square have no row named jogre_3450; it has rows named jogre_pothole_dungeon_2 (not jogre_3450) at Void local x,z (level: prefix only where the Void row has a level field) [18,41 (line 10) 22,18 (line 11) 41,51 (line 12) 47,21 (line 13)]"
+sources = ["s289-n", "void-npc-jogre-3450"]
 status = "gap"
 see = "npcs/jogre_3450"
 impl = "content/647/maps/n44_148.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:18,41 0:22,18 0:41,51 0:47,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jogre-ardougne"
 section = "spawns"
-claim = "Spawns of jogre_ardougne: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,46 0:18,27 0:33,45 0:50,40]"
-sources = ["void-npc"]
+claim = "Spawns of jogre_ardougne inside this mapsquare (world x 2816-2879, z 9472-9535; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,46 (line 2) 18,27 (line 3) 33,45 (line 4) 50,40 (line 5)]. The 289 map file for this square has no spawn named jogre_ardougne; it has rows named jogre (not jogre_ardougne) at level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 0:33,45 0:41,29 0:41,51 0:44,45 0:47,21 0:50,40] (12 rows in the file)"
+sources = ["s289-n", "void-npc-jogre-ardougne"]
 status = "gap"
 see = "npcs/jogre_ardougne"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jogre-pothole-dungeon"
 section = "spawns"
-claim = "Spawns of jogre_pothole_dungeon: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:20,50 0:32,11 0:41,29 0:44,45]"
-sources = ["void-npc"]
+claim = "Spawns of jogre_pothole_dungeon inside this mapsquare (world x 2816-2879, z 9472-9535; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,50 (line 6) 32,11 (line 7) 41,29 (line 8) 44,45 (line 9)]. The 289 map file for this square has no spawn named jogre_pothole_dungeon; it has rows named jogre (not jogre_pothole_dungeon) at level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 0:33,45 0:41,29 0:41,51 0:44,45 0:47,21 0:50,40] (12 rows in the file)"
+sources = ["s289-n", "void-npc-jogre-pothole-dungeon"]
 status = "gap"
 see = "npcs/jogre_pothole_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jogre-pothole-dungeon-2"
 section = "spawns"
-claim = "Spawns of jogre_pothole_dungeon_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:18,41 0:22,18 0:41,51 0:47,21]"
-sources = ["void-npc"]
+claim = "Spawns of jogre_pothole_dungeon_2 inside this mapsquare (world x 2816-2879, z 9472-9535; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,41 (line 10) 22,18 (line 11) 41,51 (line 12) 47,21 (line 13)]. The 289 map file for this square has no spawn named jogre_pothole_dungeon_2; it has rows named jogre (not jogre_pothole_dungeon_2) at level:x,z [0:10,46 0:18,27 0:18,41 0:20,50 0:22,18 0:32,11 0:33,45 0:41,29 0:41,51 0:44,45 0:47,21 0:50,40] (12 rows in the file)"
+sources = ["s289-n", "void-npc-jogre-pothole-dungeon-2"]
 status = "gap"
 see = "npcs/jogre_pothole_dungeon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

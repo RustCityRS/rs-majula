@@ -90,7 +90,127 @@ kind = "289"
 ref = "content/289/maps/n47_49.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-black-knight"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-capn-hand"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crab"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crab-1"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mugger-port-sarim"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-port-sarim"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-1"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-2"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-3"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-4"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-6"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-port-sarim-guard-sleeping"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rick-turpentine"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rick-turpentine-8641"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-man3"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman3"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-security-guard-port-sarim"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-port-sarim-2"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-blue"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-hat"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-stan"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wormbrain"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wormbrain-port-sarim"
 kind = "void"
 ref = "data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml@e235f58"
 
@@ -159,275 +279,286 @@ impl = "content/647/maps/l47_49.jm2:1"
 [[facts]]
 id = "npc-black-knight"
 section = "spawns"
-claim = "Spawns of black_knight: 647 file 0, 289 1, Void 1. Tiles (level:x,z): 647 none; 289 [0:11,46]; Void [0:10,44]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_knight inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:11,46]; Void local x,z (level: prefix only where the Void row has a level field) [10,44 (line 80)]"
+sources = ["s289-n", "void-npc-black-knight"]
 status = "gap"
 see = "npcs/black_knight"
-note = "IMPL GAP: 289 spawns not in 647: 0:11,46; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,44"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:11,46; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-capn-hand"
 section = "spawns"
-claim = "Spawns of capn_hand: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,55]"
-sources = ["void-npc"]
+claim = "Spawns of capn_hand inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,55 (line 32)]. The 289 map file for this square has no spawn named capn_hand"
+sources = ["s289-n", "void-npc-capn-hand"]
 status = "gap"
 see = "npcs/capn_hand"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,55"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,55"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crab"
 section = "spawns"
-claim = "Spawns of crab: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:5,5 0:11,18 0:12,10 0:14,21 0:17,20 0:20,22]"
-sources = ["void-npc"]
+claim = "Spawns of crab inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,5 (line 10) 11,18 (line 8) 12,10 (line 9) 14,21 (line 7) 17,20 (line 6) 20,22 (line 5)]. The 289 map file for this square has no spawn named crab"
+sources = ["s289-n", "void-npc-crab"]
 status = "gap"
 see = "npcs/crab"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crab-1"
 section = "spawns"
-claim = "Spawns of crab_1: 647 file 6. Tiles (level:x,z): 647 [0:5,5 0:11,18 0:12,10 0:14,21 0:17,20 0:20,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named crab_1. Void's spawn rows for this square have no row named crab_1; it has rows named crab (not crab_1) at Void local x,z (level: prefix only where the Void row has a level field) [5,5 (line 10) 11,18 (line 8) 12,10 (line 9) 14,21 (line 7) 17,20 (line 6) 20,22 (line 5)]"
+sources = ["s289-n", "void-npc-crab-1"]
 status = "gap"
 see = "npcs/crab_1"
 impl = "content/647/maps/n47_49.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:5,5 0:11,18 0:12,10 0:14,21 0:17,20 0:20,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mugger"
 section = "spawns"
-claim = "Spawns of mugger: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:10,49]"
+claim = "Spawns of mugger inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:10,49]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mugger"
-note = "IMPL GAP: 289 spawns not in 647: 0:10,49"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:10,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mugger-port-sarim"
 section = "spawns"
-claim = "Spawns of mugger_port_sarim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:10,53]"
-sources = ["void-npc"]
+claim = "Spawns of mugger_port_sarim inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,53 (line 39)]. The 289 map file for this square has no spawn named mugger_port_sarim"
+sources = ["s289-n", "void-npc-mugger-port-sarim"]
 status = "gap"
 see = "npcs/mugger_port_sarim"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,53"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,53"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate1"
 section = "spawns"
-claim = "Spawns of pirate1: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:6,55]"
+claim = "Spawns of pirate1 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,55]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/pirate1"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,55"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:6,55"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-port-sarim"
 section = "spawns"
-claim = "Spawns of pirate_port_sarim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,56]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_port_sarim inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,56 (line 37)]. The 289 map file for this square has no spawn named pirate_port_sarim"
+sources = ["s289-n", "void-npc-pirate-port-sarim"]
 status = "gap"
 see = "npcs/pirate_port_sarim"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:5,56"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:5,56"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard"
 section = "spawns"
-claim = "Spawns of port_sarim_guard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:8,48]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:8,48 (line 75)]. The 289 map file for this square has no spawn named port_sarim_guard"
+sources = ["s289-n", "void-npc-port-sarim-guard"]
 status = "gap"
 see = "npcs/port_sarim_guard"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:8,48"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:8,48"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-1"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:8,46]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_1 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:8,46 (line 76)]. The 289 map file for this square has no spawn named port_sarim_guard_1"
+sources = ["s289-n", "void-npc-port-sarim-guard-1"]
 status = "gap"
 see = "npcs/port_sarim_guard_1"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:8,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:8,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-2"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:3,45]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_2 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:3,45 (line 77)]. The 289 map file for this square has no spawn named port_sarim_guard_2"
+sources = ["s289-n", "void-npc-port-sarim-guard-2"]
 status = "gap"
 see = "npcs/port_sarim_guard_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:3,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:3,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-3"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:11,44]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_3 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:11,44 (line 78)]. The 289 map file for this square has no spawn named port_sarim_guard_3"
+sources = ["s289-n", "void-npc-port-sarim-guard-3"]
 status = "gap"
 see = "npcs/port_sarim_guard_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:11,44"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:11,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-4"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:4,49]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_4 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:4,49 (line 79)]. The 289 map file for this square has no spawn named port_sarim_guard_4"
+sources = ["s289-n", "void-npc-port-sarim-guard-4"]
 status = "gap"
 see = "npcs/port_sarim_guard_4"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:4,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:4,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-6"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:10,43]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_6 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:10,43 (line 4)]. The 289 map file for this square has no spawn named port_sarim_guard_6"
+sources = ["s289-n", "void-npc-port-sarim-guard-6"]
 status = "gap"
 see = "npcs/port_sarim_guard_6"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:10,43"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:10,43"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-port-sarim-guard-sleeping"
 section = "spawns"
-claim = "Spawns of port_sarim_guard_sleeping: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,49]"
-sources = ["void-npc"]
+claim = "Spawns of port_sarim_guard_sleeping inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,49 (line 3)]. The 289 map file for this square has no spawn named port_sarim_guard_sleeping"
+sources = ["s289-n", "void-npc-port-sarim-guard-sleeping"]
 status = "gap"
 see = "npcs/port_sarim_guard_sleeping"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 5, 289 5, Void 5. Tiles (level:x,z): 647 [0:3,53 0:5,47 0:5,54 0:5,58 0:7,46]; 289 [0:3,53 0:5,48 0:5,54 0:5,58 0:7,46]; Void [0:3,53 0:5,47 0:5,54 0:5,58 0:7,46]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:3,53 0:5,48 0:5,54 0:5,58 0:7,46]; Void local x,z (level: prefix only where the Void row has a level field) [3,53 (line 13) 5,47 (line 14) 5,54 (line 12) 5,58 (line 11) 7,46 (line 15)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n47_49.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:5,48; 647 spawns not in 289: 0:5,47"
+note = "ours (647 spawn file, impl): 5 at [0:3,53 0:5,47 0:5,54 0:5,58 0:7,46]; IMPL GAP: 289 spawns not in 647: 0:5,48; 647 spawns not in 289: 0:5,47"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rick-turpentine"
 section = "spawns"
-claim = "Spawns of rick_turpentine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,53]"
-sources = ["void-npc"]
+claim = "Spawns of rick_turpentine inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,53 (line 31)]. The 289 map file for this square has no spawn named rick_turpentine"
+sources = ["s289-n", "void-npc-rick-turpentine"]
 status = "gap"
 see = "npcs/rick_turpentine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rick-turpentine-8641"
 section = "spawns"
-claim = "Spawns of rick_turpentine_8641: 647 file 1. Tiles (level:x,z): 647 [0:9,53]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rick_turpentine_8641. Void's spawn rows for this square have no row named rick_turpentine_8641; it has rows named rick_turpentine (not rick_turpentine_8641) at Void local x,z (level: prefix only where the Void row has a level field) [9,53 (line 31)]"
+sources = ["s289-n", "void-npc-rick-turpentine-8641"]
 status = "gap"
 see = "npcs/rick_turpentine_8641"
 impl = "content/647/maps/n47_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man3"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man3: 647 file 1. Tiles (level:x,z): 647 [0:34,56]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_man3. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_man3; it has rows named trader_crewmember_hat (not sailing_transport_trader_stan_crew_man3) at Void local x,z (level: prefix only where the Void row has a level field) [34,56 (line 17)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-man3"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man3"
 impl = "content/647/maps/n47_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman3"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman3: 647 file 1. Tiles (level:x,z): 647 [0:31,57]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_woman3. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_woman3; it has rows named trader_crewmember_blue (not sailing_transport_trader_stan_crew_woman3) at Void local x,z (level: prefix only where the Void row has a level field) [31,57 (line 16)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-woman3"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman3"
 impl = "content/647/maps/n47_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-security-guard-port-sarim"
 section = "spawns"
-claim = "Spawns of security_guard_port_sarim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:2,51]"
-sources = ["void-npc"]
+claim = "Spawns of security_guard_port_sarim inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:2,51 (line 52)]. The 289 map file for this square has no spawn named security_guard_port_sarim"
+sources = ["s289-n", "void-npc-security-guard-port-sarim"]
 status = "gap"
 see = "npcs/security_guard_port_sarim"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:2,51"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:2,51"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief1"
 section = "spawns"
-claim = "Spawns of thief1: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:6,59]"
+claim = "Spawns of thief1 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,59]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/thief1"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,59"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:6,59"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-port-sarim-2"
 section = "spawns"
-claim = "Spawns of thief_port_sarim_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,59]"
-sources = ["void-npc"]
+claim = "Spawns of thief_port_sarim_2 inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,59 (line 38)]. The 289 map file for this square has no spawn named thief_port_sarim_2; it has rows named thief1 (not thief_port_sarim_2) at level:x,z [0:6,59] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thief-port-sarim-2"]
 status = "gap"
 see = "npcs/thief_port_sarim_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-blue"
 section = "spawns"
-claim = "Spawns of trader_crewmember_blue: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,57]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_blue inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,57 (line 16)]. The 289 map file for this square has no spawn named trader_crewmember_blue"
+sources = ["s289-n", "void-npc-trader-crewmember-blue"]
 status = "gap"
 see = "npcs/trader_crewmember_blue"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-hat"
 section = "spawns"
-claim = "Spawns of trader_crewmember_hat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,56]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_hat inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,56 (line 17)]. The 289 map file for this square has no spawn named trader_crewmember_hat"
+sources = ["s289-n", "void-npc-trader-crewmember-hat"]
 status = "gap"
 see = "npcs/trader_crewmember_hat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-stan"
 section = "spawns"
-claim = "Spawns of trader_stan: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:25,56]; Void [0:25,56]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of trader_stan inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,56 (line 18)]. The 289 map file for this square has no spawn named trader_stan"
+sources = ["s289-n", "void-npc-trader-stan"]
 status = "gap"
 see = "npcs/trader_stan"
 impl = "content/647/maps/n47_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:25,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wormbrain"
 section = "spawns"
-claim = "Spawns of wormbrain: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:6,53]; 289 [0:6,50]"
-sources = ["s289-n"]
+claim = "Spawns of wormbrain inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,50]"
+sources = ["s289-n", "void-npc-wormbrain"]
 status = "gap"
 see = "npcs/wormbrain"
 impl = "content/647/maps/n47_49.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,50; 647 spawns not in 289: 0:6,53"
+note = "ours (647 spawn file, impl): 1 at [0:6,53]; IMPL GAP: 289 spawns not in 647: 0:6,50; 647 spawns not in 289: 0:6,53"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wormbrain-port-sarim"
 section = "spawns"
-claim = "Spawns of wormbrain_port_sarim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,53]"
-sources = ["void-npc"]
+claim = "Spawns of wormbrain_port_sarim inside this mapsquare (world x 3008-3071, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,53 (line 72)]. The 289 map file for this square has no spawn named wormbrain_port_sarim"
+sources = ["s289-n", "void-npc-wormbrain-port-sarim"]
 status = "gap"
 see = "npcs/wormbrain_port_sarim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

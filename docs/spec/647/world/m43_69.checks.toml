@@ -1,0 +1,51 @@
+[[checks]]
+fact = "npc-crane-posessed-mine"
+claim_hash = "635218589c"
+result = "ok"
+detail = "289 content/289/maps/n43_69.jm2 (later code, not 2011): crane_posessed_mine at lines 2 (0 30 42), 6 (0 35 30), 7 (0 35 35), 12 (0 41 42). Four spawns, tiles match the claim. The best-match lines omitted line 7; the full file shows it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hauntedmine-boss-cart"
+claim_hash = "de4f2c0629"
+result = "ok"
+detail = "289 content/289/maps/n43_69.jm2 (later code, not 2011): hauntedmine_boss_cart at lines 1 (0 29 46), 3 (0 31 30), 4 (0 33 31), 5 (0 33 40), 9 (0 39 31), 10 (0 39 40), 11 (0 41 30). Seven spawns; the claim's '+1' is 0 41 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hauntedmine-boss-key"
+claim_hash = "c75e5f7869"
+result = "ok"
+detail = "289 content/289/maps/n43_69.jm2 (later code, not 2011): hauntedmine_boss_key at line 8 only (0 36 39). One spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-innocent-looking-key-haunted-mine"
+claim_hash = "f5d38d9d18"
+result = "unresolved"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): line 14 is innocent_looking_key_haunted_mine at x=2788, y=4455, i.e. local 36,39 (2788-2752, 4455-4416). One such line, so count 1 and line 14 match. 289 content/289/maps/n43_69.jm2 line 8: '0 36 39: hauntedmine_boss_key', same tile under a different name. Sources conflict on the name at that tile; no other cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-loading-crane-haunted-mine"
+claim_hash = "ef3980c577"
+result = "unresolved"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): lines 10-13 are loading_crane_haunted_mine at (2782,4458), (2787,4446), (2787,4451), (2793,4458), i.e. local 30,42; 35,30; 35,35; 41,42 (each minus 2752, 4416). Four lines, so count 4 and line numbers 10, 11, 12, 13 match. 289 content/289/maps/n43_69.jm2 lines 2, 6, 7, 12: crane_posessed_mine at 0 30 42, 0 35 30, 0 35 35, 0 41 42, same tiles under a different name. Sources conflict on the name; no other cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mine-cart-haunted-mine"
+claim_hash = "a6276551d7"
+result = "unresolved"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): lines 15-21 are mine_cart_haunted_mine at (2781,4462), (2783,4446), (2785,4447), (2785,4456), (2791,4447), (2791,4456), (2793,4446), i.e. local 29,46; 31,30; 33,31; 33,40; 39,31; 39,40; 41,30. Seven lines, so count 7 and line numbers 15-21 match. The _2 to _5 variants lie outside the square (z 4498 and above, or x below 2752). 289 content/289/maps/n43_69.jm2 lines 1, 3, 4, 5, 9, 10, 11: hauntedmine_boss_cart at the same seven tiles under a different name. Sources conflict on the name; no other cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"

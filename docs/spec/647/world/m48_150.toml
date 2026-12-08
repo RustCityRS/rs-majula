@@ -20,7 +20,42 @@ kind = "cache"
 ref = "loc:invisable_nonblocking_wall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-zombie-armed-sewer1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-armed-sewer3"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-red-skirt-sword"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-tan-shorts"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-tan-trousers"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-tan-trousers-axe-2"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-unarmed-sewer1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-unarmed-sewer3"
 kind = "void"
 ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
 
@@ -53,75 +88,83 @@ impl = "content/647/maps/l48_150.jm2:1"
 [[facts]]
 id = "npc-zombie-armed-sewer1"
 section = "spawns"
-claim = "Spawns of zombie_armed_sewer1: 647 file 1. Tiles (level:x,z): 647 [0:52,62]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named zombie_armed_sewer1; it has rows named zombie_tan_trousers_axe_2 (not zombie_armed_sewer1) at Void local x,z (level: prefix only where the Void row has a level field) [52,62 (line 10)]"
+sources = ["void-npc-zombie-armed-sewer1"]
+status = "gap"
 see = "npcs/zombie_armed_sewer1"
 impl = "content/647/maps/n48_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,62]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zombie-armed-sewer3"
 section = "spawns"
-claim = "Spawns of zombie_armed_sewer3: 647 file 1. Tiles (level:x,z): 647 [0:50,58]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named zombie_armed_sewer3; it has rows named zombie_red_skirt_sword (not zombie_armed_sewer3) at Void local x,z (level: prefix only where the Void row has a level field) [50,58 (line 8)]"
+sources = ["void-npc-zombie-armed-sewer3"]
+status = "gap"
 see = "npcs/zombie_armed_sewer3"
 impl = "content/647/maps/n48_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,58]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zombie-red-skirt-sword"
 section = "spawns"
-claim = "Spawns of zombie_red_skirt_sword: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,58]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_red_skirt_sword inside this mapsquare (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,58 (line 8)]"
+sources = ["void-npc-zombie-red-skirt-sword"]
 status = "gap"
 see = "npcs/zombie_red_skirt_sword"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-tan-shorts"
 section = "spawns"
-claim = "Spawns of zombie_tan_shorts: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,51]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_tan_shorts inside this mapsquare (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,51 (line 9)]"
+sources = ["void-npc-zombie-tan-shorts"]
 status = "gap"
 see = "npcs/zombie_tan_shorts"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-tan-trousers"
 section = "spawns"
-claim = "Spawns of zombie_tan_trousers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,47]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_tan_trousers inside this mapsquare (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,47 (line 7)]"
+sources = ["void-npc-zombie-tan-trousers"]
 status = "gap"
 see = "npcs/zombie_tan_trousers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-tan-trousers-axe-2"
 section = "spawns"
-claim = "Spawns of zombie_tan_trousers_axe_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,62]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_tan_trousers_axe_2 inside this mapsquare (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,62 (line 10)]"
+sources = ["void-npc-zombie-tan-trousers-axe-2"]
 status = "gap"
 see = "npcs/zombie_tan_trousers_axe_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-unarmed-sewer1"
 section = "spawns"
-claim = "Spawns of zombie_unarmed_sewer1: 647 file 1. Tiles (level:x,z): 647 [0:47,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named zombie_unarmed_sewer1; it has rows named zombie_tan_trousers (not zombie_unarmed_sewer1) at Void local x,z (level: prefix only where the Void row has a level field) [47,47 (line 7)]"
+sources = ["void-npc-zombie-unarmed-sewer1"]
+status = "gap"
 see = "npcs/zombie_unarmed_sewer1"
 impl = "content/647/maps/n48_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zombie-unarmed-sewer3"
 section = "spawns"
-claim = "Spawns of zombie_unarmed_sewer3: 647 file 1. Tiles (level:x,z): 647 [0:52,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named zombie_unarmed_sewer3; it has rows named zombie_tan_shorts (not zombie_unarmed_sewer3) at Void local x,z (level: prefix only where the Void row has a level field) [52,51 (line 9)]"
+sources = ["void-npc-zombie-unarmed-sewer3"]
+status = "gap"
 see = "npcs/zombie_unarmed_sewer3"
 impl = "content/647/maps/n48_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

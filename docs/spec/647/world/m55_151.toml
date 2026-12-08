@@ -55,7 +55,92 @@ kind = "cache"
 ref = "loc:staircase_6704"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barrows-giantspider"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-rat"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-skeleton-armed"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-skeleton-armed2"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-skeleton-unarmed"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-skeleton-unarmed2"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barrows-spider"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bloodworm"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crypt-rat-barrows"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crypt-spider"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-crypt-rat-chaos-tunnels"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-crypt-rat-chaos-tunnels-2"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-crypt-rat-chaos-tunnels-3"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-crypt-spider"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-barrows"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-barrows-2"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-barrows-3"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-barrows-4"
 kind = "void"
 ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
 
@@ -106,172 +191,186 @@ impl = "content/647/maps/l55_151.jm2:1"
 [[facts]]
 id = "npc-barrows-giantspider"
 section = "spawns"
-claim = "Spawns of barrows_giantspider: 647 file 6. Tiles (level:x,z): 647 [0:46,31 0:47,27 0:47,33 0:50,33 0:51,28 0:52,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_giantspider; it has rows named giant_crypt_spider (not barrows_giantspider) at Void local x,z (level: prefix only where the Void row has a level field) [46,31 (line 24) 47,27 (line 25) 47,33 (line 26) 50,33 (line 27) 51,28 (line 28) 52,30 (line 29)]"
+sources = ["void-npc-barrows-giantspider"]
+status = "gap"
 see = "npcs/barrows_giantspider"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:46,31 0:47,27 0:47,33 0:50,33 0:51,28 0:52,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-rat"
 section = "spawns"
-claim = "Spawns of barrows_rat: 647 file 6. Tiles (level:x,z): 647 [0:11,30 0:14,26 0:14,34 0:15,31 0:17,28 0:19,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_rat; it has rows named crypt_rat_barrows (not barrows_rat) at Void local x,z (level: prefix only where the Void row has a level field) [11,30 (line 11) 14,26 (line 12) 14,34 (line 13) 15,31 (line 14) 17,28 (line 15) 19,31 (line 16)]"
+sources = ["void-npc-barrows-rat"]
+status = "gap"
 see = "npcs/barrows_rat"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:11,30 0:14,26 0:14,34 0:15,31 0:17,28 0:19,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-skeleton-armed"
 section = "spawns"
-claim = "Spawns of barrows_skeleton_armed: 647 file 2. Tiles (level:x,z): 647 [0:31,50 0:35,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_skeleton_armed; it has rows named skeleton_barrows_2 (not barrows_skeleton_armed) at Void local x,z (level: prefix only where the Void row has a level field) [31,50 (line 32) 35,45 (line 33)]"
+sources = ["void-npc-barrows-skeleton-armed"]
+status = "gap"
 see = "npcs/barrows_skeleton_armed"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:31,50 0:35,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-skeleton-armed2"
 section = "spawns"
-claim = "Spawns of barrows_skeleton_armed2: 647 file 1. Tiles (level:x,z): 647 [0:34,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_skeleton_armed2; it has rows named skeleton_barrows_4 (not barrows_skeleton_armed2) at Void local x,z (level: prefix only where the Void row has a level field) [34,49 (line 37)]"
+sources = ["void-npc-barrows-skeleton-armed2"]
+status = "gap"
 see = "npcs/barrows_skeleton_armed2"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-skeleton-unarmed"
 section = "spawns"
-claim = "Spawns of barrows_skeleton_unarmed: 647 file 2. Tiles (level:x,z): 647 [0:29,49 0:33,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_skeleton_unarmed; it has rows named skeleton_barrows (not barrows_skeleton_unarmed) at Void local x,z (level: prefix only where the Void row has a level field) [29,49 (line 30) 33,43 (line 31)]"
+sources = ["void-npc-barrows-skeleton-unarmed"]
+status = "gap"
 see = "npcs/barrows_skeleton_unarmed"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:29,49 0:33,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-skeleton-unarmed2"
 section = "spawns"
-claim = "Spawns of barrows_skeleton_unarmed2: 647 file 1. Tiles (level:x,z): 647 [0:28,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_skeleton_unarmed2; it has rows named skeleton_barrows_3 (not barrows_skeleton_unarmed2) at Void local x,z (level: prefix only where the Void row has a level field) [28,45 (line 36)]"
+sources = ["void-npc-barrows-skeleton-unarmed2"]
+status = "gap"
 see = "npcs/barrows_skeleton_unarmed2"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barrows-spider"
 section = "spawns"
-claim = "Spawns of barrows_spider: 647 file 5. Tiles (level:x,z): 647 [0:46,29 0:47,34 0:49,31 0:50,27 0:52,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares) have no row named barrows_spider; it has rows named crypt_spider (not barrows_spider) at Void local x,z (level: prefix only where the Void row has a level field) [46,29 (line 19) 47,34 (line 20) 49,31 (line 21) 50,27 (line 22) 52,33 (line 23)]"
+sources = ["void-npc-barrows-spider"]
+status = "gap"
 see = "npcs/barrows_spider"
 impl = "content/647/maps/n55_151.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:46,29 0:47,34 0:49,31 0:50,27 0:52,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-bloodworm"
 section = "spawns"
-claim = "Spawns of bloodworm: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:28,11 0:29,15 0:31,12 0:32,15 0:32,18 0:35,11 +1]"
-sources = ["void-npc"]
+claim = "Spawns of bloodworm inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,11 (line 4) 29,15 (line 5) 31,12 (line 6) 32,15 (line 7) 32,18 (line 8) 35,11 (line 9) 35,15 (line 10)]"
+sources = ["void-npc-bloodworm"]
 status = "gap"
 see = "npcs/bloodworm"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,11 0:29,15 0:31,12 0:32,15 0:32,18 0:35,11 +1"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,11 0:29,15 0:31,12 0:32,15 0:32,18 0:35,11 +1"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crypt-rat-barrows"
 section = "spawns"
-claim = "Spawns of crypt_rat_barrows: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:11,30 0:14,26 0:14,34 0:15,31 0:17,28 0:19,31]"
-sources = ["void-npc"]
+claim = "Spawns of crypt_rat_barrows inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,30 (line 11) 14,26 (line 12) 14,34 (line 13) 15,31 (line 14) 17,28 (line 15) 19,31 (line 16)]"
+sources = ["void-npc-crypt-rat-barrows"]
 status = "gap"
 see = "npcs/crypt_rat_barrows"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crypt-spider"
 section = "spawns"
-claim = "Spawns of crypt_spider: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:46,29 0:47,34 0:49,31 0:50,27 0:52,33]"
-sources = ["void-npc"]
+claim = "Spawns of crypt_spider inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,29 (line 19) 47,34 (line 20) 49,31 (line 21) 50,27 (line 22) 52,33 (line 23)]"
+sources = ["void-npc-crypt-spider"]
 status = "gap"
 see = "npcs/crypt_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-crypt-rat-chaos-tunnels"
 section = "spawns"
-claim = "Spawns of giant_crypt_rat_chaos_tunnels: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:13,28 0:16,33]"
-sources = ["void-npc"]
+claim = "Spawns of giant_crypt_rat_chaos_tunnels inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,28 (line 17) 16,33 (line 18)]"
+sources = ["void-npc-giant-crypt-rat-chaos-tunnels"]
 status = "gap"
 see = "npcs/giant_crypt_rat_chaos_tunnels"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:13,28 0:16,33"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:13,28 0:16,33"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-crypt-rat-chaos-tunnels-2"
 section = "spawns"
-claim = "Spawns of giant_crypt_rat_chaos_tunnels_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,32]"
-sources = ["void-npc"]
+claim = "Spawns of giant_crypt_rat_chaos_tunnels_2 inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,32 (line 34)]"
+sources = ["void-npc-giant-crypt-rat-chaos-tunnels-2"]
 status = "gap"
 see = "npcs/giant_crypt_rat_chaos_tunnels_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,32"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,32"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-crypt-rat-chaos-tunnels-3"
 section = "spawns"
-claim = "Spawns of giant_crypt_rat_chaos_tunnels_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:17,30]"
-sources = ["void-npc"]
+claim = "Spawns of giant_crypt_rat_chaos_tunnels_3 inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,30 (line 35)]"
+sources = ["void-npc-giant-crypt-rat-chaos-tunnels-3"]
 status = "gap"
 see = "npcs/giant_crypt_rat_chaos_tunnels_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-crypt-spider"
 section = "spawns"
-claim = "Spawns of giant_crypt_spider: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:46,31 0:47,27 0:47,33 0:50,33 0:51,28 0:52,30]"
-sources = ["void-npc"]
+claim = "Spawns of giant_crypt_spider inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,31 (line 24) 47,27 (line 25) 47,33 (line 26) 50,33 (line 27) 51,28 (line 28) 52,30 (line 29)]"
+sources = ["void-npc-giant-crypt-spider"]
 status = "gap"
 see = "npcs/giant_crypt_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-barrows"
 section = "spawns"
-claim = "Spawns of skeleton_barrows: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:29,49 0:33,43]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_barrows inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,49 (line 30) 33,43 (line 31)]"
+sources = ["void-npc-skeleton-barrows"]
 status = "gap"
 see = "npcs/skeleton_barrows"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-barrows-2"
 section = "spawns"
-claim = "Spawns of skeleton_barrows_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:31,50 0:35,45]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_barrows_2 inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,50 (line 32) 35,45 (line 33)]"
+sources = ["void-npc-skeleton-barrows-2"]
 status = "gap"
 see = "npcs/skeleton_barrows_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-barrows-3"
 section = "spawns"
-claim = "Spawns of skeleton_barrows_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,45]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_barrows_3 inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,45 (line 36)]"
+sources = ["void-npc-skeleton-barrows-3"]
 status = "gap"
 see = "npcs/skeleton_barrows_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-barrows-4"
 section = "spawns"
-claim = "Spawns of skeleton_barrows_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,49]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_barrows_4 inside this mapsquare (world x 3520-3583, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,49 (line 37)]"
+sources = ["void-npc-skeleton-barrows-4"]
 status = "gap"
 see = "npcs/skeleton_barrows_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

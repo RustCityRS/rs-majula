@@ -45,7 +45,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-nomad-soul-wars"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snp-imp-multi-parent"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snp-nomad-multi-parent"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zimberfizz"
 kind = "void"
 ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
 
@@ -123,37 +138,41 @@ impl = "content/647/maps/l29_49.jm2:1"
 [[facts]]
 id = "npc-nomad-soul-wars"
 section = "spawns"
-claim = "Spawns of nomad_soul_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,41]"
-sources = ["void-npc"]
+claim = "Spawns of nomad_soul_wars inside this mapsquare (world x 1856-1919, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,41 (line 14)]"
+sources = ["void-npc-nomad-soul-wars"]
 status = "gap"
 see = "npcs/nomad_soul_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snp-imp-multi-parent"
 section = "spawns"
-claim = "Spawns of snp_imp_multi_parent: 647 file 1. Tiles (level:x,z): 647 [0:32,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named snp_imp_multi_parent; it has rows named zimberfizz (not snp_imp_multi_parent) at Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 29)]"
+sources = ["void-npc-snp-imp-multi-parent"]
+status = "gap"
 see = "npcs/snp_imp_multi_parent"
 impl = "content/647/maps/n29_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-snp-nomad-multi-parent"
 section = "spawns"
-claim = "Spawns of snp_nomad_multi_parent: 647 file 1. Tiles (level:x,z): 647 [0:36,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named snp_nomad_multi_parent; it has rows named nomad_soul_wars (not snp_nomad_multi_parent) at Void local x,z (level: prefix only where the Void row has a level field) [36,41 (line 14)]"
+sources = ["void-npc-snp-nomad-multi-parent"]
+status = "gap"
 see = "npcs/snp_nomad_multi_parent"
 impl = "content/647/maps/n29_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zimberfizz"
 section = "spawns"
-claim = "Spawns of zimberfizz: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,42]"
-sources = ["void-npc"]
+claim = "Spawns of zimberfizz inside this mapsquare (world x 1856-1919, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 29)]"
+sources = ["void-npc-zimberfizz"]
 status = "gap"
 see = "npcs/zimberfizz"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

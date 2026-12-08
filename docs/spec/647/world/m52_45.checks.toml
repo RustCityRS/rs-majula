@@ -1,0 +1,56 @@
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "978279009e"
+result = "ok"
+detail = "Void rows inside x 3328-3391, z 2880-2943: 21. dog.npc-spawns.toml lines 21-24, 31-33, 66-72 and kharidian_desert.npc-spawns.toml lines 73-79. The '+1 more' is dog line 69 (3384,2907 -> local 56,27). Every listed local tile equals world minus (3328,2880) and matches its cited line (e.g. dog:31 3329,2933 -> 1,53; kharidian:79 3378,2908 -> 50,28). Numbers checked: 21 (count), 3328/2880 (origin), and all 21 local coordinates and line numbers. No level fields in these rows, so no prefixes are needed. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-monkey"
+claim_hash = "8110812c11"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 83: magic_carpet_monkey at 3347,2942 -> local 19,62. The only other entries (pollnivneach line 44 at z 3000, nardah, shantay_pass, bedabin_camp) are outside the square. Numbers checked: Void 1 (count), local 19,62 and line 83. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-south-pollnivneach"
+claim_hash = "bc36c6c6d6"
+result = "ok"
+detail = "pollnivneach.npc-spawns.toml line 54: rug_merchant_south_pollnivneach at 3349,2942 -> local 21,62. It is the only spawn row for this NPC in the cited file. Numbers checked: Void 1 (count), local 21,62 and line 54. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wingstone-kharidian-desert"
+claim_hash = "055fb0ad40"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 91: wingstone_kharidian_desert at 3379,2893 -> local 51,13. It is the only spawn row for this NPC in the file. Numbers checked: Void 1 (count), local 51,13 and line 91. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-explorer-safari"
+claim_hash = "44db3edd7a"
+result = "ok"
+detail = "Grep of ~/src/void (working tree, not re-checked at e235f58) finds no row named aluft_gnome_explorer_safari. kharidian_desert.npc-spawns.toml line 91 is wingstone_kharidian_desert at x=3379, y=2893, which is local 51,13 (3379-3328, 2893-2880). Numbers checked: 51, 13, line 91 match. The bounds 3328/3391/2880/2943 are the mapsquare frame and are not stated in the file; the local-coordinate arithmetic is what checks them. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "752866177a"
+result = "ok"
+detail = "Grep of ~/src/void (working tree, not re-checked at e235f58) finds no row named ics_little_jackal. All 21 jackal rows inside x 3328-3391, z 2880-2943 are present: dog.npc-spawns.toml lines 21-24, 31-33, 66-72 (line 69 is 3384,2907 = local 56,27, the '+1 more') and kharidian_desert.npc-spawns.toml lines 73-79. Each listed tile converts to the claimed local x,z: 1,53 (L31); 2,51 (L32); 3,53 (L33); 3,60 (K73); 4,58 (K74); 5,60 (K75); 15,15 (L21); 17,16 (L22); 18,14 (L23); 20,14 (L24); 48,27 (K76); 48,54 (L70); 50,25 (K77); 50,26 (K78); 50,28 (K79); 50,53 (L71); 50,55 (L72); 53,27 (L66); 55,25 (L67); 55,28 (L68). Numbers checked: all tile values, line refs 21-24/31-33/66-68/70-72/73-79, and the bounds (frame only, as above) match. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller3"
+claim_hash = "53dc808fad"
+result = "ok"
+detail = "Grep of ~/src/void (working tree, not re-checked at e235f58) finds no row named magic_carpet_seller3. pollnivneach.npc-spawns.toml line 54 is rug_merchant_south_pollnivneach at x=3349, y=2942, which is local 21,62 (3349-3328, 2942-2880). Numbers checked: 21, 62, line 54 match. The bounds are the mapsquare frame, as above. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

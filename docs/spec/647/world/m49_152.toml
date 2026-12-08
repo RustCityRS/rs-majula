@@ -60,7 +60,72 @@ kind = "cache"
 ref = "loc:champions_trap_door_rim_edge"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-champions-doorman"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-dwarf-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-gnome-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-human-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-tzhaar-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-werewolf-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-champions-woodelf-champofchamps"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-larxus-champions-challenge"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge-2"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge-3"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge-4"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge-5"
+kind = "void"
+ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystery-figure-champions-challenge-6"
 kind = "void"
 ref = "data/minigame/champions_challenge/champions_challenge.npc-spawns.toml@e235f58"
 
@@ -120,132 +185,146 @@ impl = "content/647/maps/l49_152.jm2:1"
 [[facts]]
 id = "npc-champions-doorman"
 section = "spawns"
-claim = "Spawns of champions_doorman: 647 file 1. Tiles (level:x,z): 647 [0:51,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_doorman; it has rows named larxus_champions_challenge (not champions_doorman) at Void local x,z (level: prefix only where the Void row has a level field) [51,38 (line 2)]"
+sources = ["void-npc-champions-doorman"]
+status = "gap"
 see = "npcs/champions_doorman"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-dwarf-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_dwarf_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:39,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_dwarf_champofchamps; it has rows named mystery_figure_champions_challenge_2 (not champions_dwarf_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [39,32 (line 4)]"
+sources = ["void-npc-champions-dwarf-champofchamps"]
+status = "gap"
 see = "npcs/champions_dwarf_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-gnome-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_gnome_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:39,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_gnome_champofchamps; it has rows named mystery_figure_champions_challenge_3 (not champions_gnome_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [39,43 (line 5)]"
+sources = ["void-npc-champions-gnome-champofchamps"]
+status = "gap"
 see = "npcs/champions_gnome_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-human-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_human_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:32,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_human_champofchamps; it has rows named mystery_figure_champions_challenge (not champions_human_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [32,45 (line 3)]"
+sources = ["void-npc-champions-human-champofchamps"]
+status = "gap"
 see = "npcs/champions_human_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-tzhaar-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_tzhaar_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:24,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_tzhaar_champofchamps; it has rows named mystery_figure_champions_challenge_4 (not champions_tzhaar_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [24,32 (line 6)]"
+sources = ["void-npc-champions-tzhaar-champofchamps"]
+status = "gap"
 see = "npcs/champions_tzhaar_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-werewolf-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_werewolf_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:24,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_werewolf_champofchamps; it has rows named mystery_figure_champions_challenge_5 (not champions_werewolf_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [24,43 (line 7)]"
+sources = ["void-npc-champions-werewolf-champofchamps"]
+status = "gap"
 see = "npcs/champions_werewolf_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-champions-woodelf-champofchamps"
 section = "spawns"
-claim = "Spawns of champions_woodelf_champofchamps: 647 file 1. Tiles (level:x,z): 647 [0:32,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named champions_woodelf_champofchamps; it has rows named mystery_figure_champions_challenge_6 (not champions_woodelf_champofchamps) at Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 8)]"
+sources = ["void-npc-champions-woodelf-champofchamps"]
+status = "gap"
 see = "npcs/champions_woodelf_champofchamps"
 impl = "content/647/maps/n49_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-larxus-champions-challenge"
 section = "spawns"
-claim = "Spawns of larxus_champions_challenge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,38]"
-sources = ["void-npc"]
+claim = "Spawns of larxus_champions_challenge inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,38 (line 2)]"
+sources = ["void-npc-larxus-champions-challenge"]
 status = "gap"
 see = "npcs/larxus_champions_challenge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,45]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,45 (line 3)]"
+sources = ["void-npc-mystery-figure-champions-challenge"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge-2"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,32]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge_2 inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,32 (line 4)]"
+sources = ["void-npc-mystery-figure-champions-challenge-2"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge-3"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,43]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge_3 inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,43 (line 5)]"
+sources = ["void-npc-mystery-figure-champions-challenge-3"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge-4"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,32]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge_4 inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,32 (line 6)]"
+sources = ["void-npc-mystery-figure-champions-challenge-4"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge-5"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,43]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge_5 inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,43 (line 7)]"
+sources = ["void-npc-mystery-figure-champions-challenge-5"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystery-figure-champions-challenge-6"
 section = "spawns"
-claim = "Spawns of mystery_figure_champions_challenge_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,30]"
-sources = ["void-npc"]
+claim = "Spawns of mystery_figure_champions_challenge_6 inside this mapsquare (world x 3136-3199, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 8)]"
+sources = ["void-npc-mystery-figure-champions-challenge-6"]
 status = "gap"
 see = "npcs/mystery_figure_champions_challenge_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:gl_mdaughter_caveexit_fake"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mdaughter-multi-bear"
+kind = "void"
+ref = "data/area/troll_country/mountain_camp/caves/mountain_camp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-the-kendal-mountain-camp-caves"
 kind = "void"
 ref = "data/area/troll_country/mountain_camp/caves/mountain_camp_caves.npc-spawns.toml@e235f58"
 
@@ -53,18 +58,20 @@ impl = "content/647/maps/l43_157.jm2:1"
 [[facts]]
 id = "npc-mdaughter-multi-bear"
 section = "spawns"
-claim = "Spawns of mdaughter_multi_bear: 647 file 1. Tiles (level:x,z): 647 [0:34,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2752-2815, z 10048-10111; Void rows outside these bounds belong to other squares) have no row named mdaughter_multi_bear; it has rows named the_kendal_mountain_camp_caves (not mdaughter_multi_bear) at Void local x,z (level: prefix only where the Void row has a level field) [34,33 (line 2)]"
+sources = ["void-npc-mdaughter-multi-bear"]
+status = "gap"
 see = "npcs/mdaughter_multi_bear"
 impl = "content/647/maps/n43_157.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-the-kendal-mountain-camp-caves"
 section = "spawns"
-claim = "Spawns of the_kendal_mountain_camp_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,33]"
-sources = ["void-npc"]
+claim = "Spawns of the_kendal_mountain_camp_caves inside this mapsquare (world x 2752-2815, z 10048-10111; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,33 (line 2)]"
+sources = ["void-npc-the-kendal-mountain-camp-caves"]
 status = "gap"
 see = "npcs/the_kendal_mountain_camp_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

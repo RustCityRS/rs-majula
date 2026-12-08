@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-corpse-spider"
+claim_hash = "3df73062c5"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml lines 35-44 are the ten corpse_spider rows. Local x,z (world x-3968, z-5504) are 13,47 / 13,50 / 15,48 / 16,50 / 18,49 / 20,49 / 22,50 / 23,48 / 25,47 / 25,50, all matching the claim in order. Count 10 matches. Mapsquare bounds 3968-4031 and 5504-5567 are from the task header (62*64, 86*64), not from the source. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-corpse-torso"
+claim_hash = "5d12d5ea16"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml: crawling_corpse_torso at 4009,5543 (line 29) gives local 41,39, and at 4013,5545 (line 34) gives local 45,41. Count 2 matches. Lines 29 and 34 match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-corpse-torso-1"
+claim_hash = "76ba18c759"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml: crawling_corpse_torso_1 at 4009,5545 (line 30) gives local 41,41, and at 4013,5543 (line 33) gives local 45,39. Count 2 matches. Lines 30 and 33 match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-corpse-torso-2"
+claim_hash = "6d408aea4f"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml: crawling_corpse_torso_2 at 4007,5543 (line 27) gives local 39,39, and at 4011,5545 (line 32) gives local 43,41. Count 2 matches. Lines 27 and 32 match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-corpse-torso-3"
+claim_hash = "78cc8fb5e6"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml: crawling_corpse_torso_3 at 4007,5545 (line 28) gives local 39,41, and at 4011,5543 (line 31) gives local 43,39. Count 2 matches. Lines 28 and 31 match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-catacombs"
+claim_hash = "5d4b73d1d9"
+result = "ok"
+detail = "Numbers checked: 13 rows; bounds 3968-4031 / 5504-5567; lines 30-42; local tiles 52,27 53,30 54,19 54,25 54,28 55,22 56,27 57,20 57,24 57,30 58,27 59,23 60,30. Source void data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml (main at e235f58) lines 30-42 are skeleton_catacombs at 4020,5531 4021,5534 4022,5523 4022,5529 4022,5532 4023,5526 4024,5531 4025,5524 4025,5528 4025,5534 4026,5531 4027,5527 4028,5534. Each subtracts to the claimed local tile on the claimed line. All 13 rows are inside the square. No level field, so no prefix. Matches. Void is later code, so it is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-bat"
+claim_hash = "77d31a1ea0"
+result = "ok"
+detail = "Numbers checked: 9 rows; bounds 3968-4031 / 5504-5567; lines 21-29; local tiles 45,7 46,12 48,3 48,7 50,11 51,4 55,5 55,13 56,9. Source void data/entity/npc/monster/undead/warped/warped.npc-spawns.toml (main at e235f58) lines 21-29 are warped_bat at 4013,5511 4014,5516 4016,5507 4016,5511 4018,5515 4019,5508 4023,5509 4023,5517 4024,5513. Each subtracts to the claimed local tile on the claimed line. Matches. Void is later code, so it is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-cockroach"
+claim_hash = "bac41e203f"
+result = "ok"
+detail = "Numbers checked: 5 rows; bounds 3968-4031 / 5504-5567; lines 3-7; local tiles 2,48 3,51 4,47 4,49 5,50. Source void data/entity/npc/monster/undead/warped/warped.npc-spawns.toml (main at e235f58) lines 3-7 are warped_cockroach at 3970,5552 3971,5555 3972,5551 3972,5553 3973,5554. Each subtracts to the claimed local tile on the claimed line. Matches. Void is later code, so it is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-fly"
+claim_hash = "999a2fe548"
+result = "ok"
+detail = "Numbers checked: 8 rows; bounds 3968-4031 / 5504-5567; lines 8-15; local tiles 20,41 22,39 23,42 24,38 27,38 29,39 31,38 31,41. Source void data/entity/npc/monster/undead/warped/warped.npc-spawns.toml (main at e235f58) lines 8-15 are warped_fly at 3988,5545 3990,5543 3991,5546 3992,5542 3995,5542 3997,5543 3999,5542 3999,5545. Each subtracts to the claimed local tile on the claimed line. Matches. Void is later code, so it is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-rat"
+claim_hash = "c2a4af6728"
+result = "ok"
+detail = "Numbers checked: 5 rows; bounds 3968-4031 / 5504-5567; lines 16-20; local tiles 51,42 54,37 55,41 58,37 60,40. Source void data/entity/npc/monster/undead/warped/warped.npc-spawns.toml (main at e235f58) lines 16-20 are warped_rat at 4019,5546 4022,5541 4023,5545 4026,5541 4028,5544. Each subtracts to the claimed local tile on the claimed line. Matches. Void is later code, so it is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-skeleton"
+claim_hash = "16f89dcbb2"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml lines 30-42 are 13 rows named skeleton_catacombs at world (4020,5531) (4021,5534) (4022,5523) (4022,5529) (4022,5532) (4023,5526) (4024,5531) (4025,5524) (4025,5528) (4025,5534) (4026,5531) (4027,5527) (4028,5534). Minus 3968,5504 these give local 52,27 53,30 54,19 54,25 54,28 55,22 56,27 57,20 57,24 57,30 58,27 59,23 60,30, matching the claim. No row named lumbcat_tomb_wraith_skeleton exists in data/entity (grep for lumbcat over data/entity finds nothing). The square bounds 3968/5504 are not written in the Void file; they are the scope the claim names. No level field on these rows. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-torso-01"
+claim_hash = "e7188318f4"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 29: crawling_corpse_torso at (4009,5543) = local 41,39. Line 34: crawling_corpse_torso at (4013,5545) = local 45,41. These are the only crawling_corpse_torso rows. No row named lumbcat_tomb_wraith_torso_01 (grep over data/entity finds no lumbcat). Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-torso-02"
+claim_hash = "2e4b55a5ed"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 30: crawling_corpse_torso_1 at (4009,5545) = local 41,41. Line 33: crawling_corpse_torso_1 at (4013,5543) = local 45,39. These are the only crawling_corpse_torso_1 rows. No row named lumbcat_tomb_wraith_torso_02. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-torso-03"
+claim_hash = "4638659251"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 27: crawling_corpse_torso_2 at (4007,5543) = local 39,39. Line 32: crawling_corpse_torso_2 at (4011,5545) = local 43,41. These are the only crawling_corpse_torso_2 rows. No row named lumbcat_tomb_wraith_torso_03. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-torso-04"
+claim_hash = "4281b4742d"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 28: crawling_corpse_torso_3 at (4007,5545) = local 39,41. Line 31: crawling_corpse_torso_3 at (4011,5543) = local 43,39. These are the only crawling_corpse_torso_3 rows. No row named lumbcat_tomb_wraith_torso_04. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-warped-insect"
+claim_hash = "531950468b"
+result = "ok"
+detail = "Void warped.npc-spawns.toml lines 8-15: warped_fly at (3988,5545) (3990,5543) (3991,5546) (3992,5542) (3995,5542) (3997,5543) (3999,5542) (3999,5545) = local 20,41 22,39 23,42 24,38 27,38 29,39 31,38 31,41, matching the claim's lines 8-15. No row named lumbcat_warped_insect. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-warped-rat"
+claim_hash = "170ea80e8a"
+result = "ok"
+detail = "Void warped.npc-spawns.toml lines 16-20: warped_rat at (4019,5546) (4022,5541) (4023,5545) (4026,5541) (4028,5544) = local 51,42 54,37 55,41 58,37 60,40, matching the claim. No row named lumbcat_warped_rat. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-wraith-spider"
+claim_hash = "6327ff96e0"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml lines 35-44: corpse_spider at (3981,5551) (3981,5554) (3983,5552) (3984,5554) (3986,5553) (3988,5553) (3990,5554) (3991,5552) (3993,5551) (3993,5554) = local 13,47 13,50 15,48 16,50 18,49 20,49 22,50 23,48 25,47 25,50, matching the claim. That is 10 rows. No row named lumbcat_wraith_spider. Bounds 3968/5504 are not in the file; they are the claim's scope. No level field. Void code only, not a 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"

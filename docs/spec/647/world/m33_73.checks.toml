@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-non-combat-bat"
+claim_hash = "8f2e9435a4"
+result = "ok"
+detail = "289 n33_73.jm2 lines 6, 11, 17, 20, 21, 27, 28 are non_combat_bat at level 1 local (15,7) (20,40) (31,3) (34,19) (37,39) (49,48) (53,20) = 7, matching '289 7' and the tiles [1:15,7 1:20,40 1:31,3 1:34,19 1:37,39 1:49,48 +1] (+1 = 1:53,20). 289 is later code, judged for content only; the claim's Void-free count is what the 289 file says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-souless"
+claim_hash = "9b3030a772"
+result = "ok"
+detail = "289 n33_73.jm2 lines 22-26 are souless at level 1 local (42,14) (42,23) (43,36) (45,27) (49,17) = 5, matching '289 5' and the five listed tiles. 289 is later code, judged for content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulman"
+claim_hash = "892ebc7388"
+result = "ok"
+detail = "289 n33_73.jm2 lines 1-19 contain 16 soulman entries at level 1 local (8,36) (9,42) (10,23) (10,48) (11,29) (16,47) (17,26) (17,35) (17,53) (22,30) (24,46) (25,53) (27,25) (29,37) (33,31) (33,49), matching '289 16' and the six listed tiles plus +10. 289 is later code, judged for content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-giant-bat-ibans-lair"
+claim_hash = "dfe80c7910"
+result = "ok"
+detail = "Void ibans_lair.npc-spawns.toml (e235f58, working-tree copy) lines 31-37 list 7 giant_bat_ibans_lair rows inside x 2112-2175, z 4672-4735; local tiles 15,7 / 17,41 / 33,4 / 34,19 / 37,39 / 49,48 / 53,23, all level 1, matching the claim. Line 30 (2150,4591) is outside the z range and correctly excluded. 289 n33_73.jm2 has no giant_bat_ibans_lair row; it has 7 non_combat_bat rows (lines 6,11,17,20,21,27,28) at 15,7 / 20,40 / 31,3 / 34,19 / 37,39 / 49,48 / 53,20, matching the claim's 289 description. The 289 bat tiles only partly overlap the Void tiles (for example 17,41 and 33,4 are Void only; 20,40 and 31,3 are 289 only), a placement difference the claim does not assert. Not checked: mapsquare bounds 2112/2175/4672/4735 (33x64 and 73x64) are arithmetic and appear in no cited source; commit e235f58 itself was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-half-soulless-ibans-lair"
+claim_hash = "47c6e306b3"
+result = "ok"
+detail = "Void ibans_lair.npc-spawns.toml (e235f58, working-tree copy) lines 46-61 list 16 half_soulless_ibans_lair rows inside the square; local tiles 8,36 / 9,42 / 10,23 / 10,48 / 11,29 / 16,47 / 17,26 / 17,35 / 17,53 / 22,30 / 24,46 / 25,53 / 27,25 / 29,37 / 33,31 / 33,49, all level 1, matching the claim line numbers 46-61. 289 n33_73.jm2 lines 1-19 contain soulman rows at exactly those 16 tiles (16 soulman rows total in the file), and it has no half_soulless_ibans_lair row. Not checked: mapsquare bounds (arithmetic, in no cited source); commit e235f58 itself."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulless-ibans-lair"
+claim_hash = "218156aab0"
+result = "ok"
+detail = "Void ibans_lair.npc-spawns.toml (e235f58, working-tree copy) lines 41-45 list 5 soulless_ibans_lair rows inside the square; local tiles 42,14 / 42,23 / 43,36 / 45,27 / 49,17, all level 1, matching the claim line numbers 41-45. 289 n33_73.jm2 lines 22-26 contain souless rows at exactly those 5 tiles (5 souless rows total in the file), and it has no soulless_ibans_lair row. Not checked: mapsquare bounds (arithmetic, in no cited source); commit e235f58 itself."
+checked = "2026-12-08"
+by = "haiku-5.5"

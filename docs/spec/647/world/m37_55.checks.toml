@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-dashing-kebbit"
+claim_hash = "b9c6733a3f"
+result = "ok"
+detail = "void tree_gnome_stronghold.npc-spawns.toml (working-tree copy; e235f58 not confirmed): line 229 dashing_kebbit x=2370 y=3583, line 230 x=2375 y=3578, line 231 x=2380 y=3580; 3 rows, no level field. Local with origin 2368,3520 (37*64, 55*64): 2,63 / 7,58 / 12,60, all inside x 2368-2431 and z 3520-3583. Numbers checked: 3, 2, 63, 229, 7, 58, 230, 12, 60, 231; all match. The bounds are arithmetic from the mapsquare, not stated in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tortoise-battlefield"
+claim_hash = "45ff71b05d"
+result = "ok"
+detail = "void tree_gnome_stronghold.npc-spawns.toml (working-tree copy; e235f58 not confirmed): line 225 tortoise_battlefield x=2410 y=3528; 1 row, no level field. Local with origin 2368,3520: 42,8, inside the mapsquare. Numbers checked: 1, 42, 8, 225; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tortoise-gnome-stronghold"
+claim_hash = "81cca5081d"
+result = "ok"
+detail = "void tree_gnome_stronghold.npc-spawns.toml (working-tree copy; e235f58 not confirmed): line 227 tortoise_gnome_stronghold x=2416 y=3527; line 228 x=2424 y=3529; 2 rows, no level field. Local with origin 2368,3520: 48,7 and 56,9, inside the mapsquare. Numbers checked: 2, 48, 7, 227, 56, 9, 228; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trainer-nacklepen"
+claim_hash = "f35d8c0596"
+result = "ok"
+detail = "void tree_gnome_stronghold.npc-spawns.toml (working-tree copy; e235f58 not confirmed): line 226 trainer_nacklepen x=2421 y=3525; 1 row, no level field. Local with origin 2368,3520: 53,5, inside the mapsquare. Numbers checked: 1, 53, 5, 226; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-battle-tortoise"
+claim_hash = "6b5d2a1394"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml (working tree; e235f58 not checked): line 227 { id = \"tortoise_gnome_stronghold\", x = 2416, y = 3527 } = local 48,7; line 228 { id = \"tortoise_gnome_stronghold\", x = 2424, y = 3529 } = local 56,9. No level field on either row. Grep of tree_gnome_stronghold/ for battle_tortoise finds no match. Numbers: 48, 7, 56, 9, lines 227, 228 all found (coords via 2416-2368, 3527-3520, 2424-2368, 3529-3520). No other tortoise_gnome_stronghold rows in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-battle-tortoise-war2"
+claim_hash = "43a5e4133a"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml (working tree; e235f58 not checked): line 225 { id = \"tortoise_battlefield\", x = 2410, y = 3528 } = local 42,8. No level field. Grep of tree_gnome_stronghold/ for battle_tortoise_war2 finds no match. Numbers: 42, 8, line 225 all found (2410-2368, 3528-3520)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-tortoise-trainer"
+claim_hash = "cc04f0e1ce"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml (working tree; e235f58 not checked): line 226 { id = \"trainer_nacklepen\", x = 2421, y = 3525 } = local 53,5. No level field. Grep of tree_gnome_stronghold/ for gnome_tortoise_trainer finds no match. Numbers: 53, 5, line 226 all found (2421-2368, 3525-3520)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-speedy2"
+claim_hash = "1233dedf0a"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml (working tree; e235f58 not checked): line 229 { id = \"dashing_kebbit\", x = 2370, y = 3583 } = local 2,63; line 230 { id = \"dashing_kebbit\", x = 2375, y = 3578 } = local 7,58; line 231 { id = \"dashing_kebbit\", x = 2380, y = 3580 } = local 12,60. No level field on any of the three. Grep of tree_gnome_stronghold/ for huntingbeast_speedy2 finds no match. Numbers: 2, 63, 7, 58, 12, 60, lines 229, 230, 231 all found (2370-2368, 3583-3520, 2375-2368, 3578-3520, 2380-2368, 3580-3520)."
+checked = "2026-12-08"
+by = "haiku-5.5"

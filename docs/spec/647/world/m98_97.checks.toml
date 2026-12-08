@@ -1,0 +1,56 @@
+[[checks]]
+fact = "npc-man"
+claim_hash = "9b6a914b54"
+result = "ok"
+detail = "data/activity/harvest_hollow.npc-spawns.toml lines 39-50 are the 12 id=\"man\" rows with world x 6276-6327, z 6222-6263 (inside 6272-6335 x 6208-6271). Local x,z = world minus (6272,6208): 4,55; 6,39; 11,62; 17,39; 17,56; 22,18; 32,37; 32,56; 42,14; 53,20; 54,36; 55,49, all matching the claim. No man rows outside lines 39-50 fall in the square. Numbers checked: 12, the 12 coordinate pairs, lines 39-50. Source is void code, so no source-late test applies. Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "aabbdede56"
+result = "ok"
+detail = "harvest_hollow.npc-spawns.toml lines 88-97 are the 10 id=\"man_2\" rows in the square: world (6273,6219), (6275,6252), (6280,6263), (6286,6268), (6292,6261), (6297,6220), (6308,6260), (6311,6216), (6324,6259), (6329,6227). Local x,z: 1,11; 3,44; 8,55; 14,60; 20,53; 25,12; 36,52; 39,8; 52,51; 57,19, all matching the claim. No other man_2 row falls in the square. Numbers checked: 10, the 10 coordinate pairs, lines 88-97. Void code, no source-late test. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "d1f1ec09f4"
+result = "ok"
+detail = "harvest_hollow.npc-spawns.toml lines 127-138 are the 12 id=\"man_3\" rows in the square: world (6274,6241), (6274,6261), (6280,6257), (6280,6268), (6291,6217), (6298,6254), (6309,6235), (6311,6254), (6315,6226), (6315,6250), (6324,6241), (6329,6220). Local x,z: 2,33; 2,53; 8,49; 8,60; 19,9; 26,46; 37,27; 39,46; 43,18; 43,42; 52,33; 57,12, all matching the claim. No other man_3 row falls in the square. Numbers checked: 12, the 12 coordinate pairs, lines 127-138. Void code, no source-late test. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-falador-2"
+claim_hash = "cc36811ce6"
+result = "ok"
+detail = "harvest_hollow.npc-spawns.toml line 65: id=\"man_falador_2\" at world (6274,6270), level=1, which gives local 2,62 with the level 1 prefix (\"1:2,62\"), matching the claim. It is the only man_falador_2 row. Numbers checked: 1, level 1, local 2,62, line 65. Void code, no source-late test. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "c7d08a5973"
+result = "ok"
+detail = "Source: void data/activity/harvest_hollow.npc-spawns.toml, read from the working tree. The commit e235f58 could not be checked (Bash is disabled and the object is not loose in ~/src/void), so this confirms the working-tree file only. Grep finds no id = \"man2\" row. In-bounds man_2 rows (x 6272-6335, y 6208-6271) are lines 88-97: 88 (6273,6219)->1,11; 89 (6275,6252)->3,44; 90 (6280,6263)->8,55; 91 (6286,6268)->14,60; 92 (6292,6261)->20,53; 93 (6297,6220)->25,12; 94 (6308,6260)->36,52; 95 (6311,6216)->39,8; 96 (6324,6259)->52,51; 97 (6329,6227)->57,19. Local = x-6272, y-6208; all ten match. Square bounds 6272/6335/6208/6271 are not stated in this file and were taken from the claim. Other man_2 rows fall outside the bounds. Count of in-bounds rows is 10."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "7830950015"
+result = "ok"
+detail = "Source: void data/activity/harvest_hollow.npc-spawns.toml, read from the working tree (commit e235f58 not checked; see npc-man2). Grep finds no id = \"man3\" row. In-bounds man_3 rows are lines 127-138: 127 (6274,6241)->2,33; 128 (6274,6261)->2,53; 129 (6280,6257)->8,49; 130 (6280,6268)->8,60; 131 (6291,6217)->19,9; 132 (6298,6254)->26,46; 133 (6309,6235)->37,27; 134 (6311,6254)->39,46; 135 (6315,6226)->43,18; 136 (6315,6250)->43,42; 137 (6324,6241)->52,33; 138 (6329,6220)->57,12. All twelve match local = x-6272, y-6208. Square bounds are not in this file and were taken from the claim. Other man_3 rows are outside the bounds. Count of in-bounds rows is 12."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man4"
+claim_hash = "57114c9b3b"
+result = "ok"
+detail = "Source: void data/activity/harvest_hollow.npc-spawns.toml, read from the working tree (commit e235f58 not checked; see npc-man2). Line 65: { id = \"man_falador_2\", x = 6274, y = 6270, level = 1, members = true } -> local 2,62 with level 1, shown as 1:2,62. This is the only in-bounds row with that id. Grep finds no id = \"man4\" row. Square bounds are not in this file and were taken from the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

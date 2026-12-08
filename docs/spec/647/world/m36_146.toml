@@ -50,12 +50,77 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-goblin-12361"
 kind = "void"
 ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-goblin-light-grey-bald-spear"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goblin-observatory-dungeon"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goblin-observatory-dungeon-2"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-naghead-observatory-dungeon"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-observatory-goblin-patrol1"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-observatory-goblin-patrol2"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-qip-obs-goblin-female1"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-qip-obs-goblin-female2"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-qip-obs-goblin-guard"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sleeping-guard-observatory-dungeon"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wagchin-observatory-dungeon"
+kind = "void"
+ref = "data/quest/members/observatory_quest/dungeon/observatory_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-bones"
+kind = "void"
+ref = "data/quest/members/observatory_quest/observatory_dungeon.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-hammer"
 kind = "void"
 ref = "data/quest/members/observatory_quest/observatory_dungeon.item-spawns.toml@e235f58"
 
@@ -115,143 +180,156 @@ impl = "content/647/maps/l36_146.jm2:1"
 [[facts]]
 id = "npc-goblin-12361"
 section = "spawns"
-claim = "Spawns of goblin_12361: 647 file 13. Tiles (level:x,z): 647 [0:1,41 0:3,15 0:3,59 0:6,52 0:13,27 0:13,39 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named goblin_12361; it has rows named goblin_light_grey_bald_spear (not goblin_12361) at Void local x,z (level: prefix only where the Void row has a level field) [1,41 (line 13) 3,15 (line 17) 3,59 (line 7) 6,52 (line 10) 13,27 (line 15) 13,39 (line 14) 20,60 (line 8) 29,22 (line 16) 31,49 (line 11) 35,59 (line 9) 38,3 (line 19) 47,15 (line 18) 55,48 (line 12)]"
+sources = ["void-npc-goblin-12361"]
+status = "gap"
 see = "npcs/goblin_12361"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:1,41 0:3,15 0:3,59 0:6,52 0:13,27 0:13,39 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-goblin-light-grey-bald-spear"
 section = "spawns"
-claim = "Spawns of goblin_light_grey_bald_spear: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:1,41 0:3,15 0:3,59 0:6,52 0:13,27 0:13,39 +7]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_light_grey_bald_spear inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,41 (line 13) 3,15 (line 17) 3,59 (line 7) 6,52 (line 10) 13,27 (line 15) 13,39 (line 14) 20,60 (line 8) 29,22 (line 16) 31,49 (line 11) 35,59 (line 9) 38,3 (line 19) 47,15 (line 18) 55,48 (line 12)]"
+sources = ["void-npc-goblin-light-grey-bald-spear"]
 status = "gap"
 see = "npcs/goblin_light_grey_bald_spear"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goblin-observatory-dungeon"
 section = "spawns"
-claim = "Spawns of goblin_observatory_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,33]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_observatory_dungeon inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,33 (line 23)]"
+sources = ["void-npc-goblin-observatory-dungeon"]
 status = "gap"
 see = "npcs/goblin_observatory_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goblin-observatory-dungeon-2"
 section = "spawns"
-claim = "Spawns of goblin_observatory_dungeon_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,14]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_observatory_dungeon_2 inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,14 (line 24)]"
+sources = ["void-npc-goblin-observatory-dungeon-2"]
 status = "gap"
 see = "npcs/goblin_observatory_dungeon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-naghead-observatory-dungeon"
 section = "spawns"
-claim = "Spawns of naghead_observatory_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,55]"
-sources = ["void-npc"]
+claim = "Spawns of naghead_observatory_dungeon inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,55 (line 21)]"
+sources = ["void-npc-naghead-observatory-dungeon"]
 status = "gap"
 see = "npcs/naghead_observatory_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-observatory-goblin-patrol1"
 section = "spawns"
-claim = "Spawns of observatory_goblin_patrol1: 647 file 1. Tiles (level:x,z): 647 [0:19,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named observatory_goblin_patrol1; it has rows named goblin_observatory_dungeon (not observatory_goblin_patrol1) at Void local x,z (level: prefix only where the Void row has a level field) [19,33 (line 23)]"
+sources = ["void-npc-observatory-goblin-patrol1"]
+status = "gap"
 see = "npcs/observatory_goblin_patrol1"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-observatory-goblin-patrol2"
 section = "spawns"
-claim = "Spawns of observatory_goblin_patrol2: 647 file 1. Tiles (level:x,z): 647 [0:47,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named observatory_goblin_patrol2; it has rows named goblin_observatory_dungeon_2 (not observatory_goblin_patrol2) at Void local x,z (level: prefix only where the Void row has a level field) [47,14 (line 24)]"
+sources = ["void-npc-observatory-goblin-patrol2"]
+status = "gap"
 see = "npcs/observatory_goblin_patrol2"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-qip-obs-goblin-female1"
 section = "spawns"
-claim = "Spawns of qip_obs_goblin_female1: 647 file 1. Tiles (level:x,z): 647 [0:60,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named qip_obs_goblin_female1; it has rows named naghead_observatory_dungeon (not qip_obs_goblin_female1) at Void local x,z (level: prefix only where the Void row has a level field) [60,55 (line 21)]"
+sources = ["void-npc-qip-obs-goblin-female1"]
+status = "gap"
 see = "npcs/qip_obs_goblin_female1"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:60,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-qip-obs-goblin-female2"
 section = "spawns"
-claim = "Spawns of qip_obs_goblin_female2: 647 file 1. Tiles (level:x,z): 647 [0:60,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named qip_obs_goblin_female2; it has rows named wagchin_observatory_dungeon (not qip_obs_goblin_female2) at Void local x,z (level: prefix only where the Void row has a level field) [60,54 (line 22)]"
+sources = ["void-npc-qip-obs-goblin-female2"]
+status = "gap"
 see = "npcs/qip_obs_goblin_female2"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:60,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-qip-obs-goblin-guard"
 section = "spawns"
-claim = "Spawns of qip_obs_goblin_guard: 647 file 1. Tiles (level:x,z): 647 [0:23,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named qip_obs_goblin_guard; it has rows named sleeping_guard_observatory_dungeon (not qip_obs_goblin_guard) at Void local x,z (level: prefix only where the Void row has a level field) [23,50 (line 20)]"
+sources = ["void-npc-qip-obs-goblin-guard"]
+status = "gap"
 see = "npcs/qip_obs_goblin_guard"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:23,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 4, Void 4. Tiles (level:x,z): 647 [0:35,12 0:50,46 0:57,59 0:58,3]; Void [0:35,12 0:50,46 0:57,59 0:58,3]"
-sources = ["void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,12 (line 5) 50,46 (line 4) 57,59 (line 3) 58,3 (line 6)]"
+sources = ["void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n36_146.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:35,12 0:50,46 0:57,59 0:58,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sleeping-guard-observatory-dungeon"
 section = "spawns"
-claim = "Spawns of sleeping_guard_observatory_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:23,50]"
-sources = ["void-npc"]
+claim = "Spawns of sleeping_guard_observatory_dungeon inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,50 (line 20)]"
+sources = ["void-npc-sleeping-guard-observatory-dungeon"]
 status = "gap"
 see = "npcs/sleeping_guard_observatory_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wagchin-observatory-dungeon"
 section = "spawns"
-claim = "Spawns of wagchin_observatory_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,54]"
-sources = ["void-npc"]
+claim = "Spawns of wagchin_observatory_dungeon inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,54 (line 22)]"
+sources = ["void-npc-wagchin-observatory-dungeon"]
 status = "gap"
 see = "npcs/wagchin_observatory_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 0, Void 22. 647 has none; Void [0:3,53 0:4,1 0:4,3 0:5,52 0:6,2 0:7,1 +16] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,53 (line 13) 4,1 (line 18) 4,3 (line 21) 5,52 (line 14) 6,2 (line 20) 7,1 (line 19) 22,13 (line 16) 22,15 (line 15) 23,13 (line 17) 23,61 (line 11) 25,55 (line 10) 27,31 (line 12) 33,49 (line 9) 35,52 (line 8) 44,15 (line 7) 45,17 (line 5) 46,16 (line 6) 55,41 (line 4) 58,60 (line 3) 59,11 (line 24) +2 more]; Void rows give delay = 100"
+sources = ["void-item-bones"]
 status = "gap"
 see = "items/bones"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:3,53 0:4,1 0:4,3 0:5,52 0:6,2 0:7,1 +16"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:3,53 0:4,1 0:4,3 0:5,52 0:6,2 0:7,1 +16"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-hammer"
 section = "spawns"
-claim = "Ground spawns of hammer: 647 0, Void 1. 647 has none; Void [0:47,39] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of hammer inside this mapsquare (world x 2304-2367, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,39 (line 25)]; Void rows give delay = 100"
+sources = ["void-item-hammer"]
 status = "gap"
 see = "items/hammer"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:47,39"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:47,39"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

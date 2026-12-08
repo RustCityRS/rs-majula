@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-bandit-bandit-camp"
+claim_hash = "37152d4296"
+result = "ok"
+detail = "void data/area/kharidian_desert/bandit_camp/bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, lines 5-14): 10 bandit_bandit_camp rows at world (3158,2977) (3158,2987) (3159,2979) (3161,2983) (3161,2986) (3163,2980) (3163,2982) (3163,2986) (3164,2978) (3164,2984); minus origin (3136,2944) gives local (22,33) (22,43) (23,35) (25,39) (25,42) (27,36) (27,38) (27,42) (28,34) (28,40); count 10 matches; no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-2"
+claim_hash = "4601cbf737"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, lines 15-16): bandit_bandit_camp_2 at world (3157,2989) (3162,2989) gives local (21,45) (26,45); count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-3"
+claim_hash = "6162f408e6"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, lines 17-18): bandit_bandit_camp_3 at world (3157,2986) (3162,2987) gives local (21,42) (26,43); count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-4"
+claim_hash = "451d59cdfe"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, line 19): bandit_bandit_camp_4 at world (3159,2977) gives local (23,33); count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-5"
+claim_hash = "f1a96aee23"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, lines 20-23): bandit_bandit_camp_5 at world (3161,2977) (3161,2981) (3161,2982) (3163,2977) gives local (25,33) (25,37) (25,38) (27,33); count 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-6"
+claim_hash = "c6a902e450"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, lines 24-34): bandit_bandit_camp_6 at world (3165,2960) (3168,2989) (3171,2975) (3173,2972) (3173,2981) (3175,2974) (3180,2992) (3183,2974) (3183,2975) (3185,2985) (3187,2984) gives local (29,16) (32,45) (35,31) (37,28) (37,37) (39,30) (44,48) (47,30) (47,31) (49,41) (51,40); count 11 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-shopkeeper-bandit-camp"
+claim_hash = "8ed143cb6d"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, line 2): bandit_shopkeeper_bandit_camp at world (3175,2988) gives local (39,44); count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bartender-bandit-camp"
+claim_hash = "25b58e5e4a"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, line 3): bartender_bandit_camp at world (3159,2981) gives local (23,37); count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eblis-bandit-camp"
+claim_hash = "22e751a1c7"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml@e235f58 (working-tree copy, line 4): eblis_bandit_camp at world (3185,2983) gives local (49,39); count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-bandit-camp"
+claim_hash = "1fa53e78e7"
+result = "ok"
+detail = "void bandit_camp.npc-spawns.toml line 35: { id = \"mysterious_ghost_bandit_camp\", x = 3162, y = 2982 }. Only one row, so Void 1 matches. Local = world - (3136, 2944): 3162-3136 = 26, 2982-2944 = 38, so [26,38 (line 35)] matches. The bounds 3136-3199 / 2944-3007 are not written in the Void file; they are the 64-tile span of mapsquare (49,46) given in the task, and the row lies inside them. Working-tree read, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dt-bandit-shopkeeper"
+claim_hash = "a8859f77ac"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml line 2: bandit_shopkeeper_bandit_camp x=3175,y=2988 -> local 39,44. No row named dt_bandit_shopkeeper (grep of the file: no match). Checked the working-tree file, not the pinned e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-bartender"
+claim_hash = "749c560725"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml line 3: bartender_bandit_camp x=3159,y=2981 -> local 23,37. No row named fourdiamonds_bartender. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-elder"
+claim_hash = "b44b960fb7"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml line 4: eblis_bandit_camp x=3185,y=2983 -> local 49,39. No row named fourdiamonds_elder. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-1"
+claim_hash = "932b405874"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml lines 5-14, all bandit_bandit_camp: (3158,2977)->22,33; (3158,2987)->22,43; (3159,2979)->23,35; (3161,2983)->25,39; (3161,2986)->25,42; (3163,2980)->27,36; (3163,2982)->27,38; (3163,2986)->27,42; (3164,2978)->28,34; (3164,2984)->28,40. Ten rows, all match. No row named fourdiamonds_sword_bandit_1. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-free"
+claim_hash = "466f838274"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml lines 24-34, all bandit_bandit_camp_6: (3165,2960)->29,16; (3168,2989)->32,45; (3171,2975)->35,31; (3173,2972)->37,28; (3173,2981)->37,37; (3175,2974)->39,30; (3180,2992)->44,48; (3183,2974)->47,30; (3183,2975)->47,31; (3185,2985)->49,41; (3187,2984)->51,40. Eleven rows, all match. No row named fourdiamonds_sword_bandit_free. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-siteast"
+claim_hash = "a326011e83"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml line 19: bandit_bandit_camp_4 x=3159,y=2977 -> local 23,33. No row named fourdiamonds_sword_bandit_siteast. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-sitnorth"
+claim_hash = "a444838418"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml lines 17-18, bandit_bandit_camp_3: (3157,2986)->21,42; (3162,2987)->26,43. No row named fourdiamonds_sword_bandit_sitnorth. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-sitsouth"
+claim_hash = "4d567739c2"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml lines 15-16, bandit_bandit_camp_2: (3157,2989)->21,45; (3162,2989)->26,45. No row named fourdiamonds_sword_bandit_sitsouth. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-sword-bandit-sitwest"
+claim_hash = "ba7e145dfe"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml lines 20-23, bandit_bandit_camp_5: (3161,2977)->25,33; (3161,2981)->25,37; (3161,2982)->25,38; (3163,2977)->27,33. No row named fourdiamonds_sword_bandit_sitwest. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-secret-ghost4"
+claim_hash = "5d0dbe6da7"
+result = "ok"
+detail = "Void bandit_camp.npc-spawns.toml line 35: mysterious_ghost_bandit_camp x=3162,y=2982 -> local 26,38. No row named secret_ghost4. Working-tree file; e235f58 not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

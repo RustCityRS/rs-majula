@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-behemoth-dungeoneering"
+claim_hash = "1f4e0721c3"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 153 (working tree, not verified at commit e235f58: Bash is disabled in this session): { id = \"behemoth_dungeoneering\", x = 246, y = 5257, members = true }. Inside the mapsquare bounds x 192-255, z 5248-5311, local x = 246-192 = 54, local z = 5257-5248 = 9. Line 154 (x = 2374, y = 5609) is outside the bounds and correctly excluded. Count inside = 1. Numbers checked: count 1 (matches), local 54 (matches), local 9 (matches), line 153 (matches). No level field on the row, so no level prefix. Void code only; no wiki or video source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-behemoth-stomp"
+claim_hash = "fd8c8c0f70"
+result = "ok"
+detail = "Void working tree at ~/src/void (git was unavailable, so e235f58 was not checked; this reads the current checkout). data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 153: { id = 'behemoth_dungeoneering', x = 246, y = 5257, members = true }. Local coords: 246-192 = 54, 5257-5248 = 9, so [54,9] matches. Grep of the whole Void tree for 'rand_behemoth' returns no matches, so there is no rand_behemoth_stomp row. The only other behemoth_dungeoneering row (line 154, x = 2374, y = 5609) is outside this square. The claim's numbers 54, 9 and 153 match. The bounds 192, 255, 5248 and 5311 are not literal in the source; they are the square bounds the spec defines, and the source coordinates 246 and 5257 fall inside them. The claim says 'rows' but this square has one such row, which the claim lists."
+checked = "2026-12-08"
+by = "haiku-5.5"

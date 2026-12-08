@@ -1,0 +1,480 @@
+[[checks]]
+fact = "npc-monk-harmony"
+claim_hash = "2bf30cc99c"
+result = "ok"
+detail = "void harmony.npc-spawns.toml@e235f58 (working-tree copy) line 2: { id = 'monk_harmony', x = 3786, y = 2827, level = 2 } = local 10,11 at level 2; only monk_harmony row in the file, so Void 1. Claim numbers: 1 (count, found), 2 (level prefix, found), 10 and 11 (found as 3786-3776 and 2827-2816), line 2 (found). The square bounds 3776-3839 and 2816-2879 are not in the Void file; they are the (59,44) square bounds from the feature title, and 59*64=3776 and 44*64=2816 agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-2"
+claim_hash = "d07868e718"
+result = "ok"
+detail = "void harmony.npc-spawns.toml@e235f58 (working-tree copy) line 3: { id = 'monk_harmony_2', x = 3786, y = 2824, level = 1 } = local 10,8 at level 1; only monk_harmony_2 row, so Void 1. Claim numbers: 1 (count, found), 1 (level prefix, found), 10 and 8 (found as 3786-3776 and 2824-2816), line 3 (found). Square bounds are not in the Void file; they come from the feature title and agree with 59*64 and 44*64."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-3"
+claim_hash = "2bda2d4ffe"
+result = "ok"
+detail = "void harmony.npc-spawns.toml@e235f58 (working-tree copy) line 4: { id = 'monk_harmony_3', x = 3785, y = 2827 } = local 9,11 with no level field; only monk_harmony_3 row, so Void 1. Claim numbers: 1 (count, found), 9 and 11 (found as 3785-3776 and 2827-2816), line 4 (found). Square bounds are not in the Void file; they come from the feature title and agree with 59*64 and 44*64."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-4"
+claim_hash = "04b7150d1c"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 5: monk_harmony_4 x=3784 y=2824 -> local 8,8 (x-3776, z-2816). Only monk_harmony_4 row. Numbers checked: count 1, line 5, local 8,8, mapsquare origin 3776/2816 (59*64, 44*64). Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-5"
+claim_hash = "002a7cc07a"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 50: monk_harmony_5 x=3787 y=2827 -> local 11,11. Only monk_harmony_5 row. Numbers checked: count 1, line 50, local 11,11. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-6"
+claim_hash = "0a52606fef"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 51: monk_harmony_6 x=3786 y=2827 level=1 -> local 1:10,11. Only monk_harmony_6 row. Numbers checked: count 1, line 51, level 1, local 10,11. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-7"
+claim_hash = "d8a593e35e"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 52: monk_harmony_7 x=3788 y=2826 level=1 -> local 1:12,10. Only monk_harmony_7 row. Numbers checked: count 1, line 52, level 1, local 12,10. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-harmony-8"
+claim_hash = "194c57d4c4"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 53: monk_harmony_8 x=3788 y=2825 level=2 -> local 2:12,9. Only monk_harmony_8 row. Numbers checked: count 1, line 53, level 2, local 12,9. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-puffin"
+claim_hash = "824e197f16"
+result = "ok"
+detail = "void harmony.npc-spawns.toml lines 6-15 (10 puffin rows, no level fields) -> local 3,10 (L6); 13,1 (L7); 18,5 (L8); 32,7 (L9); 36,45 (L10); 37,6 (L11); 42,46 (L12); 43,54 (L13); 45,8 (L14); 55,12 (L15). Numbers checked: count 10, lines 6-15, all 20 coordinates. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sorebones-harmony"
+claim_hash = "6656d82161"
+result = "ok"
+detail = "void harmony.npc-spawns.toml lines 16-23 (8 sorebones_harmony rows) -> local 32,29 (L16); 36,30 (L17); 39,28 (L18); 43,23 (L19); 43,35 (L20); 1:43,22 (L21); 1:47,20 (L22); 1:47,30 (L23). Numbers checked: count 8, lines 16-23, level 1 on L21-23, all 16 coordinates. Exact id match; sorebones_harmony_apron rows excluded. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sorebones-harmony-apron"
+claim_hash = "208ebea809"
+result = "ok"
+detail = "void harmony.npc-spawns.toml lines 24-29 (6 sorebones_harmony_apron rows) -> local 34,27 (L24); 37,28 (L25); 45,21 (L26); 1:44,24 (L27); 1:44,35 (L28); 1:47,23 (L29). Numbers checked: count 6, lines 24-29, level 1 on L27-29, all 12 coordinates. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-tai-bwo-wannai"
+claim_hash = "3a21117d8b"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 54: tool_leprechaun_tai_bwo_wannai x=3796 y=2837 -> local 20,21. Only row. Numbers checked: count 1, line 54, local 20,21. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony"
+claim_hash = "508f5aca8c"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 30: zombie_pirate_harmony x=3811 y=2826 -> local 35,10. Only exact-id row; zombie_pirate_harmony_2..20 excluded. Numbers checked: count 1, line 30, local 35,10. Read from the working-tree file; commit e235f58 not compared (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-10"
+claim_hash = "33238be3ce"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 39: { id = 'zombie_pirate_harmony_10', x = 3799, y = 2855 }, no level -> local 23,39. Only row for this id. Numbers: Void 1 (1 row), 23 and 39 (local), line 39 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-11"
+claim_hash = "f1fc76b026"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 40: { id = 'zombie_pirate_harmony_11', x = 3796, y = 2858 }, no level -> local 20,42. Numbers: Void 1, 20, 42, line 40 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-12"
+claim_hash = "d65b215a85"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 41: { id = 'zombie_pirate_harmony_12', x = 3795, y = 2845 }, no level -> local 19,29. Numbers: Void 1, 19, 29, line 41 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-13"
+claim_hash = "2dc141e373"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 42: { id = 'zombie_pirate_harmony_13', x = 3792, y = 2830 }, no level -> local 16,14. Numbers: Void 1, 16, 14, line 42 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-14"
+claim_hash = "bad0b5357d"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 43: { id = 'zombie_pirate_harmony_14', x = 3803, y = 2872, level = 1 } -> 1:27,56. Numbers: Void 1, level 1, 27, 56, line 43 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-15"
+claim_hash = "48c2ca9e8c"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 44: { id = 'zombie_pirate_harmony_15', x = 3800, y = 2835 }, no level -> local 24,19. Numbers: Void 1, 24, 19, line 44 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-16"
+claim_hash = "c6ba61a7e8"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 45: { id = 'zombie_pirate_harmony_16', x = 3794, y = 2873 }, no level -> local 18,57. Numbers: Void 1, 18, 57, line 45 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-17"
+claim_hash = "4ecf3fe455"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 46: { id = 'zombie_pirate_harmony_17', x = 3804, y = 2873 }, no level -> local 28,57. Numbers: Void 1, 28, 57, line 46 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-18"
+claim_hash = "c486eb8b4e"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 47: { id = 'zombie_pirate_harmony_18', x = 3805, y = 2874, level = 1 } -> 1:29,58. Numbers: Void 1, level 1, 29, 58, line 47 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-19"
+claim_hash = "14efe54976"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml@e235f58 line 48: { id = 'zombie_pirate_harmony_19', x = 3794, y = 2874, level = 2 } -> 2:18,58. Numbers: Void 1, level 2, 18, 58, line 48 all match. Commit e235f58 not separately confirmed (Bash unavailable); read working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-2"
+claim_hash = "6fcb147c2c"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 31: { id = \"zombie_pirate_harmony_2\", x = 3827, y = 2833 } -> local 51,17 (3827-3776, 2833-2816). Only one spawn row with this id in the file; inside mapsquare bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-20"
+claim_hash = "a3605ac096"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 49: { id = \"zombie_pirate_harmony_20\", x = 3803, y = 2848 } -> local 27,32. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-3"
+claim_hash = "31cc98e510"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 32: { id = \"zombie_pirate_harmony_3\", x = 3815, y = 2859 } -> local 39,43. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-4"
+claim_hash = "ab79bdcb8e"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 33: { id = \"zombie_pirate_harmony_4\", x = 3793, y = 2851 } -> local 17,35. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-5"
+claim_hash = "40345c62bd"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 34: { id = \"zombie_pirate_harmony_5\", x = 3784, y = 2843 } -> local 8,27. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-6"
+claim_hash = "e0d4a99c5f"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 35: { id = \"zombie_pirate_harmony_6\", x = 3803, y = 2843 } -> local 27,27. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-7"
+claim_hash = "0da5917527"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 36: { id = \"zombie_pirate_harmony_7\", x = 3810, y = 2833 } -> local 34,17. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-8"
+claim_hash = "2095a3165d"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 37: { id = \"zombie_pirate_harmony_8\", x = 3824, y = 2857 } -> local 48,41. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-pirate-harmony-9"
+claim_hash = "96241aaab5"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 38: { id = \"zombie_pirate_harmony_9\", x = 3817, y = 2824 } -> local 41,8. One row in file; inside bounds. Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-keg"
+claim_hash = "109ab56eb1"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.item-spawns.toml lines 3-7 (keg, delay = 100 on all): line 3 x3803,y2870 -> 27,54 lvl1; line 4 x3801,y2870 -> 25,54 lvl1; line 5 x3801,y2876 -> 25,60 lvl1; line 6 x3803,y2876 -> 27,60 lvl1; line 7 x3793,y2872 -> 17,56 lvl2. Five rows, all inside bounds. Working-tree copy; commit e235f58 not re-checked. The claim's IMPL GAP note concerns the 647 files, not this source claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brain-multi-monk-1"
+claim_hash = "c57eb9d007"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 50: { id = monk_harmony_5, x = 3787, y = 2827, members = true }, no level field, local 3787-3776=11, 2827-2816=11 -> [11,11]. No brain_multi_monk_1 row in void data/ (Grep). Numbers checked: 11, 11, line 50 match. Bounds 3776-3839 / 2816-2879 are the square scope; all rows in the file fall inside them (x 3779-3831, y 2817-2874). Read the void working tree, not the e235f58 blob (no shell available)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-multi-monk-2"
+claim_hash = "8c795fe037"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 51: { id = monk_harmony_6, x = 3786, y = 2827, level = 1 } -> local [1:10,11]. No brain_multi_monk_2 row in void data/. Numbers checked: line 51, level 1, 10, 11 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-multi-monk-3"
+claim_hash = "13eafe05b0"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 52: { id = monk_harmony_7, x = 3788, y = 2826, level = 1 } -> local [1:12,10]. No brain_multi_monk_3 row in void data/. Numbers checked: line 52, level 1, 12, 10 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-multi-monk-4"
+claim_hash = "1c38a9f657"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 53: { id = monk_harmony_8, x = 3788, y = 2825, level = 2 } -> local [2:12,9]. No brain_multi_monk_4 row in void data/. Numbers checked: line 53, level 2, 12, 9 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-puffin"
+claim_hash = "7881199b06"
+result = "ok"
+detail = "void harmony.npc-spawns.toml lines 6-15, ten rows id = puffin, none with a level field: line 6 (3779,2826)->3,10; line 7 (3789,2817)->13,1; line 8 (3794,2821)->18,5; line 9 (3808,2823)->32,7; line 10 (3812,2861)->36,45; line 11 (3813,2822)->37,6; line 12 (3818,2862)->42,46; line 13 (3819,2870)->43,54; line 14 (3821,2824)->45,8; line 15 (3831,2828)->55,12. All ten match the claim's coordinates and line numbers. No brain_puffin row in void data/. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-real-monk-1"
+claim_hash = "0e2189b206"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 2: { id = monk_harmony, x = 3786, y = 2827, level = 2 } -> local [2:10,11]. No brain_real_monk_1 row in void data/. Numbers checked: line 2, level 2, 10, 11 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-real-monk-2"
+claim_hash = "6207a221e3"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 3: { id = monk_harmony_2, x = 3786, y = 2824, level = 1 } -> local [1:10,8]. No brain_real_monk_2 row in void data/. Numbers checked: line 3, level 1, 10, 8 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-real-monk-3"
+claim_hash = "69c228ca5f"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 4: { id = monk_harmony_3, x = 3785, y = 2827 } (no level) -> local [9,11]. No brain_real_monk_3 row in void data/. Numbers checked: line 4, 9, 11 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-real-monk-4"
+claim_hash = "b8cd6b4487"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 5: { id = monk_harmony_4, x = 3784, y = 2824 } (no level) -> local [8,8]. No brain_real_monk_4 row in void data/. Numbers checked: line 5, 8, 8 match. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-sawbones-1"
+claim_hash = "435e05d3cf"
+result = "ok"
+detail = "void harmony.npc-spawns.toml lines 16-23, eight rows id = sorebones_harmony: line 16 (3808,2845)->32,29; line 17 (3812,2846)->36,30; line 18 (3815,2844)->39,28; line 19 (3819,2839)->43,23; line 20 (3819,2851)->43,35 (no level); line 21 (3819,2838,level 1)->1:43,22; line 22 (3823,2836,level 1)->1:47,20; line 23 (3823,2846,level 1)->1:47,30. All eight match the claim's coordinates, levels and line numbers. No brain_sawbones_1 row in void data/. Working tree read, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-sawbones-2"
+claim_hash = "7af2e539ad"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_sawbones_2 row. Rows named sorebones_harmony_apron at lines 24-29: line 24 x3810,y2843 -> 34,27 (no level); line 25 x3813,y2844 -> 37,28; line 26 x3821,y2837 -> 45,21; line 27 x3820,y2840 level=1 -> 1:44,24; line 28 x3820,y2851 level=1 -> 1:44,35; line 29 x3823,y2839 level=1 -> 1:47,23. All rows fall inside 3776-3839 / 2816-2879."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-1"
+claim_hash = "db7d5ca5f2"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_1 row. Line 30: zombie_pirate_harmony x3811,y2826 (no level) -> 35,10."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-10"
+claim_hash = "bca1fb9f60"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_10 row. Line 39: zombie_pirate_harmony_10 x3799,y2855 (no level) -> 23,39."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-11"
+claim_hash = "c2b1faf7d0"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_11 row. Line 40: zombie_pirate_harmony_11 x3796,y2858 (no level) -> 20,42."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-13"
+claim_hash = "1cb3079ad0"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_13 row. Line 41: zombie_pirate_harmony_12 x3795,y2845 (no level) -> 19,29."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-15"
+claim_hash = "11b7462e53"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_15 row. Line 42: zombie_pirate_harmony_13 x3792,y2830 (no level) -> 16,14."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-18"
+claim_hash = "bc65a4ed94"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_18 row. Line 44: zombie_pirate_harmony_15 x3800,y2835 (no level) -> 24,19."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-2"
+claim_hash = "6a503e4148"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_2 row. Line 31: zombie_pirate_harmony_2 x3827,y2833 (no level) -> 51,17."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-26"
+claim_hash = "b33bc9fb16"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_26 row. Line 49: zombie_pirate_harmony_20 x3803,y2848 (no level) -> 27,32."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-3"
+claim_hash = "e6c2633a71"
+result = "ok"
+detail = "Void harmony.npc-spawns.toml (working-tree copy; @e235f58 not confirmed): no brain_zombie_pirate_3 row. Line 32: zombie_pirate_harmony_3 x3815,y2859 (no level) -> 39,43."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-4"
+claim_hash = "72023b9988"
+result = "ok"
+detail = "void data/area/kharidian_desert/harmony_island/harmony.npc-spawns.toml line 33: { id = 'zombie_pirate_harmony_4', x = 3793, y = 2851, members = true }. Local (x-3776, y-2816) = [17,35]. No row named brain_zombie_pirate_4 in the file (55 lines, no brain_ ids). No level field, so no prefix. Numbers checked: 4 (name suffix), 17, 35, line 33 all match. Bounds 3776/3839/2816/2879 are not in the Void file; they are 59*64, 59*64+63, 44*64, 44*64+63. Read the working-tree copy of the file; the e235f58 blob itself was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-5"
+claim_hash = "e43ae773a9"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 34: { id = 'zombie_pirate_harmony_5', x = 3784, y = 2843, members = true }. Local = [8,27]. No brain_ row in the file. No level field, so no prefix. Numbers checked: 5, 8, 27, line 34 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-6"
+claim_hash = "c848861073"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 35: { id = 'zombie_pirate_harmony_6', x = 3803, y = 2843, members = true }. Local = [27,27]. No brain_ row in the file. No level field, so no prefix. Numbers checked: 6, 27, 27, line 35 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-7"
+claim_hash = "f566e5fa6b"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 36: { id = 'zombie_pirate_harmony_7', x = 3810, y = 2833, members = true }. Local = [34,17]. No brain_ row in the file. No level field, so no prefix. Numbers checked: 7, 34, 17, line 36 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-8"
+claim_hash = "d1a7d3588e"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 37: { id = 'zombie_pirate_harmony_8', x = 3824, y = 2857, members = true }. Local = [48,41]. No brain_ row in the file. No level field, so no prefix. Numbers checked: 8, 48, 41, line 37 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brain-zombie-pirate-9"
+claim_hash = "b0ce00afbc"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 38: { id = 'zombie_pirate_harmony_9', x = 3817, y = 2824, members = true }. Local = [41,8]. No brain_ row in the file. No level field, so no prefix. Numbers checked: 9, 41, 8, line 38 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-wreath"
+claim_hash = "f58be5f1b7"
+result = "ok"
+detail = "void harmony.npc-spawns.toml line 54: { id = 'tool_leprechaun_tai_bwo_wannai', x = 3796, y = 2837, members = true }. Local = [20,21]. No farming_tools_leprechaun_wreath row in the file. No level field, so no prefix. Numbers checked: 20, 21, line 54 all match; bounds not in the Void file (59*64, 44*64 arithmetic). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

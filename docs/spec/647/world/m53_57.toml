@@ -15,7 +15,52 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chicken-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chicken-daemonheim-2"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-estrith-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-frem-patrol"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fremenik-camp-chicken-brown"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fremenik-camp-chicken-light"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-skillcape-npc-02"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rewards-trader"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thok-master-of-dungeoneering"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wiglaf"
 kind = "void"
 ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
 
@@ -39,105 +84,115 @@ impl = "content/647/maps/l53_57.jm2:1"
 [[facts]]
 id = "npc-chicken-daemonheim"
 section = "spawns"
-claim = "Spawns of chicken_daemonheim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,30]"
-sources = ["void-npc"]
+claim = "Spawns of chicken_daemonheim inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,30 (line 2)]"
+sources = ["void-npc-chicken-daemonheim"]
 status = "gap"
 see = "npcs/chicken_daemonheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chicken-daemonheim-2"
 section = "spawns"
-claim = "Spawns of chicken_daemonheim_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,39]"
-sources = ["void-npc"]
+claim = "Spawns of chicken_daemonheim_2 inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,39 (line 3)]"
+sources = ["void-npc-chicken-daemonheim-2"]
 status = "gap"
 see = "npcs/chicken_daemonheim_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-estrith-daemonheim"
 section = "spawns"
-claim = "Spawns of estrith_daemonheim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,32]"
-sources = ["void-npc"]
+claim = "Spawns of estrith_daemonheim inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,32 (line 9)]"
+sources = ["void-npc-estrith-daemonheim"]
 status = "gap"
 see = "npcs/estrith_daemonheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-frem-chef"
 section = "spawns"
-claim = "Spawns of rand_frem_chef: 647 file 1. Tiles (level:x,z): 647 [0:36,50]"
+claim = "Spawns of rand_frem_chef: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/rand_frem_chef"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-rand-frem-patrol"
 section = "spawns"
-claim = "Spawns of rand_frem_patrol: 647 file 1. Tiles (level:x,z): 647 [0:41,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_frem_patrol; it has rows named estrith_daemonheim (not rand_frem_patrol) at Void local x,z (level: prefix only where the Void row has a level field) [41,32 (line 9)]"
+sources = ["void-npc-rand-frem-patrol"]
+status = "gap"
 see = "npcs/rand_frem_patrol"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-fremenik-camp-chicken-brown"
 section = "spawns"
-claim = "Spawns of rand_fremenik_camp_chicken_brown: 647 file 1. Tiles (level:x,z): 647 [0:34,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_fremenik_camp_chicken_brown; it has rows named chicken_daemonheim_2 (not rand_fremenik_camp_chicken_brown) at Void local x,z (level: prefix only where the Void row has a level field) [34,39 (line 3)]"
+sources = ["void-npc-rand-fremenik-camp-chicken-brown"]
+status = "gap"
 see = "npcs/rand_fremenik_camp_chicken_brown"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-fremenik-camp-chicken-light"
 section = "spawns"
-claim = "Spawns of rand_fremenik_camp_chicken_light: 647 file 1. Tiles (level:x,z): 647 [0:37,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_fremenik_camp_chicken_light; it has rows named chicken_daemonheim (not rand_fremenik_camp_chicken_light) at Void local x,z (level: prefix only where the Void row has a level field) [37,30 (line 2)]"
+sources = ["void-npc-rand-fremenik-camp-chicken-light"]
+status = "gap"
 see = "npcs/rand_fremenik_camp_chicken_light"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-skillcape-npc-02"
 section = "spawns"
-claim = "Spawns of rand_skillcape_npc_02: 647 file 1. Tiles (level:x,z): 647 [0:47,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares) have no row named rand_skillcape_npc_02; it has rows named thok_master_of_dungeoneering (not rand_skillcape_npc_02) at Void local x,z (level: prefix only where the Void row has a level field) [47,50 (line 47)]"
+sources = ["void-npc-rand-skillcape-npc-02"]
+status = "gap"
 see = "npcs/rand_skillcape_npc_02"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rewards-trader"
 section = "spawns"
-claim = "Spawns of rewards_trader: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:51,50]; Void [0:51,50]"
-sources = ["void-npc"]
+claim = "Spawns of rewards_trader inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,50 (line 7)]"
+sources = ["void-npc-rewards-trader"]
 status = "gap"
 see = "npcs/rewards_trader"
 impl = "content/647/maps/n53_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thok-master-of-dungeoneering"
 section = "spawns"
-claim = "Spawns of thok_master_of_dungeoneering: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,50]"
-sources = ["void-npc"]
+claim = "Spawns of thok_master_of_dungeoneering inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,50 (line 47)]"
+sources = ["void-npc-thok-master-of-dungeoneering"]
 status = "gap"
 see = "npcs/thok_master_of_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wiglaf"
 section = "spawns"
-claim = "Spawns of wiglaf: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,49]"
-sources = ["void-npc"]
+claim = "Spawns of wiglaf inside this mapsquare (world x 3392-3455, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,49 (line 11)]"
+sources = ["void-npc-wiglaf"]
 status = "gap"
 see = "npcs/wiglaf"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:39,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:39,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -40,7 +40,12 @@ kind = "cache"
 ref = "loc:bloodsplatter3"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dwarf-temple-of-light"
+kind = "void"
+ref = "data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wtl-miner-dwarf"
 kind = "void"
 ref = "data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml@e235f58"
 
@@ -91,18 +96,20 @@ impl = "content/647/maps/l30_71.jm2:1"
 [[facts]]
 id = "npc-dwarf-temple-of-light"
 section = "spawns"
-claim = "Spawns of dwarf_temple_of_light: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:29,5 0:29,8]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf_temple_of_light inside this mapsquare (world x 1920-1983, z 4544-4607; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,5 (line 29) 29,8 (line 30)]"
+sources = ["void-npc-dwarf-temple-of-light"]
 status = "gap"
 see = "npcs/dwarf_temple_of_light"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wtl-miner-dwarf"
 section = "spawns"
-claim = "Spawns of wtl_miner_dwarf: 647 file 2. Tiles (level:x,z): 647 [0:29,5 0:29,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named wtl_miner_dwarf; it has rows named dwarf_temple_of_light (not wtl_miner_dwarf) at Void local x,z (level: prefix only where the Void row has a level field) [29,5 (line 29) 29,8 (line 30)]"
+sources = ["void-npc-wtl-miner-dwarf"]
+status = "gap"
 see = "npcs/wtl_miner_dwarf"
 impl = "content/647/maps/n30_71.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:29,5 0:29,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

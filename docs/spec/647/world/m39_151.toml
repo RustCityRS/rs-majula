@@ -45,7 +45,7 @@ kind = "289"
 ref = "content/289/maps/n39_151.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-elenap"
 kind = "void"
 ref = "data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml@e235f58"
 
@@ -96,19 +96,20 @@ impl = "content/647/maps/l39_151.jm2:1"
 [[facts]]
 id = "npc-edmond"
 section = "spawns"
-claim = "Spawns of edmond: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:39,55]"
+claim = "Spawns of edmond inside this mapsquare (world x 2496-2559, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:39,55]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/edmond"
-note = "IMPL GAP: 289 spawns not in 647: 0:39,55"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:39,55"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elenap"
 section = "spawns"
-claim = "Spawns of elenap: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:45,8]; 289 [0:45,8]; Void [0:45,8]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of elenap inside this mapsquare (world x 2496-2559, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:45,8]; Void local x,z (level: prefix only where the Void row has a level field) [45,8 (line 14)]"
+sources = ["s289-n", "void-npc-elenap"]
 status = "gap"
 see = "npcs/elenap"
 impl = "content/647/maps/n39_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

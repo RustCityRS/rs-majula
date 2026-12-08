@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-monkey-trouble-brewing"
+claim_hash = "5e3bce7076"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml@e235f58 (working-tree copy) lines 41-45: monkey_trouble_brewing at (3785,2974), (3806,2975), (3810,2972), (3812,2976), (3832,2974). All inside x 3776-3839, z 2944-3007. Local x,z = 9,30 / 30,31 / 34,28 / 36,32 / 56,30 at lines 41-45. Count 5 matches 'Void 5'. No level field, so no prefix. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-parrot-trouble-brewing"
+claim_hash = "6d4c7fc25f"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml@e235f58 (working-tree copy) line 46: parrot_trouble_brewing at (3822,2954), inside the square. Local 46,10. Count 1 matches 'Void 1'. Line 46 matches. No level field. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-parrot-trouble-brewing-2"
+claim_hash = "250aa2f638"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml@e235f58 (working-tree copy) line 47: parrot_trouble_brewing_2 at (3822,3005), inside the square. Local 46,61. Count 1 matches 'Void 1'. Line 47 matches. No level field. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-impling-trouble-brewing"
+claim_hash = "4e2f952f97"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml@e235f58 (working-tree copy) lines 48-50: pirate_impling_trouble_brewing at (3786,2975), (3809,2977), (3835,2976), all inside the square. Local 10,31 / 33,33 / 59,32. Count 3 matches 'Void 3'. Lines 48, 49, 50 match. No level field. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brew-monkey"
+claim_hash = "e7f4dd4184"
+result = "ok"
+detail = "Void data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml lines 41-45 are monkey_trouble_brewing at (3785,2974), (3806,2975), (3810,2972), (3812,2976), (3832,2974). Local (origin 3776,2944): (9,30), (30,31), (34,28), (36,32), (56,30). All inside the square. Grep of ~/src/void finds no row named brew_monkey. Numbers checked: 3776, 3839, 2944, 3007, 9,30, 30,31, 34,28, 36,32, 56,30, lines 41-45, count 5. Pinned commit e235f58 not verified (no shell); working tree used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-game-brew-blue-parrot-helper"
+claim_hash = "b535f1548a"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml line 46 is parrot_trouble_brewing at (3822,2954), local (46,10). Grep finds no row named game_brew_blue_parrot_helper in ~/src/void. Numbers checked: 3776, 3839, 2944, 3007, 46,10, line 46. Pinned commit e235f58 not verified (no shell); working tree used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-game-brew-red-parrot-helper"
+claim_hash = "e20fdb9e26"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml line 47 is parrot_trouble_brewing_2 at (3822,3005), local (46,61). Grep finds no row named game_brew_red_parrot_helper in ~/src/void. Numbers checked: 3776, 3839, 2944, 3007, 46,61, 3005 (2944+61), line 47. Pinned commit e235f58 not verified (no shell); working tree used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ii-impling-type-11-tb"
+claim_hash = "6eff96d618"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml lines 48-50 are pirate_impling_trouble_brewing at (3786,2975), (3809,2977), (3835,2976), local (10,31), (33,33), (59,32). Grep finds no row named ii_impling_type_11_tb in ~/src/void. Numbers checked: 3776, 3839, 2944, 3007, 10,31, 33,33, 59,32, lines 48-50, count 3. Pinned commit e235f58 not verified (no shell); working tree used."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-knight-ami-korasis-dream"
+claim_hash = "7a088e727d"
+result = "ok"
+detail = "Void data/area/realm/dream_world/korasis_dream/korasis_dream.npc-spawns.toml line 4: knight_ami_korasis_dream x=4393 y=5529 level=1. Local x=4393-4352=41, z=5529-5504=25, so [1:41,25]. Only one row with this id in bounds, so Void 1. Numbers checked: 1, 41, 25, 4, 4352, 5504 (bounds from mapsquare 68,86 arithmetic, not stated in the Void file). Void is later code, not dated against build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-ami-korasis-dream-2"
+claim_hash = "2e75d83750"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 5: knight_ami_korasis_dream_2 x=4377 y=5529 level=1. Local 25,25, so [1:25,25]. Void 1. Numbers checked: 1, 25, 25, 5, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-bernard-korasis-dream"
+claim_hash = "4d6bb5664c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 2: knight_bernard_korasis_dream x=4393 y=5528 level=1. Local 41,24, so [1:41,24]. Void 1. Numbers checked: 1, 41, 24, 2, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-bernard-korasis-dream-2"
+claim_hash = "ed1cff1037"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 3: knight_bernard_korasis_dream_2 x=4377 y=5528 level=1. Local 25,24, so [1:25,24]. Void 1. Numbers checked: 1, 25, 24, 3, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-diana-korasis-dream"
+claim_hash = "fdd364020d"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 6: knight_diana_korasis_dream x=4393 y=5530 level=1. Local 41,26, so [1:41,26]. Void 1. Numbers checked: 1, 41, 26, 6, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-diana-korasis-dream-2"
+claim_hash = "eb7e31e85c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 7: knight_diana_korasis_dream_2 x=4377 y=5530 level=1. Local 25,26, so [1:25,26]. Void 1. Numbers checked: 1, 25, 26, 7, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spinner-korasis-dream"
+claim_hash = "fb2d0eabc5"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 10: spinner_korasis_dream x=4383 y=5532 level=1, local 31,28. Line 11: x=4387 y=5525 level=1, local 35,21. These are the only two spinner_korasis_dream rows, so Void 2. Numbers checked: 2, 1, 31, 28, 10, 35, 21, 11, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-splatter-korasis-dream"
+claim_hash = "fca0f02371"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 8: splatter_korasis_dream x=4385 y=5526 level=1, local 33,22. Line 9: x=4387 y=5534 level=1, local 35,30. Only two splatter_korasis_dream rows, so Void 2. Numbers checked: 2, 1, 33, 22, 8, 35, 30, 9, 4352, 5504."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-torcher-korasis-dream"
+claim_hash = "e570035da3"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 13: torcher_korasis_dream x=4383 y=5525 level=1, local 31,21. Line 14: x=4386 y=5532 level=1, local 34,28. Line 12 (x=4258 y=5529, local -94,25, no level) is outside the mapsquare bounds and excluded, so Void 2. Numbers checked: 2, 1, 31, 21, 13, 34, 28, 14, 4258, 12, 4352, 4415, 5504, 5567."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq1-bridge-b-end-multi"
+claim_hash = "a92d8e4b9d"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 3: { id = knight_bernard_korasis_dream_2, x = 4377, y = 5528, level = 1 }. Local x = 4377-4352 = 25, z = 5528-5504 = 24, so 1:25,24. No row named vkq1_bridge_b_end_multi in the file. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-b-start-multi"
+claim_hash = "dd8eb92657"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 2: { id = knight_bernard_korasis_dream, x = 4393, y = 5528, level = 1 }. Local 41,24, so 1:41,24. No row named vkq1_bridge_b_start_multi. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-c-end-multi"
+claim_hash = "7c3ffd335c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 5: { id = knight_ami_korasis_dream_2, x = 4377, y = 5529, level = 1 }. Local 25,25, so 1:25,25. No row named vkq1_bridge_c_end_multi. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-c-start-multi"
+claim_hash = "c7c7ff867c"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 4: { id = knight_ami_korasis_dream, x = 4393, y = 5529, level = 1 }. Local 41,25, so 1:41,25. No row named vkq1_bridge_c_start_multi. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-d-end-multi"
+claim_hash = "042d2e1924"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 7: { id = knight_diana_korasis_dream_2, x = 4377, y = 5530, level = 1 }. Local 25,26, so 1:25,26. No row named vkq1_bridge_d_end_multi. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-d-start-multi"
+claim_hash = "6d063579ba"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 6: { id = knight_diana_korasis_dream, x = 4393, y = 5530, level = 1 }. Local 41,26, so 1:41,26. No row named vkq1_bridge_d_start_multi. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-pest-spinner"
+claim_hash = "d514d19df8"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 10: { id = spinner_korasis_dream, x = 4383, y = 5532, level = 1 } gives local 31,28. Line 11: { id = spinner_korasis_dream, x = 4387, y = 5525, level = 1 } gives local 35,21. So 1:31,28 and 1:35,21. No row named vkq1_bridge_pest_spinner. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-pest-splatter"
+claim_hash = "4d831402b1"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 8: { id = splatter_korasis_dream, x = 4385, y = 5526, level = 1 } gives local 33,22. Line 9: { id = splatter_korasis_dream, x = 4387, y = 5534, level = 1 } gives local 35,30. So 1:33,22 and 1:35,30. No row named vkq1_bridge_pest_splatter. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq1-bridge-pest-torcher"
+claim_hash = "d25f75b694"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml line 13: { id = torcher_korasis_dream, x = 4383, y = 5525, level = 1 } gives local 31,21. Line 14: { id = torcher_korasis_dream, x = 4386, y = 5532, level = 1 } gives local 34,28. So 1:31,21 and 1:34,28. Line 12 (x = 4258) is outside the square and correctly excluded. No row named vkq1_bridge_pest_torcher. Read from the working tree; commit e235f58 was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

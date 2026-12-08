@@ -1,0 +1,19 @@
+[[checks]]
+fact = "npc-mm-warehouse-spider"
+claim_hash = "5612296754"
+result = "ok"
+detail = "Source s289-n, content/289/maps/n42_143.jm2 lines 1-16: 16 rows, all '0 x z: mm_warehouse_spider' at level 0, local (x,z) = (9,19) (11,50) (13,27) (13,42) (16,50) (18,42) (19,18) (21,23) (34,21) (35,46) (37,43) (38,29) (40,51) (44,26) (44,47) (46,18). Count and tiles match the claim exactly. This is 289 (later) code, judged on content only; no 2011 wiki revision or recording was cited, so the gap for 2011 evidence is unchanged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-spider-ape-atoll"
+claim_hash = "9b0d8e29e7"
+result = "ok"
+detail = "Void spider.npc-spawns.toml (working tree, not checked at e235f58) lines 59-74 hold 16 spider_ape_atoll rows. Each x-2688, y-9152 gives the claimed local tile in order: 9,19; 11,50; 13,27; 13,42; 16,50; 18,42; 19,18; 21,23; 34,21; 35,46; 37,43; 38,29; 40,51; 44,26; 44,47; 46,18. Rows have no level field, so no level prefix. Other spider_ape_atoll rows (lines 7-35 with y<=9146, lines 81-99 with y~2800, lines 139-160 with x>=2761) fall outside the square. Bounds 2688-2751 and 9152-9215 match mapsquare 42,143. 289 n42_143.jm2 shows the same 16 local tiles under the name mm_warehouse_spider, so it supports the positions but not the name; the claim cites it only for tiles and states the name difference itself."
+checked = "2026-12-08"
+by = "haiku-5.5"

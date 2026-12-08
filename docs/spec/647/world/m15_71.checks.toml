@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-chaos-druid"
+claim_hash = "93d6362601"
+result = "ok"
+detail = "Void edgeville_resource_dungeon.npc-spawns.toml, lines 2-5 (working tree; Bash disabled, so not checked against e235f58): four chaos_druid rows at (988,4582), (989,4577), (995,4576), (1004,4573). Local (x-960, z-4544) = 28,38 / 29,33 / 35,32 / 44,29. Count 4 matches 'Void 4'. No level field, so no prefix. Bounds 960/1023/4544/4607 are not in the source; they follow from mapsquare (15,71) x 64 and are consistent with the spec header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-1"
+claim_hash = "f24f2fea09"
+result = "ok"
+detail = "Void edgeville_resource_dungeon.npc-spawns.toml, lines 6-10 (working tree; not checked against e235f58): five chaos_druid_1 rows at (983,4572), (985,4577), (992,4574), (994,4579), (1002,4578). Local = 23,28 / 25,33 / 32,30 / 34,35 / 42,34. Count 5 matches 'Void 5'. No level field. Bounds 960/1023/4544/4607 are not in the source; they follow from the mapsquare arithmetic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-2"
+claim_hash = "c55084a100"
+result = "ok"
+detail = "Void edgeville_resource_dungeon.npc-spawns.toml, lines 11-13 (working tree; not checked against e235f58): three chaos_druid_2 rows at (988,4572), (996,4582), (1000,4575). Local = 28,28 / 36,38 / 40,31. Count 3 matches 'Void 3'. No level field. Bounds 960/1023/4544/4607 are not in the source; they follow from the mapsquare arithmetic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-grimy-harralander"
+claim_hash = "62f126fa04"
+result = "ok"
+detail = "Void edgeville_chaos_druids_resource_dungeon.item-spawns.toml, line 4 (working tree; not checked against e235f58): grimy_harralander at (1007,4572), delay = 100. Local = 47,28. Count 1 matches 'Void 1'; delay 100 matches. Bounds are not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-grimy-irit"
+claim_hash = "e70ddbd353"
+result = "ok"
+detail = "Void edgeville_chaos_druids_resource_dungeon.item-spawns.toml, line 5 (working tree; not checked against e235f58): grimy_irit at (1007,4573), delay = 100. Local = 47,29. Count 1 matches 'Void 1'; delay 100 matches. Bounds are not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-grimy-marrentill"
+claim_hash = "7040b981dc"
+result = "ok"
+detail = "Void edgeville_chaos_druids_resource_dungeon.item-spawns.toml, line 2 (working tree; not checked against e235f58): grimy_marrentill at (982,4578), delay = 100. Local = 22,34. Count 1 matches 'Void 1'; delay 100 matches. Bounds are not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-grimy-ranarr"
+claim_hash = "05825865f4"
+result = "ok"
+detail = "Void edgeville_chaos_druids_resource_dungeon.item-spawns.toml, line 3 (working tree; not checked against e235f58): grimy_ranarr at (980,4570), delay = 100. Local = 20,26. Count 1 matches 'Void 1'; delay 100 matches. Bounds are not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chaos-druid-3"
+claim_hash = "b3a0f5e007"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/resource_dungeon/edgeville_resource_dungeon.npc-spawns.toml, read from the working tree at ~/src/void (commit e235f58 not checked, git unavailable). Lines 11-13 are chaos_druid_2 rows: {id=chaos_druid_2, x=988, y=4572}, {x=996, y=4582}, {x=1000, y=4575}. Subtracting 960 and 4544 gives local 28,28 / 36,38 / 40,31, matching the claim. The file has no level fields. No spawn row named chaos_druid_3 exists in this file. Grep of ~/src/void finds chaos_druid_3 only at data/entity/npc/humanoid/chaos_druid/chaos_druid.npcs.toml:25, an NPC type definition, not a spawn row. Void is later code, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

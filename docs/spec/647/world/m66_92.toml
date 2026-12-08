@@ -20,7 +20,22 @@ kind = "cache"
 ref = "loc:di2_cave_wall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-operator-dor"
+kind = "void"
+ref = "data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-operator-gron"
+kind = "void"
+ref = "data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-operator-jen"
+kind = "void"
+ref = "data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-operator-lil"
 kind = "void"
 ref = "data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml@e235f58"
 
@@ -53,39 +68,39 @@ impl = "content/647/maps/l66_92.jm2:1"
 [[facts]]
 id = "npc-operator-dor"
 section = "spawns"
-claim = "Spawns of operator_dor: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:17,41]"
-sources = ["void-npc"]
+claim = "Spawns of operator_dor inside this mapsquare (world x 4224-4287, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,41 (line 18)]"
+sources = ["void-npc-operator-dor"]
 status = "gap"
 see = "npcs/operator_dor"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,41"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-operator-gron"
 section = "spawns"
-claim = "Spawns of operator_gron: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:17,46]"
-sources = ["void-npc"]
+claim = "Spawns of operator_gron inside this mapsquare (world x 4224-4287, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,46 (line 17)]"
+sources = ["void-npc-operator-gron"]
 status = "gap"
 see = "npcs/operator_gron"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-operator-jen"
 section = "spawns"
-claim = "Spawns of operator_jen: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,41]"
-sources = ["void-npc"]
+claim = "Spawns of operator_jen inside this mapsquare (world x 4224-4287, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,41 (line 19)]"
+sources = ["void-npc-operator-jen"]
 status = "gap"
 see = "npcs/operator_jen"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,41"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-operator-lil"
 section = "spawns"
-claim = "Spawns of operator_lil: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,46]"
-sources = ["void-npc"]
+claim = "Spawns of operator_lil inside this mapsquare (world x 4224-4287, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,46 (line 16)]"
+sources = ["void-npc-operator-lil"]
 status = "gap"
 see = "npcs/operator_lil"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

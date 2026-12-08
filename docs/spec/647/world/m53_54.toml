@@ -150,14 +150,104 @@ kind = "cache"
 ref = "loc:rubble_2"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/morytania/canifis/canifis.npc-spawns.toml@e235f58 (+2 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n53_54.jm2"
+
+[[sources]]
+id = "void-npc-blaze-sharpeye-paterdomus-temple"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dead-monk-paterdomus-temple"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-devious-monk-dead"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-devious-monk-hooded"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-tools-leprechaun-swamp"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firedup-tender1"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghoul"
+kind = "void"
+ref = "data/area/morytania/canifis/canifis.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hiylik-myna"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mercenary-adventurer"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monk-paterdomus-temple"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mort-myre-gate-guard"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq4-multi-ivan-hidden"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priestperilevilmonk1"
+kind = "void"
+ref = "data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priestperilevilmonk2"
+kind = "void"
+ref = "data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priestperilevilmonk3"
+kind = "void"
+ref = "data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-priestperiltrappedmonk-vis"
+kind = "void"
+ref = "data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ramble-priest"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-ardougne"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ulizius"
+kind = "void"
+ref = "data/area/morytania/paterdomus/temple/paterdomus_temple.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-morytania"
@@ -296,206 +386,220 @@ impl = "content/647/maps/l53_54.jm2:1"
 [[facts]]
 id = "npc-blaze-sharpeye-paterdomus-temple"
 section = "spawns"
-claim = "Spawns of blaze_sharpeye_paterdomus_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:2,13]"
-sources = ["void-npc"]
+claim = "Spawns of blaze_sharpeye_paterdomus_temple inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,13 (line 8)]. The 289 map file for this square has no spawn named blaze_sharpeye_paterdomus_temple"
+sources = ["s289-n", "void-npc-blaze-sharpeye-paterdomus-temple"]
 status = "gap"
 see = "npcs/blaze_sharpeye_paterdomus_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dead-monk-paterdomus-temple"
 section = "spawns"
-claim = "Spawns of dead_monk_paterdomus_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,36]"
-sources = ["void-npc"]
+claim = "Spawns of dead_monk_paterdomus_temple inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,36 (line 6)]. The 289 map file for this square has no spawn named dead_monk_paterdomus_temple"
+sources = ["s289-n", "void-npc-dead-monk-paterdomus-temple"]
 status = "gap"
 see = "npcs/dead_monk_paterdomus_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-devious-monk-dead"
 section = "spawns"
-claim = "Spawns of devious_monk_dead: 647 file 1. Tiles (level:x,z): 647 [0:9,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named devious_monk_dead. Void's spawn rows for this square have no row named devious_monk_dead; it has rows named dead_monk_paterdomus_temple (not devious_monk_dead) at Void local x,z (level: prefix only where the Void row has a level field) [9,36 (line 6)]"
+sources = ["s289-n", "void-npc-devious-monk-dead"]
 status = "gap"
 see = "npcs/devious_monk_dead"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-devious-monk-hooded"
 section = "spawns"
-claim = "Spawns of devious_monk_hooded: 647 file 1. Tiles (level:x,z): 647 [0:10,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named devious_monk_hooded. Void's spawn rows for this square have no row named devious_monk_hooded; it has rows named monk_paterdomus_temple (not devious_monk_hooded) at Void local x,z (level: prefix only where the Void row has a level field) [10,36 (line 5)]"
+sources = ["s289-n", "void-npc-devious-monk-hooded"]
 status = "gap"
 see = "npcs/devious_monk_hooded"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:10,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-tools-leprechaun-swamp"
 section = "spawns"
-claim = "Spawns of farming_tools_leprechaun_swamp: 647 file 1. Tiles (level:x,z): 647 [0:57,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_tools_leprechaun_swamp. Void's spawn rows for this square have no row named farming_tools_leprechaun_swamp; it has rows named tool_leprechaun_ardougne (not farming_tools_leprechaun_swamp) at Void local x,z (level: prefix only where the Void row has a level field) [57,18 (line 7)]"
+sources = ["s289-n", "void-npc-farming-tools-leprechaun-swamp"]
 status = "gap"
 see = "npcs/farming_tools_leprechaun_swamp"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firedup-tender1"
 section = "spawns"
-claim = "Spawns of firedup_tender1: 647 file 1. Tiles (level:x,z): 647 [0:2,13]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firedup_tender1. Void's spawn rows for this square have no row named firedup_tender1; it has rows named blaze_sharpeye_paterdomus_temple (not firedup_tender1) at Void local x,z (level: prefix only where the Void row has a level field) [2,13 (line 8)]"
+sources = ["s289-n", "void-npc-firedup-tender1"]
 status = "gap"
 see = "npcs/firedup_tender1"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:2,13]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghoul"
 section = "spawns"
-claim = "Spawns of ghoul: 647 file 0, 289 21, Void 22. Tiles (level:x,z): 647 none; 289 [0:20,56 0:20,59 0:22,56 0:23,62 0:24,53 0:24,55 +15]; Void [0:20,56 0:20,59 0:21,58 0:22,56 0:23,62 0:24,53 +16]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ghoul inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 21, Void 22. Tiles: 289 level:x,z [0:20,56 0:20,59 0:22,56 0:23,62 0:24,53 0:24,55 +15]; Void local x,z (level: prefix only where the Void row has a level field) [20,56 (line 46) 20,59 (line 47) 21,58 (line 48) 22,56 (line 49) 23,62 (line 50) 24,53 (line 51) 24,55 (line 52) 25,62 (line 53) 26,53 (line 54) 27,56 (line 55) 28,61 (line 56) 28,62 (line 57) 31,5 (line 35) 34,9 (line 36) 35,7 (line 37) 36,2 (line 38) 36,9 (line 39) 38,6 (line 40) 38,11 (line 41) 41,2 (line 42) +2 more]"
+sources = ["s289-n", "void-npc-ghoul"]
 status = "gap"
 see = "npcs/ghoul"
-note = "IMPL GAP: 289 spawns not in 647: 0:20,56 0:20,59 0:22,56 0:23,62 0:24,53 0:24,55 +15"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:20,56 0:20,59 0:22,56 0:23,62 0:24,53 0:24,55 +15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hiylik-myna"
 section = "spawns"
-claim = "Spawns of hiylik_myna: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,30]"
-sources = ["void-npc"]
+claim = "Spawns of hiylik_myna inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,30 (line 4)]. The 289 map file for this square has no spawn named hiylik_myna"
+sources = ["s289-n", "void-npc-hiylik-myna"]
 status = "gap"
 see = "npcs/hiylik_myna"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mercenary-adventurer"
 section = "spawns"
-claim = "Spawns of mercenary_adventurer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,30]"
-sources = ["void-npc"]
+claim = "Spawns of mercenary_adventurer inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,30 (line 2)]. The 289 map file for this square has no spawn named mercenary_adventurer"
+sources = ["s289-n", "void-npc-mercenary-adventurer"]
 status = "gap"
 see = "npcs/mercenary_adventurer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monk-paterdomus-temple"
 section = "spawns"
-claim = "Spawns of monk_paterdomus_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:10,36]"
-sources = ["void-npc"]
+claim = "Spawns of monk_paterdomus_temple inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,36 (line 5)]. The 289 map file for this square has no spawn named monk_paterdomus_temple"
+sources = ["s289-n", "void-npc-monk-paterdomus-temple"]
 status = "gap"
 see = "npcs/monk_paterdomus_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mort-myre-gate-guard"
 section = "spawns"
-claim = "Spawns of mort_myre_gate_guard: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:52,3]; 289 [0:52,3]"
-sources = ["s289-n"]
+claim = "Spawns of mort_myre_gate_guard inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:52,3]"
+sources = ["s289-n", "void-npc-mort-myre-gate-guard"]
 status = "gap"
 see = "npcs/mort_myre_gate_guard"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myq4-multi-ivan-hidden"
 section = "spawns"
-claim = "Spawns of myq4_multi_ivan_hidden: 647 file 1. Tiles (level:x,z): 647 [0:47,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named myq4_multi_ivan_hidden. Void's spawn rows for this square have no row named myq4_multi_ivan_hidden; it has rows named mercenary_adventurer (not myq4_multi_ivan_hidden) at Void local x,z (level: prefix only where the Void row has a level field) [47,30 (line 2)]"
+sources = ["s289-n", "void-npc-myq4-multi-ivan-hidden"]
 status = "gap"
 see = "npcs/myq4_multi_ivan_hidden"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priestperilevilmonk1"
 section = "spawns"
-claim = "Spawns of priestperilevilmonk1: 647 file 4, 289 4, Void 4. Tiles (level:x,z): 647 [0:15,26 0:15,33 1:17,30 1:19,28]; 289 [0:18,28 0:18,37 1:20,33 1:22,31]; Void [0:17,28 0:17,37 1:20,33 1:22,31]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of priestperilevilmonk1 inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:18,28 0:18,37 1:20,33 1:22,31]; Void local x,z (level: prefix only where the Void row has a level field) [17,28 (line 4) 17,37 (line 5) 1:20,33 (line 7) 1:22,31 (line 6)]"
+sources = ["s289-n", "void-npc-priestperilevilmonk1"]
 status = "gap"
 see = "npcs/priestperilevilmonk1"
 impl = "content/647/maps/n53_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:18,28 0:18,37 1:20,33 1:22,31; 647 spawns not in 289: 0:15,26 0:15,33 1:17,30 1:19,28"
+note = "ours (647 spawn file, impl): 4 at [0:15,26 0:15,33 1:17,30 1:19,28]; IMPL GAP: 289 spawns not in 647: 0:18,28 0:18,37 1:20,33 1:22,31; 647 spawns not in 289: 0:15,26 0:15,33 1:17,30 1:19,28"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priestperilevilmonk2"
 section = "spawns"
-claim = "Spawns of priestperilevilmonk2: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:20,30 1:16,26 1:20,30]; 289 [0:23,33 1:19,29 1:23,33]; Void [0:23,33 1:19,29 1:22,33]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of priestperilevilmonk2 inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:23,33 1:19,29 1:23,33]; Void local x,z (level: prefix only where the Void row has a level field) [23,33 (line 8) 1:19,29 (line 9) 1:22,33 (line 10)]"
+sources = ["s289-n", "void-npc-priestperilevilmonk2"]
 status = "gap"
 see = "npcs/priestperilevilmonk2"
 impl = "content/647/maps/n53_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:23,33 1:19,29 1:23,33; 647 spawns not in 289: 0:20,30 1:16,26 1:20,30"
+note = "ours (647 spawn file, impl): 3 at [0:20,30 1:16,26 1:20,30]; IMPL GAP: 289 spawns not in 647: 0:23,33 1:19,29 1:23,33; 647 spawns not in 289: 0:20,30 1:16,26 1:20,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priestperilevilmonk3"
 section = "spawns"
-claim = "Spawns of priestperilevilmonk3: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:16,30 0:20,26 1:21,32]; 289 [0:19,33 0:23,29 1:24,35]; Void [0:19,33 0:23,29 1:24,35]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of priestperilevilmonk3 inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:19,33 0:23,29 1:24,35]; Void local x,z (level: prefix only where the Void row has a level field) [19,33 (line 11) 23,29 (line 12) 1:24,35 (line 13)]"
+sources = ["s289-n", "void-npc-priestperilevilmonk3"]
 status = "gap"
 see = "npcs/priestperilevilmonk3"
 impl = "content/647/maps/n53_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:19,33 0:23,29 1:24,35; 647 spawns not in 289: 0:16,30 0:20,26 1:21,32"
+note = "ours (647 spawn file, impl): 3 at [0:16,30 0:20,26 1:21,32]; IMPL GAP: 289 spawns not in 647: 0:19,33 0:23,29 1:24,35; 647 spawns not in 289: 0:16,30 0:20,26 1:21,32"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priestperiltrappedmonk"
 section = "spawns"
-claim = "Spawns of priestperiltrappedmonk: 647 file 1, 289 1. Tiles (level:x,z): 647 [2:22,30]; 289 [2:25,33]"
+claim = "Spawns of priestperiltrappedmonk inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [2:25,33]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/priestperiltrappedmonk"
 impl = "content/647/maps/n53_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 2:25,33; 647 spawns not in 289: 2:22,30"
+note = "ours (647 spawn file, impl): 1 at [2:22,30]; IMPL GAP: 289 spawns not in 647: 2:25,33; 647 spawns not in 289: 2:22,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-priestperiltrappedmonk-vis"
 section = "spawns"
-claim = "Spawns of priestperiltrappedmonk_vis: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:24,32]"
-sources = ["void-npc"]
+claim = "Spawns of priestperiltrappedmonk_vis inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:24,32 (line 14)]. The 289 map file for this square has no spawn named priestperiltrappedmonk_vis"
+sources = ["s289-n", "void-npc-priestperiltrappedmonk-vis"]
 status = "gap"
 see = "npcs/priestperiltrappedmonk_vis"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:24,32"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:24,32"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ramble-priest"
 section = "spawns"
-claim = "Spawns of ramble_priest: 647 file 1. Tiles (level:x,z): 647 [0:48,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named ramble_priest. Void's spawn rows for this square have no row named ramble_priest; it has rows named hiylik_myna (not ramble_priest) at Void local x,z (level: prefix only where the Void row has a level field) [48,30 (line 4)]"
+sources = ["s289-n", "void-npc-ramble-priest"]
 status = "gap"
 see = "npcs/ramble_priest"
 impl = "content/647/maps/n53_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-ardougne"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_ardougne: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,18]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_ardougne inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,18 (line 7)]. The 289 map file for this square has no spawn named tool_leprechaun_ardougne"
+sources = ["s289-n", "void-npc-tool-leprechaun-ardougne"]
 status = "gap"
 see = "npcs/tool_leprechaun_ardougne"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ulizius"
 section = "spawns"
-claim = "Spawns of ulizius: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,3]"
-sources = ["void-npc"]
+claim = "Spawns of ulizius inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,3 (line 3)]. The 289 map file for this square has no spawn named ulizius; it has rows named mort_myre_gate_guard (not ulizius) at level:x,z [0:52,3] (1 rows in the file)"
+sources = ["s289-n", "void-npc-ulizius"]
 status = "gap"
 see = "npcs/ulizius"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vampire-leech"
 section = "spawns"
-claim = "Spawns of vampire_leech: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:21,58]"
+claim = "Spawns of vampire_leech inside this mapsquare (world x 3392-3455, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:21,58]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/vampire_leech"
-note = "IMPL GAP: 289 spawns not in 647: 0:21,58"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:21,58"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

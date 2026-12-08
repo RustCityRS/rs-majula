@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-ahoy-ghost-captain-2"
+claim_hash = "f89b00e4c6"
+result = "ok"
+detail = "void data/area/morytania/dragontooth_island/dragontooth_island.npc-spawns.toml (read from the working tree; Bash is unavailable, so I could not confirm it matches @e235f58), line 2: { id = \"ahoy_ghost_captain_2\", x = 3792, y = 3560, members = true }. Numbers: 1 row, so 'Void 1' matches. Local x = 3792-3776 = 16 and local z (Void y) = 3560-3520 = 40, so [16,40] matches line 2. The row has no level field, so no level prefix is correct. The bounds 3776, 3839, 3520 and 3583 are not in the Void file. They are the square frame given in the task, and the tile (3792,3560) lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ahoy-ghost-captain-1"
+claim_hash = "3f5cd44096"
+result = "ok"
+detail = "Void working tree data/area/morytania/dragontooth_island/dragontooth_island.npc-spawns.toml line 2: { id = \"ahoy_ghost_captain_2\", x = 3792, y = 3560, members = true }. Local = 3792-3776 = 16, 3560-3520 = 40, so [16,40] matches. The file has one row, no level field, so no level prefix. No ahoy_ghost_captain_1 row in this file. The only ahoy_ghost_captain_1 spawn in Void data is port_phasmatys.npc-spawns.toml line 49 at x 3703, y 3487, outside this square's bounds. Bounds 3776-3839 and 3520-3583 match 59*64 and 55*64 plus 63. Not checked: commit e235f58 itself (Bash unavailable), so this is verified against the working-tree copy only."
+checked = "2026-12-08"
+by = "haiku-5.5"

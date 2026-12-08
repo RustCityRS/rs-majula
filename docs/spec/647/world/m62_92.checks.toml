@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-junior-cadet-mina"
+claim_hash = "e924eee581"
+result = "ok"
+detail = "Void data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml line 22: { id = \"junior_cadet_mina\", x = 4000, y = 5917, direction = \"NORTH\" }, no level field. Mapsquare origin is x 3968, z 5888, so local x = 4000-3968 = 32 and local z = 5917-5888 = 29, giving 32,29. The file has four junior_cadet_mina rows; lines 20, 21 and 23 (x 3744, 3872, 4128) fall outside x 3968-4031, so exactly 1 spawn is in this square. Numbers checked: 3968, 4031, 5888, 5951, 32, 29, 1, line 22 all match. Caveat: I read the working-tree file, not the pinned commit e235f58; Bash was unavailable, so I could not confirm that hash."
+checked = "2026-12-07"
+by = "haiku-5.5"

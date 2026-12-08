@@ -1,0 +1,185 @@
+[[checks]]
+fact = "take-dusty-key"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "wayback 2010-01-24 (KB Controls - Inventory), line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) only names the backpack as the F1 key binding (line 58), so the KB page is the support. Respawn time and full-inventory message are not claimed here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-45-152-lavafish"
+claim_hash = "7ff197d833"
+result = "ok"
+detail = "s289-n content/289/maps/n45_152.jm2 lines 1-3: '0 9 38', '0 10 38', '0 11 38' all 0_45_152_lavafish. 3 spawns at 0:9,38 0:10,38 0:11,38, as claimed. 289 code only, not 2011; judged on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon"
+claim_hash = "cfaa90c506"
+result = "ok"
+detail = "s289-n content/289/maps/n45_152.jm2 lines 4-6: '0 15 37', '0 15 41', '0 20 35' all babybluedragon. 3 spawns at 0:15,37 0:15,41 0:20,35, as claimed. Code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-chaos"
+claim_hash = "c7334a8311"
+result = "ok"
+detail = "s289-n content/289/maps/n45_152.jm2 lines 7-10, 12, 16: '0 35 32', '0 42 29', '0 45 41', '0 48 33', '0 52 56', '0 58 60' all dwarf_chaos. 6 spawns, as claimed. Code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-blue-dragon"
+claim_hash = "b318386c40"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml@e235f58 line 29: baby_blue_dragon x=2896 y=9766 -> local 16,38. It is the only in-bounds row with this id (lines 31-36 are z>9791, outside the square). Numbers: 1 (count), 16, 38, 29 (line), all found. 2880/9728 bounds are the mapsquare (45,152) x 64, not from a cited source; they only scope the filter. 289 n45_152.jm2 has no baby_blue_dragon (only babybluedragon), confirmed by grep."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-blue-dragon-2"
+claim_hash = "0762ae3b8f"
+result = "ok"
+detail = "Void @e235f58 line 30: baby_blue_dragon_2 x=2900 y=9764 -> local 20,36. Other baby_blue_dragon_2 rows (lines 32, 36) have z>9791, outside the square. Numbers: 1, 20, 36, 30, all found. 289 n45_152.jm2 has no baby_blue_dragon_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "fd807ad99e"
+result = "ok"
+detail = "Void @e235f58 line 3: hill_giant x=2913 y=9732 -> local 33,4. It is the only row with id hill_giant (hill_giant_2/3/4/6 are different ids). Count 1, all found. 289 n45_152.jm2 has no hill_giant."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-2"
+claim_hash = "2a11bb5fa4"
+result = "ok"
+detail = "Void @e235f58 line 4: hill_giant_2 x=2905 y=9732 -> local 25,4. It is the only in-bounds hill_giant_2 row. Count 1, numbers 25, 4, 4 all found. 289 n45_152.jm2 has no hill_giant_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "2bcb43ba47"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 5: hill_giant_3 at x=2907, y=9735; local (2907-2880, 9735-9728) = 27,7. Only Void row in the square with that name, so count 1 matches. 289 n45_152.jm2 has no hill_giant_3 entry (all lines read, entries are lavafish, babybluedragon, dwarf_chaos, poison_scorpion). Void at HEAD e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4"
+claim_hash = "110758e7d0"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 6: hill_giant_4 at x=2902, y=9736; local 22,8. Count 1 matches. 289 n45_152.jm2 has no hill_giant_4 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-6"
+claim_hash = "34639c3cfa"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 7: hill_giant_6 at x=2913, y=9741, local 33,13; count 1 matches. 289 n45_152.jm2 has no hill_giant_6 entry (the cited lines 10-17 are dwarf_chaos and poison_scorpion)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-scorpion"
+claim_hash = "9ef2d90a30"
+result = "ok"
+detail = "289 n45_152.jm2 poison_scorpion lines 11, 13, 14, 15, 17 = 0 49 24, 0 54 47, 0 55 30, 0 55 41, 0 61 51: count 5 and tiles match. Void scorpion.npc-spawns.toml lines 142-146 (in-square poison_scorpion rows): 2929,9752 -> 49,24; 2934,9775 -> 54,47; 2935,9758 -> 55,30; 2935,9769 -> 55,41; 2941,9778 -> 61,50. Count 5 and all five local tiles match. The Void 61,50 vs 289 61,51 difference is real and is recorded in the claim's note, not contradicted by it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-dusty-key"
+claim_hash = "ea82448f51"
+result = "ok"
+detail = "289 o45_152.jm2 line 1: '0 20 38: dusty_key 1' gives count 1 at 0:20,38. Void taverley_dungeon.item-spawns.toml line 9: dusty_key at x=2900, y=9766, delay=100, local 20,38; count 1 matches and delay = 100 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-blue-dragon-1"
+claim_hash = "13e48b2f02"
+result = "ok"
+detail = "Void line 28 baby_blue_dragon_1 at (2895,9769) = local [15,41]; the other baby_blue_dragon_1 rows (lines 31, 33) fall outside z 9728-9791, so Void count 1 holds. 289 n45_152.jm2 has no baby_blue_dragon_1 and has babybluedragon at lines 4, 5, 6 = 0 15 37, 0 15 41, 0 20 35 (3 rows). Square bounds 2880/2943/9728/9791 are not written literally in these sources; 2880/9728 follow from line 28 minus local [15,41], and 2943/9791 are +63 for a 64-tile square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon2"
+claim_hash = "9b141cb352"
+result = "ok"
+detail = "289 n45_152.jm2 has no babybluedragon2; its babybluedragon rows are lines 4, 5, 6 = 0 15 37, 0 15 41, 0 20 35 (3 rows). Void has no babybluedragon2 name anywhere; its only in-square row named baby_blue_dragon_1 is line 28 = local [15,41]."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon3"
+claim_hash = "0b0b6cf0a7"
+result = "ok"
+detail = "289 n45_152.jm2 has no babybluedragon3. Void has no babybluedragon3 name; its only in-square baby_blue_dragon_2 row is line 30 at (2900,9764) = local [20,36]. Lines 32 and 36 are outside z 9728-9791."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-dwarf"
+claim_hash = "a6d7212849"
+result = "ok"
+detail = "Void chaos_dwarf lines 66-71 map to local [35,32] [42,29] [45,41] [48,33] [52,56] [58,60], 6 in-square rows, matching the claim. 289 n45_152.jm2 has no chaos_dwarf; its dwarf_chaos rows are lines 7, 8, 9, 10, 12, 16 = 0 35 32, 0 42 29, 0 45 41, 0 48 33, 0 52 56, 0 58 60 (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-taverley-dungeon"
+claim_hash = "fddfd4abc4"
+result = "ok"
+detail = "Void fishing_spot_taverley_dungeon lines 111, 112, 113 at (2889,9766), (2890,9766), (2891,9766) = local [9,38] [10,38] [11,38], 3 rows, matching the claim. 289 n45_152.jm2 has no fishing_spot_taverley_dungeon; its 0_45_152_lavafish rows are lines 1, 2, 3 = 0 9 38, 0 10 38, 0 11 38 (3 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant"
+claim_hash = "1caf6a15d3"
+result = "ok"
+detail = "289 n45_152.jm2 has no giant spawn name. Void has no giant name in this square; its only in-square hill_giant row is line 3 at (2913,9732) = local [33,4]."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4689"
+claim_hash = "7a7f796b32"
+result = "ok"
+detail = "289 n45_152.jm2 has no hill_giant_4689. Void has no hill_giant_4689 name; its in-square hill_giant_2 row is line 4 at (2905,9732) = local [25,4]."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "5f98cfa66e"
+result = "ok"
+detail = "289 n45_152.jm2 has no hill_giant_4690. Void has no hill_giant_4690 name; its in-square hill_giant_3 row is line 5 at (2907,9735) = local [27,7]."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4691"
+claim_hash = "e7d176fa28"
+result = "ok"
+detail = "289 n45_152.jm2 has no hill_giant_4691. Void has no hill_giant_4691 name; its in-square hill_giant_4 row is line 6 at (2902,9736) = local [22,8]."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4693"
+claim_hash = "aaf7587df3"
+result = "ok"
+detail = "289 n45_152.jm2 has no hill_giant_4693. Void has no hill_giant_4693 name; its in-square hill_giant_6 row is line 7 at (2913,9741) = local [33,13]."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,35 @@
+[[checks]]
+fact = "npc-bugs"
+claim_hash = "2d4a332af8"
+result = "ok"
+detail = "content/289/maps/n41_146.jm2 line 1: '0 16 47: bugs'. One bugs spawn at level 0, tile (16,47). 289 is later code, judged only for what it says. The 2011 gap remains: this source is not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fycie"
+claim_hash = "2995f7c530"
+result = "ok"
+detail = "content/289/maps/n41_146.jm2 line 2: '0 26 49: fycie'. One fycie spawn at level 0, tile (26,49). 289 is later code, judged only for what it says. The 2011 gap remains."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-bugs-rantzs-house"
+claim_hash = "7996d932ef"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml (working tree, not checked at pinned e235f58): line 3 `{ id = \"bugs_rantzs_house\", x = 2640, y = 9391 }`; no level field, so no level prefix. Local = 2640-2624 = 16, 9391-9344 = 47 -> [16,47], matching the claim's line 3. One bugs_rantzs_house row in the file, matching 'Void 1'. 289 content/289/maps/n41_146.jm2 line 1 `0 16 47: bugs`: one row named bugs, no bugs_rantzs_house, at level 0 [16,47], matching the claim's 289 statement. Numbers: 2624, 9344, 2687, 9407 (square bounds) are not printed in either source; they follow from mapsquare (41,146) x 64 with +63, and the Void spawn at x 2640, y 9391 lies inside them. Void and 289 are not 2011 sources, so this confirms the code only, not a May 2011 spawn; the status remains gap."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fycie-rantzs-house"
+claim_hash = "6faff41a2b"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml (working tree, not checked at pinned e235f58): line 2 `{ id = \"fycie_rantzs_house\", x = 2650, y = 9393 }`; no level field, so no level prefix. Local = 2650-2624 = 26, 9393-9344 = 49 -> [26,49], matching the claim's line 2. One fycie_rantzs_house row, matching 'Void 1'. 289 content/289/maps/n41_146.jm2 line 2 `0 26 49: fycie`: one row named fycie, no fycie_rantzs_house, at level 0 [26,49], matching the claim's 289 statement. Numbers: 2624, 9344, 2687, 9407 (square bounds) are not printed in either source; they follow from mapsquare (41,146) x 64 with +63, and the Void spawn at x 2650, y 9393 lies inside them. Void and 289 are not 2011 sources, so this confirms the code only, not a May 2011 spawn; the status remains gap."
+checked = "2026-12-08"
+by = "haiku-5.5"

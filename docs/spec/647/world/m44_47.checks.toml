@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "ba78b3b681"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 lines 16, 18, 19: '0 28 53', '0 34 55', '0 37 46' named jungle_spider. Those are the only jungle_spider lines, so the count is 3 and the tiles match the claim's level:x,z list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "d5b0199583"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 monkey lines: 3 (13,21), 6 (16,21), 7 (17,19), 8 (18,27), 10 (21,21), 11 (21,26), 21 (52,9), 22 (52,13), 24 (53,7), 25 (55,10), 26 (55,15), 27 (57,13). That is 12 entries, the first six matching the claim's list and six more (the '+6'). Claim's '289 12' is correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-tamayu"
+claim_hash = "c92fe59c1b"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 line 15: '0 28 34: tbwt_tamayu' is the only tbwt_tamayu row, giving 289 count 1 at [0:28,34]. The claim's 'ours: none' and 'IMPL GAP' notes are not part of the claim and were not checked. 289 code, not 2011; no source-late applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-gecko-karamja-4"
+claim_hash = "cd5d46978a"
+result = "ok"
+detail = "Void data/area/karamja/karamja.npc-spawns.toml (working-tree copy of e235f58) lines 266-270 are baby_gecko_karamja_4 at (2817,3050), (2821,3046), (2824,3048), (2825,3042), (2831,3046). Local x,z against base 2816,3008 gives 1,42 / 5,38 / 8,40 / 9,34 / 15,38, all inside the square; count 5 and line numbers match. No other Void file has this id. 289 n44_47.jm2 (27 lines) contains only snake, monkey, tribesman, tbwt_tamayu and jungle_spider, so it has no baby_gecko_karamja_4 spawn. Numbers checked: 5, 266-270, 1, 42, 5, 38, 8, 40, 9, 34, 15, 38, 2816, 3008, 2879, 3071."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-monkey-karamja"
+claim_hash = "3fd0352b88"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 208-212 are baby_monkey_karamja at (2836,3013), (2840,3036), (2841,3021), (2842,3029), (2852,3027). Local x,z gives 20,5 / 24,28 / 25,13 / 26,21 / 36,19, all inside the square; count 5 and line numbers match. 289 n44_47.jm2 has no baby_monkey_karamja spawn (only monkey, snake, tribesman, tbwt_tamayu, jungle_spider). Numbers checked: 5, 208-212, 20,5, 24,28, 25,13, 26,21, 36,19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-monkey-karamja-8"
+claim_hash = "5b56fc6ce5"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 243-247 are baby_monkey_karamja_8 at (2821,3052), (2822,3063), (2823,3058), (2824,3051), (2829,3058). Local x,z gives 5,44 / 6,55 / 7,50 / 8,43 / 13,50, all inside the square; count 5 and line numbers match. 289 n44_47.jm2 has no baby_monkey_karamja_8 spawn. Numbers checked: 5, 243-247, 5,44, 6,55, 7,50, 8,43, 13,50."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gecko-4"
+claim_hash = "4fec53e578"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 275-276 are gecko_4 at (2861,3045) and (2865,3039). Local x,z gives 45,37 and 49,31, both inside the square; count 2 and line numbers match. Other Void files have no gecko_4 row. 289 n44_47.jm2 has no gecko_4 spawn. Numbers checked: 2, 275, 276, 45,37, 49,31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scout-karamja"
+claim_hash = "e6094b8e08"
+result = "ok"
+detail = "karamja.npc-spawns.toml line 87: scout_karamja at 2835,3053 = local 19,45, the only scout_karamja row in the square (no other Void spawn file names it). 289 n44_47.jm2 has no scout_karamja row (all 27 rows read). Numbers 1, 19,45, line 87 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "310dbdc97f"
+result = "ok"
+detail = "289 n44_47.jm2 snake rows at lines 1,2,4,5,9,12,13,17 = 8 rows, tiles 0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,31 0:22,39 0:31,34. Void in square: shilo_village.npc-spawns.toml lines 6-13 (8 rows; lines 15-18 are at z 3074-3082, outside) plus karamja.npc-spawns.toml lines 28 (22,18) and 29 (44,18) = 10. Every cited line and tile matches. Grep of other spawn files finds no in-square snake. Numbers 8, 10, +2, and the 10 tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tribesman"
+claim_hash = "c78ff50057"
+result = "ok"
+detail = "289 n44_47.jm2 tribesman rows at lines 14 (0 26 9), 20 (0 50 53), 23 (0 52 46) = 3. karamja.npc-spawns.toml lines 290 (2842,3017 = 26,9), 291 (2850,3057 = 34,49), 292 (2852,3053 = 36,45) = 3; the other Void tribesman rows are outside the square. Numbers 3, 3, 26,9, 50,53, 52,46, 34,49, 36,45 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hunting-baby-gecko-5"
+claim_hash = "52a878f88b"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has 27 rows, none named hunting_baby_gecko_5; the names are snake, monkey, tribesman, tbwt_tamayu, jungle_spider. Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has no hunting_baby_gecko_5 row; it has baby_gecko_karamja_4 at lines 266-270, local (1,42), (5,38), (8,40), (9,34), (15,38). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-1"
+claim_hash = "33a5699818"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has no hunting_baby_monkey_1 row (generic names only). Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has no such row; it has baby_monkey_karamja at lines 208-212, local (20,5), (24,28), (25,13), (26,21), (36,19). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-9"
+claim_hash = "ad3849596b"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has no hunting_baby_monkey_9 row (generic names only). Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has no such row; it has baby_monkey_karamja_8 at lines 243-247, local (5,44), (6,55), (7,50), (8,43), (13,50). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-gecko-5"
+claim_hash = "79d05ba119"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has no hunting_gecko_5 row (generic names only). Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has no such row; it has gecko_4 at lines 275-276, local (45,37) and (49,31). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "c2923875f2"
+result = "ok"
+detail = "Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has 3 jungle_spider_hazelmeres_island rows inside x 2816-2879, z 3008-3071, at lines 92, 93, 94, local (28,53), (34,55), (37,46). All other rows in that file are outside the bounds. 289 content/289/maps/n44_47.jm2 has no jungle_spider_hazelmeres_island row; it has 3 jungle_spider rows at 0 28 53 (line 16), 0 34 55 (line 18), 0 37 46 (line 19). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "6a2f61dda0"
+result = "ok"
+detail = "Void in-bounds monkey_brown rows: karamja.npc-spawns.toml line 31 (local 53,7) and monkey.npc-spawns.toml lines 42-47 (13,21 16,21 17,19 18,27 21,21 21,26) and lines 13-18 (52,9 52,13 52,7 55,10 55,15 57,13), 13 total. All other rows are outside the bounds. 289 content/289/maps/n44_47.jm2 has no monkey_brown row; it has 12 monkey rows at lines 3, 6, 7, 8, 10, 11, 21, 22, 24, 25, 26, 27, which match the claimed list. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-multi-scout1"
+claim_hash = "59c5428919"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has no shadow_maj_multi_scout1 row (generic names only). Void data/area/karamja/karamja.npc-spawns.toml@e235f58 line 87 has scout_karamja at (2835,3053), local (19,45), with no shadow_maj_multi_scout1 row. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tamayu-karamja"
+claim_hash = "991376492f"
+result = "ok"
+detail = "Void data/area/karamja/karamja.npc-spawns.toml@e235f58 line 47 has the only in-bounds tamayu_karamja row, at (2844,3042), local (28,34). 289 content/289/maps/n44_47.jm2 has no tamayu_karamja row; line 15 is 0 28 34 tbwt_tamayu. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-tamayu-multinpc-jungle"
+claim_hash = "1817f8a879"
+result = "ok"
+detail = "289 content/289/maps/n44_47.jm2 has no tbwt_tamayu_multinpc_jungle row; its only tbwt_tamayu row is line 15, 0 28 34, which is the single row in the file. Void data/area/karamja/karamja.npc-spawns.toml@e235f58 has no tbwt_tamayu_multinpc_jungle row; line 47 is tamayu_karamja at local (28,34). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"

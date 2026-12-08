@@ -25,7 +25,32 @@ kind = "cache"
 ref = "loc:fenk_mausoleum_door"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-experiment-dog"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-experiment-sheep"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-experiment-spider"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-experiment-1"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-experiment-2"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-experiment-3"
 kind = "void"
 ref = "data/area/morytania/fenkenstrains_castle/dungeon/fenkenstrains_dungeon.npc-spawns.toml@e235f58"
 
@@ -76,56 +101,62 @@ impl = "content/647/maps/l54_155.jm2:1"
 [[facts]]
 id = "npc-experiment-dog"
 section = "spawns"
-claim = "Spawns of experiment_dog: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:25,23 0:37,5]"
-sources = ["void-npc"]
+claim = "Spawns of experiment_dog inside this mapsquare (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,23 (line 2) 37,5 (line 3)]"
+sources = ["void-npc-experiment-dog"]
 status = "gap"
 see = "npcs/experiment_dog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-experiment-sheep"
 section = "spawns"
-claim = "Spawns of experiment_sheep: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:17,23 0:32,25 0:42,17]"
-sources = ["void-npc"]
+claim = "Spawns of experiment_sheep inside this mapsquare (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,23 (line 13) 32,25 (line 14) 42,17 (line 15)]"
+sources = ["void-npc-experiment-sheep"]
 status = "gap"
 see = "npcs/experiment_sheep"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-experiment-spider"
 section = "spawns"
-claim = "Spawns of experiment_spider: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:18,13 0:31,15]"
-sources = ["void-npc"]
+claim = "Spawns of experiment_spider inside this mapsquare (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,13 (line 8) 31,15 (line 9)]"
+sources = ["void-npc-experiment-spider"]
 status = "gap"
 see = "npcs/experiment_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fenk-experiment-1"
 section = "spawns"
-claim = "Spawns of fenk_experiment_1: 647 file 2. Tiles (level:x,z): 647 [0:25,23 0:37,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares) have no row named fenk_experiment_1; it has rows named experiment_dog (not fenk_experiment_1) at Void local x,z (level: prefix only where the Void row has a level field) [25,23 (line 2) 37,5 (line 3)]"
+sources = ["void-npc-fenk-experiment-1"]
+status = "gap"
 see = "npcs/fenk_experiment_1"
 impl = "content/647/maps/n54_155.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:25,23 0:37,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-experiment-2"
 section = "spawns"
-claim = "Spawns of fenk_experiment_2: 647 file 2. Tiles (level:x,z): 647 [0:18,13 0:31,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares) have no row named fenk_experiment_2; it has rows named experiment_spider (not fenk_experiment_2) at Void local x,z (level: prefix only where the Void row has a level field) [18,13 (line 8) 31,15 (line 9)]"
+sources = ["void-npc-fenk-experiment-2"]
+status = "gap"
 see = "npcs/fenk_experiment_2"
 impl = "content/647/maps/n54_155.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:18,13 0:31,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-experiment-3"
 section = "spawns"
-claim = "Spawns of fenk_experiment_3: 647 file 3. Tiles (level:x,z): 647 [0:17,23 0:32,25 0:42,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 9920-9983; Void rows outside these bounds belong to other squares) have no row named fenk_experiment_3; it has rows named experiment_sheep (not fenk_experiment_3) at Void local x,z (level: prefix only where the Void row has a level field) [17,23 (line 13) 32,25 (line 14) 42,17 (line 15)]"
+sources = ["void-npc-fenk-experiment-3"]
+status = "gap"
 see = "npcs/fenk_experiment_3"
 impl = "content/647/maps/n54_155.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:17,23 0:32,25 0:42,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

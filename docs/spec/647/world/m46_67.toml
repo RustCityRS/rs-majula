@@ -35,18 +35,9 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-deadly-red-spider"
 kind = "void"
 ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
-
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 97-104 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
 
 [[facts]]
 id = "locs-containers"
@@ -77,9 +68,10 @@ impl = "content/647/maps/l46_67.jm2:1"
 [[facts]]
 id = "npc-deadly-red-spider"
 section = "spawns"
-claim = "Spawns of deadly_red_spider: 647 file 4, Void 4. Tiles (level:x,z): 647 [0:8,11 0:13,5 0:16,10 0:17,8]; Void [0:8,11 0:13,5 0:16,10 0:17,8]"
-sources = ["void-npc"]
+claim = "Spawns of deadly_red_spider inside this mapsquare (world x 2944-3007, z 4288-4351; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,11 (line 9) 13,5 (line 10) 16,10 (line 11) 17,8 (line 12)]"
+sources = ["void-npc-deadly-red-spider"]
 status = "gap"
 see = "npcs/deadly_red_spider"
 impl = "content/647/maps/n46_67.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:8,11 0:13,5 0:16,10 0:17,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

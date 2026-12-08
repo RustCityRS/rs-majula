@@ -1,0 +1,728 @@
+[[checks]]
+fact = "take-cheese"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Predates build 2011-05-23. wiki-game-controls-533770 (revid 533770, 2011-04-29) only lists 'Take' as the default ground action and does not mention the backpack. The respawn-time and full-inventory parts are not claimed as sourced, so they are not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-tomato"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Predates build 2011-05-23. wiki-game-controls-533770 (revid 533770, 2011-04-29) only lists 'Take' as the default ground action and does not mention the backpack. The respawn-time and full-inventory parts are not claimed as sourced, so they are not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-48-50-saltfish"
+claim_hash = "aa4ac84546"
+result = "ok"
+detail = "s289-n content/289/maps/n48_50.jm2 line 4 '0 13 30: 0_48_50_saltfish' and line 6 '0 14 27: 0_48_50_saltfish'. Two spawns at 0:13,30 and 0:14,27, matching the claimed count of 2 and tiles. 289 is later code cited to fill the gap, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aprilfoolshorsesalesman"
+claim_hash = "6470f66169"
+result = "ok"
+detail = "s289-n n48_50.jm2 line 2 '0 7 50: aprilfoolshorsesalesman' gives 1 spawn at 0:7,50. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "c40c690101"
+result = "ok"
+detail = "s289-n n48_50.jm2 line 8 '0 16 42: banker1' and line 11 '0 18 45: banker1'. 2 spawns at 0:16,42 and 0:18,45. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "e5da25435a"
+result = "ok"
+detail = "s289-n n48_50.jm2 line 9 '0 18 42: banker2' and line 10 '0 18 43: banker2'. 2 spawns at 0:18,42 and 0:18,43. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailguard"
+claim_hash = "ce55a16c87"
+result = "ok"
+detail = "289 n48_50.jm2 has four 'jailguard' lines: 0 37 37 (line 14), 0 48 38 (line 16), 0 49 49 (line 17), 0 55 48 (line 20), so count 4 at the listed level 0 tiles. The claim does not cite Void for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-joe"
+claim_hash = "9893d2f8ab"
+result = "ok"
+detail = "289 n48_50.jm2 line 19: '0 51 45: joe' is the only joe spawn (level 0 at [51,45])."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-prince-ali-prison"
+claim_hash = "c032802d4e"
+result = "ok"
+detail = "s289-n n48_50.jm2 line 18 '0 51 42: prince_ali_prison' gives 289 1 at level 0 [51,42]. The Void file has no prince_ali_prison entry (full file read), so no Void count is claimed or contradicted. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-young-dark-wizard"
+claim_hash = "213f137799"
+result = "ok"
+detail = "289 n48_50.jm2 line 3: '0 12 36: young_dark_wizard' and line 5: '0 13 38: young_dark_wizard'. Exactly 2 spawns, at 0:12,36 and 0:13,38, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aggie"
+claim_hash = "561215f431"
+result = "unresolved"
+detail = "Counts agree: 289 n48_50.jm2 line 7 '0 14 59: aggie' (1 spawn, local 14,59); Void draynor.npc-spawns.toml line 17 aggie x=3085 y=3260 = local 13,60 (1 spawn). The two sources place the single aggie on different tiles; no third source. Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babe"
+claim_hash = "1fbfc5909a"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 101 babe x=3112 y=3220 = local 40,20; only babe row in file (1 in square). 289 n48_50.jm2 has no babe line (21 lines read). Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bank-guard-draynor"
+claim_hash = "562e3bc0d4"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 78 bank_guard_draynor x=3087 y=3247 = local 15,47; only such row (1 in square). 289 n48_50.jm2 has no bank_guard_draynor line. Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bed-draynor"
+claim_hash = "00e55866dd"
+result = "ok"
+detail = "Void line 77 bed_draynor x=3087 y=3254 level=1 = level 1, local 15,54; count 1 in square. 289 n48_50.jm2 has no bed_draynor. Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight"
+claim_hash = "0a93b93515"
+result = "unresolved"
+detail = "Counts agree: 289 n48_50.jm2 line 13 '0 29 20: black_knight' (1 spawn, local 29,20); Void draynor.npc-spawns.toml line 68 black_knight x=3103 y=3226 = local 31,26 (1 spawn). The two sources place the black_knight on different tiles; no third source. Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow"
+claim_hash = "d4710f6530"
+result = "ok"
+detail = "Void line 58 crow x=3104 y=3255 = local 32,55; only 'crow' row inside z 3200-3263 (lines 59 and 60 are at z 3265 and 3286, outside). 289 n48_50.jm2 has no crow. Void read from working-tree copy, e235f58 not verified (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-2"
+claim_hash = "e73524a5b7"
+result = "ok"
+detail = "289 n48_50.jm2 has no crow_2 entry (line 13 is black_knight). Void crow_2 row line 61 (3092,3261) = local 20,61, the only in-square crow_2. Lines 62-63 (3095,3274 and 3125,3288) are outside z 3200-3263. Numbers checked: 1, 20, 61 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-3"
+claim_hash = "f633da05e3"
+result = "ok"
+detail = "289 n48_50.jm2 has no crow_3 entry. Void crow_3 row line 64 (3085,3248) = local 13,48, the only in-square crow_3; lines 65-66 are outside the square. Numbers checked: 1, 13, 48, 64 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-4"
+claim_hash = "f6994f3178"
+result = "ok"
+detail = "289 n48_50.jm2 has no crow_4 entry (the file has no crow entries at all). Void crow_4 rows line 11 (3100,3239) = local 28,39 and line 12 (3131,3251) = local 59,51, both in-square; the other two crow_4 rows are outside. Numbers checked: 2, 28, 39, 59, 51, 11, 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-6"
+claim_hash = "a343bd98f3"
+result = "ok"
+detail = "289 n48_50.jm2 has no crow_6 entry. Void crow_6 row line 13 (3113,3242) = local 41,42, the only in-square crow_6; lines 31-32 are outside the square. Numbers checked: 1, 41, 42, 13 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-diango"
+claim_hash = "d694d96d99"
+result = "ok"
+detail = "289 n48_50.jm2 has no diango entry. Void diango row line 3 (3081,3247) = local 9,47, the only diango row. Numbers checked: 1, 9, 47, 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fortunato"
+claim_hash = "2713e16e77"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 line 87: fortunato at 3085,3250 -> local 13,50; no level field. Count 1. 289 content/289/maps/n48_50.jm2 has no fortunato line (checked full file); lines 1, 2, 4 are imp, aprilfoolshorsesalesman, 0_48_50_saltfish as claimed. Numbers checked: count 1, tile 13,50, line 87, 289 lines 1, 2, 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-draynor"
+claim_hash = "a1bf002b52"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 line 89: gull_draynor at 3085,3219 -> local 13,19; members = true, no level field. Count 1. 289 content/289/maps/n48_50.jm2 has no gull_draynor line (checked full file). Numbers checked: count 1, tile 13,19, line 89."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-draynor-2"
+claim_hash = "cd72a3eaa6"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 line 90: gull_draynor_2 at 3081,3234 -> local 9,34; members = true, no level field. Count 1. 289 content/289/maps/n48_50.jm2 has no gull_draynor_2 line and no spawn at local 9,34 (checked full file). Numbers checked: count 1, tile 9,34, line 90."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "0b98b49d13"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 line 95: imp at 3073,3250 -> local 1,50; no level field. Count 1. 289 content/289/maps/n48_50.jm2 line 1: '0 1 50: imp' (level 0, count 1). Numbers checked: count 1 (Void), count 1 (289), tile 1,50, line 95, line 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jail-guard-joe"
+claim_hash = "f48e006e72"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 line 21: jail_guard_joe at 3125,3246 -> local 53,46; no level field. Count 1. 289 content/289/maps/n48_50.jm2 has no jail_guard_joe line; lines 19-21 are joe, jailguard, lady_keli as claimed. Numbers checked: count 1, tile 53,46, line 21, 289 lines 19-21."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lady-keli"
+claim_hash = "38f1d2a6b3"
+result = "ok"
+detail = "289 jm2 line 21: '0 56 44: lady_keli' (count 1). Void line 16: lady_keli at 3128,3244 = local 56,44 (count 1, inside the square's bounds). Numbers 1, 1, 0, 56, 44, line 16 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leela"
+claim_hash = "bf4a983e9f"
+result = "ok"
+detail = "289 jm2 line 15: '0 41 63: leela' (count 1). Void line 14: leela at 3113,3263 = local 41,63 (count 1; z 3263 is inside the square's bounds). Numbers 1, 1, 0, 41, 63, line 14 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-maggie"
+claim_hash = "9dc3f38974"
+result = "ok"
+detail = "Void line 97: maggie at 3108,3216 = local 36,16 (count 1, inside the square's bounds). 289 jm2 has no spawn named maggie. Numbers 1, 36, 16, line 97 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-draynor"
+claim_hash = "58d8007568"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 2 market_guard_draynor rows, line 71 (3083,3247 -> local 11,47) and line 72 (3083,3253 -> local 11,53), both inside x 3072-3135, z 3200-3263. 289 n48_50.jm2 has no market_guard_draynor spawn. Numbers checked: 2, 11, 47, 11, 53, lines 71, 72, bounds 3072-3135 and 3200-3263."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-martin-the-master-gardener"
+claim_hash = "67deed077f"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 1 martin_the_master_gardener row, line 86 (3077,3255 -> local 5,55), inside the square bounds. 289 n48_50.jm2 has no martin_the_master_gardener spawn. Numbers checked: 1, 5, 55, line 86."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer"
+claim_hash = "7d2f4caebd"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 1 master_farmer row, line 70 (3080,3250 -> local 8,50), inside the square bounds. 289 n48_50.jm2 has no master_farmer spawn (none of lines 1-21 is named master_farmer). Numbers checked: 1, 8, 50, line 70."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miss-schism"
+claim_hash = "dbac8c5077"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 1 miss_schism row, line 79 (3095,3252 -> local 23,52), inside the square bounds. 289 n48_50.jm2 has no miss_schism spawn. Numbers checked: 1, 23, 52, line 79."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-draynor-village"
+claim_hash = "8b0ada3d08"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 1 musician_draynor_village row, line 4 (3110,3253 -> local 38,53), inside the square bounds. 289 n48_50.jm2 has no musician_draynor_village spawn. Numbers checked: 1, 38, 53, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ned"
+claim_hash = "e2e16dbed8"
+result = "ok"
+detail = "289 n48_50.jm2 line 12 is 0 28 58: ned (level 0, local 28,58). Void draynor.npc-spawns.toml has exactly 1 ned row, line 15 (3100,3257 -> local 28,57). Counts: 289 = 1, Void = 1. Numbers checked: 1, 1, 0, 28, 58, 28, 57, line 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-norman"
+claim_hash = "dc20b92880"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml has exactly 1 norman row, line 100 (3111,3219 -> local 39,19), inside the square bounds. 289 n48_50.jm2 has no norman spawn. Numbers checked: 1, 39, 19, line 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pig"
+claim_hash = "c06f093936"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 76: pig x=3075 y=3259 gives local 3,59; the only pig row. 289 n48_50.jm2 has no pig (grep). Numbers checked: count 1, local 3,59, line 76. Void working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet"
+claim_hash = "39394e6853"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 73: piglet x=3079 y=3260 gives local 7,60; the only piglet row. 289 n48_50.jm2 has no piglet (grep). Numbers checked: count 1, local 7,60, line 73. Void working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet-2"
+claim_hash = "4a1683aed0"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 74: piglet_2 x=3079 y=3261 gives local 7,61; the only piglet_2 row. 289 n48_50.jm2 has no piglet_2 (grep). Numbers checked: count 1, local 7,61, line 74. Void working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet-3"
+claim_hash = "40978ff898"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 75: piglet_3 x=3076 y=3261 gives local 4,61; the only piglet_3 row. 289 n48_50.jm2 has no piglet_3 (grep). Numbers checked: count 1, local 4,61, line 75. Void working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shady-stranger"
+claim_hash = "ee1b3a7dfe"
+result = "ok"
+detail = "void draynor.npc-spawns.toml@e235f58 has 2 shady_stranger rows inside the square: line 102 at (3080,3240), local (8,40); line 103 at (3103,3259), local (31,59). content/289/maps/n48_50.jm2 has no shady_stranger. Claim numbers: 2, 8,40, line 102, 31,59, line 103 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shady-stranger-2"
+claim_hash = "740bc9d65f"
+result = "ok"
+detail = "void draynor.npc-spawns.toml@e235f58 has 1 shady_stranger_2 row inside the square: line 104 at (3077,3255), local (5,55). content/289/maps/n48_50.jm2 has no shady_stranger_2. Claim numbers: 1, 5,55, line 104 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suspicious-outsider"
+claim_hash = "8965ebe3db"
+result = "ok"
+detail = "void draynor.npc-spawns.toml@e235f58 has 1 suspicious_outsider row inside the square: line 105 at (3097,3253), local (25,53). content/289/maps/n48_50.jm2 has no suspicious_outsider. Claim numbers: 1, 25,53, line 105 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-crier-draynor"
+claim_hash = "66a49437d5"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 94: town_crier_draynor x 3079 y 3249 members=true -> local [7,49], inside the square; one row. 289 n48_50.jm2 (full file, lines 1-21) has no town_crier_draynor. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trogs"
+claim_hash = "bea5e84dbd"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 99: trogs x 3104 y 3215 -> local [32,15]; one row. 289 n48_50.jm2 has no trogs. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wendy"
+claim_hash = "accdce03c6"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 98: wendy x 3104 y 3216 -> local [32,16]; one row. 289 n48_50.jm2 has no wendy. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man"
+claim_hash = "d0fd3e0a74"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 47: wise_old_man x 3090 y 3250 members=true -> local [18,50]; one row. 289 n48_50.jm2 has no wise_old_man. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-2"
+claim_hash = "207c156c74"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 88: wise_old_man_2 x 3088 y 3255 members=true -> local [16,55]; one row. 289 n48_50.jm2 has no wise_old_man_2. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zenevivia-draynor-instance"
+claim_hash = "5dd30b34fc"
+result = "ok"
+detail = "void draynor.npc-spawns.toml line 46: zenevivia_draynor_instance x 3089 y 3255 members=true -> local [17,55]; one row. 289 n48_50.jm2 has no zenevivia_draynor_instance. Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cheese"
+claim_hash = "0dc494d476"
+result = "ok"
+detail = "289 o48_50.jm2 line 1: '0 12 61: cheese 1' -> level 0, [12,61], count 1. Void draynor.item-spawns.toml line 3: cheese x 3083 y 3260 delay=100 -> local [11,60]; delay 100 matches. The 647 'IMPL GAP' note was not checked (not a cited source). Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tomato"
+claim_hash = "466b918acd"
+result = "ok"
+detail = "289 o48_50.jm2 line 2: '0 15 61: tomato 1' -> level 0, [15,61], count 1. Void draynor.item-spawns.toml line 4: tomato x 3085 y 3261 delay=100 -> local [13,61]; delay 100 matches. The 647 'IMPL GAP' note was not checked (not a cited source). Checked the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "2472a38b38"
+result = "ok"
+detail = "Draynor Village revid 529428 (2011-05-22), line 94 (wiki-529428.txt): 'There is also a free respawn of cheese and tomato, useful for cooking pizza.' The claimed quote is an exact substring. Aggie revid 518176 (2011-05-18) also has cheese and tomato spawns in her house (line 18) but does not contain the quoted sentence. Neither wiki source gives a mapsquare or coordinates; the tie to (48,50) comes from the header note, not from the wiki text. Claim contains no other numbers. Both revids are before the 2011-05-23 build date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bank-guard"
+claim_hash = "081fc4dda8"
+result = "ok"
+detail = "289 content/289/maps/n48_50.jm2: no row named bank_guard (names present: imp, aprilfoolshorsesalesman, young_dark_wizard, 0_48_50_saltfish, aggie, banker1, banker2, ned, black_knight, jailguard, leela, prince_ali_prison, joe, lady_keli). Void draynor.npc-spawns.toml line 78: { id = 'bank_guard_draynor', x = 3087, y = 3247 } = local 15,47; no row named bank_guard. Numbers: 15,47 and line 78 match (3087-3072=15, 3247-3200=47)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "24feb43c60"
+result = "ok"
+detail = "289 n48_50.jm2: no banker_3; lines 8 '0 16 42: banker1' and 11 '0 18 45: banker1' (2 rows). Void draynor.npc-spawns.toml line 5: banker_3 x=3088 y=3242 = local 16,42; line 6: banker_3 x=3090 y=3245 = local 18,45; no level field; 2 rows. Numbers match: 16,42, 18,45, lines 5 and 6, 2 rows, 2 Void rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "125ae5e1bb"
+result = "ok"
+detail = "289 n48_50.jm2: no banker_4; lines 9 '0 18 42: banker2' and 10 '0 18 43: banker2' (2 rows, banker2 names). Void draynor.npc-spawns.toml line 7: banker_4 x=3090 y=3243 = local 18,43; line 8: banker_4 x=3090 y=3242 = local 18,42; no level field; 2 rows. Numbers match: 18,42, 18,43, lines 7 and 8, 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow2"
+claim_hash = "a81b76297c"
+result = "ok"
+detail = "289 n48_50.jm2: no crow2 row (no crow* rows at all). Void draynor.npc-spawns.toml line 61: crow_2 x=3092 y=3261 = local 20,61; no row named crow2. Numbers match: 20,61 and line 61 (3092-3072=20, 3261-3200=61)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow3"
+claim_hash = "9ed467cf75"
+result = "ok"
+detail = "289 n48_50.jm2: no crow3 row. Void draynor.npc-spawns.toml line 64: crow_3 x=3085 y=3248 = local 13,48; no row named crow3. Numbers match: 13,48 and line 64 (3085-3072=13, 3248-3200=48)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow4"
+claim_hash = "5ea748c45b"
+result = "ok"
+detail = "289 n48_50.jm2: no crow4 row. Void draynor.npc-spawns.toml line 11: crow_4 x=3100 y=3239 = local 28,39; line 12: crow_4 x=3131 y=3251 = local 59,51; no row named crow4. Numbers match: 28,39, 59,51, lines 11 and 12."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow6"
+claim_hash = "a730c47cd6"
+result = "ok"
+detail = "289 n48_50.jm2: no crow6 row. Void draynor.npc-spawns.toml line 13: crow_6 x=3113 y=3242 = local 41,42; no row named crow6. Numbers match: 41,42 and line 13 (3113-3072=41, 3242-3200=42). Void has a second crow_6 at line 31 (3107,3286), outside this square, so it is not counted."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-draynor-jail-guard-bald"
+claim_hash = "9b5e0a6d4b"
+result = "ok"
+detail = "289 n48_50.jm2: no draynor_jail_guard_bald; jailguard rows at lines 14 (0 37 37), 16 (0 48 38), 17 (0 49 49), 20 (0 55 48), i.e. 4 rows. Void draynor.npc-spawns.toml line 20: draynor_jail_guard_bald x=3121 y=3249 = local 49,49; Void rows in this square: 1. Numbers match: 49,49 and line 20."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-draynor-jail-guard-blonde"
+claim_hash = "3ca1a9f7fd"
+result = "ok"
+detail = "289 n48_50.jm2: no draynor_jail_guard_blonde; jailguard rows at lines 14, 16, 17, 20 (4 rows). Void draynor.npc-spawns.toml line 22: draynor_jail_guard_blonde x=3127 y=3248 = local 55,48; Void rows in this square: 1. Numbers match: 55,48 and line 22."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-draynor-jail-guard-long"
+claim_hash = "fd917f139f"
+result = "ok"
+detail = "289 n48_50.jm2: no draynor_jail_guard_long; jailguard rows at lines 14, 16, 17, 20 (4 rows). Void draynor.npc-spawns.toml line 19: draynor_jail_guard_long x=3120 y=3238 = local 48,38; Void rows in this square: 1. Numbers match: 48,38 and line 19."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-draynor-jail-guard-short"
+claim_hash = "8823ad311b"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml (working-tree copy) line 18: draynor_jail_guard_short x=3109 y=3237 -> local 37,37; the only row with that name (count 1). 289 n48_50.jm2 has no draynor_jail_guard_short; it has jailguard at 0 37 37 (line 14), 0 48 38 (16), 0 49 49 (17), 0 55 48 (20), 4 rows. Numbers checked: 1, 37,37, line 18, 4, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-small-net-bait-draynor"
+claim_hash = "3deaef2d9b"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml (working-tree copy) line 9: x=3085 y=3230 -> 13,30; line 10: x=3086 y=3227 -> 14,27; 2 rows. 289 n48_50.jm2 has no fishing_spot_small_net_bait_draynor; it has 0_48_50_saltfish at 0 13 30 (line 4) and 0 14 27 (line 6), 2 rows. Numbers checked: 2, 13,30, 14,27, lines 9 and 10, levels 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailguard-four-patrol"
+claim_hash = "ddc88eb175"
+result = "ok"
+detail = "289 n48_50.jm2 has no jailguard_four_patrol; 4 jailguard rows at 0 37 37, 0 48 38, 0 49 49, 0 55 48 (lines 14, 16, 17, 20). Void (working-tree copy) has no jailguard_four_patrol; draynor_jail_guard_bald at line 20: x=3121 y=3249 -> 49,49. Numbers checked: 4 rows, 49,49, line 20."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailguard-three-patrol"
+claim_hash = "7a2d8933d3"
+result = "ok"
+detail = "289 n48_50.jm2 has no jailguard_three_patrol; 4 jailguard rows at 0 37 37, 0 48 38, 0 49 49, 0 55 48. Void (working-tree copy) has no jailguard_three_patrol; draynor_jail_guard_long at line 19: x=3120 y=3238 -> 48,38. Numbers checked: 4 rows, 48,38, line 19."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailguard-two-patrol"
+claim_hash = "1462336b8c"
+result = "ok"
+detail = "289 n48_50.jm2 has no jailguard_two_patrol; 4 jailguard rows at 0 37 37, 0 48 38, 0 49 49, 0 55 48. Void (working-tree copy) has no jailguard_two_patrol; draynor_jail_guard_short at line 18: x=3109 y=3237 -> 37,37. Numbers checked: 4 rows, 37,37, line 18."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-joe-916"
+claim_hash = "ab1d807356"
+result = "ok"
+detail = "289 n48_50.jm2 has no joe_916 (it has joe at 0 51 45, not cited). Void (working-tree copy) has no joe_916; jail_guard_joe at line 21: x=3125 y=3246 -> 53,46. Numbers checked: 53,46, line 21."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leela-child"
+claim_hash = "08e46583d4"
+result = "ok"
+detail = "289 n48_50.jm2 has no leela_child; leela at 0 41 63 (line 15), 1 row. Void (working-tree copy) has no leela_child; leela at line 14: x=3113 y=3263 -> 41,63. Numbers checked: 1 row, 41,63, line 14, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-wom-outsidehouse"
+claim_hash = "91a75dd6c0"
+result = "ok"
+detail = "289 n48_50.jm2 and Void (working-tree copy) have no love_wom_outsidehouse. Void has wise_old_man at line 47: x=3090 y=3250 -> 18,50 (wise_old_man_2 at line 88 is a different name, not cited). Numbers checked: 18,50, line 47."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-zenevivia-multi"
+claim_hash = "e86166a030"
+result = "ok"
+detail = "289 n48_50.jm2 and Void (working-tree copy) have no love_zenevivia_multi. Void has zenevivia_draynor_instance at line 46: x=3089 y=3255 -> 17,55. Numbers checked: 17,55, line 46."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-lucien-spy"
+claim_hash = "fa9bebb115"
+result = "ok"
+detail = "289 n48_50.jm2 and Void (working-tree copy) have no luc2_lucien_spy. Void has shady_stranger at line 102: x=3080 y=3240 -> 8,40, and line 103: x=3103 y=3259 -> 31,59 (shady_stranger_2 at line 104 is a different name, not cited). Numbers checked: 8,40, 31,59, lines 102 and 103."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-spy2"
+claim_hash = "b8eaae4084"
+result = "ok"
+detail = "289 content/289/maps/n48_50.jm2 (21 rows) has no luc2_spy2. Void draynor.npc-spawns.toml@e235f58 has no luc2_spy2 row. Line 105 is suspicious_outsider at x=3097, y=3253, which is local 25,53, with no level field. Numbers 25, 53, 105 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-2236"
+claim_hash = "f143aaf351"
+result = "ok"
+detail = "289 n48_50.jm2 has no market_guard_2236. Void e235f58 has no market_guard_2236 row. Line 71 is market_guard_draynor at 3083,3247 (local 11,47) and line 72 at 3083,3253 (local 11,53), neither with a level field. Numbers 11, 47, 53, 71, 72 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-martin-the-master-farmer"
+claim_hash = "a75f9242f2"
+result = "ok"
+detail = "289 n48_50.jm2 has no martin_the_master_farmer. Void e235f58 has no martin_the_master_farmer row. Line 86 is martin_the_master_gardener at 3077,3255 (local 5,55) and line 104 is shady_stranger_2 at 3077,3255 (local 5,55), neither with a level field. Numbers 5, 55, 86, 104 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer-1"
+claim_hash = "364edc0275"
+result = "ok"
+detail = "289 n48_50.jm2 has no master_farmer_1. Void e235f58 has no master_farmer_1 row. Line 70 is master_farmer at 3080,3250 (local 8,50), with no level field. Numbers 8, 50, 70 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-olivia"
+claim_hash = "e0cd805840"
+result = "ok"
+detail = "Void e235f58 has one olivia row in this square: line 69 at 3079,3250 (local 7,50), with no level field. 289 n48_50.jm2 has no olivia. Line 2 is aprilfoolshorsesalesman at 0 7 50, and it is the only row at that tile. Numbers 1, 7, 50, 69 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pmod-town-crier-draynor"
+claim_hash = "d1be7dfa6f"
+result = "ok"
+detail = "289 n48_50.jm2 has no pmod_town_crier_draynor. Void e235f58 has no pmod_town_crier_draynor row. Line 94 is town_crier_draynor at 3079,3249 (local 7,49), with no level field. Numbers 7, 49, 94 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-prince-ali"
+claim_hash = "ffb98a42b5"
+result = "ok"
+detail = "Void e235f58 has one prince_ali row in this square: line 23 at 3123,3242 (local 51,42), with no level field. 289 n48_50.jm2 has no prince_ali. Line 18 is prince_ali_prison at 0 51 42, and it is the only such row. Numbers 1, 51, 42, 23, 18 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rag-wine-merchant"
+claim_hash = "158e02c9b9"
+result = "ok"
+detail = "289 n48_50.jm2 has no rag_wine_merchant. Void e235f58 has no rag_wine_merchant row. Line 87 is fortunato at 3085,3250 (local 13,50), with no level field. Numbers 13, 50, 87 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-draynor"
+claim_hash = "9d6ec65c7c"
+result = "ok"
+detail = "289 n48_50.jm2 has no rest_musician_draynor. Void e235f58 has no rest_musician_draynor row. Line 4 is musician_draynor_village at 3110,3253 (local 38,53), with no level field. Numbers 38, 53, 4 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-draynor1"
+claim_hash = "3353b27d33"
+result = "ok"
+detail = "289 n48_50.jm2 has no seagull_draynor1. Void e235f58 has no seagull_draynor1 row. Line 89 is gull_draynor at 3085,3219 (local 13,19), with no level field. Numbers 13, 19, 89 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-draynor2"
+claim_hash = "7b4300778d"
+result = "ok"
+detail = "289 content/289/maps/n48_50.jm2 (full file, 21 spawn rows) has no row named seagull_draynor2. Void data/area/misthalin/draynor/draynor.npc-spawns.toml (working tree, not pinned e235f58; Bash unavailable to check the commit) has no seagull row. Numbers: none in the claim text; note's [0:7,29] not a claim figure. Source is 289 code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seed-merchant"
+claim_hash = "3a6e3451c7"
+result = "ok"
+detail = "289 n48_50.jm2 has no seed_merchant row; line 2 is '0 7 50: aprilfoolshorsesalesman' (the only such row, so '1 rows' matches). Void draynor.npc-spawns.toml line 69: olivia at x=3079,y=3250, which is local [7,50], matching the claim. No seed_merchant in Void (working tree, not pinned e235f58). Numbers checked: [0:7,50] ok, [7,50] ok, line 69 ok, 1 row ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-cat"
+claim_hash = "75ccb8e2d1"
+result = "ok"
+detail = "289 n48_50.jm2 has no swept_cat row. Void draynor.npc-spawns.toml line 99: trogs at x=3104,y=3215, which is local [32,15], matching the claim. No swept_cat in Void (working tree, not pinned e235f58). Numbers checked: [32,15] ok, line 99 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-maggie"
+claim_hash = "9215c8a6fd"
+result = "ok"
+detail = "289 n48_50.jm2 has no swept_maggie row. Void draynor.npc-spawns.toml line 97: maggie at x=3108,y=3216, which is local [36,16], matching the claim. No swept_maggie in Void (working tree, not pinned e235f58). Numbers checked: [36,16] ok, line 97 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-skeletal-bull-npc"
+claim_hash = "828c37390b"
+result = "ok"
+detail = "289 n48_50.jm2 has no swept_skeletal_bull_npc row. Void draynor.npc-spawns.toml line 100: norman at x=3111,y=3219, which is local [39,19], matching the claim. No swept_skeletal_bull_npc in Void (working tree, not pinned e235f58). Numbers checked: [39,19] ok, line 100 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-skeletal-cow-npc"
+claim_hash = "767ccb1d7d"
+result = "ok"
+detail = "289 n48_50.jm2 has no swept_skeletal_cow_npc row. Void draynor.npc-spawns.toml line 101: babe at x=3112,y=3220, which is local [40,20], matching the claim. No swept_skeletal_cow_npc in Void (working tree, not pinned e235f58). Numbers checked: [40,20] ok, line 101 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-wendy"
+claim_hash = "4fe5e0e74c"
+result = "ok"
+detail = "289 n48_50.jm2 has no swept_wendy row. Void draynor.npc-spawns.toml line 98: wendy at x=3104,y=3216, which is local [32,16], matching the claim. No swept_wendy in Void (working tree, not pinned e235f58). Numbers checked: [32,16] ok, line 98 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wom-bed-inactive"
+claim_hash = "8656d4155f"
+result = "ok"
+detail = "289 n48_50.jm2 has no wom_bed_inactive row. Void draynor.npc-spawns.toml line 77: bed_draynor at x=3087,y=3254, level=1, which is local [1:15,54], matching the claim. No wom_bed_inactive in Void (working tree, not pinned e235f58). Numbers checked: level 1 ok, [15,54] ok, line 77 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wom-multi"
+claim_hash = "8155969c8d"
+result = "ok"
+detail = "289 n48_50.jm2 has no wom_multi row. Void draynor.npc-spawns.toml line 88: wise_old_man_2 at x=3088,y=3255, which is local [16,55], matching the claim. No wom_multi in Void (working tree, not pinned e235f58). Numbers checked: [16,55] ok, line 88 ok."
+checked = "2026-12-08"
+by = "haiku-5.5"

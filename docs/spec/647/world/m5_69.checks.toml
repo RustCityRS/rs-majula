@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "313bd4afb5"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (in ~/src/void). Spawn lines with id magic_construct_dungeoneering at x=379 and y in 4416-4479: exactly 3 (file lines 14, 15, 16: y=4419, 4435, 4451). Line 13 (y=4403) and line 17 (y=4483) are outside the square. Local conversion (x-320, y-4416): 379-320=59; 4419-4416=3; 4435-4416=19; 4451-4416=35, giving tiles 59,3 / 59,19 / 59,35. Count 3 matches 'Void 3'. Void row has no level field, and the claim has no level prefix. Void code source: no source-late check applied. Numbers checked: 3, 59, 3, 19, 35, 14, 15, 16, 320, 383, 4416, 4479, 379, 4419, 4435, 4451, 4403, 4483 (all match the file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "b49119c3b1"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; commit e235f58 not checked, Bash unavailable): no match for rand_bc_golem_active anywhere in the dungeoneering directory. Rows in the square (x=379, y 4416-4479) are at file lines 14 (379,4419), 15 (379,4435), 16 (379,4451), all magic_construct_dungeoneering; no level field on these rows. Local coords: 379-320=59; 4419-4416=3, 4435-4416=19, 4451-4416=35, matching [59,3] [59,19] [59,35]. Numbers checked: 320-383 and 4416-4479 (square bounds, not stated in the source; they follow from mapsquare (5,69)), 59, 3, 19, 35, lines 14, 15, 16. The adjacent rows at y=4403 (line 13) and y=4483 (line 17) fall outside the bounds, as the claim says."
+checked = "2026-12-08"
+by = "haiku-5.5"

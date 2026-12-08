@@ -1,0 +1,312 @@
+[[checks]]
+fact = "npc-tzhaar-hur"
+claim_hash = "571d4cf999"
+result = "ok"
+detail = "Void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58: line 13 tzhaar_hur at 2452,5123 = local 20,3; line 14 tzhaar_hur at 2455,5139 = local 23,19; line 15 (2502,5173) is outside x 2495, so the count is 2. Numbers checked: 2 (count) ok; 13, 14 (lines) ok; 20,3 and 23,19 (local tiles, world minus 2432,5120) ok. 2432, 2495, 5120, 5183 are the square bounds from m38_80 (38x64, 80x64); the Void file does not state them, so they are not found in the source. Void is the only source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-2"
+claim_hash = "7703cc4e9e"
+result = "ok"
+detail = "Void file@e235f58: line 16 tzhaar_hur_2 at 2458,5124 = local 26,4; line 17 at 2458,5126 = local 26,6; line 18 at 2462,5141 = local 30,21. Total 3 rows, all in bounds. Numbers checked: 3 (count) ok; 16, 17, 18 (lines) ok; 26,4, 26,6, 30,21 (local tiles) ok. Bounds 2432-2495 and 5120-5183 are the square definition, not stated in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-3"
+claim_hash = "ae3c728cbd"
+result = "ok"
+detail = "Void file@e235f58: line 19 tzhaar_hur_3 at 2469,5146 = local 37,26; line 20 at 2472,5143 = local 40,23; line 21 (2515,5170) is outside x 2495. Count 2. Numbers checked: 2 (count) ok; 19, 20 (lines) ok; 37,26 and 40,23 (local tiles) ok. Bounds are the square definition, not stated in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-4"
+claim_hash = "61e05818fe"
+result = "ok"
+detail = "Void file@e235f58: line 22 tzhaar_hur_4 at 2475,5153 = local 43,33; line 23 at 2484,5157 = local 52,37; line 24 at 2488,5156 = local 56,36; line 25 at 2491,5159 = local 59,39; line 26 at 2493,5155 = local 61,35. Count 5. Numbers checked: 5 (count) ok; 22-26 (lines) ok; all five local tiles ok. Bounds are the square definition, not stated in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-lek"
+claim_hash = "cb32b9aaeb"
+result = "ok"
+detail = "Void file@e235f58: line 66 tzhaar_hur_lek at 2464,5149 = local 32,29. Count 1. Numbers checked: 1 (count) ok; 66 (line) ok; 32,29 (local tile) ok. Bounds are the square definition, not stated in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-tel"
+claim_hash = "9582ce9707"
+result = "ok"
+detail = "Void file@e235f58: line 65 tzhaar_hur_tel at 2478,5146 = local 46,26. Count 1. Numbers checked: 1 (count) ok; 65 (line) ok; 46,26 (local tile) ok. Bounds are the square definition, not stated in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-5"
+claim_hash = "4b13019bd1"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 lines 67-68: tzhaar_ket_5 at (2472,5139) and (2474,5141), which are local (40,19) and (42,21) in mapsquare 2432-2495 / 5120-5183. Numbers checked: Void 2 (matches 2 rows), lines 67 and 68 (match), tiles 40,19 and 42,21 (match), bounds 2432-2495 and 5120-5183 (match). No level field on these rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-6"
+claim_hash = "2a4d47d262"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 lines 69-73: tzhaar_ket_6 at (2436,5122), (2450,5121), (2457,5121), (2493,5156), (2493,5159), which are local (4,2), (18,1), (25,1), (61,36), (61,39). Numbers checked: Void 5 (matches 5 rows), lines 69, 70, 71, 72, 73 (match), all tiles (match), bounds 2432-2495 and 5120-5183 (match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-maul"
+claim_hash = "d64882c585"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 lines 47-54: tzhaar_ket_maul at (2439,5133), (2443,5145), (2459,5161), (2464,5162), (2474,5130), (2482,5159), (2487,5139), (2491,5173), which are local (7,13), (11,25), (27,41), (32,42), (42,10), (50,39), (55,19), (59,53). Line 55 (2527,5176) is outside the square and correctly excluded. Numbers checked: Void 8 (matches 8 rows), lines 47-54 (match), all tiles (match), bounds 2432-2495 and 5120-5183 (match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-maul-mace"
+claim_hash = "e6dfc0d7ee"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 lines 44-46: tzhaar_ket_maul_mace at (2445,5169), (2447,5143), (2483,5138), which are local (13,49), (15,23), (51,18). Numbers checked: Void 3 (matches 3 rows), lines 44, 45, 46 (match), all tiles (match), bounds 2432-2495 and 5120-5183 (match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-spike-maul-mace"
+claim_hash = "2570b07f62"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 lines 56-63: tzhaar_ket_spike_maul_mace at (2452,5151), (2457,5129), (2467,5142), (2472,5128), (2472,5166), (2473,5147), (2479,5168), (2482,5154), which are local (20,31), (25,9), (35,22), (40,8), (40,46), (41,27), (47,48), (50,34). Numbers checked: Void 8 (matches 8 rows), lines 56-63 (match), all tiles (match), bounds 2432-2495 and 5120-5183 (match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-zuh"
+claim_hash = "84a89b80c9"
+result = "ok"
+detail = "tzhaar_city.npc-spawns.toml@e235f58 line 105: tzhaar_ket_zuh at (2445,5180), which is local (13,60) in mapsquare 2432-2495 / 5120-5183. Numbers checked: Void 1 (matches 1 row), line 105 (matches), tile 13,60 (matches), bounds 2432-2495 and 5120-5183 (match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej"
+claim_hash = "8a47701e20"
+result = "ok"
+detail = "Void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml line 2: { id = tzhaar_mej, x = 2491, y = 5157 }. Local = (2491-2432, 5157-5120) = (59,37). No level field, so no prefix. Exactly one tzhaar_mej row in the square. Read the working-tree copy; the e235f58 blob was not compared (shell unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-horn-spikes"
+claim_hash = "633b002d6d"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml line 8: { id = tzhaar_mej_horn_spikes, x = 2471, y = 5130, members = true }. Local = (2471-2432, 5130-5120) = (39,10). No level field. Exactly one row in the square. Working-tree copy read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-horns"
+claim_hash = "d9245310fe"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml line 3: { id = tzhaar_mej_horns, x = 2480, y = 5154 }. Local = (48,34). Line 4 (x = 2524, y = 5175) is outside the square and excluded, so the count is 1. Working-tree copy read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-jal"
+claim_hash = "4b8c3340d6"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml line 64: { id = tzhaar_mej_jal, x = 2438, y = 5169 }. Local = (6,49). No level field. Exactly one row in the square. Working-tree copy read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-roh"
+claim_hash = "36e49cc032"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml line 106: { id = tzhaar_mej_roh, x = 2462, y = 5125, members = true }. Local = (30,5). Exactly one row in the square. Working-tree copy read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-spikes"
+claim_hash = "fccedeea1f"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml line 6: { id = tzhaar_mej_spikes, x = 2461, y = 5142 } gives local (29,22). Line 7: { id = tzhaar_mej_spikes, x = 2473, y = 5126 } gives local (41,6). Count 2, both inside the square. Working-tree copy read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-tusks"
+claim_hash = "bc09a57149"
+result = "ok"
+detail = "Void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml lines 9-12: tzhaar_mej_tusks at world (2455,5122), (2479,5135), (2486,5140), (2489,5139). With origin 2432,5120 these are local (23,2), (47,15), (54,20), (57,19). All 4 in bounds. No level fields. Numbers checked: 4 rows; lines 9, 10, 11, 12; tiles 23,2 / 47,15 / 54,20 / 57,19. The bounds 2432/2495/5120/5183 are not literal in the source; they are the square frame the conversion uses."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-knife"
+claim_hash = "ebfeda4809"
+result = "ok"
+detail = "Void npc-spawns.toml lines 31-35: tzhaar_xil_knife at world (2451,5167), (2455,5154), (2460,5162), (2479,5166), (2490,5175) = local (19,47), (23,34), (28,42), (47,46), (58,55). Line 36 (2522,5171) is local (90,51), outside the square, so excluded as the claim says. Numbers checked: 5 rows; lines 31, 32, 33, 34, 35; tiles as listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-ring"
+claim_hash = "c045acecee"
+result = "ok"
+detail = "Void npc-spawns.toml lines 28-30: tzhaar_xil_ring at world (2457,5158), (2470,5165), (2487,5171) = local (25,38), (38,45), (55,51). Numbers checked: 3 rows; lines 28, 29, 30; tiles as listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-ring2"
+claim_hash = "63a1cd44e4"
+result = "ok"
+detail = "Void npc-spawns.toml lines 41-42: tzhaar_xil_ring2 at world (2437,5128), (2438,5123) = local (5,8), (6,3). Numbers checked: 2 rows; lines 41, 42; tiles as listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-swords2"
+claim_hash = "c46f258a3e"
+result = "ok"
+detail = "Void npc-spawns.toml lines 37-40: tzhaar_xil_swords2 at world (2436,5171), (2440,5141), (2441,5138), (2450,5147) = local (4,51), (8,21), (9,18), (18,27). Numbers checked: 4 rows; lines 37, 38, 39, 40; tiles as listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-tzhaar-hur4"
+claim_hash = "2a3e37dc3d"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (read from the working tree; git could not be run, so e235f58 is not confirmed). No row named tzhaar_hur4. Rows tzhaar_hur_2 at lines 16-18: (2458,5124)->local 26,4; (2458,5126)->26,6; (2462,5141)->30,21, all members=true and with no level field, so no prefix. Local = world minus (2432,5120). Numbers checked: 2432, 2495, 5120, 5183, 26, 4, 6, 30, 21, lines 16, 17, 18 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur5"
+claim_hash = "a213b19c87"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_hur5. Rows tzhaar_hur_3 at lines 19-20: (2469,5146)->37,26; (2472,5143)->40,23, members=true, no level field. Line 21 (2515,5170) is outside the square and excluded. Numbers checked: 37, 26, 40, 23, lines 19, 20 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur6"
+claim_hash = "61fcfab284"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_hur6. Rows tzhaar_hur_4 at lines 22-26: (2475,5153)->43,33; (2484,5157)->52,37; (2488,5156)->56,36; (2491,5159)->59,39; (2493,5155)->61,35, members=true, no level field. Numbers checked: 43,33; 52,37; 56,36; 59,39; 61,35; lines 22-26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2614"
+claim_hash = "843956b70c"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_ket_2614. Rows tzhaar_ket_maul_mace at lines 44-46: (2445,5169)->13,49; (2447,5143)->15,23; (2483,5138)->51,18, no level field. Numbers checked: 13,49; 15,23; 51,18; lines 44, 45, 46 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2615"
+claim_hash = "c4d0866acd"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_ket_2615. Rows tzhaar_ket_maul at lines 47-54 (inside the square; line 55 at x 2527 is excluded): (2439,5133)->7,13; (2443,5145)->11,25; (2459,5161)->27,41; (2464,5162)->32,42; (2474,5130)->42,10; (2482,5159)->50,39; (2487,5139)->55,19; (2491,5173)->59,53. No level field. Numbers checked: all 8 coordinate pairs and lines 47-54 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2616"
+claim_hash = "7a5e2e1c52"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_ket_2616. Rows tzhaar_ket_spike_maul_mace at lines 56-63: (2452,5151)->20,31; (2457,5129)->25,9; (2467,5142)->35,22; (2472,5128)->40,8; (2472,5166)->40,46; (2473,5147)->41,27; (2479,5168)->47,48; (2482,5154)->50,34. No level field. Numbers checked: all 8 coordinate pairs and lines 56-63 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2624"
+claim_hash = "f8d0691041"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_ket_2624. Rows tzhaar_ket_5 at lines 67-68: (2472,5139)->40,19; (2474,5141)->42,21, members=true, no level field. Numbers checked: 40,19; 42,21; lines 67, 68 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2625"
+claim_hash = "56b690dd82"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_ket_2625. Rows tzhaar_ket_6 at lines 69-73: (2436,5122)->4,2; (2450,5121)->18,1; (2457,5121)->25,1; (2493,5156)->61,36; (2493,5159)->61,39, members=true, no level field. Numbers checked: all 5 coordinate pairs and lines 69-73 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2592"
+claim_hash = "b6c10fe815"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_mej_2592. Row tzhaar_mej_horns at line 3: (2480,5154)->48,34, no level field. Line 4 (2524,5175) is outside the square and excluded. Numbers checked: 48, 34, line 3 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2595"
+claim_hash = "16d38340b3"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; e235f58 not confirmed). No row named tzhaar_mej_2595. Rows tzhaar_mej_spikes at lines 6-7: (2461,5142)->29,22; (2473,5126)->41,6, no level field. Numbers checked: 29, 22, 41, 6, lines 6, 7 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2596"
+claim_hash = "1a9136cf4d"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 is in void's main history, not diffed here): no row named tzhaar_mej_2596. Only in-bounds row named tzhaar_mej_horn_spikes is line 8: x=2471,y=5130 -> local 39,10 (bounds 2432-2495 / 5120-5183). Numbers checked: 2432, 5120, 39, 10, line 8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2597"
+claim_hash = "4ed6e1de5f"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 not diffed here): no row named tzhaar_mej_2597. In-bounds rows named tzhaar_mej_tusks: line 9 2455,5122 -> 23,2; line 10 2479,5135 -> 47,15; line 11 2486,5140 -> 54,20; line 12 2489,5139 -> 57,19. Numbers checked: 23,2 47,15 54,20 57,19 and lines 9-12 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-2606"
+claim_hash = "61ba824ce0"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 not diffed here): no row named tzhaar_xil_2606. In-bounds rows named tzhaar_xil_ring: line 28 2457,5158 -> 25,38; line 29 2470,5165 -> 38,45; line 30 2487,5171 -> 55,51. Numbers checked: 25,38 38,45 55,51 and lines 28-30 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-2607"
+claim_hash = "026094e37b"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 not diffed here): no row named tzhaar_xil_2607. In-bounds rows named tzhaar_xil_knife: line 31 2451,5167 -> 19,47; line 32 2455,5154 -> 23,34; line 33 2460,5162 -> 28,42; line 34 2479,5166 -> 47,46; line 35 2490,5175 -> 58,55. Line 36 (2522,5171) is outside x-bounds and excluded. Numbers checked: all five local coords and lines 31-35 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-2608"
+claim_hash = "3a671bd0e9"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 not diffed here): no row named tzhaar_xil_2608. In-bounds rows named tzhaar_xil_swords2: line 37 2436,5171 -> 4,51; line 38 2440,5141 -> 8,21; line 39 2441,5138 -> 9,18; line 40 2450,5147 -> 18,27. Numbers checked: all four local coords and lines 37-40 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-2609"
+claim_hash = "84936efa7c"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; commit e235f58 not diffed here): no row named tzhaar_xil_2609. In-bounds rows named tzhaar_xil_ring2: line 41 2437,5128 -> 5,8; line 42 2438,5123 -> 6,3. Numbers checked: 5,8 6,3 and lines 41-42 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

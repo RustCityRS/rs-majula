@@ -35,7 +35,22 @@ kind = "289"
 ref = "content/289/maps/n41_146.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bugs"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bugs-rantzs-house"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fycie"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fycie-rantzs-house"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/rantzs_house/rantzs_house.npc-spawns.toml@e235f58"
 
@@ -86,37 +101,41 @@ impl = "content/647/maps/l41_146.jm2:1"
 [[facts]]
 id = "npc-bugs"
 section = "spawns"
-claim = "Spawns of bugs: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:16,47]; 289 [0:16,47]"
-sources = ["s289-n"]
+claim = "Spawns of bugs inside this mapsquare (world x 2624-2687, z 9344-9407; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:16,47]"
+sources = ["s289-n", "void-npc-bugs"]
 status = "gap"
 see = "npcs/bugs"
 impl = "content/647/maps/n41_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,47]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bugs-rantzs-house"
 section = "spawns"
-claim = "Spawns of bugs_rantzs_house: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,47]"
-sources = ["void-npc"]
+claim = "Spawns of bugs_rantzs_house inside this mapsquare (world x 2624-2687, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,47 (line 3)]. The 289 map file for this square has no spawn named bugs_rantzs_house; it has rows named bugs (not bugs_rantzs_house) at level:x,z [0:16,47] (1 rows in the file)"
+sources = ["s289-n", "void-npc-bugs-rantzs-house"]
 status = "gap"
 see = "npcs/bugs_rantzs_house"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fycie"
 section = "spawns"
-claim = "Spawns of fycie: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:26,49]; 289 [0:26,49]"
-sources = ["s289-n"]
+claim = "Spawns of fycie inside this mapsquare (world x 2624-2687, z 9344-9407; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:26,49]"
+sources = ["s289-n", "void-npc-fycie"]
 status = "gap"
 see = "npcs/fycie"
 impl = "content/647/maps/n41_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,49]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fycie-rantzs-house"
 section = "spawns"
-claim = "Spawns of fycie_rantzs_house: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,49]"
-sources = ["void-npc"]
+claim = "Spawns of fycie_rantzs_house inside this mapsquare (world x 2624-2687, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,49 (line 2)]. The 289 map file for this square has no spawn named fycie_rantzs_house; it has rows named fycie (not fycie_rantzs_house) at level:x,z [0:26,49] (1 rows in the file)"
+sources = ["s289-n", "void-npc-fycie-rantzs-house"]
 status = "gap"
 see = "npcs/fycie_rantzs_house"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

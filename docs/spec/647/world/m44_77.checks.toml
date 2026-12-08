@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-mummy"
+claim_hash = "4a915621bf"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml line 6: { id = \"mummy\", x = 2832, y = 4959, level = 2 } is the only mummy row inside x 2816-2879, z 4928-4991. Local = (2832-2816, 4959-4928) = 16,31; level 2 gives the '2:' prefix. Other mummy rows (lines 2-5 at x 2764-2806; lines 7-20 at x 3201+) fall outside the box. Count 1 matches. Mapsquare bounds check: 44*64=2816, 77*64=4928, +63 gives 2879 and 4991. Numbers checked: 2816, 2879, 4928, 4991, 1, 2, 16, 31, 6; all match. Caveat: Void is later code, so this confirms only what the code says, not a 2011 spawn. Read the working-tree file, not the pinned commit e235f58 (Bash is disabled, so I could not run git show)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-2"
+claim_hash = "5250429458"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml line 26: { id = \"mummy_2\", x = 2838, y = 4948, level = 2 } is the only mummy_2 row inside the box. Local = (2838-2816, 4948-4928) = 22,20; level 2 gives '2:'. Other mummy_2 rows (lines 21-25 at x 2762-2796; line 27 at x 2900; lines 28-36 at x 3205+) are outside. Count 1 matches. Numbers checked: 2816, 2879, 4928, 4991, 1, 2, 22, 20, 26; all match. Void is later code: confirms only the code's content, not a 2011 spawn. Working-tree file read, not pinned e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female"
+claim_hash = "fa1a3bac97"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml line 42: { id = \"mummy_female\", x = 2858, y = 4964, level = 2 } is the only mummy_female row inside the box. Local = (2858-2816, 4964-4928) = 42,36; level 2 gives '2:'. Other mummy_female rows (lines 37-41 at x 2771-2798; line 43 at x 2926; lines 44-53 at x 3204+) are outside. Count 1 matches. Numbers checked: 2816, 2879, 4928, 4991, 1, 2, 42, 36, 42; all match. Void is later code: confirms only the code's content, not a 2011 spawn. Working-tree file read, not pinned e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female-2"
+claim_hash = "0607b0f7c9"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml line 66: { id = \"mummy_female_2\", x = 2864, y = 4946, level = 2 } is the only mummy_female_2 row inside the box. Local = (2864-2816, 4946-4928) = 48,18; level 2 gives '2:'. Other mummy_female_2 rows (lines 54-65 at x 2761-2809; lines 67-79 at x 3202+) are outside. Count 1 matches. Numbers checked: 2816, 2879, 4928, 4991, 1, 2, 48, 18, 66; all match. Void is later code: confirms only the code's content, not a 2011 spawn. Working-tree file read, not pinned e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-scab-mummy-5-on-fire"
+claim_hash = "5e4d257bea"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml, line 6: { id = \"mummy\", x = 2832, y = 4959, level = 2 }. Local coords: 2832-2816 = 16, 4959-4928 = 31, so 2:16,31 (level prefix 2). It is the only mummy row inside the square; the other in-bounds rows are mummy_2 (line 26), mummy_female (line 42) and mummy_female_2 (line 66). No row named scab_mummy_5_on_fire exists in this file. Grep for scab_mummy across ~/src/void finds no match in jaldraocht_pyramid. Caveat: Bash was unavailable, so I could not run git show e235f58. I read the working-tree file, not the pinned commit, so the commit content is unverified. Numbers checked: 2816, 2879, 4928, 4991 (bounds), 2832, 4959, 2 (level), 16, 31, line 6, and 2 (count of mummy rows in square). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-edmond-wilderness"
+claim_hash = "d6fb251828"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 249: edmond_wilderness x=3092 y=3798 -> local 20,22 (3092-3072, 3798-3776); only row for that name, so Void 1 is correct. 289 n48_59.jm2 has no edmond entry. Numbers 20, 22, 249 all found. Void revision e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon"
+claim_hash = "f368c95e81"
+result = "ok"
+detail = "289 n48_59.jm2 lines 1-5 are green_dragon at 0 6 34, 0 20 34, 0 26 45, 0 35 36, 0 46 44 (count 5). Void line 368: green_dragon x=3118 y=3820 -> local 46,44; the other four plain green_dragon rows (lines 367, 369-371) are outside z 3776-3839, so Void 1 is correct. Numbers 5, 1, 6,34, 20,34, 26,45, 35,36, 46,44, 368 all found. Void revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-green-dragon2"
+claim_hash = "778f22420d"
+result = "ok"
+detail = "289 content/289/maps/n48_59.jm2: 5 rows (lines 1-5), all named green_dragon, at 0:6,34 / 0:20,34 / 0:26,45 / 0:35,36 / 0:46,44; no green_dragon2. Void data/area/wilderness/wilderness.npc-spawns.toml (flat spawns list): no green_dragon2 row; green_dragon_1 at x3107 y3812 = local 35,36 (line 273), no level field. Numbers checked: 5 rows, 0:6,34, 0:20,34, 0:26,45, 0:35,36, 0:46,44, line 273, local 35,36: all match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon3"
+claim_hash = "ef459d9d73"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon (0:6,34 / 0:20,34 / 0:26,45 / 0:35,36 / 0:46,44); no green_dragon3. Void wilderness.npc-spawns.toml: no green_dragon3 row; green_dragon_2 at x3098 y3821 = local 26,45 (line 276), no level field. Numbers checked: 5 rows, 0:26,45, line 276: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon4"
+claim_hash = "c1479f2166"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon (0:6,34 / 0:20,34 / 0:26,45 / 0:35,36 / 0:46,44); no green_dragon4. Void wilderness.npc-spawns.toml: no green_dragon4 row; green_dragon_3 at x3092 y3810 = local 20,34 (line 280), no level field. Numbers checked: 5 rows, 0:20,34, line 280: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon5"
+claim_hash = "93b74b4f38"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon (0:6,34 / 0:20,34 / 0:26,45 / 0:35,36 / 0:46,44); no green_dragon5. Void wilderness.npc-spawns.toml: no green_dragon5 row; green_dragon_4 at x3078 y3810 = local 6,34 (line 284), no level field. Numbers checked: 5 rows, 0:6,34, line 284: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-1"
+claim_hash = "01e7f19a6e"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon; no green_dragon_1. Void wilderness.npc-spawns.toml: green_dragon_1 rows at x3107 y3812 (local 35,36, line 273) and x3333 y3685 / x3337 y3701 (outside x3072-3135, z3776-3839). Count inside square = 1. Numbers checked: 5 rows, 0:6,34 / 0:20,34 / 0:26,45 / 0:35,36 / 0:46,44, line 273, local 35,36, count 1: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-2"
+claim_hash = "e314eeb05e"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon; no green_dragon_2. Void wilderness.npc-spawns.toml: green_dragon_2 rows at x3098 y3821 (local 26,45, line 276) and x3333 y3699 / x3348 y3685 (outside the square). Count inside square = 1. Numbers checked: 5 rows, 0:26,45, line 276, count 1: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-3"
+claim_hash = "5a39c08b34"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon; no green_dragon_3. Void wilderness.npc-spawns.toml: green_dragon_3 rows at x3092 y3810 (local 20,34, line 280) and x2973 y3620 / x3332 y3693 / x3339 y3683 (outside the square). Count inside square = 1. Numbers checked: 5 rows, 0:20,34, line 280, count 1: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-4"
+claim_hash = "7736560c15"
+result = "ok"
+detail = "289 n48_59.jm2: 5 rows all named green_dragon; no green_dragon_4. Void wilderness.npc-spawns.toml: green_dragon_4 rows at x3078 y3810 (local 6,34, line 284) and x2977 y3611 / x3331 y3672 / x3347 y3694 (outside the square). Count inside square = 1. Numbers checked: 5 rows, 0:6,34, line 284, count 1: match. Void working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"

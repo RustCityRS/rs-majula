@@ -20,7 +20,12 @@ kind = "289"
 ref = "content/289/maps/n42_147.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-iron-dragon"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-steel-dragon"
 kind = "void"
 ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
 
@@ -44,21 +49,21 @@ impl = "content/647/maps/l42_147.jm2:1"
 [[facts]]
 id = "npc-iron-dragon"
 section = "spawns"
-claim = "Spawns of iron_dragon: 647 file 17, 289 13, Void 17. Tiles (level:x,z): 647 [0:16,23 0:16,49 0:17,16 0:26,12 0:26,41 0:26,52 +11]; 289 [0:16,23 0:16,49 0:17,16 0:26,12 0:26,41 0:26,52 +7]; Void [0:16,23 0:16,49 0:17,16 0:26,12 0:26,41 0:26,52 +11]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of iron_dragon inside this mapsquare (world x 2688-2751, z 9408-9471; Void rows outside these bounds belong to other squares): 289 13, Void 17. Tiles: 289 level:x,z [0:16,23 0:16,49 0:17,16 0:26,12 0:26,41 0:26,52 +7]; Void local x,z (level: prefix only where the Void row has a level field) [16,23 (line 52) 16,49 (line 53) 17,16 (line 54) 26,12 (line 55) 26,41 (line 56) 26,52 (line 57) 30,41 (line 88) 34,16 (line 58) 36,27 (line 59) 36,29 (line 89) 42,29 (line 60) 44,51 (line 61) 48,16 (line 62) 50,32 (line 63) 51,42 (line 64) 52,32 (line 90) 52,42 (line 91)]"
+sources = ["s289-n", "void-npc-iron-dragon"]
 status = "gap"
 see = "npcs/iron_dragon"
 impl = "content/647/maps/n42_147.jm2:1"
-note = "647 spawns not in 289: 0:30,41 0:36,29 0:52,32 0:52,42"
+note = "ours (647 spawn file, impl): 17 at [0:16,23 0:16,49 0:17,16 0:26,12 0:26,41 0:26,52 +11]; 647 spawns not in 289: 0:30,41 0:36,29 0:52,32 0:52,42"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-steel-dragon"
 section = "spawns"
-claim = "Spawns of steel_dragon: 647 file 7, 289 4, Void 7. Tiles (level:x,z): 647 [0:14,37 0:14,39 0:24,27 0:24,29 0:35,50 0:38,35 +1]; 289 [0:14,39 0:24,27 0:35,50 0:38,37]; Void [0:14,37 0:14,39 0:24,27 0:24,29 0:35,50 0:38,35 +1]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of steel_dragon inside this mapsquare (world x 2688-2751, z 9408-9471; Void rows outside these bounds belong to other squares): 289 4, Void 7. Tiles: 289 level:x,z [0:14,39 0:24,27 0:35,50 0:38,37]; Void local x,z (level: prefix only where the Void row has a level field) [14,37 (line 92) 14,39 (line 66) 24,27 (line 65) 24,29 (line 93) 35,50 (line 67) 38,35 (line 94) 38,37 (line 68)]"
+sources = ["s289-n", "void-npc-steel-dragon"]
 status = "gap"
 see = "npcs/steel_dragon"
 impl = "content/647/maps/n42_147.jm2:1"
-note = "647 spawns not in 289: 0:14,37 0:24,29 0:38,35"
+note = "ours (647 spawn file, impl): 7 at [0:14,37 0:14,39 0:24,27 0:24,29 0:35,50 0:38,35 +1]; 647 spawns not in 289: 0:14,37 0:24,29 0:38,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

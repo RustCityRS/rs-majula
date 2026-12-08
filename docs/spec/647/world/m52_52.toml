@@ -95,12 +95,72 @@ kind = "289"
 ref = "content/289/maps/n52_52.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dr-nabanik-exam-centre"
 kind = "void"
 ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-examiner"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-examiner-4566"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-examiner-4567"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-examiner-exam-centre"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-examiner-exam-centre-2"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-examiner-exam-centre-3"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah4-azzanadra-digsite-top"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-panning-guide"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-panning-guide-exam-centre"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-researcher"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-researcher-exam-centre"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-terry-balando"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-panning-tray"
 kind = "void"
 ref = "data/area/misthalin/varrock/digsite/digsite.item-spawns.toml@e235f58"
 
@@ -210,166 +270,176 @@ impl = "content/647/maps/l52_52.jm2:1"
 [[facts]]
 id = "npc-archaeological-expert"
 section = "spawns"
-claim = "Spawns of archaeological_expert: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:25,7]; 289 [0:27,5]"
+claim = "Spawns of archaeological_expert inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,5]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/archaeological_expert"
 impl = "content/647/maps/n52_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,5; 647 spawns not in 289: 0:25,7"
+note = "ours (647 spawn file, impl): 1 at [0:25,7]; IMPL GAP: 289 spawns not in 647: 0:27,5; 647 spawns not in 289: 0:25,7"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digworkman1"
 section = "spawns"
-claim = "Spawns of digworkman1: 647 file 0, 289 2. Tiles (level:x,z): 647 none; 289 [0:28,57 0:42,59]"
+claim = "Spawns of digworkman1 inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:28,57 0:42,59]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/digworkman1"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,57 0:42,59; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:28,57 0:42,59; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dr-nabanik-exam-centre"
 section = "spawns"
-claim = "Spawns of dr_nabanik_exam_centre: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,25]"
-sources = ["void-npc"]
+claim = "Spawns of dr_nabanik_exam_centre inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,25 (line 7)]. The 289 map file for this square has no spawn named dr_nabanik_exam_centre"
+sources = ["s289-n", "void-npc-dr-nabanik-exam-centre"]
 status = "gap"
 see = "npcs/dr_nabanik_exam_centre"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner"
 section = "spawns"
-claim = "Spawns of examiner: 647 file 1, 289 3. Tiles (level:x,z): 647 [0:23,17]; 289 [0:32,15 0:36,11 0:36,14]"
-sources = ["s289-n"]
+claim = "Spawns of examiner inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:32,15 0:36,11 0:36,14]"
+sources = ["s289-n", "void-npc-examiner"]
 status = "gap"
 see = "npcs/examiner"
 impl = "content/647/maps/n52_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:32,15 0:36,11 0:36,14; 647 spawns not in 289: 0:23,17"
+note = "ours (647 spawn file, impl): 1 at [0:23,17]; IMPL GAP: 289 spawns not in 647: 0:32,15 0:36,11 0:36,14; 647 spawns not in 289: 0:23,17"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner-4566"
 section = "spawns"
-claim = "Spawns of examiner_4566: 647 file 1. Tiles (level:x,z): 647 [0:26,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named examiner_4566. Void's spawn rows for this square have no row named examiner_4566; it has rows named examiner_exam_centre (not examiner_4566) at Void local x,z (level: prefix only where the Void row has a level field) [26,18 (line 2)]"
+sources = ["s289-n", "void-npc-examiner-4566"]
 status = "gap"
 see = "npcs/examiner_4566"
 impl = "content/647/maps/n52_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner-4567"
 section = "spawns"
-claim = "Spawns of examiner_4567: 647 file 1. Tiles (level:x,z): 647 [0:29,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named examiner_4567. Void's spawn rows for this square have no row named examiner_4567; it has rows named examiner_exam_centre_2 (not examiner_4567) at Void local x,z (level: prefix only where the Void row has a level field) [29,17 (line 3)]"
+sources = ["s289-n", "void-npc-examiner-4567"]
 status = "gap"
 see = "npcs/examiner_4567"
 impl = "content/647/maps/n52_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner-exam-centre"
 section = "spawns"
-claim = "Spawns of examiner_exam_centre: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,18]"
-sources = ["void-npc"]
+claim = "Spawns of examiner_exam_centre inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,18 (line 2)]. The 289 map file for this square has no spawn named examiner_exam_centre"
+sources = ["s289-n", "void-npc-examiner-exam-centre"]
 status = "gap"
 see = "npcs/examiner_exam_centre"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner-exam-centre-2"
 section = "spawns"
-claim = "Spawns of examiner_exam_centre_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,17]"
-sources = ["void-npc"]
+claim = "Spawns of examiner_exam_centre_2 inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,17 (line 3)]. The 289 map file for this square has no spawn named examiner_exam_centre_2"
+sources = ["s289-n", "void-npc-examiner-exam-centre-2"]
 status = "gap"
 see = "npcs/examiner_exam_centre_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-examiner-exam-centre-3"
 section = "spawns"
-claim = "Spawns of examiner_exam_centre_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:23,17]"
-sources = ["void-npc"]
+claim = "Spawns of examiner_exam_centre_3 inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,17 (line 5)]. The 289 map file for this square has no spawn named examiner_exam_centre_3"
+sources = ["s289-n", "void-npc-examiner-exam-centre-3"]
 status = "gap"
 see = "npcs/examiner_exam_centre_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mah4-azzanadra-digsite-top"
 section = "spawns"
-claim = "Spawns of mah4_azzanadra_digsite_top: 647 file 1. Tiles (level:x,z): 647 [0:26,25]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mah4_azzanadra_digsite_top. Void's spawn rows for this square have no row named mah4_azzanadra_digsite_top; it has rows named dr_nabanik_exam_centre (not mah4_azzanadra_digsite_top) at Void local x,z (level: prefix only where the Void row has a level field) [26,25 (line 7)]"
+sources = ["s289-n", "void-npc-mah4-azzanadra-digsite-top"]
 status = "gap"
 see = "npcs/mah4_azzanadra_digsite_top"
 impl = "content/647/maps/n52_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-panning-guide"
 section = "spawns"
-claim = "Spawns of panning_guide: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:48,45]; 289 [0:48,49]"
-sources = ["s289-n"]
+claim = "Spawns of panning_guide inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:48,49]"
+sources = ["s289-n", "void-npc-panning-guide"]
 status = "gap"
 see = "npcs/panning_guide"
 impl = "content/647/maps/n52_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:48,49; 647 spawns not in 289: 0:48,45"
+note = "ours (647 spawn file, impl): 1 at [0:48,45]; IMPL GAP: 289 spawns not in 647: 0:48,49; 647 spawns not in 289: 0:48,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-panning-guide-exam-centre"
 section = "spawns"
-claim = "Spawns of panning_guide_exam_centre: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,45]"
-sources = ["void-npc"]
+claim = "Spawns of panning_guide_exam_centre inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,45 (line 6)]. The 289 map file for this square has no spawn named panning_guide_exam_centre"
+sources = ["s289-n", "void-npc-panning-guide-exam-centre"]
 status = "gap"
 see = "npcs/panning_guide_exam_centre"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-researcher"
 section = "spawns"
-claim = "Spawns of researcher: 647 file 1. Tiles (level:x,z): 647 [0:33,29]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named researcher. Void's spawn rows for this square have no row named researcher; it has rows named researcher_exam_centre (not researcher) at Void local x,z (level: prefix only where the Void row has a level field) [33,29 (line 4)]"
+sources = ["s289-n", "void-npc-researcher"]
 status = "gap"
 see = "npcs/researcher"
 impl = "content/647/maps/n52_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-researcher-exam-centre"
 section = "spawns"
-claim = "Spawns of researcher_exam_centre: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,29]"
-sources = ["void-npc"]
+claim = "Spawns of researcher_exam_centre inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,29 (line 4)]. The 289 map file for this square has no spawn named researcher_exam_centre"
+sources = ["s289-n", "void-npc-researcher-exam-centre"]
 status = "gap"
 see = "npcs/researcher_exam_centre"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-terry-balando"
 section = "spawns"
-claim = "Spawns of terry_balando: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:25,8]"
-sources = ["void-npc"]
+claim = "Spawns of terry_balando inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,8 (line 8)]. The 289 map file for this square has no spawn named terry_balando"
+sources = ["s289-n", "void-npc-terry-balando"]
 status = "gap"
 see = "npcs/terry_balando"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:25,8"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:25,8"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-panning-tray"
 section = "spawns"
-claim = "Ground spawns of panning_tray: 647 0, Void 1. 647 has none; Void [0:41,50] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of panning_tray inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,50 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-panning-tray"]
 status = "gap"
 see = "items/panning_tray"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:41,50; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:41,50; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-tray-empty"
 section = "spawns"
-claim = "Ground spawns of tray_empty: 647 0, 289 1. 647 has none; 289 [0:41,50]"
+claim = "Ground spawns of tray_empty inside this mapsquare (world x 3328-3391, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:41,50]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/tray_empty"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:41,50"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:41,50"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:hw09_spider_realm_web_floor_01"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hw09-spider-queen"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-queen-halloween-2009"
 kind = "void"
 ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
 
@@ -44,18 +49,20 @@ impl = "content/647/maps/l59_82.jm2:1"
 [[facts]]
 id = "npc-hw09-spider-queen"
 section = "spawns"
-claim = "Spawns of hw09_spider_queen: 647 file 1. Tiles (level:x,z): 647 [0:31,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named hw09_spider_queen; it has rows named spider_queen_halloween_2009 (not hw09_spider_queen) at Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 17)]"
+sources = ["void-npc-hw09-spider-queen"]
+status = "gap"
 see = "npcs/hw09_spider_queen"
 impl = "content/647/maps/n59_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-spider-queen-halloween-2009"
 section = "spawns"
-claim = "Spawns of spider_queen_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,33]"
-sources = ["void-npc"]
+claim = "Spawns of spider_queen_halloween_2009 inside this mapsquare (world x 3776-3839, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 17)]"
+sources = ["void-npc-spider-queen-halloween-2009"]
 status = "gap"
 see = "npcs/spider_queen_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

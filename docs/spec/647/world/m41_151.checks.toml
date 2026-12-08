@@ -1,0 +1,107 @@
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "9119156b8c"
+result = "ok"
+detail = "289 n41_151.jm2 giantrat lines 1,2,4,5,6,8,9,10 = level 0 at (7,31), (12,33), (18,48), (20,32), (20,44), (23,37), (23,52), (27,36): count 8; the claim's six listed tiles plus '+2' match. Later code (289): judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "1f01e4ae67"
+result = "ok"
+detail = "289 n41_151.jm2 zombie_armed lines 13-15 = level 0 at (51,16), (52,20), (52,23): count 3. Later code (289): judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "dcff43e411"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/sewers/ardougne_sewers_mine.npc-spawns.toml lines 3-7: rat at 2645,9711 / 2641,9698 / 2680,9701 / 2669,9681 / 2673,9678 = local 21,47 (line 3) / 17,34 (line 4) / 56,37 (line 5) / 45,17 (line 6) / 49,14 (line 7). The other Void sewer file's rat rows all have x below 2624 (outside the square). 289 n41_151.jm2 lines 3, 7, 11, 12, 16: rat at 17,34 / 21,47 / 45,17 / 49,14 / 56,37. Numbers checked: 5 and 5, lines 3-7, coordinates all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "284275c7b0"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/sewers/ardougne_sewers_mine.npc-spawns.toml@e235f58 lines 8-10 are giant_rat at world (2647,9716), (2647,9701), (2631,9695). Local = world minus (2624,9664): (23,52) line 8, (23,37) line 9, (7,31) line 10. Count 3, all inside the square. 289 content/289/maps/n41_151.jm2 has giantrat (not giant_rat) at 0 7 31 (line 1), 0 12 33, 0 18 48, 0 20 32, 0 20 44, 0 23 37, 0 23 52, 0 27 36 = 8 rows, and no giant_rat row. Numbers checked: 2624, 2687, 9664, 9727 (bounds, all Void rows inside); 2647, 9716, 2647, 9701, 2631, 9695 (world coords); 23, 52, 23, 37, 7, 31 (local); 3 (count); line numbers 8, 9, 10; 8 (289 rows); 0 (level). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4922"
+claim_hash = "092dcef7b2"
+result = "ok"
+detail = "289 content/289/maps/n41_151.jm2: no giant_rat_4922 row; giantrat rows at 0 7 31 (line 1) through 0 27 36 (line 10), 8 rows. Void data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58: no giant_rat_4922 id. Rows named giant_rat_ardounge_sewer at lines 31 (2636,9697)->(12,33), 32 (2644,9708)->(20,44), 33 (2651,9700)->(27,36). Numbers checked: 8 rows, 31/32/33 line numbers, local 12,33 / 20,44 / 27,36 (world minus 2624,9664). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4923"
+claim_hash = "5c7d47e3d6"
+result = "ok"
+detail = "289 content/289/maps/n41_151.jm2: no giant_rat_4923 row; giantrat rows listed as 8 rows at 0 7 31 through 0 27 36 (lines 1-10). Void data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58: no giant_rat_4923 id. Rows named giant_rat_ardounge_sewer_stubby at line 34 (2642,9712)->(18,48) and line 35 (2644,9696)->(20,32). Numbers checked: 8 rows, lines 34/35, local 18,48 / 20,32, 2624/9664 origin. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-ardounge-sewer"
+claim_hash = "047cca3842"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58 lines 31-33: giant_rat_ardounge_sewer at world (2636,9697), (2644,9708), (2651,9700); all within x 2624-2687, z 9664-9727. Local (12,33), (20,44), (27,36). Count 3. 289 content/289/maps/n41_151.jm2 has no giant_rat_ardounge_sewer; 8 giantrat rows (lines 1-10). Numbers checked: 3, 31, 32, 33, 12,33, 20,44, 27,36, 8. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-ardounge-sewer-stubby"
+claim_hash = "84febe49d9"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58 lines 34-35: giant_rat_ardounge_sewer_stubby at world (2642,9712) and (2644,9696). Local (18,48) line 34, (20,32) line 35. Count 2. 289 content/289/maps/n41_151.jm2 has no giant_rat_ardounge_sewer_stubby; 8 giantrat rows. Numbers checked: 2, 34, 35, 18,48, 20,32, 8. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed2"
+claim_hash = "c11792761d"
+result = "ok"
+detail = "289 content/289/maps/n41_151.jm2 lines 13-15: zombie_armed (not zombie_armed2) at 0 51 16, 0 52 20, 0 52 23; 3 rows. Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 4: zombie_armour_green_shorts_sword at world (2676,9684) = local (52,20); no zombie_armed2 id. Numbers checked: 3 rows, line 4, 52,20, 2624/9664 origin. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed3"
+claim_hash = "bcc3fb195a"
+result = "ok"
+detail = "289 content/289/maps/n41_151.jm2 lines 13-15: zombie_armed (not zombie_armed3) at 0 51 16, 0 52 20, 0 52 23; 3 rows. Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 3: zombie_armour_grey_shorts_sword at world (2675,9680) = local (51,16); no zombie_armed3 id. Numbers checked: 3 rows, line 3, 51,16. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts-sword"
+claim_hash = "f9cdf6d6c9"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 4: zombie_armour_green_shorts_sword at (2676,9684) = local (52,20). It is the only in-bounds row with this id (other rows, e.g. lines 33, 64, 67, 70, 75, are outside x 2624-2687 or z 9664-9727). Count 1. 289 content/289/maps/n41_151.jm2 has no such name; zombie_armed at lines 13-15. Numbers checked: 1, line 4, 52,20. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-grey-shorts-sword"
+claim_hash = "1b0ca4f43e"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 3: zombie_armour_grey_shorts_sword at (2675,9680) = local (51,16). Other rows with this id (lines 35, 65, 68, 72) are outside the square bounds. Count 1. 289 content/289/maps/n41_151.jm2 has no such name; zombie_armed at lines 13-15. Numbers checked: 1, line 3, 51,16. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "a3beab6c93"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 5: zombie_green_shorts_sword at (2676,9687) = local (52,23). Other rows with this id (lines 5, 34, 37, 64, 74, 80) are outside the square bounds. Count 1. 289 content/289/maps/n41_151.jm2 has no such name; zombie_armed at lines 13-15. Numbers checked: 1, line 5, 52,23. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

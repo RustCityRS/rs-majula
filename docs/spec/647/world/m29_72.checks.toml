@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-arianwyn"
+claim_hash = "9053ea1bf0"
+result = "ok"
+detail = "void data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml line 98: { id = 'arianwyn', x = 1861, y = 4641, members = true }. Local x,z = 1861-1856=5, 4641-4608=33, so [5,33] matches. Count of arianwyn rows in file = 1 (Void 1 matches). Bounds 1856-1919 / 4608-4671 contain the row. No level field, so no level prefix, as the claim has. Void file read from working tree at ~/src/void; git was unavailable, so e235f58 is not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-mournings-end-part-2"
+claim_hash = "80bac8073b"
+result = "ok"
+detail = "void mournings_end_part_2.npc-spawns.toml lines 4-97 are shadow_mournings_end_part_2 rows: 41 (lines 4-44, no level) + 27 (lines 45-71, level 1) + 26 (lines 72-97, level 2) = 94 (Void 94 matches). All 94 fall inside x 1859-1919 and y 4611-4667, within the square bounds. First 20 tiles verified against the rows: line 4 1859,4659 -> 3,51; line 5 1859,4664 -> 3,56; line 6 1860,4612 -> 4,4; line 7 1861,4624 -> 5,16; line 8 1862,4651 -> 6,43; line 9 1865,4656 -> 9,48; line 10 1866,4664 -> 10,56; line 11 1869,4626 -> 13,18; line 12 1869,4652 -> 13,44; line 13 1871,4614 -> 15,6; line 14 1877,4660 -> 21,52; line 15 1878,4622 -> 22,14; line 16 1884,4638 -> 28,30; line 17 1886,4611 -> 30,3; line 18 1886,4621 -> 30,13; line 19 1887,4648 -> 31,40; line 20 1890,4666 -> 34,58; line 21 1892,4621 -> 36,13; line 22 1895,4651 -> 39,43; line 23 1897,4632 -> 41,24. The 20 listed plus 74 more = 94, matching. Void file read from working tree; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thorgel"
+claim_hash = "20d9d7b467"
+result = "ok"
+detail = "void mournings_end_part_2.npc-spawns.toml line 3: { id = 'thorgel', x = 1860, y = 4641, members = true }. Local x,z = 1860-1856=4, 4641-4608=33, so [4,33] (line 3) matches. Count of thorgel rows = 1 (Void 1 matches). In bounds; no level field. Void file read from working tree; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mourning-deathalter-dwarf"
+claim_hash = "7226d24cf5"
+result = "ok"
+detail = "Void data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml (working tree at ~/src/void, not re-verified against e235f58). Grep for mourning_deathalter_dwarf, mourning_shadow_beast, wtl_arianwyn_2 and thorgel matches only line 3: { id = 'thorgel', x = 1860, y = 4641, members = true }, which is local 4,33 (1860-1856, 4641-4608) with no level field. No row named mourning_deathalter_dwarf exists. Numbers: 1856/1919/4608/4671 (square bounds) do not appear in the file; they come from the square definition. All rows in the file fall inside x 1859-1919, z 4611-4667, so the absence result holds whatever the bounds are. Line 3 and local 4,33 confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourning-shadow-beast"
+claim_hash = "3d408462b4"
+result = "ok"
+detail = "Void mournings_end_part_2.npc-spawns.toml (working tree, not re-verified against e235f58). Grep finds no row named mourning_shadow_beast. Rows named shadow_mournings_end_part_2 are at lines 4-97: 94 rows in total, with 74 more after the 20 listed. Checked listed ones: line 4 (1859,4659)->3,51; line 5 (1859,4664)->3,56; line 6 (1860,4612)->4,4; line 7 (1861,4624)->5,16; line 8 (1862,4651)->6,43; line 9 (1865,4656)->9,48; line 10 (1866,4664)->10,56; line 11 (1869,4626)->13,18; line 12 (1869,4652)->13,44; line 13 (1871,4614)->15,6; line 14 (1877,4660)->21,52; line 15 (1878,4622)->22,14; line 16 (1884,4638)->28,30; line 17 (1886,4611)->30,3; line 18 (1886,4621)->30,13; line 19 (1887,4648)->31,40; line 20 (1890,4666)->34,58; line 21 (1892,4621)->36,13; line 22 (1895,4651)->39,43; line 23 (1897,4632)->41,24. Lines 4-23 have no level field. Numbers: 20 listed + 74 more = 94 rows (lines 4-97), matching. Square bounds 1856/1919/4608/4671 are not in the file; they come from the square definition, and all rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wtl-arianwyn-2"
+claim_hash = "5d3bc27d83"
+result = "ok"
+detail = "Void mournings_end_part_2.npc-spawns.toml (working tree, not re-verified against e235f58). Grep finds no row named wtl_arianwyn_2. Line 98: { id = 'arianwyn', x = 1861, y = 4641, members = true }, which is local 5,33 (1861-1856, 4641-4608) with no level field. Numbers: 5, 33 and 98 match; square bounds 1856/1919/4608/4671 are not in the file and come from the square definition."
+checked = "2026-12-08"
+by = "haiku-5.5"

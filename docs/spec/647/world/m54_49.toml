@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:pier_shadow_on_water"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-54-49-memberfish"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-burgh-de-rott"
 kind = "void"
 ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
 
@@ -30,18 +35,20 @@ impl = "content/647/maps/l54_49.jm2:1"
 [[facts]]
 id = "npc-0-54-49-memberfish"
 section = "spawns"
-claim = "Spawns of 0_54_49_memberfish: 647 file 12. Tiles (level:x,z): 647 [0:15,63 0:16,60 0:18,57 0:20,55 0:23,53 0:26,50 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named 0_54_49_memberfish; it has rows named fishing_spot_burgh_de_rott (not 0_54_49_memberfish) at Void local x,z (level: prefix only where the Void row has a level field) [15,63 (line 73) 16,60 (line 74) 18,57 (line 75) 20,55 (line 76) 23,53 (line 77) 26,50 (line 78) 28,49 (line 79) 30,48 (line 80) 33,48 (line 81) 34,47 (line 82) 36,45 (line 83) 38,42 (line 84)]"
+sources = ["void-npc-0-54-49-memberfish"]
+status = "gap"
 see = "npcs/0_54_49_memberfish"
 impl = "content/647/maps/n54_49.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:15,63 0:16,60 0:18,57 0:20,55 0:23,53 0:26,50 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fishing-spot-burgh-de-rott"
 section = "spawns"
-claim = "Spawns of fishing_spot_burgh_de_rott: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:15,63 0:16,60 0:18,57 0:20,55 0:23,53 0:26,50 +6]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_burgh_de_rott inside this mapsquare (world x 3456-3519, z 3136-3199; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,63 (line 73) 16,60 (line 74) 18,57 (line 75) 20,55 (line 76) 23,53 (line 77) 26,50 (line 78) 28,49 (line 79) 30,48 (line 80) 33,48 (line 81) 34,47 (line 82) 36,45 (line 83) 38,42 (line 84)]"
+sources = ["void-npc-fishing-spot-burgh-de-rott"]
 status = "gap"
 see = "npcs/fishing_spot_burgh_de_rott"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

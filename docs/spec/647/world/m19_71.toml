@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:bgsound_trickling_water"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fire-giant-club-small"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-spikes"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-sword-small"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant2"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant3"
 kind = "void"
 ref = "data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml@e235f58"
 
@@ -44,56 +69,62 @@ impl = "content/647/maps/l19_71.jm2:1"
 [[facts]]
 id = "npc-fire-giant-club-small"
 section = "spawns"
-claim = "Spawns of fire_giant_club_small: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:23,23 0:30,32 0:39,33]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_club_small inside this mapsquare (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,23 (line 31) 30,32 (line 32) 39,33 (line 33)]"
+sources = ["void-npc-fire-giant-club-small"]
 status = "gap"
 see = "npcs/fire_giant_club_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-spikes"
 section = "spawns"
-claim = "Spawns of fire_giant_spikes: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:17,22 0:24,35 0:36,25 0:43,28]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_spikes inside this mapsquare (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,22 (line 27) 24,35 (line 28) 36,25 (line 29) 43,28 (line 30)]"
+sources = ["void-npc-fire-giant-spikes"]
 status = "gap"
 see = "npcs/fire_giant_spikes"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-sword-small"
 section = "spawns"
-claim = "Spawns of fire_giant_sword_small: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:21,29 0:31,27 0:31,39 0:45,33]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_sword_small inside this mapsquare (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,29 (line 34) 31,27 (line 35) 31,39 (line 36) 45,33 (line 37)]"
+sources = ["void-npc-fire-giant-sword-small"]
 status = "gap"
 see = "npcs/fire_giant_sword_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant"
 section = "spawns"
-claim = "Spawns of firegiant: 647 file 4. Tiles (level:x,z): 647 [0:17,22 0:24,35 0:36,25 0:43,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named firegiant; it has rows named fire_giant_spikes (not firegiant) at Void local x,z (level: prefix only where the Void row has a level field) [17,22 (line 27) 24,35 (line 28) 36,25 (line 29) 43,28 (line 30)]"
+sources = ["void-npc-firegiant"]
+status = "gap"
 see = "npcs/firegiant"
 impl = "content/647/maps/n19_71.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:17,22 0:24,35 0:36,25 0:43,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-firegiant2"
 section = "spawns"
-claim = "Spawns of firegiant2: 647 file 3. Tiles (level:x,z): 647 [0:23,23 0:30,32 0:39,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named firegiant2; it has rows named fire_giant_club_small (not firegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [23,23 (line 31) 30,32 (line 32) 39,33 (line 33)]"
+sources = ["void-npc-firegiant2"]
+status = "gap"
 see = "npcs/firegiant2"
 impl = "content/647/maps/n19_71.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:23,23 0:30,32 0:39,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-firegiant3"
 section = "spawns"
-claim = "Spawns of firegiant3: 647 file 4. Tiles (level:x,z): 647 [0:21,29 0:31,27 0:31,39 0:45,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4544-4607; Void rows outside these bounds belong to other squares) have no row named firegiant3; it has rows named fire_giant_sword_small (not firegiant3) at Void local x,z (level: prefix only where the Void row has a level field) [21,29 (line 34) 31,27 (line 35) 31,39 (line 36) 45,33 (line 37)]"
+sources = ["void-npc-firegiant3"]
+status = "gap"
 see = "npcs/firegiant3"
 impl = "content/647/maps/n19_71.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:21,29 0:31,27 0:31,39 0:45,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

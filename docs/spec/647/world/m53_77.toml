@@ -10,63 +10,94 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sakirth"
+kind = "void"
+ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sakirth-dragonkin-castle"
+kind = "void"
+ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sithaph"
+kind = "void"
+ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sithaph-dragonkin-castle"
+kind = "void"
+ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strisath"
+kind = "void"
+ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strisath-dragonkin-castle"
 kind = "void"
 ref = "data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "npc-sakirth"
 section = "spawns"
-claim = "Spawns of sakirth: 647 file 1. Tiles (level:x,z): 647 [0:33,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named sakirth; it has rows named sakirth_dragonkin_castle (not sakirth) at Void local x,z (level: prefix only where the Void row has a level field) [33,30 (line 4)]"
+sources = ["void-npc-sakirth"]
+status = "gap"
 see = "npcs/sakirth"
 impl = "content/647/maps/n53_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sakirth-dragonkin-castle"
 section = "spawns"
-claim = "Spawns of sakirth_dragonkin_castle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,30]"
-sources = ["void-npc"]
+claim = "Spawns of sakirth_dragonkin_castle inside this mapsquare (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,30 (line 4)]"
+sources = ["void-npc-sakirth-dragonkin-castle"]
 status = "gap"
 see = "npcs/sakirth_dragonkin_castle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sithaph"
 section = "spawns"
-claim = "Spawns of sithaph: 647 file 1. Tiles (level:x,z): 647 [0:31,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named sithaph; it has rows named sithaph_dragonkin_castle (not sithaph) at Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 2)]"
+sources = ["void-npc-sithaph"]
+status = "gap"
 see = "npcs/sithaph"
 impl = "content/647/maps/n53_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sithaph-dragonkin-castle"
 section = "spawns"
-claim = "Spawns of sithaph_dragonkin_castle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,33]"
-sources = ["void-npc"]
+claim = "Spawns of sithaph_dragonkin_castle inside this mapsquare (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 2)]"
+sources = ["void-npc-sithaph-dragonkin-castle"]
 status = "gap"
 see = "npcs/sithaph_dragonkin_castle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strisath"
 section = "spawns"
-claim = "Spawns of strisath: 647 file 1. Tiles (level:x,z): 647 [0:29,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named strisath; it has rows named strisath_dragonkin_castle (not strisath) at Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 3)]"
+sources = ["void-npc-strisath"]
+status = "gap"
 see = "npcs/strisath"
 impl = "content/647/maps/n53_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-strisath-dragonkin-castle"
 section = "spawns"
-claim = "Spawns of strisath_dragonkin_castle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,30]"
-sources = ["void-npc"]
+claim = "Spawns of strisath_dragonkin_castle inside this mapsquare (world x 3392-3455, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 3)]"
+sources = ["void-npc-strisath-dragonkin-castle"]
 status = "gap"
 see = "npcs/strisath_dragonkin_castle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

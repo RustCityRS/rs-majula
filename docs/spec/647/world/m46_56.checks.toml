@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-crate-wilderness"
+claim_hash = "65cdbd85af"
+result = "ok"
+detail = 'Void wilderness.npc-spawns.toml@e235f58 line 364: { id = "crate_wilderness", x = 2945, y = 3621, members = true }. Local x,z = 2945-2944=1, 3621-3584=37. Only crate_wilderness row in the file, so Void 1 is correct. Level prefix: row has no level field, so none. The square bounds 2944-3007 / 3584-3647 are the mapsquare definition, not in the Void source; the row falls inside them.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon"
+claim_hash = "20f9eb9a99"
+result = "ok"
+detail = 'Void wilderness.npc-spawns.toml@e235f58 line 367: { id = "green_dragon", x = 2982, y = 3618 }. Local x,z = 2982-2944=38, 3618-3584=34. Other green_dragon rows (lines 368-371: 3118,3820; 3338,3676; 3339,3694; 3346,3707) are outside the square, so Void 1 is correct. Bounds are the mapsquare definition, not in the Void source; the row falls inside them.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-3"
+claim_hash = "e93b5ef532"
+result = "ok"
+detail = 'Void wilderness.npc-spawns.toml@e235f58 line 279: { id = "green_dragon_3", x = 2973, y = 3620 }. Local x,z = 2973-2944=29, 3620-3584=36. Other green_dragon_3 rows (lines 280-282: 3092,3810; 3332,3693; 3339,3683) are outside the square, so Void 1 is correct. Bounds are the mapsquare definition, not in the Void source; the row falls inside them.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-4"
+claim_hash = "69eab9ed6e"
+result = "ok"
+detail = 'Void wilderness.npc-spawns.toml@e235f58 line 283: { id = "green_dragon_4", x = 2977, y = 3611 }. Local x,z = 2977-2944=33, 3611-3584=27. Other green_dragon_4 rows (lines 284-286: 3078,3810; 3331,3672; 3347,3694) are outside the square, so Void 1 is correct. Bounds are the mapsquare definition, not in the Void source; the row falls inside them.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-green-dragon4"
+claim_hash = "e6db2e17d9"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58: no row named green_dragon4 anywhere in the file (grep count 0). Rows named green_dragon_3 in this square: line 279 `{ id = \"green_dragon_3\", x = 2973, y = 3620 }`, which gives local 29,36 (2973-2944, 3620-3584), with no level field. Numbers checked: 2944, 3007, 3584, 3647 (square bounds for mapsquare 46,56, arithmetic only, not in the Void file), 29, 36, 279 all match. Note: the same square also has green_dragon_4 at line 283 (2977,3611 = local 33,27) and green_dragon at line 367 (2982,3618 = local 38,34), which the claim does not mention."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon5"
+claim_hash = "0bd7ef9136"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58: no row named green_dragon5 anywhere in the file (grep count 0). Rows named green_dragon_4 in this square: line 283 `{ id = \"green_dragon_4\", x = 2977, y = 3611 }`, which gives local 33,27 (2977-2944, 3611-3584), with no level field. Numbers checked: 2944, 3007, 3584, 3647 (square bounds for mapsquare 46,56, arithmetic only, not in the Void file), 33, 27, 283 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

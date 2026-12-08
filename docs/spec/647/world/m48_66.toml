@@ -40,18 +40,84 @@ kind = "cache"
 ref = "loc:crystal_inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-guard-stronghold-of-player-safety"
 kind = "void"
 ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 89-96 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-gublinch-jailmate-stronghold-of-player-safety"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinch-jailmate-stronghold-of-player-safety-2"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinch-jailmate-stronghold-of-player-safety-3"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinch-jailmate-stronghold-of-player-safety-4"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinch-jailmate-stronghold-of-player-safety-5"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinchette-jailmate-stronghold-of-player-safety"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gublinchette-jailmate-stronghold-of-player-safety-2"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-guardian"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-1-working-out"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-2-scared"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-3-clinking-cup"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-4-trying-to-break-bars"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-5-charging-at-bars"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-6-digging-with-a-spoon"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-prisoner-7-steve-mcqueen"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-doors"
@@ -91,151 +157,167 @@ impl = "content/647/maps/l48_66.jm2:1"
 [[facts]]
 id = "npc-guard-stronghold-of-player-safety"
 section = "spawns"
-claim = "Spawns of guard_stronghold_of_player_safety: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,22]"
-sources = ["void-npc"]
+claim = "Spawns of guard_stronghold_of_player_safety inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,22 (line 2)]"
+sources = ["void-npc-guard-stronghold-of-player-safety"]
 status = "gap"
 see = "npcs/guard_stronghold_of_player_safety"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinch-jailmate-stronghold-of-player-safety"
 section = "spawns"
-claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,6]"
-sources = ["void-npc"]
+claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,6 (line 3)]"
+sources = ["void-npc-gublinch-jailmate-stronghold-of-player-safety"]
 status = "gap"
 see = "npcs/gublinch_jailmate_stronghold_of_player_safety"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinch-jailmate-stronghold-of-player-safety-2"
 section = "spawns"
-claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,21]"
-sources = ["void-npc"]
+claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_2 inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,21 (line 6)]"
+sources = ["void-npc-gublinch-jailmate-stronghold-of-player-safety-2"]
 status = "gap"
 see = "npcs/gublinch_jailmate_stronghold_of_player_safety_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinch-jailmate-stronghold-of-player-safety-3"
 section = "spawns"
-claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,5]"
-sources = ["void-npc"]
+claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_3 inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,5 (line 7)]"
+sources = ["void-npc-gublinch-jailmate-stronghold-of-player-safety-3"]
 status = "gap"
 see = "npcs/gublinch_jailmate_stronghold_of_player_safety_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinch-jailmate-stronghold-of-player-safety-4"
 section = "spawns"
-claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,11]"
-sources = ["void-npc"]
+claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_4 inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,11 (line 8)]"
+sources = ["void-npc-gublinch-jailmate-stronghold-of-player-safety-4"]
 status = "gap"
 see = "npcs/gublinch_jailmate_stronghold_of_player_safety_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinch-jailmate-stronghold-of-player-safety-5"
 section = "spawns"
-claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,16]"
-sources = ["void-npc"]
+claim = "Spawns of gublinch_jailmate_stronghold_of_player_safety_5 inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,16 (line 9)]"
+sources = ["void-npc-gublinch-jailmate-stronghold-of-player-safety-5"]
 status = "gap"
 see = "npcs/gublinch_jailmate_stronghold_of_player_safety_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinchette-jailmate-stronghold-of-player-safety"
 section = "spawns"
-claim = "Spawns of gublinchette_jailmate_stronghold_of_player_safety: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,28]"
-sources = ["void-npc"]
+claim = "Spawns of gublinchette_jailmate_stronghold_of_player_safety inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,28 (line 4)]"
+sources = ["void-npc-gublinchette-jailmate-stronghold-of-player-safety"]
 status = "gap"
 see = "npcs/gublinchette_jailmate_stronghold_of_player_safety"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gublinchette-jailmate-stronghold-of-player-safety-2"
 section = "spawns"
-claim = "Spawns of gublinchette_jailmate_stronghold_of_player_safety_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,16]"
-sources = ["void-npc"]
+claim = "Spawns of gublinchette_jailmate_stronghold_of_player_safety_2 inside this mapsquare (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,16 (line 5)]"
+sources = ["void-npc-gublinchette-jailmate-stronghold-of-player-safety-2"]
 status = "gap"
 see = "npcs/gublinchette_jailmate_stronghold_of_player_safety_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sops-guardian"
 section = "spawns"
-claim = "Spawns of sops_guardian: 647 file 1. Tiles (level:x,z): 647 [0:11,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_guardian; it has rows named guard_stronghold_of_player_safety (not sops_guardian) at Void local x,z (level: prefix only where the Void row has a level field) [11,22 (line 2)]"
+sources = ["void-npc-sops-guardian"]
+status = "gap"
 see = "npcs/sops_guardian"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-1-working-out"
 section = "spawns"
-claim = "Spawns of sops_prisoner_1_working_out: 647 file 1. Tiles (level:x,z): 647 [0:13,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_1_working_out; it has rows named gublinch_jailmate_stronghold_of_player_safety (not sops_prisoner_1_working_out) at Void local x,z (level: prefix only where the Void row has a level field) [13,6 (line 3)]"
+sources = ["void-npc-sops-prisoner-1-working-out"]
+status = "gap"
 see = "npcs/sops_prisoner_1_working_out"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-2-scared"
 section = "spawns"
-claim = "Spawns of sops_prisoner_2_scared: 647 file 1. Tiles (level:x,z): 647 [0:9,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_2_scared; it has rows named gublinchette_jailmate_stronghold_of_player_safety (not sops_prisoner_2_scared) at Void local x,z (level: prefix only where the Void row has a level field) [9,28 (line 4)]"
+sources = ["void-npc-sops-prisoner-2-scared"]
+status = "gap"
 see = "npcs/sops_prisoner_2_scared"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-3-clinking-cup"
 section = "spawns"
-claim = "Spawns of sops_prisoner_3_clinking_cup: 647 file 1. Tiles (level:x,z): 647 [0:6,16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_3_clinking_cup; it has rows named gublinchette_jailmate_stronghold_of_player_safety_2 (not sops_prisoner_3_clinking_cup) at Void local x,z (level: prefix only where the Void row has a level field) [6,16 (line 5)]"
+sources = ["void-npc-sops-prisoner-3-clinking-cup"]
+status = "gap"
 see = "npcs/sops_prisoner_3_clinking_cup"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-4-trying-to-break-bars"
 section = "spawns"
-claim = "Spawns of sops_prisoner_4_trying_to_break_bars: 647 file 1. Tiles (level:x,z): 647 [0:7,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_4_trying_to_break_bars; it has rows named gublinch_jailmate_stronghold_of_player_safety_2 (not sops_prisoner_4_trying_to_break_bars) at Void local x,z (level: prefix only where the Void row has a level field) [7,21 (line 6)]"
+sources = ["void-npc-sops-prisoner-4-trying-to-break-bars"]
+status = "gap"
 see = "npcs/sops_prisoner_4_trying_to_break_bars"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-5-charging-at-bars"
 section = "spawns"
-claim = "Spawns of sops_prisoner_5_charging_at_bars: 647 file 1. Tiles (level:x,z): 647 [0:5,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_5_charging_at_bars; it has rows named gublinch_jailmate_stronghold_of_player_safety_3 (not sops_prisoner_5_charging_at_bars) at Void local x,z (level: prefix only where the Void row has a level field) [5,5 (line 7)]"
+sources = ["void-npc-sops-prisoner-5-charging-at-bars"]
+status = "gap"
 see = "npcs/sops_prisoner_5_charging_at_bars"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-6-digging-with-a-spoon"
 section = "spawns"
-claim = "Spawns of sops_prisoner_6_digging_with_a_spoon: 647 file 1. Tiles (level:x,z): 647 [0:13,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_6_digging_with_a_spoon; it has rows named gublinch_jailmate_stronghold_of_player_safety_4 (not sops_prisoner_6_digging_with_a_spoon) at Void local x,z (level: prefix only where the Void row has a level field) [13,11 (line 8)]"
+sources = ["void-npc-sops-prisoner-6-digging-with-a-spoon"]
+status = "gap"
 see = "npcs/sops_prisoner_6_digging_with_a_spoon"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-prisoner-7-steve-mcqueen"
 section = "spawns"
-claim = "Spawns of sops_prisoner_7_steve_mcqueen: 647 file 1. Tiles (level:x,z): 647 [0:13,16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_prisoner_7_steve_mcqueen; it has rows named gublinch_jailmate_stronghold_of_player_safety_5 (not sops_prisoner_7_steve_mcqueen) at Void local x,z (level: prefix only where the Void row has a level field) [13,16 (line 9)]"
+sources = ["void-npc-sops-prisoner-7-steve-mcqueen"]
+status = "gap"
 see = "npcs/sops_prisoner_7_steve_mcqueen"
 impl = "content/647/maps/n48_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

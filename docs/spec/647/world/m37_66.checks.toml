@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-zanik-zanik-cave"
+claim_hash = "27478f360b"
+result = "ok"
+detail = "Void zanik_cave.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable) line 2: { id = 'zanik_zanik_cave', x = 2426, y = 4257, members = true }. Numbers: count 1 = one row for zanik_zanik_cave in the file; local x 2426-2368 = 58 and local z 4257-4224 = 33, matching [58,33 (line 2)]; line 2 is correct; no level field so no level prefix, as claimed. Bounds 2368-2431 and 4224-4287 are not in the file; they are the mapsquare bounds (37*64=2368, +63=2431; 66*64=4224, +63=4287) and the row lies inside them. Void is code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chosen-invisible-zanik-npc"
+claim_hash = "0ac3c30f25"
+result = "ok"
+detail = "Void working tree, data/quest/members/chosen_commander/zanik_cave/zanik_cave.npc-spawns.toml line 2: { id = \"zanik_zanik_cave\", x = 2426, y = 4257, members = true }. Local coords: 2426-2368 = 58, 4257-4224 = 33, so [58,33] on line 2 matches; the row has no level field, so no level prefix is needed. A grep of the whole Void tree finds no row named chosen_invisible_zanik_npc (only zanik_zanik_cave in the spawn file, zanik_cave.npcs.toml and wander_ranges.tables.toml). Caveat: the cited commit e235f58 was not checked separately, since Bash is disabled in this session; the check ran against the current working-tree copy of the file. Void is code, so the source-late date rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

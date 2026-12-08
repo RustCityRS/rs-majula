@@ -65,7 +65,22 @@ kind = "cache"
 ref = "loc:aluft_gnome_crates"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-big-monolith-yewnocks-cave"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pog-golrie-crate-1x1"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pog-golrie-crate-2x2"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-monolith-yewnocks-cave"
 kind = "void"
 ref = "data/area/kandarin/tree_gnome_village/yewnocks_cave/yewnocks_cave.npc-spawns.toml@e235f58"
 
@@ -152,37 +167,41 @@ impl = "content/647/maps/l31_86.jm2:1"
 [[facts]]
 id = "npc-big-monolith-yewnocks-cave"
 section = "spawns"
-claim = "Spawns of big_monolith_yewnocks_cave: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:35,29 0:35,32 0:36,21 0:38,29]"
-sources = ["void-npc"]
+claim = "Spawns of big_monolith_yewnocks_cave inside this mapsquare (world x 1984-2047, z 5504-5567; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,29 (line 2) 35,32 (line 3) 36,21 (line 4) 38,29 (line 5)]"
+sources = ["void-npc-big-monolith-yewnocks-cave"]
 status = "gap"
 see = "npcs/big_monolith_yewnocks_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pog-golrie-crate-1x1"
 section = "spawns"
-claim = "Spawns of pog_golrie_crate_1x1: 647 file 1. Tiles (level:x,z): 647 [0:39,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named pog_golrie_crate_1x1; it has rows named small_monolith_yewnocks_cave (not pog_golrie_crate_1x1) at Void local x,z (level: prefix only where the Void row has a level field) [39,33 (line 6)]"
+sources = ["void-npc-pog-golrie-crate-1x1"]
+status = "gap"
 see = "npcs/pog_golrie_crate_1x1"
 impl = "content/647/maps/n31_86.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pog-golrie-crate-2x2"
 section = "spawns"
-claim = "Spawns of pog_golrie_crate_2x2: 647 file 4. Tiles (level:x,z): 647 [0:35,29 0:35,32 0:36,21 0:38,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named pog_golrie_crate_2x2; it has rows named big_monolith_yewnocks_cave (not pog_golrie_crate_2x2) at Void local x,z (level: prefix only where the Void row has a level field) [35,29 (line 2) 35,32 (line 3) 36,21 (line 4) 38,29 (line 5)]"
+sources = ["void-npc-pog-golrie-crate-2x2"]
+status = "gap"
 see = "npcs/pog_golrie_crate_2x2"
 impl = "content/647/maps/n31_86.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:35,29 0:35,32 0:36,21 0:38,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-small-monolith-yewnocks-cave"
 section = "spawns"
-claim = "Spawns of small_monolith_yewnocks_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,33]"
-sources = ["void-npc"]
+claim = "Spawns of small_monolith_yewnocks_cave inside this mapsquare (world x 1984-2047, z 5504-5567; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,33 (line 6)]"
+sources = ["void-npc-small-monolith-yewnocks-cave"]
 status = "gap"
 see = "npcs/small_monolith_yewnocks_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

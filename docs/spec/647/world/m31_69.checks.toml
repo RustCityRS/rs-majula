@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-cait-xmas-2005"
+claim_hash = "10b735c952"
+result = "ok"
+detail = "void-npc-cait-xmas-2005: data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml line 4 `{ id = \"cait_xmas_2005\", x = 2022, y = 4435, level = 1 }`. Local x = 2022-1984 = 38, local z = 4435-4416 = 19, level 1. Numbers checked: count 1, level 1, local 38,19, line 4. Working-tree copy; e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cormac-xmas-2005"
+claim_hash = "d51988a846"
+result = "ok"
+detail = "void-npc-cormac-xmas-2005: xmas_2005.npc-spawns.toml line 5 `{ id = \"cormac_xmas_2005\", x = 2011, y = 4443 }`. Local x = 2011-1984 = 27, local z = 4443-4416 = 27, no level field, so no level prefix. Numbers checked: count 1, local 27,27, line 5. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-donnacha-xmas-2005"
+claim_hash = "2f9da4a82e"
+result = "ok"
+detail = "void-npc-donnacha-xmas-2005: xmas_2005.npc-spawns.toml line 7 `{ id = \"donnacha_xmas_2005\", x = 1996, y = 4439, level = 1 }`. Local x = 1996-1984 = 12, local z = 4439-4416 = 23, level 1. Numbers checked: count 1, level 1, local 12,23, line 7. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fionn-xmas-2005"
+claim_hash = "2ef930f831"
+result = "ok"
+detail = "void-npc-fionn-xmas-2005: xmas_2005.npc-spawns.toml line 6 `{ id = \"fionn_xmas_2005\", x = 2005, y = 4435 }`. Local x = 2005-1984 = 21, local z = 4435-4416 = 19, no level field. Numbers checked: count 1, local 21,19, line 6. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ronan-xmas-2005"
+claim_hash = "97d3712b63"
+result = "ok"
+detail = "void-npc-ronan-xmas-2005: xmas_2005.npc-spawns.toml line 8 `{ id = \"ronan_xmas_2005\", x = 2003, y = 4445 }`. Local x = 2003-1984 = 19, local z = 4445-4416 = 29, no level field. Numbers checked: count 1, local 19,29, line 8. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rosie-xmas-2005"
+claim_hash = "27b3e71c05"
+result = "ok"
+detail = "void-npc-rosie-xmas-2005: xmas_2005.npc-spawns.toml line 2 `{ id = \"rosie_xmas_2005\", x = 2007, y = 4427, level = 1 }`. Local x = 2007-1984 = 23, local z = 4427-4416 = 11, level 1. Numbers checked: count 1, level 1, local 23,11, line 2. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sorcha-xmas-2005"
+claim_hash = "3a7a474c97"
+result = "ok"
+detail = "void-npc-sorcha-xmas-2005: xmas_2005.npc-spawns.toml line 3 `{ id = \"sorcha_xmas_2005\", x = 1993, y = 4442, level = 1 }`. Local x = 1993-1984 = 9, local z = 4442-4416 = 26, level 1. Numbers checked: count 1, level 1, local 9,26, line 3. Working-tree copy; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-win05-pixie-f-1"
+claim_hash = "af156e94cc"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 2: { id = \"rosie_xmas_2005\", x = 2007, y = 4427, level = 1 }. No win05_pixie row exists in ~/src/void (grep: no matches). Local coords: 2007-1984=23, 4427-4416=11, level 1 gives 1:23,11. The 1984-2047 / 4416-4479 bounds are not written in the Void file; they are the square origin (31x64, 69x64), so only the row facts are checked against source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-f-2"
+claim_hash = "790681856f"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 3: { id = \"sorcha_xmas_2005\", x = 1993, y = 4442, level = 1 }. No win05_pixie row exists in ~/src/void. Local coords: 1993-1984=9, 4442-4416=26, level 1 gives 1:9,26. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-f-3"
+claim_hash = "8bc39ae600"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 4: { id = \"cait_xmas_2005\", x = 2022, y = 4435, level = 1 }. No win05_pixie row exists in ~/src/void. Local coords: 2022-1984=38, 4435-4416=19, level 1 gives 1:38,19. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-m-1"
+claim_hash = "166950497a"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 5: { id = \"cormac_xmas_2005\", x = 2011, y = 4443 } with no level field. No win05_pixie row exists in ~/src/void. Local coords: 2011-1984=27, 4443-4416=27, no level prefix. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-m-2"
+claim_hash = "214b31d64f"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 6: { id = \"fionn_xmas_2005\", x = 2005, y = 4435 } with no level field. No win05_pixie row exists in ~/src/void. Local coords: 2005-1984=21, 4435-4416=19, no level prefix. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-m-3"
+claim_hash = "048ca1fb40"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 7: { id = \"donnacha_xmas_2005\", x = 1996, y = 4439, level = 1 }. No win05_pixie row exists in ~/src/void. Local coords: 1996-1984=12, 4439-4416=23, level 1 gives 1:12,23. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-win05-pixie-m-4"
+claim_hash = "6a57ba047a"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2005/xmas_2005.npc-spawns.toml@e235f58 line 8: { id = \"ronan_xmas_2005\", x = 2003, y = 4445 } with no level field. No win05_pixie row exists in ~/src/void. Local coords: 2003-1984=19, 4445-4416=29, no level prefix. Bounds are square origin arithmetic, not stated in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"

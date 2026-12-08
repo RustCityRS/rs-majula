@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "79e23b930b"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 35, 36, 37 are magic_construct_dungeoneering at x=379, y=4803, 4819, 4835. Local x = 379-320 = 59; local z = 4803-4800 = 3, 4819-4800 = 19, 4835-4800 = 35, giving [59,3] [59,19] [59,35]. Grep finds no other rows with x=379 in z 4800-4863 (line 34 is y=4787, outside). Count 3 matches. The rows have no level field, so no level prefix. Numbers checked: 3 (count), 59, 3, 59, 19, 59, 35 (local coords), 35, 36, 37 (line numbers), 320/4800 (square origin), 379 and 4803/4819/4835 (world coords). All match. Caveat: I read the working tree at ~/src/void, not commit e235f58 (no git access in this session); the file's contents may differ from that commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "6579e267db"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree at ~/src/void, not checked out at e235f58; Bash was unavailable so the commit could not be confirmed). Grep for 'golem' in the file: 0 matches, so no rand_bc_golem_active row exists. Rows inside x 320-383, z 4800-4863: lines 35, 36, 37 are { id = \"magic_construct_dungeoneering\", x = 379, y = 4803 / 4819 / 4835 }. Local coords: 379-320=59; 4803-4800=3, 4819-4800=19, 4835-4800=35, giving 59,3 (line 35), 59,19 (line 36), 59,35 (line 37). The file has no level field, so no level prefix. Numbers checked: 320, 383, 4800, 4863, 59, 3, 19, 35, 35 (line), 36 (line), 37 (line), 379 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

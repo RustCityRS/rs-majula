@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-ice-block-father"
+claim_hash = "ec0008cf05"
+result = "ok"
+detail = "void data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58 (main HEAD) line 2: { id = \"ice_block_father\", x = 2825, y = 3807, level = 2 }. Only one ice_block_father row, so Void 1. Local = world - (44*64=2816, 59*64=3776): x 2825-2816 = 9, z 3807-3776 = 31, level 2. Both tiles fall inside x 2816-2879, z 3776-3839. Numbers checked: 1, 2816, 2879, 3776, 3839, 2, 9, 31, line 2 all match the source. Bounds 2879/3839 are 2816+63 and 3776+63, which is the mapsquare span, not a value from the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-block-mother"
+claim_hash = "5988119642"
+result = "ok"
+detail = "void data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58 (main HEAD) line 3: { id = \"ice_block_mother\", x = 2825, y = 3811, level = 2 }. One row, so Void 1. Local: x 2825-2816 = 9, z 3811-3776 = 35, level 2. Inside x 2816-2879, z 3776-3839. Numbers checked: 1, 2816, 2879, 3776, 3839, 2, 9, 35, line 3 all match the source. Bounds 2879/3839 are the mapsquare span, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-troll-block-1"
+claim_hash = "5e31d24190"
+result = "ok"
+detail = "void data/area/troll_country/ice_path/ice_path.npc-spawns.toml (working tree; commit e235f58 not separately verified): line 2 is { id = \"ice_block_father\", x = 2825, y = 3807, level = 2 }. Local = (2825-2816, 3807-3776) = (9,31), level 2, line 2, matching the claim. No row named troll_block_1 anywhere in ~/src/void (Grep for troll_block: no files). Numbers: 2825, 3807, 2, 9, 31, line 2 all found in source; 2816/2879/3776/3839 are the square bounds from the spec, not Void data, and both rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-block-2"
+claim_hash = "611e198cdb"
+result = "ok"
+detail = "void data/area/troll_country/ice_path/ice_path.npc-spawns.toml (working tree; commit e235f58 not separately verified): line 3 is { id = \"ice_block_mother\", x = 2825, y = 3811, level = 2 }. Local = (2825-2816, 3811-3776) = (9,35), level 2, line 3, matching the claim. No row named troll_block_2 anywhere in ~/src/void (Grep for troll_block: no files). Numbers: 2825, 3811, 2, 9, 35, line 3 all found in source; 2816/2879/3776/3839 are the square bounds from the spec, not Void data, and both rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

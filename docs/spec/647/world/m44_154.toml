@@ -45,9 +45,79 @@ kind = "289"
 ref = "content/289/maps/n44_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-aluft-pilot-ninto"
 kind = "void"
-ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-ninto"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cart-conductor-dwarf-coloney"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-city-train-conductor6"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-hammer"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-mountain"
+kind = "void"
+ref = "data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarfrock-engineer2"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-holoy"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-spider"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-warrior"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icewarrior"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-khorvak-a-dwarven-engineer"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-3401"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rohak"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-xbows-sales-dwarf-white-wolf-mt"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/dwarf_coloney/mountain_dwarf_coloney.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -55,7 +125,7 @@ kind = "289"
 ref = "content/289/maps/o44_154.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-dwarven-stout"
 kind = "void"
 ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.item-spawns.toml@e235f58"
 
@@ -138,163 +208,170 @@ impl = "content/647/maps/l44_154.jm2:1"
 [[facts]]
 id = "npc-aluft-pilot-ninto"
 section = "spawns"
-claim = "Spawns of aluft_pilot_ninto: 647 file 1. Tiles (level:x,z): 647 [0:53,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named aluft_pilot_ninto. Void's spawn rows for this square have no row named aluft_pilot_ninto; it has rows named captain_ninto (not aluft_pilot_ninto) at Void local x,z (level: prefix only where the Void row has a level field) [53,21 (line 11)]"
+sources = ["s289-n", "void-npc-aluft-pilot-ninto"]
 status = "gap"
 see = "npcs/aluft_pilot_ninto"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-ninto"
 section = "spawns"
-claim = "Spawns of captain_ninto: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,21]"
-sources = ["void-npc"]
+claim = "Spawns of captain_ninto inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,21 (line 11)]. The 289 map file for this square has no spawn named captain_ninto"
+sources = ["s289-n", "void-npc-captain-ninto"]
 status = "gap"
 see = "npcs/captain_ninto"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cart-conductor-dwarf-coloney"
 section = "spawns"
-claim = "Spawns of cart_conductor_dwarf_coloney: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,16]"
-sources = ["void-npc"]
+claim = "Spawns of cart_conductor_dwarf_coloney inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,16 (line 8)]. The 289 map file for this square has no spawn named cart_conductor_dwarf_coloney"
+sources = ["s289-n", "void-npc-cart-conductor-dwarf-coloney"]
 status = "gap"
 see = "npcs/cart_conductor_dwarf_coloney"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-city-train-conductor6"
 section = "spawns"
-claim = "Spawns of dwarf_city_train_conductor6: 647 file 1. Tiles (level:x,z): 647 [0:58,16]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named dwarf_city_train_conductor6. Void's spawn rows for this square have no row named dwarf_city_train_conductor6; it has rows named cart_conductor_dwarf_coloney (not dwarf_city_train_conductor6) at Void local x,z (level: prefix only where the Void row has a level field) [58,16 (line 8)]"
+sources = ["s289-n", "void-npc-dwarf-city-train-conductor6"]
 status = "gap"
 see = "npcs/dwarf_city_train_conductor6"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-hammer"
 section = "spawns"
-claim = "Spawns of dwarf_hammer: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 +2]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf_hammer inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,18 (line 77) 44,21 (line 78) 46,18 (line 79) 46,21 (line 80) 51,23 (line 81) 52,18 (line 82) 53,23 (line 83) 54,18 (line 84)]. The 289 map file for this square has no spawn named dwarf_hammer; it has rows named dwarf_mountain (not dwarf_hammer) at level:x,z [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 0:53,23 0:54,18] (8 rows in the file)"
+sources = ["s289-n", "void-npc-dwarf-hammer"]
 status = "gap"
 see = "npcs/dwarf_hammer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-mountain"
 section = "spawns"
-claim = "Spawns of dwarf_mountain: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 +2]; 289 [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 +2]"
-sources = ["s289-n"]
+claim = "Spawns of dwarf_mountain inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 +2]"
+sources = ["s289-n", "void-npc-dwarf-mountain"]
 status = "gap"
 see = "npcs/dwarf_mountain"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarfrock-engineer2"
 section = "spawns"
-claim = "Spawns of dwarfrock_engineer2: 647 file 1. Tiles (level:x,z): 647 [0:48,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named dwarfrock_engineer2. Void's spawn rows for this square have no row named dwarfrock_engineer2; it has rows named khorvak_a_dwarven_engineer (not dwarfrock_engineer2) at Void local x,z (level: prefix only where the Void row has a level field) [48,20 (line 7)]"
+sources = ["s289-n", "void-npc-dwarfrock-engineer2"]
 status = "gap"
 see = "npcs/dwarfrock_engineer2"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-holoy"
 section = "spawns"
-claim = "Spawns of holoy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,15]"
-sources = ["void-npc"]
+claim = "Spawns of holoy inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,15 (line 10)]. The 289 map file for this square has no spawn named holoy"
+sources = ["s289-n", "void-npc-holoy"]
 status = "gap"
 see = "npcs/holoy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-spider"
 section = "spawns"
-claim = "Spawns of ice_spider: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:53,56]; 289 [0:53,56]; Void [0:53,56]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ice_spider inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:53,56]; Void local x,z (level: prefix only where the Void row has a level field) [53,56 (line 12)]"
+sources = ["s289-n", "void-npc-ice-spider"]
 status = "gap"
 see = "npcs/ice_spider"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-warrior"
 section = "spawns"
-claim = "Spawns of ice_warrior: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56]"
-sources = ["void-npc"]
+claim = "Spawns of ice_warrior inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,45 (line 2) 20,49 (line 3) 22,61 (line 4) 31,63 (line 5) 32,56 (line 6)]. The 289 map file for this square has no spawn named ice_warrior; it has rows named icewarrior (not ice_warrior) at level:x,z [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56] (5 rows in the file)"
+sources = ["s289-n", "void-npc-ice-warrior"]
 status = "gap"
 see = "npcs/ice_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icewarrior"
 section = "spawns"
-claim = "Spawns of icewarrior: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56]; 289 [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56]"
-sources = ["s289-n"]
+claim = "Spawns of icewarrior inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56]"
+sources = ["s289-n", "void-npc-icewarrior"]
 status = "gap"
 see = "npcs/icewarrior"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:6,45 0:20,49 0:22,61 0:31,63 0:32,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-khorvak-a-dwarven-engineer"
 section = "spawns"
-claim = "Spawns of khorvak_a_dwarven_engineer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,20]"
-sources = ["void-npc"]
+claim = "Spawns of khorvak_a_dwarven_engineer inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,20 (line 7)]. The 289 map file for this square has no spawn named khorvak_a_dwarven_engineer"
+sources = ["s289-n", "void-npc-khorvak-a-dwarven-engineer"]
 status = "gap"
 see = "npcs/khorvak_a_dwarven_engineer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-3401"
 section = "spawns"
-claim = "Spawns of npc_3401: 647 file 1. Tiles (level:x,z): 647 [0:49,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named npc_3401. Void's spawn rows for this square have no row named npc_3401; it has rows named rohak (not npc_3401) at Void local x,z (level: prefix only where the Void row has a level field) [49,20 (line 9)]"
+sources = ["s289-n", "void-npc-npc-3401"]
 status = "gap"
 see = "npcs/npc_3401"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rohak"
 section = "spawns"
-claim = "Spawns of rohak: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,20]"
-sources = ["void-npc"]
+claim = "Spawns of rohak inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,20 (line 9)]. The 289 map file for this square has no spawn named rohak"
+sources = ["s289-n", "void-npc-rohak"]
 status = "gap"
 see = "npcs/rohak"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-xbows-sales-dwarf-white-wolf-mt"
 section = "spawns"
-claim = "Spawns of xbows_sales_dwarf_white_wolf_mt: 647 file 1. Tiles (level:x,z): 647 [0:49,15]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named xbows_sales_dwarf_white_wolf_mt. Void's spawn rows for this square have no row named xbows_sales_dwarf_white_wolf_mt; it has rows named holoy (not xbows_sales_dwarf_white_wolf_mt) at Void local x,z (level: prefix only where the Void row has a level field) [49,15 (line 10)]"
+sources = ["s289-n", "void-npc-xbows-sales-dwarf-white-wolf-mt"]
 status = "gap"
 see = "npcs/xbows_sales_dwarf_white_wolf_mt"
 impl = "content/647/maps/n44_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,15]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (44,154), members, at 2011 (rev 647). The dwarves' tunnel under White Wolf Mountain: 3 dwarven stouts, 289's, on Void-634's tiles. No 2011 source names them."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o44_154.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-dwarven-stout"
 section = "spawns"
-claim = "Ground spawns of dwarven_stout: 647 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:45,22 0:47,19 0:54,22]; 289 [0:45,22 0:47,19 0:54,22]; Void [0:45,22 0:47,19 0:54,22] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of dwarven_stout inside this mapsquare (world x 2816-2879, z 9856-9919; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:45,22 0:47,19 0:54,22]; Void local x,z (level: prefix only where the Void row has a level field) [45,22 (line 3) 47,19 (line 4) 54,22 (line 5)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-dwarven-stout"]
 status = "gap"
 see = "items/dwarven_stout"
 impl = "content/647/maps/o44_154.jm2:1"
+note = "ours (647 o-file, impl): 3 at [0:45,22 0:47,19 0:54,22]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

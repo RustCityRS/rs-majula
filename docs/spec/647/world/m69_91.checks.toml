@@ -1,0 +1,31 @@
+[[checks]]
+fact = "npc-baba-yaga-silass-dream"
+claim_hash = "fcacd0a59c"
+result = "ok"
+detail = "void data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml line 2: { id = \"baba_yaga_silass_dream\", x = 4431, y = 5878, level = 1, members = true }. Numbers: 4416-4479 and 5824-5887 are the square bounds (69x64, 91x64), not file values; spawn x 4431 and y 5878 fall inside them. Local x = 4431-4416 = 15, local z = 5878-5824 = 54, matching 15,54. Level field present, so the 1: prefix applies. Line 2 matches. Count in bounds = 1 (only row with this id). Read from the working tree of ~/src/void; git was unavailable, so I could not confirm the tree matches e235f58. Void is later code: judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silas-silass-dream"
+claim_hash = "0f78c0c724"
+result = "ok"
+detail = "void data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml line 3: { id = \"silas_silass_dream\", x = 4432, y = 5873, level = 1 }. Local 16,49 with the 1: prefix. Count in bounds = 1 (only row with this id). Numbers checked: 1, 16, 49, line 3, level 1 match; bounds are the square definition. Read from the working tree of ~/src/void; could not confirm the tree matches e235f58 (git unavailable). Void is later code: judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-dream-fight-baba"
+claim_hash = "18e3a562f4"
+result = "ok"
+detail = "Read data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml (working tree; git is unavailable here, so e235f58 was not checked). No row named evq_dream_fight_baba exists. Line 2 is { id = \"baba_yaga_silass_dream\", x = 4431, y = 5878, level = 1, members = true }. Local coords: 4431-4416 = 15, 5878-5824 = 54, so [1:15,54] matches. Numbers checked: bounds 4416/4479/5824/5887, local 15/54, line 2, level 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-dream-fight-silas"
+claim_hash = "a044e4976f"
+result = "ok"
+detail = "Read data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml (working tree; git is unavailable here, so e235f58 was not checked). No row named evq_dream_fight_silas exists. Line 3 is { id = \"silas_silass_dream\", x = 4432, y = 5873, level = 1 }. Local coords: 4432-4416 = 16, 5873-5824 = 49, so [1:16,49] matches. Numbers checked: bounds 4416/4479/5824/5887, local 16/49, line 3, level 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

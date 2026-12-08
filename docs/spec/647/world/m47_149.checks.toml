@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "e75404d5fd"
+result = "ok"
+detail = "289 n47_149.jm2 line 14 '0 46 28: icegiant', line 18 '0 49 32: icegiant', line 21 '0 57 35: icegiant' (3 spawns, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "e67abec9bc"
+result = "ok"
+detail = "289 n47_149.jm2 icewarrior lines 8-13, 15-17, 19-20: 0:36,45 0:38,39 0:40,47 0:41,54 0:44,32 0:45,40 0:48,47 0:48,51 0:49,30 0:54,40 0:54,45 (11 spawns). Claim's first six tiles (lines 8, 9, 10, 11, 12, 13) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "d2c93e1fb1"
+result = "ok"
+detail = "289 n47_149.jm2 line 7: hobgoblin_armed at 0 11 55, the only such line. Void line 21: hobgoblin_armed at world 3019,9591 = local 11,55, the only such row. Counts 1 and 1; numbers 1, 0, 11, 55 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "3ada58123e"
+result = "ok"
+detail = "289 n47_149.jm2 lines 1-6: 6 hobgoblin_unarmed at the six tiles listed. Void lines 15-20: 6 hobgoblin_unarmed at the same local tiles. Counts 6 and 6 match. The note's claim that the npc name is absent from all.npc was not in the claim text and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-beard"
+claim_hash = "d0048c6403"
+result = "ok"
+detail = "Void asgarnian_ice_dungeon.npc-spawns.toml line 34: ice_giant_beard at world 3061,9573 = local 53,37, the only ice_giant_beard row (count 1). 289 n47_149.jm2 has no ice_giant_beard line. Numbers 1, 53, 37, 34 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior-2"
+claim_hash = "20ffb02324"
+result = "ok"
+detail = "Void lines 27 (world 3056,9572 = local 48,36) and 30 (world 3060,9572 = local 52,36): two ice_warrior_2 rows, count 2. 289 n47_149.jm2 has no ice_warrior_2 line. Numbers 2, 48, 36, 52 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern"
+claim_hash = "b0d11e8876"
+result = "ok"
+detail = "Void file asgarnian_ice_dungeon.npc-spawns.toml (working-tree copy; commit e235f58 not checked, no shell): skeletal_wyvern at x=3025,y=9543 (line 42) and x=3063,y=9554 (line 48). Minus the square origin 3008,9536 (claim bounds) gives local 17,7 and 55,18. Count 2. File has no level field. 289 content/289/maps/n47_149.jm2: grep for skeletal_wyvern finds no match, so no spawn of that name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern-double"
+claim_hash = "1fef93cef5"
+result = "ok"
+detail = "Void file (working-tree copy; e235f58 not checked): skeletal_wyvern_double at x=3033,y=9554 (line 44) and x=3045,y=9553 (line 46), local 25,18 and 37,17 after subtracting 3008,9536. Count 2. 289 n47_149.jm2: no match for skeletal_wyvern_double."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern-horns"
+claim_hash = "8108c521c0"
+result = "ok"
+detail = "Void file (working-tree copy; e235f58 not checked): skeletal_wyvern_horns at x=3025,y=9553 (line 43) and x=3057,y=9539 (line 47), local 17,17 and 49,3 after subtracting 3008,9536. Count 2. 289 n47_149.jm2: no match for skeletal_wyvern_horns."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern-single"
+claim_hash = "182a2f7ec2"
+result = "ok"
+detail = "Void file (working-tree copy; e235f58 not checked): skeletal_wyvern_single at x=3039,y=9541 (line 45) and x=3066,y=9545 (line 49), local 31,5 and 58,9 after subtracting 3008,9536. Count 2. 289 n47_149.jm2: no match for skeletal_wyvern_single."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "e0b7488cf1"
+result = "ok"
+detail = "289 n47_149.jm2 lines 1-6 are hobgoblin_unarmed at 0 2 42, 0 2 57, 0 2 59, 0 3 43, 0 8 42, 0 8 58, matching the claimed 6 rows; no 'hobgoblin' row exists. Void asgarnian_ice_dungeon.npc-spawns.toml lines 15-20 are hobgoblin_unarmed at world (3010,9595), (3010,9593), (3016,9594), (3010,9578), (3011,9579), (3016,9578), i.e. local 2,59 (line 15), 2,57 (16), 8,58 (17), 2,42 (18), 3,43 (19), 8,42 (20); no 'hobgoblin' row. Caveat: read the Void working-tree file, not pinned to commit e235f58 (git show was unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-hair"
+claim_hash = "c709e95d2f"
+result = "ok"
+detail = "Void file lines 33 and 35 are ice_giant_hair at world (3057,9573) and (3065,9571), i.e. local 49,37 and 57,35; count 2 in bounds, matching the claim. 289 n47_149.jm2 has no ice_giant_hair; it has icegiant at 0 46 28 (line 14), 0 49 32 (line 18), 0 57 35 (line 21), 3 rows, matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "d117bd8f3b"
+result = "ok"
+detail = "Void lines 22-32 excluding ice_warrior_2 give 9 ice_warrior rows in bounds at world (3044,9581) 36,45 (line 22); (3046,9575) 38,39 (23); (3048,9583) 40,47 (24); (3049,9590) 41,54 (25); (3053,9576) 45,40 (26); (3056,9583) 48,47 (28); (3056,9587) 48,51 (29); (3062,9576) 54,40 (31); (3062,9581) 54,45 (32), matching the claimed tiles and count 9. 289 n47_149.jm2 has no ice_warrior; it has 11 icewarrior rows (lines 8-13, 15-17, 19-20) at the listed local coordinates, matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant-low-wanderrange"
+claim_hash = "ceff82d6b3"
+result = "ok"
+detail = "289 n47_149.jm2 has no icegiant_low_wanderrange (only icegiant rows at lines 14, 18, 21). Void line 34 is ice_giant_beard at world (3061,9573), local 53,37, which is the only ice_giant_beard row and no icegiant_low_wanderrange row exists. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant-low-wanderrange2"
+claim_hash = "37904a5420"
+result = "ok"
+detail = "289 n47_149.jm2 has no icegiant_low_wanderrange2; it has 3 icegiant rows (lines 14, 18, 21) at 0 46 28, 0 49 32, 0 57 35. Void has no icegiant_low_wanderrange2; it has ice_giant_hair at line 33 (world 3057,9573 = 49,37) and line 35 (world 3065,9571 = 57,35). Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior-low-wanderrange"
+claim_hash = "12da5f9405"
+result = "ok"
+detail = "289 n47_149.jm2 has no icewarrior_low_wanderrange; it has 11 icewarrior rows. Void has no icewarrior_low_wanderrange; it has ice_warrior_2 at line 27 (world 3056,9572 = 48,36) and line 30 (world 3060,9572 = 52,36), matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern1"
+claim_hash = "c3a9c5d8b2"
+result = "ok"
+detail = "289 n47_149.jm2 has no skeletal_wyvern1 row (no skeletal entries in the file). Void has no skeletal_wyvern1; it has skeletal_wyvern at line 42 (world 3025,9543 = 17,7) and line 48 (world 3063,9554 = 55,18), matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern2"
+claim_hash = "9af4ce9d8a"
+result = "ok"
+detail = "289 n47_149.jm2 has no skeletal_wyvern2 row. Void has no skeletal_wyvern2; it has skeletal_wyvern_horns at line 43 (world 3025,9553 = 17,17) and line 47 (world 3057,9539 = 49,3), matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern3"
+claim_hash = "6a759c9e6a"
+result = "ok"
+detail = "289 n47_149.jm2 has no skeletal_wyvern3 row. Void has no skeletal_wyvern3; it has skeletal_wyvern_double at line 44 (world 3033,9554 = 25,18) and line 46 (world 3045,9553 = 37,17), matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-wyvern4"
+claim_hash = "60734e5d02"
+result = "ok"
+detail = "289 n47_149.jm2 has no skeletal_wyvern4 row. Void has no skeletal_wyvern4; it has skeletal_wyvern_single at line 45 (world 3039,9541 = 31,5) and line 49 (world 3066,9545 = 58,9), matching. Caveat: Void working-tree file, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

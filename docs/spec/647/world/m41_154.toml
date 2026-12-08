@@ -60,9 +60,94 @@ kind = "289"
 ref = "content/289/maps/n41_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-giantskeleton"
 kind = "void"
-ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantskeleton2"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guardian-of-armadyl-temple-of-ikov"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guardian-of-armadyl-temple-of-ikov-2"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ikov-guardianfemale"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ikov-guardianmale"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ikov-winelda"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-3"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4695"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4696"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4697"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-5"
+kind = "void"
+ref = "data/quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-armed"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-mace-shield"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-sword-shield-45"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-temple-of-ikov"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-winelda-temple-of-ikov"
+kind = "void"
+ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -142,213 +227,228 @@ impl = "content/647/maps/l41_154.jm2:1"
 [[facts]]
 id = "npc-giantskeleton"
 section = "spawns"
-claim = "Spawns of giantskeleton: 647 file 5, 289 9. Tiles (level:x,z): 647 [0:13,35 0:21,35 0:29,36 0:36,29 0:36,34]; 289 [0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 +3]"
-sources = ["s289-n"]
+claim = "Spawns of giantskeleton inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 +3]"
+sources = ["s289-n", "void-npc-giantskeleton"]
 status = "gap"
 see = "npcs/giantskeleton"
 impl = "content/647/maps/n41_154.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,33 0:24,34 0:33,38 0:34,32"
+note = "ours (647 spawn file, impl): 5 at [0:13,35 0:21,35 0:29,36 0:36,29 0:36,34]; IMPL GAP: 289 spawns not in 647: 0:17,33 0:24,34 0:33,38 0:34,32"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantskeleton2"
 section = "spawns"
-claim = "Spawns of giantskeleton2: 647 file 4. Tiles (level:x,z): 647 [0:17,33 0:24,34 0:33,38 0:34,32]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giantskeleton2; it has rows named giantskeleton (not giantskeleton2) at level:x,z [0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 0:34,32 0:36,29 0:36,34] (9 rows in the file). Void's spawn rows for this square have no row named giantskeleton2; it has rows named skeleton_temple_of_ikov (not giantskeleton2) at Void local x,z (level: prefix only where the Void row has a level field) [17,33 (line 13) 24,34 (line 14) 33,38 (line 15) 34,32 (line 16)]"
+sources = ["s289-n", "void-npc-giantskeleton2"]
 status = "gap"
 see = "npcs/giantskeleton2"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:17,33 0:24,34 0:33,38 0:34,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guardian-of-armadyl-temple-of-ikov"
 section = "spawns"
-claim = "Spawns of guardian_of_armadyl_temple_of_ikov: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:14,43 0:15,55 0:24,45 0:25,49 0:25,56 0:26,41]"
-sources = ["void-npc"]
+claim = "Spawns of guardian_of_armadyl_temple_of_ikov inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,43 (line 2) 15,55 (line 3) 24,45 (line 4) 25,49 (line 5) 25,56 (line 6) 26,41 (line 7)]. The 289 map file for this square has no spawn named guardian_of_armadyl_temple_of_ikov; it has rows named ikov_guardianmale (not guardian_of_armadyl_temple_of_ikov) at level:x,z [0:14,43 0:24,45 0:25,56] (3 rows in the file)"
+sources = ["s289-n", "void-npc-guardian-of-armadyl-temple-of-ikov"]
 status = "gap"
 see = "npcs/guardian_of_armadyl_temple_of_ikov"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guardian-of-armadyl-temple-of-ikov-2"
 section = "spawns"
-claim = "Spawns of guardian_of_armadyl_temple_of_ikov_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:12,54 0:13,41 0:19,57 0:22,50]"
-sources = ["void-npc"]
+claim = "Spawns of guardian_of_armadyl_temple_of_ikov_2 inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,54 (line 8) 13,41 (line 9) 19,57 (line 10) 22,50 (line 11)]. The 289 map file for this square has no spawn named guardian_of_armadyl_temple_of_ikov_2; it has rows named ikov_guardianfemale (not guardian_of_armadyl_temple_of_ikov_2) at level:x,z [0:12,54 0:22,50] (2 rows in the file)"
+sources = ["s289-n", "void-npc-guardian-of-armadyl-temple-of-ikov-2"]
 status = "gap"
 see = "npcs/guardian_of_armadyl_temple_of_ikov_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ikov-guardianfemale"
 section = "spawns"
-claim = "Spawns of ikov_guardianfemale: 647 file 4, 289 2. Tiles (level:x,z): 647 [0:12,54 0:13,41 0:19,57 0:22,50]; 289 [0:12,54 0:22,50]"
-sources = ["s289-n"]
+claim = "Spawns of ikov_guardianfemale inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:12,54 0:22,50]"
+sources = ["s289-n", "void-npc-ikov-guardianfemale"]
 status = "gap"
 see = "npcs/ikov_guardianfemale"
 impl = "content/647/maps/n41_154.jm2:1"
-note = "647 spawns not in 289: 0:13,41 0:19,57"
+note = "ours (647 spawn file, impl): 4 at [0:12,54 0:13,41 0:19,57 0:22,50]; 647 spawns not in 289: 0:13,41 0:19,57"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ikov-guardianmale"
 section = "spawns"
-claim = "Spawns of ikov_guardianmale: 647 file 6, 289 3. Tiles (level:x,z): 647 [0:14,43 0:15,55 0:24,45 0:25,49 0:25,56 0:26,41]; 289 [0:14,43 0:24,45 0:25,56]"
-sources = ["s289-n"]
+claim = "Spawns of ikov_guardianmale inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:14,43 0:24,45 0:25,56]"
+sources = ["s289-n", "void-npc-ikov-guardianmale"]
 status = "gap"
 see = "npcs/ikov_guardianmale"
 impl = "content/647/maps/n41_154.jm2:1"
-note = "647 spawns not in 289: 0:15,55 0:25,49 0:26,41"
+note = "ours (647 spawn file, impl): 6 at [0:14,43 0:15,55 0:24,45 0:25,49 0:25,56 0:26,41]; 647 spawns not in 289: 0:15,55 0:25,49 0:26,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ikov-winelda"
 section = "spawns"
-claim = "Spawns of ikov_winelda: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:32,19]; 289 [0:32,19]"
-sources = ["s289-n"]
+claim = "Spawns of ikov_winelda inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:32,19]"
+sources = ["s289-n", "void-npc-ikov-winelda"]
 status = "gap"
 see = "npcs/ikov_winelda"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon"
 section = "spawns"
-claim = "Spawns of lesser_demon: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:6,11 0:7,24 0:8,18]"
+claim = "Spawns of lesser_demon inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:6,11 0:7,24 0:8,18]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/lesser_demon"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,11 0:7,24 0:8,18"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:6,11 0:7,24 0:8,18"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-3"
 section = "spawns"
-claim = "Spawns of lesser_demon_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,24]"
-sources = ["void-npc"]
+claim = "Spawns of lesser_demon_3 inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,24 (line 3)]. The 289 map file for this square has no spawn named lesser_demon_3; it has rows named lesser_demon (not lesser_demon_3) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file)"
+sources = ["s289-n", "void-npc-lesser-demon-3"]
 status = "gap"
 see = "npcs/lesser_demon_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4"
 section = "spawns"
-claim = "Spawns of lesser_demon_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,18]"
-sources = ["void-npc"]
+claim = "Spawns of lesser_demon_4 inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,18 (line 4)]. The 289 map file for this square has no spawn named lesser_demon_4; it has rows named lesser_demon (not lesser_demon_4) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file)"
+sources = ["s289-n", "void-npc-lesser-demon-4"]
 status = "gap"
 see = "npcs/lesser_demon_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4695"
 section = "spawns"
-claim = "Spawns of lesser_demon_4695: 647 file 1. Tiles (level:x,z): 647 [0:7,24]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lesser_demon_4695; it has rows named lesser_demon (not lesser_demon_4695) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file). Void's spawn rows for this square have no row named lesser_demon_4695; it has rows named lesser_demon_3 (not lesser_demon_4695) at Void local x,z (level: prefix only where the Void row has a level field) [7,24 (line 3)]"
+sources = ["s289-n", "void-npc-lesser-demon-4695"]
 status = "gap"
 see = "npcs/lesser_demon_4695"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4696"
 section = "spawns"
-claim = "Spawns of lesser_demon_4696: 647 file 1. Tiles (level:x,z): 647 [0:8,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lesser_demon_4696; it has rows named lesser_demon (not lesser_demon_4696) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file). Void's spawn rows for this square have no row named lesser_demon_4696; it has rows named lesser_demon_4 (not lesser_demon_4696) at Void local x,z (level: prefix only where the Void row has a level field) [8,18 (line 4)]"
+sources = ["s289-n", "void-npc-lesser-demon-4696"]
 status = "gap"
 see = "npcs/lesser_demon_4696"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4697"
 section = "spawns"
-claim = "Spawns of lesser_demon_4697: 647 file 1. Tiles (level:x,z): 647 [0:6,11]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lesser_demon_4697; it has rows named lesser_demon (not lesser_demon_4697) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file). Void's spawn rows for this square have no row named lesser_demon_4697; it has rows named lesser_demon_5 (not lesser_demon_4697) at Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 5)]"
+sources = ["s289-n", "void-npc-lesser-demon-4697"]
 status = "gap"
 see = "npcs/lesser_demon_4697"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,11]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-5"
 section = "spawns"
-claim = "Spawns of lesser_demon_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,11]"
-sources = ["void-npc"]
+claim = "Spawns of lesser_demon_5 inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 5)]. The 289 map file for this square has no spawn named lesser_demon_5; it has rows named lesser_demon (not lesser_demon_5) at level:x,z [0:6,11 0:7,24 0:8,18] (3 rows in the file)"
+sources = ["s289-n", "void-npc-lesser-demon-5"]
 status = "gap"
 see = "npcs/lesser_demon_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-armed"
 section = "spawns"
-claim = "Spawns of skeleton_armed: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:40,21]; 289 [0:40,21]"
-sources = ["s289-n"]
+claim = "Spawns of skeleton_armed inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,21]"
+sources = ["s289-n", "void-npc-skeleton-armed"]
 status = "gap"
 see = "npcs/skeleton_armed"
 impl = "content/647/maps/n41_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-mace-shield"
 section = "spawns"
-claim = "Spawns of skeleton_mace_shield: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,21]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_mace_shield inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,21 (line 26)]. The 289 map file for this square has no spawn named skeleton_mace_shield; it has rows named skeleton_armed (not skeleton_mace_shield) at level:x,z [0:40,21] (1 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-mace-shield"]
 status = "gap"
 see = "npcs/skeleton_mace_shield"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-sword-shield-45"
 section = "spawns"
-claim = "Spawns of skeleton_sword_shield_45: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:13,35 0:21,35 0:29,36 0:36,29 0:36,34]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_sword_shield_45 inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,35 (line 32) 21,35 (line 33) 29,36 (line 34) 36,29 (line 35) 36,34 (line 36)]. The 289 map file for this square has no spawn named skeleton_sword_shield_45; it has rows named giantskeleton (not skeleton_sword_shield_45) at level:x,z [0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 0:34,32 0:36,29 0:36,34] (9 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-sword-shield-45"]
 status = "gap"
 see = "npcs/skeleton_sword_shield_45"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-temple-of-ikov"
 section = "spawns"
-claim = "Spawns of skeleton_temple_of_ikov: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:17,33 0:24,34 0:33,38 0:34,32]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_temple_of_ikov inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,33 (line 13) 24,34 (line 14) 33,38 (line 15) 34,32 (line 16)]. The 289 map file for this square has no spawn named skeleton_temple_of_ikov; it has rows named giantskeleton (not skeleton_temple_of_ikov) at level:x,z [0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 0:34,32 0:36,29 0:36,34] (9 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-temple-of-ikov"]
 status = "gap"
 see = "npcs/skeleton_temple_of_ikov"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-winelda-temple-of-ikov"
 section = "spawns"
-claim = "Spawns of winelda_temple_of_ikov: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,19]"
-sources = ["void-npc"]
+claim = "Spawns of winelda_temple_of_ikov inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,19 (line 12)]. The 289 map file for this square has no spawn named winelda_temple_of_ikov; it has rows named ikov_winelda (not winelda_temple_of_ikov) at level:x,z [0:32,19] (1 rows in the file)"
+sources = ["s289-n", "void-npc-winelda-temple-of-ikov"]
 status = "gap"
 see = "npcs/winelda_temple_of_ikov"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bucket-empty"
 section = "spawns"
-claim = "Ground spawns of bucket_empty: 647 0, 289 1. 647 has none; 289 [0:9,52]"
+claim = "Ground spawns of bucket_empty inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,52]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bucket_empty"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,52"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,52"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-ikov-shinykey"
 section = "spawns"
-claim = "Ground spawns of ikov_shinykey: 647 0, 289 1. 647 has none; 289 [0:4,3]"
+claim = "Ground spawns of ikov_shinykey inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:4,3]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/ikov_shinykey"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,3"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,3"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-ikov-staffofarmardyl"
 section = "spawns"
-claim = "Ground spawns of ikov_staffofarmardyl: 647 0, 289 1. 647 has none; 289 [0:14,50]"
+claim = "Ground spawns of ikov_staffofarmardyl inside this mapsquare (world x 2624-2687, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:14,50]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/ikov_staffofarmardyl"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:14,50"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:14,50"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

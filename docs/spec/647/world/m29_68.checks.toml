@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90"
+claim_hash = "2bb105cf15"
+result = "ok"
+detail = "Void data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml line 153: dagannoth_waterbirth_melee_90 at world 1864,4378 level 2 = local 2:8,26 (square 1856-1919 x, 4352-4415 z). Count 1 matches 'Void 1'. No other melee_90 row (no _1) falls in the square; the other melee_90 rows are at x<=1849 or x>=2443. Void@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90-1"
+claim_hash = "512097d709"
+result = "ok"
+detail = "Count 21 matches 'Void 21'. dagannoth.npc-spawns.toml melee_90_1 rows in square: lines 160 (1:1,8), 161 (1:9,16), 163 (1:8,40), 164 (1:9,51), 165 (1:16,58), 166 (1:32,58, the '+1 more'), 171 (33,41), 172 (29,25), 173 (31,11), 174 (41,16). waterbirth_island.npc-spawns.toml lines 115-125: 28,12 / 28,25 / 35,8 / 39,16 / 45,19 / 48,14 / 1:8,43 / 1:8,56 / 1:10,49 / 1:21,58 / 1:32,57. Every listed tile matches its cited line. Square bounds 1856-1919 and 4352-4415 match the header. Void@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88"
+claim_hash = "0d00e09df8"
+result = "ok"
+detail = "Count 7 matches 'Void 7'. dagannoth.npc-spawns.toml dagannoth_waterbirth_range_88 rows in square: lines 175 (26,30), 176 (34,16), 177 (48,12), 162 (1:6,10), 167 (1:8,46), 168 (1:11,57), 169 (1:24,59). All tiles and line numbers match. Bounds 1856-1919 / 4352-4415 match the header. Void@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88-2"
+claim_hash = "cc5708ac4a"
+result = "ok"
+detail = "Count 8 matches 'Void 8'. waterbirth_island.npc-spawns.toml lines 94-100: 30,18 / 31,20 / 39,10 / 43,12 / 1:3,8 / 1:8,13 / 2:7,28. dagannoth.npc-spawns.toml line 154: 2:8,31 (world 1864,4383 level 2). All tiles and line numbers match. Bounds match the header. Void@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rock-crab-light"
+claim_hash = "5c13224c4e"
+result = "ok"
+detail = "Count 3 matches 'Void 3'. waterbirth_island.npc-spawns.toml lines 80-82 giant_rock_crab_light at world 1879,4375 / 1889,4366 / 1905,4361 = local 23,23 / 33,14 / 49,9. All tiles and line numbers match. Bounds match the header. Void@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-hidden-lobster"
+claim_hash = "8ec220e81d"
+result = "ok"
+detail = "void data/entity/npc/monster/rock/rock_lobster/rock_lobster.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable). Rows with id rock_hidden_lobster at lines 3-12 fall in x 1856-1919, z 4352-4415; lines 13-26 are outside (x 1929-1972). Local coords (x-1856, y-4352): line 3 (1887,4409)->31,57; line 4 (1895,4409)->39,57; line 5 (1900,4410)->44,58; line 6 (1907,4407)->51,55; line 7 (1904,4401)->48,49; line 8 (1898,4400)->42,48; line 9 (1889,4394)->33,42; line 10 (1884,4389)->28,37; line 11 (1887,4386)->31,34; line 12 (1882,4382)->26,30. Count 10 matches. No level field on these rows, matching the claim. Numbers checked: Void 10, lines 12/10/11/3/9/4/8/5/7/6, all tile coords. Mapsquare bounds 1856-1919 and 4352-4415 are not in the Void file; they are the frame (29*64, 68*64, +63), not a source statement. Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wallasalki"
+claim_hash = "529d76a1c2"
+result = "ok"
+detail = "void data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml (working tree; commit e235f58 not checked). id wallasalki rows inside bounds: line 49 (x 1892, y 4373)->local 36,21; line 50 (x 1891, y 4361)->local 35,9. All other wallasalki rows are at x 1797-1810 or x 2496+, outside. Count 2 matches. Numbers checked: Void 2, lines 50 and 49, tiles 35,9 and 36,21. No level field, matching. Bounds are the frame (not in the file). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wallasalki-1"
+claim_hash = "c5867abe10"
+result = "ok"
+detail = "void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml (working tree; commit e235f58 not checked). id wallasalki_1 rows inside bounds: line 75 (1882,4370)->26,18; line 76 (1884,4386)->28,34; line 77 (1891,4369)->35,17; line 78 (1904,4374)->48,22; line 79 (1908,4365)->52,13. Other wallasalki_1 rows (lines 64-74) are at x 1797-1808, outside. Count 5 matches. Numbers checked: Void 5, lines 75/76/77/78/79, all tile coords. No level field, matching. Bounds are the frame (not in the file). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dagannoth-rock-lobster-2x2-loc"
+claim_hash = "4febfab029"
+result = "ok"
+detail = "Void @e235f58. No row named dagannoth_rock_lobster_2x2_loc anywhere in ~/src/void (grep, no matches). dagannoth.npc-spawns.toml has dagannoth_waterbirth_range_88 at lines 175 (1882,4382 -> 26,30), 176 (1890,4368 -> 34,16), 177 (1904,4364 -> 48,12), 162 (1862,4362 L1 -> 6,10), 167 (1864,4398 L1 -> 8,46), 168 (1867,4409 L1 -> 11,57), 169 (1880,4411 L1 -> 24,59). rock_lobster.npc-spawns.toml has rock_hidden_lobster at lines 12 (26,30), 10 (28,37), 11 (31,34), 3 (31,57), 9 (33,42), 4 (39,57), 8 (42,48), 5 (44,58), 7 (48,49), 6 (51,55); no level fields. Local = world minus (1856,4352). Numbers checked: 1856, 1919, 4352, 4415 (bounds, match header), lines 175/176/177/162/167/168/169/12/10/11/3/9/4/8/5/7/6, all coordinates, 1:/level prefixes, 7 and 10 row counts (verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter"
+claim_hash = "6c65ee3d5d"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_lighter in ~/src/void (grep, no matches). dagannoth_waterbirth_range_88 rows at dagannoth.npc-spawns.toml lines 175 (26,30), 176 (34,16), 177 (48,12), 162 (1:6,10), 167 (1:8,46), 168 (1:11,57), 169 (1:24,59) as claimed. rock_hidden_lobster rows at rock_lobster.npc-spawns.toml lines 12 (26,30), 10 (28,37), 11 (31,34), 3 (31,57), 9 (33,42), 4 (39,57), 8 (42,48), 5 (44,58), 7 (48,49), 6 (51,55) as claimed. Numbers checked: 1856, 1919, 4352, 4415, all line numbers, coordinates and level prefixes."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter-deeper"
+claim_hash = "05bbc708fa"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_lighter_deeper in ~/src/void (grep, no matches). waterbirth_island.npc-spawns.toml lines 94 (1886,4370 -> 30,18), 95 (1887,4372 -> 31,20), 96 (1895,4362 -> 39,10), 97 (1899,4364 -> 43,12), 98 (1859,4360 L1 -> 3,8), 99 (1864,4365 L1 -> 8,13), 100 (1863,4380 L2 -> 7,28) are dagannoth_waterbirth_range_88_2; dagannoth.npc-spawns.toml line 154 (1864,4383 L2 -> 8,31) is the same id. No other in-bounds range_88_2 rows. Numbers checked: 1856, 1919, 4352, 4415, lines 94-100 and 154, all coordinates, level prefixes 1 and 2, count 8."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-magic-monster"
+claim_hash = "2690a2e640"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_magic_monster in ~/src/void (grep, no matches). wallasalki.npc-spawns.toml line 50 (1891,4361 -> 35,9) and line 49 (1892,4373 -> 36,21) are id wallasalki. No other in-bounds wallasalki rows. Numbers checked: 1856, 1919, 4352, 4415, lines 49 and 50, coordinates 35,9 and 36,21, count 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-magic-monster-deeper"
+claim_hash = "b06da01cde"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_magic_monster_deeper in ~/src/void (grep, no matches). waterbirth_island.npc-spawns.toml lines 75 (1882,4370 -> 26,18), 76 (1884,4386 -> 28,34), 77 (1891,4369 -> 35,17), 78 (1904,4374 -> 48,22), 79 (1908,4365 -> 52,13) are id wallasalki_1. Other wallasalki_1 rows lie at x<1856 (out of bounds). Numbers checked: 1856, 1919, 4352, 4415, lines 75-79, all coordinates, count 5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-mainroom"
+claim_hash = "625360258f"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_mainroom in ~/src/void (grep, no matches). dagannoth.npc-spawns.toml line 153 (1864,4378 L2 -> 8,26) is dagannoth_waterbirth_melee_90. Other in-bounds melee_90 rows: none (lines 43-96 have x>=2443; lines 138-149 have x<1856). Numbers checked: 1856, 1919, 4352, 4415, line 153, coordinates 8,26, level 2, count 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-mainroom-deeper"
+claim_hash = "5b98b09779"
+result = "ok"
+detail = "Void @e235f58. No row named dungeon_dagganoth_mainroom_deeper in ~/src/void (grep, no matches). dagannoth_waterbirth_melee_90_1 rows in bounds: waterbirth_island.npc-spawns.toml lines 115-125 (28,12; 28,25; 35,8; 39,16; 45,19; 48,14; 1:8,43; 1:8,56; 1:10,49; 1:21,58; 1:32,57) and dagannoth.npc-spawns.toml lines 160 (1:1,8), 161 (1:9,16), 163 (1:8,40), 164 (1:9,51), 165 (1:16,58), 166 (1:32,58, the claim's +1 more), 171 (33,41), 172 (29,25), 173 (31,11), 174 (41,16). Total 21, matching the claim. Numbers checked: 1856, 1919, 4352, 4415, all listed lines, all coordinates, level prefixes, count 21."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rockcrab-deeper"
+claim_hash = "847e9e052a"
+result = "ok"
+detail = "Void @e235f58. No row named giant_rockcrab_deeper in ~/src/void (grep, no matches). waterbirth_island.npc-spawns.toml lines 80 (1879,4375 -> 23,23), 81 (1889,4366 -> 33,14), 82 (1905,4361 -> 49,9) are giant_rock_crab_light. No other in-bounds rows. Numbers checked: 1856, 1919, 4352, 4415, lines 80-82, coordinates 23,23 / 33,14 / 49,9, count 3."
+checked = "2026-12-08"
+by = "haiku-5.5"

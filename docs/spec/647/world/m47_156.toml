@@ -45,7 +45,52 @@ kind = "cache"
 ref = "loc:luc2_dwt_steps_01"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-elite-black-knight-luciens-camp"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elite-dark-mage-black-knights-catacombs"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elite-dark-ranger-black-knights-catacombs"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elite-dark-warrior-black-knights-catacombs"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-elite-black-knight-pray-none"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-elite-dark-mage-pray-none"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-elite-dark-ranger-pray-none"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-elite-dark-warrior-pray-none"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-silif-darksquall-cell-multi"
+kind = "void"
+ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-silif-black-knights-catacombs"
 kind = "void"
 ref = "data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml@e235f58"
 
@@ -105,94 +150,104 @@ impl = "content/647/maps/l47_156.jm2:1"
 [[facts]]
 id = "npc-elite-black-knight-luciens-camp"
 section = "spawns"
-claim = "Spawns of elite_black_knight_luciens_camp: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [2:8,38 2:9,55 2:19,44 2:21,29 2:28,54 2:29,22 +5]"
-sources = ["void-npc"]
+claim = "Spawns of elite_black_knight_luciens_camp inside this mapsquare (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:8,38 (line 78) 2:9,55 (line 79) 2:19,44 (line 80) 2:21,29 (line 81) 2:28,54 (line 82) 2:29,22 (line 83) 2:33,40 (line 84) 2:35,48 (line 85) 2:49,18 (line 86) 2:50,37 (line 87) 2:57,22 (line 88)]"
+sources = ["void-npc-elite-black-knight-luciens-camp"]
 status = "gap"
 see = "npcs/elite_black_knight_luciens_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elite-dark-mage-black-knights-catacombs"
 section = "spawns"
-claim = "Spawns of elite_dark_mage_black_knights_catacombs: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [1:22,11 2:8,39 2:21,30 2:21,46 2:28,21 2:34,10 +3]"
-sources = ["void-npc"]
+claim = "Spawns of elite_dark_mage_black_knights_catacombs inside this mapsquare (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:22,11 (line 51) 2:8,39 (line 52) 2:21,30 (line 53) 2:21,46 (line 54) 2:28,21 (line 55) 2:34,10 (line 56) 2:39,21 (line 57) 2:41,18 (line 58) 2:45,14 (line 59)]"
+sources = ["void-npc-elite-dark-mage-black-knights-catacombs"]
 status = "gap"
 see = "npcs/elite_dark_mage_black_knights_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elite-dark-ranger-black-knights-catacombs"
 section = "spawns"
-claim = "Spawns of elite_dark_ranger_black_knights_catacombs: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:17,11 2:19,45 2:43,22 2:44,18 2:46,21]"
-sources = ["void-npc"]
+claim = "Spawns of elite_dark_ranger_black_knights_catacombs inside this mapsquare (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:17,11 (line 34) 2:19,45 (line 35) 2:43,22 (line 36) 2:44,18 (line 37) 2:46,21 (line 38)]"
+sources = ["void-npc-elite-dark-ranger-black-knights-catacombs"]
 status = "gap"
 see = "npcs/elite_dark_ranger_black_knights_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elite-dark-warrior-black-knights-catacombs"
 section = "spawns"
-claim = "Spawns of elite_dark_warrior_black_knights_catacombs: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [1:15,8 2:8,37 2:20,29 2:21,44 2:30,21 2:36,17 +6]"
-sources = ["void-npc"]
+claim = "Spawns of elite_dark_warrior_black_knights_catacombs inside this mapsquare (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:15,8 (line 8) 2:8,37 (line 9) 2:20,29 (line 10) 2:21,44 (line 11) 2:30,21 (line 12) 2:36,17 (line 13) 2:37,9 (line 14) 2:37,15 (line 15) 2:39,16 (line 16) 2:44,25 (line 17) 2:46,17 (line 18) 2:48,22 (line 19)]"
+sources = ["void-npc-elite-dark-warrior-black-knights-catacombs"]
 status = "gap"
 see = "npcs/elite_dark_warrior_black_knights_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-luc2-elite-black-knight-pray-none"
 section = "spawns"
-claim = "Spawns of luc2_elite_black_knight_pray_none: 647 file 11. Tiles (level:x,z): 647 [2:8,38 2:9,55 2:19,44 2:21,29 2:28,54 2:29,22 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named luc2_elite_black_knight_pray_none; it has rows named elite_black_knight_luciens_camp (not luc2_elite_black_knight_pray_none) at Void local x,z (level: prefix only where the Void row has a level field) [2:8,38 (line 78) 2:9,55 (line 79) 2:19,44 (line 80) 2:21,29 (line 81) 2:28,54 (line 82) 2:29,22 (line 83) 2:33,40 (line 84) 2:35,48 (line 85) 2:49,18 (line 86) 2:50,37 (line 87) 2:57,22 (line 88)]"
+sources = ["void-npc-luc2-elite-black-knight-pray-none"]
+status = "gap"
 see = "npcs/luc2_elite_black_knight_pray_none"
 impl = "content/647/maps/n47_156.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [2:8,38 2:9,55 2:19,44 2:21,29 2:28,54 2:29,22 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-elite-dark-mage-pray-none"
 section = "spawns"
-claim = "Spawns of luc2_elite_dark_mage_pray_none: 647 file 9. Tiles (level:x,z): 647 [1:22,11 2:8,39 2:21,30 2:21,46 2:28,21 2:34,10 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named luc2_elite_dark_mage_pray_none; it has rows named elite_dark_mage_black_knights_catacombs (not luc2_elite_dark_mage_pray_none) at Void local x,z (level: prefix only where the Void row has a level field) [1:22,11 (line 51) 2:8,39 (line 52) 2:21,30 (line 53) 2:21,46 (line 54) 2:28,21 (line 55) 2:34,10 (line 56) 2:39,21 (line 57) 2:41,18 (line 58) 2:45,14 (line 59)]"
+sources = ["void-npc-luc2-elite-dark-mage-pray-none"]
+status = "gap"
 see = "npcs/luc2_elite_dark_mage_pray_none"
 impl = "content/647/maps/n47_156.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [1:22,11 2:8,39 2:21,30 2:21,46 2:28,21 2:34,10 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-elite-dark-ranger-pray-none"
 section = "spawns"
-claim = "Spawns of luc2_elite_dark_ranger_pray_none: 647 file 5. Tiles (level:x,z): 647 [1:17,11 2:19,45 2:43,22 2:44,18 2:46,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named luc2_elite_dark_ranger_pray_none; it has rows named elite_dark_ranger_black_knights_catacombs (not luc2_elite_dark_ranger_pray_none) at Void local x,z (level: prefix only where the Void row has a level field) [1:17,11 (line 34) 2:19,45 (line 35) 2:43,22 (line 36) 2:44,18 (line 37) 2:46,21 (line 38)]"
+sources = ["void-npc-luc2-elite-dark-ranger-pray-none"]
+status = "gap"
 see = "npcs/luc2_elite_dark_ranger_pray_none"
 impl = "content/647/maps/n47_156.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:17,11 2:19,45 2:43,22 2:44,18 2:46,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-elite-dark-warrior-pray-none"
 section = "spawns"
-claim = "Spawns of luc2_elite_dark_warrior_pray_none: 647 file 12. Tiles (level:x,z): 647 [1:15,8 2:8,37 2:20,29 2:21,44 2:30,21 2:36,17 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named luc2_elite_dark_warrior_pray_none; it has rows named elite_dark_warrior_black_knights_catacombs (not luc2_elite_dark_warrior_pray_none) at Void local x,z (level: prefix only where the Void row has a level field) [1:15,8 (line 8) 2:8,37 (line 9) 2:20,29 (line 10) 2:21,44 (line 11) 2:30,21 (line 12) 2:36,17 (line 13) 2:37,9 (line 14) 2:37,15 (line 15) 2:39,16 (line 16) 2:44,25 (line 17) 2:46,17 (line 18) 2:48,22 (line 19)]"
+sources = ["void-npc-luc2-elite-dark-warrior-pray-none"]
+status = "gap"
 see = "npcs/luc2_elite_dark_warrior_pray_none"
 impl = "content/647/maps/n47_156.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [1:15,8 2:8,37 2:20,29 2:21,44 2:30,21 2:36,17 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-silif-darksquall-cell-multi"
 section = "spawns"
-claim = "Spawns of luc2_silif_darksquall_cell_multi: 647 file 1. Tiles (level:x,z): 647 [2:37,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named luc2_silif_darksquall_cell_multi; it has rows named silif_black_knights_catacombs (not luc2_silif_darksquall_cell_multi) at Void local x,z (level: prefix only where the Void row has a level field) [2:37,55 (line 93)]"
+sources = ["void-npc-luc2-silif-darksquall-cell-multi"]
+status = "gap"
 see = "npcs/luc2_silif_darksquall_cell_multi"
 impl = "content/647/maps/n47_156.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:37,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-silif-black-knights-catacombs"
 section = "spawns"
-claim = "Spawns of silif_black_knights_catacombs: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:37,55]"
-sources = ["void-npc"]
+claim = "Spawns of silif_black_knights_catacombs inside this mapsquare (world x 3008-3071, z 9984-10047; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:37,55 (line 93)]"
+sources = ["void-npc-silif-black-knights-catacombs"]
 status = "gap"
 see = "npcs/silif_black_knights_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

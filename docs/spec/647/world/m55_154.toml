@@ -60,7 +60,52 @@ kind = "cache"
 ref = "loc:spikes_upass_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-agility-boss"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-trainer"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-trainer-2"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skullball-boss"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skullball-trainer"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-skullballboss"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-trainer-1"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-trainer-2"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-trainer-start"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-trainer-stick"
 kind = "void"
 ref = "data/area/morytania/mort_myre_swamp/werewolf_agility_course/werewolf_agility_course.npc-spawns.toml@e235f58"
 
@@ -129,94 +174,104 @@ impl = "content/647/maps/l55_154.jm2:1"
 [[facts]]
 id = "npc-agility-boss"
 section = "spawns"
-claim = "Spawns of agility_boss: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:20,17]"
-sources = ["void-npc"]
+claim = "Spawns of agility_boss inside this mapsquare (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,17 (line 3)]"
+sources = ["void-npc-agility-boss"]
 status = "gap"
 see = "npcs/agility_boss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-agility-trainer"
 section = "spawns"
-claim = "Spawns of agility_trainer: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:7,53 0:13,56 0:20,36 0:20,46]"
-sources = ["void-npc"]
+claim = "Spawns of agility_trainer inside this mapsquare (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,53 (line 10) 13,56 (line 11) 20,36 (line 12) 20,46 (line 13)]"
+sources = ["void-npc-agility-trainer"]
 status = "gap"
 see = "npcs/agility_trainer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-agility-trainer-2"
 section = "spawns"
-claim = "Spawns of agility_trainer_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,9]"
-sources = ["void-npc"]
+claim = "Spawns of agility_trainer_2 inside this mapsquare (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,9 (line 14)]"
+sources = ["void-npc-agility-trainer-2"]
 status = "gap"
 see = "npcs/agility_trainer_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skullball-boss"
 section = "spawns"
-claim = "Spawns of skullball_boss: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,11]"
-sources = ["void-npc"]
+claim = "Spawns of skullball_boss inside this mapsquare (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,11 (line 2)]"
+sources = ["void-npc-skullball-boss"]
 status = "gap"
 see = "npcs/skullball_boss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skullball-trainer"
 section = "spawns"
-claim = "Spawns of skullball_trainer: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:34,30 0:40,52 0:45,9 0:52,52 0:53,35 0:57,19]"
-sources = ["void-npc"]
+claim = "Spawns of skullball_trainer inside this mapsquare (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 4) 40,52 (line 5) 45,9 (line 6) 52,52 (line 7) 53,35 (line 8) 57,19 (line 9)]"
+sources = ["void-npc-skullball-trainer"]
 status = "gap"
 see = "npcs/skullball_trainer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-werewolf-skullballboss"
 section = "spawns"
-claim = "Spawns of werewolf_skullballboss: 647 file 1. Tiles (level:x,z): 647 [0:29,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named werewolf_skullballboss; it has rows named skullball_boss (not werewolf_skullballboss) at Void local x,z (level: prefix only where the Void row has a level field) [29,11 (line 2)]"
+sources = ["void-npc-werewolf-skullballboss"]
+status = "gap"
 see = "npcs/werewolf_skullballboss"
 impl = "content/647/maps/n55_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-werewolf-trainer-1"
 section = "spawns"
-claim = "Spawns of werewolf_trainer_1: 647 file 6. Tiles (level:x,z): 647 [0:34,30 0:40,52 0:45,9 0:52,52 0:53,35 0:57,19]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named werewolf_trainer_1; it has rows named skullball_trainer (not werewolf_trainer_1) at Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 4) 40,52 (line 5) 45,9 (line 6) 52,52 (line 7) 53,35 (line 8) 57,19 (line 9)]"
+sources = ["void-npc-werewolf-trainer-1"]
+status = "gap"
 see = "npcs/werewolf_trainer_1"
 impl = "content/647/maps/n55_154.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:34,30 0:40,52 0:45,9 0:52,52 0:53,35 0:57,19]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-werewolf-trainer-2"
 section = "spawns"
-claim = "Spawns of werewolf_trainer_2: 647 file 4. Tiles (level:x,z): 647 [0:7,53 0:13,56 0:20,36 0:20,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named werewolf_trainer_2; it has rows named agility_trainer (not werewolf_trainer_2) at Void local x,z (level: prefix only where the Void row has a level field) [7,53 (line 10) 13,56 (line 11) 20,36 (line 12) 20,46 (line 13)]"
+sources = ["void-npc-werewolf-trainer-2"]
+status = "gap"
 see = "npcs/werewolf_trainer_2"
 impl = "content/647/maps/n55_154.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:7,53 0:13,56 0:20,36 0:20,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-werewolf-trainer-start"
 section = "spawns"
-claim = "Spawns of werewolf_trainer_start: 647 file 1. Tiles (level:x,z): 647 [0:20,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named werewolf_trainer_start; it has rows named agility_boss (not werewolf_trainer_start) at Void local x,z (level: prefix only where the Void row has a level field) [20,17 (line 3)]"
+sources = ["void-npc-werewolf-trainer-start"]
+status = "gap"
 see = "npcs/werewolf_trainer_start"
 impl = "content/647/maps/n55_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:20,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-werewolf-trainer-stick"
 section = "spawns"
-claim = "Spawns of werewolf_trainer_stick: 647 file 1. Tiles (level:x,z): 647 [0:8,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9856-9919; Void rows outside these bounds belong to other squares) have no row named werewolf_trainer_stick; it has rows named agility_trainer_2 (not werewolf_trainer_stick) at Void local x,z (level: prefix only where the Void row has a level field) [8,9 (line 14)]"
+sources = ["void-npc-werewolf-trainer-stick"]
+status = "gap"
 see = "npcs/werewolf_trainer_stick"
 impl = "content/647/maps/n55_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

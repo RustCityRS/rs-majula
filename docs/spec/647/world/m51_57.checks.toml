@@ -1,0 +1,241 @@
+[[checks]]
+fact = "npc-giant"
+claim_hash = "6a4c5391c6"
+result = "ok"
+detail = "289 n51_57.jm2 lines 7-8: giant at level 0, x,z 36,1 and 44,13. These are the only giant rows in the file. Claim '289 2' and its tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rooftile"
+claim_hash = "8263a726e3"
+result = "ok"
+detail = "289 content/289/maps/o51_57.jm2 lines 2,8,13,15 are rooftile 1 at 0 7 8, 0 14 16, 0 17 15, 0 25 3 (4 total, matching the claim's tiles)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "06a8a4523d"
+result = "ok"
+detail = "289 content/289/maps/o51_57.jm2 lines 6 and 16 are woodplank 1 at 0 11 16 and 0 27 4 (2 total, matching the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-salamander"
+claim_hash = "bc1564303d"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml lines 298-308: 11 black_salamander rows. Subtracting the square base (3264,3648) gives local x,z 30,28 / 32,30 / 34,17 / 34,21 / 35,36 / 36,18 / 36,34 / 41,13 / 43,14 / 55,14 / 57,13, matching the claim's 11 tiles and line numbers. All rows are inside x 3264-3327, z 3648-3711. 289 content/289/maps/n51_57.jm2 has 8 lines (ghost x6, giant x2) and no black_salamander. (Read from the ~/src/void working tree; commit e235f58 not re-checked.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-calladin"
+claim_hash = "429563020b"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml line 150: { id = calladin, x = 3269, y = 3680 } gives local 5,32 (base 3264,3648). It is the only calladin row in the file. 289 content/289/maps/n51_57.jm2 has no calladin. (Working tree; e235f58 not re-checked.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "223dc98d3d"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-6 are ghost at 0 8 16, 0 14 15, 0 15 6, 0 18 14, 0 24 2, 0 26 5 (6 spawns, matching the claim). void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 56: { id = ghost, x = 3272, y = 3664 } gives local 8,16. It is the only 'ghost' row in the square (Void count 1). (Working tree; e235f58 not re-checked.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-2"
+claim_hash = "b9bb3932c4"
+result = "ok"
+detail = "void ghost.npc-spawns.toml line 57: { id = ghost_2, x = 3276, y = 3659 }, giving local 12,11. It is the only ghost_2 row inside the square (Void count 1). 289 content/289/maps/n51_57.jm2 has no ghost_2. (Working tree; e235f58 not re-checked.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry"
+claim_hash = "fc9f741402"
+result = "ok"
+detail = "289 n51_57.jm2 has no larry (no matching line). Void wilderness.npc-spawns.toml line 151 is { id = 'larry', x = 3275, y = 3687 } = local 11,39 (3275-3264, 3687-3648). It is the only larry row in Void data/, so Void count 1 holds. Numbers checked: 11, 39, line 151. Working-tree copy; e235f58 not re-checked. The IMPL GAP note is not a source claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "47597ab67b"
+result = "ok"
+detail = "289 content/289/maps/o51_57.jm2 has 9 bones rows at level 0, local x,z: 4,12 (line 1); 7,10 (3); 9,12 (4); 9,16 (5); 14,9 (7); 15,11 (9); 16,9 (10); 16,10 (11); 17,10 (12). Void data/area/wilderness/wilderness.item-spawns.toml lines 177-185 are bones at 7,10 (177); 4,12 (178); 9,16 (179); 17,10 (180); 16,10 (181); 16,9 (182); 14,9 (183); 15,11 (184); 9,12 (185), each delay = 100. Counts 9 (289) and 9 (Void), tile list, and delay 100 all match. No other Void rows fall in x 3264-3327, z 3648-3711. The bounds are 51x64 and 57x64 plus 0 and 63, derived from the square and not stated in the sources. The Void file was read from the working tree; git show of e235f58 was not possible (Bash disabled), but the cited line numbers match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "43c155ce2f"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 171: plank at x 3275, y 3664, local 11,16, delay 100. Line 172: plank at x 3291, y 3652, local 27,4, delay 100. No other plank rows fall in the square, so the count of 2 matches. 289 o51_57.jm2 has woodplank (a different id, not plank) at 11,16 (line 6) and 27,4 (line 16); these are not counted under plank. Void was read from the working tree; e235f58 could not be checked (Bash disabled), but the cited line numbers match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-sword"
+claim_hash = "abd5d80ca3"
+result = "ok"
+detail = "289 content/289/maps/o51_57.jm2 line 14: 0 19 10 steel_sword 1 (count 1, local 19,10). Void wilderness.item-spawns.toml line 186: steel_sword at x 3283, y 3658, local 19,10, delay 1000. Counts 1 and 1 and delay 1000 match. Void was read from the working tree; e235f58 could not be checked (Bash disabled), but the cited line number matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tile"
+claim_hash = "95a480836c"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 173-176 are tile rows: line 173 x 3271, y 3656 (local 7,8); line 174 x 3278, y 3664 (14,16); line 175 x 3281, y 3663 (17,15); line 176 x 3289, y 3651 (25,3). All four have delay 100. No other tile rows fall in the square, so the count of 4 matches. Void was read from the working tree; e235f58 could not be checked (Bash disabled), but the cited line numbers match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ghost2"
+claim_hash = "09ba8d3613"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 (full file, 8 spawn rows) has only ghost and giant names; no ghost2. Void ghost.npc-spawns.toml line 57 is { id = 'ghost_2', x = 3276, y = 3659 } = local (12,11); no 'ghost2' row exists. Void working tree read, e235f58 not verified (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost3"
+claim_hash = "0e8f5e0781"
+result = "ok"
+detail = "289 n51_57.jm2: no ghost3; ghost rows at 0:8,16 0:14,15 0:15,6 0:18,14 0:24,2 0:26,5 (6 rows, matches). Void ghost.npc-spawns.toml line 58 is ghost_3 at 3282,3662 = local (18,14); no ghost3 row. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost6"
+claim_hash = "8830a9449b"
+result = "ok"
+detail = "289 n51_57.jm2: no ghost6; ghost rows at 0:8,16 0:14,15 0:15,6 0:18,14 0:24,2 0:26,5 (6 rows, matches). Void ghost.npc-spawns.toml line 59 is ghost_6 at 3279,3654 = local (15,6); no ghost6 row. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost7"
+claim_hash = "66d50f6597"
+result = "ok"
+detail = "289 n51_57.jm2: no ghost7; ghost rows at 0:8,16 0:14,15 0:15,6 0:18,14 0:24,2 0:26,5 (6 rows, matches). Void ghost.npc-spawns.toml line 60 is ghost_7 at 3288,3650 = local (24,2); no ghost7 row. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost8"
+claim_hash = "31c3fdb6ea"
+result = "ok"
+detail = "289 n51_57.jm2: no ghost8; ghost rows at 0:8,16 0:14,15 0:15,6 0:18,14 0:24,2 0:26,5 (6 rows, matches). Void ghost.npc-spawns.toml line 61 is ghost_8 at 3290,3653 = local (26,5); no ghost8 row. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-3"
+claim_hash = "30bda61cb5"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_3 rows inside world x 3264-3327, z 3648-3711 = 1 (line 58, 3282,3662 = local 18,14); other ghost_3 rows are outside the square. 289 n51_57.jm2: no ghost_3; 6 ghost rows at the listed coordinates. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-6"
+claim_hash = "7b259230ba"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_6 rows inside the square = 1 (line 59, 3279,3654 = local 15,6); other ghost_6 rows are outside. 289 n51_57.jm2: no ghost_6; 6 ghost rows at the listed coordinates. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-7"
+claim_hash = "4b4ddf792c"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_7 rows inside the square = 1 (line 60, 3288,3650 = local 24,2); other ghost_7 rows are outside. 289 n51_57.jm2: no ghost_7; 6 ghost rows at the listed coordinates. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-8"
+claim_hash = "986ed8b1cb"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_8 rows inside the square = 1 (line 61, 3290,3653 = local 26,5); other ghost_8 rows are outside. 289 n51_57.jm2: no ghost_8; 6 ghost rows at the listed coordinates. Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "31fed784fd"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 148: hill_giant at 3300,3649 = local (36,1); it is the only exact hill_giant row in the square (hill_giant_3 at 3308,3661 on line 149 is a different id). 289 n51_57.jm2 has no hill_giant; it has giant at 0:36,1 and 0:44,13 (2 rows, matches). Void working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "66a39e8c37"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 149: hill_giant_3 at x=3308, y=3661. Square origin is 3264,3648, so local 44,13. Only hill_giant_3 row in this square (line 85 is 3104,3875, outside). 289 content/289/maps/n51_57.jm2 lines 7-8 are 'giant' at 0 36 1 and 0 44 13 (2 giant rows); no hill_giant_3 in the file. Numbers 1, 44, 13, 149, 2 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "590f1552c0"
+result = "ok"
+detail = "No hill_giant_4690 anywhere in the Void wilderness.npc-spawns.toml. Line 149 is hill_giant_3 at local 44,13, as claimed. 289 content/289/maps/n51_57.jm2 has no hill_giant_4690; its giant rows are at 0 36 1 (line 7) and 0 44 13 (line 8), 2 rows, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salamander-black"
+claim_hash = "ed849e575b"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml lines 298-308 are 11 black_salamander rows. Converted to local coords (x-3264, z-3648): 298 30,28; 299 32,30; 300 34,17; 301 34,21; 302 35,36; 303 36,18; 304 36,34; 305 41,13; 306 43,14; 307 55,14; 308 57,13. All 11 match the claim in order and count. No salamander_black in the Void file. 289 n51_57.jm2 has no salamander_black. No level fields on these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "6f5ea7cdf1"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-8 name only ghost and giant spawns. No spawn named skeleton_armed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "8ad52ec58e"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-8 name only ghost and giant spawns. No spawn named skeleton_armed2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "5fa0a734f7"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-8 name only ghost and giant spawns. No spawn named skeleton_armed3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "b604fd4656"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-8 name only ghost and giant spawns. No spawn named skeleton_armed4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "7773ad4295"
+result = "ok"
+detail = "289 content/289/maps/n51_57.jm2 lines 1-8 name only ghost and giant spawns. No spawn named skeleton_armed5."
+checked = "2026-12-08"
+by = "haiku-5.5"

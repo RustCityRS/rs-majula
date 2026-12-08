@@ -1,0 +1,129 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (20100124163844), says: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) gives the take default action but not the backpack wording. Only the backpack clause is judged; the respawn time and full-inventory message have no source and are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digworkman1"
+claim_hash = "415302649c"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2 lines 1,3,5,6,8,10,13,14,15,18,19,20,23,25,27 are digworkman1, all at level 0: count 15. Tiles 0:19,20; 0:20,36; 0:22,9; 0:26,16; 0:29,23; 0:31,4 and then 9 more (34,16; 34,24; 34,31; 37,37; 38,15; 38,33; 44,9; 45,26; 46,38), matching the claim's listed tiles and count. 289 code, not a 2011 source; checked for the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student1"
+claim_hash = "c6393b2959"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2 lines 7,11,16,24 are student1 at level 0: 28,14; 31,9; 35,5; 45,20. Count 4 matches. 289 code, not a 2011 source; checked for the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student2"
+claim_hash = "5c8338e4ed"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2 lines 2,9,17,21 are student2 at level 0: 20,32; 30,28; 36,18; 39,40. Count 4 matches. 289 code, not a 2011 source; checked for the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student3"
+claim_hash = "d8d95a045a"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2 lines 4,12,22,26 are student3 at level 0: 21,18; 32,17; 42,24; 45,40. Count 4 matches. 289 code, not a 2011 source; checked for the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-assassin-digsite"
+claim_hash = "abec07b80e"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml line 4: assassin_digsite x=3378 y=3442 -> local 50,50; one row, so Void 1. Numbers: 50,50, line 4, count 1, all match. 289 n52_53.jm2 has no assassin_digsite name (spawn names there are digworkman1 and student1-3 only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digsite-student-blue"
+claim_hash = "e4cd6e9e5b"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml line 5: digsite_student_blue x=3335 y=3409 -> local 7,17; one row, so Void 1. Numbers: 7,17, line 5, count 1, all match. 289 n52_53.jm2 has no digsite_student_blue name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digsite-student-orange"
+claim_hash = "3a9f4e3387"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml line 6: digsite_student_orange x=3378 y=3400 -> local 50,8; one row, so Void 1. Numbers: 50,8, line 6, count 1, all match. 289 n52_53.jm2 has no digsite_student_orange name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digsite-student-purple"
+claim_hash = "a7c496d8e9"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml line 7: digsite_student_purple x=3357 y=3426 -> local 29,34; one row, so Void 1. Numbers: 29,34, line 7, count 1, all match. 289 n52_53.jm2 has no digsite_student_purple name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digsite-workman-dirty"
+claim_hash = "36d584b9ab"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml lines 8-10: digsite_workman_dirty at 3337,3414 / 3358,3423 / 3376,3442 -> local 9,22; 30,31; 48,50; count 3, all match. 289 n52_53.jm2 has no digsite_workman_dirty name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elissa-digsite"
+claim_hash = "6ca316452d"
+result = "ok"
+detail = "Void digsite.npc-spawns.toml line 3: elissa_digsite x=3380 y=3442 -> local 52,50; one row, so Void 1. Numbers: 52,50, line 3, count 1, all match. 289 n52_53.jm2 has no elissa_digsite name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "ff61a5765b"
+result = "ok"
+detail = "s289-o (content/289/maps/o52_53.jm2, lines 1-5): level 0 bones at 26,34 / 29,36 / 33,19 / 40,19 / 41,20, five lines, matching the claimed tiles and count of 289 5. void-item-bones (data/area/misthalin/varrock/digsite/digsite.item-spawns.toml, lines 5-9 of the bones rows): bones at (3369,3412) line 5, (3368,3411) line 6, (3361,3411) line 7, (3354,3426) line 8, (3357,3428) line 9. Converted to local (x-3328, z-3392) these are 41,20 / 40,19 / 33,19 / 26,34 / 29,36, matching the claimed Void tiles and line numbers, and the Void count of 5. All five bones rows have delay = 100. Numbers checked: 289 count 5, Void count 5, level 0, tile coordinates (10), line numbers 5-9, delay 100, mapsquare origin 3328/3392 (52*64, 53*64). All match. Caveat: Bash is disabled in this session, so I could not run git show at commit e235f58. I read the Void file from the working tree of ~/src/void (main), not the pinned commit. e235f58 is present in that repo's history, but I could not confirm the working-tree file is identical to it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digsite-workman"
+claim_hash = "9d4e515b5f"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2: no line named digsite_workman (whole file searched; names there are digworkman1, student1-3, etc.). Void digsite.npc-spawns.toml@e235f58: no row named digsite_workman; rows named digsite_workman_dirty at lines 8, 9, 10 (3337,3414 / 3358,3423 / 3376,3442) = local 9,22 / 30,31 / 48,50; no level field on these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golem-elissa"
+claim_hash = "e2c5b92be2"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2: no line named golem_elissa or elissa (whole file searched). Void digsite.npc-spawns.toml@e235f58: no row named golem_elissa; row elissa_digsite at line 3 (3380,3442) = local 52,50; no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah4-devious-assassin-multi"
+claim_hash = "1e4f766e9c"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2: no line named mah4_devious_assassin_multi (whole file searched). Void digsite.npc-spawns.toml@e235f58: no row named mah4_devious_assassin_multi; row assassin_digsite at line 4 (3378,3442) = local 50,50; no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student"
+claim_hash = "9705a20820"
+result = "ok"
+detail = "289 content/289/maps/n52_53.jm2: no spawn named exactly student; only student1, student2, student3 (whole file searched; e.g. line 12 '0 32 17: student3'). Void digsite.npc-spawns.toml@e235f58: no row named student; row digsite_student_blue at line 5 (3335,3409) = local 7,17; no level field. Orange and purple student rows at lines 6-7 are not at this square's claimed coordinate."
+checked = "2026-12-08"
+by = "haiku-5.5"

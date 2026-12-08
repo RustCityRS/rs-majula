@@ -1,0 +1,442 @@
+[[checks]]
+fact = "npc-generalassistant6"
+claim_hash = "2af977643f"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 3: '0 4 16: generalassistant6' -> level 0, (4,16), count 1 (only generalassistant6 line in the file). Void has no generalassistant6 entry in this square, and the claim does not assert one."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalshopkeeper6"
+claim_hash = "fc40fc735b"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 2: '0 3 16: generalshopkeeper6' -> level 0, (3,16), count 1 (only generalshopkeeper6 line in the file). Void has no generalshopkeeper6 entry in this square, and the claim does not assert one."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin"
+claim_hash = "696b896d04"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' lines, tiles (51,9) (52,1) (53,16) (54,5) (55,8) (55,11) (57,2) (58,6) (58,10) (59,5) (60,1) (60,9), all level 0; the claim's first six tiles and count 12 match. Void has only goblin_* variants (not bare goblin) in this square, and the claim does not assert any Void goblin."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hetty"
+claim_hash = "42fdcee594"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 8: '0 24 6: hetty' = level 0, local tile [24,6], name hetty. The claim's 289 count of 1 at [0:24,6] matches. No other hetty row in the 289 file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "544a6e114f"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 21 '1 23 10: man' is the only man row in the file (checked the full file). Matches 289 count 1 at [1:23,10]. 289 is later code, judged on content only. Void not cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "b5b93deee4"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 4-7 are the only rat rows: '0 9 4: rat', '0 11 2: rat', '0 15 2: rat', '0 16 5: rat'. Matches count 4 at [0:9,4 0:11,2 0:15,2 0:16,5]. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman"
+claim_hash = "a1cb0584a9"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 22 '1 23 13: woman' (count 1 at [1:23,13]). Matches the claim. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-raccoon-brown"
+claim_hash = "e601f83238"
+result = "ok"
+detail = "Void working-tree file lines 54 and 55 are baby_raccoon_brown at (2995,3252) and (2997,3255), which are local 51,52 and 53,55. Both fall inside the square. Count 2 matches. s289-n has no baby_raccoon_brown; its lines 9-22 contain only goblin, man and woman. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-grey"
+claim_hash = "a860b05188"
+result = "ok"
+detail = "Void working-tree file line 52 is baby_raccoon_grey at (3003,3255), which is local 59,55. Count 1 matches. s289-n has no baby_raccoon_grey. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-red"
+claim_hash = "3616f7c136"
+result = "ok"
+detail = "Void working-tree file lines 56 and 57 are baby_raccoon_red at (2994,3255) and (3002,3250), which are local 50,55 and 58,50. Count 2 matches. s289-n has no baby_raccoon_red. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brian-rimmington"
+claim_hash = "70b3af7952"
+result = "ok"
+detail = "Void working-tree file line 60 is brian_rimmington at (2957,3204), which is local 13,4. Count 1 matches. s289-n has no brian_rimmington. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "cea733e7ea"
+result = "ok"
+detail = "Void working-tree file lines 12 and 13 are butterfly_1 at (2954,3227) and (2958,3213), which are local 10,27 and 14,13. Count 2 matches. s289-n has no butterfly_1. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-2"
+claim_hash = "6de3cb529c"
+result = "ok"
+detail = "Void working-tree file lines 26, 27 and 28 are butterfly_2 at (2954,3210), (2958,3202) and (2960,3221), which are local 10,10, 14,2 and 16,21. Count 3 matches. s289-n has no butterfly_2. Same @e235f58 caveat: git was unavailable, so the revision was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman-sinclair-mansion"
+claim_hash = "7e248a246a"
+result = "ok"
+detail = "289 n46_50.jm2 has no spawn named highwayman_sinclair_mansion. Void rimmington.npc-spawns.toml line 29 {highwayman_sinclair_mansion, x 2961, y 3248} = local 17,48 (2961-2944, 3248-3200), no level field, inside bounds; one row so 'Void 1' matches. Numbers checked: 1 (count), 17, 48, 29 (Void line). Void read from working tree, revision e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rommik"
+claim_hash = "6859777d3d"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 line 1: 0 2 5: rommik, so 289 count 1 at level 0 local 2,5. Void rimmington.npc-spawns.toml line 59: rommik x 2949 y 3205 = local 5,5, no level field, the only rommik row, so Void count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shop-assistant-rimmington"
+claim_hash = "0c7091c52a"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml line 11: { id = 'shop_assistant_rimmington', x = 2948, y = 3217 }, no level field. Local = (2948-2944, 3217-3200) = 4,17, matching the claim. It is the only row with this id. 289 content/289/maps/n46_50.jm2 has no shop_assistant_rimmington line. Numbers checked: 4, 17, line 11, 1 spawn, square bounds 2944-3007 / 3200-3263 (from the claim header). Read from the working tree of ~/src/void, not confirmed at commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-rimmington"
+claim_hash = "c3c360106c"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml line 10: { id = 'shopkeeper_rimmington', x = 2947, y = 3217 }, no level field. Local = (2947-2944, 3217-3200) = 3,17, matching the claim. Only one row with this id. 289 content/289/maps/n46_50.jm2 has no shopkeeper_rimmington line (the only grep hit was generalshopkeeper6). Numbers checked: 3, 17, line 10, 1 spawn, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-rimmington"
+claim_hash = "71e40f966e"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml line 22: { id = 'wise_old_man_rimmington', x = 2953, y = 3224, members = true }, no level field. Local = (2953-2944, 3224-3200) = 9,24, matching the claim. Only one row with this id. 289 content/289/maps/n46_50.jm2 has no wise_old_man_rimmington line. Numbers checked: 9, 24, line 22, 1 spawn, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-rimmington-2"
+claim_hash = "7be174ae4a"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml line 23: { id = 'wise_old_man_rimmington_2', x = 2965, y = 3216, members = true }, no level field. Local = (2965-2944, 3216-3200) = 21,16, matching the claim. Only one row with this id. 289 content/289/maps/n46_50.jm2 has no wise_old_man_rimmington_2 line. Numbers checked: 21, 16, line 23, 1 spawn, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-arrow"
+claim_hash = "34bec86e9a"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.item-spawns.toml line 7: { id = 'bronze_arrow', x = 2957, y = 3205, delay = 100 }, no level field. Local = (2957-2944, 3205-3200) = 13,5, matching the claim. delay = 100. 289 content/289/maps/o46_50.jm2 line 3: '0 15 5: bronze_arrow 1' = level 0, tile 15,5, count 1. Numbers checked: 13, 5, line 7, delay 100, Void count 1, 289 count 1, 289 level 0, 289 tile 15,5, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-pickaxe"
+claim_hash = "0fff02ef37"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.item-spawns.toml line 8: { id = 'bronze_pickaxe', x = 2963, y = 3216, delay = 100 }, no level field. Local = (2963-2944, 3216-3200) = 19,16, matching the claim. delay = 100. 289 content/289/maps/o46_50.jm2 line 4: '0 19 16: bronze_pickaxe 1' = level 0, tile 19,16, count 1. Numbers checked: 19, 16, line 8, delay 100, Void count 1, 289 count 1, 289 level 0, 289 tile 19,16, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-scimitar"
+claim_hash = "fd5645cb5c"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.item-spawns.toml line 9: { id = 'bronze_scimitar', x = 2965, y = 3211, level = 1, delay = 100 }. Local = (2965-2944, 3211-3200) = 21,11 with level 1, matching the claim's 1:21,11. delay = 100. 289 content/289/maps/o46_50.jm2 line 5: '1 19 12: bronze_scimitar 1' = level 1, tile 19,12, count 1. Numbers checked: 1, 21, 11, line 9, delay 100, Void count 1, 289 count 1, 289 level 1, 289 tile 19,12, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-logs"
+claim_hash = "f8f6c55c3a"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.item-spawns.toml line 5: { id = 'logs', x = 2959, y = 3205, delay = 100 } = local 15,5 (claim: 15,5 line 5). Line 6: { id = 'logs', x = 2958, y = 3205, delay = 100 } = local 14,5 (claim: 14,5 line 6). Both delay = 100, no level field. Void count 2. 289 content/289/maps/o46_50.jm2 line 1: '0 11 2: logs 1' and line 2: '0 12 3: logs 1' = level 0, tiles 11,2 and 12,3, count 2. Numbers checked: 14, 15, 5, lines 5 and 6, delay 100, Void count 2, 289 count 2, 289 level 0, 289 tiles 11,2 and 12,3, square bounds 2944-3007 / 3200-3263. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-anja"
+claim_hash = "c2a3a34792"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 62: { id = \"anja\", x = 2967, y = 3213, level = 1 } -> local (23,13) at level 1; the only anja row, so Void 1 in this square. 289 n46_50.jm2 line 22: '1 23 13: woman' (one row at 1:23,13, named woman, not anja; no anja row in the file)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-2678"
+claim_hash = "be47e85da1"
+result = "ok"
+detail = "289 n46_50.jm2 (22 rows): 12 rows named goblin at 0:51,9 0:52,1 0:53,16 0:54,5 0:55,8 0:55,11 0:57,2 0:58,6 0:58,10 0:59,5 0:60,1 0:60,9 (lines 9-20); no row named goblin_2678 in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-2679"
+claim_hash = "daa040cdda"
+result = "ok"
+detail = "289 n46_50.jm2 (22 rows): 12 rows named goblin at 0:51,9 0:52,1 0:53,16 0:54,5 0:55,8 0:55,11 0:57,2 0:58,6 0:58,10 0:59,5 0:60,1 0:60,9 (lines 9-20); no row named goblin_2679 in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-2680"
+claim_hash = "2aeac8aaf6"
+result = "ok"
+detail = "289 n46_50.jm2 (22 rows): 12 rows named goblin at 0:51,9 0:52,1 0:53,16 0:54,5 0:55,8 0:55,11 0:57,2 0:58,6 0:58,10 0:59,5 0:60,1 0:60,9 (lines 9-20); no row named goblin_2680 in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-2681"
+claim_hash = "6c94ed03ce"
+result = "ok"
+detail = "289 n46_50.jm2 (22 rows): 12 rows named goblin at 0:51,9 0:52,1 0:53,16 0:54,5 0:55,8 0:55,11 0:57,2 0:58,6 0:58,10 0:59,5 0:60,1 0:60,9 (lines 9-20); no row named goblin_2681 in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-brown-bald"
+claim_hash = "05a4998bf8"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 16: { id = \"goblin_light_brown_bald\", x = 2996, y = 3201 } -> local (52,1); the only such row in this square, so Void 1. 289 n46_50.jm2: 12 goblin rows (lines 9-20), no goblin_light_brown_bald row; lines 21-22 are man and woman at level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-bald"
+claim_hash = "7238659f69"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 14: { id = \"goblin_light_grey_bald\", x = 2997, y = 3216 } -> local (53,16); the only such row in this square, so Void 1. 289 n46_50.jm2: 12 goblin rows (lines 9-20), no goblin_light_grey_bald row; lines 21-22 are man and woman at level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-hat"
+claim_hash = "14ab59f4c5"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 19: { id = \"goblin_light_grey_hat\", x = 2999, y = 3211 } -> local (55,11); the only such row in this square, so Void 1. 289 n46_50.jm2: 12 goblin rows (lines 9-20), no goblin_light_grey_hat row; lines 21-22 are man and woman at level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-helmet"
+claim_hash = "23a8625894"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 18: { id = \"goblin_light_grey_helmet\", x = 2999, y = 3208 } -> local (55,8); the only such row in this square, so Void 1. 289 n46_50.jm2: 12 goblin rows (lines 9-20), no goblin_light_grey_helmet row; lines 21-22 are man and woman at level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-turquoise-grey-ponytail"
+claim_hash = "b58db2073a"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 17: { id = \"goblin_turquoise_grey_ponytail\", x = 2998, y = 3205 } -> local (54,5), and line 21: { x = 3002, y = 3206 } -> local (58,6); two rows in this square, so Void 2. 289 n46_50.jm2: 12 goblin rows (lines 9-20), no goblin_turquoise_grey_ponytail row; lines 21-22 are man and woman at level 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-turquoise-topless-mohawk"
+claim_hash = "1520a73e80"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified): line 15 { id = 'goblin_turquoise_topless_mohawk', x = 2995, y = 3209 } -> local (51,9); line 20 { id = 'goblin_turquoise_topless_mohawk', x = 3002, y = 3210 } -> local (58,10). Neither row has a level field, and these are the only two rows with this id. Numbers checked: Void count 2; tiles 51,9 and 58,10; lines 15 and 20; square bounds 2944-3007 / 3200-3263 (both rows inside). 289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at 0:51,9 0:52,1 0:53,16 0:54,5 0:55,8 0:55,11 0:57,2 0:58,6 0:58,10 0:59,5 0:60,1 0:60,9; no goblin_turquoise_topless_mohawk row; count 12 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-1"
+claim_hash = "cb6a477dfc"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_1 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 14 { id = 'goblin_light_grey_bald', x = 2997, y = 3216 } -> local (53,16), no level field; no goblin_unarmed_melee_1 row in the file. Numbers checked: 12 rows, line 14, tile 53,16, square bounds 2944-3007 / 3200-3263. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-2"
+claim_hash = "f2b5cafe3f"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_2 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 15 { id = 'goblin_turquoise_topless_mohawk', x = 2995, y = 3209 } -> local (51,9); line 20 { id = 'goblin_turquoise_topless_mohawk', x = 3002, y = 3210 } -> local (58,10); no level fields; no goblin_unarmed_melee_2 row. Numbers checked: 12 rows, lines 15 and 20, tiles 51,9 and 58,10, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-3"
+claim_hash = "38a45cf891"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_3 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 16 { id = 'goblin_light_brown_bald', x = 2996, y = 3201 } -> local (52,1), no level field; no goblin_unarmed_melee_3 row. Numbers checked: 12 rows, line 16, tile 52,1, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-4"
+claim_hash = "073da2ceed"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_4 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 17 { id = 'goblin_turquoise_grey_ponytail', x = 2998, y = 3205 } -> local (54,5); line 21 { id = 'goblin_turquoise_grey_ponytail', x = 3002, y = 3206 } -> local (58,6); no level fields; no goblin_unarmed_melee_4 row. Numbers checked: 12 rows, lines 17 and 21, tiles 54,5 and 58,6, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-5"
+claim_hash = "e49f667456"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_5 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 18 { id = 'goblin_light_grey_helmet', x = 2999, y = 3208 } -> local (55,8), no level field; no goblin_unarmed_melee_5 row. Numbers checked: 12 rows, line 18, tile 55,8, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-6"
+claim_hash = "54ee8ba5e4"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_6 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 19 { id = 'goblin_light_grey_hat', x = 2999, y = 3211 } -> local (55,11), no level field; no goblin_unarmed_melee_6 row. Numbers checked: 12 rows, line 19, tile 55,11, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-7"
+claim_hash = "ba20112a5f"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_7 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 15 { id = 'goblin_turquoise_topless_mohawk', x = 2995, y = 3209 } -> local (51,9); line 20 { id = 'goblin_turquoise_topless_mohawk', x = 3002, y = 3210 } -> local (58,10); no level fields; no goblin_unarmed_melee_7 row. Numbers checked: 12 rows, lines 15 and 20, tiles 51,9 and 58,10, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-melee-8"
+claim_hash = "a8b84d762d"
+result = "ok"
+detail = "289 content/289/maps/n46_50.jm2 lines 9-20: 12 'goblin' rows at the listed level-0 tiles, count 12 matches; no goblin_unarmed_melee_8 row. Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 17 { id = 'goblin_turquoise_grey_ponytail', x = 2998, y = 3205 } -> local (54,5); line 21 { id = 'goblin_turquoise_grey_ponytail', x = 3002, y = 3206 } -> local (58,6); no level fields; no goblin_unarmed_melee_8 row. Numbers checked: 12 rows, lines 17 and 21, tiles 54,5 and 58,6, square bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hengel"
+claim_hash = "e3138d8b43"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml (working tree; e235f58 not verified) line 61 { id = 'hengel', x = 2967, y = 3210, level = 1 } -> local (23,10) at level 1; the only hengel row, count 1 matches; level prefix 1: matches. 289 content/289/maps/n46_50.jm2 line 21: '1 23 10: man' (level 1, 23,10; the only row at that tile; no hengel row; 1 row in the file). Numbers checked: Void count 1, line 61, tile 23,10, level 1, square bounds 2944-3007 / 3200-3263 (2967,3210 inside). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hetty-rimmington"
+claim_hash = "677e35cc1f"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml line 31: { id = \"hetty_rimmington\", x = 2968, y = 3206 }. Local x,z = 2968-2944=24, 3206-3200=6, so 24,6 (line 31) and 1 row in the square, as claimed. 289 n46_50.jm2 line 8: \"0 24 6: hetty\", 1 row, no hetty_rimmington, as claimed. Checked the working-tree Void file; did not compare commit e235f58 (no shell available)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman"
+claim_hash = "a17012522e"
+result = "ok"
+detail = "289 n46_50.jm2 (22 lines, full file read) has no spawn named highwayman. Void line 29 has highwayman_sinclair_mansion at 2961,3248 (in this square), a different name, so the note's 'no Void row named highwayman' holds. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-1"
+claim_hash = "57f33c7a16"
+result = "ok"
+detail = "289 n46_50.jm2 (full file read) has no spawn named hunting_baby_raccoon_1. Void has no such row (Grep for 'hunting' in rimmington.npc-spawns.toml returns nothing). Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-2"
+claim_hash = "6ab10a04ed"
+result = "ok"
+detail = "289 n46_50.jm2 has no hunting_baby_raccoon_2. Void line 54: baby_raccoon_brown at 2995,3252 = local 51,52 (line 54). Void line 55: baby_raccoon_brown at 2997,3255 = local 53,55 (line 55). Numbers 51, 52, 53, 55, 54, 55 all match. No hunting_baby_raccoon_2 in Void. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-3"
+claim_hash = "e07151a3bb"
+result = "ok"
+detail = "289 n46_50.jm2 has no hunting_baby_raccoon_3. Void line 56: baby_raccoon_red at 2994,3255 = local 50,55 (line 56). Void line 57: baby_raccoon_red at 3002,3250 = local 58,50 (line 57). Numbers 50, 55, 56, 58, 50, 57 all match. No hunting_baby_raccoon_3 in Void. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-wom-rimmingtonhouse"
+claim_hash = "ea325a3e64"
+result = "ok"
+detail = "289 n46_50.jm2 (full file read) has no spawn named love_wom_rimmingtonhouse. Void has no such row. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-love-wom-rimmingtonportal"
+claim_hash = "1c26cf0279"
+result = "ok"
+detail = "289 n46_50.jm2 (full file read) has no spawn named love_wom_rimmingtonportal. Void has no such row. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-black-knights-fortress"
+claim_hash = "daafc4fe0e"
+result = "ok"
+detail = "Void lines 63-66: rat_black_knights_fortress at 2953,3204 / 2955,3202 / 2959,3202 / 2960,3205 = local 9,4 (line 63), 11,2 (line 64), 15,2 (line 65), 16,5 (line 66). Count 4, as claimed. 289 n46_50.jm2 lines 5-7 and 8 list rat at 0 9 4 (line 4), 0 11 2 (line 5), 0 15 2 (line 6), 0 16 5 (line 7). That is 4 rat rows at level 0, as claimed. Numbers all match. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-indoors"
+claim_hash = "b191645317"
+result = "ok"
+detail = "289 n46_50.jm2 has no rat_indoors; it has 4 rat rows at 0 9 4, 0 11 2, 0 15 2, 0 16 5. Void has no rat_indoors row; its 4 rows are named rat_black_knights_fortress at local 9,4 / 11,2 / 15,2 / 16,5 (lines 63-66). Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-anja"
+claim_hash = "93b722056b"
+result = "ok"
+detail = "289 n46_50.jm2 (full file read) has no spawn named rimmington_anja. Void has no such row; its anja row (line 62, x 2967, y 3213) is named just 'anja' and is outside this claim's scope. Working-tree Void file checked; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hengel"
+claim_hash = "eb2ebecc2e"
+result = "ok"
+detail = "content/289/maps/n46_50.jm2 (21 spawn lines, lines 1-21) contains no spawn named rimmington_hengel. The only Rimmington-area name in the file is rommik on line 1 ('0 2 5: rommik'). The claim has no numbers besides the square coordinates, which match the file name n46_50."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salesman-ranging"
+claim_hash = "73cd4f5ccb"
+result = "ok"
+detail = "content/289/maps/n46_50.jm2 (21 spawn lines, lines 1-21) contains no spawn named salesman_ranging. The only Rimmington-area name in the file is rommik on line 1 ('0 2 5: rommik'). The claim has no numbers besides the square coordinates, which match the file name n46_50."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,353 @@
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "857b486b59"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 (full file): dwarf_normal at line 1 (0 0 44), line 3 (0 7 43), line 7 (0 13 45), line 9 (0 21 53) = 4 spawns, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard"
+claim_hash = "affaf26e36"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 (full file): mcannonguard at line 4 (0 8 56), line 5 (0 8 58), line 6 (0 9 55), line 8 (0 13 55) = 4 spawns, matching the claimed count and tiles. The IMPL GAP in the note is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-raccoon-grey"
+claim_hash = "608819f6c6"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml lines 56-60 hold 5 baby_raccoon_grey spawns at world (3048,3429), (3054,3426), (3055,3432), (3059,3421), (3061,3429). All lie in x 3008-3071, z 3392-3455. Local (x-3008, z-3392) gives 40,37 / 46,34 / 47,40 / 51,29 / 53,37, matching the claim. 289 content/289/maps/n47_53.jm2 has no baby_raccoon_grey (only dwarf_normal, mcannonguard, nulodion). Numbers checked: 5, 40,37, 46,34, 47,40, 51,29, 53,37, lines 56-60."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard"
+claim_hash = "e31bfccedc"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 3: black_guard at world (3012,3444) = local (4,52). It is the only black_guard entry in bounds (black_guard_2..5 are separate ids). 289 content/289/maps/n47_53.jm2 has no black_guard. Numbers checked: 1, 4,52, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-2"
+claim_hash = "2de8323d30"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 4: black_guard_2 at world (3016,3445) = local (8,53). Only one black_guard_2 in bounds. 289 content/289/maps/n47_53.jm2 has no black_guard_2. Numbers checked: 1, 8,53, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-3"
+claim_hash = "5c27e78265"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 5: black_guard_3 at world (3019,3444) = local (11,52). Only one black_guard_3 in bounds. 289 content/289/maps/n47_53.jm2 has no black_guard_3. Numbers checked: 1, 11,52, line 5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-4"
+claim_hash = "7b712696ea"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 6: black_guard_4 at world (3015,3448) = local (7,56). Only one black_guard_4 in bounds. 289 content/289/maps/n47_53.jm2 has no black_guard_4. Numbers checked: 1, 7,56, line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-wrench-apron-green"
+claim_hash = "d03c033d2e"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 54: dwarf_dwarven_mines_wrench_apron_green at world (3018,3447) = local (10,55). Count 1. 289 content/289/maps/n47_53.jm2 has no such id. Numbers checked: 1, 10,55, line 54."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-engineer-barbarian-village"
+claim_hash = "597af4af4e"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 39 (e235f58): { id = 'engineer_barbarian_village', x = 3008, y = 3442 }; local = 0,50. Only row with this id in void data (Grep over data/*.toml). Count 1 holds. s289-n n47_53.jm2 has no names; no 289 spawn named engineer_barbarian_village."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-engineering-assistant-barbarian-village"
+claim_hash = "f88e245bf5"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 37 (e235f58): { id = 'engineering_assistant_barbarian_village', x = 3013, y = 3451 }; local = 5,59. Only row with this id in void data. Count 1 holds. s289-n n47_53.jm2 has no names."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-engineering-assistant-barbarian-village-2"
+claim_hash = "b34a7bcd90"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 38 (e235f58): { id = 'engineering_assistant_barbarian_village_2', x = 3019, y = 3443 }; local = 11,51. Only row with this id in void data. Count 1 holds. s289-n n47_53.jm2 has no names."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lakki-the-delivery-dwarf"
+claim_hash = "2a14de6fb9"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 65: lakki_the_delivery_dwarf at 3008,3434 = local 0,42. Count 1, the only lakki spawn row in the spawn files. 3008,3434 lies inside x 3008-3071, z 3392-3455. 289 content/289/maps/n47_53.jm2 lines 1-9: no lakki_the_delivery_dwarf."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nulodion"
+claim_hash = "80e15e649e"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 line 2: '0 3 61: nulodion' = 1 spawn, level 0, 3,61. Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 2: nulodion at 3011,3453 = local 3,61. It is the only nulodion spawn row in ~/src/void. Counts 1 and 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador"
+claim_hash = "a78af758a3"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 48: raccoon_falador at 3044,3447 = local 36,55. Line 49: 3064,3444 = local 56,52. Count 2, both inside the square. The Asgarnia raccoon_falador rows (falador.npc-spawns.toml, x 2973-2982) are outside the square. 289 content/289/maps/n47_53.jm2 lines 1-9: no raccoon_falador."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador-2"
+claim_hash = "363f5a5066"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 50: raccoon_falador_2 at 3039,3449 = local 31,57. Line 51: 3062,3439 = local 54,47. Count 2, both inside the square. 289 content/289/maps/n47_53.jm2 lines 1-9: no raccoon_falador_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raccoon-falador-3"
+claim_hash = "c0dc9975ec"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 52: raccoon_falador_3 at 3040,3440 = local 32,48. Line 53: 3065,3435 = local 57,43. Count 2, both inside the square. 289 content/289/maps/n47_53.jm2 lines 1-9: no raccoon_falador_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rolad"
+claim_hash = "af460bb219"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml line 10: rolad at 3022,3452 = local 14,60. Count 1, inside the square. 289 content/289/maps/n47_53.jm2 lines 1-9: no rolad."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel"
+claim_hash = "47193d0c76"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 40: squirrel at 3038,3428 = local 30,36. Line 41: 3049,3427 = local 41,35. Line 42: 3063,3423 = local 55,31. Count 3, all inside the square. Lines 43-47 are squirrel_2 and squirrel_3, which are different ids and are not counted. 289 content/289/maps/n47_53.jm2 lines 1-9: no squirrel."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel-2"
+claim_hash = "b0c63736f9"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml@e235f58 lines 43-45 are squirrel_2 at (3026,3432), (3044,3423), (3054,3418). Subtracting the square origin (3008,3392) gives local (18,40), (36,31), (46,26), all inside x 3008-3071 and z 3392-3455. Count 3 matches. 289 content/289/maps/n47_53.jm2: full-file search for 'squirrel' returns no matches, so no squirrel_2 spawn. Numbers checked: 3, 18, 40, 43, 36, 31, 46, 26, 45, 3008, 3071, 3392, 3455 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squirrel-3"
+claim_hash = "a127b697c5"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml@e235f58 lines 46-47 are squirrel_3 at (3033,3436) and (3048,3418). Subtracting the square origin (3008,3392) gives local (25,44) and (40,26), all inside the square bounds. Count 2 matches. 289 content/289/maps/n47_53.jm2: full-file search for 'squirrel' returns no matches, so no squirrel_3 spawn. Numbers checked: 2, 25, 44, 40, 26, 46, 47, 3008, 3071, 3392, 3455 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "ac8cb3bd10"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml (working-tree copy; e235f58 not checked) has 4 'dwarf' rows inside the square: 3008,3436 (local 0,44, line 50); 3015,3435 (7,43, line 51); 3021,3437 (13,45, line 55); 3029,3445 (21,53, line 57). Numbers: 4 rows, tiles 0,44 / 7,43 / 13,45 / 21,53, lines 50/51/55/57, bounds 3008-3071 and 3392-3455 all match. 289 n47_53.jm2 has no 'dwarf' row; it has dwarf_normal at level 0 on 0,44 (line 1), 7,43 (line 3), 13,45 (line 7), 21,53 (line 9), so 4 rows on the same tiles, as the claim says. 289 is a code source, not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-pickaxe"
+claim_hash = "34efd797f7"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml line 53: dwarf_dwarven_mines_pickaxe at 3017,3447 = local 9,55, the only row with that name in the square (line 60 pickaxe_green is at z 3463, outside). Numbers: 1 row, 9,55, line 53 match. 289 n47_53.jm2 has no pickaxe spawn; it has mcannonguard at 0 8 56 (line 4), 0 8 58 (line 5), 0 9 55 (line 6), 0 13 55 (line 8), so 4 rows as claimed. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-wrench"
+claim_hash = "7fa75ba169"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml line 56: dwarf_dwarven_mines_wrench at 3021,3447 = local 13,55, the only row with that name in the square. Numbers: 1 row, 13,55, line 56 match. 289 n47_53.jm2 has no wrench spawn; mcannonguard is at 0 13 55 (line 8), and the 4 mcannonguard rows match the claim's list. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-wrench-beard"
+claim_hash = "8a068eaa0d"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml line 52: dwarf_dwarven_mines_wrench_beard at 3016,3450 = local 8,58, the only row with that name in the square. Numbers: 1 row, 8,58, line 52 match. 289 n47_53.jm2 has no beard spawn; mcannonguard is at 0 8 58 (line 5), and the 4 mcannonguard rows match the claim's list. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarfrock-rolad"
+claim_hash = "dd0a0a90f3"
+result = "ok"
+detail = "289 n47_53.jm2 has no dwarfrock_rolad row. Void ice_mountain.npc-spawns.toml has no dwarfrock_rolad row; line 10 is rolad at 3022,3452 = local 14,60, members = true. Numbers: tile 14,60 and line 10 match. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-black-guard-01"
+claim_hash = "cdabaef965"
+result = "ok"
+detail = "289 n47_53.jm2 has no fai_black_guard_01 row. Void ice_mountain.npc-spawns.toml has no fai_black_guard_01 row; line 3 is black_guard at 3012,3444 = local 4,52. Numbers: tile 4,52 and line 3 match. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-black-guard-02"
+claim_hash = "1ccea83f58"
+result = "ok"
+detail = "289 n47_53.jm2 has no fai_black_guard_02 row. Void ice_mountain.npc-spawns.toml has no fai_black_guard_02 row; line 4 is black_guard_2 at 3016,3445 = local 8,53. Numbers: tile 8,53 and line 4 match. The 289 line cited in the claim (0 21 53 dwarf_normal) does not bear on this fact. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-black-guard-03"
+claim_hash = "d33724989e"
+result = "ok"
+detail = "289 n47_53.jm2 has no fai_black_guard_03 row. Void ice_mountain.npc-spawns.toml has no fai_black_guard_03 row; line 5 is black_guard_3 at 3019,3444 = local 11,52. Numbers: tile 11,52 and line 5 match. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-black-guard-04"
+claim_hash = "5aab39da37"
+result = "ok"
+detail = "289 n47_53.jm2 has no fai_black_guard_04 row. Void ice_mountain.npc-spawns.toml has no fai_black_guard_04 row; line 6 is black_guard_4 at 3015,3448 = local 7,56. Numbers: tile 7,56 and line 6 match. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-01"
+claim_hash = "52d7dddc7f"
+result = "ok"
+detail = "289 n47_53.jm2 has no fai_dwarf_worker_01 row; its 4 mcannonguard rows (0 8 56, 0 8 58, 0 9 55, 0 13 55) match the claim. Void dwarf.npc-spawns.toml has no fai_dwarf_worker_01 row; line 52 is dwarf_dwarven_mines_wrench_beard at 3016,3450 = local 8,58, as the claim says. Numbers: 4 rows, tile 8,58, line 52 match. Working-tree copy of Void file; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-02"
+claim_hash = "77a043b8d7"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 (full file, 9 rows): no row named fai_dwarf_worker_02; mcannonguard rows at 0 8 56, 0 8 58, 0 9 55, 0 13 55 (4 rows) as claimed. Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 56: dwarf_dwarven_mines_wrench x=3021 y=3447 -> local [13,55]; no fai_dwarf_worker_02 row. Read from the working tree, not blob e235f58 (no shell to check the commit)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-03"
+claim_hash = "de5872140e"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_dwarf_worker_03; claimed rows (mcannonguard, dwarf_normal) are present. Void dwarf.npc-spawns.toml line 54: dwarf_dwarven_mines_wrench_apron_green x=3018 y=3447 -> local [10,55]; no fai_dwarf_worker_03 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-04"
+claim_hash = "401c4d4d97"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_dwarf_worker_04; mcannonguard rows at 0 8 56, 0 8 58, 0 9 55, 0 13 55 (4 rows) as claimed. Void dwarf.npc-spawns.toml line 53: dwarf_dwarven_mines_pickaxe x=3017 y=3447 -> local [9,55]; no fai_dwarf_worker_04 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-hammer"
+claim_hash = "88c853a7bf"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_dwarf_worker_hammer. Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 39: engineer_barbarian_village x=3008 y=3442 -> local [0,50]; no fai_dwarf_worker_hammer row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-patrol-01"
+claim_hash = "d3f25db628"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_dwarf_worker_patrol_01. Void barbarian_village.npc-spawns.toml line 37: engineering_assistant_barbarian_village x=3013 y=3451 -> local [5,59]; no fai_dwarf_worker_patrol_01 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-patrol-02"
+claim_hash = "e4f82de6f2"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_dwarf_worker_patrol_02. Void barbarian_village.npc-spawns.toml line 38: engineering_assistant_barbarian_village_2 x=3019 y=3443 -> local [11,51]; no fai_dwarf_worker_patrol_02 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-01"
+claim_hash = "5d19b85b7d"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_racoon_01. Void barbarian_village.npc-spawns.toml line 48: raccoon_falador x=3044 y=3447 -> local [36,55]; line 49: raccoon_falador x=3064 y=3444 -> local [56,52]; no fai_racoon_01 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-02"
+claim_hash = "e1427d6a36"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_racoon_02. Void barbarian_village.npc-spawns.toml line 50: raccoon_falador_2 x=3039 y=3449 -> local [31,57]; line 51: raccoon_falador_2 x=3062 y=3439 -> local [54,47]; no fai_racoon_02 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-racoon-03"
+claim_hash = "d2c107b253"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_racoon_03. Void barbarian_village.npc-spawns.toml line 52: raccoon_falador_3 x=3040 y=3440 -> local [32,48]; line 53: raccoon_falador_3 x=3065 y=3435 -> local [57,43]; no fai_racoon_03 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-01"
+claim_hash = "f50306d502"
+result = "ok"
+detail = "289 n47_53.jm2 (full file): no row named fai_squirrel_01. Void barbarian_village.npc-spawns.toml lines 40-42: squirrel x=3038 y=3428 -> local [30,36]; squirrel x=3049 y=3427 -> local [41,35]; squirrel x=3063 y=3423 -> local [55,31]; no fai_squirrel_01 row. Working-tree read, not blob e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-02"
+claim_hash = "010ac6a3f8"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 has 9 spawn lines (plane x z: name), none named fai_squirrel_02. Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml has no fai_squirrel_02 row. It has squirrel_2 rows at line 43 (x 3026, y 3432 = local 18,40), line 44 (x 3044, y 3423 = 36,31) and line 45 (x 3054, y 3418 = 46,26), all matching the claim. Read the working-tree copy; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-squirrel-03"
+claim_hash = "0553cd89c7"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 has no spawn named fai_squirrel_03. Void barbarian_village.npc-spawns.toml has no fai_squirrel_03 row. It has squirrel_3 rows at line 46 (x 3033, y 3436 = local 25,44) and line 47 (x 3048, y 3418 = local 40,26), both matching the claim. Read the working-tree copy; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-1"
+claim_hash = "524ccba651"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 has no spawn named hunting_baby_raccoon_1. Void barbarian_village.npc-spawns.toml has no hunting_baby_raccoon_1 row. It has baby_raccoon_grey rows at line 56 (x 3048, y 3429 = local 40,37), line 57 (x 3054, y 3426 = 46,34), line 58 (x 3055, y 3432 = 47,40), line 59 (x 3059, y 3421 = 51,29) and line 60 (x 3061, y 3429 = 53,37), all matching the claim. Read the working-tree copy; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-delivery-guy"
+claim_hash = "26f5a96eb3"
+result = "ok"
+detail = "289 content/289/maps/n47_53.jm2 has no spawn named icemt_delivery_guy. Void barbarian_village.npc-spawns.toml has no icemt_delivery_guy row. It has a lakki_the_delivery_dwarf row at line 65 (x 3008, y 3434 = local 0,42), matching the claim. Read the working-tree copy; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

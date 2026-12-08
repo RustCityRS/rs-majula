@@ -1,0 +1,313 @@
+[[checks]]
+fact = "npc-jogre"
+claim_hash = "e701b3f72f"
+result = "ok"
+detail = "289 content/289/maps/n45_46.jm2 lines 14, 16, 17, 19, 20, 22, 25 are jogre: 0 16 1, 0 23 1, 0 38 19, 0 41 15, 0 43 41, 0 45 12, 0 51 43 = 7 spawns, matching 289 count 7. Tiles 0:16,1 0:23,1 0:38,19 0:41,15 0:43,41 0:45,12 +1 match. Void has no jogre rows in this square under this id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "6320bcb5f5"
+result = "ok"
+detail = "289 n45_46.jm2 (all 35 lines read): jungle_spider on lines 2-13 and 15, 13 total. Tiles 0:3,52 0:4,61 0:7,62 0:8,2 0:8,54 0:10,63 match lines 2-7; remaining 7 are 0:11,50 0:12,2 0:12,53 0:12,56 0:13,4 0:14,62 0:16,56."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungleforester-f"
+claim_hash = "7707d162d0"
+result = "ok"
+detail = "289 n45_46.jm2 (all 35 lines read): line 27 is '0 55 1: jungleforester_f', the only jungleforester_f spawn, so count 1 at [0:55,1]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-monkey-karamja-5"
+claim_hash = "1aafafffea"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (working tree; commit e235f58 not re-checked): baby_monkey_karamja_5 rows at lines 228-232 only, 5 rows. Local tiles (x-2880, y-2944): line 228 2930,2960 -> 50,16; line 229 2933,2963 -> 53,19; line 230 2934,2968 -> 54,24; line 231 2939,2975 -> 59,31; line 232 2941,2962 -> 61,18. No level fields. Numbers checked: 2880, 2943, 2944, 3007, 5, 228-232, 50,16, 53,19, 54,24, 59,31, 61,18 all match. 289 n45_46.jm2: grep for 'baby_monkey_karamja_5' finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frog-karamja"
+claim_hash = "e526fdd0cc"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (working tree; commit e235f58 not re-checked): frog_karamja rows at lines 71-75, 5 rows only. Lines 71-74 have level=1, line 75 has level=2. Local tiles: line 71 2884,2986 -> 1:4,42; line 72 2891,2990 -> 1:11,46; line 73 2919,2977 -> 1:39,33; line 74 2924,2970 -> 1:44,26; line 75 2893,3004 -> 2:13,60. Numbers checked: 5, 71-75, levels 1 and 2, and all five tile pairs match. 289 n45_46.jm2: grep for 'frog' finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-ant-worker"
+claim_hash = "5454266512"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (working tree; commit e235f58 not re-checked): giant_ant_worker rows at lines 150-163, 14 rows only. Local tiles: 150 2885,2991 -> 5,47; 151 2887,2980 -> 7,36; 152 2893,2984 -> 13,40; 153 2898,2991 -> 18,47; 154 2900,2974 -> 20,30; 155 2903,2973 -> 23,29; 156 2903,2978 -> 23,34; 157 2903,2984 -> 23,40; 158 2906,2970 -> 26,26; 159 2906,2976 -> 26,32; 160 2907,2979 -> 27,35; 161 2909,2969 -> 29,25; 162 2894,2978 level=1 -> 1:14,34; 163 2896,2976 level=1 -> 1:16,32. Numbers checked: 14, 150-163, levels 1, and all fourteen tile pairs match. 289 n45_46.jm2: grep for 'giant' finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-wasp"
+claim_hash = "7c8af33e16"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (working tree; commit e235f58 not re-checked): giant_wasp rows at lines 173-175, 3 rows only, all level=2. Local tiles: 173 2892,2988 -> 2:12,44; 174 2901,2981 -> 2:21,37; 175 2902,2973 -> 2:22,29. Numbers checked: 3, 173-175, level 2, and all three tile pairs match. 289 n45_46.jm2: grep for 'giant' finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-wasp-2"
+claim_hash = "9eb1852945"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (working tree; commit e235f58 not re-checked): giant_wasp_2 rows at lines 186-201, 16 rows only. Lines 186-198 have no level; lines 199-201 have level=1. Local tiles: 186 2886,2999 -> 6,55; 187 2887,2988 -> 7,44; 188 2890,2991 -> 10,47; 189 2891,2987 -> 11,43; 190 2891,2998 -> 11,54; 191 2892,3001 -> 12,57; 192 2902,2989 -> 22,45; 193 2902,2991 -> 22,47; 194 2920,2973 -> 40,29; 195 2920,2979 -> 40,35; 196 2921,2975 -> 41,31; 197 2925,2975 -> 45,31; 198 2925,2979 -> 45,35; 199 2894,3000 -> 1:14,56; 200 2917,2973 -> 1:37,29; 201 2928,2978 -> 1:48,34. Numbers checked: 16, 186-201, level 1, and all sixteen tile pairs match. 289 n45_46.jm2: grep for 'giant' finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-karamja"
+claim_hash = "9a3a0a6629"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (main = e235f58, working tree read): lines 125-134 are jungle_spider_karamja, all inside the square. Converted (minus 2880,2944): 125 16,39; 126 25,44; 127 29,36; 128 45,29; 129 9,60 (level 1); 130 15,44 (level 1); 131 24,49 (level 1); 132 38,36 (level 1); 133 47,28 (level 1); 134 18,58 (level 2). Count 10 matches. 289 n45_46.jm2: no jungle_spider_karamja name (only jungle_spider rows)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-karamja-2"
+claim_hash = "b6a4cbe6d6"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (main = e235f58, working tree read): lines 135-140 are jungle_spider_karamja_2, all inside the square. Converted: 135 16,45; 136 30,34; 137 40,32; 138 44,32; 139 20,47 (level 1); 140 40,38 (level 1). Count 6 matches. 289 n45_46.jm2: no jungle_spider_karamja_2 name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karamjan-jungle-eagle"
+claim_hash = "6efffe9a40"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (main = e235f58, working tree read): line 202 (2886,2983 -> 6,39, level 3) is karamjan_jungle_eagle. It is the only row, so count 1 matches. 289 n45_46.jm2: no karamjan_jungle_eagle name; only level-0 jungle_spider and jogre rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "f3367f44ba"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml (main = e235f58, working tree read): monkey_brown lines 32-40 are inside the square, count 9, with tiles 15,50 (L1); 18,52 (L1); 21,51 (L1); 14,37 (L2); 14,41 (L2); 16,56 (L2); 18,39 (L2); 20,44 (L2); 25,29 (L2). Lines 30-31 are outside (x 2787, 2869). 289 n45_46.jm2: no monkey_brown name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mosol-rei"
+claim_hash = "d35ee8f04f"
+result = "ok"
+detail = "289 content/289/maps/n45_46.jm2 line 1: '0 3 7: mosol_rei' (1 spawn, level 0 local 3,7). Void data/area/karamja/karamja.npc-spawns.toml line 82: mosol_rei x=2883 y=2951, no level field, so local 3,7 (2883-2880, 2951-2944). Numbers: 289 count 1, Void count 1, local 3,7, line 82; all match. Void read from working tree; e235f58 blob not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penwie"
+claim_hash = "4f0b8ea9c2"
+result = "ok"
+detail = "289 n45_46.jm2 has no penwie line (only jungle_spider/jogre/tribesman/snake/jungleforester_f). Void line 81: penwie x=2932 y=2972, no level, local 52,28 (2932-2880, 2972-2944). Numbers: Void count 1, line 81, 52,28; all match. Void read from working tree; e235f58 blob not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pernicious-parrot"
+claim_hash = "5021e9d4e7"
+result = "ok"
+detail = "289 n45_46.jm2 has no pernicious_parrot line. Void lines 176-185 are the 10 pernicious_parrot rows, all inside bounds; local coords and levels: l176 1:11,54; l177 1:15,46; l178 1:18,32; l179 2:2,40; l180 2:12,56; l181 2:16,38; l182 2:21,45; l183 2:42,26; l184 3:3,36; l185 3:15,34. Numbers: Void count 10; all ten coords/levels/lines match. Void read from working tree; e235f58 blob not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "1f0a3b8b45"
+result = "ok"
+detail = "289 n45_46.jm2 snake lines 21,23,24,26,28,29,30,33 = 8 spawns at level 0: 44,35; 47,33; 48,29; 53,37; 55,29; 56,42; 57,34; 59,41. Void karamja.npc-spawns.toml@e235f58 snake rows at lines 5-12 are in bounds (lines 28-29 are outside, x 2838/2860) = 8 spawns at local 49,45; 56,42; 59,41; 53,37; 57,34; 55,29; 48,29; 43,26. Counts 8 and 8 and listed tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tenacious-toucan"
+claim_hash = "db728274ce"
+result = "ok"
+detail = "289 n45_46.jm2 has no tenacious_toucan line. Void karamja.npc-spawns.toml@e235f58 tenacious_toucan rows at lines 141-149 are all in bounds = 9 spawns: 15,36 (L1); 26,45 (L1); 36,38 (L1); 44,31 (L1); 16,60 (L2); 25,32 (L2); 2,42 (L3); 9,32 (L3); 14,43 (L3). Count 9 and all tiles and levels match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tribesman"
+claim_hash = "1f3b5254b8"
+result = "ok"
+detail = "289 n45_46.jm2 tribesman lines 18,31,32,34,35 = 5 spawns at level 0: 38,43; 57,49; 58,51; 60,47; 62,51. Void karamja.npc-spawns.toml@e235f58 tribesman rows at lines 293-297 are in bounds = 5 spawns at 38,43; 57,49; 58,51; 60,47; 62,51. Other Void tribesman rows (lines 277-292) are outside the square. Counts 5 and 5 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-explorer-jungle"
+claim_hash = "cb045fdb7b"
+result = "ok"
+detail = "289 content/289/maps/n45_46.jm2 has no aluft_gnome_explorer_jungle; its 35 rows are named mosol_rei, jungle_spider, jogre, tribesman, snake and jungleforester_f. Void data/area/karamja/karamja.npc-spawns.toml line 81: penwie at x=2932, y=2972, which is local 52,28 (2932-2880, 2972-2944); no row with that name exists in the file. Numbers checked: 52, 28, line 81, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-ant-soldier"
+claim_hash = "0b76e12e98"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 164-172 are nine giant_ant_soldier rows, all inside x 2880-2943, z 2944-3007. Local tiles 3,50 / 8,39 / 9,37 / 11,39 / 11,50 / 22,38 / 25,38 / 25,41 / 1:21,37 match the claim; the level-1 row is line 172. 289 n45_46.jm2 has no giant_ant_soldier; it has 13 jungle_spider rows (lines 2-13 and 15) at the listed level:x,z tiles. Numbers checked: 9, 13, all listed tiles and line numbers, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-5"
+claim_hash = "88c8d911c0"
+result = "ok"
+detail = "289 n45_46.jm2 has no hunting_baby_monkey_5. Void karamja.npc-spawns.toml lines 228-232 are baby_monkey_karamja_5 at local 50,16 / 53,19 / 54,24 / 59,31 / 61,18 (for example 2930-2880=50, 2960-2944=16); no hunting_baby_monkey_5 row exists in the Void file. Numbers checked: all five tiles and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-3449"
+claim_hash = "f96ee75717"
+result = "ok"
+detail = "289 n45_46.jm2 has no jogre_3449; it has 7 jogre rows at lines 14, 16, 17, 19, 20, 22 and 25 (level:x,z 0:16,1 0:23,1 0:38,19 0:41,15 0:43,41 0:45,12 0:51,43). Void karamja.npc-spawns.toml lines 62-63 are jogre_pothole_dungeon at local 41,15 and 51,43; the other jogre_pothole_dungeon rows (lines 64-66) are outside the square. Numbers checked: 7, 41, 15, 51, 43, lines 62 and 63, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-3450"
+claim_hash = "2730f1873f"
+result = "ok"
+detail = "289 n45_46.jm2 has no jogre_3450; it has the same 7 jogre rows (lines 14, 16, 17, 19, 20, 22, 25). Void karamja.npc-spawns.toml lines 67-68 are jogre_pothole_dungeon_2 at local 23,1 and 45,12 (for example 2903-2880=23, 2945-2944=1). Numbers checked: 7, 23, 1, 45, 12, lines 67 and 68, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-ardougne"
+claim_hash = "76440fae42"
+result = "ok"
+detail = "289 n45_46.jm2 has no jogre_ardougne; it has 7 jogre rows (see jogre_3449). Void karamja.npc-spawns.toml lines 15-17 are jogre_ardougne at local 16,1 / 38,19 / 43,41 and lines 18-20 are at z 3043-3062, outside the square. Numbers checked: 3 in-square rows, 16, 1, 38, 19, 43, 41, lines 15, 16, 17, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon"
+claim_hash = "422f288648"
+result = "ok"
+detail = "289 n45_46.jm2 has no jogre_pothole_dungeon; it has the 7 jogre rows. Void karamja.npc-spawns.toml lines 62-63 are jogre_pothole_dungeon at local 41,15 and 51,43; lines 64-66 are at z 3046-3058, outside the square. Numbers checked: 2, 41, 15, 51, 43, lines 62 and 63, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon-2"
+claim_hash = "e88b483cf9"
+result = "ok"
+detail = "289 n45_46.jm2 has no jogre_pothole_dungeon_2; it has the 7 jogre rows. Void karamja.npc-spawns.toml lines 67-68 are jogre_pothole_dungeon_2 at local 23,1 and 45,12; lines 69-70 are at z 3052-3060, outside the square. Numbers checked: 2, 23, 1, 45, 12, lines 67 and 68, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-forester-2"
+claim_hash = "91c8f752de"
+result = "ok"
+detail = "289 n45_46.jm2 has no jungle_forester_2; it has one jungleforester_f row at line 27 (0 55 1, level:x,z 0:55,1). Void karamja.npc-spawns.toml line 80 is jungle_forester_2 at local 55,1 (2935-2880, 2945-2944); lines 78-79 are at x 2759 and 2792, outside the square. Numbers checked: 1, 55, 1, line 80, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "78b3103b2b"
+result = "ok"
+detail = "289 n45_46.jm2 has no jungle_spider_hazelmeres_island; it has the 13 jungle_spider rows listed in the claim. Void karamja.npc-spawns.toml lines 108-110 are jungle_spider_hazelmeres_island at local 8,2 / 12,2 / 13,4; lines 88-107 have x below 2880 and lines 111-125 have z 3032 or more, both outside the square. Numbers checked: 3 in-square rows, 8, 2, 12, 2, 13, 4, lines 108, 109, 110, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "a3826c7cee"
+result = "ok"
+detail = "289 content/289/maps/n45_46.jm2 (35 rows) has no row named monkey; its names are mosol_rei, jungle_spider, jogre, tribesman, snake, jungleforester_f. Void karamja.npc-spawns.toml (working-tree copy; no id monkey or roots_* in the file) has monkey_brown at lines 32-40: 1:15,50 (l32) 1:18,52 (l33) 1:21,51 (l34) 2:14,37 (l35) 2:14,41 (l36) 2:16,56 (l37) 2:18,39 (l38) 2:20,44 (l39) 2:25,29 (l40) = 9 rows, all inside the square (world = local + 2880,2944). Numbers checked: 9 rows, lines 32-40, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-bird-parrot"
+claim_hash = "c56c9f9094"
+result = "ok"
+detail = "289 n45_46.jm2 (35 rows) has no row named roots_bird_parrot. Void karamja.npc-spawns.toml (working-tree copy) has no id roots_*. pernicious_parrot at lines 176-185: 1:11,54 (l176) 1:15,46 (l177) 1:18,32 (l178) 2:2,40 (l179) 2:12,56 (l180) 2:16,38 (l181) 2:21,45 (l182) 2:42,26 (l183) 3:3,36 (l184) 3:15,34 (l185) = 10 rows, levels 1/1/1/2/2/2/2/2/3/3 match the prefixes. Numbers checked: 10 rows, lines 176-185, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-bird-toucan"
+claim_hash = "62cdb3d6bc"
+result = "ok"
+detail = "289 n45_46.jm2 (35 rows) has no row named roots_bird_toucan. Void karamja.npc-spawns.toml (working-tree copy) has no id roots_*. tenacious_toucan at lines 141-149: 1:15,36 (l141) 1:26,45 (l142) 1:36,38 (l143) 1:44,31 (l144) 2:16,60 (l145) 2:25,32 (l146) 3:2,42 (l147) 3:9,32 (l148) 3:14,43 (l149) = 9 rows, levels match. Numbers checked: 9 rows, lines 141-149, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-giant-ant-soldier"
+claim_hash = "ba1802a1cd"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_giant_ant_soldier. 289 jungle_spider rows: 13 (lines 2-13 and 15), coordinates 0:3,52 0:4,61 0:7,62 0:8,2 0:8,54 0:10,63 0:11,50 0:12,2 0:12,53 0:12,56 0:13,4 0:14,62 0:16,56 all match. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has giant_ant_soldier at lines 164-172: 3,50 (l164) 8,39 (l165) 9,37 (l166) 11,39 (l167) 11,50 (l168) 22,38 (l169) 25,38 (l170) 25,41 (l171) 1:21,37 (l172) = 9 rows. Numbers checked: 13 rows, 9 rows, lines 164-172, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-giant-ant-worker"
+claim_hash = "fa74a21390"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_giant_ant_worker. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has giant_ant_worker at lines 150-163: 5,47 (l150) 7,36 (l151) 13,40 (l152) 18,47 (l153) 20,30 (l154) 23,29 (l155) 23,34 (l156) 23,40 (l157) 26,26 (l158) 26,32 (l159) 27,35 (l160) 29,25 (l161) 1:14,34 (l162) 1:16,32 (l163) = 14 rows. Numbers checked: 14 rows, lines 150-163, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-giant-eagle"
+claim_hash = "f475eb5b06"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_giant_eagle. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has karamjan_jungle_eagle at line 202: 3:6,39 (2886,2983 level 3). Numbers checked: line 202, coordinates 6,39, level 3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-giant-wasp"
+claim_hash = "b6302085f5"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_giant_wasp. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has giant_wasp at lines 173-175: 2:12,44 (l173) 2:21,37 (l174) 2:22,29 (l175) = 3 rows. Numbers checked: 3 rows, lines 173-175, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-giant-wasp-shadow"
+claim_hash = "644b8eafac"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_giant_wasp_shadow. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has giant_wasp_2 at lines 186-201: 6,55 7,44 10,47 11,43 11,54 12,57 22,45 22,47 40,29 40,35 41,31 45,31 45,35 (l186-198, level 0) and 1:14,56 1:37,29 1:48,34 (l199-201) = 16 rows, all coordinates match. Numbers checked: 16 rows, lines 186-201, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-posion-frog"
+claim_hash = "f2637ef6b4"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_posion_frog. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has frog_karamja at lines 71-75: 1:4,42 (l71) 1:11,46 (l72) 1:39,33 (l73) 1:44,26 (l74) 2:13,60 (l75) = 5 rows. Numbers checked: 5 rows, lines 71-75, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-spider-01"
+claim_hash = "36f94f7c79"
+result = "ok"
+detail = "289 n45_46.jm2 has no row named roots_spider_01. Void karamja.npc-spawns.toml (working-tree copy; no id roots_*) has jungle_spider_karamja at lines 125-134: 16,39 (l125) 25,44 (l126) 29,36 (l127) 45,29 (l128) 1:9,60 (l129) 1:15,44 (l130) 1:24,49 (l131) 1:38,36 (l132) 1:47,28 (l133) 2:18,58 (l134) = 10 rows, levels match. Numbers checked: 10 rows, lines 125-134, all coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-spider-02"
+claim_hash = "c8e85505c5"
+result = "ok"
+detail = "289 side: content/289/maps/n45_46.jm2 has no spawn names, only type names (for example line 15 '0 16 56: jungle_spider'). A grep of content/289/maps finds no 'roots_spider' anywhere, so no spawn named roots_spider_02 exists. Void side: data/area/karamja/karamja.npc-spawns.toml lines 135-140 are all id 'jungle_spider_karamja_2' and none is 'roots_spider_02' (grep of data/area/karamja finds no 'roots_spider'). Numbers checked: the six rows map to local (16,45), (30,34), (40,32), (44,32), (20,47) level 1, (40,38) level 1 using base x 2880 and z 2944, matching the claim's coordinates and level prefixes on lines 139-140 only. Void commit e235f58 is a code source, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

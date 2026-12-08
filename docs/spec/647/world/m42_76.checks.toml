@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-evil-dave-ruins-of-uzer"
+claim_hash = "58218cce3c"
+result = "ok"
+detail = "ruins_of_uzer.npc-spawns.toml line 7: { id = 'evil_dave_ruins_of_uzer', x = 2721, y = 4910 }. Local tile 2721-2688 = 33, 4910-4864 = 46, so [33,46]. It is the only evil_dave_ruins_of_uzer row in the square, so count 1. Numbers checked: 1, 33, 46, line 7. Working-tree copy, not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evil-dave-ruins-of-uzer-2"
+claim_hash = "5474be78a4"
+result = "ok"
+detail = "ruins_of_uzer.npc-spawns.toml line 12: { id = 'evil_dave_ruins_of_uzer_2', x = 2723, y = 4897 }. Local tile 2723-2688 = 35, 4897-4864 = 33, so [35,33]. It is the only evil_dave_ruins_of_uzer_2 row in the square, so count 1. Numbers checked: 1, 35, 33, line 12. Working-tree copy, not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "335e0c3cc4"
+result = "ok"
+detail = "ghost.npc-spawns.toml line 24: { id = 'ghost', x = 2714, y = 4892 }. Local tile 2714-2688 = 26, 4892-4864 = 28, so [26,28]. It is the only 'ghost' row inside the square (other ghost rows are at other coordinates), so count 1. Numbers checked: 1, 26, 28, line 24. Working-tree copy, not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-2"
+claim_hash = "fa75c426da"
+result = "ok"
+detail = "ghost.npc-spawns.toml line 25: { id = 'ghost_2', x = 2731, y = 4893 }. Local tile 2731-2688 = 43, 4893-4864 = 29, so [43,29]. It is the only ghost_2 row inside the square, so count 1. Numbers checked: 1, 43, 29, line 25. Working-tree copy, not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-3"
+claim_hash = "3018413d40"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 26: { id = \"ghost_3\", x = 2712, y = 4898 }. Local x = 2712-2688 = 24, local z = 4898-4864 = 34. Matches claim [24,34 (line 26)], count 1. Row has no level field. Numbers checked: 24, 34, 26, 2688, 4864, 2712, 4898. Caveat: Bash was unavailable, so I read the Void working tree (~/src/void), not the pinned commit e235f58; I could not confirm the tree matches that revision."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-5"
+claim_hash = "b072c163f1"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 27: { id = \"ghost_5\", x = 2712, y = 4908 }. Local x = 2712-2688 = 24, local z = 4908-4864 = 44. Matches claim [24,44 (line 27)], count 1. Row has no level field. Numbers checked: 24, 44, 27, 2688, 4864, 2712, 4908. Caveat: working tree read, not the pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-7"
+claim_hash = "3c58db5da0"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 28: { id = \"ghost_7\", x = 2730, y = 4907 }. Local x = 2730-2688 = 42, local z = 4907-4864 = 43. Matches claim [42,43 (line 28)], count 1. Row has no level field. Numbers checked: 42, 43, 28, 2688, 4864, 2730, 4907. Caveat: working tree read, not the pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-strange-implement"
+claim_hash = "88b6b72448"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.item-spawns.toml line 3: { id = \"strange_implement\", x = 2713, y = 4913, delay = 10, members = true }. Local x = 2713-2688 = 25, local z = 4913-4864 = 49, delay = 10. Matches claim 0:25,49 and delay 10, count 1. Numbers checked: 25, 49, 10, 3, 2688, 4864, 2713, 4913. Note: the item name strange_implement has no match in content/647/scripts/_unpack/all.obj (grep returned nothing), which the claim's note already records; this does not change the Void spawn check. Caveat: working tree read, not the pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-agrith-dave-at-portal"
+claim_hash = "70cd2debc9"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58 line 7: { id = 'evil_dave_ruins_of_uzer', x = 2721, y = 4910 }. Local = 2721-2688 = 33, 4910-4864 = 46, so [33,46] matches. No row named agrith_dave_at_portal exists in the Void repo (grep for agrith_dave returned nothing). Numbers: 2688, 2751, 4864, 4927 are the mapsquare (42,76) bounds (42*64, 76*64, +63); the source does not state them and the row falls inside them. 33, 46, 7 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-agrith-dave-in-passage"
+claim_hash = "913f7aa8bf"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58 line 12: { id = 'evil_dave_ruins_of_uzer_2', x = 2723, y = 4897 }. Local = 2723-2688 = 35, 4897-4864 = 33, so [35,33] matches. No row named agrith_dave_in_passage exists in the Void repo. Numbers: 2688, 2751, 4864, 4927 are the mapsquare bounds, not stated in the source; the row falls inside them. 35, 33, 12 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost2"
+claim_hash = "8c974413d8"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58 line 25: { id = 'ghost_2', x = 2731, y = 4893 }. Local = 2731-2688 = 43, 4893-4864 = 29, so [43,29] matches. No row named ghost2 exists in the Void repo. Numbers: 2688, 2751, 4864, 4927 are the mapsquare bounds, not stated in the source; the row falls inside them. 43, 29, 25 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost3"
+claim_hash = "b944685299"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58 line 26: { id = 'ghost_3', x = 2712, y = 4898 }. Local = 2712-2688 = 24, 4898-4864 = 34, so [24,34] matches. No row named ghost3 exists in the Void repo. Numbers: 2688, 2751, 4864, 4927 are the mapsquare bounds, not stated in the source; the row falls inside them. 24, 34, 26 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost5"
+claim_hash = "532945b4b9"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58 line 27: { id = 'ghost_5', x = 2712, y = 4908 }. Local = 2712-2688 = 24, 4908-4864 = 44, so [24,44] matches. No row named ghost5 exists in the Void repo. Numbers: 2688, 2751, 4864, 4927 are the mapsquare bounds, not stated in the source; the row falls inside them. 24, 44, 27 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost7"
+claim_hash = "671bf9a6b4"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58 line 28: { id = 'ghost_7', x = 2730, y = 4907 }. Local = 2730-2688 = 42, 4907-4864 = 43, so [42,43] matches. No row named ghost7 exists in the Void repo. Numbers: 2688, 2751, 4864, 4927 are the mapsquare bounds, not stated in the source; the row falls inside them. 42, 43, 28 match the source. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"

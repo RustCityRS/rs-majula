@@ -85,14 +85,119 @@ kind = "cache"
 ref = "loc:deadtree2"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 (+2 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n44_54.jm2"
+
+[[sources]]
+id = "void-npc-austri"
+kind = "void"
+ref = "data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-big-wolf-2"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-bleemadge"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-shopkeeper-2"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grim-grimgnash"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grimgnash"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-giant-light"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-giant-light-hair"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-warrior"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant2"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant3"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icewarrior"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pilot-white-wolf"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tunnel-dwarf"
+kind = "void"
+ref = "data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tunnel-dwarf1"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vanessa"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vestri"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-white-wolf"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-white-wolf-level-38"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-whitewolf"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-whitewolf-sentry"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wolfpack-leader-whiter"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/white_wolf_mountain.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -203,251 +308,270 @@ impl = "content/647/maps/l44_54.jm2:1"
 [[facts]]
 id = "npc-austri"
 section = "spawns"
-claim = "Spawns of austri: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,27]"
-sources = ["void-npc"]
+claim = "Spawns of austri inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,27 (line 13)]. The 289 map file for this square has no spawn named austri; it has rows named tunnel_dwarf (not austri) at level:x,z [0:4,31 0:5,31 0:60,27 0:61,27] (4 rows in the file)"
+sources = ["s289-n", "void-npc-austri"]
 status = "gap"
 see = "npcs/austri"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-big-wolf-2"
 section = "spawns"
-claim = "Spawns of big_wolf_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,41]"
-sources = ["void-npc"]
+claim = "Spawns of big_wolf_2 inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,41 (line 9)]. The 289 map file for this square has no spawn named big_wolf_2; it has rows named wolfpack_leader (not big_wolf_2) at level:x,z [0:24,41] (1 rows in the file)"
+sources = ["s289-n", "void-npc-big-wolf-2"]
 status = "gap"
 see = "npcs/big_wolf_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-bleemadge"
 section = "spawns"
-claim = "Spawns of captain_bleemadge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,42]"
-sources = ["void-npc"]
+claim = "Spawns of captain_bleemadge inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 21)]. The 289 map file for this square has no spawn named captain_bleemadge"
+sources = ["s289-n", "void-npc-captain-bleemadge"]
 status = "gap"
 see = "npcs/captain_bleemadge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-shopkeeper-2"
 section = "spawns"
-claim = "Spawns of farming_shopkeeper_2: 647 file 1. Tiles (level:x,z): 647 [0:4,6]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_shopkeeper_2. Void's spawn rows for this square have no row named farming_shopkeeper_2; it has rows named vanessa (not farming_shopkeeper_2) at Void local x,z (level: prefix only where the Void row has a level field) [4,6 (line 45)]"
+sources = ["s289-n", "void-npc-farming-shopkeeper-2"]
 status = "gap"
 see = "npcs/farming_shopkeeper_2"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:4,6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gnomepilot"
 section = "spawns"
-claim = "Spawns of gnomepilot: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:31,43]"
+claim = "Spawns of gnomepilot inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,43]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/gnomepilot"
-note = "IMPL GAP: 289 spawns not in 647: 0:31,43; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:31,43; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grim-grimgnash"
 section = "spawns"
-claim = "Spawns of grim_grimgnash: 647 file 1. Tiles (level:x,z): 647 [0:49,40]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named grim_grimgnash. Void's spawn rows for this square have no row named grim_grimgnash; it has rows named grimgnash (not grim_grimgnash) at Void local x,z (level: prefix only where the Void row has a level field) [49,40 (line 22)]"
+sources = ["s289-n", "void-npc-grim-grimgnash"]
 status = "gap"
 see = "npcs/grim_grimgnash"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grimgnash"
 section = "spawns"
-claim = "Spawns of grimgnash: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,40]"
-sources = ["void-npc"]
+claim = "Spawns of grimgnash inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,40 (line 22)]. The 289 map file for this square has no spawn named grimgnash"
+sources = ["s289-n", "void-npc-grimgnash"]
 status = "gap"
 see = "npcs/grimgnash"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-light"
 section = "spawns"
-claim = "Spawns of ice_giant_light: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,53]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_light inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,53 (line 23)]. The 289 map file for this square has no spawn named ice_giant_light"
+sources = ["s289-n", "void-npc-ice-giant-light"]
 status = "gap"
 see = "npcs/ice_giant_light"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-light-hair"
 section = "spawns"
-claim = "Spawns of ice_giant_light_hair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:1,56]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_light_hair inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,56 (line 24)]. The 289 map file for this square has no spawn named ice_giant_light_hair"
+sources = ["s289-n", "void-npc-ice-giant-light-hair"]
 status = "gap"
 see = "npcs/ice_giant_light_hair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-warrior"
 section = "spawns"
-claim = "Spawns of ice_warrior: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:31,58 0:34,56]"
-sources = ["void-npc"]
+claim = "Spawns of ice_warrior inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,58 (line 19) 34,56 (line 20)]. The 289 map file for this square has no spawn named ice_warrior; it has rows named icewarrior (not ice_warrior) at level:x,z [0:31,58 0:34,56] (2 rows in the file)"
+sources = ["s289-n", "void-npc-ice-warrior"]
 status = "gap"
 see = "npcs/ice_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant"
 section = "spawns"
-claim = "Spawns of icegiant: 647 file 0, 289 2. Tiles (level:x,z): 647 none; 289 [0:1,58 0:8,54]"
+claim = "Spawns of icegiant inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:1,58 0:8,54]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/icegiant"
-note = "IMPL GAP: 289 spawns not in 647: 0:1,58 0:8,54"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:1,58 0:8,54"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant2"
 section = "spawns"
-claim = "Spawns of icegiant2: 647 file 1. Tiles (level:x,z): 647 [0:5,53]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant2. Void's spawn rows for this square have no row named icegiant2; it has rows named ice_giant_light (not icegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [5,53 (line 23)]"
+sources = ["s289-n", "void-npc-icegiant2"]
 status = "gap"
 see = "npcs/icegiant2"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant3"
 section = "spawns"
-claim = "Spawns of icegiant3: 647 file 1. Tiles (level:x,z): 647 [0:1,56]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant3. Void's spawn rows for this square have no row named icegiant3; it has rows named ice_giant_light_hair (not icegiant3) at Void local x,z (level: prefix only where the Void row has a level field) [1,56 (line 24)]"
+sources = ["s289-n", "void-npc-icegiant3"]
 status = "gap"
 see = "npcs/icegiant3"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:1,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icewarrior"
 section = "spawns"
-claim = "Spawns of icewarrior: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:31,58 0:34,56]; 289 [0:31,58 0:34,56]"
-sources = ["s289-n"]
+claim = "Spawns of icewarrior inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:31,58 0:34,56]"
+sources = ["s289-n", "void-npc-icewarrior"]
 status = "gap"
 see = "npcs/icewarrior"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:31,58 0:34,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pack-wolf"
 section = "spawns"
-claim = "Spawns of pack_wolf: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51]"
+claim = "Spawns of pack_wolf inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/pack_wolf"
-note = "IMPL GAP: 289 spawns not in 647: 0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pilot-white-wolf"
 section = "spawns"
-claim = "Spawns of pilot_white_wolf: 647 file 1. Tiles (level:x,z): 647 [0:32,42]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named pilot_white_wolf. Void's spawn rows for this square have no row named pilot_white_wolf; it has rows named captain_bleemadge (not pilot_white_wolf) at Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 21)]"
+sources = ["s289-n", "void-npc-pilot-white-wolf"]
 status = "gap"
 see = "npcs/pilot_white_wolf"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tunnel-dwarf"
 section = "spawns"
-claim = "Spawns of tunnel_dwarf: 647 file 1, 289 4. Tiles (level:x,z): 647 [0:60,27]; 289 [0:4,31 0:5,31 0:60,27 0:61,27]"
-sources = ["s289-n"]
+claim = "Spawns of tunnel_dwarf inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:4,31 0:5,31 0:60,27 0:61,27]"
+sources = ["s289-n", "void-npc-tunnel-dwarf"]
 status = "gap"
 see = "npcs/tunnel_dwarf"
 impl = "content/647/maps/n44_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:4,31 0:5,31 0:61,27"
+note = "ours (647 spawn file, impl): 1 at [0:60,27]; IMPL GAP: 289 spawns not in 647: 0:4,31 0:5,31 0:61,27"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tunnel-dwarf1"
 section = "spawns"
-claim = "Spawns of tunnel_dwarf1: 647 file 1. Tiles (level:x,z): 647 [0:4,31]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tunnel_dwarf1; it has rows named tunnel_dwarf (not tunnel_dwarf1) at level:x,z [0:4,31 0:5,31 0:60,27 0:61,27] (4 rows in the file). Void's spawn rows for this square have no row named tunnel_dwarf1; it has rows named vestri (not tunnel_dwarf1) at Void local x,z (level: prefix only where the Void row has a level field) [4,31 (line 51)]"
+sources = ["s289-n", "void-npc-tunnel-dwarf1"]
 status = "gap"
 see = "npcs/tunnel_dwarf1"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:4,31]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vanessa"
 section = "spawns"
-claim = "Spawns of vanessa: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:4,6]"
-sources = ["void-npc"]
+claim = "Spawns of vanessa inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,6 (line 45)]. The 289 map file for this square has no spawn named vanessa"
+sources = ["s289-n", "void-npc-vanessa"]
 status = "gap"
 see = "npcs/vanessa"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vestri"
 section = "spawns"
-claim = "Spawns of vestri: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:4,31]"
-sources = ["void-npc"]
+claim = "Spawns of vestri inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,31 (line 51)]. The 289 map file for this square has no spawn named vestri; it has rows named tunnel_dwarf (not vestri) at level:x,z [0:4,31 0:5,31 0:60,27 0:61,27] (4 rows in the file)"
+sources = ["s289-n", "void-npc-vestri"]
 status = "gap"
 see = "npcs/vestri"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-white-wolf"
 section = "spawns"
-claim = "Spawns of white_wolf: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:30,21 0:44,36 0:50,42]"
-sources = ["void-npc"]
+claim = "Spawns of white_wolf inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,21 (line 12) 44,36 (line 10) 50,42 (line 11)]. The 289 map file for this square has no spawn named white_wolf; it has rows named whitewolf_sentry (not white_wolf) at level:x,z [0:30,21 0:31,18 0:44,36 0:49,53] (4 rows in the file)"
+sources = ["s289-n", "void-npc-white-wolf"]
 status = "gap"
 see = "npcs/white_wolf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-white-wolf-level-38"
 section = "spawns"
-claim = "Spawns of white_wolf_level_38: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:15,59 0:17,57 0:20,39 0:21,43 0:23,46 0:23,50 +6]"
-sources = ["void-npc"]
+claim = "Spawns of white_wolf_level_38 inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,59 (line 13) 17,57 (line 14) 20,39 (line 8) 21,43 (line 7) 23,46 (line 6) 23,50 (line 4) 26,48 (line 5) 28,51 (line 3) 32,31 (line 17) 34,28 (line 18) 38,53 (line 15) 40,52 (line 16)]. The 289 map file for this square has no spawn named white_wolf_level_38; it has rows named pack_wolf (not white_wolf_level_38) at level:x,z [0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51] (6 rows in the file); rows named whitewolf (not white_wolf_level_38) at level:x,z [0:15,59 0:17,57 0:32,31 0:34,28 0:38,53 0:40,52] (6 rows in the file)"
+sources = ["s289-n", "void-npc-white-wolf-level-38"]
 status = "gap"
 see = "npcs/white_wolf_level_38"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-whitewolf"
 section = "spawns"
-claim = "Spawns of whitewolf: 647 file 12, 289 6. Tiles (level:x,z): 647 [0:15,59 0:17,57 0:20,39 0:21,43 0:23,46 0:23,50 +6]; 289 [0:15,59 0:17,57 0:32,31 0:34,28 0:38,53 0:40,52]"
-sources = ["s289-n"]
+claim = "Spawns of whitewolf inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:15,59 0:17,57 0:32,31 0:34,28 0:38,53 0:40,52]"
+sources = ["s289-n", "void-npc-whitewolf"]
 status = "gap"
 see = "npcs/whitewolf"
 impl = "content/647/maps/n44_54.jm2:1"
-note = "647 spawns not in 289: 0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51"
+note = "ours (647 spawn file, impl): 12 at [0:15,59 0:17,57 0:20,39 0:21,43 0:23,46 0:23,50 +6]; 647 spawns not in 289: 0:20,39 0:21,43 0:23,46 0:23,50 0:26,48 0:28,51"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-whitewolf-sentry"
 section = "spawns"
-claim = "Spawns of whitewolf_sentry: 647 file 3, 289 4. Tiles (level:x,z): 647 [0:30,21 0:44,36 0:50,42]; 289 [0:30,21 0:31,18 0:44,36 0:49,53]"
-sources = ["s289-n"]
+claim = "Spawns of whitewolf_sentry inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:30,21 0:31,18 0:44,36 0:49,53]"
+sources = ["s289-n", "void-npc-whitewolf-sentry"]
 status = "gap"
 see = "npcs/whitewolf_sentry"
 impl = "content/647/maps/n44_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:31,18 0:49,53; 647 spawns not in 289: 0:50,42"
+note = "ours (647 spawn file, impl): 3 at [0:30,21 0:44,36 0:50,42]; IMPL GAP: 289 spawns not in 647: 0:31,18 0:49,53; 647 spawns not in 289: 0:50,42"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wolfpack-leader"
 section = "spawns"
-claim = "Spawns of wolfpack_leader: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:24,41]"
+claim = "Spawns of wolfpack_leader inside this mapsquare (world x 2816-2879, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:24,41]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/wolfpack_leader"
-note = "IMPL GAP: 289 spawns not in 647: 0:24,41"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:24,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wolfpack-leader-whiter"
 section = "spawns"
-claim = "Spawns of wolfpack_leader_whiter: 647 file 1. Tiles (level:x,z): 647 [0:24,41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named wolfpack_leader_whiter; it has rows named wolfpack_leader (not wolfpack_leader_whiter) at level:x,z [0:24,41] (1 rows in the file). Void's spawn rows for this square have no row named wolfpack_leader_whiter; it has rows named big_wolf_2 (not wolfpack_leader_whiter) at Void local x,z (level: prefix only where the Void row has a level field) [24,41 (line 9)]"
+sources = ["s289-n", "void-npc-wolfpack-leader-whiter"]
 status = "gap"
 see = "npcs/wolfpack_leader_whiter"
 impl = "content/647/maps/n44_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

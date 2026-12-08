@@ -30,7 +30,32 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-gargh-castle-wars"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogre-hunter1"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogre-hunter2"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scarg-castle-wars"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swamp-toad-feldip-hills"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-toad"
 kind = "void"
 ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
 
@@ -54,56 +79,62 @@ impl = "content/647/maps/l37_47.jm2:1"
 [[facts]]
 id = "npc-gargh-castle-wars"
 section = "spawns"
-claim = "Spawns of gargh_castle_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,45]"
-sources = ["void-npc"]
+claim = "Spawns of gargh_castle_wars inside this mapsquare (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,45 (line 33)]"
+sources = ["void-npc-gargh-castle-wars"]
 status = "gap"
 see = "npcs/gargh_castle_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogre-hunter1"
 section = "spawns"
-claim = "Spawns of ogre_hunter1: 647 file 1. Tiles (level:x,z): 647 [0:45,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named ogre_hunter1; it has rows named gargh_castle_wars (not ogre_hunter1) at Void local x,z (level: prefix only where the Void row has a level field) [45,45 (line 33)]"
+sources = ["void-npc-ogre-hunter1"]
+status = "gap"
 see = "npcs/ogre_hunter1"
 impl = "content/647/maps/n37_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ogre-hunter2"
 section = "spawns"
-claim = "Spawns of ogre_hunter2: 647 file 1. Tiles (level:x,z): 647 [0:12,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named ogre_hunter2; it has rows named scarg_castle_wars (not ogre_hunter2) at Void local x,z (level: prefix only where the Void row has a level field) [12,35 (line 34)]"
+sources = ["void-npc-ogre-hunter2"]
+status = "gap"
 see = "npcs/ogre_hunter2"
 impl = "content/647/maps/n37_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scarg-castle-wars"
 section = "spawns"
-claim = "Spawns of scarg_castle_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,35]"
-sources = ["void-npc"]
+claim = "Spawns of scarg_castle_wars inside this mapsquare (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,35 (line 34)]"
+sources = ["void-npc-scarg-castle-wars"]
 status = "gap"
 see = "npcs/scarg_castle_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-swamp-toad-feldip-hills"
 section = "spawns"
-claim = "Spawns of swamp_toad_feldip_hills: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:23,45 0:24,43 0:26,35 0:26,37 0:26,48 0:27,44 +6]"
-sources = ["void-npc"]
+claim = "Spawns of swamp_toad_feldip_hills inside this mapsquare (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,45 (line 20) 24,43 (line 21) 26,35 (line 22) 26,37 (line 23) 26,48 (line 24) 27,44 (line 25) 29,32 (line 26) 29,45 (line 27) 30,39 (line 28) 31,38 (line 29) 32,32 (line 30) 34,34 (line 31)]"
+sources = ["void-npc-swamp-toad-feldip-hills"]
 status = "gap"
 see = "npcs/swamp_toad_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-toad"
 section = "spawns"
-claim = "Spawns of toad: 647 file 12. Tiles (level:x,z): 647 [0:23,45 0:24,43 0:26,35 0:26,37 0:26,48 0:27,44 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named toad; it has rows named swamp_toad_feldip_hills (not toad) at Void local x,z (level: prefix only where the Void row has a level field) [23,45 (line 20) 24,43 (line 21) 26,35 (line 22) 26,37 (line 23) 26,48 (line 24) 27,44 (line 25) 29,32 (line 26) 29,45 (line 27) 30,39 (line 28) 31,38 (line 29) 32,32 (line 30) 34,34 (line 31)]"
+sources = ["void-npc-toad"]
+status = "gap"
 see = "npcs/toad"
 impl = "content/647/maps/n37_47.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:23,45 0:24,43 0:26,35 0:26,37 0:26,48 0:27,44 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

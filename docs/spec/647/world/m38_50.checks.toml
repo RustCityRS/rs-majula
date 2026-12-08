@@ -1,0 +1,210 @@
+[[checks]]
+fact = "npc-chaosmonk2"
+claim_hash = "c2057a5089"
+result = "ok"
+detail = "289 content/289/maps/n38_50.jm2 lines 1,2,9,12,15,18,19,21,22: chaosmonk2 at local (22,47) (23,40) (33,48) (36,43) (38,43) (41,41) (42,48) (45,38) (45,44), count 9, matching the claim's six listed tiles plus +3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "0a8bccfd95"
+result = "ok"
+detail = "289 content/289/maps/n38_50.jm2 line 3: 0 28 0 darkbear; line 23: 0 46 0 darkbear. Count 2, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-of-scorpius"
+claim_hash = "b082244ec8"
+result = "ok"
+detail = "289 n38_50.jm2 line 7: '0 33 27: spirit_of_scorpius' -> level 0 [33,27]; 1 spawn, no other spirit_of_scorpius line in the file. 289 is the only cited source for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorakghost"
+claim_hash = "d3b7b0951e"
+result = "ok"
+detail = "289 n38_50.jm2 lines 4, 5, 6, 11, 13, 20: '0 28 23', '0 32 23', '0 33 20', '0 36 21', '0 37 26', '0 44 23' zamorakghost -> 6 spawns at level 0 matching the claim's tiles. 289 is the only cited source for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-grave-scorpion"
+claim_hash = "6f7601bace"
+result = "ok"
+detail = "289 n38_50.jm2 lines 8, 10, 14, 16, 17 are grave_scorpion at 0 33 29, 0 35 28, 0 38 30, 0 39 22, 0 40 24 (count 5). Void scorpion.npc-spawns.toml lines 97-101 are grave_scorpion at (2465,3229), (2467,3228), (2470,3230), (2471,3222), (2472,3224), which are local 33,29 / 35,28 / 38,30 / 39,22 / 40,24 (count 5). Claim numbers 5, 33, 29, 35, 28, 38, 30, 39, 22, 40, 24, 97-101 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "1f622e620e"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml line 13: hill_giant at (2438,3218), local 6,18, inside the square (count 1). Only that exact name matches. 289 n38_50.jm2 has no hill_giant. Claim numbers 1, 6, 18, 13 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-2"
+claim_hash = "815862e955"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml line 14: hill_giant_2 at (2441,3217), local 9,17, inside the square (count 1). 289 n38_50.jm2 has no hill_giant_2. Claim numbers 1, 9, 17, 14 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "717513f1df"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml line 15: hill_giant_3 at (2439,3212), local 7,12, inside the square (count 1). 289 n38_50.jm2 has no hill_giant_3. Claim numbers 1, 7, 12, 15 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4"
+claim_hash = "1b7f15ecee"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml line 16: hill_giant_4 at (2438,3208), local 6,8, inside the square (count 1). 289 n38_50.jm2 has no hill_giant_4. Claim numbers 1, 6, 8, 16 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-5"
+claim_hash = "aa472734f9"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml has exactly one hill_giant_5 row, line 17, at 2443,3211 = local 11,11, inside the square bounds (the 2432-2495 / 3200-3263 bounds come from the task header, not the file). 289 n38_50.jm2 has no hill_giant_5. Read from the working tree, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-6"
+claim_hash = "3d23913953"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml has exactly one hill_giant_6 row, line 18, at 2445,3209 = local 13,9, inside the square bounds. 289 n38_50.jm2 has no hill_giant_6. Read from the working tree, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mage-of-zamorak-ourania"
+claim_hash = "b8bc2df0a1"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml has two mage_of_zamorak_ourania rows inside the square: line 3 at 2455,3233 = local 23,33, and line 35 at 2455,3232 = local 23,32. 289 n38_50.jm2 has no mage_of_zamorak_ourania. Read from the working tree, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-salamander"
+claim_hash = "bbc575e407"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml has nine red_salamander rows in the square, lines 26-34, at local 15,28 / 16,25 / 17,25 / 21,21 / 32,51 / 36,42 / 40,39 / 42,37 / 44,36. 289 n38_50.jm2 has no red_salamander. Read from the working tree, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "e0284183d0"
+result = "ok"
+detail = "289 content/289/maps/o38_50.jm2: grep for 'bones' returns 13 lines, all 'bones 1' at level 0 with tiles 21,30 / 23,20 / 24,30 / 24,34 / 25,24 / 27,22 / 29,30 / 34,26 / 38,17 / 38,23 / 44,24 / 48,19 / 52,21 (lines 1-13 of the shown match list), which matches the claim's 13 and its tile list. Void data/area/kandarin/ourania/ourania.item-spawns.toml@e235f58 lines 3-12 are 10 bones rows, which convert to local tiles 21,30 (line 3) / 23,34 (line 4) / 23,20 (line 5) / 27,22 (line 6) / 34,26 (line 7) / 38,17 (line 8) / 38,23 (line 9) / 44,24 (line 10) / 48,19 (line 11) / 52,21 (line 12). Every row has delay = 100 and no other bones rows exist. Numbers checked: 13 (289 count), 10 (Void count), 100 (delay), line numbers 3-12, +7 (13 minus the 6 listed), and bounds 2432/2495/3200/3263. All match. Void and 289 are code sources, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-bear"
+claim_hash = "1be32b50c3"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml (working tree, not verified at e235f58): black_bear at (2460,3200) and (2478,3200), i.e. local 28,0 and 46,0, both inside the square; count 2 matches. 289 content/289/maps/n38_50.jm2 lines 3 and 23 are darkbear at 0 28 0 and 0 46 0; no black_bear row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-ourania"
+claim_hash = "bb8807024a"
+result = "ok"
+detail = "Void data/area/kandarin/ourania/ourania.npc-spawns.toml (working tree, not verified at e235f58), lines 19-24: ghost_ourania at local 28,23 / 32,23 / 33,20 / 36,21 / 37,26 / 44,23; count 6 matches. 289 n38_50.jm2 lines 4-23 contain no ghost_ourania, and the zamorakghost rows at the same tiles are at lines 4, 5, 6, 11, 13, 20."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant"
+claim_hash = "93cb1b8dc8"
+result = "ok"
+detail = "289 n38_50.jm2: no row named giant (names are chaosmonk2, darkbear, zamorakghost, spirit_of_scorpius, grave_scorpion). Void ourania.npc-spawns.toml line 13: hill_giant at (2438,3218) = local 6,18; no row named giant."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4689"
+claim_hash = "893bbf0cf4"
+result = "ok"
+detail = "289 n38_50.jm2: no hill_giant_4689 row. Void ourania.npc-spawns.toml line 14: hill_giant_2 at (2441,3217) = local 9,17; no hill_giant_4689 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "85cdd646fd"
+result = "ok"
+detail = "289 n38_50.jm2: no hill_giant_4690 row. Void ourania.npc-spawns.toml line 15: hill_giant_3 at (2439,3212) = local 7,12; no hill_giant_4690 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4691"
+claim_hash = "a4faec2aea"
+result = "ok"
+detail = "289 n38_50.jm2: no hill_giant_4691 row. Void ourania.npc-spawns.toml line 16: hill_giant_4 at (2438,3208) = local 6,8; no hill_giant_4691 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4692"
+claim_hash = "151da42d9e"
+result = "ok"
+detail = "289 n38_50.jm2: no hill_giant_4692 row. Void ourania.npc-spawns.toml line 17: hill_giant_5 at (2443,3211) = local 11,11; no hill_giant_4692 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4693"
+claim_hash = "18458a093e"
+result = "ok"
+detail = "289 n38_50.jm2: no hill_giant_4693 row. Void ourania.npc-spawns.toml line 18: hill_giant_6 at (2445,3209) = local 13,9; no hill_giant_4693 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-zamorak-ourania"
+claim_hash = "782e793ea3"
+result = "ok"
+detail = "Void ourania.npc-spawns.toml lines 4-12: monk_of_zamorak_ourania at local 22,47 / 23,40 / 33,48 / 36,43 / 38,43 / 41,41 / 42,48 / 45,38 / 45,44; count 9 matches. 289 n38_50.jm2 has chaosmonk2 at the same nine tiles (lines 1, 2, 9, 12, 15, 18, 19, 21, 22) and no monk_of_zamorak_ourania row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-chaosmonk"
+claim_hash = "8916d00850"
+result = "ok"
+detail = "289 n38_50.jm2: no rc_zmi_chaosmonk row. Void ourania.npc-spawns.toml line 3: mage_of_zamorak_ourania at (2455,3233) = local 23,33; line 35: mage_of_zamorak_ourania at (2455,3232) = local 23,32; no rc_zmi_chaosmonk row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salamander-red"
+claim_hash = "22967bfd60"
+result = "ok"
+detail = "289 source content/289/maps/n38_50.jm2 (working tree): grep for salamander/scorpius finds only line 7 '0 33 27: spirit_of_scorpius'; no salamander_red spawn, so 'no spawn named salamander_red' holds. Void source data/area/kandarin/ourania/ourania.npc-spawns.toml (working tree, not verified at pinned e235f58): lines 26-34 are red_salamander rows (not salamander_red) at world (2447,3228) (2448,3225) (2449,3225) (2453,3221) (2464,3251) (2468,3242) (2472,3239) (2474,3237) (2476,3236). With base x 2432 / z 3200 these are local (15,28) (16,25) (17,25) (21,21) (32,51) (36,42) (40,39) (42,37) (44,36), all matching the claim, and the line numbers 26-34 match. Numbers checked: 15,28 16,25 17,25 21,21 32,51 36,42 40,39 42,37 44,36 (all match), lines 26-34 (match), 9 rows (match). No level field on these rows, so no level prefix, as claimed. Note: the 289 file is later code, cited on purpose; judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-of-scorpius-ourania"
+claim_hash = "69115d9533"
+result = "ok"
+detail = "Void source data/area/kandarin/ourania/ourania.npc-spawns.toml (working tree, not verified at pinned e235f58), line 25: { id = \"spirit_of_scorpius_ourania\", x = 2465, y = 3227 }. Local coords with base (2432,3200) are (33,27), inside the square (2432-2495, 3200-3263). It is the only spirit_of_scorpius_ourania row in the file, so the count of 1 holds. 289 source content/289/maps/n38_50.jm2 (working tree): line 7 '0 33 27: spirit_of_scorpius' is the only scorpius row, so there is no spirit_of_scorpius_ourania spawn and one row named spirit_of_scorpius at level 0, (33,27). Numbers checked: 1 (Void count, match), line 25 (match), 33,27 (match), level 0 (match), 1 row in 289 file (match). Note: the 289 file is later code, cited on purpose; judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

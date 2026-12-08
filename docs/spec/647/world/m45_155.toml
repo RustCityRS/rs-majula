@@ -15,14 +15,44 @@ kind = "cache"
 ref = "loc:damagedarmour1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n45_155.jm2"
+
+[[sources]]
+id = "void-npc-ice-giant"
 kind = "void"
 ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n45_155.jm2"
+id = "void-npc-ice-giant-light"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-giant-light-hair"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-spider"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant2"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant3"
+kind = "void"
+ref = "data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-scenery"
@@ -35,67 +65,73 @@ impl = "content/647/maps/l45_155.jm2:1"
 [[facts]]
 id = "npc-ice-giant"
 section = "spawns"
-claim = "Spawns of ice_giant: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,12 0:3,45]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant inside this mapsquare (world x 2880-2943, z 9920-9983; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,12 (line 2) 3,45 (line 3)]. The 289 map file for this square has no spawn named ice_giant; it has rows named icegiant (not ice_giant) at level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 0:11,21] (7 rows in the file)"
+sources = ["s289-n", "void-npc-ice-giant"]
 status = "gap"
 see = "npcs/ice_giant"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-light"
 section = "spawns"
-claim = "Spawns of ice_giant_light: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:4,39 0:10,30]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_light inside this mapsquare (world x 2880-2943, z 9920-9983; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,39 (line 13) 10,30 (line 14)]. The 289 map file for this square has no spawn named ice_giant_light; it has rows named icegiant (not ice_giant_light) at level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 0:11,21] (7 rows in the file)"
+sources = ["s289-n", "void-npc-ice-giant-light"]
 status = "gap"
 see = "npcs/ice_giant_light"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-light-hair"
 section = "spawns"
-claim = "Spawns of ice_giant_light_hair: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:0,7 0:7,35 0:11,21]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_light_hair inside this mapsquare (world x 2880-2943, z 9920-9983; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,7 (line 15) 7,35 (line 16) 11,21 (line 17)]. The 289 map file for this square has no spawn named ice_giant_light_hair; it has rows named icegiant (not ice_giant_light_hair) at level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 0:11,21] (7 rows in the file)"
+sources = ["s289-n", "void-npc-ice-giant-light-hair"]
 status = "gap"
 see = "npcs/ice_giant_light_hair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-spider"
 section = "spawns"
-claim = "Spawns of ice_spider: 647 file 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:5,42 0:7,16]; 289 [0:5,42 0:7,16]; Void [0:5,42 0:7,16]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ice_spider inside this mapsquare (world x 2880-2943, z 9920-9983; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:5,42 0:7,16]; Void local x,z (level: prefix only where the Void row has a level field) [5,42 (line 24) 7,16 (line 25)]"
+sources = ["s289-n", "void-npc-ice-spider"]
 status = "gap"
 see = "npcs/ice_spider"
 impl = "content/647/maps/n45_155.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:5,42 0:7,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant"
 section = "spawns"
-claim = "Spawns of icegiant: 647 file 2, 289 7. Tiles (level:x,z): 647 [0:3,12 0:3,45]; 289 [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 +1]"
-sources = ["s289-n"]
+claim = "Spawns of icegiant inside this mapsquare (world x 2880-2943, z 9920-9983; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 +1]"
+sources = ["s289-n", "void-npc-icegiant"]
 status = "gap"
 see = "npcs/icegiant"
 impl = "content/647/maps/n45_155.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:0,7 0:4,39 0:7,35 0:10,30 0:11,21"
+note = "ours (647 spawn file, impl): 2 at [0:3,12 0:3,45]; IMPL GAP: 289 spawns not in 647: 0:0,7 0:4,39 0:7,35 0:10,30 0:11,21"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant2"
 section = "spawns"
-claim = "Spawns of icegiant2: 647 file 2. Tiles (level:x,z): 647 [0:4,39 0:10,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant2; it has rows named icegiant (not icegiant2) at level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 0:11,21] (7 rows in the file). Void's spawn rows for this square have no row named icegiant2; it has rows named ice_giant_light (not icegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [4,39 (line 13) 10,30 (line 14)]"
+sources = ["s289-n", "void-npc-icegiant2"]
 status = "gap"
 see = "npcs/icegiant2"
 impl = "content/647/maps/n45_155.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:4,39 0:10,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant3"
 section = "spawns"
-claim = "Spawns of icegiant3: 647 file 3. Tiles (level:x,z): 647 [0:0,7 0:7,35 0:11,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant3; it has rows named icegiant (not icegiant3) at level:x,z [0:0,7 0:3,12 0:3,45 0:4,39 0:7,35 0:10,30 0:11,21] (7 rows in the file). Void's spawn rows for this square have no row named icegiant3; it has rows named ice_giant_light_hair (not icegiant3) at Void local x,z (level: prefix only where the Void row has a level field) [0,7 (line 15) 7,35 (line 16) 11,21 (line 17)]"
+sources = ["s289-n", "void-npc-icegiant3"]
 status = "gap"
 see = "npcs/icegiant3"
 impl = "content/647/maps/n45_155.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:0,7 0:7,35 0:11,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "fb8ea5b07f"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree, not from commit e235f58, since Bash is disabled here): poltergeist_dungeoneering rows with x 384-447 and y 4672-4735 are lines 180 (x=423, y=4678), 181 (x=423, y=4694) and 182 (x=423, y=4710), so count 3 matches. Local x,z = 423-384=39 and 4678-4672=6, 4694-4672=22, 4710-4672=38, giving 39,6 / 39,22 / 39,38 as claimed. Rows have no level field, so no level prefix, as claimed. Lines 169 (y=4486) through 189 are the only other poltergeist rows in this file, and the nearest excluded ones (y=4646 at line 178, y=4742 at line 183) fall outside 4672-4735. Numbers checked: 384, 447, 4672, 4735, 3, 39, 6, 22, 38, lines 180/181/182 all match. The e235f58 commit itself was not checked against the working tree; the matching lines and values are strong evidence it is the same file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "72625f5e33"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the void checkout on main; e235f58 is in its refs, not checked out by hash): lines 180, 181, 182 are poltergeist_dungeoneering at x=423, y=4678, 4694, 4710. Square local coords: x 423-384=39; y 4678-4672=6, 4694-4672=22, 4710-4672=38. Rows have no level field, so no level prefix. Grep for rand_ghost_with_key_ghost across ~/src/void returns no files."
+checked = "2026-12-08"
+by = "haiku-5.5"

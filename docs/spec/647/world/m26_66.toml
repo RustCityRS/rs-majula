@@ -70,9 +70,89 @@ kind = "cache"
 ref = "loc:deadtree2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-kr-cam-bedivere"
 kind = "void"
-ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-gawain"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-kay"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-lancelot"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-lucan"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-pelleas"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-tristram"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-keep-knight"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-renegade-knight-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-bedivere-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-gawain-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-kay-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-lancelot-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-lucan-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-mordred"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-pelleas-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-tristram-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-lightwalk"
@@ -139,161 +219,178 @@ impl = "content/647/maps/l26_66.jm2:1"
 [[facts]]
 id = "npc-kr-cam-bedivere"
 section = "spawns"
-claim = "Spawns of kr_cam_bedivere: 647 file 1. Tiles (level:x,z): 647 [0:28,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_bedivere; it has rows named sir_bedivere_keep_le_faye (not kr_cam_bedivere) at Void local x,z (level: prefix only where the Void row has a level field) [28,32 (line 4)]"
+sources = ["void-npc-kr-cam-bedivere"]
+status = "gap"
 see = "npcs/kr_cam_bedivere"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-gawain"
 section = "spawns"
-claim = "Spawns of kr_cam_gawain: 647 file 1. Tiles (level:x,z): 647 [0:34,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_gawain; it has rows named sir_gawain_keep_le_faye (not kr_cam_gawain) at Void local x,z (level: prefix only where the Void row has a level field) [34,33 (line 7)]"
+sources = ["void-npc-kr-cam-gawain"]
+status = "gap"
 see = "npcs/kr_cam_gawain"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-kay"
 section = "spawns"
-claim = "Spawns of kr_cam_kay: 647 file 1. Tiles (level:x,z): 647 [0:31,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_kay; it has rows named sir_kay_keep_le_faye (not kr_cam_kay) at Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 8)]"
+sources = ["void-npc-kr-cam-kay"]
+status = "gap"
 see = "npcs/kr_cam_kay"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-lancelot"
 section = "spawns"
-claim = "Spawns of kr_cam_lancelot: 647 file 1. Tiles (level:x,z): 647 [1:30,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_lancelot; it has rows named sir_lancelot_keep_le_faye (not kr_cam_lancelot) at Void local x,z (level: prefix only where the Void row has a level field) [1:30,33 (line 3)]"
+sources = ["void-npc-kr-cam-lancelot"]
+status = "gap"
 see = "npcs/kr_cam_lancelot"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:30,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-lucan"
 section = "spawns"
-claim = "Spawns of kr_cam_lucan: 647 file 1. Tiles (level:x,z): 647 [1:34,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_lucan; it has rows named sir_lucan_keep_le_faye (not kr_cam_lucan) at Void local x,z (level: prefix only where the Void row has a level field) [1:34,32 (line 2)]"
+sources = ["void-npc-kr-cam-lucan"]
+status = "gap"
 see = "npcs/kr_cam_lucan"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:34,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-pelleas"
 section = "spawns"
-claim = "Spawns of kr_cam_pelleas: 647 file 1. Tiles (level:x,z): 647 [1:28,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_pelleas; it has rows named sir_pelleas_keep_le_faye (not kr_cam_pelleas) at Void local x,z (level: prefix only where the Void row has a level field) [1:28,34 (line 6)]"
+sources = ["void-npc-kr-cam-pelleas"]
+status = "gap"
 see = "npcs/kr_cam_pelleas"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:28,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-tristram"
 section = "spawns"
-claim = "Spawns of kr_cam_tristram: 647 file 1. Tiles (level:x,z): 647 [1:30,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_tristram; it has rows named sir_tristram_keep_le_faye (not kr_cam_tristram) at Void local x,z (level: prefix only where the Void row has a level field) [1:30,27 (line 5)]"
+sources = ["void-npc-kr-cam-tristram"]
+status = "gap"
 see = "npcs/kr_cam_tristram"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:30,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-keep-knight"
 section = "spawns"
-claim = "Spawns of kr_keep_knight: 647 file 8. Tiles (level:x,z): 647 [0:28,28 0:29,30 0:35,30 1:28,37 1:29,31 1:32,27 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_keep_knight; it has rows named renegade_knight_keep_le_faye (not kr_keep_knight) at Void local x,z (level: prefix only where the Void row has a level field) [28,28 (line 9) 29,30 (line 10) 35,30 (line 11) 1:28,37 (line 12) 1:29,31 (line 13) 1:32,27 (line 14) 1:33,33 (line 15) 1:36,36 (line 16)]"
+sources = ["void-npc-kr-keep-knight"]
+status = "gap"
 see = "npcs/kr_keep_knight"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:28,28 0:29,30 0:35,30 1:28,37 1:29,31 1:32,27 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-renegade-knight-keep-le-faye"
 section = "spawns"
-claim = "Spawns of renegade_knight_keep_le_faye: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:28,28 0:29,30 0:35,30 1:28,37 1:29,31 1:32,27 +2]"
-sources = ["void-npc"]
+claim = "Spawns of renegade_knight_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,28 (line 9) 29,30 (line 10) 35,30 (line 11) 1:28,37 (line 12) 1:29,31 (line 13) 1:32,27 (line 14) 1:33,33 (line 15) 1:36,36 (line 16)]"
+sources = ["void-npc-renegade-knight-keep-le-faye"]
 status = "gap"
 see = "npcs/renegade_knight_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-bedivere-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_bedivere_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,32]"
-sources = ["void-npc"]
+claim = "Spawns of sir_bedivere_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,32 (line 4)]"
+sources = ["void-npc-sir-bedivere-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_bedivere_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-gawain-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_gawain_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,33]"
-sources = ["void-npc"]
+claim = "Spawns of sir_gawain_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,33 (line 7)]"
+sources = ["void-npc-sir-gawain-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_gawain_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-kay-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_kay_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,33]"
-sources = ["void-npc"]
+claim = "Spawns of sir_kay_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 8)]"
+sources = ["void-npc-sir-kay-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_kay_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-lancelot-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_lancelot_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:30,33]"
-sources = ["void-npc"]
+claim = "Spawns of sir_lancelot_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,33 (line 3)]"
+sources = ["void-npc-sir-lancelot-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_lancelot_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-lucan-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_lucan_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:34,32]"
-sources = ["void-npc"]
+claim = "Spawns of sir_lucan_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:34,32 (line 2)]"
+sources = ["void-npc-sir-lucan-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_lucan_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-mordred"
 section = "spawns"
-claim = "Spawns of sir_mordred: 647 file 1, Void 1. Tiles (level:x,z): 647 [2:31,34]; Void [2:31,34]"
-sources = ["void-npc"]
+claim = "Spawns of sir_mordred inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:31,34 (line 13)]"
+sources = ["void-npc-sir-mordred"]
 status = "gap"
 see = "npcs/sir_mordred"
 impl = "content/647/maps/n26_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:31,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-pelleas-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_pelleas_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:28,34]"
-sources = ["void-npc"]
+claim = "Spawns of sir_pelleas_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:28,34 (line 6)]"
+sources = ["void-npc-sir-pelleas-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_pelleas_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-tristram-keep-le-faye"
 section = "spawns"
-claim = "Spawns of sir_tristram_keep_le_faye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:30,27]"
-sources = ["void-npc"]
+claim = "Spawns of sir_tristram_keep_le_faye inside this mapsquare (world x 1664-1727, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,27 (line 5)]"
+sources = ["void-npc-sir-tristram-keep-le-faye"]
 status = "gap"
 see = "npcs/sir_tristram_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

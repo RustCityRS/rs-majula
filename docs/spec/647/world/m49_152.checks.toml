@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-larxus-champions-challenge"
+claim_hash = "4e0888d1c1"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml@e235f58 line 2: { id = larxus_champions_challenge, x = 3187, y = 9766 }, one row. Local tile 3187-3136 = 51 and 9766-9728 = 38, matching [51,38 (line 2)]. Count 1 matches. Void's y is the world z. The square bounds 3136-3199 and 9728-9791 are 49*64 and 152*64 arithmetic; the Void file does not state them. Numbers checked: 3136, 3199, 9728, 9791, 51, 38, 2, 1. The Void file has no 289 source for this claim and none is needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge"
+claim_hash = "f84b696750"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml@e235f58 line 3: { id = mystery_figure_champions_challenge, x = 3168, y = 9773 }, one row (_2 to _6 are separate ids). Local tile 3168-3136 = 32 and 9773-9728 = 45, matching [32,45 (line 3)]. Count 1 matches. Square bounds 3136-3199 and 9728-9791 are 49*64 and 152*64 arithmetic, not stated in the Void file. Numbers checked: 3136, 3199, 9728, 9791, 32, 45, 3, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge-2"
+claim_hash = "d298f4ed5d"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml@e235f58 line 4: { id = mystery_figure_champions_challenge_2, x = 3175, y = 9760 }, one row. Local tile 3175-3136 = 39 and 9760-9728 = 32, matching [39,32 (line 4)]. Count 1 matches. Square bounds 3136-3199 and 9728-9791 are 49*64 and 152*64 arithmetic, not stated in the Void file. Numbers checked: 3136, 3199, 9728, 9791, 39, 32, 4, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge-3"
+claim_hash = "adac5d9a2d"
+result = "ok"
+detail = "void data/minigame/champions_challenge/champions_challenge.npc-spawns.toml line 5: { id = \"mystery_figure_champions_challenge_3\", x = 3175, y = 9771 }. Only one row for this id, so Void count 1. Local = (3175-3136, 9771-9728) = (39,43), inside world x 3136-3199, z 9728-9791. No level field. Commit e235f58 not checked: Bash is disabled here, so I read the working-tree copy of the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge-4"
+claim_hash = "7a8be51b3a"
+result = "ok"
+detail = "void data/minigame/champions_challenge/champions_challenge.npc-spawns.toml line 6: { id = \"mystery_figure_champions_challenge_4\", x = 3160, y = 9760 }. One row, so Void count 1. Local = (3160-3136, 9760-9728) = (24,32), inside the mapsquare. No level field. Commit e235f58 not checked: working-tree copy read, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge-5"
+claim_hash = "50245bd83d"
+result = "ok"
+detail = "void data/minigame/champions_challenge/champions_challenge.npc-spawns.toml line 7: { id = \"mystery_figure_champions_challenge_5\", x = 3160, y = 9771 }. One row, so Void count 1. Local = (3160-3136, 9771-9728) = (24,43), inside the mapsquare. No level field. Commit e235f58 not checked: working-tree copy read, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystery-figure-champions-challenge-6"
+claim_hash = "31fdf6c90b"
+result = "ok"
+detail = "void data/minigame/champions_challenge/champions_challenge.npc-spawns.toml line 8: { id = \"mystery_figure_champions_challenge_6\", x = 3168, y = 9758 }. One row, so Void count 1. Local = (3168-3136, 9758-9728) = (32,30), inside the mapsquare. No level field. Commit e235f58 not checked: working-tree copy read, Bash disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-champions-doorman"
+claim_hash = "634c66e7e6"
+result = "ok"
+detail = "Void data/minigame/champions_challenge/champions_challenge.npc-spawns.toml (working tree; commit e235f58 not verified, git unavailable): line 2 is { id = \"larxus_champions_challenge\", x = 3187, y = 9766 } = local [51,38]. No champions_doorman row exists. Claim numbers: lines 2 and 51,38 match; bounds 3136-3199/9728-9791 are not in the Void file (derived from square 49,152), and 51/38 are 3187-3136 and 9766-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-dwarf-champofchamps"
+claim_hash = "6e8ee9ce04"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 4 is { id = \"mystery_figure_champions_challenge_2\", x = 3175, y = 9760 } = local [39,32]. No champions_dwarf_champofchamps row exists. Claim numbers: line 4 and 39,32 match; 3136-3199/9728-9791 are not in the Void file (square-derived); 39 = 3175-3136, 32 = 9760-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-gnome-champofchamps"
+claim_hash = "2aa0d9249a"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 5 is { id = \"mystery_figure_champions_challenge_3\", x = 3175, y = 9771 } = local [39,43]. No champions_gnome_champofchamps row exists. Claim numbers: line 5 and 39,43 match; bounds not in Void file (square-derived); 39 = 3175-3136, 43 = 9771-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-human-champofchamps"
+claim_hash = "df6196ae80"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 3 is { id = \"mystery_figure_champions_challenge\", x = 3168, y = 9773 } = local [32,45]. No champions_human_champofchamps row exists. Claim numbers: line 3 and 32,45 match; bounds not in Void file (square-derived); 32 = 3168-3136, 45 = 9773-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-tzhaar-champofchamps"
+claim_hash = "225f631b6d"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 6 is { id = \"mystery_figure_champions_challenge_4\", x = 3160, y = 9760 } = local [24,32]. No champions_tzhaar_champofchamps row exists. Claim numbers: line 6 and 24,32 match; bounds not in Void file (square-derived); 24 = 3160-3136, 32 = 9760-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-werewolf-champofchamps"
+claim_hash = "50ff33cc6f"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 7 is { id = \"mystery_figure_champions_challenge_5\", x = 3160, y = 9771 } = local [24,43]. No champions_werewolf_champofchamps row exists. Claim numbers: line 7 and 24,43 match; bounds not in Void file (square-derived); 24 = 3160-3136, 43 = 9771-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-champions-woodelf-champofchamps"
+claim_hash = "bc475b83be"
+result = "ok"
+detail = "Void champions_challenge.npc-spawns.toml (working tree; e235f58 not verified): line 8 is { id = \"mystery_figure_champions_challenge_6\", x = 3168, y = 9758 } = local [32,30]. No champions_woodelf_champofchamps row exists. Claim numbers: line 8 and 32,30 match; bounds not in Void file (square-derived); 32 = 3168-3136, 30 = 9758-9728."
+checked = "2026-12-08"
+by = "haiku-5.5"

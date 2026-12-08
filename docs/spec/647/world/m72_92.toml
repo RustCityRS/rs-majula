@@ -55,7 +55,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chief-thief-robin"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guildmaster-darren"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thigui-guildmaster"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thigui-robin"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58"
 
@@ -124,37 +139,41 @@ impl = "content/647/maps/l72_92.jm2:1"
 [[facts]]
 id = "npc-chief-thief-robin"
 section = "spawns"
-claim = "Spawns of chief_thief_robin: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,16]"
-sources = ["void-npc"]
+claim = "Spawns of chief_thief_robin inside this mapsquare (world x 4608-4671, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,16 (line 7)]"
+sources = ["void-npc-chief-thief-robin"]
 status = "gap"
 see = "npcs/chief_thief_robin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guildmaster-darren"
 section = "spawns"
-claim = "Spawns of guildmaster_darren: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,15]"
-sources = ["void-npc"]
+claim = "Spawns of guildmaster_darren inside this mapsquare (world x 4608-4671, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,15 (line 3)]"
+sources = ["void-npc-guildmaster-darren"]
 status = "gap"
 see = "npcs/guildmaster_darren"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thigui-guildmaster"
 section = "spawns"
-claim = "Spawns of thigui_guildmaster: 647 file 1. Tiles (level:x,z): 647 [0:54,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4608-4671, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named thigui_guildmaster; it has rows named guildmaster_darren (not thigui_guildmaster) at Void local x,z (level: prefix only where the Void row has a level field) [54,15 (line 3)]"
+sources = ["void-npc-thigui-guildmaster"]
+status = "gap"
 see = "npcs/thigui_guildmaster"
 impl = "content/647/maps/n72_92.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-thigui-robin"
 section = "spawns"
-claim = "Spawns of thigui_robin: 647 file 1. Tiles (level:x,z): 647 [0:55,16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4608-4671, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named thigui_robin; it has rows named chief_thief_robin (not thigui_robin) at Void local x,z (level: prefix only where the Void row has a level field) [55,16 (line 7)]"
+sources = ["void-npc-thigui-robin"]
+status = "gap"
 see = "npcs/thigui_robin"
 impl = "content/647/maps/n72_92.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -1,0 +1,90 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "e0a4b01837"
+result = "ok"
+detail = "s289-n content/289/maps/n40_152.jm2 lines 1-5 are the five 'bat' rows '0 3 25', '0 5 26', '0 7 24', '0 9 25', '0 12 24' (level x z). Count 5 and tiles match the claim. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre"
+claim_hash = "ff2cf544dc"
+result = "ok"
+detail = "s289-n n40_152.jm2 lines 6-12 are seven 'ogre' rows: '0 21 10', '0 21 14', '0 24 6', '0 25 10', '0 27 5', '0 27 12', '0 30 9'. Count 7; the first six tiles plus +1 (0:30,9) match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "9d44948294"
+result = "ok"
+detail = "s289-o content/289/maps/o40_152.jm2 lines 1-9 are nine 'bones 1' rows: '0 20 4', '0 20 13', '0 24 4', '0 24 15', '0 26 4', '0 29 3', '0 30 3', '0 30 8', '0 32 12'. Count 9; the first six tiles plus +3 (0:30,3 0:30,8 0:32,12) match the claim. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "9f04666ca7"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 lines 100-104 are giant_bat at (2563,9753), (2565,9754), (2567,9752), (2569,9753), (2572,9752), which are local (3,25) (5,26) (7,24) (9,25) (12,24) on base 2560,9728. Those are the only giant_bat rows in the square; the grep across all Void data found no other giant_bat or ogre row in the square. 289 content/289/maps/n40_152.jm2 lines 1-5 are bat at 0 3 25, 0 5 26, 0 7 24, 0 9 25, 0 12 24 (5 rows); no giant_bat row. Numbers checked: 5, lines 100-104, 5 rows, level 0, all tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre2"
+claim_hash = "14532f8f3f"
+result = "ok"
+detail = "289 content/289/maps/n40_152.jm2 lines 6-12 are ogre at 0 21 10, 0 21 14, 0 24 6, 0 25 10, 0 27 5, 0 27 12, 0 30 9 (7 rows); no ogre2. Void data/area/kandarin/ardougne/chaos_druid_tower/chaos_druid_tower.npc-spawns.toml@e235f58 lines 2-3 are ogre_feldip_hills at (2581,9738) and (2587,9733), local (21,10) and (27,5); no ogre2 row. Numbers checked: 7 rows, lines 2 and 3, all tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre3"
+claim_hash = "9cc31a0d54"
+result = "ok"
+detail = "289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows, same tiles as above); no ogre3. Void chaos_druid_tower.npc-spawns.toml@e235f58 lines 6-7 are ogre_feldip_hills_2 at (2584,9734) and (2590,9737), local (24,6) and (30,9); no ogre3 row. Numbers checked: 7 rows, lines 6 and 7, all tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre4"
+claim_hash = "1d087f3696"
+result = "ok"
+detail = "289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows); no ogre4. Void chaos_druid_tower.npc-spawns.toml@e235f58 line 8 is ogre_underground_pass_2 at (2585,9738), local (25,10); no ogre4 row. Numbers checked: 7 rows, line 8, tile 25,10."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills"
+claim_hash = "c93a6ef3e9"
+result = "ok"
+detail = "Void chaos_druid_tower.npc-spawns.toml@e235f58 lines 2-3 are ogre_feldip_hills at (2581,9738) and (2587,9733), local (21,10) and (27,5); 2 rows in the square; grep over all Void data found no other ogre_feldip_hills row in the square. 289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows); no ogre_feldip_hills. Numbers checked: 2, lines 2 and 3, 7 rows, tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills-2"
+claim_hash = "ca9f9dcd9a"
+result = "ok"
+detail = "Void chaos_druid_tower.npc-spawns.toml@e235f58 lines 6-7 are ogre_feldip_hills_2 at (2584,9734) and (2590,9737), local (24,6) and (30,9); 2 rows. 289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows); no ogre_feldip_hills_2. Numbers checked: 2, lines 6 and 7, 7 rows, tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass"
+claim_hash = "9c0c769349"
+result = "ok"
+detail = "Void chaos_druid_tower.npc-spawns.toml@e235f58 lines 4-5 are ogre_underground_pass at (2581,9742) and (2587,9740), local (21,14) and (27,12); 2 rows. 289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows); no ogre_underground_pass. Numbers checked: 2, lines 4 and 5, 7 rows, tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass-2"
+claim_hash = "8731845f01"
+result = "ok"
+detail = "Void chaos_druid_tower.npc-spawns.toml@e235f58 line 8 is ogre_underground_pass_2 at (2585,9738), local (25,10); 1 row. 289 content/289/maps/n40_152.jm2 lines 6-12 are ogre (7 rows); no ogre_underground_pass_2. Numbers checked: 1, line 8, 7 rows, tile 25,10."
+checked = "2026-12-08"
+by = "haiku-5.5"

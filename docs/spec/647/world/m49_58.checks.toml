@@ -1,0 +1,58 @@
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "1655ebdcef"
+result = "ok"
+detail = "289 content/289/maps/n49_58.jm2 (full file read): 11 deadly_red_spider lines (lines 1-9, 11, 13) at level x z 0 9 18, 0 13 22, 0 14 32, 0 21 28, 0 28 22, 0 32 24, 0 34 27, 0 38 21, 0 42 25, 0 46 32, 0 47 30. The count of 11 and the first six tiles in the claim match, and the +5 are the last five. The 289 file is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "8d4017e9f5"
+result = "ok"
+detail = "289 content/289/maps/n49_58.jm2 (full file read): rat at lines 10, 12, 14 at level x z 0 46 14, 0 47 12, 0 49 13. Count of 3 and tiles match. No other rat lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "06202313ec"
+result = "ok"
+detail = "289 content/289/maps/o49_58.jm2 (full file read, 4 lines): bones 1 at lines 2 and 3, at level x z 0 46 10 and 0 48 16. Count of 2 and tiles match. Line 4 is steel_platelegs, not bones."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-gold-ore"
+claim_hash = "0e44a0d00a"
+result = "ok"
+detail = "289 content/289/maps/o49_58.jm2 (full file read): line 1 is gold_ore 1 at level x z 0 29 27. This is the only gold_ore line, so the count of 1 and the tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-platelegs"
+claim_hash = "8d61995cc0"
+result = "ok"
+detail = "289 content/289/maps/o49_58.jm2 (full file read): line 4 is steel_platelegs 1 at level x z 0 48 21. This is the only steel_platelegs line, so the count of 1 and the tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ankou-mid"
+claim_hash = "1e594352f5"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ankou/ankou.npc-spawns.toml@e235f58 lines 3-11: 9 ankou_mid rows, all inside x 3136-3199, z 3712-3775. Local (x-3136, z-3712) = 3,35 / 5,25 / 21,23 / 26,4 / 28,15 / 29,34 / 36,1 / 39,5 / 41,12, matching the claimed tiles and count of 9. Row has no level field, so no prefix. 289 content/289/maps/n49_58.jm2: grep for 'ankou' over the whole file returns no matches, so no ankou_mid spawn. Numbers checked: 9, and all 9 coordinate pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-sos-death-ankou2"
+claim_hash = "3c96c6af83"
+result = "ok"
+detail = "289 content/289/maps/n49_58.jm2 has 14 spawn lines (lines 1-14), all deadly_red_spider or rat, with no ankou or sos_death_ankou2 entry; a grep of content/289/maps finds no 'ankou' match. Void data/entity/npc/monster/undead/ankou/ankou.npc-spawns.toml@e235f58 has no sos_death_ankou2 row (grep of the ankou directory finds none). Lines 3-11 are the nine ankou_mid rows, all inside x 3136-3199 / z 3712-3775, and their local coordinates match the claim: (3139,3747)=3,35; (3141,3737)=5,25; (3157,3735)=21,23; (3162,3716)=26,4; (3164,3727)=28,15; (3165,3746)=29,34; (3172,3713)=36,1; (3175,3717)=39,5; (3177,3724)=41,12. The Void rows carry no level field. Numbers checked: 9 row coordinates, all matching. Void/289 code is later code, so no source-late judgement applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

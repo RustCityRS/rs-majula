@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-seal"
+claim_hash = "b86f62bb67"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has seal spawns at line 24 (2769,5749) = local 17,53 and line 25 (2807,5711) = local 55,15, so 2 spawns. Square origin 2752,5696. Claim numbers 2752/2815/5696/5759 (bounds), 2 (count), 17,53, 55,15, lines 24 and 25 all match. No level field in row, none claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seal-2"
+claim_hash = "c342d49b86"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has seal_2 spawns at line 22 (2771,5748) = local 19,52 and line 23 (2807,5737) = local 55,41, so 2 spawns. Claim numbers 2752/2815/5696/5759, 2, 19,52, 55,41, lines 22 and 23 all match. No level field in row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seal-3"
+claim_hash = "376de491c1"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has one seal_3 spawn at line 21 (2773,5749) = local 21,53. Claim numbers 2752/2815/5696/5759, 1, 21,53, line 21 all match. No level field in row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seal-4"
+claim_hash = "73a04d7564"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has seal_4 spawns at line 19 (2808,5713) = local 56,17 and line 20 (2778,5706) = local 26,10, so 2 spawns. Claim numbers 2752/2815/5696/5759, 2, 26,10, 56,17, lines 19 and 20 all match. No level field in row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seal-5"
+claim_hash = "638d113352"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has seal_5 spawns at line 17 (2807,5739) = local 55,43 and line 18 (2779,5707) = local 27,11, so 2 spawns. Claim numbers 2752/2815/5696/5759, 2, 27,11, 55,43, lines 17 and 18 all match. No level field in row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seal-6"
+claim_hash = "088fc5e293"
+result = "ok"
+detail = "Void xmas_2010.npc-spawns.toml@e235f58 has seal_6 spawns at line 15 (2807,5714) = local 55,18 and line 16 (2780,5706) = local 28,10, so 2 spawns. Claim numbers 2752/2815/5696/5759, 2, 28,10, 55,18, lines 15 and 16 all match. No level field in row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-xmas10-seal"
+claim_hash = "6869c3a75f"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (read from the ~/src/void working tree; not confirmed against commit e235f58, no git access here). Grep for 'xmas10_seal' and 'level' returns no matches, so there is no xmas10_seal row and no level field. Rows named seal: line 24 x=2769 z=5749 -> local 17,53; line 25 x=2807 z=5711 -> local 55,15 (local = x-2752, z-5696). Both in bounds. Numbers checked: 17,53,24,55,15,25 all match. Bounds 2752/2815/5696/5759 are the square's scope (43*64=2752, 89*64=5696), not stated in the Void file. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas10-seal-02"
+claim_hash = "125b6c174b"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (working tree copy; not confirmed against e235f58). No xmas10_seal_02 row (grep clean). Rows named seal_2: line 22 x=2771 z=5748 -> local 19,52; line 23 x=2807 z=5737 -> local 55,41. Both in bounds. Numbers checked: 19,52,22,55,41,23 all match. No level fields. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas10-seal-03"
+claim_hash = "a16cf66da1"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (working tree copy; not confirmed against e235f58). No xmas10_seal_03 row (grep clean). Only row named seal_3: line 21 x=2773 z=5749 -> local 21,53. In bounds. Numbers checked: 21,53,21 match. No level fields. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas10-seal-04"
+claim_hash = "ddbc8e8eba"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (working tree copy; not confirmed against e235f58). No xmas10_seal_04 row (grep clean). Rows named seal_4: line 19 x=2808 z=5713 -> local 56,17; line 20 x=2778 z=5706 -> local 26,10. Both in bounds. Numbers checked: 26,10,20,56,17,19 all match. No level fields. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas10-seal-05"
+claim_hash = "d5a20d78f2"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (working tree copy; not confirmed against e235f58). No xmas10_seal_05 row (grep clean). Rows named seal_5: line 17 x=2807 z=5739 -> local 55,43; line 18 x=2779 z=5707 -> local 27,11. Both in bounds. Numbers checked: 27,11,18,55,43,17 all match. No level fields. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas10-seal-06"
+claim_hash = "9194309366"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml@e235f58 (working tree copy; not confirmed against e235f58). No xmas10_seal_06 row (grep clean). Rows named seal_6: line 15 x=2807 z=5714 -> local 55,18; line 16 x=2780 z=5706 -> local 28,10. Both in bounds. Numbers checked: 28,10,16,55,18,15 all match. No level fields. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

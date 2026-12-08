@@ -65,7 +65,72 @@ kind = "289"
 ref = "content/289/maps/n45_57.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-eadgar-troll-thistle"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-egg"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firedup-tender11"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thistle"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thrower-troll-trollheim"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thrower-troll-trollheim-grey"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thrower-troll-trollheim-large"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thrower-troll-trollheim-large-2"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thrower-troll-trollheim-large-3"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-thrower1"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-thrower2"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-thrower3"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-thrower4"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-thrower5"
 kind = "void"
 ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
 
@@ -133,142 +198,156 @@ impl = "content/647/maps/l45_57.jm2:1"
 [[facts]]
 id = "npc-eadgar-troll-thistle"
 section = "spawns"
-claim = "Spawns of eadgar_troll_thistle: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:11,28]; 289 [0:11,28]"
-sources = ["s289-n"]
+claim = "Spawns of eadgar_troll_thistle inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,28]"
+sources = ["s289-n", "void-npc-eadgar-troll-thistle"]
 status = "gap"
 see = "npcs/eadgar_troll_thistle"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-egg"
 section = "spawns"
-claim = "Spawns of egg: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,30]"
-sources = ["void-npc"]
+claim = "Spawns of egg inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,30 (line 7)]. The 289 map file for this square has no spawn named egg"
+sources = ["s289-n", "void-npc-egg"]
 status = "gap"
 see = "npcs/egg"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firedup-tender11"
 section = "spawns"
-claim = "Spawns of firedup_tender11: 647 file 1. Tiles (level:x,z): 647 [0:58,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firedup_tender11. Void's spawn rows for this square have no row named firedup_tender11; it has rows named egg (not firedup_tender11) at Void local x,z (level: prefix only where the Void row has a level field) [58,30 (line 7)]"
+sources = ["s289-n", "void-npc-firedup-tender11"]
 status = "gap"
 see = "npcs/firedup_tender11"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thistle"
 section = "spawns"
-claim = "Spawns of thistle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,28]"
-sources = ["void-npc"]
+claim = "Spawns of thistle inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,28 (line 9)]. The 289 map file for this square has no spawn named thistle; it has rows named eadgar_troll_thistle (not thistle) at level:x,z [0:11,28] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thistle"]
 status = "gap"
 see = "npcs/thistle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thrower-troll-trollheim"
 section = "spawns"
-claim = "Spawns of thrower_troll_trollheim: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,48]"
-sources = ["void-npc"]
+claim = "Spawns of thrower_troll_trollheim inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,48 (line 6)]. The 289 map file for this square has no spawn named thrower_troll_trollheim; it has rows named troll_thrower1 (not thrower_troll_trollheim) at level:x,z [0:22,48] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thrower-troll-trollheim"]
 status = "gap"
 see = "npcs/thrower_troll_trollheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thrower-troll-trollheim-grey"
 section = "spawns"
-claim = "Spawns of thrower_troll_trollheim_grey: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,52]"
-sources = ["void-npc"]
+claim = "Spawns of thrower_troll_trollheim_grey inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,52 (line 4)]. The 289 map file for this square has no spawn named thrower_troll_trollheim_grey; it has rows named troll_thrower3 (not thrower_troll_trollheim_grey) at level:x,z [0:13,52] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thrower-troll-trollheim-grey"]
 status = "gap"
 see = "npcs/thrower_troll_trollheim_grey"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thrower-troll-trollheim-large"
 section = "spawns"
-claim = "Spawns of thrower_troll_trollheim_large: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,50]"
-sources = ["void-npc"]
+claim = "Spawns of thrower_troll_trollheim_large inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,50 (line 5)]. The 289 map file for this square has no spawn named thrower_troll_trollheim_large; it has rows named troll_thrower2 (not thrower_troll_trollheim_large) at level:x,z [0:18,50] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thrower-troll-trollheim-large"]
 status = "gap"
 see = "npcs/thrower_troll_trollheim_large"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thrower-troll-trollheim-large-2"
 section = "spawns"
-claim = "Spawns of thrower_troll_trollheim_large_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,51]"
-sources = ["void-npc"]
+claim = "Spawns of thrower_troll_trollheim_large_2 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,51 (line 3)]. The 289 map file for this square has no spawn named thrower_troll_trollheim_large_2; it has rows named troll_thrower4 (not thrower_troll_trollheim_large_2) at level:x,z [0:9,51] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thrower-troll-trollheim-large-2"]
 status = "gap"
 see = "npcs/thrower_troll_trollheim_large_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thrower-troll-trollheim-large-3"
 section = "spawns"
-claim = "Spawns of thrower_troll_trollheim_large_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,50]"
-sources = ["void-npc"]
+claim = "Spawns of thrower_troll_trollheim_large_3 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,50 (line 2)]. The 289 map file for this square has no spawn named thrower_troll_trollheim_large_3; it has rows named troll_thrower5 (not thrower_troll_trollheim_large_3) at level:x,z [0:6,50] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thrower-troll-trollheim-large-3"]
 status = "gap"
 see = "npcs/thrower_troll_trollheim_large_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-mountain-goat"
 section = "spawns"
-claim = "Spawns of troll_mountain_goat: 647 file 0, 289 5. Tiles (level:x,z): 647 none; 289 [0:5,22 0:8,27 0:12,37 0:13,30 0:20,23]"
+claim = "Spawns of troll_mountain_goat inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:5,22 0:8,27 0:12,37 0:13,30 0:20,23]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/troll_mountain_goat"
-note = "IMPL GAP: 289 spawns not in 647: 0:5,22 0:8,27 0:12,37 0:13,30 0:20,23"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:5,22 0:8,27 0:12,37 0:13,30 0:20,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-thrower1"
 section = "spawns"
-claim = "Spawns of troll_thrower1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:22,48]; 289 [0:22,48]"
-sources = ["s289-n"]
+claim = "Spawns of troll_thrower1 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:22,48]"
+sources = ["s289-n", "void-npc-troll-thrower1"]
 status = "gap"
 see = "npcs/troll_thrower1"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-thrower2"
 section = "spawns"
-claim = "Spawns of troll_thrower2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:18,50]; 289 [0:18,50]"
-sources = ["s289-n"]
+claim = "Spawns of troll_thrower2 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:18,50]"
+sources = ["s289-n", "void-npc-troll-thrower2"]
 status = "gap"
 see = "npcs/troll_thrower2"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-thrower3"
 section = "spawns"
-claim = "Spawns of troll_thrower3: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:13,52]; 289 [0:13,52]"
-sources = ["s289-n"]
+claim = "Spawns of troll_thrower3 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:13,52]"
+sources = ["s289-n", "void-npc-troll-thrower3"]
 status = "gap"
 see = "npcs/troll_thrower3"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-thrower4"
 section = "spawns"
-claim = "Spawns of troll_thrower4: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:9,51]; 289 [0:9,51]"
-sources = ["s289-n"]
+claim = "Spawns of troll_thrower4 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,51]"
+sources = ["s289-n", "void-npc-troll-thrower4"]
 status = "gap"
 see = "npcs/troll_thrower4"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-thrower5"
 section = "spawns"
-claim = "Spawns of troll_thrower5: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:6,50]; 289 [0:6,50]"
-sources = ["s289-n"]
+claim = "Spawns of troll_thrower5 inside this mapsquare (world x 2880-2943, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,50]"
+sources = ["s289-n", "void-npc-troll-thrower5"]
 status = "gap"
 see = "npcs/troll_thrower5"
 impl = "content/647/maps/n45_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "b93ce90b30"
+result = "ok"
+detail = "289 content/289/maps/n49_59.jm2 lines 1-3: '0 3 42: mossgiant', '0 4 29: mossgiant', '0 5 50: mossgiant' = 3 spawns at level 0 (3,42),(4,29),(5,50). Later 289 code; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon"
+claim_hash = "9edc3d7c1e"
+result = "ok"
+detail = "289 content/289/maps/n49_59.jm2 line 7: '0 54 58: red_dragon' = 1 spawn at level 0 (54,58); it is the only red_dragon line in the file. Later 289 code; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "9b913b5cd2"
+result = "ok"
+detail = "289 content/289/maps/n49_59.jm2 lines 4-6: '0 7 26: skeleton_armed', '0 9 3: skeleton_armed', '0 43 10: skeleton_armed' = 3 spawns at level 0 (7,26),(9,3),(43,10). Later 289 code; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaosrune"
+claim_hash = "b29a10407c"
+result = "ok"
+detail = "content/289/maps/o49_59.jm2 lines 1-6 list 'chaosrune 1' at 0 1 57 / 0 3 38 / 0 8 50 / 0 9 38 / 0 13 47 / 0 15 55. These are the six claimed tiles 0:1,57 0:3,38 0:8,50 0:9,38 0:13,47 0:15,55. Count 6 matches. No other chaosrune lines in the file. Only 289 source (later code, judged on content only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial-empty"
+claim_hash = "ae38427655"
+result = "ok"
+detail = "content/289/maps/o49_59.jm2 line 8: '0 52 63: vial_empty 1'. This is the single claimed tile 0:52,63, count 1. No other vial_empty lines in the file. Only 289 source (later code, judged on content only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "ffa2883014"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 101: moss_giant at x=3144, y=3822 -> local 8,46 (base 3136,3776); only moss_giant row in the square (Void count 1). 289 n49_59.jm2 has no moss_giant (its names are mossgiant, skeleton_armed, red_dragon). Void file read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-4"
+claim_hash = "e856f04bac"
+result = "ok"
+detail = "Void lines 104/105: moss_giant_4 at 3138,3807 (2,31) and 3140,3785 (4,9); count 2, both match. 289 n49_59.jm2 has no moss_giant_4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-black-dagger"
+claim_hash = "7725454b86"
+result = "ok"
+detail = "289 o49_59.jm2 line 7: '0 44 48: black_dagger 1' (one black_dagger, level 0, tile 44,48). Void wilderness.item-spawns.toml line 87: black_dagger x=3180 y=3824 delay=1100 -> local 44,48, no level field, the only black_dagger row. Numbers checked: 289 count 1 and Void count 1 match; tile 44,48 matches; line 87 matches; delay 1100 matches. Source is working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaos-rune"
+claim_hash = "419dbdc684"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 80-85, chaos_rune rows only (six): line 80 x=3137 y=3831 -> 1,55; line 81 x=3151 y=3831 -> 15,55; line 82 x=3149 y=3823 -> 13,47; line 83 x=3144 y=3826 -> 8,50; line 84 x=3145 y=3814 -> 9,38; line 85 x=3139 y=3814 -> 3,38. All six have delay=200, no level field. Numbers checked: count 6 matches; all six tiles and line numbers 80-85 match; delay 200 matches. Source is working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial"
+claim_hash = "547e3c5a07"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 86: vial x=3188 y=3839 delay=50 -> local 52,63, no level field. Line 96 is also a vial (x=3196 y=3849, local 60,73) but it lies outside z 3776-3839, so the claim correctly excludes it. Numbers checked: count 1 matches; tile 52,63 matches; line 86 matches; delay 50 matches. Source is working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-moss-giant-2"
+claim_hash = "52a17ae8ab"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (working tree; e235f58 not checked out): moss_giant_2 rows inside 3136-3199/3776-3839 are lines 235 (3138,3797 -> 2,21), 102 (3139,3818 -> 3,42), 103 (3140,3805 -> 4,29), 236 (3146,3807 -> 10,31) = 4, as claimed. 289 n49_59.jm2 has no moss_giant_2; it has mossgiant at 0 3 42, 0 4 29, 0 5 50 (3 rows), as claimed. Numbers checked: 3136, 3199, 3776, 3839, 4, 2, 21, 3, 42, 4, 29, 10, 31, 235, 102, 103, 236, 0, 3, 42, 4, 29, 5, 50, 3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant2"
+claim_hash = "709ec00ad7"
+result = "ok"
+detail = "289 n49_59.jm2: no mossgiant2; mossgiant at 0 3 42, 0 4 29, 0 5 50 (3 rows). Void: grep for 'mossgiant' finds no mossgiant2 row; moss_giant_2 rows at lines 235 (2,21), 102 (3,42), 103 (4,29), 236 (10,31), as claimed. Numbers checked: 3, 42, 4, 29, 5, 50, 3, 2, 21, 10, 31, 235, 102, 103, 236."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant4"
+claim_hash = "ab4c768628"
+result = "ok"
+detail = "289 n49_59.jm2: no mossgiant4 row. Void: grep finds no mossgiant4 row; moss_giant_4 rows at line 104 (3138,3807 -> 2,31) and line 105 (3140,3785 -> 4,9), as claimed. Numbers checked: 2, 31, 4, 9, 104, 105."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon5"
+claim_hash = "9d076d185d"
+result = "ok"
+detail = "289 n49_59.jm2: no red_dragon5; red_dragon at 0 54 58 (1 row), as claimed. Void: no red_dragon5 row; red_dragon_orange_light at line 270 (3190,3834 -> 54,58), as claimed. Numbers checked: 54, 58, 1, 0, 270."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-dragon-orange-light"
+claim_hash = "c27721e74d"
+result = "ok"
+detail = "Void: red_dragon_orange_light in 3136-3199/3776-3839 is only line 270 (3190,3834 -> 54,58) = 1, as claimed (red_dragon_deep at 3181,3850 is outside z 3839). 289 n49_59.jm2: no red_dragon_orange_light; red_dragon at 0 54 58 (1 row), as claimed. Numbers checked: 3136, 3199, 3776, 3839, 1, 54, 58, 270, 0, 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "be2da4976f"
+result = "ok"
+detail = "289 n49_59.jm2: no skeleton_armed2; skeleton_armed at 0 7 26, 0 9 3, 0 43 10 (3 rows), as claimed. Void: no skeleton_armed2 or skeleton_armed row; skeleton_axe_shield at line 100 (3179,3786 -> 43,10), as claimed. Numbers checked: 3, 7, 26, 9, 3, 43, 10, 100, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "50a7787662"
+result = "ok"
+detail = "Void: skeleton_axe_shield in square is only line 100 (3179,3786 -> 43,10) = 1, as claimed (line 66 at z 3569 is outside). 289 n49_59.jm2: no skeleton_axe_shield; skeleton_armed at 0 7 26, 0 9 3, 0 43 10 (3 rows), as claimed. Numbers checked: 3136, 3199, 3776, 3839, 1, 43, 10, 100, 0, 3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "6ee4d50de4"
+result = "ok"
+detail = "Void: skeleton_mace_shield in square is lines 98 (3143,3802 -> 7,26) and 99 (3145,3779 -> 9,3) = 2, as claimed (lines 20, 21, 64, 71 are outside x/z). 289 n49_59.jm2: no skeleton_mace_shield; skeleton_armed at 0 7 26, 0 9 3, 0 43 10 (3 rows), as claimed. Numbers checked: 3136, 3199, 3776, 3839, 2, 7, 26, 9, 3, 98, 99, 0, 3."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -10,7 +10,32 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-grim-reaper-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-grim-reaper"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-skeletal-hellhound"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hw09-spider-in-bath"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-muncher-halloween-2009"
+kind = "void"
+ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-halloween-2009"
 kind = "void"
 ref = "data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58"
 
@@ -26,56 +51,62 @@ sources = []
 [[facts]]
 id = "npc-grim-reaper-halloween-2009"
 section = "spawns"
-claim = "Spawns of grim_reaper_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,30]"
-sources = ["void-npc"]
+claim = "Spawns of grim_reaper_halloween_2009 inside this mapsquare (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 19)]"
+sources = ["void-npc-grim-reaper-halloween-2009"]
 status = "gap"
 see = "npcs/grim_reaper_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hw09-grim-reaper"
 section = "spawns"
-claim = "Spawns of hw09_grim_reaper: 647 file 1. Tiles (level:x,z): 647 [0:31,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named hw09_grim_reaper; it has rows named grim_reaper_halloween_2009 (not hw09_grim_reaper) at Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 19)]"
+sources = ["void-npc-hw09-grim-reaper"]
+status = "gap"
 see = "npcs/hw09_grim_reaper"
 impl = "content/647/maps/n59_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-skeletal-hellhound"
 section = "spawns"
-claim = "Spawns of hw09_skeletal_hellhound: 647 file 1. Tiles (level:x,z): 647 [0:42,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named hw09_skeletal_hellhound; it has rows named muncher_halloween_2009 (not hw09_skeletal_hellhound) at Void local x,z (level: prefix only where the Void row has a level field) [42,20 (line 21)]"
+sources = ["void-npc-hw09-skeletal-hellhound"]
+status = "gap"
 see = "npcs/hw09_skeletal_hellhound"
 impl = "content/647/maps/n59_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hw09-spider-in-bath"
 section = "spawns"
-claim = "Spawns of hw09_spider_in_bath: 647 file 1. Tiles (level:x,z): 647 [1:35,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named hw09_spider_in_bath; it has rows named spider_halloween_2009 (not hw09_spider_in_bath) at Void local x,z (level: prefix only where the Void row has a level field) [1:35,36 (line 20)]"
+sources = ["void-npc-hw09-spider-in-bath"]
+status = "gap"
 see = "npcs/hw09_spider_in_bath"
 impl = "content/647/maps/n59_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:35,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-muncher-halloween-2009"
 section = "spawns"
-claim = "Spawns of muncher_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,20]"
-sources = ["void-npc"]
+claim = "Spawns of muncher_halloween_2009 inside this mapsquare (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,20 (line 21)]"
+sources = ["void-npc-muncher-halloween-2009"]
 status = "gap"
 see = "npcs/muncher_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-halloween-2009"
 section = "spawns"
-claim = "Spawns of spider_halloween_2009: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:35,36]"
-sources = ["void-npc"]
+claim = "Spawns of spider_halloween_2009 inside this mapsquare (world x 3776-3839, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:35,36 (line 20)]"
+sources = ["void-npc-spider-halloween-2009"]
 status = "gap"
 see = "npcs/spider_halloween_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -45,7 +45,12 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-guardian-mummy"
+kind = "void"
+ref = "data/minigame/pyramid_plunder/pyramid_plunder.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ntk-mummy-guardian"
 kind = "void"
 ref = "data/minigame/pyramid_plunder/pyramid_plunder.npc-spawns.toml@e235f58"
 
@@ -96,18 +101,20 @@ impl = "content/647/maps/l30_69.jm2:1"
 [[facts]]
 id = "npc-guardian-mummy"
 section = "spawns"
-claim = "Spawns of guardian_mummy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:14,11]"
-sources = ["void-npc"]
+claim = "Spawns of guardian_mummy inside this mapsquare (world x 1920-1983, z 4416-4479; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:14,11 (line 3)]"
+sources = ["void-npc-guardian-mummy"]
 status = "gap"
 see = "npcs/guardian_mummy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ntk-mummy-guardian"
 section = "spawns"
-claim = "Spawns of ntk_mummy_guardian: 647 file 1. Tiles (level:x,z): 647 [3:14,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4416-4479; Void rows outside these bounds belong to other squares) have no row named ntk_mummy_guardian; it has rows named guardian_mummy (not ntk_mummy_guardian) at Void local x,z (level: prefix only where the Void row has a level field) [3:14,11 (line 3)]"
+sources = ["void-npc-ntk-mummy-guardian"]
+status = "gap"
 see = "npcs/ntk_mummy_guardian"
 impl = "content/647/maps/n30_69.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:14,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

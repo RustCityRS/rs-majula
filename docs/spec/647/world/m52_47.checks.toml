@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-ali-the-wise-kharidian-desert"
+claim_hash = "454c90b43a"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 102: { id = ali_the_wise_kharidian_desert, x = 3364, y = 3037 }. Local 3364-3328=36, 3037-3008=29. Only row with this id in the file. Numbers in claim: 1, 36, 29, 102, 3328, 3391, 3008, 3071 all match. Read the working tree of ~/src/void (HEAD refs/heads/main); commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-lizard-green"
+claim_hash = "627ab04027"
+result = "ok"
+detail = "void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml line 49: { id = desert_lizard_green, x = 3384, y = 3015 }. Local 3384-3328=56, 3015-3008=7. Line 54 (x=3438) is outside the square. Numbers in claim: 1, 56, 7, 49, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-lizard-yellow"
+claim_hash = "2d70262d0c"
+result = "ok"
+detail = "void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml line 50: { id = desert_lizard_yellow, x = 3386, y = 3065 }. Local 3386-3328=58, 3065-3008=57. Lines 51, 52 and 55 (x=3405, 3411, 3445) are outside the square. Numbers in claim: 1, 58, 57, 50, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat"
+claim_hash = "8dc5e7fdb4"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 97: { id = goat, x = 3337, y = 3020 }. Local 3337-3328=9, 3020-3008=12. Lines 95 and 96 (x=3326, 3327) are outside the square. Numbers in claim: 1, 9, 12, 97, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-kharidian-desert"
+claim_hash = "9b16022398"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 92: { id = goat_kharidian_desert, x = 3335, y = 3019 }. Local 3335-3328=7, 3019-3008=11. Only row with this id. Numbers in claim: 1, 7, 11, 92, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-kharidian-desert-2"
+claim_hash = "616ead203e"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 93: { id = goat_kharidian_desert_2, x = 3338, y = 3021 } gives local 10,13. Line 94: { id = goat_kharidian_desert_2, x = 3364, y = 3033 } gives local 36,25. Count 2. Numbers in claim: 2, 10, 13, 93, 36, 25, 94, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lizard"
+claim_hash = "ef0f8fac5f"
+result = "ok"
+detail = "void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml line 12: { id = lizard, x = 3387, y = 3017 } gives local 59,9. Line 13: { id = lizard, x = 3387, y = 3068 } gives local 59,60. Lines 3-11 have y 2800-2815 and lines 14-16 have x 3404-3445, all outside the square. Count 2. Numbers in claim: 2, 59, 9, 60, 12, 13, 3328, 3391, 3008, 3071 all match. Working tree read; commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-lizard-green"
+claim_hash = "a14e006733"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (ref e235f58; working-tree copy read, commit not checkable), in-square rows: line 18 small_lizard_green x=3384 y=3013 gives local 56,5; line 20 x=3387 y=3014 gives local 59,6. Count 2. Other small_lizard_green rows (lines 41, 44, 47) have x=3441-3443, outside 3328-3391. Numbers checked: 2, 56, 5, 59, 6, lines 18 and 20. Void sources are not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-lizard-orange"
+claim_hash = "a87c24357b"
+result = "ok"
+detail = "Void lizard.npc-spawns.toml (ref e235f58; working-tree copy read, commit not checkable), in-square rows: line 19 small_lizard_orange x=3385 y=3067 gives local 57,59; line 21 x=3389 y=3065 gives local 61,57. Count 2. All other small_lizard_orange rows (lines 22-39) have x=3400 or more, outside 3328-3391. Numbers checked: 2, 57, 59, 61, 57, lines 19 and 21. Void sources are not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-desert-goat-black1"
+claim_hash = "369e4ae744"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 92: { id = 'goat_kharidian_desert', x = 3335, y = 3019 } = local 7,11 (3335-3328, 3019-3008). No row named desert_goat_black1 in the file, and no desert_goat_black match anywhere under void/data. Rows have no level field, so no prefix. Working tree checked; commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-black2"
+claim_hash = "fee676d431"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 93: { id = 'goat_kharidian_desert_2', x = 3338, y = 3021 } = local 10,13; line 94: same id, x = 3364, y = 3033 = local 36,25. No desert_goat_black2 row; no desert_goat_black match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white1"
+claim_hash = "a142f09080"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 97: { id = 'goat', x = 3337, y = 3020 } = local 9,12. No desert_goat_white1 row; no desert_goat_white match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah1-ali-the-wise-multi"
+claim_hash = "37ffa035c4"
+result = "ok"
+detail = "kharidian_desert.npc-spawns.toml line 102: { id = 'ali_the_wise_kharidian_desert', x = 3364, y = 3037 } = local 36,29. No mah1_ali_the_wise_multi row; no mah1_ali match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-large1-green"
+claim_hash = "243d9711b5"
+result = "ok"
+detail = "lizard.npc-spawns.toml line 49: { id = 'desert_lizard_green', x = 3384, y = 3015 } = local 56,7. No slayer_lizard_large1_green row; no slayer_lizard match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-large2-sandy"
+claim_hash = "b45c3e43eb"
+result = "ok"
+detail = "lizard.npc-spawns.toml line 50: { id = 'desert_lizard_yellow', x = 3386, y = 3065 } = local 58,57. No slayer_lizard_large2_sandy row; no slayer_lizard match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-massive"
+claim_hash = "368592c0bd"
+result = "ok"
+detail = "lizard.npc-spawns.toml line 12: { id = 'lizard', x = 3387, y = 3017 } = local 59,9; line 13: { id = 'lizard', x = 3387, y = 3068 } = local 59,60. No slayer_lizard_massive row; no slayer_lizard match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-small1-green"
+claim_hash = "1a59c6ece4"
+result = "ok"
+detail = "lizard.npc-spawns.toml line 18: { id = 'small_lizard_green', x = 3384, y = 3013 } = local 56,5; line 20: { id = 'small_lizard_green', x = 3387, y = 3014 } = local 59,6. No slayer_lizard_small1_green row; no slayer_lizard match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-small2-sandy"
+claim_hash = "08150a9acd"
+result = "ok"
+detail = "lizard.npc-spawns.toml line 19: { id = 'small_lizard_orange', x = 3385, y = 3067 } = local 57,59; line 21: { id = 'small_lizard_orange', x = 3389, y = 3065 } = local 61,57. No slayer_lizard_small2_sandy row; no slayer_lizard match under void/data. Working tree checked; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

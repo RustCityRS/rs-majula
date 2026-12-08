@@ -110,9 +110,89 @@ kind = "289"
 ref = "content/289/maps/n50_49.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-50-49-saltfish"
 kind = "void"
-ref = "data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-0-51-49-saltfish"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-father-urhney"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-al-kharid"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-small-net-bait-lumbridge"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fremennik-shipmaster-al-kharid"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-8828"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-8829"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-dark"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-dark-injured"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-tutorial-island"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantrat"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ilona"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-prisoner-outside"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-xenia-at-entrance"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-ship-horn-man-kharid"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-xenia"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -120,7 +200,7 @@ kind = "289"
 ref = "content/289/maps/o50_49.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-leather-gloves"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.item-spawns.toml@e235f58"
 
@@ -137,6 +217,11 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-small-fishing-net"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-yesteryear"
@@ -230,224 +315,233 @@ impl = "content/647/maps/l50_49.jm2:1"
 [[facts]]
 id = "npc-0-50-49-saltfish"
 section = "spawns"
-claim = "Spawns of 0_50_49_saltfish: 647 file 4. Tiles (level:x,z): 647 [0:40,11 0:44,14 0:45,16 0:46,19]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_50_49_saltfish. Void's spawn rows for this square have no row named 0_50_49_saltfish; it has rows named fishing_spot_small_net_bait_lumbridge (not 0_50_49_saltfish) at Void local x,z (level: prefix only where the Void row has a level field) [40,11 (line 9) 44,14 (line 8) 45,16 (line 7) 46,19 (line 6)]"
+sources = ["s289-n", "void-npc-0-50-49-saltfish"]
 status = "gap"
 see = "npcs/0_50_49_saltfish"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:40,11 0:44,14 0:45,16 0:46,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-0-51-49-saltfish"
 section = "spawns"
-claim = "Spawns of 0_51_49_saltfish: 647 file 2. Tiles (level:x,z): 647 [0:55,27 0:56,41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_51_49_saltfish. Void's spawn rows for this square have no row named 0_51_49_saltfish; it has rows named fishing_spot_al_kharid (not 0_51_49_saltfish) at Void local x,z (level: prefix only where the Void row has a level field) [55,27 (line 24) 56,41 (line 25)]"
+sources = ["s289-n", "void-npc-0-51-49-saltfish"]
 status = "gap"
 see = "npcs/0_51_49_saltfish"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:55,27 0:56,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-father-urhney"
 section = "spawns"
-claim = "Spawns of father_urhney: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:8,14]; 289 [0:35,17]; Void [0:8,14]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of father_urhney inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:35,17]; Void local x,z (level: prefix only where the Void row has a level field) [8,14 (line 5)]"
+sources = ["s289-n", "void-npc-father-urhney"]
 status = "gap"
 see = "npcs/father_urhney"
 impl = "content/647/maps/n50_49.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:35,17; 647 spawns not in 289: 0:8,14"
+note = "ours (647 spawn file, impl): 1 at [0:8,14]; IMPL GAP: 289 spawns not in 647: 0:35,17; 647 spawns not in 289: 0:8,14"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-al-kharid"
 section = "spawns"
-claim = "Spawns of fishing_spot_al_kharid: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:55,27 0:56,41]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_al_kharid inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,27 (line 24) 56,41 (line 25)]. The 289 map file for this square has no spawn named fishing_spot_al_kharid"
+sources = ["s289-n", "void-npc-fishing-spot-al-kharid"]
 status = "gap"
 see = "npcs/fishing_spot_al_kharid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-small-net-bait-lumbridge"
 section = "spawns"
-claim = "Spawns of fishing_spot_small_net_bait_lumbridge: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:40,11 0:44,14 0:45,16 0:46,19]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_small_net_bait_lumbridge inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,11 (line 9) 44,14 (line 8) 45,16 (line 7) 46,19 (line 6)]. The 289 map file for this square has no spawn named fishing_spot_small_net_bait_lumbridge"
+sources = ["s289-n", "void-npc-fishing-spot-small-net-bait-lumbridge"]
 status = "gap"
 see = "npcs/fishing_spot_small_net_bait_lumbridge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fremennik-shipmaster-al-kharid"
 section = "spawns"
-claim = "Spawns of fremennik_shipmaster_al_kharid: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,34]"
-sources = ["void-npc"]
+claim = "Spawns of fremennik_shipmaster_al_kharid inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,34 (line 24)]. The 289 map file for this square has no spawn named fremennik_shipmaster_al_kharid"
+sources = ["s289-n", "void-npc-fremennik-shipmaster-al-kharid"]
 status = "gap"
 see = "npcs/fremennik_shipmaster_al_kharid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-12348"
 section = "spawns"
-claim = "Spawns of giant_rat_12348: 647 file 2. Tiles (level:x,z): 647 [0:21,59 0:35,36]"
+claim = "The 289 map file for this square has no spawn named giant_rat_12348"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/giant_rat_12348"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:21,59 0:35,36]; Void has no row named giant_rat_12348 on this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-8828"
 section = "spawns"
-claim = "Spawns of giant_rat_8828: 647 file 9. Tiles (level:x,z): 647 [0:1,38 0:11,51 0:11,59 0:12,16 0:15,41 0:23,25 +3]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giant_rat_8828; it has rows named giantrat1 (not giant_rat_8828) at level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41] (7 rows in the file). Void's spawn rows for this square have no row named giant_rat_8828; it has rows named giant_rat_dark (not giant_rat_8828) at Void local x,z (level: prefix only where the Void row has a level field) [1,38 (line 23) 11,51 (line 12) 15,41 (line 13)]"
+sources = ["s289-n", "void-npc-giant-rat-8828"]
 status = "gap"
 see = "npcs/giant_rat_8828"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:1,38 0:11,51 0:11,59 0:12,16 0:15,41 0:23,25 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-8829"
 section = "spawns"
-claim = "Spawns of giant_rat_8829: 647 file 8. Tiles (level:x,z): 647 [0:1,53 0:2,25 0:4,60 0:14,45 0:15,36 0:29,52 +2]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giant_rat_8829; it has rows named giantrat1 (not giant_rat_8829) at level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41] (7 rows in the file). Void's spawn rows for this square have no row named giant_rat_8829; it has rows named giant_rat_dark_injured (not giant_rat_8829) at Void local x,z (level: prefix only where the Void row has a level field) [14,45 (line 14) 15,36 (line 15)]"
+sources = ["s289-n", "void-npc-giant-rat-8829"]
 status = "gap"
 see = "npcs/giant_rat_8829"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:1,53 0:2,25 0:4,60 0:14,45 0:15,36 0:29,52 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-dark"
 section = "spawns"
-claim = "Spawns of giant_rat_dark: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:1,38 0:11,51 0:15,41]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_dark inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,38 (line 23) 11,51 (line 12) 15,41 (line 13)]. The 289 map file for this square has no spawn named giant_rat_dark; it has rows named giantrat1 (not giant_rat_dark) at level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41] (7 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-dark"]
 status = "gap"
 see = "npcs/giant_rat_dark"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-dark-injured"
 section = "spawns"
-claim = "Spawns of giant_rat_dark_injured: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:14,45 0:15,36]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_dark_injured inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,45 (line 14) 15,36 (line 15)]. The 289 map file for this square has no spawn named giant_rat_dark_injured; it has rows named giantrat1 (not giant_rat_dark_injured) at level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41] (7 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-dark-injured"]
 status = "gap"
 see = "npcs/giant_rat_dark_injured"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-tutorial-island"
 section = "spawns"
-claim = "Spawns of giant_rat_tutorial_island: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:6,39 0:7,51]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_tutorial_island inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,39 (line 11) 7,51 (line 10)]. The 289 map file for this square has no spawn named giant_rat_tutorial_island; it has rows named giantrat1 (not giant_rat_tutorial_island) at level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 0:15,41] (7 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-tutorial-island"]
 status = "gap"
 see = "npcs/giant_rat_tutorial_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat"
 section = "spawns"
-claim = "Spawns of giantrat: 647 file 1. Tiles (level:x,z): 647 [0:7,51]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giantrat. Void's spawn rows for this square have no row named giantrat; it has rows named giant_rat_tutorial_island (not giantrat) at Void local x,z (level: prefix only where the Void row has a level field) [6,39 (line 11) 7,51 (line 10)]"
+sources = ["s289-n", "void-npc-giantrat"]
 status = "gap"
 see = "npcs/giantrat"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat1"
 section = "spawns"
-claim = "Spawns of giantrat1: 647 file 0, 289 7. Tiles (level:x,z): 647 none; 289 [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 +1]"
+claim = "Spawns of giantrat1 inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 +1]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/giantrat1"
-note = "IMPL GAP: 289 spawns not in 647: 0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 +1"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:0,38 0:6,39 0:11,51 0:11,59 0:14,45 0:15,36 +1"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ilona"
 section = "spawns"
-claim = "Spawns of ilona: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,61]"
-sources = ["void-npc"]
+claim = "Spawns of ilona inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,61 (line 16)]. The 289 map file for this square has no spawn named ilona"
+sources = ["s289-n", "void-npc-ilona"]
 status = "gap"
 see = "npcs/ilona"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lumbcat-prisoner-outside"
 section = "spawns"
-claim = "Spawns of lumbcat_prisoner_outside: 647 file 1. Tiles (level:x,z): 647 [0:44,61]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lumbcat_prisoner_outside. Void's spawn rows for this square have no row named lumbcat_prisoner_outside; it has rows named ilona (not lumbcat_prisoner_outside) at Void local x,z (level: prefix only where the Void row has a level field) [44,61 (line 16)]"
+sources = ["s289-n", "void-npc-lumbcat-prisoner-outside"]
 status = "gap"
 see = "npcs/lumbcat_prisoner_outside"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,61]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lumbcat-xenia-at-entrance"
 section = "spawns"
-claim = "Spawns of lumbcat_xenia_at_entrance: 647 file 1. Tiles (level:x,z): 647 [0:44,62]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lumbcat_xenia_at_entrance. Void's spawn rows for this square have no row named lumbcat_xenia_at_entrance; it has rows named xenia (not lumbcat_xenia_at_entrance) at Void local x,z (level: prefix only where the Void row has a level field) [44,62 (line 270)]"
+sources = ["s289-n", "void-npc-lumbcat-xenia-at-entrance"]
 status = "gap"
 see = "npcs/lumbcat_xenia_at_entrance"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,62]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-ship-horn-man-kharid"
 section = "spawns"
-claim = "Spawns of rand_ship_horn_man_kharid: 647 file 1. Tiles (level:x,z): 647 [0:54,34]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rand_ship_horn_man_kharid. Void's spawn rows for this square have no row named rand_ship_horn_man_kharid; it has rows named fremennik_shipmaster_al_kharid (not rand_ship_horn_man_kharid) at Void local x,z (level: prefix only where the Void row has a level field) [54,34 (line 24)]"
+sources = ["s289-n", "void-npc-rand-ship-horn-man-kharid"]
 status = "gap"
 see = "npcs/rand_ship_horn_man_kharid"
 impl = "content/647/maps/n50_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-xenia"
 section = "spawns"
-claim = "Spawns of xenia: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,62]"
-sources = ["void-npc"]
+claim = "Spawns of xenia inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,62 (line 270)]. The 289 map file for this square has no spawn named xenia"
+sources = ["s289-n", "void-npc-xenia"]
 status = "gap"
 see = "npcs/xenia"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Global ground-item (obj) spawns for mapsquare (50,49). Ported from void-server (rev 634) by tools/item-spawn-porter — authentic spawn locations. Format: level lx lz: obj_id count  # name (delay)."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o50_49.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-leather-gloves"
 section = "spawns"
-claim = "Ground spawns of leather_gloves: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:6,11]; 289 [0:34,15]; Void [0:6,11] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of leather_gloves inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:34,15]; Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 22)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-leather-gloves"]
 status = "gap"
 see = "items/leather_gloves"
 impl = "content/647/maps/o50_49.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:34,15"
+note = "ours (647 o-file, impl): 1 at [0:6,11]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:34,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-net"
 section = "spawns"
-claim = "Ground spawns of net: 647 1. Tiles (level:x,z): 647 [0:44,21]"
+claim = "Ground spawns of net: none in 289 or Void on this square"
 status = "unknown"
 see = "items/net"
 impl = "content/647/maps/o50_49.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:44,21]"
 needs = "a 2011 source for this ground spawn"
 sources = []
 
 [[facts]]
 id = "item-small-fishing-net"
 section = "spawns"
-claim = "Ground spawns of small_fishing_net: 647 0, Void 1. 647 has none; Void [0:44,21] respawn delay 10 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of small_fishing_net inside this mapsquare (world x 3200-3263, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,21 (line 21)]; Void rows give delay = 10"
+sources = ["void-item-small-fishing-net"]
 status = "gap"
 see = "items/small_fishing_net"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:44,21; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:44,21; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

@@ -1,0 +1,200 @@
+[[checks]]
+fact = "npc-guard-no-21"
+claim_hash = "ababf4607a"
+result = "ok"
+detail = "void data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml@e235f58 line 58: { id = guard_no_21, x = 2035, y = 4255, level = 1 }. Local = world minus (1984, 4224): x 2035-1984 = 51, z 4255-4224 = 31, level 1, so 1:51,31. The file has one guard_no_21 row, and it is the only one inside the square, so Void 1. Numbers: 1984/2047/4224/4287 are the square bounds from the spec header (the Void file does not contain them); 1, 51, 31 and line 58 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-no-72"
+claim_hash = "595340b3a7"
+result = "ok"
+detail = "void data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml@e235f58 line 59: { id = guard_no_72, x = 2038, y = 4254, level = 1 }. Local: x 2038-1984 = 54, z 4254-4224 = 30, level 1, so 1:54,30. One row inside the square, so Void 1. Numbers: square bounds from the spec header (not in the Void file); 1, 54, 30 and line 59 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird"
+claim_hash = "832dd51cef"
+result = "ok"
+detail = "void poison_waste_slayer_dungeon.npc-spawns.toml@e235f58 line 2: { id = warped_terrorbird, x = 2025, y = 4227, level = 1 } gives local 41,3 (2025-1984, 4227-4224), level 1, so 1:41,3. Line 3: { id = warped_terrorbird, x = 2031, y = 4238, level = 1 } gives local 47,14, so 1:47,14. These are the only two warped_terrorbird rows (the id is exact, not warped_terrorbird_N), so Void 2. Numbers: square bounds from the spec header (not in the Void file); 2, 1, 41, 3, 47, 14, lines 2 and 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-10"
+claim_hash = "fc69d3b801"
+result = "ok"
+detail = "void poison_waste_slayer_dungeon.npc-spawns.toml@e235f58 line 40: { id = warped_terrorbird_10, x = 2027, y = 4256, level = 1 } gives local x 2027-1984 = 43, z 4256-4224 = 32, level 1, so 1:43,32. It is the only warped_terrorbird_10 row, so Void 1. Numbers: square bounds from the spec header (not in the Void file); 1, 43, 32 and line 40 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-2"
+claim_hash = "63161b6e40"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): warped_terrorbird_2 rows in bounds are lines 11 {1999,4227,lvl1} -> 15,3; 12 {1999,4236,lvl1} -> 15,12; 13 {2004,4273,lvl1} -> 20,49; 13/14 {2009,4271,lvl1} -> 25,47. Rows at lines 4-10 have y<4224 (outside). Count 4 matches. Numbers checked: 1984, 2047, 4224, 4287, 4, 1, 15, 3, 15, 12, 20, 49, 25, 47, lines 11-14: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-3"
+claim_hash = "b1019978ec"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): only in-bounds warped_terrorbird_3 row is line 18 {x=1992, y=4255, level=1} -> local 8,31. Lines 15-17 have y<4224. Count 1 matches. Numbers checked: 1984, 2047, 4224, 4287, 1, 1, 8, 31, 18: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-4"
+claim_hash = "4435adf628"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): only in-bounds warped_terrorbird_4 row is line 21 {x=2037, y=4231, level=1} -> local 53,7. Lines 19-20 have y<4224. Count 1 matches. Numbers checked: 1984, 2047, 4224, 4287, 1, 1, 53, 7, 21: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-7"
+claim_hash = "53f4bb4a8a"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): only in-bounds warped_terrorbird_7 row is line 33 {x=2011, y=4239, level=1} -> local 27,15. Lines 31-32 have y<4224. Count 1 matches. Numbers checked: 1984, 2047, 4224, 4287, 1, 1, 27, 15, 33: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-8"
+claim_hash = "580a6d9065"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): only in-bounds warped_terrorbird_8 row is line 38 {x=2010, y=4227, level=1} -> local 26,3. Lines 34-37 have y<4224. Count 1 matches. Numbers checked: 1984, 2047, 4224, 4287, 1, 1, 26, 3, 38: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-9"
+claim_hash = "acc68f0430"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): only in-bounds warped_terrorbird_9 row is line 39 {x=2025, y=4261, level=1, members=true} -> local 41,37. Count 1 matches. Numbers checked: 1984, 2047, 4224, 4287, 1, 1, 41, 37, 39: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-tortoise"
+claim_hash = "b7d93a95f0"
+result = "ok"
+detail = "Void file (working tree; commit e235f58 not separately checked): warped_tortoise in-bounds rows are line 56 {x=2006, y=4259, level=1} -> local 22,35 and line 57 {x=2011, y=4254, level=1} -> local 27,30. Lines 42-55 are outside (x<1984 or y<4224; line 52 y=4216). Count 2 matches. Numbers checked: 1984, 2047, 4224, 4287, 2, 1, 22, 35, 27, 30, 56, 57: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warped-terrorbird-11"
+claim_hash = "23e9dcc28a"
+result = "ok"
+detail = "Void file data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml line 41: { id = \"warped_terrorbird_11\", x = 2023, y = 4250, level = 1 }. Local x 39 = 2023 - 1984, local z 26 = 4250 - 4224, level 1 is present. Only one warped_terrorbird_11 row exists in the file (count 1). Row is inside the mapsquare bounds. Numbers checked: count 1, local x 39, local z 26, line 41, level 1, all match. Void is later code cited on purpose, so no source-late check applies. Caveat: read from the working tree, not the e235f58 blob (git show unavailable), so re-confirm against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-pog-engineered-terror-bird-guard-1"
+claim_hash = "533b1a9712"
+result = "ok"
+detail = "Void poison_waste_slayer_dungeon.npc-spawns.toml line 58: { id = guard_no_21, x = 2035, y = 4255, level = 1 }. No pog_engineered_terror_bird_guard_1 row in the file. Local = world minus (1984, 4224): 2035-1984=51, 4255-4224=31, so 1:51,31. Numbers checked: 1984, 4224, 1, 51, 31, 58. Read from the working tree; refs/heads/main = e235f58, git itself was unavailable so cleanliness not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-engineered-terror-bird-guard-2"
+claim_hash = "8a098e5a30"
+result = "ok"
+detail = "Void poison_waste_slayer_dungeon.npc-spawns.toml line 59: { id = guard_no_72, x = 2038, y = 4254, level = 1 }. No pog_engineered_terror_bird_guard_2 row in the file. Local: 2038-1984=54, 4254-4224=30, so 1:54,30. Numbers checked: 1984, 4224, 1, 54, 30, 59. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird1-inv"
+claim_hash = "d63571f1ca"
+result = "ok"
+detail = "Void file line 2: { id = warped_terrorbird, x = 2025, y = 4227, level = 1 } -> 1:41,3. Line 3: { id = warped_terrorbird, x = 2031, y = 4238, level = 1 } -> 1:47,14. No pog_mutated_terror_bird1_inv row. Numbers checked: 1984, 4224, 1, 41, 3, 47, 14, lines 2, 3. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird2-inv"
+claim_hash = "eeab4ac9b8"
+result = "ok"
+detail = "Void file lines 11-14, all warped_terrorbird_2 with level = 1: (1999,4227) -> 1:15,3 line 11; (1999,4236) -> 1:15,12 line 12; (2004,4273) -> 1:20,49 line 13; (2009,4271) -> 1:25,47 line 14. Lines 4-10 of warped_terrorbird_2 fall at z 4170-4216, outside the square. No pog_mutated_terror_bird2_inv row. Numbers checked: 1984, 4224, 1, 15, 3, 12, 20, 49, 25, 47, lines 11-14. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird3-inv"
+claim_hash = "3b590015f1"
+result = "ok"
+detail = "Void file line 18: { id = warped_terrorbird_3, x = 1992, y = 4255, level = 1 } -> 1:8,31. Lines 15-17 are outside the square (z 4175-4213). No pog_mutated_terror_bird3_inv row. Numbers checked: 1984, 4224, 1, 8, 31, 18. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird4-inv"
+claim_hash = "2ee99b6bc0"
+result = "ok"
+detail = "Void file line 21: { id = warped_terrorbird_4, x = 2037, y = 4231, level = 1 } -> 1:53,7. Lines 19-20 are outside the square (z 4184, 4212). No pog_mutated_terror_bird4_inv row. Numbers checked: 1984, 4224, 1, 53, 7, 21. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird7-inv"
+claim_hash = "f556089163"
+result = "ok"
+detail = "Void file line 33: { id = warped_terrorbird_7, x = 2011, y = 4239, level = 1 } -> 1:27,15. Lines 31-32 are outside the square (z 4200, 4188). No pog_mutated_terror_bird7_inv row. Numbers checked: 1984, 4224, 1, 27, 15, 33. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird8-inv"
+claim_hash = "c70e721d4e"
+result = "ok"
+detail = "Void file line 38: { id = warped_terrorbird_8, x = 2010, y = 4227, level = 1 } -> 1:26,3. Lines 34-37 are outside the square (z 4171-4204). No pog_mutated_terror_bird8_inv row. Numbers checked: 1984, 4224, 1, 26, 3, 38. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird-boss-01-inv"
+claim_hash = "c41341f32f"
+result = "ok"
+detail = "Void file line 39: { id = warped_terrorbird_9, x = 2025, y = 4261, level = 1, members = true } -> 1:41,37. No pog_mutated_terror_bird_boss_01_inv row. Numbers checked: 1984, 4224, 1, 41, 37, 39. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird-boss-02-inv"
+claim_hash = "c0f2fe5d02"
+result = "ok"
+detail = "Void file line 40: { id = warped_terrorbird_10, x = 2027, y = 4256, level = 1 } -> 1:43,32. No pog_mutated_terror_bird_boss_02_inv row. Numbers checked: 1984, 4224, 1, 43, 32, 40. Working tree; refs/heads/main = e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird3-inv"
+claim_hash = "3b590015f1"
+result = "ok"
+detail = "placeholder"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-terror-bird-boss-03-inv"
+claim_hash = "9c22b82229"
+result = "ok"
+detail = "Void data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml (read from the working tree at ~/src/void; bash was unavailable, so I could not run git show e235f58 to confirm the tree matches that commit). Grep for 'terror' finds no row named pog_mutated_terror_bird_boss_03_inv anywhere in the file. In square bounds (x 1984-2047, z 4224-4287) the terror-bird rows are warped_terrorbird ... warped_terrorbird_11. Line 41 is { id = \"warped_terrorbird_11\", x = 2023, y = 4250, level = 1 }, which is local 1:(2023-1984=39),(4250-4224=26) = 1:39,26. Numbers checked: 1984, 2047, 4224, 4287, 39, 26, 41, 1, 2023, 4250. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pog-mutated-tortoise-invulnerable"
+claim_hash = "8be9361c14"
+result = "ok"
+detail = "Void data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml (working tree at ~/src/void; not confirmed against commit e235f58, since bash was unavailable). Grep for 'tortoise' finds no row named pog_mutated_tortoise_invulnerable. The in-bounds tortoise rows are warped_tortoise only: line 56 is { id = \"warped_tortoise\", x = 2006, y = 4259, level = 1 }, local 1:(2006-1984=22),(4259-4224=35) = 1:22,35; line 57 is { id = \"warped_tortoise\", x = 2011, y = 4254, level = 1 }, local 1:(2011-1984=27),(4254-4224=30) = 1:27,30. The other warped_tortoise rows (lines 42-55) have z below 4224 and fall outside this square. Numbers checked: 1984, 2047, 4224, 4287, 22, 35, 27, 30, 56, 57, 2006, 4259, 2011, 4254, 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

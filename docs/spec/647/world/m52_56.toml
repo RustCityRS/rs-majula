@@ -20,9 +20,34 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-gull-wilderness"
 kind = "void"
-ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (+1 more: data/area/wilderness/wilderness.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-lobster-wilderness"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-rook"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rook-temple-trekking"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waterfiend-9078"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-wilderness"
@@ -62,57 +87,61 @@ impl = "content/647/maps/l52_56.jm2:1"
 [[facts]]
 id = "npc-gull-wilderness"
 section = "spawns"
-claim = "Spawns of gull_wilderness: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:20,28 0:23,47 0:52,45 0:62,54]"
-sources = ["void-npc"]
+claim = "Spawns of gull_wilderness inside this mapsquare (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,28 (wilderness.npc-spawns.toml:372) 23,47 (wilderness.npc-spawns.toml:373) 52,45 (wilderness.npc-spawns.toml:374) 62,54 (daemonheim.npc-spawns.toml:25)]"
+sources = ["void-npc-gull-wilderness"]
 status = "gap"
 see = "npcs/gull_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:62,54 0:20,28 0:23,47 0:52,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:62,54 0:20,28 0:23,47 0:52,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lobster-wilderness"
 section = "spawns"
-claim = "Spawns of lobster_wilderness: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:58,43 0:60,24]"
-sources = ["void-npc"]
+claim = "Spawns of lobster_wilderness inside this mapsquare (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,43 (line 377) 60,24 (line 378)]"
+sources = ["void-npc-lobster-wilderness"]
 status = "gap"
 see = "npcs/lobster_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:58,43 0:60,24"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:58,43 0:60,24"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-surface-rook"
 section = "spawns"
-claim = "Spawns of rand_surface_rook: 647 file 1. Tiles (level:x,z): 647 [0:54,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named rand_surface_rook; it has rows named rook_temple_trekking (not rand_surface_rook) at Void local x,z (level: prefix only where the Void row has a level field) [54,33 (line 376)]"
+sources = ["void-npc-rand-surface-rook"]
+status = "gap"
 see = "npcs/rand_surface_rook"
 impl = "content/647/maps/n52_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rook-temple-trekking"
 section = "spawns"
-claim = "Spawns of rook_temple_trekking: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,33]"
-sources = ["void-npc"]
+claim = "Spawns of rook_temple_trekking inside this mapsquare (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,33 (line 376)]"
+sources = ["void-npc-rook-temple-trekking"]
 status = "gap"
 see = "npcs/rook_temple_trekking"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waterfiend"
 section = "spawns"
-claim = "Spawns of waterfiend: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:34,58 0:35,63 0:37,55 0:37,59 0:40,55 0:40,61 +3]"
-sources = ["void-npc"]
+claim = "Spawns of waterfiend inside this mapsquare (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,58 (line 311) 35,63 (line 312) 37,55 (line 313) 37,59 (line 314) 40,55 (line 315) 40,61 (line 316) 47,58 (line 317) 48,62 (line 318) 55,61 (line 319)]"
+sources = ["void-npc-waterfiend"]
 status = "gap"
 see = "npcs/waterfiend"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waterfiend-9078"
 section = "spawns"
-claim = "Spawns of waterfiend_9078: 647 file 9. Tiles (level:x,z): 647 [0:34,58 0:35,63 0:37,55 0:37,59 0:40,55 0:40,61 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named waterfiend_9078; it has rows named waterfiend (not waterfiend_9078) at Void local x,z (level: prefix only where the Void row has a level field) [34,58 (line 311) 35,63 (line 312) 37,55 (line 313) 37,59 (line 314) 40,55 (line 315) 40,61 (line 316) 47,58 (line 317) 48,62 (line 318) 55,61 (line 319)]"
+sources = ["void-npc-waterfiend-9078"]
+status = "gap"
 see = "npcs/waterfiend_9078"
 impl = "content/647/maps/n52_56.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:34,58 0:35,63 0:37,55 0:37,59 0:40,55 0:40,61 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

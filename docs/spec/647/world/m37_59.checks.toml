@@ -1,0 +1,408 @@
+[[checks]]
+fact = "npc-brendt"
+claim_hash = "a22d6ea38c"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 line 41: { id = brendt, x = 2408, y = 3815 } = local 40,39 (2408-2368, 3815-3776). Only brendt row in the file. Numbers checked: count 1 (one row); tile 40,39; line 41; bounds 2368/2431/3776/3839 (the row is inside them). No level field, so no prefix. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eric"
+claim_hash = "ea41d54108"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 line 37: { id = eric, x = 2403, y = 3809 } = local 35,33 (2403-2368, 3809-3776). Only eric row in the file. Numbers checked: count 1; tile 35,33; line 37; bounds 2368/2431/3776/3839. No level field. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-jatizso"
+claim_hash = "bcf887bf13"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 lines 2-6: fishing_spot_jatizso at (2401,3781) (2414,3780) (2414,3783) (2419,3789) (2424,3782) = local 33,5 46,4 46,7 51,13 56,6. Numbers checked: count 5; the five tiles; lines 2,3,4,5,6; bounds 2368/2431/3776/3839. No level fields. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-jatizso-big-net"
+claim_hash = "b93457a870"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 lines 7-11: fishing_spot_jatizso_big_net at (2403,3778) (2409,3780) (2409,3783) (2419,3783) (2422,3789) = local 35,2 41,4 41,7 51,7 54,13. Numbers checked: count 5; the five tiles; lines 7,8,9,10,11; bounds 2368/2431/3776/3839. No level fields. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flosi-dalksson"
+claim_hash = "56457d65f3"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 line 17: { id = flosi_dalksson, x = 2418, y = 3813 } = local 50,37. Only row in the file. Numbers checked: count 1; tile 50,37; line 17; bounds 2368/2431/3776/3839. No level field. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-freygerd"
+claim_hash = "746e1c048d"
+result = "ok"
+detail = "void jatizso.npc-spawns.toml@e235f58 line 30: { id = freygerd, x = 2390, y = 3801 } = local 22,25. Only row in the file. Numbers checked: count 1; tile 22,25; line 30; bounds 2368/2431/3776/3839. No level field. Void code only; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grundt"
+claim_hash = "36ce7c171f"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 42: { id = \"grundt\", x = 2406, y = 3816 }. Local [38,40] + base (2368,3776) = (2406,3816). Count 1 matches. Numbers checked: 1, 38, 40, line 42, and bounds 2368-2431 / 3776-3839 (base from mapsquare index 37,59 x 64, not stated in the source; the row lies inside them). Other Void spawn files have grundt only at line 42 in this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gruva-patrull"
+claim_hash = "c174c22226"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 38: { id = \"gruva_patrull\", x = 2398, y = 3814 }. Local [30,38] + base (2368,3776) = (2398,3814). Count 1 matches. Numbers checked: 1, 30, 38, line 38, bounds (base from mapsquare index, not in source; row is inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-jatizso"
+claim_hash = "c1f98bbe25"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 22: { id = \"guard_jatizso\", x = 2372, y = 3801, level = 2 }. Local [2:4,25] = level 2, local (4,25) + base (2368,3776) = (2372,3801). Count 1 matches. Numbers checked: 1, 2 (level), 4, 25, line 22, bounds (base from mapsquare index, not in source; row is inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-jatizso-2"
+claim_hash = "d5f15539a6"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 23: { id = \"guard_jatizso_2\", x = 2408, y = 3806 }. Local [40,30] + base (2368,3776) = (2408,3806). Count 1 matches. Numbers checked: 1, 40, 30, line 23, bounds (base from mapsquare index, not in source; row is inside them). fremennik_isle.npc-spawns.toml rows for guard_jatizso_2 are at z 3850+, outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-jatizso-3"
+claim_hash = "a9b1ea8e34"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml lines 24-29 (six rows): (2387,3797) line 24 [19,21]; (2387,3800) line 25 [19,24]; (2411,3795) line 26 [43,19]; (2414,3795) line 27 [46,19]; (2414,3824) line 28 [46,48]; (2417,3824) line 29 [49,48]. Each local + base (2368,3776) matches. Count 6 matches. Numbers checked: 6, 19, 21, 24, 43, 46, 48, 49, lines 24-29, bounds (base from mapsquare index, not in source; all rows are inside them). fremennik_isle.npc-spawns.toml guard_jatizso_3 rows are at z 3851+, outside."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hrh-hrafn"
+claim_hash = "2d4b836058"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 13: { id = \"hrh_hrafn\", x = 2408, y = 3802 }. Local [40,26] + base (2368,3776) = (2408,3802). Count 1 matches. Numbers checked: 1, 40, 26, line 13, bounds (base from mapsquare index, not in source; row is inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hring-hring"
+claim_hash = "85aa9ae153"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 16: { id = \"hring_hring\", x = 2398, y = 3798 }. Local [30,22] + base (2368,3776) = (2398,3798). Count 1 matches. Numbers checked: 1, 30, 22, line 16, bounds (base from mapsquare index, not in source; row is inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-fremennik-isle"
+claim_hash = "e1d07700fc"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 40: { id = \"ice_troll_female_fremennik_isle\", x = 2372, y = 3833 }. Local [4,57] + base (2368,3776) = (2372,3833). Count 1 matches. Numbers checked: 1, 4, 57, line 40, bounds (base from mapsquare index, not in source; row is inside them). fremennik_isle.npc-spawns.toml line 57 (2403,3856) is outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-fremennik-isle"
+claim_hash = "ff13c575e9"
+result = "ok"
+detail = "Void e235f58 jatizso.npc-spawns.toml line 39: { id = \"ice_troll_runt_fremennik_isle\", x = 2370, y = 3833 }. Local [2,57] + base (2368,3776) = (2370,3833). Count 1 matches. Numbers checked: 1, 2, 57, line 39, bounds (base from mapsquare index, not in source; row is inside them). fremennik_isle.npc-spawns.toml runt rows at z 3862+ are outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-keepa-kettilon"
+claim_hash = "3219c2c2b9"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 20: { id = \"keepa_kettilon\", x = 2417, y = 3817 }. Local 2417-2368=49, 3817-3776=41. Only keepa_kettilon row; no level field, so no prefix. Count 1 matches. Bounds 2368/2431/3776/3839 are the mapsquare frame (not in the file). Read the working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-gjuki-sorvott-iv"
+claim_hash = "1a60121107"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 12: { id = \"king_gjuki_sorvott_iv\", x = 2407, y = 3802 }. Local 2407-2368=39, 3802-3776=26. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lensa"
+claim_hash = "fc1f66d2ff"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 31: { id = \"lensa\", x = 2412, y = 3808 }. Local 2412-2368=44, 3808-3776=32. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magnus-gram"
+claim_hash = "b2e0748aff"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 21: { id = \"magnus_gram\", x = 2416, y = 3799 }. Local 2416-2368=48, 3799-3776=23. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miner-jatizso"
+claim_hash = "e04ed3ac1d"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 34: { id = \"miner_jatizso\", x = 2392, y = 3800 } -> local 24,24. Line 35: x = 2409, y = 3820 -> 41,44. Line 36: x = 2412, y = 3801 -> 44,25. Three miner_jatizso rows, count 3 matches; no level fields. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mord-gunnars-jatizo"
+claim_hash = "f2071374d2"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 15: { id = \"mord_gunnars_jatizo\", x = 2421, y = 3781 }. Local 2421-2368=53, 3781-3776=5. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raum-urda-stein"
+claim_hash = "28211f4a9c"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 18: { id = \"raum_urda_stein\", x = 2396, y = 3798 }. Local 2396-2368=28, 3798-3776=22. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sassilik"
+claim_hash = "4c8a9e8b1d"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 33: { id = \"sassilik\", x = 2402, y = 3802 }. Local 2402-2368=34, 3802-3776=26. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skuli-myrka"
+claim_hash = "2ae659ad60"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 19: { id = \"skuli_myrka\", x = 2394, y = 3805 }. Local 2394-2368=26, 3805-3776=29. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thorkel-silkbeard"
+claim_hash = "00cb55fb35"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml line 14: { id = \"thorkel_silkbeard\", x = 2409, y = 3804, members = true }. Local 2409-2368=41, 3804-3776=28. Only row; no level field. Count 1 matches. Bounds are the mapsquare frame. Working-tree copy; @e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vanligga-gastfrihet"
+claim_hash = "98797ce065"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml line 32 (working-tree copy; git show e235f58 could not be run, Bash disabled): { id = \"vanligga_gastfrihet\", x = 2404, y = 3813, members = true }. Only spawn of vanligga_gastfrihet in void data (grep of data/ found no other spawn rows). Bounds check: 2404 in 2368-2431 and 3813 in 3776-3839, so it is inside this mapsquare. Local x = 2404-2368 = 36, local z = 3813-3776 = 37, matching [36,37]. Count 1 matches. Numbers in claim: 2368, 2431, 3776, 3839, 1, 36, 37, 32 (line); all found in or derived from the source. The npcs.toml [vanligga_gastfrihet] block has no level field, so no level prefix is needed. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-37-59-lobster"
+claim_hash = "c8265a9cb2"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml (working copy, not the e235f58 blob). Lines 2-6 are fishing_spot_jatizso at world (2401,3781) (2414,3780) (2414,3783) (2419,3789) (2424,3782), i.e. local (x-2368, y-3776) = 33,5 46,4 46,7 51,13 56,6. No row named 0_37_59_lobster: repo-wide grep for '0_37_59' has no matches. Only the bounds 2368/2431/3776/3839 are not literal in the file (see preamble)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-37-59-tuna"
+claim_hash = "024058a8c9"
+result = "ok"
+detail = "Same file. Lines 7-11 are fishing_spot_jatizso_big_net at world (2403,3778) (2409,3780) (2409,3783) (2419,3783) (2422,3789), i.e. local 35,2 41,4 41,7 51,7 54,13. No row named 0_37_59_tuna: repo-wide grep for '0_37_59' has no matches. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-baby-troll-pc"
+claim_hash = "1d03d2e8f3"
+result = "ok"
+detail = "Same file. Line 39 is ice_troll_runt_fremennik_isle at world (2370,3833), i.e. local 2,57. No row named fris_baby_troll_pc: the file and jatizso directory have no match. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-mine-guard"
+claim_hash = "f823aaf787"
+result = "ok"
+detail = "Same file. Line 38 is gruva_patrull at world (2398,3814), i.e. local 30,38. No row named fris_mine_guard: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-chancellor"
+claim_hash = "c5a5187b96"
+result = "ok"
+detail = "Same file. Line 14 is thorkel_silkbeard at world (2409,3804), i.e. local 41,28. No row named fris_r_chancellor: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-ferryman-izso"
+claim_hash = "c3e021d925"
+result = "ok"
+detail = "Same file. Line 15 is mord_gunnars_jatizo at world (2421,3781), i.e. local 53,5. No row named fris_r_ferryman_izso: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-guardizso"
+claim_hash = "545b6a81c1"
+result = "ok"
+detail = "Same file. Line 23 is guard_jatizso_2 at world (2408,3806), i.e. local 40,30. No row named fris_r_guardizso: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-guardizso2"
+claim_hash = "ea4c45f71a"
+result = "ok"
+detail = "Same file. Lines 24-29 are guard_jatizso_3 at world (2387,3797) (2387,3800) (2411,3795) (2414,3795) (2414,3824) (2417,3824), i.e. local 19,21 19,24 43,19 46,19 46,48 49,48. No row named fris_r_guardizso2: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-king"
+claim_hash = "342aaa2ec9"
+result = "ok"
+detail = "Same file. Line 12 is king_gjuki_sorvott_iv at world (2407,3802), i.e. local 39,26. No row named fris_r_king: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-kingscat"
+claim_hash = "52847cb1f7"
+result = "ok"
+detail = "Same file. Line 13 is hrh_hrafn at world (2408,3802), i.e. local 40,26. No row named fris_r_kingscat: no match in the file or the jatizso directory. Bounds as in preamble."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-red-axe-secretary"
+claim_hash = "a38724403f"
+result = "ok"
+detail = "No row named fris_red_axe_secretary in the file. Line 41: { id = \"brendt\", x = 2408, y = 3815 } -> local 40,39 (2408-2368=40, 3815-3776=39). Numbers checked: 2368, 2431, 3776, 3839, 40, 39, 41. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-red-axe-trader"
+claim_hash = "85f847c54e"
+result = "ok"
+detail = "No row named fris_red_axe_trader in the file. Line 42: { id = \"grundt\", x = 2406, y = 3816 } -> local 38,40 (2406-2368=38, 3816-3776=40). Numbers checked: 38, 40, 42. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf-pc"
+claim_hash = "6ade3407c2"
+result = "ok"
+detail = "No row named fris_trollf_pc in the file. Line 40: { id = \"ice_troll_female_fremennik_isle\", x = 2372, y = 3833 } -> local 4,57 (2372-2368=4, 3833-3776=57). Numbers checked: 4, 57, 40. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-armourmerchant"
+claim_hash = "e70a74972b"
+result = "ok"
+detail = "No row named frisd_armourmerchant in the file. Line 18: { id = \"raum_urda_stein\", x = 2396, y = 3798 } -> local 28,22 (2396-2368=28, 3798-3776=22). Numbers checked: 28, 22, 18. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-banker"
+claim_hash = "bb4a87f9bd"
+result = "ok"
+detail = "No row named frisd_banker in the file. Line 21: { id = \"magnus_gram\", x = 2416, y = 3799 } -> local 48,23 (2416-2368=48, 3799-3776=23). Numbers checked: 48, 23, 21. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-beggertax"
+claim_hash = "0e896c509c"
+result = "ok"
+detail = "No row named frisd_beggertax in the file. Line 37: { id = \"eric\", x = 2403, y = 3809 } -> local 35,33 (2403-2368=35, 3809-3776=33). Numbers checked: 35, 33, 37. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-cook"
+claim_hash = "8c8eef7534"
+result = "ok"
+detail = "No row named frisd_cook in the file. Line 20: { id = \"keepa_kettilon\", x = 2417, y = 3817 } -> local 49,41 (2417-2368=49, 3817-3776=41). Numbers checked: 49, 41, 20. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-fishmerchant"
+claim_hash = "506e37a6b3"
+result = "ok"
+detail = "No row named frisd_fishmerchant in the file. Line 17: { id = \"flosi_dalksson\", x = 2418, y = 3813 } -> local 50,37 (2418-2368=50, 3813-3776=37). Numbers checked: 50, 37, 17. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-izso-viking-shouter"
+claim_hash = "a7b30524a9"
+result = "ok"
+detail = "No row named frisd_izso_viking_shouter in the file. Line 22: { id = \"guard_jatizso\", x = 2372, y = 3801, level = 2 } -> level 2, local 4,25 (2372-2368=4, 3801-3776=25). Numbers checked: 2, 4, 25, 22. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-izso-viking-woman1"
+claim_hash = "ccfeae10ca"
+result = "ok"
+detail = "No row named frisd_izso_viking_woman1 in the file. Line 30: { id = \"freygerd\", x = 2390, y = 3801 } -> local 22,25 (2390-2368=22, 3801-3776=25). Numbers checked: 22, 25, 30. Source: void data/area/fremennik_province/fremennik_isles/jatizso/jatizso.npc-spawns.toml@e235f58 (working-tree read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-izso-viking-woman2"
+claim_hash = "dffdf7c381"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml (working tree; commit e235f58 not checkable with my tools) has no row named frisd_izso_viking_woman2. Grep for 'frisd_' across ~/src/void finds only chairs.objs.toml:381 [frisd_izso_chair]. Line 31 is { id = \"lensa\", x = 2412, y = 3808 }, which gives local (2412-2368, 3808-3776) = (44,32), matching the claim. That row has no level field. Bounds 2368-2431 / 3776-3839 are from the mapsquare, not the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-izso-viking-woman4"
+claim_hash = "288b8c7e57"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml (working tree; commit e235f58 not checkable with my tools) has no row named frisd_izso_viking_woman4. Grep for 'frisd_' across ~/src/void finds only chairs.objs.toml:381 [frisd_izso_chair]. Line 33 is { id = \"sassilik\", x = 2402, y = 3802 }, which gives local (34,26), matching the claim. That row has no level field. Bounds 2368-2431 / 3776-3839 are from the mapsquare, not the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-oremerchant"
+claim_hash = "1bf303d037"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml (working tree; commit e235f58 not checkable with my tools) has no row named frisd_oremerchant. Grep for 'frisd_' across ~/src/void finds only chairs.objs.toml:381 [frisd_izso_chair]. Line 16 is { id = \"hring_hring\", x = 2398, y = 3798 }, which gives local (30,22), matching the claim. That row has no level field. Bounds 2368-2431 / 3776-3839 are from the mapsquare, not the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-village-miner"
+claim_hash = "b61962e771"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml (working tree; commit e235f58 not checkable with my tools) has no row named frisd_village_miner. Grep for 'frisd_' across ~/src/void finds only chairs.objs.toml:381 [frisd_izso_chair]. Line 34 is { id = \"miner_jatizso\", x = 2392, y = 3800 } -> local (24,24). Line 35 is { id = \"miner_jatizso\", x = 2409, y = 3820 } -> local (41,44). Line 36 is { id = \"miner_jatizso\", x = 2412, y = 3801 } -> local (44,25). All three match the claim. None of these rows has a level field. Bounds 2368-2431 / 3776-3839 are from the mapsquare, not the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-weaponmerchant"
+claim_hash = "17d2450d7c"
+result = "ok"
+detail = "Void jatizso.npc-spawns.toml (working tree; commit e235f58 not checkable with my tools) has no row named frisd_weaponmerchant. Grep for 'frisd_' across ~/src/void finds only chairs.objs.toml:381 [frisd_izso_chair]. Line 19 is { id = \"skuli_myrka\", x = 2394, y = 3805 }, which gives local (26,29), matching the claim. That row has no level field. Bounds 2368-2431 / 3776-3839 are from the mapsquare, not the file; all rows in the file fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

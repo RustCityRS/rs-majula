@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:dream_plinth"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dream-inadequacy"
+kind = "void"
+ref = "data/area/realm/dream_world/dream_world.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-the-inadequacy-dream-world"
 kind = "void"
 ref = "data/area/realm/dream_world/dream_world.npc-spawns.toml@e235f58"
 
@@ -48,18 +53,20 @@ impl = "content/647/maps/l28_80.jm2:1"
 [[facts]]
 id = "npc-dream-inadequacy"
 section = "spawns"
-claim = "Spawns of dream_inadequacy: 647 file 1. Tiles (level:x,z): 647 [2:31,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named dream_inadequacy; it has rows named the_inadequacy_dream_world (not dream_inadequacy) at Void local x,z (level: prefix only where the Void row has a level field) [2:31,29 (line 11)]"
+sources = ["void-npc-dream-inadequacy"]
+status = "gap"
 see = "npcs/dream_inadequacy"
 impl = "content/647/maps/n28_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:31,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-the-inadequacy-dream-world"
 section = "spawns"
-claim = "Spawns of the_inadequacy_dream_world: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:31,29]"
-sources = ["void-npc"]
+claim = "Spawns of the_inadequacy_dream_world inside this mapsquare (world x 1792-1855, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:31,29 (line 11)]"
+sources = ["void-npc-the-inadequacy-dream-world"]
 status = "gap"
 see = "npcs/the_inadequacy_dream_world"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

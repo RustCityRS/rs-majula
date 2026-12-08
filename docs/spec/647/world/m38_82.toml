@@ -25,7 +25,72 @@ kind = "cache"
 ref = "loc:mole_dugupsoil_01"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cockroach-easter-2008"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-cockroach"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-mousey"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-rat"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-rat2"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-rat3"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-snails"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-easter08-spider"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mouse-easter-2008"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-2-easter-2008"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-easter-2008"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-easter-2009"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snail-easter-2008"
+kind = "void"
+ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-easter-2008"
 kind = "void"
 ref = "data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58"
 
@@ -58,132 +123,146 @@ impl = "content/647/maps/l38_82.jm2:1"
 [[facts]]
 id = "npc-cockroach-easter-2008"
 section = "spawns"
-claim = "Spawns of cockroach_easter_2008: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:14,22 0:18,30 0:20,42 0:21,11 0:31,18 0:35,25 +2]"
-sources = ["void-npc"]
+claim = "Spawns of cockroach_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,22 (line 56) 18,30 (line 57) 20,42 (line 58) 21,11 (line 59) 31,18 (line 60) 35,25 (line 61) 43,31 (line 62) 47,39 (line 63)]"
+sources = ["void-npc-cockroach-easter-2008"]
 status = "gap"
 see = "npcs/cockroach_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-easter08-cockroach"
 section = "spawns"
-claim = "Spawns of easter08_cockroach: 647 file 8. Tiles (level:x,z): 647 [0:14,22 0:18,30 0:20,42 0:21,11 0:31,18 0:35,25 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_cockroach; it has rows named cockroach_easter_2008 (not easter08_cockroach) at Void local x,z (level: prefix only where the Void row has a level field) [14,22 (line 56) 18,30 (line 57) 20,42 (line 58) 21,11 (line 59) 31,18 (line 60) 35,25 (line 61) 43,31 (line 62) 47,39 (line 63)]"
+sources = ["void-npc-easter08-cockroach"]
+status = "gap"
 see = "npcs/easter08_cockroach"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:14,22 0:18,30 0:20,42 0:21,11 0:31,18 0:35,25 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-mousey"
 section = "spawns"
-claim = "Spawns of easter08_mousey: 647 file 8. Tiles (level:x,z): 647 [0:13,38 0:14,30 0:15,41 0:21,14 0:30,16 0:47,46 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_mousey; it has rows named mouse_easter_2008 (not easter08_mousey) at Void local x,z (level: prefix only where the Void row has a level field) [13,38 (line 44) 14,30 (line 45) 15,41 (line 46) 21,14 (line 47) 30,16 (line 48) 47,46 (line 49) 49,35 (line 50) 51,32 (line 51)]"
+sources = ["void-npc-easter08-mousey"]
+status = "gap"
 see = "npcs/easter08_mousey"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:13,38 0:14,30 0:15,41 0:21,14 0:30,16 0:47,46 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-rat"
 section = "spawns"
-claim = "Spawns of easter08_rat: 647 file 8. Tiles (level:x,z): 647 [0:17,19 0:22,22 0:23,29 0:26,24 0:26,30 0:43,38 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_rat; it has rows named rat_easter_2008 (not easter08_rat) at Void local x,z (level: prefix only where the Void row has a level field) [17,19 (line 30) 22,22 (line 31) 23,29 (line 32) 26,24 (line 33) 26,30 (line 34) 43,38 (line 35) 48,23 (line 36) 49,17 (line 37)]"
+sources = ["void-npc-easter08-rat"]
+status = "gap"
 see = "npcs/easter08_rat"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:17,19 0:22,22 0:23,29 0:26,24 0:26,30 0:43,38 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-rat2"
 section = "spawns"
-claim = "Spawns of easter08_rat2: 647 file 5. Tiles (level:x,z): 647 [0:8,39 0:9,36 0:14,50 0:42,52 0:42,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_rat2; it has rows named rat_easter_2009 (not easter08_rat2) at Void local x,z (level: prefix only where the Void row has a level field) [8,39 (line 2) 9,36 (line 3) 14,50 (line 4) 42,52 (line 5) 42,57 (line 6)]"
+sources = ["void-npc-easter08-rat2"]
+status = "gap"
 see = "npcs/easter08_rat2"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:8,39 0:9,36 0:14,50 0:42,52 0:42,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-rat3"
 section = "spawns"
-claim = "Spawns of easter08_rat3: 647 file 4. Tiles (level:x,z): 647 [0:38,26 0:50,41 0:51,10 0:54,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_rat3; it has rows named rat_2_easter_2008 (not easter08_rat3) at Void local x,z (level: prefix only where the Void row has a level field) [38,26 (line 40) 50,41 (line 41) 51,10 (line 42) 54,41 (line 43)]"
+sources = ["void-npc-easter08-rat3"]
+status = "gap"
 see = "npcs/easter08_rat3"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:38,26 0:50,41 0:51,10 0:54,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-snails"
 section = "spawns"
-claim = "Spawns of easter08_snails: 647 file 9. Tiles (level:x,z): 647 [0:7,30 0:9,33 0:12,52 0:19,8 0:36,15 0:40,12 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_snails; it has rows named snail_easter_2008 (not easter08_snails) at Void local x,z (level: prefix only where the Void row has a level field) [7,30 (line 90) 9,33 (line 91) 12,52 (line 92) 19,8 (line 93) 36,15 (line 94) 40,12 (line 95) 41,20 (line 96) 49,50 (line 97) 53,53 (line 98)]"
+sources = ["void-npc-easter08-snails"]
+status = "gap"
 see = "npcs/easter08_snails"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:7,30 0:9,33 0:12,52 0:19,8 0:36,15 0:40,12 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-easter08-spider"
 section = "spawns"
-claim = "Spawns of easter08_spider: 647 file 17. Tiles (level:x,z): 647 [0:7,43 0:8,25 0:8,42 0:11,22 0:19,18 0:20,45 +11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named easter08_spider; it has rows named spider_easter_2008 (not easter08_spider) at Void local x,z (level: prefix only where the Void row has a level field) [7,43 (line 67) 8,25 (line 68) 8,42 (line 69) 11,22 (line 70) 19,18 (line 71) 20,45 (line 72) 23,18 (line 73) 27,17 (line 74) 30,23 (line 75) 31,14 (line 76) 38,32 (line 77) 40,46 (line 78) 43,47 (line 79) 50,23 (line 80) 52,29 (line 81) 55,22 (line 82) 57,29 (line 83)]"
+sources = ["void-npc-easter08-spider"]
+status = "gap"
 see = "npcs/easter08_spider"
 impl = "content/647/maps/n38_82.jm2:1"
+note = "ours (647 spawn file, impl): 17 at [0:7,43 0:8,25 0:8,42 0:11,22 0:19,18 0:20,45 +11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mouse-easter-2008"
 section = "spawns"
-claim = "Spawns of mouse_easter_2008: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:13,38 0:14,30 0:15,41 0:21,14 0:30,16 0:47,46 +2]"
-sources = ["void-npc"]
+claim = "Spawns of mouse_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,38 (line 44) 14,30 (line 45) 15,41 (line 46) 21,14 (line 47) 30,16 (line 48) 47,46 (line 49) 49,35 (line 50) 51,32 (line 51)]"
+sources = ["void-npc-mouse-easter-2008"]
 status = "gap"
 see = "npcs/mouse_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-2-easter-2008"
 section = "spawns"
-claim = "Spawns of rat_2_easter_2008: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:38,26 0:50,41 0:51,10 0:54,41]"
-sources = ["void-npc"]
+claim = "Spawns of rat_2_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,26 (line 40) 50,41 (line 41) 51,10 (line 42) 54,41 (line 43)]"
+sources = ["void-npc-rat-2-easter-2008"]
 status = "gap"
 see = "npcs/rat_2_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-easter-2008"
 section = "spawns"
-claim = "Spawns of rat_easter_2008: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:17,19 0:22,22 0:23,29 0:26,24 0:26,30 0:43,38 +2]"
-sources = ["void-npc"]
+claim = "Spawns of rat_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,19 (line 30) 22,22 (line 31) 23,29 (line 32) 26,24 (line 33) 26,30 (line 34) 43,38 (line 35) 48,23 (line 36) 49,17 (line 37)]"
+sources = ["void-npc-rat-easter-2008"]
 status = "gap"
 see = "npcs/rat_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-easter-2009"
 section = "spawns"
-claim = "Spawns of rat_easter_2009: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:8,39 0:9,36 0:14,50 0:42,52 0:42,57]"
-sources = ["void-npc"]
+claim = "Spawns of rat_easter_2009 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,39 (line 2) 9,36 (line 3) 14,50 (line 4) 42,52 (line 5) 42,57 (line 6)]"
+sources = ["void-npc-rat-easter-2009"]
 status = "gap"
 see = "npcs/rat_easter_2009"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snail-easter-2008"
 section = "spawns"
-claim = "Spawns of snail_easter_2008: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:7,30 0:9,33 0:12,52 0:19,8 0:36,15 0:40,12 +3]"
-sources = ["void-npc"]
+claim = "Spawns of snail_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,30 (line 90) 9,33 (line 91) 12,52 (line 92) 19,8 (line 93) 36,15 (line 94) 40,12 (line 95) 41,20 (line 96) 49,50 (line 97) 53,53 (line 98)]"
+sources = ["void-npc-snail-easter-2008"]
 status = "gap"
 see = "npcs/snail_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-easter-2008"
 section = "spawns"
-claim = "Spawns of spider_easter_2008: 647 file 0, Void 17. Tiles (level:x,z): 647 none; Void [0:7,43 0:8,25 0:8,42 0:11,22 0:19,18 0:20,45 +11]"
-sources = ["void-npc"]
+claim = "Spawns of spider_easter_2008 inside this mapsquare (world x 2432-2495, z 5248-5311; Void rows outside these bounds belong to other squares): Void 17. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,43 (line 67) 8,25 (line 68) 8,42 (line 69) 11,22 (line 70) 19,18 (line 71) 20,45 (line 72) 23,18 (line 73) 27,17 (line 74) 30,23 (line 75) 31,14 (line 76) 38,32 (line 77) 40,46 (line 78) 43,47 (line 79) 50,23 (line 80) 52,29 (line 81) 55,22 (line 82) 57,29 (line 83)]"
+sources = ["void-npc-spider-easter-2008"]
 status = "gap"
 see = "npcs/spider_easter_2008"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

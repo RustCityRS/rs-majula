@@ -1,0 +1,497 @@
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "30e1de4225"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 lines 24-27: 0 21 9, 0 22 18, 0 23 24, 0 35 45, all darkbear; these are the only darkbear lines (grep), so count 4 and the tiles match the claim. 289 is later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-bentnoze"
+claim_hash = "70ab4a8e9d"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 line 19: 0 14 55: general_bentnoze. It is the only bentnoze line (grep), so count 1 at level 0, 14,55 matches. Later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-wartface"
+claim_hash = "5f8eae5209"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 line 17: 0 13 55: general_wartface. It is the only wartface line (grep), so count 1 at level 0, 13,55 matches. Later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-greenarmour"
+claim_hash = "a76456b9ec"
+result = "ok"
+detail = "289 n46_54.jm2 (whole file) goblin_greenarmour lines 3,6,8,10,12,13,14,16,18,22 = 10 spawns at level 0: 7,41; 8,54; 10,35; 10,47; 12,44; 13,26; 13,28; 13,52; 14,51; 19,58. Matches the claimed count of 10 and the listed tiles (first six plus +4)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-redarmour"
+claim_hash = "76254726c2"
+result = "ok"
+detail = "289 n46_54.jm2 (whole file) goblin_redarmour lines 1,2,4,5,7,9,11,15,20,21,23 = 11 spawns at level 0: 7,25; 7,27; 7,45; 8,51; 9,31; 10,44; 11,51; 13,36; 15,43; 18,47; 20,55. Matches the claimed count of 11 and the listed tiles (first six plus +5)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "6eb9400199"
+result = "ok"
+detail = "289 content/289/maps/o46_54.jm2 line 1: \"0 14 54: bucket_empty 1\" = level 0, x 14, z 54, one ground spawn of bucket_empty. Matches the claimed 289 level:x,z [0:14,54]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-icefiend"
+claim_hash = "393bc0eb78"
+result = "ok"
+detail = "void goblin_village.npc-spawns.toml line 54: baby_icefiend x=3004 y=3471 -> local 60,15 (base 2944,3456); only row with that name in Void. 289 n46_54.jm2 (28 spawn lines) has no baby_icefiend. Void file read from working tree; commit e235f58 not compared (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-icefiend-2"
+claim_hash = "0a748a16e6"
+result = "ok"
+detail = "void goblin_village.npc-spawns.toml line 55: baby_icefiend_2 x=3006 y=3479 -> local 62,23. 289 n46_54.jm2 has no baby_icefiend_2. Working-tree read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-icefiend-3"
+claim_hash = "b58d89633e"
+result = "ok"
+detail = "void goblin_village.npc-spawns.toml line 56: baby_icefiend_3 x=3007 y=3486 -> local 63,30. 289 n46_54.jm2 has no baby_icefiend_3. Working-tree read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-icefiend-4"
+claim_hash = "ba5d9f8d62"
+result = "ok"
+detail = "void goblin_village.npc-spawns.toml line 57: baby_icefiend_4 x=2997 y=3469 -> local 53,13. 289 n46_54.jm2 has no baby_icefiend_4. Working-tree read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drain-pipe-goblin-village"
+claim_hash = "fc349ec91e"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 50: drain_pipe_goblin_village x=2966 y=3466 -> local 22,10, in bounds. 289 n46_54.jm2 has no drain_pipe_goblin_village. Working-tree read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-bentnoze-goblin-village"
+claim_hash = "4c2699680b"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 46: general_bentnoze_goblin_village x=2958 y=3513 -> local 14,57, in bounds. 289 n46_54.jm2 has no general_bentnoze_goblin_village (it has general_bentnoze at 0 14 55, a different name and tile). Working-tree read; e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-wartface-goblin-village"
+claim_hash = "83363efc65"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 line 47: general_wartface_goblin_village at x=2957 y=3513, local 13,57 (x-2944, z-3456). It is the only row with that name, so Void 1 is correct. Bounds 46x64=2944..3007 and 54x64=3456..3519 contain the tile. 289 n46_54.jm2 (28 lines, read in full) has no spawn named general_wartface_goblin_village; its only wartface row is line 17 '0 13 55: general_wartface'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-staff-red"
+claim_hash = "621a03a61b"
+result = "ok"
+detail = "Void npc-spawns line 7 (x 2969, y 3489 = local 25,33) is the only goblin_staff_red row in bounds; count 1 matches. No goblin_staff_red in the 289 n46_54.jm2 file (full file read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grubfoot-goblin-village"
+claim_hash = "c208ea8989"
+result = "ok"
+detail = "Void e235f58 goblin_village.npc-spawns.toml line 48: grubfoot_goblin_village at 2955,3512 = local 11,56 (inside 2944-3007 x 3456-3519). It is the only grubfoot row in the file, so count 1. 289 content/289/maps/n46_54.jm2: no grubfoot_goblin_village spawn (grep 0 matches). Numbers in claim (1, 11, 56, 48) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icefiend"
+claim_hash = "cc6cebb24f"
+result = "ok"
+detail = "Void e235f58 data/entity/npc/monster/fiend/icefiend/icefiend.npc-spawns.toml lines 3-13 are 11 rows with id icefiend (the icefiend_ghorrock rows are at y 10xxx, outside this square and a different id). Local tiles: line 3 51,12; line 4 55,17; line 5 57,14; line 6 59,27; line 7 59,46; line 8 60,40; line 9 61,17; line 10 61,24; line 11 61,29; line 12 62,12; line 13 62,34 (all = world minus 2944,3456). 289 content/289/maps/n46_54.jm2: no icefiend spawn (grep 0 matches). Numbers in claim (11, and all 22 coordinates) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "7663edb72e"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 line 28: '0 62 2: man', i.e. level 0, x 62, z 2, count 1. Void e235f58 goblin_village.npc-spawns.toml line 3: man at 3006,3458 = local 62,2, the only man row, count 1. Numbers in claim (1, 1, 62, 2, 0) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miazrqa"
+claim_hash = "7b4e4839ff"
+result = "ok"
+detail = "Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml line 49: { id = 'miazrqa', x = 2967, y = 3473 } (no level field). Local tile 2967-2944=23, 3473-3456=17, so [23,17] matches. Only one miazrqa row in the file (count 1). Coordinates are inside the square. 289 n46_54.jm2 (28 lines) has no spawn named miazrqa. Void source read from the working tree; Bash was unavailable, so commit e235f58 was not checked against the blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-professor-arblenap"
+claim_hash = "98cf3e3cf3"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 53: { id = 'professor_arblenap', x = 3003, y = 3470, members = true } (no level field). Local tile 3003-2944=59, 3470-3456=14, so [59,14] matches. Count 1. Coordinates are inside the square. 289 n46_54.jm2 has no spawn named professor_arblenap. Void read from the working tree (Bash unavailable, e235f58 not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rupert-the-beard"
+claim_hash = "5b49afdfb9"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 51: { id = 'rupert_the_beard', x = 2970, y = 3473, members = true } (no level field). Local tile 2970-2944=26, 3473-3456=17, so [26,17] matches. Count 1 (the name rupert_the_beard_2 on line 52 is a different id). 289 n46_54.jm2 has no spawn named rupert_the_beard. Void read from the working tree (Bash unavailable, e235f58 not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rupert-the-beard-2"
+claim_hash = "e3c6382a82"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 52: { id = 'rupert_the_beard_2', x = 2968, y = 3468, level = 2, members = true }. Local tile 2968-2944=24, 3468-3456=12, with level 2 giving the '2:' prefix, so [2:24,12] matches. Count 1. 289 n46_54.jm2 has no spawn named rupert_the_beard_2. Void read from the working tree (Bash unavailable, e235f58 not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stubthumb"
+claim_hash = "343159da67"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 58: { id = 'stubthumb', x = 2971, y = 3515, members = true } (no level field). Local tile 2971-2944=27, 3515-3456=59, so [27,59] matches. Count 1. 289 n46_54.jm2 has no spawn named stubthumb. Void read from the working tree (Bash unavailable, e235f58 not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-bear"
+claim_hash = "f00c68e579"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml line 29 black_bear 2959,3471 -> 15,15 and line 30 black_bear 2974,3470 -> 30,14. Void bear.npc-spawns.toml lines 54-57 black_bear 2967,3480 -> 23,24; 2973,3482 -> 29,26; 2979,3501 -> 35,45; 2966,3456 -> 22,0. Those are 6 Void rows in the square. Other black_bear rows in bear.npc-spawns.toml lie outside 2944-3007 x 3456-3519. 289 n46_54.jm2 lines 24-27 darkbear at 0 21 9, 0 22 18, 0 23 24, 0 35 45 (4 rows); no black_bear row. Numbers checked: 6, 15,15, 22,0, 23,24, 29,26, 30,14, 35,45, 4, 21,9, 22,18, 23,24, 35,45. Read from working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-catwalk-goblin"
+claim_hash = "ef525b952a"
+result = "ok"
+detail = "289 n46_54.jm2 (28 rows): no catwalk_goblin row. Void goblin_village.npc-spawns.toml: no catwalk_goblin (Grep of goblin_village dir); line 48 grubfoot_goblin_village 2955,3512 -> 11,56. Numbers checked: 11,56, line 48. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firedup-tender8"
+claim_hash = "f5184f5f29"
+result = "ok"
+detail = "289 n46_54.jm2: no firedup_tender8 row. Void goblin_village.npc-spawns.toml: no firedup_tender8 (Grep); line 58 stubthumb 2971,3515 -> 27,59. Numbers checked: 27,59, line 58. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-bentnoze-red"
+claim_hash = "44c5ab7572"
+result = "ok"
+detail = "289 n46_54.jm2: no general_bentnoze_red row. Void goblin_village.npc-spawns.toml: no general_bentnoze_red (Grep); line 46 general_bentnoze_goblin_village 2958,3513 -> 14,57. Numbers checked: 14,57, line 46. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-wartface-green"
+claim_hash = "2c75df99b5"
+result = "ok"
+detail = "289 n46_54.jm2: no general_wartface_green row. Void goblin_village.npc-spawns.toml: no general_wartface_green (Grep); line 47 general_wartface_goblin_village 2957,3513 -> 13,57. Numbers checked: 13,57, line 47. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-battleaxe-red"
+claim_hash = "81c76a4121"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml: 4 goblin_battleaxe_red rows: line 16 2951,3483 -> 7,27; line 15 2953,3487 -> 9,31; line 14 2957,3492 -> 13,36; line 13 2958,3497 level=2 -> 2:14,41. 289 n46_54.jm2: no goblin_battleaxe_red row; goblin_redarmour at lines 1,2,4,5,7,9,11,15,20,21,23 = 0 7 25, 0 7 27, 0 7 45, 0 8 51, 0 9 31, 0 10 44, 0 11 51, 0 13 36, 0 15 43, 0 18 47, 0 20 55 (11 rows). Numbers checked: 4, 7,27, 9,31, 13,36, 14,41, level 2, 11 rows, lines 13-16. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-2"
+claim_hash = "da77177166"
+result = "ok"
+detail = "289 n46_54.jm2: no goblin_green_soldier_2 row; goblin_greenarmour at lines 3,6,8,10,12,13,14,16,18,22 = 7,41; 8,54; 10,35; 10,47; 12,44; 13,26; 13,28; 13,52; 14,51; 19,58 (10 rows). Void goblin_village.npc-spawns.toml: no goblin_green_soldier_2 (Grep); goblin_shield_battleaxe_green at line 19 2952,3510 -> 8,54 and line 41 2951,3510 -> 7,54 (only two such rows). Numbers checked: 10 rows, 7,54, 8,54, lines 41 and 19. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-3"
+claim_hash = "523ff4140b"
+result = "ok"
+detail = "289 n46_54.jm2: no goblin_green_soldier_3 row; goblin_greenarmour rows as in green-soldier-2 (10 rows). Void goblin_village.npc-spawns.toml: no goblin_green_soldier_3 (Grep); goblin_staff_green only at line 6 2957,3508 -> 13,52. Numbers checked: 10 rows, 13,52, line 6. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-4"
+claim_hash = "f180a345f9"
+result = "ok"
+detail = "289 n46_54.jm2: no goblin_green_soldier_4 row; goblin_greenarmour rows as in green-soldier-2 (10 rows). Void goblin_village.npc-spawns.toml: no goblin_green_soldier_4 (Grep); goblin_shield_warhammer_green at line 20 2958,3507 -> 14,51; line 21 2957,3482 -> 13,26; line 42 2957,3507 -> 13,51 (only these three). Numbers checked: 10 rows, 13,26, 13,51, 14,51, lines 20, 21, 42. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-5"
+claim_hash = "1388e437fc"
+result = "ok"
+detail = "289 n46_54.jm2: no goblin_green_soldier_5 row; goblin_greenarmour rows as in green-soldier-2 (10 rows). Void goblin_village.npc-spawns.toml: no goblin_green_soldier_5 (Grep); goblin_shield_spear_green at line 22 2963,3514 -> 19,58 and line 23 2957,3484 -> 13,28 (only these two). Numbers checked: 10 rows, 13,28, 19,58, lines 22 and 23. Working tree, e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-7"
+claim_hash = "eaf7baae5a"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2: goblin_greenarmour is on lines 3,6,8,10,12,13,14,16,18,22 (10 rows; tiles 7,41 8,54 10,35 10,47 12,44 13,26 13,28 13,52 14,51 19,58 at level 0, all match). No goblin_green_soldier_* name. Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml (working tree): goblin_staff_2_green at line 24 (2956,3500 = local 12,44), line 25 (2954,3491 = 10,35), line 43 (2956,3499 = 12,43); no goblin_green_soldier row. Local = world minus 2944 (x) and 3456 (z)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-green-soldier-8"
+claim_hash = "052b95ac6c"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2: goblin_greenarmour on lines 3,6,8,10,12,13,14,16,18,22 (10 rows, matching tiles); no goblin_green_soldier_* name. Void goblin_village.npc-spawns.toml (working tree): goblin_mohawk_staff_green at line 26 (10,47), 27 (7,41), 28 (level 2, 11,40), 44 (6,42), 45 (7,40); no goblin_green_soldier row. Numbers 10 and 5-row set match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-mohawk-staff-green"
+claim_hash = "204c37acd0"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_mohawk_staff_green rows at lines 26 (10,47), 27 (7,41), 28 (level 2, 11,40), 44 (6,42), 45 (7,40) = 5 rows, all inside the square bounds (x 2950-2955, z 3496-3503). Claimed count 5 and line numbers match. 289 n46_54.jm2: no goblin_mohawk_staff_green; goblin_greenarmour on 10 rows (lines 3,6,8,10,12,13,14,16,18,22) as claimed. grep of void/data finds spawn rows only in this file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-mohawk-staff-red"
+claim_hash = "a15a93a7a3"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_mohawk_staff_red only at line 17 (2951,3481 = local 7,25), no level field; count 1 matches. 289 n46_54.jm2: no goblin_mohawk_staff_red; goblin_redarmour on 11 rows (lines 1,2,4,5,7,9,11,15,20,21,23) with tiles 7,25 7,27 7,45 8,51 9,31 10,44 11,51 13,36 15,43 18,47 20,55 as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-ponytail-staff-red"
+claim_hash = "f5c691cd5d"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_ponytail_staff_red at line 18 (2959,3499 = 15,43) and line 40 (2959,3500 = 15,44); count 2 matches. 289 n46_54.jm2: no goblin_ponytail_staff_red; goblin_redarmour on 11 rows as claimed, including 0 15 43 on line 20."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-2"
+claim_hash = "6f71656852"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_shield_battleaxe_red at line 4 (2955,3507 = 11,51) and line 5 (2964,3511 = 20,55), matching the claimed lines and tiles; no goblin_red_soldier_2 row. 289 n46_54.jm2: no goblin_red_soldier_2; goblin_redarmour on 11 rows with tiles 11,51 and 20,55 among them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-3"
+claim_hash = "082fa7aed2"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_staff_red at line 7 (2969,3489 = local 25,33); the only goblin_staff_red row, matching the claimed line and tile. No goblin_red_soldier_3 row. 289 n46_54.jm2: no goblin_red_soldier_3 name in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-4"
+claim_hash = "355c420fe5"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_shield_warhammer_red at line 8 (2962,3503 = 18,47), line 9 (2954,3500 = 10,44), line 10 (2954,3499 = 10,43), line 38 (2962,3502 = 18,46); all four match the claim. No goblin_red_soldier_4 row. 289 n46_54.jm2: no goblin_red_soldier_4; goblin_redarmour on 11 rows as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-5"
+claim_hash = "927b077bfc"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_shield_spear_red at line 11 (2952,3507 = 8,51), line 12 (2951,3501 = 7,45), line 39 (2952,3508 = 8,52); all match. No goblin_red_soldier_5 row. 289 n46_54.jm2: no goblin_red_soldier_5; goblin_redarmour on 11 rows as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-6"
+claim_hash = "607b655306"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml (working tree): goblin_battleaxe_red at line 13 (level 2, 2958,3497 = 2:14,41), line 14 (2957,3492 = 13,36), line 15 (2953,3487 = 9,31), line 16 (2951,3483 = 7,27); all match, with the level 2 prefix on line 13 only. No goblin_red_soldier_6 row. 289 n46_54.jm2: no goblin_red_soldier_6; goblin_redarmour on 11 rows as claimed. The note's count of 5 is for 647 and is not part of the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-7"
+claim_hash = "325ca1fede"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 has no goblin_red_soldier_7 name. It has 11 goblin_redarmour rows, lines 1,2,4,5,7,9,11,15,20,21,23 at 0:7,25 0:7,27 0:7,45 0:8,51 0:9,31 0:10,44 0:11,51 0:13,36 0:15,43 0:18,47 0:20,55, matching the claim. Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml@e235f58 has no goblin_red_soldier row. Line 17 is goblin_mohawk_staff_red at x=2951,y=3481, local 7,25, with no level field, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-8"
+claim_hash = "1ce37dfcb3"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2 has no goblin_red_soldier_8 name. The same 11 goblin_redarmour rows match the claim. Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml@e235f58 has no goblin_red_soldier row. goblin_ponytail_staff_red appears at line 18, x=2959,y=3499, local 15,43, and line 40, x=2959,y=3500, local 15,44, both without level fields, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-battleaxe-green"
+claim_hash = "99a39322a9"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 2 goblin_shield_battleaxe_green rows inside this square: line 19, x=2952,y=3510, local 8,54, and line 41, x=2951,y=3510, local 7,54, both members rows with no level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_battleaxe_green name. Its 10 goblin_greenarmour rows, lines 3,6,8,10,12,13,14,16,18,22, match the claim's 0:7,41 0:8,54 0:10,35 0:10,47 0:12,44 0:13,26 0:13,28 0:13,52 0:14,51 0:19,58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-battleaxe-red"
+claim_hash = "3e710f5acc"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 2 goblin_shield_battleaxe_red rows inside this square: line 4, x=2955,y=3507, local 11,51, and line 5, x=2964,y=3511, local 20,55, neither with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_battleaxe_red name and has the 11 goblin_redarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-spear-green"
+claim_hash = "5bfe51ea81"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 2 goblin_shield_spear_green rows inside this square: line 22, x=2963,y=3514, local 19,58, and line 23, x=2957,y=3484, local 13,28, neither with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_spear_green name and has the 10 goblin_greenarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-spear-red"
+claim_hash = "5aac17c592"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 3 goblin_shield_spear_red rows inside this square: line 11, x=2952,y=3507, local 8,51, line 12, x=2951,y=3501, local 7,45, and line 39, x=2952,y=3508, local 8,52, none with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_spear_red name and has the 11 goblin_redarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-warhammer-green"
+claim_hash = "92a563344c"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 3 goblin_shield_warhammer_green rows inside this square: line 20, x=2958,y=3507, local 14,51, line 21, x=2957,y=3482, local 13,26, and line 42, x=2957,y=3507, local 13,51, none with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_warhammer_green name and has the 10 goblin_greenarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-shield-warhammer-red"
+claim_hash = "c5d8d096ca"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 4 goblin_shield_warhammer_red rows inside this square: line 8, x=2962,y=3503, local 18,47, line 9, x=2954,y=3500, local 10,44, line 10, x=2954,y=3499, local 10,43, and line 38, x=2962,y=3502, local 18,46, none with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_shield_warhammer_red name and has the 11 goblin_redarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-staff-2-green"
+claim_hash = "ff24e63a18"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 3 goblin_staff_2_green rows inside this square: line 24, x=2956,y=3500, local 12,44, line 25, x=2954,y=3491, local 10,35, and line 43, x=2956,y=3499, local 12,43, none with a level field. 289 content/289/maps/n46_54.jm2 has no goblin_staff_2_green name and has the 10 goblin_greenarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-staff-green"
+claim_hash = "4d5ce60987"
+result = "ok"
+detail = "Void goblin_village.npc-spawns.toml@e235f58 has 1 goblin_staff_green row inside this square: line 6, x=2957,y=3508, local 13,52, with no level field. 289 content/289/maps/n46_54.jm2 has no goblin_staff_green name and has the 10 goblin_greenarmour rows matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-miazrqa"
+claim_hash = "f2f5a581b5"
+result = "ok"
+detail = "289 content/289/maps/n46_54.jm2: whole-file grep for grim_ finds no match. Void goblin_village.npc-spawns.toml line 49: { id = 'miazrqa', x = 2967, y = 3473 }, no level field, so local 23,17 (2967-2944, 3473-3456). No grim_miazrqa row. Numbers 23, 17, line 49 all match. Read from the Void working tree; the e235f58 pin was not confirmed (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-rupert-intower"
+claim_hash = "beed0a8dd3"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for grim_ finds no match. Void goblin_village.npc-spawns.toml line 52: { id = 'rupert_the_beard_2', x = 2968, y = 3468, level = 2 }, so level 2 and local 24,12 (2968-2944, 3468-3456). No grim_rupert_intower row. Numbers 2, 24, 12, line 52 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-rupert-pipe"
+claim_hash = "d7978375bd"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for grim_ finds no match. Void goblin_village.npc-spawns.toml line 50: { id = 'drain_pipe_goblin_village', x = 2966, y = 3466, members = true }, no level, so local 22,10. No grim_rupert_pipe row. Numbers 22, 10, line 50 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-arblenap-on-mountain"
+claim_hash = "64460aad0b"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void goblin_village.npc-spawns.toml line 53: { id = 'professor_arblenap', x = 3003, y = 3470, members = true }, no level, so local 59,14. No icemt_arblenap_on_mountain row. Numbers 59, 14, line 53 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-baby-ice-fiend-1"
+claim_hash = "8d8b1ce362"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void goblin_village.npc-spawns.toml line 54: { id = 'baby_icefiend', x = 3004, y = 3471, members = true }, no level, so local 60,15. No icemt_baby_ice_fiend_1 row. Numbers 60, 15, line 54 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-baby-ice-fiend-2"
+claim_hash = "b7e4d3cf6a"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void goblin_village.npc-spawns.toml line 55: { id = 'baby_icefiend_2', x = 3006, y = 3479, members = true }, no level, so local 62,23. No icemt_baby_ice_fiend_2 row. Numbers 62, 23, line 55 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-baby-ice-fiend-3"
+claim_hash = "c6c6e01fa8"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void goblin_village.npc-spawns.toml line 56: { id = 'baby_icefiend_3', x = 3007, y = 3486, members = true }, no level, so local 63,30. No icemt_baby_ice_fiend_3 row. Numbers 63, 30, line 56 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-baby-ice-fiend-4"
+claim_hash = "cf04fc7519"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void goblin_village.npc-spawns.toml line 57: { id = 'baby_icefiend_4', x = 2997, y = 3469, members = true }, no level, so local 53,13. No icemt_baby_ice_fiend_4 row. Numbers 53, 13, line 57 all match. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-icefiend-multi"
+claim_hash = "ccaa778575"
+result = "ok"
+detail = "289 n46_54.jm2: whole-file grep for icemt_ finds no match. Void data/entity/npc/monster/fiend/icefiend/icefiend.npc-spawns.toml lines 3-13 are rows named icefiend, all inside the square: 2995,3468 (51,12); 2999,3473 (55,17); 3001,3470 (57,14); 3003,3483 (59,27); 3003,3502 (59,46); 3004,3496 (60,40); 3005,3473 (61,17); 3005,3480 (61,24); 3005,3485 (61,29); 3006,3468 (62,12); 3006,3490 (62,34). All 11 tiles and line numbers match. The Ghorrock rows (y ~10k) are outside the square. Working-tree read; e235f58 pin not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-5998"
+claim_hash = "61a6d14109"
+result = "ok"
+detail = "s289-n content/289/maps/n46_54.jm2 has no spawn named npc_5998 (the file lists unnamed 'level x z: name' rows only; grep for npc_5998 in content/289/maps finds nothing). void-npc-npc-5998 data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml@e235f58: grep finds no npc_5998 row; line 51 is { id = \"rupert_the_beard\", x = 2970, y = 3473, members = true } with no level field. Local x = 2970-2944 = 26, local z = 3473-3456 = 17, so [26,17] matches. Numbers checked: 26, 17, line 51, 2944, 3456, 2970, 3473 all match. Void and 289 are later-code sources, so no source-late applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

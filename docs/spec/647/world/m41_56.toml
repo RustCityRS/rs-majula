@@ -55,7 +55,67 @@ kind = "289"
 ref = "content/289/maps/n41_56.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-41-56-crayfish"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-council-workman-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenris-wolf-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-rellekka-4"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fox-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-town-guard-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-town-guard-rellekka-2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-fox"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-town-entrance-guard1"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-town-entrance-guard2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-wolf"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vt-council-workmen"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wolf"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
@@ -115,124 +175,136 @@ impl = "content/647/maps/l41_56.jm2:1"
 [[facts]]
 id = "npc-0-41-56-crayfish"
 section = "spawns"
-claim = "Spawns of 0_41_56_crayfish: 647 file 2. Tiles (level:x,z): 647 [0:54,11 0:63,14]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_41_56_crayfish. Void's spawn rows for this square have no row named 0_41_56_crayfish; it has rows named fishing_spot_rellekka_4 (not 0_41_56_crayfish) at Void local x,z (level: prefix only where the Void row has a level field) [54,11 (line 187) 63,14 (line 188)]"
+sources = ["s289-n", "void-npc-0-41-56-crayfish"]
 status = "gap"
 see = "npcs/0_41_56_crayfish"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:54,11 0:63,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-council-workman-rellekka"
 section = "spawns"
-claim = "Spawns of council_workman_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,8]"
-sources = ["void-npc"]
+claim = "Spawns of council_workman_rellekka inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,8 (line 41)]. The 289 map file for this square has no spawn named council_workman_rellekka; it has rows named vt_council_workmen (not council_workman_rellekka) at level:x,z [0:31,8] (1 rows in the file)"
+sources = ["s289-n", "void-npc-council-workman-rellekka"]
 status = "gap"
 see = "npcs/council_workman_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fenris-wolf-rellekka"
 section = "spawns"
-claim = "Spawns of fenris_wolf_rellekka: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43]"
-sources = ["void-npc"]
+claim = "Spawns of fenris_wolf_rellekka inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,49 (line 135) 6,47 (line 136) 6,53 (line 137) 17,42 (line 138) 18,38 (line 139) 20,43 (line 140)]. The 289 map file for this square has no spawn named fenris_wolf_rellekka; it has rows named viking_wolf (not fenris_wolf_rellekka) at level:x,z [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43] (6 rows in the file)"
+sources = ["s289-n", "void-npc-fenris-wolf-rellekka"]
 status = "gap"
 see = "npcs/fenris_wolf_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-rellekka-4"
 section = "spawns"
-claim = "Spawns of fishing_spot_rellekka_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:54,11 0:63,14]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_rellekka_4 inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,11 (line 187) 63,14 (line 188)]. The 289 map file for this square has no spawn named fishing_spot_rellekka_4"
+sources = ["s289-n", "void-npc-fishing-spot-rellekka-4"]
 status = "gap"
 see = "npcs/fishing_spot_rellekka_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fox-rellekka"
 section = "spawns"
-claim = "Spawns of fox_rellekka: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:12,25 0:20,20 0:47,30 0:52,22 0:56,32 0:58,23]"
-sources = ["void-npc"]
+claim = "Spawns of fox_rellekka inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,25 (line 85) 20,20 (line 86) 47,30 (line 87) 52,22 (line 88) 56,32 (line 89) 58,23 (line 90)]. The 289 map file for this square has no spawn named fox_rellekka"
+sources = ["s289-n", "void-npc-fox-rellekka"]
 status = "gap"
 see = "npcs/fox_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-town-guard-rellekka"
 section = "spawns"
-claim = "Spawns of town_guard_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,62]"
-sources = ["void-npc"]
+claim = "Spawns of town_guard_rellekka inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,62 (line 48)]. The 289 map file for this square has no spawn named town_guard_rellekka; it has rows named viking_town_entrance_guard1 (not town_guard_rellekka) at level:x,z [0:36,62] (1 rows in the file)"
+sources = ["s289-n", "void-npc-town-guard-rellekka"]
 status = "gap"
 see = "npcs/town_guard_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-town-guard-rellekka-2"
 section = "spawns"
-claim = "Spawns of town_guard_rellekka_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,62]"
-sources = ["void-npc"]
+claim = "Spawns of town_guard_rellekka_2 inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,62 (line 49)]. The 289 map file for this square has no spawn named town_guard_rellekka_2"
+sources = ["s289-n", "void-npc-town-guard-rellekka-2"]
 status = "gap"
 see = "npcs/town_guard_rellekka_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-fox"
 section = "spawns"
-claim = "Spawns of viking_fox: 647 file 6. Tiles (level:x,z): 647 [0:12,25 0:20,20 0:47,30 0:52,22 0:56,32 0:58,23]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named viking_fox. Void's spawn rows for this square have no row named viking_fox; it has rows named fox_rellekka (not viking_fox) at Void local x,z (level: prefix only where the Void row has a level field) [12,25 (line 85) 20,20 (line 86) 47,30 (line 87) 52,22 (line 88) 56,32 (line 89) 58,23 (line 90)]"
+sources = ["s289-n", "void-npc-viking-fox"]
 status = "gap"
 see = "npcs/viking_fox"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:12,25 0:20,20 0:47,30 0:52,22 0:56,32 0:58,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-town-entrance-guard1"
 section = "spawns"
-claim = "Spawns of viking_town_entrance_guard1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:36,62]; 289 [0:36,62]"
-sources = ["s289-n"]
+claim = "Spawns of viking_town_entrance_guard1 inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:36,62]"
+sources = ["s289-n", "void-npc-viking-town-entrance-guard1"]
 status = "gap"
 see = "npcs/viking_town_entrance_guard1"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,62]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-town-entrance-guard2"
 section = "spawns"
-claim = "Spawns of viking_town_entrance_guard2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:39,62]; 289 [0:40,62]"
-sources = ["s289-n"]
+claim = "Spawns of viking_town_entrance_guard2 inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,62]"
+sources = ["s289-n", "void-npc-viking-town-entrance-guard2"]
 status = "gap"
 see = "npcs/viking_town_entrance_guard2"
 impl = "content/647/maps/n41_56.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,62; 647 spawns not in 289: 0:39,62"
+note = "ours (647 spawn file, impl): 1 at [0:39,62]; IMPL GAP: 289 spawns not in 647: 0:40,62; 647 spawns not in 289: 0:39,62"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-wolf"
 section = "spawns"
-claim = "Spawns of viking_wolf: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43]; 289 [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43]"
-sources = ["s289-n"]
+claim = "Spawns of viking_wolf inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43]"
+sources = ["s289-n", "void-npc-viking-wolf"]
 status = "gap"
 see = "npcs/viking_wolf"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:2,49 0:6,47 0:6,53 0:17,42 0:18,38 0:20,43]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vt-council-workmen"
 section = "spawns"
-claim = "Spawns of vt_council_workmen: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:31,8]; 289 [0:31,8]"
-sources = ["s289-n"]
+claim = "Spawns of vt_council_workmen inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,8]"
+sources = ["s289-n", "void-npc-vt-council-workmen"]
 status = "gap"
 see = "npcs/vt_council_workmen"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wolf"
 section = "spawns"
-claim = "Spawns of wolf: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:23,0 0:56,1 0:58,8]; 289 [0:23,0 0:56,1 0:58,8]; Void [0:23,0 0:56,1 0:58,8]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wolf inside this mapsquare (world x 2624-2687, z 3584-3647; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:23,0 0:56,1 0:58,8]; Void local x,z (level: prefix only where the Void row has a level field) [23,0 (line 5) 56,1 (line 7) 58,8 (line 6)]"
+sources = ["s289-n", "void-npc-wolf"]
 status = "gap"
 see = "npcs/wolf"
 impl = "content/647/maps/n41_56.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:23,0 0:56,1 0:58,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

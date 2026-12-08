@@ -50,7 +50,22 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dillo-fire-monster1"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dillo-fire-monster2"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-monster-tzhaar-caves"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-monster-tzhaar-caves"
 kind = "void"
 ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
 
@@ -101,37 +116,41 @@ impl = "content/647/maps/l32_88.jm2:1"
 [[facts]]
 id = "npc-dillo-fire-monster1"
 section = "spawns"
-claim = "Spawns of dillo_fire_monster1: 647 file 2. Tiles (level:x,z): 647 [2:21,40 2:31,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named dillo_fire_monster1; it has rows named lava_monster_tzhaar_caves (not dillo_fire_monster1) at Void local x,z (level: prefix only where the Void row has a level field) [2:21,40 (line 101) 2:31,39 (line 102)]"
+sources = ["void-npc-dillo-fire-monster1"]
+status = "gap"
 see = "npcs/dillo_fire_monster1"
 impl = "content/647/maps/n32_88.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:21,40 2:31,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dillo-fire-monster2"
 section = "spawns"
-claim = "Spawns of dillo_fire_monster2: 647 file 2. Tiles (level:x,z): 647 [1:26,38 2:36,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named dillo_fire_monster2; it has rows named fire_monster_tzhaar_caves (not dillo_fire_monster2) at Void local x,z (level: prefix only where the Void row has a level field) [1:26,38 (line 103) 2:36,39 (line 104)]"
+sources = ["void-npc-dillo-fire-monster2"]
+status = "gap"
 see = "npcs/dillo_fire_monster2"
 impl = "content/647/maps/n32_88.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [1:26,38 2:36,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fire-monster-tzhaar-caves"
 section = "spawns"
-claim = "Spawns of fire_monster_tzhaar_caves: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [1:26,38 2:36,39]"
-sources = ["void-npc"]
+claim = "Spawns of fire_monster_tzhaar_caves inside this mapsquare (world x 2048-2111, z 5632-5695; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:26,38 (line 103) 2:36,39 (line 104)]"
+sources = ["void-npc-fire-monster-tzhaar-caves"]
 status = "gap"
 see = "npcs/fire_monster_tzhaar_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-monster-tzhaar-caves"
 section = "spawns"
-claim = "Spawns of lava_monster_tzhaar_caves: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:21,40 2:31,39]"
-sources = ["void-npc"]
+claim = "Spawns of lava_monster_tzhaar_caves inside this mapsquare (world x 2048-2111, z 5632-5695; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:21,40 (line 101) 2:31,39 (line 102)]"
+sources = ["void-npc-lava-monster-tzhaar-caves"]
 status = "gap"
 see = "npcs/lava_monster_tzhaar_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -30,9 +30,94 @@ kind = "cache"
 ref = "loc:floor_depth2_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bardur"
 kind = "void"
-ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+3 more)"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-boulder-light"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-fledgeling"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-waterbirth-melee-90"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-waterbirth-melee-90-1"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-dagannoth-waterbirth-range-88"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-waterbirth-range-88-2"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-lighter"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-lighter-deeper"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-magic-monster"
+kind = "void"
+ref = "data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-magic-monster-deeper"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-mainroom"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-mainroom-deeper"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-giant-rockcrab-hidden-deeper"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jb-baby-dagganoth"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jb-viking-dude"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wallasalki"
+kind = "void"
+ref = "data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wallasalki-1"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml)"
 
 [[facts]]
 id = "music-music-dagannoth-dawn"
@@ -63,170 +148,188 @@ impl = "content/647/maps/l28_68.jm2:1"
 [[facts]]
 id = "npc-bardur"
 section = "spawns"
-claim = "Spawns of bardur: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:58,40]"
-sources = ["void-npc"]
+claim = "Spawns of bardur inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:58,40 (line 55)]"
+sources = ["void-npc-bardur"]
 status = "gap"
 see = "npcs/bardur"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-boulder-light"
 section = "spawns"
-claim = "Spawns of boulder_light: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [2:11,13 2:13,18 2:18,11 2:25,10 2:25,15 3:37,55 +5]"
-sources = ["void-npc"]
+claim = "Spawns of boulder_light inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:11,13 (line 118) 2:13,18 (line 119) 2:18,11 (line 120) 2:25,10 (line 121) 2:25,15 (line 122) 3:37,55 (line 111) 3:43,44 (line 112) 3:44,51 (line 113) 3:49,47 (line 114) 3:50,53 (line 115) 3:57,54 (line 116)]"
+sources = ["void-npc-boulder-light"]
 status = "gap"
 see = "npcs/boulder_light"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-fledgeling"
 section = "spawns"
-claim = "Spawns of dagannoth_fledgeling: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:55,42 1:56,38 1:57,35 1:57,42 1:59,38]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_fledgeling inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:55,42 (line 56) 1:56,38 (line 57) 1:57,35 (line 58) 1:57,42 (line 59) 1:59,38 (line 60)]"
+sources = ["void-npc-dagannoth-fledgeling"]
 status = "gap"
 see = "npcs/dagannoth_fledgeling"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-waterbirth-melee-90"
 section = "spawns"
-claim = "Spawns of dagannoth_waterbirth_melee_90: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [2:21,54 2:25,40 2:32,36 2:48,17 2:52,21 2:56,26 +4]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_waterbirth_melee_90 inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:21,54 (line 146) 2:25,40 (line 149) 2:32,36 (line 148) 2:48,17 (line 142) 2:52,21 (line 143) 2:56,26 (line 144) 2:57,32 (line 145) 3:35,23 (line 138) 3:39,28 (line 139) 3:47,28 (line 140)]"
+sources = ["void-npc-dagannoth-waterbirth-melee-90"]
 status = "gap"
 see = "npcs/dagannoth_waterbirth_melee_90"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-waterbirth-melee-90-1"
 section = "spawns"
-claim = "Spawns of dagannoth_waterbirth_melee_90_1: 647 file 0, Void 17. Tiles (level:x,z): 647 none; Void [1:39,8 1:46,7 1:51,7 1:52,8 1:60,8 2:22,55 +11]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_waterbirth_melee_90_1 inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 17. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:39,8 (dagannoth.npc-spawns.toml:156) 1:46,7 (waterbirth_island.npc-spawns.toml:101) 1:51,7 (dagannoth.npc-spawns.toml:157) 1:52,8 (waterbirth_island.npc-spawns.toml:102) 1:60,8 (waterbirth_island.npc-spawns.toml:103) 2:22,55 (waterbirth_island.npc-spawns.toml:104) 2:25,52 (dagannoth.npc-spawns.toml:147) 2:28,37 (waterbirth_island.npc-spawns.toml:105) 2:30,42 (waterbirth_island.npc-spawns.toml:106) 2:33,36 (waterbirth_island.npc-spawns.toml:107) 2:47,19 (waterbirth_island.npc-spawns.toml:108) 2:53,18 (waterbirth_island.npc-spawns.toml:109) 2:56,27 (waterbirth_island.npc-spawns.toml:110) 2:58,30 (waterbirth_island.npc-spawns.toml:111) 3:34,24 (waterbirth_island.npc-spawns.toml:112) 3:38,26 (waterbirth_island.npc-spawns.toml:113) 3:46,27 (waterbirth_island.npc-spawns.toml:114)]"
+sources = ["void-npc-dagannoth-waterbirth-melee-90-1"]
 status = "gap"
 see = "npcs/dagannoth_waterbirth_melee_90_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-waterbirth-range-88"
 section = "spawns"
-claim = "Spawns of dagannoth_waterbirth_range_88: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:45,7 1:58,8 2:20,50 2:32,40 2:36,34]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_waterbirth_range_88 inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:45,7 (line 158) 1:58,8 (line 159) 2:20,50 (line 150) 2:32,40 (line 152) 2:36,34 (line 151)]"
+sources = ["void-npc-dagannoth-waterbirth-range-88"]
 status = "gap"
 see = "npcs/dagannoth_waterbirth_range_88"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-waterbirth-range-88-2"
 section = "spawns"
-claim = "Spawns of dagannoth_waterbirth_range_88_2: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [1:43,8 1:56,9 1:62,7 2:20,40 2:22,52 2:28,40 +5]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_waterbirth_range_88_2 inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:43,8 (line 83) 1:56,9 (line 84) 1:62,7 (line 85) 2:20,40 (line 86) 2:22,52 (line 87) 2:28,40 (line 88) 2:28,51 (line 89) 2:31,34 (line 90) 2:49,18 (line 91) 2:54,21 (line 92) 2:56,30 (line 93)]"
+sources = ["void-npc-dagannoth-waterbirth-range-88-2"]
 status = "gap"
 see = "npcs/dagannoth_waterbirth_range_88_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dungeon-dagganoth-lighter"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_lighter: 647 file 5. Tiles (level:x,z): 647 [1:45,7 1:58,8 2:20,50 2:32,40 2:36,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_lighter; it has rows named dagannoth_waterbirth_range_88 (not dungeon_dagganoth_lighter) at Void local x,z (level: prefix only where the Void row has a level field) [1:45,7 (line 158) 1:58,8 (line 159) 2:20,50 (line 150) 2:32,40 (line 152) 2:36,34 (line 151)]"
+sources = ["void-npc-dungeon-dagganoth-lighter"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_lighter"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:45,7 1:58,8 2:20,50 2:32,40 2:36,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-lighter-deeper"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_lighter_deeper: 647 file 11. Tiles (level:x,z): 647 [1:43,8 1:56,9 1:62,7 2:20,40 2:22,52 2:28,40 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_lighter_deeper; it has rows named dagannoth_waterbirth_range_88_2 (not dungeon_dagganoth_lighter_deeper) at Void local x,z (level: prefix only where the Void row has a level field) [1:43,8 (line 83) 1:56,9 (line 84) 1:62,7 (line 85) 2:20,40 (line 86) 2:22,52 (line 87) 2:28,40 (line 88) 2:28,51 (line 89) 2:31,34 (line 90) 2:49,18 (line 91) 2:54,21 (line 92) 2:56,30 (line 93)]"
+sources = ["void-npc-dungeon-dagganoth-lighter-deeper"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_lighter_deeper"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [1:43,8 1:56,9 1:62,7 2:20,40 2:22,52 2:28,40 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-magic-monster"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_magic_monster: 647 file 12. Tiles (level:x,z): 647 [1:5,24 1:7,20 1:7,30 1:10,43 1:12,20 1:13,38 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_magic_monster; it has rows named wallasalki (not dungeon_dagganoth_magic_monster) at Void local x,z (level: prefix only where the Void row has a level field) [1:5,24 (line 46) 1:7,20 (line 45) 1:7,30 (line 47) 1:10,43 (line 41) 1:12,20 (line 44) 1:13,38 (line 43) 1:18,40 (line 40) 2:10,31 (line 37) 3:8,57 (line 33) 3:10,51 (line 34) 3:11,53 (line 36) 3:14,54 (line 35)]"
+sources = ["void-npc-dungeon-dagganoth-magic-monster"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_magic_monster"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [1:5,24 1:7,20 1:7,30 1:10,43 1:12,20 1:13,38 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-magic-monster-deeper"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_magic_monster_deeper: 647 file 13. Tiles (level:x,z): 647 [1:5,25 1:7,19 1:7,24 1:9,20 1:9,39 1:11,20 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_magic_monster_deeper; it has rows named wallasalki_1 (not dungeon_dagganoth_magic_monster_deeper) at Void local x,z (level: prefix only where the Void row has a level field) [1:5,25 (waterbirth_island.npc-spawns.toml:64) 1:7,19 (waterbirth_island.npc-spawns.toml:65) 1:7,24 (waterbirth_island.npc-spawns.toml:66) 1:9,20 (waterbirth_island.npc-spawns.toml:67) 1:9,39 (wallasalki.npc-spawns.toml:42) 1:11,20 (waterbirth_island.npc-spawns.toml:68) 1:11,41 (waterbirth_island.npc-spawns.toml:69) 1:12,40 (waterbirth_island.npc-spawns.toml:70) 1:16,41 (waterbirth_island.npc-spawns.toml:71) 2:4,31 (wallasalki.npc-spawns.toml:38) 3:7,51 (waterbirth_island.npc-spawns.toml:72) 3:9,56 (waterbirth_island.npc-spawns.toml:73) 3:12,51 (waterbirth_island.npc-spawns.toml:74)]"
+sources = ["void-npc-dungeon-dagganoth-magic-monster-deeper"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_magic_monster_deeper"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [1:5,25 1:7,19 1:7,24 1:9,20 1:9,39 1:11,20 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-mainroom"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_mainroom: 647 file 10. Tiles (level:x,z): 647 [2:21,54 2:25,40 2:32,36 2:48,17 2:52,21 2:56,26 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_mainroom; it has rows named dagannoth_waterbirth_melee_90 (not dungeon_dagganoth_mainroom) at Void local x,z (level: prefix only where the Void row has a level field) [2:21,54 (line 146) 2:25,40 (line 149) 2:32,36 (line 148) 2:48,17 (line 142) 2:52,21 (line 143) 2:56,26 (line 144) 2:57,32 (line 145) 3:35,23 (line 138) 3:39,28 (line 139) 3:47,28 (line 140)]"
+sources = ["void-npc-dungeon-dagganoth-mainroom"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_mainroom"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [2:21,54 2:25,40 2:32,36 2:48,17 2:52,21 2:56,26 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-mainroom-deeper"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_mainroom_deeper: 647 file 17. Tiles (level:x,z): 647 [1:39,8 1:46,7 1:51,7 1:52,8 1:60,8 2:22,55 +11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_mainroom_deeper; it has rows named dagannoth_waterbirth_melee_90_1 (not dungeon_dagganoth_mainroom_deeper) at Void local x,z (level: prefix only where the Void row has a level field) [1:39,8 (dagannoth.npc-spawns.toml:156) 1:46,7 (waterbirth_island.npc-spawns.toml:101) 1:51,7 (dagannoth.npc-spawns.toml:157) 1:52,8 (waterbirth_island.npc-spawns.toml:102) 1:60,8 (waterbirth_island.npc-spawns.toml:103) 2:22,55 (waterbirth_island.npc-spawns.toml:104) 2:25,52 (dagannoth.npc-spawns.toml:147) 2:28,37 (waterbirth_island.npc-spawns.toml:105) 2:30,42 (waterbirth_island.npc-spawns.toml:106) 2:33,36 (waterbirth_island.npc-spawns.toml:107) 2:47,19 (waterbirth_island.npc-spawns.toml:108) 2:53,18 (waterbirth_island.npc-spawns.toml:109) 2:56,27 (waterbirth_island.npc-spawns.toml:110) 2:58,30 (waterbirth_island.npc-spawns.toml:111) 3:34,24 (waterbirth_island.npc-spawns.toml:112) 3:38,26 (waterbirth_island.npc-spawns.toml:113) 3:46,27 (waterbirth_island.npc-spawns.toml:114)]"
+sources = ["void-npc-dungeon-dagganoth-mainroom-deeper"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_mainroom_deeper"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 17 at [1:39,8 1:46,7 1:51,7 1:52,8 1:60,8 2:22,55 +11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-giant-rockcrab-hidden-deeper"
 section = "spawns"
-claim = "Spawns of giant_rockcrab_hidden_deeper: 647 file 11. Tiles (level:x,z): 647 [2:11,13 2:13,18 2:18,11 2:25,10 2:25,15 3:37,55 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named giant_rockcrab_hidden_deeper; it has rows named boulder_light (not giant_rockcrab_hidden_deeper) at Void local x,z (level: prefix only where the Void row has a level field) [2:11,13 (line 118) 2:13,18 (line 119) 2:18,11 (line 120) 2:25,10 (line 121) 2:25,15 (line 122) 3:37,55 (line 111) 3:43,44 (line 112) 3:44,51 (line 113) 3:49,47 (line 114) 3:50,53 (line 115) 3:57,54 (line 116)]"
+sources = ["void-npc-giant-rockcrab-hidden-deeper"]
+status = "gap"
 see = "npcs/giant_rockcrab_hidden_deeper"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [2:11,13 2:13,18 2:18,11 2:25,10 2:25,15 3:37,55 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jb-baby-dagganoth"
 section = "spawns"
-claim = "Spawns of jb_baby_dagganoth: 647 file 5. Tiles (level:x,z): 647 [1:55,42 1:56,38 1:57,35 1:57,42 1:59,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named jb_baby_dagganoth; it has rows named dagannoth_fledgeling (not jb_baby_dagganoth) at Void local x,z (level: prefix only where the Void row has a level field) [1:55,42 (line 56) 1:56,38 (line 57) 1:57,35 (line 58) 1:57,42 (line 59) 1:59,38 (line 60)]"
+sources = ["void-npc-jb-baby-dagganoth"]
+status = "gap"
 see = "npcs/jb_baby_dagganoth"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:55,42 1:56,38 1:57,35 1:57,42 1:59,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jb-viking-dude"
 section = "spawns"
-claim = "Spawns of jb_viking_dude: 647 file 1. Tiles (level:x,z): 647 [1:58,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named jb_viking_dude; it has rows named bardur (not jb_viking_dude) at Void local x,z (level: prefix only where the Void row has a level field) [1:58,40 (line 55)]"
+sources = ["void-npc-jb-viking-dude"]
+status = "gap"
 see = "npcs/jb_viking_dude"
 impl = "content/647/maps/n28_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:58,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-wallasalki"
 section = "spawns"
-claim = "Spawns of wallasalki: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [1:5,24 1:7,20 1:7,30 1:10,43 1:12,20 1:13,38 +6]"
-sources = ["void-npc"]
+claim = "Spawns of wallasalki inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:5,24 (line 46) 1:7,20 (line 45) 1:7,30 (line 47) 1:10,43 (line 41) 1:12,20 (line 44) 1:13,38 (line 43) 1:18,40 (line 40) 2:10,31 (line 37) 3:8,57 (line 33) 3:10,51 (line 34) 3:11,53 (line 36) 3:14,54 (line 35)]"
+sources = ["void-npc-wallasalki"]
 status = "gap"
 see = "npcs/wallasalki"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wallasalki-1"
 section = "spawns"
-claim = "Spawns of wallasalki_1: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [1:5,25 1:7,19 1:7,24 1:9,20 1:9,39 1:11,20 +7]"
-sources = ["void-npc"]
+claim = "Spawns of wallasalki_1 inside this mapsquare (world x 1792-1855, z 4352-4415; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:5,25 (waterbirth_island.npc-spawns.toml:64) 1:7,19 (waterbirth_island.npc-spawns.toml:65) 1:7,24 (waterbirth_island.npc-spawns.toml:66) 1:9,20 (waterbirth_island.npc-spawns.toml:67) 1:9,39 (wallasalki.npc-spawns.toml:42) 1:11,20 (waterbirth_island.npc-spawns.toml:68) 1:11,41 (waterbirth_island.npc-spawns.toml:69) 1:12,40 (waterbirth_island.npc-spawns.toml:70) 1:16,41 (waterbirth_island.npc-spawns.toml:71) 2:4,31 (wallasalki.npc-spawns.toml:38) 3:7,51 (waterbirth_island.npc-spawns.toml:72) 3:9,56 (waterbirth_island.npc-spawns.toml:73) 3:12,51 (waterbirth_island.npc-spawns.toml:74)]"
+sources = ["void-npc-wallasalki-1"]
 status = "gap"
 see = "npcs/wallasalki_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

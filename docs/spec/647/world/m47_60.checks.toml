@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-aggressive-black-knight"
+claim_hash = "de589819f9"
+result = "ok"
+detail = "content/289/maps/n47_60.jm2 lines 5-9, 17, 21-23 are aggressive_black_knight: 9 spawns at level 0 local (15,9) (21,12) (24,11) (30,14) (34,16) (42,9) (46,12) (49,2) (50,14). Claim count 289 9 and the 6 listed tiles plus +3 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "cc24983cb9"
+result = "ok"
+detail = "289 n47_60.jm2 lines 1-4: lesser_demon x4 at level 0 local (6,8) (7,11) (8,5) (9,12). Claim count 289 4 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "7380043db5"
+result = "ok"
+detail = "289 n47_60.jm2 has 14 deadly_red_spider rows (lines 10-16, 18-20, 24-27), at 0:38,42 0:38,44 0:39,34 0:39,36 0:39,50 0:39,52 0:41,56 0:42,31 0:44,31 0:44,56 0:50,57 0:53,57 0:59,56 0:62,56. Void wilderness.npc-spawns.toml@e235f58 lines 324-337 are 14 rows, world (3046,3882) (3046,3884) (3047,3874) (3047,3876) (3047,3890) (3047,3892) (3049,3896) (3050,3871) (3052,3871) (3052,3896) (3058,3897) (3061,3897) (3067,3896) (3070,3896), i.e. local (38,42) (38,44) (39,34) (39,36) (39,50) (39,52) (41,56) (42,31) (44,31) (44,56) (50,57) (53,57) (59,56) (62,56). Rows from line 338 on are at x>=3211 and outside the square. Numbers checked: 14 (289), 14 (Void), 3008, 3840, lines 324-337; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-wilderness-4"
+claim_hash = "177aad6a81"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml line 264: { id = 'mysterious_ghost_wilderness_4', x = 3068, y = 3858, members = true }. Local x,z = 3068-3008 = 60, 3858-3840 = 18, so 60,18 matches. 3068 and 3858 are inside the square bounds. It is the only row with this id in the file (count 1), and the row has no level field, so no level prefix. content/289/maps/n47_60.jm2 has no match for 'mysterious' (no spawn of that name). Numbers checked: 1, 60, 18, 264, 3008, 3071, 3840, 3903, 3068, 3858 all match. Void code is read from the working tree at ~/src/void; git show e235f58 was not run because Bash is disabled in this session, so the commit itself was not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-gold-necklace"
+claim_hash = "c9a587fb5a"
+result = "ok"
+detail = "content/289/maps/o47_60.jm2 line 1: '1: 0 57 24: gold_necklace 1' gives 289 count 1, level 0, tile 57,24. void data/area/wilderness/wilderness.item-spawns.toml line 53: { id = 'gold_necklace', x = 3065, y = 3864, delay = 500 }. Local x,z = 3065-3008 = 57, 3864-3840 = 24, so 57,24 matches; delay = 500 matches. It is the only gold_necklace row in the Void item file (grep count 1, ignoring chaos_tunnels drop table which is a different file). Numbers checked: 1, 0, 57, 24, 3008, 3840, 3065, 3864, 500 all match. Void code is read from the working tree at ~/src/void; git show e235f58 was not run because Bash is disabled in this session, so the commit itself was not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-knight-1"
+claim_hash = "64bd0eb31b"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml lines 251-259: black_knight_1 at world (3023,3849) (3027,3851) (3032,3851) (3038,3854) (3042,3856) (3050,3849) (3054,3852) (3057,3842) (3058,3854). Local x-3008, z-3840 gives 15,9 19,11 24,11 30,14 34,16 42,9 46,12 49,2 50,14, matching the claim's lines 251-259. 9 rows, all inside the square; no level field. 289 content/289/maps/n47_60.jm2 has no black_knight_1, and its aggressive_black_knight rows (9) match the claim's list. Read from the ~/src/void working tree; Bash was disabled, so commit e235f58 was not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "9f457d9e97"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 56: lesser_demon_2 at (3017,3852) = local 9,12. The other lesser_demon_2 rows (3094,3869 and 3293,3854) are outside the square, so the count is 1. 289 n47_60.jm2 has no lesser_demon_2; its lesser_demon rows are lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "050b7b4fae"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 57: lesser_demon_3 at (3015,3851) = local 7,11. It is the only lesser_demon_3 row, so the count is 1. 289 n47_60.jm2 has no lesser_demon_3; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "caec94a9f3"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 58: lesser_demon_4 at (3014,3848) = local 6,8. The other lesser_demon_4 row (3091,3861) is outside the square, so the count is 1. 289 n47_60.jm2 has no lesser_demon_4; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "d866d6f411"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml has no row named lesser_demon_4694. Its in-square rows are lesser_demon_2 at line 56 (local 9,12), matching the claim. 289 n47_60.jm2 has no lesser_demon_4694; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "3369806997"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml has no row named lesser_demon_4695. Its in-square rows are lesser_demon_3 at line 57 (local 7,11), matching the claim. 289 n47_60.jm2 has no lesser_demon_4695; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "d9ad4e7ab6"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml has no row named lesser_demon_4696. Its in-square rows are lesser_demon_4 at line 58 (local 6,8), matching the claim. 289 n47_60.jm2 has no lesser_demon_4696; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "f23b09fad8"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml has no row named lesser_demon_4697. Its in-square rows are lesser_demon_5 at line 59 (local 8,5), matching the claim. 289 n47_60.jm2 has no lesser_demon_4697; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "37fa883235"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 59: lesser_demon_5 at (3016,3845) = local 8,5. The other lesser_demon_5 row (3324,3856) is outside the square, so the count is 1. 289 n47_60.jm2 has no lesser_demon_5; lesser_demon rows lines 1-4 at 6,8 7,11 8,5 9,12 (4 rows). Working-tree copy; commit e235f58 not re-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

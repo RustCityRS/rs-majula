@@ -30,7 +30,12 @@ kind = "cache"
 ref = "loc:log_druidicspirit"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rand-surface-rook"
+kind = "void"
+ref = "data/minigame/temple_trekking/temple_trekking.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rook-temple-trekking"
 kind = "void"
 ref = "data/minigame/temple_trekking/temple_trekking.npc-spawns.toml@e235f58"
 
@@ -54,18 +59,20 @@ impl = "content/647/maps/l31_78.jm2:1"
 [[facts]]
 id = "npc-rand-surface-rook"
 section = "spawns"
-claim = "Spawns of rand_surface_rook: 647 file 1. Tiles (level:x,z): 647 [0:51,52]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4992-5055; Void rows outside these bounds belong to other squares) have no row named rand_surface_rook; it has rows named rook_temple_trekking (not rand_surface_rook) at Void local x,z (level: prefix only where the Void row has a level field) [51,52 (line 3)]"
+sources = ["void-npc-rand-surface-rook"]
+status = "gap"
 see = "npcs/rand_surface_rook"
 impl = "content/647/maps/n31_78.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,52]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rook-temple-trekking"
 section = "spawns"
-claim = "Spawns of rook_temple_trekking: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,52]"
-sources = ["void-npc"]
+claim = "Spawns of rook_temple_trekking inside this mapsquare (world x 1984-2047, z 4992-5055; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,52 (line 3)]"
+sources = ["void-npc-rook-temple-trekking"]
 status = "gap"
 see = "npcs/rook_temple_trekking"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

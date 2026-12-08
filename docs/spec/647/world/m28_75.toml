@@ -65,7 +65,117 @@ kind = "cache"
 ref = "loc:ship_net1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bill-teach-3158"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bill-teach-cabin-fever"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-02"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-03"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-04"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-05"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-06"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-07"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-08"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-09"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-pirate-enemy-10"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fever-seagull"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-cabin-fever"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-2"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-3"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-4"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-5"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-6"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-7"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-8"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-cabin-fever-9"
+kind = "void"
+ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
 kind = "void"
 ref = "data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58"
 
@@ -143,218 +253,241 @@ impl = "content/647/maps/l28_75.jm2:1"
 [[facts]]
 id = "npc-bill-teach-3158"
 section = "spawns"
-claim = "Spawns of bill_teach_3158: 647 file 1. Tiles (level:x,z): 647 [1:22,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named bill_teach_3158; it has rows named bill_teach_cabin_fever (not bill_teach_3158) at Void local x,z (level: prefix only where the Void row has a level field) [1:22,36 (line 2)]"
+sources = ["void-npc-bill-teach-3158"]
+status = "gap"
 see = "npcs/bill_teach_3158"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:22,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-bill-teach-cabin-fever"
 section = "spawns"
-claim = "Spawns of bill_teach_cabin_fever: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:22,36]"
-sources = ["void-npc"]
+claim = "Spawns of bill_teach_cabin_fever inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:22,36 (line 2)]"
+sources = ["void-npc-bill-teach-cabin-fever"]
 status = "gap"
 see = "npcs/bill_teach_cabin_fever"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fever-pirate-enemy-02"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_02: 647 file 1. Tiles (level:x,z): 647 [0:31,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_02; it has rows named pirate_cabin_fever (not fever_pirate_enemy_02) at Void local x,z (level: prefix only where the Void row has a level field) [31,31 (line 3)]"
+sources = ["void-npc-fever-pirate-enemy-02"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_02"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-03"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_03: 647 file 1. Tiles (level:x,z): 647 [0:32,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_03; it has rows named pirate_cabin_fever_2 (not fever_pirate_enemy_03) at Void local x,z (level: prefix only where the Void row has a level field) [32,34 (line 4)]"
+sources = ["void-npc-fever-pirate-enemy-03"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_03"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-04"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_04: 647 file 1. Tiles (level:x,z): 647 [0:33,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_04; it has rows named pirate_cabin_fever_3 (not fever_pirate_enemy_04) at Void local x,z (level: prefix only where the Void row has a level field) [33,36 (line 5)]"
+sources = ["void-npc-fever-pirate-enemy-04"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_04"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-05"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_05: 647 file 1. Tiles (level:x,z): 647 [1:31,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_05; it has rows named pirate_cabin_fever_4 (not fever_pirate_enemy_05) at Void local x,z (level: prefix only where the Void row has a level field) [1:31,33 (line 6)]"
+sources = ["void-npc-fever-pirate-enemy-05"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_05"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:31,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-06"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_06: 647 file 1. Tiles (level:x,z): 647 [1:33,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_06; it has rows named pirate_cabin_fever_5 (not fever_pirate_enemy_06) at Void local x,z (level: prefix only where the Void row has a level field) [1:33,30 (line 7)]"
+sources = ["void-npc-fever-pirate-enemy-06"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_06"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:33,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-07"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_07: 647 file 1. Tiles (level:x,z): 647 [1:31,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_07; it has rows named pirate_cabin_fever_6 (not fever_pirate_enemy_07) at Void local x,z (level: prefix only where the Void row has a level field) [1:31,27 (line 8)]"
+sources = ["void-npc-fever-pirate-enemy-07"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_07"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:31,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-08"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_08: 647 file 1. Tiles (level:x,z): 647 [1:33,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_08; it has rows named pirate_cabin_fever_7 (not fever_pirate_enemy_08) at Void local x,z (level: prefix only where the Void row has a level field) [1:33,27 (line 9)]"
+sources = ["void-npc-fever-pirate-enemy-08"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_08"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:33,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-09"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_09: 647 file 1. Tiles (level:x,z): 647 [1:30,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_09; it has rows named pirate_cabin_fever_8 (not fever_pirate_enemy_09) at Void local x,z (level: prefix only where the Void row has a level field) [1:30,35 (line 10)]"
+sources = ["void-npc-fever-pirate-enemy-09"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_09"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:30,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-pirate-enemy-10"
 section = "spawns"
-claim = "Spawns of fever_pirate_enemy_10: 647 file 1. Tiles (level:x,z): 647 [1:33,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_pirate_enemy_10; it has rows named pirate_cabin_fever_9 (not fever_pirate_enemy_10) at Void local x,z (level: prefix only where the Void row has a level field) [1:33,36 (line 11)]"
+sources = ["void-npc-fever-pirate-enemy-10"]
+status = "gap"
 see = "npcs/fever_pirate_enemy_10"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:33,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fever-seagull"
 section = "spawns"
-claim = "Spawns of fever_seagull: 647 file 6. Tiles (level:x,z): 647 [1:15,36 1:17,39 1:26,19 1:27,44 1:38,17 1:39,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fever_seagull; it has rows named gull_cabin_fever (not fever_seagull) at Void local x,z (level: prefix only where the Void row has a level field) [1:15,36 (line 12) 1:17,39 (line 13) 1:26,19 (line 14) 1:27,44 (line 15) 1:38,17 (line 16) 1:39,20 (line 17)]"
+sources = ["void-npc-fever-seagull"]
+status = "gap"
 see = "npcs/fever_seagull"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [1:15,36 1:17,39 1:26,19 1:27,44 1:38,17 1:39,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gull-cabin-fever"
 section = "spawns"
-claim = "Spawns of gull_cabin_fever: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [1:15,36 1:17,39 1:26,19 1:27,44 1:38,17 1:39,20]"
-sources = ["void-npc"]
+claim = "Spawns of gull_cabin_fever inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:15,36 (line 12) 1:17,39 (line 13) 1:26,19 (line 14) 1:27,44 (line 15) 1:38,17 (line 16) 1:39,20 (line 17)]"
+sources = ["void-npc-gull-cabin-fever"]
 status = "gap"
 see = "npcs/gull_cabin_fever"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,31]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,31 (line 3)]"
+sources = ["void-npc-pirate-cabin-fever"]
 status = "gap"
 see = "npcs/pirate_cabin_fever"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-2"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,34]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_2 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,34 (line 4)]"
+sources = ["void-npc-pirate-cabin-fever-2"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-3"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,36]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_3 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,36 (line 5)]"
+sources = ["void-npc-pirate-cabin-fever-3"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-4"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:31,33]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_4 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:31,33 (line 6)]"
+sources = ["void-npc-pirate-cabin-fever-4"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-5"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:33,30]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_5 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,30 (line 7)]"
+sources = ["void-npc-pirate-cabin-fever-5"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-6"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:31,27]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_6 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:31,27 (line 8)]"
+sources = ["void-npc-pirate-cabin-fever-6"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-7"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_7: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:33,27]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_7 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,27 (line 9)]"
+sources = ["void-npc-pirate-cabin-fever-7"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_7"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-8"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_8: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:30,35]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_8 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,35 (line 10)]"
+sources = ["void-npc-pirate-cabin-fever-8"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_8"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-cabin-fever-9"
 section = "spawns"
-claim = "Spawns of pirate_cabin_fever_9: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:33,36]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_cabin_fever_9 inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,36 (line 11)]"
+sources = ["void-npc-pirate-cabin-fever-9"]
 status = "gap"
 see = "npcs/pirate_cabin_fever_9"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 9, Void 9. Tiles (level:x,z): 647 [0:22,26 0:23,32 0:31,29 0:31,37 0:32,39 0:33,31 +3]; Void [0:22,26 0:23,32 0:31,29 0:31,37 0:32,39 0:33,31 +3]"
-sources = ["void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 1792-1855, z 4800-4863; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,26 (line 20) 23,32 (line 19) 31,29 (line 24) 31,37 (line 22) 32,39 (line 21) 33,31 (line 23) 1:24,36 (line 18) 1:31,28 (line 26) 1:34,29 (line 25)]"
+sources = ["void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n28_75.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:22,26 0:23,32 0:31,29 0:31,37 0:32,39 0:33,31 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

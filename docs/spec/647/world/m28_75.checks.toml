@@ -1,0 +1,184 @@
+[[checks]]
+fact = "npc-bill-teach-cabin-fever"
+claim_hash = "af6a9b93b6"
+result = "ok"
+detail = "Void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58 line 2: { id = bill_teach_cabin_fever, x = 1814, y = 4836, level = 1 }. Local x 1814-1792 = 22, z 4836-4800 = 36, level 1 so prefix 1: is correct, giving 1:22,36 (line 2). Count 1 matches (one row). Bounds 1792-1855 and 4800-4863 are the square frame from the spec header, not in the Void file; the row lies inside them. Read the working-tree copy; @e235f58 not checked out (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-cabin-fever"
+claim_hash = "ba9c6e0bbf"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58 lines 12-17 are the only gull_cabin_fever rows; all six have level=1 and lie inside x 1792-1855, z 4800-4863. Numbers checked: count 6; lines 12, 13, 14, 15, 16, 17; local tiles 15,36 / 17,39 / 26,19 / 27,44 / 38,17 / 39,20; bounds 1792-1855 and 4800-4863. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever"
+claim_hash = "c4b93082bb"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 3: pirate_cabin_fever at x=1823, y=4831, no level field, local 31,31. It is the only pirate_cabin_fever row. Numbers checked: count 1; line 3; tile 31,31. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-2"
+claim_hash = "3976ae55b9"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 4: pirate_cabin_fever_2 at x=1824, y=4834, no level field, local 32,34. It is the only row with this id. Numbers checked: count 1; line 4; tile 32,34. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-3"
+claim_hash = "8047653a91"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 5: pirate_cabin_fever_3 at x=1825, y=4836, no level field, local 33,36. It is the only row with this id. Numbers checked: count 1; line 5; tile 33,36. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-4"
+claim_hash = "73fc70b70e"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 6: pirate_cabin_fever_4 at x=1823, y=4833, level=1, local 1:31,33. It is the only row with this id. Numbers checked: count 1; line 6; level 1; tile 31,33. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-5"
+claim_hash = "b2a068e503"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 7: pirate_cabin_fever_5 at x=1825, y=4830, level=1, local 1:33,30. It is the only row with this id. Numbers checked: count 1; line 7; level 1; tile 33,30. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-6"
+claim_hash = "78ddbf3ba0"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 8: pirate_cabin_fever_6 at x=1823, y=4827, level=1, local 1:31,27. It is the only row with this id. Numbers checked: count 1; line 8; level 1; tile 31,27. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-7"
+claim_hash = "ce03bfe213"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml@e235f58 line 9: pirate_cabin_fever_7 at x=1825, y=4827, level=1, local 1:33,27. It is the only row with this id. Numbers checked: count 1; line 9; level 1; tile 33,27. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-8"
+claim_hash = "e3afc52825"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58 line 10: { id = \"pirate_cabin_fever_8\", x = 1822, y = 4835, level = 1 }. Local = (1822-1792, 4835-4800) = (30, 35), level 1, so '1:30,35' matches. Count 1 matches (one row with this id). Numbers checked: 1 (count), 1 (level), 1792/4800 (square origin), 1822/4835 (source x/y), 30/35 (local), line 10. All match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-cabin-fever-9"
+claim_hash = "5a1275cb95"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58 line 11: { id = \"pirate_cabin_fever_9\", x = 1825, y = 4836, level = 1 }. Local = (1825-1792, 4836-4800) = (33, 36), level 1, so '1:33,36' matches. Count 1 matches. Numbers checked: 1 (count), 1 (level), 1792/4800 (origin), 1825/4836 (source x/y), 33/36 (local), line 11. All match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "7abdc291ab"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml@e235f58 lines 18-26, all id = \"rat\". Local = absolute minus (1792, 4800): line 18 (1816,4836)->1:24,36; line 19 (1815,4832)->23,32; line 20 (1814,4826)->22,26; line 21 (1824,4839)->32,39; line 22 (1823,4837)->31,37; line 23 (1825,4831)->33,31; line 24 (1823,4829)->31,29; line 25 (1826,4829)->1:34,29; line 26 (1823,4828)->1:31,28. Level 1 on lines 18, 25, 26 only, matching the claim's '1:' prefixes. Count 9 matches. Numbers checked: 9 (count), 1792/4800 (origin), 9 coordinate pairs, levels on 3 rows, lines 18-26. All match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bill-teach-3158"
+claim_hash = "8aec74b34c"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml line 2: { id = \"bill_teach_cabin_fever\", x = 1814, y = 4836, level = 1 }. No row named bill_teach_3158 in that file or anywhere in ~/src/void. Local x,z = 1814-1792 = 22, 4836-4800 = 36; level field present so prefix 1: gives 1:22,36. Numbers 22, 36, line 2, level 1 all match. The square bounds 1792-1855 / 4800-4863 come from the task header, not the source; every row in the file falls inside them. Checked the working-tree copy, not the e235f58 commit itself."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-02"
+claim_hash = "f6c3bc9f71"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 3: { id = \"pirate_cabin_fever\", x = 1823, y = 4831 } (no level field). No fever_pirate_enemy_02 anywhere in ~/src/void. Local 1823-1792 = 31, 4831-4800 = 31 gives 31,31 (no prefix). Numbers 31, 31, line 3 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-03"
+claim_hash = "f5c98dadd4"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 4: { id = \"pirate_cabin_fever_2\", x = 1824, y = 4834 } (no level field). No fever_pirate_enemy_03 anywhere in ~/src/void. Local 1824-1792 = 32, 4834-4800 = 34 gives 32,34 (no prefix). Numbers 32, 34, line 4 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-04"
+claim_hash = "0e2e46c215"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 5: { id = \"pirate_cabin_fever_3\", x = 1825, y = 4836 } (no level field). No fever_pirate_enemy_04 anywhere in ~/src/void. Local 1825-1792 = 33, 4836-4800 = 36 gives 33,36 (no prefix). Numbers 33, 36, line 5 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-05"
+claim_hash = "c644251ca2"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 6: { id = \"pirate_cabin_fever_4\", x = 1823, y = 4833, level = 1 }. No fever_pirate_enemy_05 anywhere in ~/src/void. Local 1823-1792 = 31, 4833-4800 = 33 gives 1:31,33 (level prefix). Numbers 1, 31, 33, line 6 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-06"
+claim_hash = "ed14102702"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 7: { id = \"pirate_cabin_fever_5\", x = 1825, y = 4830, level = 1 }. No fever_pirate_enemy_06 anywhere in ~/src/void. Local 1825-1792 = 33, 4830-4800 = 30 gives 1:33,30 (level prefix). Numbers 1, 33, 30, line 7 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-07"
+claim_hash = "a0e63fffec"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 8: { id = \"pirate_cabin_fever_6\", x = 1823, y = 4827, level = 1 }. No fever_pirate_enemy_07 anywhere in ~/src/void. Local 1823-1792 = 31, 4827-4800 = 27 gives 1:31,27 (level prefix). Numbers 1, 31, 27, line 8 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-08"
+claim_hash = "9faa6251d5"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 9: { id = \"pirate_cabin_fever_7\", x = 1825, y = 4827, level = 1 }. No fever_pirate_enemy_08 anywhere in ~/src/void. Local 1825-1792 = 33, 4827-4800 = 27 gives 1:33,27 (level prefix). Numbers 1, 33, 27, line 9 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-09"
+claim_hash = "a4724dbc50"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 10: { id = \"pirate_cabin_fever_8\", x = 1822, y = 4835, level = 1 }. No fever_pirate_enemy_09 anywhere in ~/src/void. Local 1822-1792 = 30, 4835-4800 = 35 gives 1:30,35 (level prefix). Numbers 1, 30, 35, line 10 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-pirate-enemy-10"
+claim_hash = "800f0b3384"
+result = "ok"
+detail = "void cabin_fever.npc-spawns.toml line 11: { id = \"pirate_cabin_fever_9\", x = 1825, y = 4836, level = 1 }. No fever_pirate_enemy_10 anywhere in ~/src/void. Local 1825-1792 = 33, 4836-4800 = 36 gives 1:33,36 (level prefix). Numbers 1, 33, 36, line 11 match. Bounds are from the task header. Working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fever-seagull"
+claim_hash = "81476520cc"
+result = "ok"
+detail = "void data/quest/members/cabin_fever/cabin_fever.npc-spawns.toml (ref e235f58 = refs/heads/main; read from the working tree, uncommitted edits not checked). A grep for 'seagull' across data/quest/members/cabin_fever finds no fever_seagull row. Lines 12-17 are gull_cabin_fever rows (level = 1): (1807,4836), (1809,4839), (1818,4819), (1819,4844), (1830,4817), (1831,4820). Local x,z = absolute minus (1792,4800): 15,36 / 17,39 / 26,19 / 27,44 / 38,17 / 39,20, all inside 1792-1855 x 4800-4863. Numbers checked: 1792, 1855, 4800, 4863 (square bounds, match the header); the six local coordinates above; line numbers 12-17; level 1 ('1:' prefix). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

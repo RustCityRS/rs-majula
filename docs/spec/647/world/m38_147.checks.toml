@@ -1,0 +1,55 @@
+[[checks]]
+fact = "npc-skogre-jiggig-3"
+claim_hash = "cebb9bdcb8"
+result = "ok"
+detail = "void data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml lines 29-37 (skogre_jiggig_3 rows; all level=2). Rows inside z 9408-9471 are lines 32-37: (2442,9436)->2:10,28 (line 32); (2458,9413)->2:26,5 (line 33); (2470,9435)->2:38,27 (line 34); (2472,9460)->2:40,52 (line 35); (2483,9413)->2:51,5 (line 36); (2485,9447)->2:53,39 (line 37). Lines 29-31 have z 9380-9403, outside the square. Count 6 matches. Local = world minus base 2432,9408, where the base comes from the spec header, not the source. Read from the working tree; the @e235f58 ref was not git-checked. Void code, not 2011; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig"
+claim_hash = "e1d2fac768"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml lines 2-5 (zogre_jiggig, level=2 on lines 2-5). Line 2 (z 9392) is outside. Line 3 (2448,9442)->2:16,34; line 4 (2465,9454)->2:33,46; line 5 (2471,9422)->2:39,14. Count 3 matches. Local = world minus base 2432,9408 (spec header frame). Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-2"
+claim_hash = "35c8a96216"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml lines 6-9 (zogre_jiggig_2, level=2). Line 6 (z 9394) is outside. Line 7 (2473,9430)->2:41,22; line 8 (2478,9442)->2:46,34; line 9 (2487,9455)->2:55,47. Count 3 matches. Local = world minus base 2432,9408. Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon"
+claim_hash = "80f06d9440"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml lines 10-17 (zogre_jiggig_dungeon). Line 10 (z 9389) is outside. Line 11 (2449,9429)->17,21 (no level field, so no prefix); line 12 (2436,9452)->2:4,44; line 13 (2436,9465)->2:4,57; line 14 (2450,9460)->2:18,52; line 15 (2455,9440)->2:23,32; line 16 (2473,9439)->2:41,31; line 17 (2483,9408)->2:51,0. Count 7 matches. Level prefix matches each row's level field (absent on line 11). Local = world minus base 2432,9408. Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon-2"
+claim_hash = "7516ee5e85"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml lines 18-22 (zogre_jiggig_dungeon_2). Line 18 (z 9384) is outside. Line 19 (2449,9434)->17,26 (no level field); line 20 (2437,9429)->2:5,21; line 21 (2440,9438)->2:8,30; line 22 (2458,9408)->2:26,0. Count 4 matches. Local = world minus base 2432,9408. Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon-3"
+claim_hash = "6336268bae"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml lines 23-27 (zogre_jiggig_dungeon_3). Line 23 (z 9398) is outside. Line 24 (2455,9435)->23,27 (no level field); line 25 (2457,9420)->2:25,12; line 26 (2462,9431)->2:30,23; line 27 (2482,9422)->2:50,14. Count 4 matches. Local = world minus base 2432,9408. Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon-4"
+claim_hash = "2e64d355f9"
+result = "ok"
+detail = "void jiggig_dungeon.npc-spawns.toml line 28 (zogre_jiggig_dungeon_4, 2452,9440) -> 20,32 (no level field, so no prefix). Count 1 matches. Local = world minus base 2432,9408. Working-tree read, @e235f58 not git-checked. Void code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"

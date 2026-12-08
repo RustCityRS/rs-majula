@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-kalphite-guardian"
+claim_hash = "9c3760f492"
+result = "ok"
+detail = "Void kalphite_hive.npc-spawns.toml (working-tree copy, not confirmed at e235f58): kalphite_guardian rows inside x 3520-3583, z 9472-9535 are line 28 (3545,9507) and line 29 (3556,9503), so count 2. Local coords: 3545-3520=25, 9507-9472=35 -> 25,35; 3556-3520=36, 9503-9472=31 -> 36,31. Neither row has a level field, so no level prefix. The other two kalphite_guardian rows (3511,9499; 3505,9493) and the kalphite_guardian_2 rows fall outside the x range and are excluded. Numbers checked: 2, 25, 35, 36, 31, lines 28 and 29 all match. Square bounds 3520/3583/9472/9535 are not in the Void file; they are the scope from the header (55x64, 148x64, +63) and are not source content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-soldier"
+claim_hash = "ed804bf225"
+result = "ok"
+detail = "Void kalphite_hive.npc-spawns.toml (working-tree copy): kalphite_soldier rows inside the square are lines 30-35: (3545,9495), (3546,9503), (3551,9497), (3554,9509), (3557,9494), (3557,9499). Count 6. Local coords: 25,23; 26,31; 31,25; 34,37; 37,22; 37,27, all matching the claim. None of these rows has a level field, so no level prefix. Numbers checked: 6, 25, 23, 26, 31, 34, 37, 22, 27, lines 30-35 all match. Square bounds are scope from the header, as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kalphite-lord"
+claim_hash = "e4ffa3ff42"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml (read from the working tree, not at commit e235f58; Bash is disabled so I could not run git show to confirm the commit matches). Square bounds x 3520-3583, z 9472-9535. In-bounds rows: line 28 {id=kalphite_guardian, x=3545, y=9507, members=true} -> local 25,35; line 29 {id=kalphite_guardian, x=3556, y=9503, members=true} -> local 36,31. Neither row has a level field, so no level prefix. Lines 30-35 are kalphite_soldier rows, all in bounds. Grep for kalphite_lord under data/area/kharidian_desert returned no matches. Numbers checked: 25, 35, 36, 31 (local coords, all derived from 3545/9507 and 3556/9503 minus 3520/9472), line 28, line 29, all found. Source is later Void code, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

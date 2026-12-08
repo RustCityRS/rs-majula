@@ -60,7 +60,42 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barbassault-barbarian-army-02"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-barbarian-army-03"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-barbarian-army-04"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-barbarian-army-05"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-private-paldo-barbarian-assault-lobby"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-private-paldon"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-private-pendron"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-private-pierreb"
 kind = "void"
 ref = "data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml@e235f58"
 
@@ -138,75 +173,83 @@ impl = "content/647/maps/l40_82.jm2:1"
 [[facts]]
 id = "npc-barbassault-barbarian-army-02"
 section = "spawns"
-claim = "Spawns of barbassault_barbarian_army_02: 647 file 1. Tiles (level:x,z): 647 [0:29,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named barbassault_barbarian_army_02; it has rows named private_paldo_barbarian_assault_lobby (not barbassault_barbarian_army_02) at Void local x,z (level: prefix only where the Void row has a level field) [29,8 (line 2)]"
+sources = ["void-npc-barbassault-barbarian-army-02"]
+status = "gap"
 see = "npcs/barbassault_barbarian_army_02"
 impl = "content/647/maps/n40_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-barbarian-army-03"
 section = "spawns"
-claim = "Spawns of barbassault_barbarian_army_03: 647 file 1. Tiles (level:x,z): 647 [0:43,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named barbassault_barbarian_army_03; it has rows named private_pendron (not barbassault_barbarian_army_03) at Void local x,z (level: prefix only where the Void row has a level field) [43,45 (line 3)]"
+sources = ["void-npc-barbassault-barbarian-army-03"]
+status = "gap"
 see = "npcs/barbassault_barbarian_army_03"
 impl = "content/647/maps/n40_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-barbarian-army-04"
 section = "spawns"
-claim = "Spawns of barbassault_barbarian_army_04: 647 file 1. Tiles (level:x,z): 647 [0:33,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named barbassault_barbarian_army_04; it has rows named private_pierreb (not barbassault_barbarian_army_04) at Void local x,z (level: prefix only where the Void row has a level field) [33,35 (line 4)]"
+sources = ["void-npc-barbassault-barbarian-army-04"]
+status = "gap"
 see = "npcs/barbassault_barbarian_army_04"
 impl = "content/647/maps/n40_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-barbarian-army-05"
 section = "spawns"
-claim = "Spawns of barbassault_barbarian_army_05: 647 file 1. Tiles (level:x,z): 647 [0:20,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named barbassault_barbarian_army_05; it has rows named private_paldon (not barbassault_barbarian_army_05) at Void local x,z (level: prefix only where the Void row has a level field) [20,45 (line 5)]"
+sources = ["void-npc-barbassault-barbarian-army-05"]
+status = "gap"
 see = "npcs/barbassault_barbarian_army_05"
 impl = "content/647/maps/n40_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:20,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-private-paldo-barbarian-assault-lobby"
 section = "spawns"
-claim = "Spawns of private_paldo_barbarian_assault_lobby: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,8]"
-sources = ["void-npc"]
+claim = "Spawns of private_paldo_barbarian_assault_lobby inside this mapsquare (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,8 (line 2)]"
+sources = ["void-npc-private-paldo-barbarian-assault-lobby"]
 status = "gap"
 see = "npcs/private_paldo_barbarian_assault_lobby"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-private-paldon"
 section = "spawns"
-claim = "Spawns of private_paldon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:20,45]"
-sources = ["void-npc"]
+claim = "Spawns of private_paldon inside this mapsquare (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,45 (line 5)]"
+sources = ["void-npc-private-paldon"]
 status = "gap"
 see = "npcs/private_paldon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-private-pendron"
 section = "spawns"
-claim = "Spawns of private_pendron: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,45]"
-sources = ["void-npc"]
+claim = "Spawns of private_pendron inside this mapsquare (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,45 (line 3)]"
+sources = ["void-npc-private-pendron"]
 status = "gap"
 see = "npcs/private_pendron"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-private-pierreb"
 section = "spawns"
-claim = "Spawns of private_pierreb: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,35]"
-sources = ["void-npc"]
+claim = "Spawns of private_pierreb inside this mapsquare (world x 2560-2623, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,35 (line 4)]"
+sources = ["void-npc-private-pierreb"]
 status = "gap"
 see = "npcs/private_pierreb"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

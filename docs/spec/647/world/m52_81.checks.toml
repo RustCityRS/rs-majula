@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-max-the-traveller-meeting-history"
+claim_hash = "16bc932548"
+result = "ok"
+detail = "Void data/quest/members/meeting_history/meeting_history.npc-spawns.toml (working-tree copy, commit e235f58 not verified; Bash disabled) line 3: { id = 'max_the_traveller_meeting_history', x = 3370, y = 5202, members = true }. Numbers checked: bounds 3328-3391 contains 3370 and 5184-5247 contains 5202; local x = 3370 - 3328 = 42; local z = 5202 - 5184 = 18; count 1 (only one max row in bounds); line 3 matches. The other two rows (x = 3307, 3301) fall outside the bounds, so they are excluded. The row has no level field, so no level prefix. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hist-traveller-01"
+claim_hash = "2c31011951"
+result = "ok"
+detail = "void data/quest/members/meeting_history/meeting_history.npc-spawns.toml (working tree; commit e235f58 not checked, since Bash is unavailable here). Line 3: { id = \"max_the_traveller_meeting_history\", x = 3370, y = 5202, members = true }. Local coords: 3370-3328 = 42, 5202-5184 = 18, so [42,18] and line 3 match. The row has no level field, so no level prefix. The other two rows in the file (laura at 3307,5291; jack at 3301,5279) fall outside this square. Grep for hist_traveller_01 across ~/src/void finds no file. Void code, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,74 @@
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "0dfc61c726"
+result = "ok"
+detail = "289 content/289/maps/n50_55.jm2 lines 1-7: giantrat1 at level 0 (27,13), (27,27), (36,29), (42,10), (48,33), (51,8), (56,21). 7 entries; the claim's six listed tiles plus +1 (56,21) match. Later code, not May 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bodyrune"
+claim_hash = "321ec63774"
+result = "ok"
+detail = "289 content/289/maps/o50_55.jm2 lines 1-3: bodyrune 2 at level 0 (23,63), (29,46), (32,54). 3 entries, matching the claim. Later code, not May 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ube-wilderness"
+claim_hash = "87f961ae61"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml@e235f58 line 362: ube_wilderness x=3234 y=3526 -> local 34,6, inside the square; it is the only ube_wilderness row. 289 n50_55.jm2 full file has no ube_wilderness. Numbers: 1, 34,6, line 362 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-body-rune"
+claim_hash = "c4292592ec"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml@e235f58: body_rune rows in the square are line 98 (x=3223 y=3583 -> 23,63), line 99 (x=3232 y=3574 -> 32,54), line 100 (x=3229 y=3566 -> 29,46), all delay = 100. The other body_rune rows (lines 74, bandit_camp, mage_arena shop) are outside the square. Numbers: 3, 100, 23,63, 29,46, 32,54, lines 98-100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "62d9b9d45f"
+result = "ok"
+detail = "289 content/289/o50_55.jm2 full file: line 4 is coins 2 at 0 34 36 (the only entry). Void wilderness.item-spawns.toml@e235f58 line 101: coins amount=2 x=3234 y=3556 -> 34,36, delay = 100; the other coins rows in Void are outside the square. Numbers: 289 1, Void 1, 34,36, line 101, delay 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-rat-4926"
+claim_hash = "93695da472"
+result = "ok"
+detail = "289 n50_55.jm2 has 7 rows, all named giantrat1 (0:27,13 0:27,27 0:36,29 0:42,10 0:48,33 0:51,8 0:56,21), and no row named giant_rat_4926. Void wilderness.npc-spawns.toml (read from working tree, not pinned commit e235f58) has no giant_rat_4926 row; its giant_rat_wilderness rows at lines 123 (27,13), 120 (27,27), 124 (36,29), 122 (37,29), 121 (51,8) match the claim. The number 4926 appears only as the queried absent name, so it is treated as part of the absence claim, not a value to match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8829"
+claim_hash = "32f06b9c80"
+result = "ok"
+detail = "289 n50_55.jm2 has 7 rows, all named giantrat1, and no row named giant_rat_8829. Void wilderness.npc-spawns.toml (working tree, not pinned commit e235f58) has no giant_rat_8829 row; its giant_rat_wilderness rows at lines 123, 120, 124, 122, 121 match the claim's tiles. The number 8829 appears only as the queried absent name, so it is treated as part of the absence claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-wilderness"
+claim_hash = "0870bc1c64"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (working tree, not pinned e235f58) has 5 giant_rat_wilderness rows at lines 120-124 with local tiles 27,27 (120), 51,8 (121), 37,29 (122), 27,13 (123), 36,29 (124), matching 'Void 5' and the listed tiles. Void has no giant_rat_wilderness row outside these tiles. 289 n50_55.jm2 has no giant_rat_wilderness row; its 7 rows are named giantrat1 as claimed. The bounds 3200-3263 / 3520-3583 are not written in either source; they follow from the square key n50_55 (50x64=3200, 55x64=3520, 64-tile square) and all 5 Void rows fall inside them (world 3227,3547 3251,3528 3237,3549 3227,3533 3236,3549)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-wilderness-2"
+claim_hash = "47d018a6f2"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (working tree, not pinned e235f58) has 3 giant_rat_wilderness_2 rows at lines 125 (42,10), 126 (48,33), 127 (56,21), matching 'Void 3' and the listed tiles. 289 n50_55.jm2 has no giant_rat_wilderness_2 row; its 7 rows are named giantrat1 as claimed, at the same level:x,z list."
+checked = "2026-12-08"
+by = "haiku-5.5"

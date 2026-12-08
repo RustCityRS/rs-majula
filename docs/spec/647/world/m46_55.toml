@@ -50,7 +50,12 @@ kind = "289"
 ref = "content/289/maps/n46_55.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dark-wizard-wilderness"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dark-wizard-wilderness-2"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -60,7 +65,7 @@ kind = "289"
 ref = "content/289/maps/o46_55.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-skull"
 kind = "void"
 ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
 
@@ -111,47 +116,49 @@ impl = "content/647/maps/l46_55.jm2:1"
 [[facts]]
 id = "npc-bearded-dark-wizard"
 section = "spawns"
-claim = "Spawns of bearded_dark_wizard: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:37,42 0:43,49 0:44,43]"
+claim = "Spawns of bearded_dark_wizard inside this mapsquare (world x 2944-3007, z 3520-3583; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:37,42 0:43,49 0:44,43]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/bearded_dark_wizard"
-note = "IMPL GAP: 289 spawns not in 647: 0:37,42 0:43,49 0:44,43"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:37,42 0:43,49 0:44,43"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dark-wizard-wilderness"
 section = "spawns"
-claim = "Spawns of dark_wizard_wilderness: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:32,50 0:33,45 0:36,55 0:40,48 0:41,55]"
-sources = ["void-npc"]
+claim = "Spawns of dark_wizard_wilderness inside this mapsquare (world x 2944-3007, z 3520-3583; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,50 (line 241) 33,45 (line 239) 36,55 (line 240) 40,48 (line 237) 41,55 (line 238)]. The 289 map file for this square has no spawn named dark_wizard_wilderness; it has rows named young_dark_wizard (not dark_wizard_wilderness) at level:x,z [0:32,50 0:33,45 0:36,55 0:40,48 0:41,55] (5 rows in the file)"
+sources = ["s289-n", "void-npc-dark-wizard-wilderness"]
 status = "gap"
 see = "npcs/dark_wizard_wilderness"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dark-wizard-wilderness-2"
 section = "spawns"
-claim = "Spawns of dark_wizard_wilderness_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:37,42 0:43,49 0:44,43]"
-sources = ["void-npc"]
+claim = "Spawns of dark_wizard_wilderness_2 inside this mapsquare (world x 2944-3007, z 3520-3583; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,42 (line 242) 43,49 (line 243) 44,43 (line 244)]. The 289 map file for this square has no spawn named dark_wizard_wilderness_2; it has rows named bearded_dark_wizard (not dark_wizard_wilderness_2) at level:x,z [0:37,42 0:43,49 0:44,43] (3 rows in the file)"
+sources = ["s289-n", "void-npc-dark-wizard-wilderness-2"]
 status = "gap"
 see = "npcs/dark_wizard_wilderness_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-young-dark-wizard"
 section = "spawns"
-claim = "Spawns of young_dark_wizard: 647 file 0, 289 5. Tiles (level:x,z): 647 none; 289 [0:32,50 0:33,45 0:36,55 0:40,48 0:41,55]"
+claim = "Spawns of young_dark_wizard inside this mapsquare (world x 2944-3007, z 3520-3583; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:32,50 0:33,45 0:36,55 0:40,48 0:41,55]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/young_dark_wizard"
-note = "IMPL GAP: 289 spawns not in 647: 0:32,50 0:33,45 0:36,55 0:40,48 0:41,55"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:32,50 0:33,45 0:36,55 0:40,48 0:41,55"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-skull"
 section = "spawns"
-claim = "Ground spawns of skull: 647 0, 289 2, Void 2. 647 has none; 289 [0:33,9 0:34,11]; Void [0:33,9 0:34,11] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of skull inside this mapsquare (world x 2944-3007, z 3520-3583; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:33,9 0:34,11]; Void local x,z (level: prefix only where the Void row has a level field) [33,9 (line 4) 34,11 (line 3)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-skull"]
 status = "gap"
 see = "items/skull"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:33,9 0:34,11"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:33,9 0:34,11"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

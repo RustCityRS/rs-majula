@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-nigel-easter-2007"
+claim_hash = "5d58f9d6e2"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2007/easter_2007.npc-spawns.toml@e235f58 line 2: { id = 'nigel_easter_2007', x = 2079, y = 5405, level = 1 }. This is the only row in the file, so the count is 1. 2079 and 5405 fall inside x 2048-2111 and z 5376-5439. Local x = 2079-2048 = 31, local z = 5405-5376 = 29, level 1, giving 1:31,29. All numbers in the claim match: 2048, 2111, 5376, 5439, 1, 31, 29, line 2, level 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-easter07-farmer"
+claim_hash = "602c610bd0"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2007/easter_2007.npc-spawns.toml line 2: { id = \"nigel_easter_2007\", x = 2079, y = 5405, level = 1 }. Local coords: 2079-2048 = 31, 5405-5376 = 29, level 1, so [1:31,29] matches. Grep of ~/src/void for easter07_farmer / easter07 returns no files, so no such row exists. Caveat: read from the working tree, not at commit e235f58 (Bash is disabled, so the commit pin could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"

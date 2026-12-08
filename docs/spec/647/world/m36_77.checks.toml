@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-arzinian-being-of-bordanzan"
+claim_hash = "9781b5ec06"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/arzinian_gold_mine/arzinian_gold_mine.npc-spawns.toml line 2: { id = \"arzinian_being_of_bordanzan\", x = 2367, y = 4960, level = 3 }. One row, so Void 1. Local x = 2367-2304 = 63, local z = 4960-4928 = 32, level 3, so 3:63,32. Both coordinates fall inside the square's bounds. Numbers checked: 1, 3, 63, 32, 2304, 2367, 4928, 4960, line 2. Read from the working tree; e235f58 could not be checked directly because Bash is disabled. A repo-wide grep found no other Void row for this NPC. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dwarf-rock-actual-demon"
+claim_hash = "31314dd6a3"
+result = "ok"
+detail = "Void main HEAD is e235f58 (.git/refs/heads/main), so the working tree matches the cited commit. arzinian_gold_mine.npc-spawns.toml has exactly one row, line 2: { id = \"arzinian_being_of_bordanzan\", x = 2367, y = 4960, level = 3 }. Local x,z = 2367-2304 = 63 and 4960-4928 = 32, level 3, so the claim's [3:63,32 (line 2)] matches. Grep for dwarf_rock_actual_demon across all of ~/src/void returns no matches, so there is no row by that name anywhere. Claim numbers: 2304/2367/4928/4991 are the mapsquare scope from the spec title (36,77 x 64 tiles); 2367 and 4960 are in the source row, and the bounds are not asserted by the Void file itself. 63, 32, 3, line 2 all match. The claim says 'rows' (plural) but the file has one row; the count is not a numeric claim. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

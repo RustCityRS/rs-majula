@@ -35,14 +35,29 @@ kind = "cache"
 ref = "loc:di2_ikov_darkstairs_dark"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kandarin/seers_village/temple_of_ikov_dungeon.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n41_152.jm2"
+
+[[sources]]
+id = "void-npc-giant-rock-crab-light"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rockcrab-deeper"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-spider"
+kind = "void"
+ref = "data/area/kandarin/seers_village/temple_of_ikov_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantspider1"
+kind = "void"
+ref = "data/area/kandarin/seers_village/temple_of_ikov_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -96,57 +111,61 @@ impl = "content/647/maps/l41_152.jm2:1"
 [[facts]]
 id = "npc-giant-rock-crab-light"
 section = "spawns"
-claim = "Spawns of giant_rock_crab_light: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:7,23 0:17,14 0:33,9]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rock_crab_light inside this mapsquare (world x 2624-2687, z 9728-9791; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,23 (line 124) 17,14 (line 125) 33,9 (line 126)]. The 289 map file for this square has no spawn named giant_rock_crab_light"
+sources = ["s289-n", "void-npc-giant-rock-crab-light"]
 status = "gap"
 see = "npcs/giant_rock_crab_light"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rockcrab-deeper"
 section = "spawns"
-claim = "Spawns of giant_rockcrab_deeper: 647 file 3. Tiles (level:x,z): 647 [0:7,23 0:17,14 0:33,9]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named giant_rockcrab_deeper. Void's spawn rows for this square have no row named giant_rockcrab_deeper; it has rows named giant_rock_crab_light (not giant_rockcrab_deeper) at Void local x,z (level: prefix only where the Void row has a level field) [7,23 (line 124) 17,14 (line 125) 33,9 (line 126)]"
+sources = ["s289-n", "void-npc-giant-rockcrab-deeper"]
 status = "gap"
 see = "npcs/giant_rockcrab_deeper"
 impl = "content/647/maps/n41_152.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:7,23 0:17,14 0:33,9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-spider"
 section = "spawns"
-claim = "Spawns of giant_spider: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:24,33 0:29,36]"
-sources = ["void-npc"]
+claim = "Spawns of giant_spider inside this mapsquare (world x 2624-2687, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,33 (line 4) 29,36 (line 3)]. The 289 map file for this square has no spawn named giant_spider; it has rows named giantspider1 (not giant_spider) at level:x,z [0:24,33 0:29,36] (2 rows in the file)"
+sources = ["s289-n", "void-npc-giant-spider"]
 status = "gap"
 see = "npcs/giant_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantspider1"
 section = "spawns"
-claim = "Spawns of giantspider1: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:24,33 0:29,36]; 289 [0:24,33 0:29,36]"
-sources = ["s289-n"]
+claim = "Spawns of giantspider1 inside this mapsquare (world x 2624-2687, z 9728-9791; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:24,33 0:29,36]"
+sources = ["s289-n", "void-npc-giantspider1"]
 status = "gap"
 see = "npcs/giantspider1"
 impl = "content/647/maps/n41_152.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:24,33 0:29,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-ikov-bootsoflightness"
 section = "spawns"
-claim = "Ground spawns of ikov_bootsoflightness: 647 0, 289 1. 647 has none; 289 [0:30,39]"
+claim = "Ground spawns of ikov_bootsoflightness inside this mapsquare (world x 2624-2687, z 9728-9791; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:30,39]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/ikov_bootsoflightness"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:30,39"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:30,39"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-knife"
 section = "spawns"
-claim = "Ground spawns of knife: 647 0, 289 1. 647 has none; 289 [0:29,39]"
+claim = "Ground spawns of knife inside this mapsquare (world x 2624-2687, z 9728-9791; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:29,39]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/knife"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,39"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,39"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

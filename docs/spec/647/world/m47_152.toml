@@ -55,14 +55,34 @@ kind = "cache"
 ref = "loc:ess002_roof_fill"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n47_152.jm2"
+
+[[sources]]
+id = "void-npc-dwarf-falador-2"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guilddwarf"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-king-scorpion"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kingscorpion"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scorpion"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-cave-background"
@@ -129,48 +149,52 @@ impl = "content/647/maps/l47_152.jm2:1"
 [[facts]]
 id = "npc-dwarf-falador-2"
 section = "spawns"
-claim = "Spawns of dwarf_falador_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,30]"
-sources = ["void-npc"]
+claim = "Spawns of dwarf_falador_2 inside this mapsquare (world x 3008-3071, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,30 (line 12)]. The 289 map file for this square has no spawn named dwarf_falador_2; it has rows named guilddwarf (not dwarf_falador_2) at level:x,z [0:37,30 0:39,30] (2 rows in the file)"
+sources = ["s289-n", "void-npc-dwarf-falador-2"]
 status = "gap"
 see = "npcs/dwarf_falador_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guilddwarf"
 section = "spawns"
-claim = "Spawns of guilddwarf: 647 file 1, 289 2. Tiles (level:x,z): 647 [0:37,30]; 289 [0:37,30 0:39,30]"
-sources = ["s289-n"]
+claim = "Spawns of guilddwarf inside this mapsquare (world x 3008-3071, z 9728-9791; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:37,30 0:39,30]"
+sources = ["s289-n", "void-npc-guilddwarf"]
 status = "gap"
 see = "npcs/guilddwarf"
 impl = "content/647/maps/n47_152.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:39,30"
+note = "ours (647 spawn file, impl): 1 at [0:37,30]; IMPL GAP: 289 spawns not in 647: 0:39,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-king-scorpion"
 section = "spawns"
-claim = "Spawns of king_scorpion: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:32,47 0:40,42]"
-sources = ["void-npc"]
+claim = "Spawns of king_scorpion inside this mapsquare (world x 3008-3071, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,47 (line 110) 40,42 (line 111)]. The 289 map file for this square has no spawn named king_scorpion; it has rows named kingscorpion (not king_scorpion) at level:x,z [0:32,47 0:40,42] (2 rows in the file)"
+sources = ["s289-n", "void-npc-king-scorpion"]
 status = "gap"
 see = "npcs/king_scorpion"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kingscorpion"
 section = "spawns"
-claim = "Spawns of kingscorpion: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:32,47 0:40,42]; 289 [0:32,47 0:40,42]"
-sources = ["s289-n"]
+claim = "Spawns of kingscorpion inside this mapsquare (world x 3008-3071, z 9728-9791; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:32,47 0:40,42]"
+sources = ["s289-n", "void-npc-kingscorpion"]
 status = "gap"
 see = "npcs/kingscorpion"
 impl = "content/647/maps/n47_152.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:32,47 0:40,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scorpion"
 section = "spawns"
-claim = "Spawns of scorpion: 647 file 10, 289 10, Void 10. Tiles (level:x,z): 647 [0:30,43 0:31,62 0:33,53 0:36,59 0:37,49 0:38,39 +4]; 289 [0:30,43 0:31,62 0:33,53 0:36,59 0:37,49 0:38,39 +4]; Void [0:30,43 0:31,62 0:33,53 0:36,59 0:37,49 0:38,39 +4]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of scorpion inside this mapsquare (world x 3008-3071, z 9728-9791; Void rows outside these bounds belong to other squares): 289 10, Void 10. Tiles: 289 level:x,z [0:30,43 0:31,62 0:33,53 0:36,59 0:37,49 0:38,39 +4]; Void local x,z (level: prefix only where the Void row has a level field) [30,43 (line 43) 31,62 (line 44) 33,53 (line 45) 36,59 (line 46) 37,49 (line 47) 38,39 (line 48) 39,56 (line 49) 41,49 (line 50) 46,45 (line 51) 48,50 (line 52)]"
+sources = ["s289-n", "void-npc-scorpion"]
 status = "gap"
 see = "npcs/scorpion"
 impl = "content/647/maps/n47_152.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:30,43 0:31,62 0:33,53 0:36,59 0:37,49 0:38,39 +4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

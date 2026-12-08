@@ -1,0 +1,233 @@
+[[checks]]
+fact = "take-witches-diary"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (before build date): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no pickup-to-backpack line; its only inventory/backpack lines are short-key and F1 'Backpack inventory' mentions. The KB source carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-witches-doorkey"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (before build date): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no pickup-to-backpack line; its only inventory/backpack lines are short-key and F1 'Backpack inventory' mentions. The KB source carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ballboy"
+claim_hash = "dfaafebe5a"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 line 7: '0 48 0: ballboy' is the only ballboy row, so 289 1 at 0:48,0. Matches the claim. 289 is not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaosmonk1"
+claim_hash = "afda38a331"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 lines 13 and 14: '0 54 59: chaosmonk1' and '0 54 60: chaosmonk1'. No other chaosmonk1 rows, so 289 2 at 0:54,59 and 0:54,60. Matches the claim. 289 is not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaosmonk2"
+claim_hash = "118fa49e82"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 lines 11, 12, 15, 16: '0 51 60', '0 53 58', '0 56 59', '0 60 61' all chaosmonk2. That is 4 rows, matching 289 4 at 0:51,60 0:53,58 0:56,59 0:60,61. 289 is not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-white-knight"
+claim_hash = "20718faa4b"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 line 4: '0 41 58: death_white_knight' is the only such row, so 289 1 at 0:41,58. Matches the claim. 289 is not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid"
+claim_hash = "597144a98f"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 lines 3, 6, 8, 9, 10: '0 39 30', '0 45 24', '0 48 34', '0 49 28', '0 51 24' are all druid. That is 5 rows, matching 289 5 with the listed tiles. 289 is not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ball"
+claim_hash = "af986275e4"
+result = "ok"
+detail = "289 content/289/maps/o45_54.jm2:2 '0 55 4: ball 1' (1 spawn)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-witches-diary"
+claim_hash = "a094ddc3b2"
+result = "ok"
+detail = "289 content/289/maps/o45_54.jm2:3 '1 20 17: witches_diary 1' (1 spawn)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-witches-doorkey"
+claim_hash = "28d80ab401"
+result = "ok"
+detail = "content/289/maps/o45_54.jm2 line 4 reads '1 21 12: witches_doorkey 1', which is level 1, x 21, z 12 with one spawn. No other line in the file names witches_doorkey, so the count of 1 and the tile [1:21,12] both match. 289 source, judged on code content only; not dated against the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-achietties"
+claim_hash = "8a68108e01"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 line 1: '0 23 54: achietties' (count 1, level 0, local 23,54). Void heroes_guild.npc-spawns.toml line 3: achietties x=2902 y=3511 (inside square, local 22,55, no level field), count 1. Numbers checked: 289 count 1, Void count 1, 0:23,54, 22,55 (line 3). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-bald-stick"
+claim_hash = "47de70f152"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 22: druid_bald_stick x=2930 y=3484 (inside square, local 50,28). Other druid_bald_stick rows (lines 25, 28, 33) have y 3429-3448, below 3456, so outside the square. 289 n45_54.jm2 has no druid_bald_stick row. Numbers checked: 50,28, line 22, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-grey-stick"
+claim_hash = "1acc86a1e3"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 19: druid_grey_stick x=2923 y=3479 (local 43,23). Only druid_grey_stick row in Void. 289 n45_54.jm2 has no druid_grey_stick row. Numbers checked: 43,23, line 19, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess-brunette-stick"
+claim_hash = "89a99b9f1b"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 18: druidess_brunette_stick x=2922 y=3485 (local 42,29). Line 31 (x=2893 y=3440) is outside the square. 289 n45_54.jm2 has no druidess_brunette_stick row. Numbers checked: 42,29, line 18, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess-grey"
+claim_hash = "10a3091303"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 21: druidess_grey x=2927 y=3489 (local 47,33). Only druidess_grey row in Void. 289 n45_54.jm2 has no druidess_grey row. Numbers checked: 47,33, line 21, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess-white"
+claim_hash = "a5caa30cd8"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 20: druidess_white x=2927 y=3481 (local 47,25). Only druidess_white row in Void. 289 n45_54.jm2 has no druidess_white row. Numbers checked: 47,25, line 20, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-helemos"
+claim_hash = "2b709b2168"
+result = "ok"
+detail = "289 n45_54.jm2 line 17: '1 14 54: helemos' (count 1, level 1, local 14,54). Void heroes_guild.npc-spawns.toml line 4: helemos x=2894 y=3510 level=1 (local 14,54, level 1), count 1. Numbers checked: 289 count 1, Void count 1, 1:14,54, line 4. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kaqemeex"
+claim_hash = "4f4ce1deb2"
+result = "ok"
+detail = "289 n45_54.jm2 line 5: '0 44 30: kaqemeex' (count 1, level 0, local 44,30). Void burthorpe.npc-spawns.toml line 7: kaqemeex x=2925 y=3486 (local 45,30, no level field), count 1. Numbers checked: 289 count 1, Void count 1, 0:44,30, 45,30, line 7. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nora-t-hagg"
+claim_hash = "9b15436555"
+result = "ok"
+detail = "289 n45_54.jm2 line 2 is 0 24 7 nora_t_hagg, which is one row. Void burthorpe.npc-spawns.toml line 6 is nora_t_hagg at world (2904,3463), which is local (24,7), with members = true and no level field. Numbers checked: 2880, 2943, 3456, 3519, 1 (289), 1 (Void), 24, 7, line 6, level 0. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-wine-of-zamorak"
+claim_hash = "2f85091350"
+result = "ok"
+detail = "289 o45_54.jm2 line 1 is 0 50 59 wine_of_zamorak 1, which is one ground spawn at local (50,59). Void goblin_village.item-spawns.toml line 3 is wine_of_zamorak at world (2931,3515), which is local (51,59), with delay = 50. Numbers checked: 2880, 2943, 3456, 3519, 1 (289), 1 (Void), 50, 59, 51, line 3, delay 50. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-boy"
+claim_hash = "a8805e4989"
+result = "ok"
+detail = "289 content/289/maps/n45_54.jm2 line 7 is '0 48 0: ballboy' and it is the only ballboy row. The 289 file's 17 rows contain no row named boy. Void data/ has no id = \"boy\" row. Claim numbers checked: level 0, x 48, z 0, 1 row; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-zamorak-goblin-village"
+claim_hash = "98cca553ae"
+result = "ok"
+detail = "Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml@e235f58 lines 31-33 are monk_of_zamorak_goblin_village at 2939,3516 level 1 (local 1:59,60), 2932,3516 (local 52,60) and 2933,3514 (local 53,58). That is 3 rows in the square, and no other rows of that id are in the square. 289 n45_54.jm2 lines 11, 12, 15, 16 are chaosmonk2 at 0:51,60, 0:53,58, 0:56,59 and 0:60,61 (4 rows). No row named monk_of_zamorak_goblin_village is in the 289 file. Claim numbers checked: Void 3, lines 31/32/33, 4 rows, 1:59,60, 52,60, 53,58, 0:51,60, 0:53,58, 0:56,59, 0:60,61; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-zamorak-ourania"
+claim_hash = "26af3277b3"
+result = "ok"
+detail = "Void data/area/asgarnia/goblin_village/goblin_village.npc-spawns.toml@e235f58 lines 34-37 are monk_of_zamorak_ourania at 2934,3515 (local 54,59), 2934,3516 (local 54,60), 2936,3515 (local 56,59) and 2940,3517 (local 60,61). That is 4 rows. 289 n45_54.jm2 lines 13-14 are chaosmonk1 at 0:54,59 and 0:54,60 (2 rows); lines 11, 12, 15, 16 are chaosmonk2 (4 rows). No row named monk_of_zamorak_ourania is in the 289 file. Claim numbers checked: Void 4, lines 34-37, 2 and 4 rows, all coordinates; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-knight-burthorpe"
+claim_hash = "cb4a1c60bf"
+result = "ok"
+detail = "Void data/area/asgarnia/burthorpe/burthorpe.npc-spawns.toml@e235f58 line 61 is white_knight_burthorpe at 2921,3514 (local 41,58), the only row of that id. 289 n45_54.jm2 line 4 is '0 41 58: death_white_knight' (1 row). No row named white_knight_burthorpe is in the 289 file. Claim numbers checked: Void 1, line 61, 1 row, 41,58, 0:41,58; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female1"
+claim_hash = "8f5ccfe293"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 line 20 is druidess_white at 2927,3481 (local 47,25). Void has no id = \"wolf_druid_female1\" row anywhere in data/ (grep). 289 n45_54.jm2 has no row named wolf_druid_female1. Claim numbers checked: line 20, 47,25; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female2"
+claim_hash = "a117eba67f"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 line 18 is druidess_brunette_stick at 2922,3485 (local 42,29). Void has no id = \"wolf_druid_female2\" row anywhere in data/ (grep). 289 n45_54.jm2 has no row named wolf_druid_female2. Claim numbers checked: line 18, 42,29; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female3"
+claim_hash = "e3e3fd5a15"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 line 21 is druidess_grey at 2927,3489 (local 47,33). Void has no id = \"wolf_druid_female3\" row anywhere in data/ (grep). 289 n45_54.jm2 has no row named wolf_druid_female3. Claim numbers checked: line 21, 47,33; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-male1"
+claim_hash = "8cae351514"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 line 19 is druid_grey_stick at 2923,3479 (local 43,23). Void has no id = \"wolf_druid_male1\" row anywhere in data/ (grep). 289 n45_54.jm2 has no row named wolf_druid_male1. Claim numbers checked: line 19, 43,23; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-male4"
+claim_hash = "b6ffb63d57"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58 line 22 is druid_bald_stick at 2930,3484 (local 50,28). Void has no id = \"wolf_druid_male4\" row anywhere in data/ (grep). 289 n45_54.jm2 has no row named wolf_druid_male4. Claim numbers checked: line 22, 50,28; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"

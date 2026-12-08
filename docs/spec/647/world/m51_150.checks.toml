@@ -1,0 +1,168 @@
+[[checks]]
+fact = "npc-cave-goblin-guard"
+claim_hash = "3e8f9a2484"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml (ref e235f58, working-tree copy) lines 8-9: cave_goblin_guard at x=3318,y=9602 and x=3323,y=9645. Local (x-3264, z-9600): 54,2 and 59,45. Count 2 matches. Numbers: 2, 54, 2, 59, 45, line 8, line 9 all found. Bounds 3264-3327 and 9600-9663 are the square frame (51*64=3264, 150*64=9600, +63 each), not in the source; the absolute tiles fall inside them. Void is later code; no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-guard-2"
+claim_hash = "7f8df5c7ac"
+result = "ok"
+detail = "Void npc-spawns.toml lines 10-11: cave_goblin_guard_2 at x=3320,y=9632 and x=3322,y=9617. Local tiles 56,32 and 58,17. Count 2 matches. Numbers: 2, 56, 32, 58, 17, line 10, line 11 all found. Bounds are the square frame as above. Void is later code; no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner"
+claim_hash = "966c8201f3"
+result = "ok"
+detail = "Void npc-spawns.toml line 2: cave_goblin_miner at x=3316,y=9632. Local tile 52,32. Count 1 matches (cave_goblin_miner_2 is a separate id). Numbers: 1, 52, 32, line 2 all found. Bounds are the square frame as above. Void is later code; no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-2"
+claim_hash = "afa15cef54"
+result = "ok"
+detail = "Void npc-spawns.toml line 3: cave_goblin_miner_2 at x=3314,y=9636. Local tile 50,36. Count 1 matches. Numbers: 1, 50, 36, line 3 all found. Bounds are the square frame as above. Void is later code; no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-3"
+claim_hash = "226afc07cd"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 lines 4-5: cave_goblin_miner_3 at (3315,9620) and (3324,9621). Local = minus (3264,9600): (51,20) and (60,21). Numbers: count 2 = 2; lines 4, 5 = 4, 5; tiles 51,20 / 60,21 = claim. No level field, so no level prefix. Mapsquare origin 3264,9600 = 51*64, 150*64."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-4"
+claim_hash = "7af9d96713"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 lines 6-7: cave_goblin_miner_4 at (3314,9630) and (3321,9646). Local: (50,30) and (57,46). Numbers: count 2 = 2; lines 6, 7 = 6, 7; tiles 50,30 / 57,46 = claim. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-5"
+claim_hash = "f93eb7369b"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 line 12: cave_goblin_miner_5 at (3313,9654), members=true. Local (49,54). Numbers: count 1 = 1; line 12 = 12; tile 49,54 = claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-6"
+claim_hash = "5f3479a931"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 line 13: cave_goblin_miner_6 at (3312,9646), members=true. Local (48,46). Numbers: count 1 = 1; line 13 = 13; tile 48,46 = claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grubfoot-goblin-mines"
+claim_hash = "d2ca3e24e9"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 line 16: grubfoot_goblin_mines at (3318,9614), members=true. Local (54,14). Numbers: count 1 = 1; line 16 = 16; tile 54,14 = claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mistag"
+claim_hash = "ca484d7e57"
+result = "ok"
+detail = "Void goblin_mines.npc-spawns.toml@e235f58 line 14: mistag at (3319,9615). Local (55,15). Numbers: count 1 = 1; line 14 = 14; tile 55,15 = claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nardok"
+claim_hash = "4ad9c14493"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml line 15: { id = \"nardok\", x = 3324, y = 9607 }. Only one nardok entry in the file. Local x = 3324 - 3264 = 60, local z = 9607 - 9600 = 7, matching [60,7] at line 15. Both coordinates fall inside the mapsquare bounds (x 3264-3327, z 9600-9663). Read from the working tree of ~/src/void; the pinned commit e235f58 was not checked (Bash unavailable), so the revision match is unconfirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-cave-goblin-guard1"
+claim_hash = "cdfd92efef"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_guard1; cave_goblin_guard at line 8 x3318,z9602 = local 54,2 and line 9 x3323,z9645 = local 59,45. All rows lie inside x3264-3327, z9600-9663. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-guard2"
+claim_hash = "d960ca41c2"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_guard2; cave_goblin_guard_2 at line 10 x3320,z9632 = local 56,32 and line 11 x3322,z9617 = local 58,17. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner2"
+claim_hash = "1aff99518a"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_miner2; cave_goblin_miner_2 at line 3 x3314,y9636 = local 50,36. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner2-mining"
+claim_hash = "3e49429210"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_miner2_mining; cave_goblin_miner_6 at line 13 x3312,y9646 = local 48,46, members = true. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner3"
+claim_hash = "79a71d6ec5"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_miner3; cave_goblin_miner_3 at line 4 x3315,y9620 = local 51,20 and line 5 x3324,y9621 = local 60,21. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner4"
+claim_hash = "4f26cd4882"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_miner4; cave_goblin_miner_4 at line 6 x3314,y9630 = local 50,30 and line 7 x3321,y9646 = local 57,46. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-miner-mining"
+claim_hash = "131a64c788"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id cave_goblin_miner_mining; cave_goblin_miner_5 at line 12 x3313,y9654 = local 49,54, members = true. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-bone-dealer"
+claim_hash = "10019024b3"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id dttd_bone_dealer; nardok at line 15 x3324,y9607 = local 60,7. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lost-tribe-mistag"
+claim_hash = "35ec9469ce"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id lost_tribe_mistag; mistag at line 14 x3319,y9615 = local 55,15. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-grubfoot-at-entrance"
+claim_hash = "ba09c83fea"
+result = "ok"
+detail = "void goblin_mines.npc-spawns.toml (working tree, e235f58 not checked): no row id lotg_grubfoot_at_entrance; grubfoot_goblin_mines at line 16 x3318,y9614 = local 54,14, members = true. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

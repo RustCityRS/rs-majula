@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "1496638d62"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58, read from the ~/src/void working tree (git show was unavailable, so the commit itself was not re-checked). Rows at lines 155-158 are poltergeist_dungeoneering at x=423, y=4230/4246/4262/4278. Local x = 423-384 = 39; local z = y-4224 = 6/22/38/54. That is 4 spawns, matching 'Void 4' and tiles [39,6 39,22 39,38 39,54]. Line numbers 155-158 match. The rows carry no level field, so no level prefix. Other poltergeist rows are outside x 384-447 / z 4224-4287: line 159 (y=4294) and lines 162-189 (y>=4358)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "663b43dacf"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree (e235f58 could not be checked directly; git was unavailable). Lines 155-158 are the poltergeist_dungeoneering rows at x=423, y=4230/4246/4262/4278, which are local 39,6 / 39,22 / 39,38 / 39,54 from base 384,4224. Line 159 (y=4294) is outside z 4224-4287. None of these rows has a level field. A grep of the whole void repo for rand_ghost_with_key_ghost returns no matches. Numbers: 155, 156, 157, 158 match lines; 39,6 / 39,22 / 39,38 / 39,54 match 423-384 and 4230/4246/4262/4278 minus 4224. The square bounds 384, 447, 4224 and 4287 are not written in the source file; they come from the square id (6,66, 64 tiles per square), and the row coordinates fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

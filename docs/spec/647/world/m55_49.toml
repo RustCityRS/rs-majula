@@ -30,7 +30,62 @@ kind = "cache"
 ref = "loc:pier_shadow_on_water"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-55-49-memberfish"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-burgh-de-rott-2"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-2"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-3"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7691"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7692"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7693"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7701"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7702"
+kind = "void"
+ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-8"
 kind = "void"
 ref = "data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml@e235f58"
 
@@ -54,113 +109,125 @@ impl = "content/647/maps/l55_49.jm2:1"
 [[facts]]
 id = "npc-0-55-49-memberfish"
 section = "spawns"
-claim = "Spawns of 0_55_49_memberfish: 647 file 9. Tiles (level:x,z): 647 [0:7,33 0:9,29 0:10,29 0:11,33 0:14,39 0:16,41 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named 0_55_49_memberfish; it has rows named fishing_spot_burgh_de_rott_2 (not 0_55_49_memberfish) at Void local x,z (level: prefix only where the Void row has a level field) [7,33 (line 85) 9,29 (line 86) 10,29 (line 87) 11,33 (line 88) 14,39 (line 89) 16,41 (line 90) 18,43 (line 91) 20,42 (line 92) 23,44 (line 93)]"
+sources = ["void-npc-0-55-49-memberfish"]
+status = "gap"
 see = "npcs/0_55_49_memberfish"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:7,33 0:9,29 0:10,29 0:11,33 0:14,39 0:16,41 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fishing-spot-burgh-de-rott-2"
 section = "spawns"
-claim = "Spawns of fishing_spot_burgh_de_rott_2: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:7,33 0:9,29 0:10,29 0:11,33 0:14,39 0:16,41 +3]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_burgh_de_rott_2 inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,33 (line 85) 9,29 (line 86) 10,29 (line 87) 11,33 (line 88) 14,39 (line 89) 16,41 (line 90) 18,43 (line 91) 20,42 (line 92) 23,44 (line 93)]"
+sources = ["void-npc-fishing-spot-burgh-de-rott-2"]
 status = "gap"
 see = "npcs/fishing_spot_burgh_de_rott_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch"
 section = "spawns"
-claim = "Spawns of vyrewatch: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:33,57 0:42,42]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,57 (line 94) 42,42 (line 95)]"
+sources = ["void-npc-vyrewatch"]
 status = "gap"
 see = "npcs/vyrewatch"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch-2"
 section = "spawns"
-claim = "Spawns of vyrewatch_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,44]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch_2 inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,44 (line 100)]"
+sources = ["void-npc-vyrewatch-2"]
 status = "gap"
 see = "npcs/vyrewatch_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch-3"
 section = "spawns"
-claim = "Spawns of vyrewatch_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,51]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch_3 inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,51 (line 104)]"
+sources = ["void-npc-vyrewatch-3"]
 status = "gap"
 see = "npcs/vyrewatch_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch-7"
 section = "spawns"
-claim = "Spawns of vyrewatch_7: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:45,54 0:57,47]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch_7 inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,54 (line 113) 57,47 (line 114)]"
+sources = ["void-npc-vyrewatch-7"]
 status = "gap"
 see = "npcs/vyrewatch_7"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch-7691"
 section = "spawns"
-claim = "Spawns of vyrewatch_7691: 647 file 2. Tiles (level:x,z): 647 [0:33,57 0:42,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7691; it has rows named vyrewatch (not vyrewatch_7691) at Void local x,z (level: prefix only where the Void row has a level field) [33,57 (line 94) 42,42 (line 95)]"
+sources = ["void-npc-vyrewatch-7691"]
+status = "gap"
 see = "npcs/vyrewatch_7691"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:33,57 0:42,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-7692"
 section = "spawns"
-claim = "Spawns of vyrewatch_7692: 647 file 1. Tiles (level:x,z): 647 [0:50,44]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7692; it has rows named vyrewatch_2 (not vyrewatch_7692) at Void local x,z (level: prefix only where the Void row has a level field) [50,44 (line 100)]"
+sources = ["void-npc-vyrewatch-7692"]
+status = "gap"
 see = "npcs/vyrewatch_7692"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,44]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-7693"
 section = "spawns"
-claim = "Spawns of vyrewatch_7693: 647 file 1. Tiles (level:x,z): 647 [0:35,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7693; it has rows named vyrewatch_3 (not vyrewatch_7693) at Void local x,z (level: prefix only where the Void row has a level field) [35,51 (line 104)]"
+sources = ["void-npc-vyrewatch-7693"]
+status = "gap"
 see = "npcs/vyrewatch_7693"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-7701"
 section = "spawns"
-claim = "Spawns of vyrewatch_7701: 647 file 2. Tiles (level:x,z): 647 [0:45,54 0:57,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7701; it has rows named vyrewatch_7 (not vyrewatch_7701) at Void local x,z (level: prefix only where the Void row has a level field) [45,54 (line 113) 57,47 (line 114)]"
+sources = ["void-npc-vyrewatch-7701"]
+status = "gap"
 see = "npcs/vyrewatch_7701"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:45,54 0:57,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-7702"
 section = "spawns"
-claim = "Spawns of vyrewatch_7702: 647 file 2. Tiles (level:x,z): 647 [0:44,60 0:61,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7702; it has rows named vyrewatch_8 (not vyrewatch_7702) at Void local x,z (level: prefix only where the Void row has a level field) [44,60 (line 117) 61,51 (line 118)]"
+sources = ["void-npc-vyrewatch-7702"]
+status = "gap"
 see = "npcs/vyrewatch_7702"
 impl = "content/647/maps/n55_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:44,60 0:61,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-8"
 section = "spawns"
-claim = "Spawns of vyrewatch_8: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:44,60 0:61,51]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch_8 inside this mapsquare (world x 3520-3583, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,60 (line 117) 61,51 (line 118)]"
+sources = ["void-npc-vyrewatch-8"]
 status = "gap"
 see = "npcs/vyrewatch_8"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

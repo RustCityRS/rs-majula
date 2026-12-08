@@ -35,7 +35,12 @@ kind = "289"
 ref = "content/289/maps/n33_51.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-34-50-freshfish"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-iorwerth-camp"
 kind = "void"
 ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
 
@@ -68,28 +73,30 @@ impl = "content/647/maps/l33_51.jm2:1"
 [[facts]]
 id = "npc-0-33-51-memberfish"
 section = "spawns"
-claim = "Spawns of 0_33_51_memberfish: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:53,2 0:53,4 0:53,22]"
+claim = "Spawns of 0_33_51_memberfish inside this mapsquare (world x 2112-2175, z 3264-3327; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:53,2 0:53,4 0:53,22]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/0_33_51_memberfish"
-note = "IMPL GAP: 289 spawns not in 647: 0:53,2 0:53,4 0:53,22"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:53,2 0:53,4 0:53,22"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-0-34-50-freshfish"
 section = "spawns"
-claim = "Spawns of 0_34_50_freshfish: 647 file 2. Tiles (level:x,z): 647 [0:50,10 0:52,16]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_34_50_freshfish. Void's spawn rows for this square have no row named 0_34_50_freshfish; it has rows named fishing_spot_iorwerth_camp (not 0_34_50_freshfish) at Void local x,z (level: prefix only where the Void row has a level field) [50,10 (line 152) 52,16 (line 153)]"
+sources = ["s289-n", "void-npc-0-34-50-freshfish"]
 status = "gap"
 see = "npcs/0_34_50_freshfish"
 impl = "content/647/maps/n33_51.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:50,10 0:52,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-iorwerth-camp"
 section = "spawns"
-claim = "Spawns of fishing_spot_iorwerth_camp: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:50,10 0:52,16]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_iorwerth_camp inside this mapsquare (world x 2112-2175, z 3264-3327; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,10 (line 152) 52,16 (line 153)]. The 289 map file for this square has no spawn named fishing_spot_iorwerth_camp"
+sources = ["s289-n", "void-npc-fishing-spot-iorwerth-camp"]
 status = "gap"
 see = "npcs/fishing_spot_iorwerth_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

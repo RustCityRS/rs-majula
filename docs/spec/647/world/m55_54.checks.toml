@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-nasty-tree-swamp"
+claim_hash = "827af94984"
+result = "ok"
+detail = "s289-n content/289/maps/n55_54.jm2 (full file read): nasty_tree_swamp at lines 7 (0 36 14), 15 (0 50 51), 18 (0 57 37), 19 (0 59 21). Count 4 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "c814513b2c"
+result = "ok"
+detail = "s289-n content/289/maps/n55_54.jm2 (full file read): small_bat at lines 9 (0 45 47), 13 (0 47 25), 20 (0 60 35). Count 3 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-leech"
+claim_hash = "caf4ff8640"
+result = "ok"
+detail = "s289-n content/289/maps/n55_54.jm2 (full file read): vampire_leech at lines 1 (0 17 40), 2 (0 25 46), 3 (0 26 6), 4 (0 28 24), 5 (0 31 33), 6 (0 34 50), 8 (0 40 6), 11 (0 46 27), 12 (0 47 18), 16 (0 52 36), 17 (0 54 51). Count 11 and tiles match the claimed first six plus five more."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-spider"
+claim_hash = "afc0086250"
+result = "ok"
+detail = "s289-n content/289/maps/n55_54.jm2 (full file read): vampire_spider at lines 10 (0 46 1) and 14 (0 47 47). Count 2 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-werewolf-haunted-woods"
+claim_hash = "384f1eb5e4"
+result = "ok"
+detail = "Void haunted_woods.npc-spawns.toml@e235f58, line 43: werewolf_haunted_woods at 3544,3462 = local 24,6. Count 1, the only Void werewolf spawn in the square. Grep of content/289/maps/n55_54.jm2 finds no werewolf_haunted_woods spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "efbf92f8c3"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml (working-tree copy; commit e235f58 not checked): id=\"bat\" rows at world (3567,3481) line 11, (3565,3503) line 18, (3580,3491) line 21 are the only in-square rows, giving local 47,25 / 45,47 / 60,35 (origin 3520,3456); count 3 matches. 289 n55_54.jm2 lines 9, 13, 20 are small_bat at 0 45 47, 0 47 25, 0 60 35 (3 rows); no bat row in 289. Numbers checked: 3520/3583/3456/3519 are not in the cited files (they come from the mapsquare 55,54 origin, and the local mapping is confirmed by matching rows); 3 (count); 45,47 / 47,25 / 60,35; lines 18/11/21; 3 289 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leech-chaos-tunnels"
+claim_hash = "8eb2a0b5e3"
+result = "ok"
+detail = "Void data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml (working-tree copy; commit e235f58 not checked): id=\"leech_chaos_tunnels\" in-square rows at world lines 2-12 (3537,3496), (3545,3502), (3546,3462), (3548,3480), (3551,3489), (3553,3512), (3560,3462), (3566,3483), (3567,3474), (3572,3492), (3574,3507) give local 17,40 / 25,46 / 26,6 / 28,24 / 31,33 / 33,56 / 40,6 / 46,27 / 47,18 / 52,36 / 54,51: 11 rows, lines 2-12 match. 289 n55_54.jm2 lines 1-17 contain 11 vampire_leech rows at 0 17 40, 25 46, 26 6, 28 24, 31 33, 34 50, 40 6, 46 27, 47 18, 52 36, 54 51. Numbers checked: 11 and all listed tiles and lines match. Origin numbers 3520/3583/3456/3519 are not in the cited files (see npc-bat)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-haunted-woods"
+claim_hash = "522d32e554"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml (working-tree copy; commit e235f58 not checked): id=\"spider_haunted_woods\" in-square rows at line 52 (3566,3457) and line 53 (3567,3504) give local 46,1 and 47,48; the other four rows are outside x 3583 or z range. Count 2 matches. 289 n55_54.jm2 lines 10 and 14 are vampire_spider at 0 46 1 and 0 47 47 (2 rows). Note for the record, not a claim error: 289 places the second spider at 47,47 while Void has 47,48. Numbers checked: 2, 46,1, 47,48, lines 52/53, 2 rows; all match the sources as stated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tree-haunted-woods"
+claim_hash = "144ba8b963"
+result = "ok"
+detail = "Void data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml (working-tree copy; commit e235f58 not checked): id=\"tree_haunted_woods\" in-square rows at line 28 (3556,3470), line 29 (3570,3507), line 30 (3577,3493), line 31 (3579,3477) give local 36,14 / 50,51 / 57,37 / 59,21; the other rows are outside x 3583. Count 4 matches. 289 n55_54.jm2 lines 7, 15, 18, 19 are nasty_tree_swamp at 0 36 14, 0 50 51, 0 57 37, 0 59 21 (4 rows). Numbers checked: 4, the four tiles, lines 28-31; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waa-werewolf-guard"
+claim_hash = "d7624db4dc"
+result = "ok"
+detail = "Void data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml (working-tree copy; commit e235f58 not checked): the only werewolf row in the file is line 43, id=\"werewolf_haunted_woods\" at (3544,3462), local 24,6; there is no waa_werewolf_guard row. 289 n55_54.jm2 has no werewolf or waa_werewolf_guard row. Numbers checked: line 43 and local 24,6 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

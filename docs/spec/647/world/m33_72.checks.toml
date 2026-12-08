@@ -1,0 +1,35 @@
+[[checks]]
+fact = "npc-iban"
+claim_hash = "b2fcce095c"
+result = "ok"
+detail = "content/289/maps/n33_72.jm2 line 1: '1 21 39: iban'. This is the only iban line in the file, so it is one spawn at level 1, local x,z 21,39. 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ibanmonk"
+claim_hash = "364589ffcd"
+result = "ok"
+detail = "content/289/maps/n33_72.jm2 lines 2-14 each read 'ibanmonk', 13 lines in total, all at level 1: 1 37 38; 1 38 40; 1 41 38; 1 41 41; 1 44 38; 1 45 41; 1 47 27; 1 47 34; 1 47 38; 1 47 42; 1 48 54; 1 51 45; 1 51 52. The claim's six listed tiles plus '+7' match these exactly. 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-disciple-of-iban-ibans-lair"
+claim_hash = "0f86e0a883"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml (working-tree copy; commit e235f58 blob not checked, Bash disabled): 13 rows id = \"disciple_of_iban_ibans_lair\", level = 1, inside world x 2112-2175 / z 4608-4671, at file lines 16-28 (2149,4646; 2150,4648; 2153,4646; 2153,4649; 2156,4646; 2157,4649; 2159,4635; 2159,4642; 2159,4646; 2159,4650; 2160,4662; 2163,4653; 2163,4660). Local x,z = world minus (2112,4608) gives 1:37,38 / 38,40 / 41,38 / 41,41 / 44,38 / 45,41 / 47,27 / 47,34 / 47,38 / 47,42 / 48,54 / 51,45 / 51,52, matching the claim. Count 13 matches. 289 content/289/maps/n33_72.jm2 lines 2-14 has the same 13 tiles named ibanmonk, not disciple_of_iban_ibans_lair; 289 is later code and does not contain the claimed name, so it is not counted as support or as a source-late. Numbers checked: 13, 13 tile pairs, level 1, lines 16-28; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lord-iban-ibans-lair"
+claim_hash = "8eb4c49a79"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml (working-tree copy; commit e235f58 blob not checked, Bash disabled): line 29 is { id = \"lord_iban_ibans_lair\", x = 2133, y = 4647, level = 1 }, inside world x 2112-2175 / z 4608-4671. Local x,z = 21,39, matching 1:21,39. Count 1 matches. 289 content/289/maps/n33_72.jm2 line 1 has 1 21 39: iban, not lord_iban_ibans_lair; 289 is later code and does not contain the claimed name, so it is not counted as support or as a source-late. Numbers checked: 1, 21, 39, line 29, level 1; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

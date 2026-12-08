@@ -1,0 +1,185 @@
+[[checks]]
+fact = "npc-fishing-spot-big-net-harpoon-feldip-hills"
+claim_hash = "07bad5aa6e"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 20-22 are the only fishing_spot_big_net_harpoon_feldip_hills rows. Line 20 (2435,2895) gives local (3,15); line 21 (2442,2917) gives (10,37); line 22 (2449,2922) gives (17,42). Numbers checked: count 3, lines 20/21/22, base 2432/2880. Frame bounds 2432/2495/2880/2943 are not in the file (mapsquare edges, filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-cage-harpoon-feldip-hills"
+claim_hash = "f80abc8f1c"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 25-26 are the only in-square fishing_spot_cage_harpoon_feldip_hills rows. Line 25 (2435,2893) gives local (3,13); line 26 (2456,2930) gives (24,50). Numbers checked: count 2, lines 25/26, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-small-net-bait-feldip-hills"
+claim_hash = "2f17311f93"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 23-24 are the only in-square fishing_spot_small_net_bait_feldip_hills rows. Line 23 (2442,2915) gives local (10,35); line 24 (2466,2936) gives (34,56). Numbers checked: count 2, lines 23/24, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "dbe668da19"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 29-39 are 11 in-square giant_spider rows. Line 29 (2491,2936)=(59,56); 30 (2492,2930)=(60,50); 31 (2484,2921)=(52,41); 32 (2483,2912)=(51,32); 33 (2483,2909)=(51,29); 34 (2492,2904)=(60,24); 35 (2487,2899)=(55,19); 36 (2490,2895)=(58,15); 37 (2488,2888)=(56,8); 38 (2494,2888)=(62,8); 39 (2490,2883)=(58,3). Numbers checked: count 11, all 11 lines and tiles, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider-mid"
+claim_hash = "9f0d8e3110"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 27-28 are the in-square giant_spider_mid rows. Line 27 (2485,2905)=(53,25); line 28 (2474,2891)=(42,11). Other giant_spider_mid rows (lines 3, 4, 5, 46, 47, 183) fall outside the square. Numbers checked: count 2, lines 27/28, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mound-feldip-hills"
+claim_hash = "9534155293"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 219-229 are 11 in-square mound_feldip_hills rows. Line 219 (2445,2896)=(13,16); 220 (2450,2902)=(18,22); 221 (2451,2894)=(19,14); 222 (2451,2915)=(19,35); 223 (2453,2908)=(21,28); 224 (2457,2913)=(25,33); 225 (2458,2919)=(26,39); 226 (2459,2902)=(27,22); 227 (2460,2906)=(28,26); 228 (2465,2911)=(33,31); 229 (2466,2921)=(34,41). Numbers checked: count 11, all 11 lines and tiles, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogress-champion"
+claim_hash = "95db39f0ee"
+result = "ok"
+detail = "feldip_hills.npc-spawns.toml lines 188-189 are the in-square ogress_champion rows. Line 188 (2475,2896)=(43,16); line 189 (2476,2883)=(44,3). Lines 184-187 fall outside the square. Numbers checked: count 2, lines 188/189, base 2432/2880. Frame bounds are not in the file (filter only). Void copy from working tree on main, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogress-feldip-hills"
+claim_hash = "7d60334759"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not diffed against e235f58): ogress_feldip_hills rows in this square are line 206 (2480,2892 -> local 48,12) and line 207 (2484,2917 -> local 52,37); the other four rows (lines 202-205) fall outside z 2880-2943. Count 2, tiles and line numbers match. Numbers checked: 2, 48, 12, 52, 37, 206, 207."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogress-feldip-hills-2"
+claim_hash = "05c3f429bd"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not diffed against e235f58): ogress_feldip_hills_2 rows in this square are line 212 (2483,2883 -> local 51,3) and line 213 (2491,2901 -> local 59,21); lines 208-211 fall outside z 2880-2943. Count 2, tiles and line numbers match. Numbers checked: 2, 51, 3, 59, 21, 212, 213."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogress-warrior"
+claim_hash = "2ec20e1927"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not diffed against e235f58): ogress_warrior rows in this square are line 194 (2477,2903 -> local 45,23) and line 195 (2478,2907 -> local 46,27); lines 190-193 fall outside z 2880-2943. Count 2, tiles and line numbers match. Numbers checked: 2, 45, 23, 46, 27, 194, 195."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogress-warrior-2"
+claim_hash = "1cad0237ea"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not diffed against e235f58): ogress_warrior_2 rows in this square are line 200 (2480,2916 -> local 48,36) and line 201 (2492,2888 -> local 60,8); lines 196-199 fall outside z 2880-2943. Count 2, tiles and line numbers match. Numbers checked: 2, 48, 36, 60, 8, 200, 201."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf"
+claim_hash = "6c9b13a928"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not diffed against e235f58): wolf rows in this square are line 40 (2480,2924 -> local 48,44), line 41 (2492,2908 -> local 60,28), line 42 (2483,2887 -> local 51,7), line 43 (2467,2882 -> local 35,2), line 44 (2454,2880 -> local 22,0). Wolves at lines 9-18 and 51-63 fall outside z 2880-2943 or x 2432-2495; line 230 (2470,2865) is outside. Count 5, tiles and line numbers match. Numbers checked: 5, 22, 0, 35, 2, 48, 44, 51, 7, 60, 28, 40-44."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-0-38-45-memberfish"
+claim_hash = "1bf9f46286"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named 0_38_45_memberfish. Lines 20-22 are fishing_spot_big_net_harpoon_feldip_hills at (2435,2895), (2442,2917), (2449,2922); minus origin (2432,2880) gives local 3,15 / 10,37 / 17,42, matching the claim. Line numbers 20, 21, 22 match. Bounds 2432-2495 / 2880-2943 are not written in the file; they are the square origin the local values use. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-38-45-rarefish"
+claim_hash = "405b2860c7"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named 0_38_45_rarefish. Lines 25-26 are fishing_spot_cage_harpoon_feldip_hills at (2435,2893), (2456,2930); local 3,13 / 24,50, matching the claim. Line numbers 25, 26 match. Bounds not written in file (square origin 2432,2880 used for local values). No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-38-45-saltfish"
+claim_hash = "18c410e851"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named 0_38_45_saltfish. Lines 23-24 are fishing_spot_small_net_bait_feldip_hills at (2442,2915), (2466,2936); local 10,35 / 34,56, matching the claim. Line numbers 23, 24 match. Bounds not written in file (square origin 2432,2880 used for local values). No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afr-ogress-champion-final-graphics"
+claim_hash = "9ac999c6a1"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named afr_ogress_champion_final_graphics. Lines 188-189 are ogress_champion at (2475,2896), (2476,2883); local 43,16 / 44,3, matching. Other ogress_champion rows (lines 184-187) have z 2832-2874, outside 2880-2943, so the two listed rows are the complete in-square set. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afr-ogress-warrior1"
+claim_hash = "6707cb4211"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named afr_ogress_warrior1. Lines 206-207 are ogress_feldip_hills at (2480,2892), (2484,2917); local 48,12 / 52,37, matching. Other ogress_feldip_hills rows (lines 202-205) have z 2828-2869, outside the square. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afr-ogress-warrior2"
+claim_hash = "45732f5cbc"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named afr_ogress_warrior2. Lines 212-213 are ogress_feldip_hills_2 at (2483,2883), (2491,2901); local 51,3 / 59,21, matching. Other ogress_feldip_hills_2 rows (lines 208-211) have z 2858-2863, outside the square. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afr-ogress-warrior-fierce1"
+claim_hash = "437a58b07f"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named afr_ogress_warrior_fierce1. Lines 194-195 are ogress_warrior at (2477,2903), (2478,2907); local 45,23 / 46,27, matching. Other ogress_warrior rows (lines 190-193) have z 2837-2872, outside the square. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afr-ogress-warrior-fierce2"
+claim_hash = "1a67b3986c"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named afr_ogress_warrior_fierce2. Lines 200-201 are ogress_warrior_2 at (2480,2916), (2492,2888); local 48,36 / 60,8, matching. Other ogress_warrior_2 rows (lines 196-199) have x 2456-2487 and z 2836-2873; lines 198-199 are z<2880, so outside the square. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "7ff9752c4f"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named giantspider1. Lines 29-39 are giant_spider, 11 rows, local (minus 2432,2880): line 29 59,56; 30 60,50; 31 52,41; 32 51,32; 33 51,29; 34 60,24; 35 55,19; 36 58,15; 37 56,8; 38 62,8; 39 58,3. All match the claim, and the count of 11 matches. Lines 6-8 are z<2880, outside. Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider2"
+claim_hash = "dfc7afc592"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58): no row named giantspider2. Lines 27-28 are giant_spider_mid at (2485,2905), (2474,2891); local 53,25 / 42,11, matching. Other giant_spider_mid rows are outside the square (lines 3-5 z<2880; lines 46-47 and 183 x>=2496 or 3517). Bounds not written in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strykewyrm-mound"
+claim_hash = "9a38dcc7df"
+result = "ok"
+detail = "Void source data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml, working tree of ~/src/void (not checked at commit e235f58; the git read was blocked). Grep for 'strykewyrm' in that file: no matches. Grep for 'strykewyrm_mound' across ~/src/void: no files. Lines 219-229 are 11 rows, all id = \"mound_feldip_hills\", with no level field. Converted to local coords (x-2432, z-2880): 219 (2445,2896)=13,16; 220 (2450,2902)=18,22; 221 (2451,2894)=19,14; 222 (2451,2915)=19,35; 223 (2453,2908)=21,28; 224 (2457,2913)=25,33; 225 (2458,2919)=26,39; 226 (2459,2902)=27,22; 227 (2460,2906)=28,26; 228 (2465,2911)=33,31; 229 (2466,2921)=34,41. All rows fall inside the square bounds. Numbers checked: 11 rows, lines 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, and every local x,z pair above. All match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-alomone-hazeel-cultist"
+claim_hash = "a28751b54d"
+result = "ok"
+detail = "s289 content/289/maps/n40_151.jm2 line 23: '0 49 6: alomone_hazeel_cultist' -> one spawn at [0:49,6]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-claus-carnillean"
+claim_hash = "2fb4b314ce"
+result = "ok"
+detail = "s289 content/289/maps/n40_151.jm2 line 1: '0 6 6: claus_carnillean' -> one spawn at [0:6,6]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-clivet-hazeel-cultist"
+claim_hash = "d697aff13f"
+result = "ok"
+detail = "s289 content/289/maps/n40_151.jm2 line 2: '0 6 19: clivet_hazeel_cultist' -> one spawn at [0:6,19]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-rat"
+claim_hash = "3667dd9c1a"
+result = "ok"
+detail = "s289 content/289/maps/n40_151.jm2 line 9: '0 17 28: dungeon_rat' -> one spawn at [0:17,28]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hazeel-cultist"
+claim_hash = "59908c58f7"
+result = "ok"
+detail = "s289 content/289/maps/n40_151.jm2 hazeel_cultist lines 13, 16, 20, 21, 24: '0 42 16', '0 45 6', '0 47 16', '0 48 10', '0 50 22' -> five spawns at [0:42,16 0:45,6 0:47,16 0:48,10 0:50,22]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bread"
+claim_hash = "5c27202bbc"
+result = "ok"
+detail = "289 content/289/maps/o40_151.jm2 line 2: '0 4 6: bread 1'. This is the only bread line in the full file (3 lines read). It matches the claim of one ground spawn at level 0, local 4,6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "5e15fa6750"
+result = "ok"
+detail = "289 content/289/maps/o40_151.jm2 line 1: '0 4 5: knife 1'. This is the only knife line in the full file (3 lines read). It matches the claim of one ground spawn at level 0, local 4,5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "0d05fa37e9"
+result = "ok"
+detail = "Void toml lines 3-20 hold 18 rat rows inside the square; each local tile matches the claim's (line) entry, e.g. line 3 2567,9680 = 7,16, line 13 2619,9726 = 59,62. 289 n40_151.jm2 has 18 rat lines (3,4,5,6,7,8,10,11,12,14,15,17,18,19,22,25,26,27); the first six and the +12 count match. dungeon_rat is separate. Numbers 18, 18, 0 and all listed tiles found. Giant rats at 2636+ are outside the square and excluded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-alomone"
+claim_hash = "04203de41c"
+result = "ok"
+detail = "289 n40_151.jm2 line 23 '0 49 6: alomone_hazeel_cultist' is the only row at that tile and has no row named alomone. Void ardougne_sewers.npc-spawns.toml line 23 {alomone_ardougne_sewers, x 2609, y 9670} = local 49,6; no row named exactly alomone. Numbers: 0, 49, 6, 23, 1 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-alomone-ardougne-sewers"
+claim_hash = "26eb0049e3"
+result = "ok"
+detail = "Void line 23 alomone_ardougne_sewers at 2609,9670 = local 49,6; the only such row in the file, inside the square bounds. 289 has no alomone_ardougne_sewers; line 23 alomone_hazeel_cultist at 0 49 6 is the only row (1). Numbers: 1, 49, 6, 23, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-claus-the-chef"
+claim_hash = "73f0885ddc"
+result = "ok"
+detail = "289 line 1 '0 6 6: claus_carnillean' is the only row at 0:6,6; no claus_the_chef row. Void line 22 claus_the_chef_ardougne_sewers at 2566,9670 = local 6,6; no row named exactly claus_the_chef. Numbers: 0, 6, 6, 1, 22 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-claus-the-chef-ardougne-sewers"
+claim_hash = "2fca422280"
+result = "ok"
+detail = "Void line 22 claus_the_chef_ardougne_sewers at 2566,9670 = local 6,6; the only such row (1), inside bounds. 289 has no claus_the_chef_ardougne_sewers; line 1 claus_carnillean at 0 6 6 is the only row (1). Numbers: 1, 6, 22, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-clivet-ardougne-sewers"
+claim_hash = "10fb3d5479"
+result = "ok"
+detail = "Void line 24 clivet_ardougne_sewers at 2566,9683 = local 6,19; the only such row (1). 289 line 2 '0 6 19: clivet_hazeel_cultist' is the only row at 0:6,19; no clivet_ardougne_sewers. Numbers: 1, 6, 19, 24, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-rat-4928"
+claim_hash = "ec843f9bec"
+result = "ok"
+detail = "289 line 9 '0 17 28: dungeon_rat' is the only row at 0:17,28; no dungeon_rat_4928. Void line 21 dungeon_rat_ardougne_sewers at 2577,9692 = local 17,28; no row named exactly dungeon_rat_4928. Numbers: 0, 17, 28, 9, 21 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-rat-ardougne-sewers"
+claim_hash = "acd24f7a5d"
+result = "ok"
+detail = "Void line 21 dungeon_rat_ardougne_sewers at 2577,9692 = local 17,28; the only such row (1), inside bounds. 289 has no dungeon_rat_ardougne_sewers; line 9 '0 17 28: dungeon_rat' is the only row at 0:17,28 (1). Numbers: 1, 17, 28, 9, 21, 0 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hazeel-cultist-ardougne-sewers"
+claim_hash = "1915679128"
+result = "ok"
+detail = "Void lines 25-30 hazeel_cultist_ardougne_sewers at local 45,6 / 45,8 / 47,16 / 48,10 / 49,8 / 50,22 (from world 2605,9670 / 2605,9672 / 2607,9680 / 2608,9674 / 2609,9672 / 2610,9686); 6 rows, all inside bounds. 289 has no hazeel_cultist_ardougne_sewers; hazeel_cultist rows at 0:42,16 0:45,6 0:47,16 0:48,10 0:50,22 (5 rows, lines 13, 16, 20, 21, 24). Numbers: 6, 5, 45, 6, 8, 47, 16, 48, 10, 49, 50, 22, 25-30 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"

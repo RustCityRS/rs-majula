@@ -1,0 +1,249 @@
+[[checks]]
+fact = "npc-cow"
+claim_hash = "072a687757"
+result = "ok"
+detail = "289 n49_52.jm2 lines 19, 43, 55 are cow at level 0: 20,14 46,1 61,3 (3 total, matches the claim). 289 is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "28ad79b961"
+result = "ok"
+detail = "289 n49_52.jm2 has 23 lines named exactly duck at level 0 (lines 3, 7, 9, 11, 13, 15, 16, 21, 22, 25, 27, 29, 30, 31, 34, 35, 39, 40, 44, 49, 51, 52, 53). The first six tiles 4,59 7,56 10,54 12,44 14,40 14,43 plus 17 more make 23, matching the claim. Lines 9, 11, 13 are the cited ones (10,54 12,44 14,40). 289 is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "8531870dd2"
+result = "ok"
+detail = "289 n49_52.jm2 has 18 lines named exactly duck_female at level 0 (lines 4, 8, 10, 12, 14, 17, 18, 20, 23, 24, 26, 28, 32, 33, 36, 37, 41, 42). The first six tiles 6,58 8,54 11,52 12,46 14,42 15,43 plus 12 more make 18, matching the claim. Cited lines 10, 12, 14 match (11,52 12,46 14,42). 289 is later code: not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger"
+claim_hash = "7c72e9ce64"
+result = "ok"
+detail = "289 n49_52.jm2 line 38: '0 39 33: mugger' (the only mugger line in the square). Matches 289 1 at 0:39,33. The Void mugger row (line 152, 3300,3481) is outside this square, so the claim correctly lists no Void spawn. Later code; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nasty-tree"
+claim_hash = "aeb3dbb220"
+result = "ok"
+detail = "289 n49_52.jm2 lines 1, 2, 5, 6: '0 2 24', '0 4 32', '0 7 29', '0 7 37' nasty_tree. That is 4 spawns at the tiles the claim lists. No Void nasty_tree row exists. Later code; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief1"
+claim_hash = "2e73f8b221"
+result = "ok"
+detail = "289 n49_52.jm2 lines 45-47: '0 48 57', '0 48 61', '0 49 62' thief1, giving 3 spawns at the tiles the claim lists. Later code; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "3173ff11a6"
+result = "ok"
+detail = "289 content/289/maps/n49_52.jm2 lines 54,56,57,58,59 are chicken, count 5; tiles 0:60,24 0:61,24 0:61,25 0:62,26 0:62,27 match. Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 chicken at lines 28,29,30 = world 3198,3355 / 3197,3353 / 3196,3352 = local (minus 3136,3328) 62,27 / 61,25 / 60,24; count 3. Code sources, not dated; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-2"
+claim_hash = "490a64deb5"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml@e235f58: cow_2 appears once, line 23 = world 3169,3339 = local 33,11; count 1. 289 n49_52.jm2: no cow_2 (grep: no match). Code sources, not dated; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-light-spots-2"
+claim_hash = "08f29b41db"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml@e235f58: cow_light_spots_2 appears once, line 27 = world 3180,3338 = local 44,10; count 1. 289 n49_52.jm2: no cow_light_spots_2 (grep: no match). Code sources, not dated; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dreven"
+claim_hash = "e27be38b0e"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml line 159: dreven x=3181 y=3359 -> local 45,31; only dreven row in file; inside square. 289 n49_52.jm2: no dreven line. Void read from working tree (git unavailable), line numbers match claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farquie"
+claim_hash = "68b8b5fa9a"
+result = "ok"
+detail = "void varrock.npc-spawns.toml line 22: farquie x=3164 y=3337 -> 28,9; only farquie row, inside square. 289 n49_52.jm2: no farquie line. Void read from working tree (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guildmaster"
+claim_hash = "4093fec502"
+result = "ok"
+detail = "289 n49_52.jm2 line 50: 0 55 34 guildmaster (count 1). void varrock.npc-spawns.toml line 154: guildmaster x=3191 y=3362 -> 55,34 (count 1). Void read from working tree (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-katrine"
+claim_hash = "2e43b1f11b"
+result = "ok"
+detail = "289 n49_52.jm2 line 48: 0 50 57 katrine (count 1). void varrock.npc-spawns.toml line 323: katrine x=3186 y=3385 -> 50,57 (count 1). Void read from working tree (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scavvo"
+claim_hash = "7fe58a8687"
+result = "ok"
+detail = "289 n49_52.jm2 line 60: 1 55 23 scavvo (count 1). void varrock.npc-spawns.toml line 194: scavvo x=3191 y=3351 level=1 -> 1:55,23 (count 1). Void read from working tree (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun"
+claim_hash = "c5b9197e7b"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 174: tool_leprechaun at x=3182 y=3354, which is local 46,26. It is the only exact tool_leprechaun row (line 353 is tool_leprechaun_yanille, a different id). The 289 n49_52.jm2 has no tool_leprechaun entry. Read from the working tree; line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-valaine"
+claim_hash = "30aafd9442"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 193: valaine at x=3193 y=3361 level=1, which is local 57,33 on level 1, the only in-bounds valaine row, count 1. The 289 n49_52.jm2 line 61 has '1 57 33: valaine' (single valaine entry, level 1). Read from the working tree; line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "431dfa5dcd"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml working tree (e235f58 not checked; git unavailable): chicken_brown rows at line 114 (3197,3352 = local 61,24) and line 115 (3198,3354 = local 62,26); these are the only two in bounds. 289 content/289/maps/n49_52.jm2 lines 54-59: 5 chicken rows at 0:60,24 0:61,24 0:61,25 0:62,26 0:62,27; no chicken_brown row. Numbers checked: 2, 61,24, 62,26, lines 114/115, 5 rows, 289 tiles all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12362"
+claim_hash = "83f4b6c3bf"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): only cow_2 row in bounds is line 23 (3169,3339 = local 33,11); no cow_12362 row. 289 n49_52.jm2: no cow_12362 row. Numbers checked: 12362, 33,11, line 23 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12363"
+claim_hash = "4803b2049a"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): cow_brown_2 rows in bounds at line 24 (3156,3343 = 20,15), line 141 (3182,3331 = 46,3), line 26 (3183,3331 = 47,3), line 25 (3197,3331 = 61,3); no cow_12363 row. 289 n49_52.jm2 lines 19, 43, 55: 3 cow rows at 0:20,14 0:46,1 0:61,3; no cow_12363 row. Numbers checked: 12363, 3 rows, all tiles and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12365"
+claim_hash = "107b04b23e"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): only cow_light_spots_2 row in bounds is line 27 (3180,3338 = local 44,10); no cow_12365 row. 289 n49_52.jm2: no cow_12365 row. Numbers checked: 12365, 44,10, line 27 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-brown-2"
+claim_hash = "0a14ccedbb"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): cow_brown_2 rows in bounds at line 24 (20,15), line 141 (46,3), line 26 (47,3), line 25 (61,3): 4 total, matching the claim. 289 n49_52.jm2 lines 19, 43, 55: 3 cow rows at 0:20,14 0:46,1 0:61,3; no cow_brown_2 row. Numbers checked: 4, 3 rows, all tiles and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12364"
+claim_hash = "0d3da99ff2"
+result = "ok"
+detail = "289 content/289/maps/n49_52.jm2 (full file read, 61 rows): no row named cow_calf_12364. Numbers checked: 12364 is absent from the source, as the negative claim says."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12366"
+claim_hash = "47c8d17d1b"
+result = "ok"
+detail = "289 content/289/maps/n49_52.jm2 (full file read, 61 rows): no row named cow_calf_12366. Numbers checked: 12366 is absent from the source, as the negative claim says."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "c12c81cfa7"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): 13 duck_grey_swim rows in bounds at lines 162 (6,58), 18 (11,52), 163 (15,38), 19 (15,43), 17 (16,58), 164 (19,27), 21 (31,18), 165 (33,26), 166 (34,17), 167 (35,18), 168 (35,25), 169 (47,19), 170 (51,16); all match the claim. 289 n49_52.jm2: no duck_grey_swim row; 18 duck_female rows at the listed tiles (lines 4,8,10,12,14,17,18,20,23,24,26,28,32,33,36,37,41,42). Numbers checked: 13, 18 rows, all tiles and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "94e584cfc4"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): 15 duck_swim rows in bounds at lines 14 (4,59), 13 (10,54), 11 (14,40), 12 (14,45), 8 (16,28), 20 (16,29), 10 (16,32), 7 (17,26), 9 (17,30), 16 (26,22), 15 (37,25), 6 (45,20), 5 (47,20), 4 (55,14), 3 (58,13); all match. 289 n49_52.jm2: 23 duck rows at the listed tiles (lines 3,7,9,11,13,15,16,21,22,25,27,29,30,31,34,35,39,40,44,49,51,52,53) and 18 duck_female rows; no duck_swim row. Numbers checked: 15, 23 rows, 18 rows, all tiles and line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-gardener-bush-1"
+claim_hash = "758627fc88"
+result = "ok"
+detail = "Void working tree (e235f58 not checked): no farming_gardener_bush_1 row anywhere in the file; the only dreven row in bounds is line 159 (3181,3359 = local 45,31). 289 n49_52.jm2: no farming_gardener_bush_1 row. Numbers checked: 45,31, line 159 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun"
+claim_hash = "908acd4890"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 174: tool_leprechaun x=3182 y=3354 gives local 46,26 (origin 3136,3328), no level field so no prefix. No farming_tools_leprechaun row anywhere in the file. 289 content/289/maps/n49_52.jm2 has no farming_tools_leprechaun row (whole-file grep). Numbers checked: 46, 26, 174, 3136, 3328, 3182, 3354 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang"
+claim_hash = "5f9f39c514"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 246: thief_black_arm_gang x=3184 y=3385 gives local 48,57, the only in-bounds row (line 247 x=3230 is local x 94; lines 248-249 have y 9769/9776, outside). No level field. 289 n49_52.jm2 has no thief_black_arm_gang row; it has thief1 at 0:48,57 0:48,61 0:49,62 (3 rows, lines 45-47). Numbers checked: 1, 48, 57, 3136, 3328, 3184, 3385 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-blonde"
+claim_hash = "4fb7f790c2"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 253: thief_black_arm_gang_blonde x=3185 y=3390 gives local 49,62, the only in-bounds row (lines 254-255 are y 9764/9772, outside). No level field. 289 n49_52.jm2 has no thief_black_arm_gang_blonde row; it has thief1 at 0:48,57 0:48,61 0:49,62 (3 rows). Numbers checked: 1, 49, 62, 3136, 3328, 3185, 3390 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-red"
+claim_hash = "539610f36b"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 251: thief_black_arm_gang_red x=3184 y=3389 gives local 48,61, the only in-bounds row (line 252 is y 9768, outside). No level field. 289 n49_52.jm2 has no thief_black_arm_gang_red row; it has thief1 at 0:48,57 0:48,61 0:49,62 (3 rows). Numbers checked: 1, 48, 61, 3136, 3328, 3184, 3389 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-tree-draynor"
+claim_hash = "5558eb8b48"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 lines 144-147: undead_tree_draynor at x,y 3137,3359 / 3138,3352 / 3140,3360 / 3143,3365 give local 1,31 / 2,24 / 4,32 / 7,37, all in bounds, no level field, so 4 rows as claimed. 289 n49_52.jm2 has no undead_tree_draynor row; it has nasty_tree at 0:2,24 0:4,32 0:7,29 0:7,37 (4 rows, lines 1, 2, 5, 6). Numbers checked: 4, 1, 31, 144, 145, 146, 147, 2, 24, 4, 32, 7, 37, 3136, 3328 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

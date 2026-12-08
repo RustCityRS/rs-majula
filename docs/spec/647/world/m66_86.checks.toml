@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-torcher-korasis-dream"
+claim_hash = "4531ee20a9"
+result = "ok"
+detail = "void data/area/realm/dream_world/korasis_dream/korasis_dream.npc-spawns.toml line 12 is { id = \"torcher_korasis_dream\", x = 4258, y = 5529 } with no level field. Local = 4258-4224 = 34, 5529-5504 = 25, so [34,25] matches and gets no level prefix. Lines 13 (x=4383, level 1) and 14 (x=4386, level 1) are outside x 4224-4287, so the in-square count is 1. Read from the working tree at ~/src/void, not checked out at e235f58. Void is later code: judged on content only, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq1-bridge-pest-torcher"
+claim_hash = "9b06ca6641"
+result = "ok"
+detail = "Void korasis_dream.npc-spawns.toml (working tree; cited as @e235f58, git not available here to confirm that commit). Rows are world coords, no level field on line 12. Only line 12 falls in x 4224-4287, z 5504-5567: torcher_korasis_dream x=4258, y=5529 -> local 34,25 (4258-4224, 5529-5504), no level prefix. Other rows are outside the square (x 4377-4393, 4383-4387, 4319-4323). Grep of the whole ~/src/void tree for vkq1_bridge_pest_torcher and vkq1_bridge_pest returned no matches, so no vkq1 row exists in Void. Square bounds 4224-4287 / 5504-5567 are the mapsquare definition, not literal text in the file. Numbers 34, 25, line 12 match the source; 4224/4287/5504/5567 are derived from the square definition."
+checked = "2026-12-08"
+by = "haiku-5.5"

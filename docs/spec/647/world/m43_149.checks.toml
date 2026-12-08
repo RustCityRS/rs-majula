@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-giant-bat-agility-arena"
+claim_hash = "35ec57db82"
+result = "ok"
+detail = "Void agility_arena.npc-spawns.toml@e235f58, lines 2-18: 17 giant_bat_agility_arena rows, all level 3, all inside x 2752-2815 and z 9536-9599. Claim local x,z (world x-2752, z-9536) matches every line: line 2 2754,9585 = 2,49; line 3 2755,9548 = 3,12; line 4 2756,9541 = 4,5; line 5 2757,9589 = 5,53; line 6 2758,9552 = 6,16; line 7 2763,9540 = 11,4; line 8 2764,9596 = 12,60; line 9 2765,9586 = 13,50; line 10 2766,9551 = 14,15; line 11 2782,9540 = 30,4; line 12 2788,9540 = 36,4; line 13 2789,9548 = 37,12; line 14 2793,9538 = 41,2; line 15 2794,9595 = 42,59; line 16 2800,9596 = 48,60; line 17 2801,9594 = 49,58; line 18 2811,9590 = 59,54. Numbers checked: count 17 (matches 17 rows), level prefix 3 (every row has level = 3), line numbers 2-18, all tile coordinates. Bounds 2752/2815/9536/9599 come from the mapsquare header; all rows fall within them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-agilityarena-non-combat-bat"
+claim_hash = "2f542bc3f3"
+result = "wrong"
+detail = "Void data/area/karamja/brimhaven/agility_arena/agility_arena.npc-spawns.toml (working tree, not the e235f58 commit; no revid or timestamp applies) has 17 rows, lines 2-18, all with id = \"giant_bat_agility_arena\", level = 3, members = true. Their positions, minus the square origin (2752,9536), are 2,49 / 3,12 / 4,5 / 5,53 / 6,16 / 11,4 / 12,60 / 13,50 / 14,15 / 30,4 / 36,4 / 37,12 / 41,2 / 42,59 / 48,60 / 49,58 / 59,54, which match the 17 local coordinates in the gap note. No row is named agilityarena_non_combat_bat. The same file's agility_arena.npcs.toml defines only [giant_bat_agility_arena]."
+checked = "2026-12-08"
+by = "haiku-5.5"

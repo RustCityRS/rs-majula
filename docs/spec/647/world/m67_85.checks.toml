@@ -1,0 +1,305 @@
+[[checks]]
+fact = "npc-allan-halloween-2010"
+claim_hash = "a5fa99d725"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 11: allan_halloween_2010 x=4315 y=5470 (no level) = local (27,30). Line 10 (y=5342) is outside the square. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-beige-spider-halloween-2010"
+claim_hash = "ec8a2fdb32"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 33: beige_spider_halloween_2010 x=4319 y=5464 (no level) = local (31,24). Only beige row. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-spider-halloween-2010"
+claim_hash = "9153c42a76"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 27: blue_spider_halloween_2010 x=4318 y=5466 (no level) = local (30,26). Only blue row. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edgar-halloween-2010"
+claim_hash = "6959a325d4"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 9: edgar_halloween_2010 x=4320 y=5456 level=1 = local (32,16), prefix 1:. Line 8 (y=5328) is outside the square. Count 1, level and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-spider-halloween-2010"
+claim_hash = "a6f9325e24"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 29: green_spider_halloween_2010 x=4318 y=5461 (no level) = local (30,21). Only green row. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greta-halloween-2010"
+claim_hash = "0ead8f42cf"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 12: greta_halloween_2010 x=4320 y=5470 (no level) = local (32,30). greta_2 (line 13, y=5342) is a different id and outside the square. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-reaper-halloween-2010"
+claim_hash = "4da0e06a42"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 7: grim_reaper_halloween_2010 x=4331 y=5470 level=1 = local (43,30), prefix 1:. Line 6 (y=5342) is outside the square. Count 1, level and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-helga-halloween-2010"
+claim_hash = "d2effc9502"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml line 14: helga_halloween_2010 x=4319 y=5470 (no level) = local (31,30). helga_2 (line 15, y=5342) is a different id and outside the square. Count 1 and tile match. Bounds are the square limits, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-minstrel-web-halloween-2010"
+claim_hash = "b849fda7b5"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (working tree; e235f58 not confirmed) line 19: { id = minstrel_web_halloween_2010, x = 4316, y = 5469 }. Inside square (x 4288-4351, z 5440-5503) as the only row in bounds; line 18 (z 5341) is outside. Local = (4316-4288, 5469-5440) = (28,29). Numbers: 4288, 4351, 5440, 5503 (bounds), 1 (count), 28, 29, line 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moira-halloween-2010"
+claim_hash = "c4bf8ab558"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (working tree; e235f58 not confirmed) line 16: { id = moira_halloween_2010, x = 4321, y = 5470 }. In bounds; moira_2 at line 17 (z 5342) is outside. Local = (4321-4288, 5470-5440) = (33,30). Numbers: 4288, 4351, 5440, 5503, 1, 33, 30, line 16 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-muncher-halloween-2009"
+claim_hash = "d49d56add9"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (working tree; e235f58 not confirmed) line 36: { id = muncher_halloween_2009, x = 4330, y = 5460 }. In bounds; line 35 (z 5332) is outside. Local = (4330-4288, 5460-5440) = (42,20). Numbers: 4288, 4351, 5440, 5503, 1, 42, 20, line 36 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-orange-spider-2-halloween-2010"
+claim_hash = "004d4b9549"
+result = "ok"
+detail = "halloween_2010.npc-spawns.toml@e235f58 line 34: { id = orange_spider_2_halloween_2010, x = 4333, y = 5466 }, no level field, one row. Numbers: Void 1 (one row); line 34; local 45,26 (4333-4288, 5466-5440). Bounds 4288-4351 and 5440-5503 are the mapsquare frame (67*64, 85*64); this file does not state them, but the raw coordinates confirm the offsets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-orange-spider-halloween-2010"
+claim_hash = "e0c32baeed"
+result = "ok"
+detail = "halloween_2010.npc-spawns.toml@e235f58 line 30: { id = orange_spider_halloween_2010, x = 4317, y = 5464 }, no level field, one row. Numbers: Void 1 (one row); line 30; local 29,24 (4317-4288, 5464-5440). Bounds 4288-4351 and 5440-5503 are the mapsquare frame (67*64, 85*64); this file does not state them, but the raw coordinates confirm the offsets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pink-spider-halloween-2010"
+claim_hash = "d0e2dd693c"
+result = "ok"
+detail = "halloween_2010.npc-spawns.toml@e235f58 line 32: { id = pink_spider_halloween_2010, x = 4321, y = 5461 }, no level field, one row. Numbers: Void 1 (one row); line 32; local 33,21 (4321-4288, 5461-5440). Bounds 4288-4351 and 5440-5503 are the mapsquare frame (67*64, 85*64); this file does not state them, but the raw coordinates confirm the offsets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pumpkin-pete-halloween-2010"
+claim_hash = "a1ce6989d5"
+result = "ok"
+detail = "halloween_2010.npc-spawns.toml@e235f58 line 4: { id = pumpkin_pete_halloween_2010, x = 4318, y = 5455 }, no level field, one row. Numbers: Void 1 (one row); line 4; local 30,15 (4318-4288, 5455-5440). Bounds 4288-4351 and 5440-5503 are the mapsquare frame (67*64, 85*64); this file does not state them, but the raw coordinates confirm the offsets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-purple-spider-halloween-2010"
+claim_hash = "d456546420"
+result = "ok"
+detail = "halloween_2010.npc-spawns.toml@e235f58 line 26: { id = purple_spider_halloween_2010, x = 4322, y = 5464 }, no level field, one row. Numbers: Void 1 (one row); line 26; local 34,24 (4322-4288, 5464-5440). Bounds 4288-4351 and 5440-5503 are the mapsquare frame (67*64, 85*64); this file does not state them, but the raw coordinates confirm the offsets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-red-spider-halloween-2010"
+claim_hash = "30f79d339d"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2010/halloween_2010.npc-spawns.toml line 28: { id = \"red_spider_halloween_2010\", x = 4320, y = 5462 } (no level field). Local = (4320-4288, 5462-5440) = (32,22). Only one red_spider row in the file, so Void 1 matches. Numbers checked: 32, 22, 28, 1, mapsquare 4288-4351 / 5440-5503. Read from the working tree, not the pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turquoise-spider-halloween-2010"
+claim_hash = "e39eeb547d"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2010/halloween_2010.npc-spawns.toml line 31: { id = \"turquoise_spider_halloween_2010\", x = 4320, y = 5467 } (no level field). Local = (32,27). Only one turquoise_spider row, so Void 1 matches. Numbers checked: 32, 27, 31, 1, mapsquare 4288-4351 / 5440-5503. Read from the working tree, not the pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zabeth-corvid-halloween-2010"
+claim_hash = "da4c15825a"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2010/halloween_2010.npc-spawns.toml line 2: { id = \"zabeth_corvid_halloween_2010\", x = 4331, y = 5462 } (no level field). Local = (4331-4288, 5462-5440) = (43,22). Line 3 is zabeth_corvid_2_halloween_2010, a different id, so Void 1 matches. Numbers checked: 43, 22, 2, 1, mapsquare 4288-4351 / 5440-5503. Read from the working tree, not the pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hw09-skeletal-hellhound"
+claim_hash = "9e0b12e8d0"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw09_skeletal_hellhound. Line 36 is {id=muncher_halloween_2009, x=4330, y=5460} with no level field. Local 4330-4288=42, 5460-5440=20. Numbers 42, 20, 36, 4288-4351, 5440-5503 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-alan"
+claim_hash = "bb3fd8ca38"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_alan. Line 11 is {id=allan_halloween_2010, x=4315, y=5470} with no level field. Local 4315-4288=27, 5470-5440=30. Numbers 27, 30, 11 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-black-zabeth"
+claim_hash = "732420afac"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_black_zabeth. Line 2 is {id=zabeth_corvid_halloween_2010, x=4331, y=5462} with no level field. Local 4331-4288=43, 5462-5440=22. Numbers 43, 22, 2 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-djweb"
+claim_hash = "fce8284be7"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_djweb. Line 19 is {id=minstrel_web_halloween_2010, x=4316, y=5469} with no level field. Local 4316-4288=28, 5469-5440=29. Numbers 28, 29, 19 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-edgar"
+claim_hash = "5eec3ca6b8"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_edgar. Line 9 is {id=edgar_halloween_2010, x=4320, y=5456, level=1}. Local 4320-4288=32, 5456-5440=16, level prefix 1. Numbers 1, 32, 16, 9 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-grim"
+claim_hash = "29aee76acd"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_grim. Line 7 is {id=grim_reaper_halloween_2010, x=4331, y=5470, level=1}. Local 4331-4288=43, 5470-5440=30, level prefix 1. Numbers 1, 43, 30, 7 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-pumpkin-pete"
+claim_hash = "01a6261fad"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_pumpkin_pete. Line 4 is {id=pumpkin_pete_halloween_2010, x=4318, y=5455} with no level field. Local 4318-4288=30, 5455-5440=15. Numbers 30, 15, 4 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw10-spidermulti-hiding-5"
+claim_hash = "f12c1d4e73"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named hw10_spidermulti_hiding_5. Line 34 is {id=orange_spider_2_halloween_2010, x=4333, y=5466} with no level field. Local 4333-4288=45, 5466-5440=26. Numbers 45, 26, 34 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12383"
+claim_hash = "aa283d4563"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named npc_12383. Line 12 is {id=greta_halloween_2010, x=4320, y=5470} with no level field. Local 4320-4288=32, 5470-5440=30. Numbers 32, 30, 12 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12387"
+claim_hash = "c39da0ad27"
+result = "ok"
+detail = "Void halloween_2010.npc-spawns.toml (main = e235f58) has no row named npc_12387. Line 14 is {id=helga_halloween_2010, x=4319, y=5470} with no level field. Local 4319-4288=31, 5470-5440=30. Numbers 31, 30, 14 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12391"
+claim_hash = "16be140bff"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 16: { id = moira_halloween_2010, x = 4321, y = 5470 } -> local [33,30] (4321-4288, 5470-5440); no level field so no prefix. Grep finds no npc_12391 row in halloween_2010/. Numbers checked: 33, 30, line 16, bounds 4288-4351 / 5440-5503. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12410"
+claim_hash = "43ecad96de"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 26: { id = purple_spider_halloween_2010, x = 4322, y = 5464 } -> local [34,24]. Grep finds no npc_12410 row. Numbers checked: 34, 24, line 26. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12411"
+claim_hash = "f114a0df74"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 27: { id = blue_spider_halloween_2010, x = 4318, y = 5466 } -> local [30,26]. Grep finds no npc_12411 row. Numbers checked: 30, 26, line 27. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12412"
+claim_hash = "a93248618d"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 28: { id = red_spider_halloween_2010, x = 4320, y = 5462 } -> local [32,22]. Grep finds no npc_12412 row. Numbers checked: 32, 22, line 28. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12413"
+claim_hash = "37c2cbc508"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 29: { id = green_spider_halloween_2010, x = 4318, y = 5461 } -> local [30,21]. Grep finds no npc_12413 row. Numbers checked: 30, 21, line 29. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12414"
+claim_hash = "71cc3fccad"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 30: { id = orange_spider_halloween_2010, x = 4317, y = 5464 } -> local [29,24]. Grep finds no npc_12414 row. Numbers checked: 29, 24, line 30. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12415"
+claim_hash = "2c6fd2c7a2"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 31: { id = turquoise_spider_halloween_2010, x = 4320, y = 5467 } -> local [32,27]. Grep finds no npc_12415 row. Numbers checked: 32, 27, line 31. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12416"
+claim_hash = "668f3078c7"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 32: { id = pink_spider_halloween_2010, x = 4321, y = 5461 } -> local [33,21]. Grep finds no npc_12416 row. Numbers checked: 33, 21, line 32. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-12417"
+claim_hash = "ef699b8976"
+result = "ok"
+detail = "void halloween_2010.npc-spawns.toml line 33: { id = beige_spider_halloween_2010, x = 4319, y = 5464 } -> local [31,24]. Grep finds no npc_12417 row. Numbers checked: 31, 24, line 33. Void code, not dated."
+checked = "2026-12-08"
+by = "haiku-5.5"

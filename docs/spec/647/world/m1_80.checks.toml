@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "f15ea9cb3d"
+result = "ok"
+detail = "Read data/skill/dungeoneering/dungeoneering.npc-spawns.toml in ~/src/void (working tree; Bash is disabled so git show e235f58 could not be run, but lines 73-88 match the claim's cited lines). Exactly 16 smuggler_dungeoneering rows have world x 64-127 and y 5120-5183: lines 73-88 (72,5173; 73,5125; 73,5141; 73,5157; 87,5125; 87,5141; 87,5157; 87,5173; 103,5125; 103,5141; 103,5157; 103,5173; 119,5125; 119,5141; 119,5157; 119,5173). Other smuggler rows fall outside the bounds (y 4997-5061, 5189, 5253-5317, 5381-5445, 5509-5573). Local = world minus (64,5120) gives every claimed tile: 8,53; 9,5; 9,21; 9,37; 23,5; 23,21; 23,37; 23,53; 39,5; 39,21; 39,37; 39,53; 55,5; 55,21; 55,37; 55,53. Numbers checked: count 16; line numbers 73-88; bounds 64-127 and 5120-5183; all 16 coordinate pairs. The source has no level field, so no level prefix applies. Source revid/timestamp not available for a Void commit; the source is the code at e235f58 as cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "e69397ccde"
+result = "wrong"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, working tree (git was unavailable, so rev e235f58 was not checked). Lines 73-88 hold the 16 rows the claim cites, and the local-to-world mapping matches (line 73 is x=72,y=5173, i.e. local 8,53; line 88 is x=119,y=5173, i.e. local 55,53). Every one of those rows has id = 'smuggler_dungeoneering', not rand_smuggler. dungeoneering.npcs.toml:13 defines [smuggler_dungeoneering] as id 11226, examine 'Our contact on the inside.'. The file has no rand_smuggler row anywhere. The rows have no level field, so no level prefix applies. The source does not say smuggler_dungeoneering is the same NPC as rand_smuggler."
+checked = "2026-12-08"
+by = "haiku-5.5"

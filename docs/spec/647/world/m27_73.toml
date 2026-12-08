@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:tourtrap_qip_mine_wall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ghost-goblin-cave"
+kind = "void"
+ref = "data/area/kandarin/fishing_guild/goblin_cave/goblin_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-maj-ghost"
 kind = "void"
 ref = "data/area/kandarin/fishing_guild/goblin_cave/goblin_cave.npc-spawns.toml@e235f58"
 
@@ -44,18 +49,20 @@ impl = "content/647/maps/l27_73.jm2:1"
 [[facts]]
 id = "npc-ghost-goblin-cave"
 section = "spawns"
-claim = "Spawns of ghost_goblin_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,36]"
-sources = ["void-npc"]
+claim = "Spawns of ghost_goblin_cave inside this mapsquare (world x 1728-1791, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,36 (line 2)]"
+sources = ["void-npc-ghost-goblin-cave"]
 status = "gap"
 see = "npcs/ghost_goblin_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadow-maj-ghost"
 section = "spawns"
-claim = "Spawns of shadow_maj_ghost: 647 file 1. Tiles (level:x,z): 647 [0:33,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1728-1791, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named shadow_maj_ghost; it has rows named ghost_goblin_cave (not shadow_maj_ghost) at Void local x,z (level: prefix only where the Void row has a level field) [33,36 (line 2)]"
+sources = ["void-npc-shadow-maj-ghost"]
+status = "gap"
 see = "npcs/shadow_maj_ghost"
 impl = "content/647/maps/n27_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

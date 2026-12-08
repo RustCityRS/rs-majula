@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-al-shabim"
+claim_hash = "01b88fe3b5"
+result = "ok"
+detail = "content/289/maps/n49_47.jm2 line 11: '0 35 17: al_shabim'. It is the only al_shabim line in the file, so the count is 1 at [0:35,17]. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bedabin"
+claim_hash = "13f9b7a78f"
+result = "ok"
+detail = "content/289/maps/n49_47.jm2 bedabin lines: 3 (0 23 34), 5 (0 24 31), 7 (0 27 27), 9 (0 33 22), 13 (0 36 23), 14 (0 37 27), 17 (0 40 30), 18 (0 40 35). That is 8, matching '289 8'; the claim's '+2' is 0:40,30 and 0:40,35."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bedabin-fighter"
+claim_hash = "e14fe34e7b"
+result = "ok"
+detail = "content/289/maps/n49_47.jm2 bedabin_fighter lines: 4 (0 24 23), 6 (0 26 25), 8 (0 28 23), 19 (0 41 25), 20 (0 42 22), 21 (0 44 25). That is 6 with exactly the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bedabin-guard"
+claim_hash = "6933a6dc23"
+result = "ok"
+detail = "content/289/maps/n49_47.jm2 line 10: '0 34 37: bedabin_guard'. It is the only bedabin_guard line, so the count is 1 at [0:34,37]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-camel"
+claim_hash = "10dcd5c336"
+result = "ok"
+detail = "content/289/maps/n49_47.jm2 line 15: '0 37 31: camel'. It is the only camel line, so the count is 1 at [0:37,31]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-asgarnia-smith"
+claim_hash = "4e19429417"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml@e235f58 line 17: asgarnia_smith x=3178 y=3043, local 42,35; the only asgarnia_smith row, so count 1. 289 n49_47.jm2 has no asgarnia_smith (full file read). Numbers checked: 1, 42, 35, line 17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf"
+claim_hash = "d6863b05e3"
+result = "ok"
+detail = "289 n49_47.jm2: desert_wolf in bounds at lines 1,2,12,16,24-29 = 10 (0 14 36, 0 17 39, 0 36 1, 0 38 2, 0 60 55, 0 61 4, 0 62 32, 0 62 53, 0 63 8, 0 63 28), all level 0. Void kharidian_desert.npc-spawns.toml@e235f58 lines 110-113 in bounds: 3150,3044 (14,36), 3172,3009 (36,1), 3197,3012 (61,4), 3198,3040 (62,32); other desert_wolf rows are outside x 3136-3199 / z 3008-3071; count 4. Numbers checked: 10, 4, lines 110-113, levels 0, all listed coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-monkey"
+claim_hash = "b210a696b2"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml@e235f58 line 2: magic_carpet_monkey x=3181 y=3043, local 45,35; the other magic_carpet_monkey row (line 83, 3347,2942) is outside the bounds; count 1. 289 n49_47.jm2 has no magic_carpet_monkey (full file read). Numbers checked: 1, 45, 35, line 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-bedabin-camp"
+claim_hash = "a7b7659fbe"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml contains exactly one rug_merchant_bedabin_camp row, line 16 (x 3182, y 3043), which is local [46,35]. All rows in that file fall inside x 3136-3199 and y 3008-3071 (x 3159-3192, y 3016-3054). 289 n49_47.jm2 (all 29 lines) has no rug_merchant_bedabin_camp spawn. Numbers checked: Void count 1, 46, 35, line 16. All match. Void read from working tree, not at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ugthanki"
+claim_hash = "227d1ff84c"
+result = "ok"
+detail = "289 n49_47.jm2 line 22 '0 54 46: ugthanki' and line 23 '0 56 8: ugthanki', so 2 spawns at level 0. Void bedabin_camp.npc-spawns.toml line 5 { id = \"ugthanki\", x = 3190, y = 3054 } gives local [54,46], and line 6 { id = \"ugthanki\", x = 3192, y = 3016 } gives local [56,8], so Void count is 2. Numbers checked: 289 count 2, Void count 2, 54,46, 56,8, level 0. All match. Void read from working tree, not at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-al-shabim-bedabin-camp"
+claim_hash = "a568877911"
+result = "ok"
+detail = "Void data/area/kharidian_desert/bedabin_camp/bedabin_camp.npc-spawns.toml@e235f58 line 4: al_shabim_bedabin_camp at x=3171 y=3025, local 35,17 (3171-3136, 3025-3008). It is the only row with that id in the square. Numbers checked: 1 spawn, 35, 17, line 4, all match. 289 content/289/maps/n49_47.jm2 line 11 '0 35 17: al_shabim' matches the mapping statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bedabin-nomad-fighter"
+claim_hash = "13c9a9b4a4"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml@e235f58 lines 18-23 (bedabin_nomad_fighter) give local x,z 24,23 (L18), 26,25 (L19), 28,23 (L20), 41,25 (L21), 42,22 (L22), 44,25 (L23). Numbers checked: 6 spawns, lines 18-23, and all 12 coordinates match. 289 n49_47.jm2 lines 4,6,8,19,20,21 are bedabin_fighter at 0 24 23, 0 26 25, 0 28 23, 0 41 25, 0 42 22, 0 44 25, which matches the mapping statement. No bedabin_nomad_fighter row exists in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bedabin-nomad-guard"
+claim_hash = "2d841e77d1"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml@e235f58 lines 7-15 (bedabin_nomad_guard) give local x,z 34,37 (L7), 23,34 (L8), 24,31 (L9), 27,27 (L10), 33,22 (L11), 36,23 (L12), 37,27 (L13), 40,30 (L14), 40,35 (L15). Numbers checked: 9 spawns, lines 7-15, and all coordinates match. 289 n49_47.jm2 bedabin rows at lines 3,5,7,9,13,14,17,18 (8 rows) and bedabin_guard at line 10 (0 34 37) match the mapping statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-camel-ardougne"
+claim_hash = "b6fbcb4b33"
+result = "ok"
+detail = "Void bedabin_camp.npc-spawns.toml@e235f58 line 3: camel_ardougne at x=3173 y=3039, local 37,31. Numbers checked: 1 spawn, 37, 31, line 3, all match. 289 n49_47.jm2 line 15 '0 37 31: camel' matches the mapping statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf3"
+claim_hash = "e46de27b9a"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 desert_wolf_brown rows at lines 132, 133, 134, 148, 149, 150 give local x,z 38,2 (3174,3010), 62,53 (3198,3061), 63,8 (3199,3016), 17,39 (3153,3047), 60,55 (3196,3063), 63,28 (3199,3036). Numbers checked: 6 spawns, lines 132/133/134/148/149/150, and all coordinates match. The file has no desert_wolf3 row. 289 n49_47.jm2 has 10 desert_wolf rows at 14,36; 17,39; 36,1; 38,2; 60,55; 61,4; 62,32; 62,53; 63,8; 63,28, and none named desert_wolf3, which matches the mapping statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf-brown"
+claim_hash = "26da9fbd3f"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 desert_wolf_brown rows at lines 132, 133, 134, 148, 149, 150 give local x,z 38,2; 62,53; 63,8; 17,39; 60,55; 63,28. Numbers checked: 6 spawns, lines 132/133/134/148/149/150, and all coordinates match. 289 n49_47.jm2 has 10 desert_wolf rows (lines 1,2,12,16,24,25,26,27,28,29) and no desert_wolf_brown row, which matches the mapping statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-indiana"
+claim_hash = "5777515dd0"
+result = "ok"
+detail = "289 n49_47.jm2 has no fourdiamonds_indiana row. Void bedabin_camp.npc-spawns.toml@e235f58 has no fourdiamonds_indiana row; line 17 is asgarnia_smith at x=3178 y=3043, local 42,35, which matches the mapping statement. Numbers checked: 42, 35, line 17, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller2"
+claim_hash = "f9f6ded360"
+result = "ok"
+detail = "289 n49_47.jm2 has no magic_carpet_seller2 row. Void bedabin_camp.npc-spawns.toml@e235f58 has no magic_carpet_seller2 row; line 16 is rug_merchant_bedabin_camp at x=3182 y=3043, local 46,35, which matches the mapping statement. Numbers checked: 46, 35, line 16, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

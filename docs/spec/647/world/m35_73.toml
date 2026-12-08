@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:corpse3_burnt"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-king-black-dragon"
+kind = "void"
+ref = "data/entity/npc/boss/king_black_dragon/king_black_dragons_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-king-dragon"
 kind = "void"
 ref = "data/entity/npc/boss/king_black_dragon/king_black_dragons_lair.npc-spawns.toml@e235f58"
 
@@ -86,18 +91,20 @@ impl = "content/647/maps/l35_73.jm2:1"
 [[facts]]
 id = "npc-king-black-dragon"
 section = "spawns"
-claim = "Spawns of king_black_dragon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,25]"
-sources = ["void-npc"]
+claim = "Spawns of king_black_dragon inside this mapsquare (world x 2240-2303, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,25 (line 3)]"
+sources = ["void-npc-king-black-dragon"]
 status = "gap"
 see = "npcs/king_black_dragon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-king-dragon"
 section = "spawns"
-claim = "Spawns of king_dragon: 647 file 1. Tiles (level:x,z): 647 [0:29,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named king_dragon; it has rows named king_black_dragon (not king_dragon) at Void local x,z (level: prefix only where the Void row has a level field) [29,25 (line 3)]"
+sources = ["void-npc-king-dragon"]
+status = "gap"
 see = "npcs/king_dragon"
 impl = "content/647/maps/n35_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

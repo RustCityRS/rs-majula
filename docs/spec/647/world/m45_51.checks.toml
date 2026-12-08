@@ -1,0 +1,466 @@
+[[checks]]
+fact = "npc-cow"
+claim_hash = "1277d295a4"
+result = "ok"
+detail = "289 content/289/maps/n45_51.jm2 (full file): cow at lines 11,13,14,16,17,18,20,22,25,26 = 10 placements; first six tiles 0:37,25 0:40,21 0:41,23 0:44,13 0:44,24 0:45,18 match the claim, plus 4 more."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "50bc3210f2"
+result = "ok"
+detail = "289 content/289/maps/n45_51.jm2 (full file): line 6 '0 29 30: hobgoblin_armed'; the only hobgoblin_armed line, so count 1 at 0:29,30 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "085b9f25dd"
+result = "ok"
+detail = "289 content/289/maps/n45_51.jm2 (full file): hobgoblin_unarmed at lines 1,2,3,4,5,7,8,10,12 = 9 placements; first six 0:25,31 0:26,24 0:28,27 0:29,18 0:29,21 0:32,15 match the claim, plus 3 more (0:35,9 0:37,5 0:40,2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makeover-mage"
+claim_hash = "ac7a3c8a88"
+result = "ok"
+detail = "289 n45_51.jm2 line 9: '0 36 59: makeover_mage' -> level 0, (36,59); count 1 in 289."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "64e1fcf84d"
+result = "ok"
+detail = "content/289/maps/n45_51.jm2 has sheepunsheered at line 15 (0 43 61), line 19 (0 45 60) and line 21 (0 46 58); no other sheepunsheered rows. Count 3 and tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-amulet-mould"
+claim_hash = "f64a0263f9"
+result = "ok"
+detail = "content/289/maps/o45_51.jm2 line 5: 0 48 26: amulet_mould 1. Only one amulet_mould row, so count 1 at level 0, tile 48,26 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-holy-symbol-mould"
+claim_hash = "a19bb69ca3"
+result = "ok"
+detail = "289 content/289/maps/o45_51.jm2 line 10: '1 51 23: holy_symbol_mould 1' -> level 1, (51,23), count 1 (only holy_symbol_mould row). Matches. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-empty"
+claim_hash = "99ff529ced"
+result = "ok"
+detail = "289 content/289/maps/o45_51.jm2 line 4 '0 48 25: jug_empty 1' and line 8 '0 56 28: jug_empty 1' -> count 2, level 0, tiles (48,25) and (56,28). Matches. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-assistant-brock-falador"
+claim_hash = "519ccad435"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/falador.npc-spawns.toml @e235f58 line 197: assistant_brock_falador at x=2925,y=3303 = local 45,39 (square origin 2880,3264). It is the only such row in the square, so the count of 1 matches. The row has no level field, so no level prefix is needed. 289 content/289/maps/n45_51.jm2 (all 28 lines read) has no assistant_brock_falador. Void and 289 are code sources, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-sheep"
+claim_hash = "afbf569da8"
+result = "ok"
+detail = "Void falador.npc-spawns.toml @e235f58 lines 249-258: ten black_sheep rows, local x,z 13,60 / 15,59 / 15,62 / 17,60 / 19,62 / 20,60 / 22,62 / 25,60 / 27,62 / 28,60, matching every listed tile, with count 10 correct. No level fields. 289 n45_51.jm2 has no black_sheep (all 28 lines read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf"
+claim_hash = "a21a0980a2"
+result = "ok"
+detail = "Void falador.npc-spawns.toml @e235f58 lines 26 and 27: cow_calf at local 40,24 and 53,12, so the count of 2 is correct. Lines 70-72 (x>=3027) are outside the square. 289 n45_51.jm2 has no cow_calf (all 28 lines read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frog-falador"
+claim_hash = "49854ad523"
+result = "ok"
+detail = "289 content/289/maps/n45_51.jm2: grep for frog_falador has no matches. Void data/area/asgarnia/falador/falador.npc-spawns.toml line 122: { id = \"frog_falador\", x = 2918, y = 3319 }, local (2918-2880, 3319-3264) = (38,55); it is the only frog_falador row. Source read from the ~/src/void working tree; git could not be run to confirm e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iconis"
+claim_hash = "0c04f8ae1d"
+result = "ok"
+detail = "289 n45_51.jm2: no iconis match. Void falador.npc-spawns.toml line 28: { id = \"iconis\", x = 2930, y = 3326 } = local (50,62); it is the only iconis row and lies inside the square (z<=3327). Working-tree copy; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lil-lamb"
+claim_hash = "76d83ad978"
+result = "ok"
+detail = "289 n45_51.jm2: no lil_lamb match. Void falador.npc-spawns.toml line 8: { id = \"lil_lamb\", x = 2927, y = 3320 } = local (47,56); the only lil_lamb row, inside the square. Working-tree copy; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-crafter"
+claim_hash = "491656c2ac"
+result = "ok"
+detail = "289 n45_51.jm2: master_crafter at lines 23, 24, 27 = 0 51 16, 0 52 23, 0 57 26 (3 rows). Void falador.npc-spawns.toml line 3: master_crafter x=2933 y=3286 = local 53,22; it is the only master_crafter row in the file. Numbers 289 3, Void 1, the three tiles and line 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-lletya"
+claim_hash = "e22b7701a8"
+result = "ok"
+detail = "289 n45_51.jm2: no ram_lletya row (no ram_ rows at all). Void falador.npc-spawns.toml lines 187 (local 44,54) and 188 (local 44,61): 2 rows named ram_lletya inside the square. Other ram_lletya rows (lletya.npc-spawns.toml line 40, fisher_realm line 47) are outside this square and were not counted. Numbers Void 2, 44,54, 44,61, lines 187 and 188 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-2"
+claim_hash = "d0cf46ece4"
+result = "ok"
+detail = "Numbers checked: Void count 2; tiles 40,56 (line 12) and 42,56 (line 13). Void lines 12 (x 2920 y 3320) and 13 (x 2922 y 3320) are sheep_2, in square. 289 n45_51.jm2 has no sheep_2 spawn. Read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tanner"
+claim_hash = "3a346b4b6f"
+result = "ok"
+detail = "Numbers checked: 289 count 1 at level 1, tile 1:54,20 (line 28, '1 54 20: tanner'); Void count 1 at level 1, tile 54,20 (line 6, x 2934 y 3284 level = 1). Both in square. Read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-amulet-unstrung-mould"
+claim_hash = "9f775a69cb"
+result = "ok"
+detail = "void data/area/asgarnia/falador/falador.item-spawns.toml line 3: amulet_unstrung_mould x=2928 y=3290 delay=200, no level field. Local 48,26 (matches). It is the only amulet_unstrung_mould row in bounds. Numbers checked: count 1, 48, 26, line 3, delay 200. Working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chisel"
+claim_hash = "fa00d6dbc1"
+result = "ok"
+detail = "289 content/289/maps/o45_51.jm2 line 7: '0 55 22: chisel 1' (level 0, local 55,22, count 1). Void falador.item-spawns.toml line 6: chisel x=2935 y=3286 delay=100, no level field, local 55,22. Numbers checked: count 1 (289), count 1 (Void), 55, 22, 0, line 6, delay 100. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "ae055edb35"
+result = "ok"
+detail = "289 o45_51.jm2 line 6: '0 54 22: hammer 1' (count 1). Void falador.item-spawns.toml line 5: hammer x=2934 y=3286 delay=100, no level field, local 54,22. The other Void hammer rows (lines 15, x=2976) are outside the bounds. Numbers checked: count 1, 0, 54, 22, line 5, delay 100. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-holy-mould"
+claim_hash = "56fe6de1b0"
+result = "ok"
+detail = "Void falador.item-spawns.toml line 8: holy_mould x=2931 y=3287 level=1 delay=200, local 51,23. Numbers checked: count 1, level 1, 51, 23, line 8, delay 200. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug"
+claim_hash = "09e0a8a483"
+result = "ok"
+detail = "Void falador.item-spawns.toml line 4: jug x=2936 y=3292 delay=100, no level field, local 56,28. The 289 jug_empty rows (o45_51.jm2 lines 4 and 8) are a different item and are not counted. Numbers checked: count 1, 56, 28, line 4, delay 100. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-necklace-mould"
+claim_hash = "e89e0cb825"
+result = "ok"
+detail = "289 o45_51.jm2 line 11: '1 52 23: necklace_mould 1' (level 1, local 52,23, count 1). Void falador.item-spawns.toml line 9: necklace_mould x=2932 y=3287 level=1 delay=200, local 52,23. Numbers checked: count 1 (289), count 1 (Void), level 1, 52, 23, line 9, delay 200. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ring-mould"
+claim_hash = "c2b21fa0c9"
+result = "ok"
+detail = "Void falador.item-spawns.toml line 10: ring_mould x=2935 y=3283 level=1 delay=200, local 55,19. Numbers checked: count 1, level 1, 55, 19, line 10, delay 200. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shears"
+claim_hash = "28ef365cc3"
+result = "ok"
+detail = "289 o45_51.jm2 line 9: '1 50 21: shears 1' (level 1, local 50,21, count 1). Void falador.item-spawns.toml line 7: shears x=2930 y=3285 level=1 delay=100, local 50,21. Numbers checked: count 1 (289), count 1 (Void), level 1, 50, 21, line 7, delay 100. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-snape-grass"
+claim_hash = "511c4c5977"
+result = "ok"
+detail = "289 o45_51.jm2 lines 1-3: '0 26 33', '0 27 31', '0 37 10' snape_grass 1 (count 3). Void rimmington.item-spawns.toml lines 2-4: snape_grass at x=2906 y=3297 (local 26,33), x=2907 y=3295 (local 27,31), x=2917 y=3274 (local 37,10), each delay=10, count 3. Numbers checked: count 3 (289), count 3 (Void), 26, 33, 27, 31, 37, 10, lines 2, 3, 4, delay 10. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tiara-mould"
+claim_hash = "0c1ebc1817"
+result = "ok"
+detail = "Void falador.item-spawns.toml line 11: tiara_mould x=2935 y=3282 level=1 delay=100, local 55,18. Numbers checked: count 1, level 1, 55, 18, line 11, delay 100. Void working tree read, commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-booth-wizard"
+claim_hash = "26d1689355"
+result = "ok"
+detail = "289 n45_51.jm2 has no booth_wizard (grep: none). Void falador.npc-spawns.toml line 28 is iconis at 2930,3326 = local 50,62, no level field; no booth_wizard row in Void. Numbers 50,62,28 match. Caveat: the 647 note (booth_wizard at 0:50,62) is not named by any source; they show iconis there. Void cited at commit e235f58 but checked the working-tree file (Bash unavailable, commit not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-calf"
+claim_hash = "9b9c298201"
+result = "ok"
+detail = "289 n45_51.jm2 has no calf (rows are cow). Void lines 26 (cow_calf 2920,3288 = local 40,24) and 27 (cow_calf 2933,3276 = local 53,12); no row named calf. Numbers 40,24,53,12,26,27 match. Void commit e235f58 not compared (working-tree file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow2"
+claim_hash = "e08f5df94e"
+result = "ok"
+detail = "289 has no cow2; 10 cow rows at 0:37,25 0:40,21 0:41,23 0:44,13 0:44,24 0:45,18 0:46,7 0:50,5 0:53,10 0:56,10 (lines 11,13,14,16,17,18,20,22,25,26) match the claim. Void cow_brown (not cow2) at line 20 (2921,3287 = 41,23) and line 21 (2933,3274 = 53,10); no cow2 row. Numbers match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-1767"
+claim_hash = "8581811b8a"
+result = "ok"
+detail = "289 has no cow_1767; same 10 cow rows as above, matching the claim. Void cow_light_spots (not cow_1767): line 22 = 44,24, line 23 = 40,21, line 24 = 44,13, line 25 = 50,5, all matching the claimed local coords and line numbers. Numbers match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-brown"
+claim_hash = "4cfcf71c73"
+result = "ok"
+detail = "289 has no cow_brown; same 10 cow rows match. Void has 2 cow_brown inside the square: line 20 (2921,3287 = 41,23) and line 21 (2933,3274 = 53,10). The two rows at 3040,3311 and 3031,3301 (lines 77-78) are outside x 2880-2943 and excluded. Count 2 and coords match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-default"
+claim_hash = "67e5bfab7e"
+result = "ok"
+detail = "289 has no cow_default; same 10 cow rows match. Void has 4 cow_default inside the square: line 16 (2917,3289 = 37,25), line 17 (2925,3282 = 45,18), line 18 (2926,3271 = 46,7), line 19 (2936,3274 = 56,10). Count 4 and line numbers match. Lines 73-76 are outside the square. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-light-spots"
+claim_hash = "1c47097254"
+result = "ok"
+detail = "289 has no cow_light_spots; same 10 cow rows match. Void has 4 cow_light_spots inside the square: line 22 (2924,3288 = 44,24), line 23 (2920,3285 = 40,21), line 24 (2924,3277 = 44,13), line 25 (2930,3269 = 50,5). Count 4 and coords match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-2685"
+claim_hash = "f2666282b8"
+result = "ok"
+detail = "289 has no hobgoblin_2685. hobgoblin_unarmed rows (9 of them, lines 1,2,3,4,5,7,8,10,12) at 25,31 26,24 28,27 29,18 29,21 32,15 35,9 37,5 40,2 match the claim. Void rimmington_hobgoblin_unarmed (not hobgoblin_2685): line 29 = 25,31, line 30 = 26,24, line 31 = 32,15, line 32 = 40,2; all match. Numbers match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-2686"
+claim_hash = "11377fe4a4"
+result = "ok"
+detail = "289 has no hobgoblin_2686; same 9 hobgoblin_unarmed rows match. Void rimmington_hobgoblin_unarmed_brown (not hobgoblin_2686): line 33 (2909,3285 = 29,21) and line 34 (2915,3273 = 35,9); both match. Numbers match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-2687"
+claim_hash = "2ca5f068e5"
+result = "ok"
+detail = "289 has no hobgoblin_2687; same 9 hobgoblin_unarmed rows match. Void rimmington_hobgoblin_unarmed_red (not hobgoblin_2687): line 35 (2908,3291 = 28,27), line 36 (2909,3282 = 29,18), line 37 (2917,3269 = 37,5); all match. Numbers match. Void commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-2688"
+claim_hash = "adaea5dcea"
+result = "ok"
+detail = "289 content/289/maps/n45_51.jm2 line 6: '0 29 30: hobgoblin_armed' (only hobgoblin_armed row; no hobgoblin_2688). Void data/area/asgarnia/falador/falador.npc-spawns.toml line 38: rimmington_hobgoblin_armed at (2909,3294) = local 29,30 (no hobgoblin_2688). Numbers checked: 29, 30, line 38, 1 row, level 0 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-li-l-lamb"
+claim_hash = "6b12cda28c"
+result = "ok"
+detail = "289 n45_51.jm2 has no li_l_lamb (line 26 is '0 56 10: cow'). Void falador.npc-spawns.toml line 8: lil_lamb at (2927,3320) = local 47,56 (no li_l_lamb). Numbers checked: 47, 56, line 8 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-make-over-mage-2676"
+claim_hash = "eab93b1f5b"
+result = "ok"
+detail = "289 n45_51.jm2 line 9: '0 36 59: makeover_mage' (no make_over_mage_2676). Void falador.npc-spawns.toml line 7: makeover_mage_female at (2916,3323) = local 36,59 (no make_over_mage_2676). Numbers checked: 36, 59, line 7, 1 row, level 0 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makeover-mage-female"
+claim_hash = "a7413965e2"
+result = "ok"
+detail = "289 n45_51.jm2 line 9: '0 36 59: makeover_mage' (no makeover_mage_female). Void falador.npc-spawns.toml line 7: makeover_mage_female at (2916,3323) = local 36,59; it is the only makeover_mage_female row in the square. Numbers checked: 36, 59, line 7, count 1, level 0 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makeover-mage-frog"
+claim_hash = "b191e84123"
+result = "ok"
+detail = "289 n45_51.jm2 has no makeover_mage_frog (line 9 is '0 36 59: makeover_mage'). Void falador.npc-spawns.toml line 122: frog_falador at (2918,3319) = local 38,55 (no makeover_mage_frog). Numbers checked: 38, 55, line 122 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-crafter-2"
+claim_hash = "0bda0f251a"
+result = "ok"
+detail = "289 n45_51.jm2 lines 23, 24, 27 (master_crafter at 0 51 16, 0 52 23, 0 57 26; 3 rows; no master_crafter_2). Void falador.npc-spawns.toml line 4: master_crafter_2 at (2931,3280) = local 51,16; only master_crafter_2 row in the square. Numbers checked: 51, 16, line 4, count 1, rows 3, level 0 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-crafter-2732"
+claim_hash = "6535b0ccca"
+result = "ok"
+detail = "289 n45_51.jm2 line 23: '0 51 16: master_crafter' (no master_crafter_2732; 3 master_crafter rows). Void falador.npc-spawns.toml line 4: master_crafter_2 at (2931,3280) = local 51,16 (no master_crafter_2732). Numbers checked: 51, 16, line 4, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-crafter-2733"
+claim_hash = "038b33029f"
+result = "ok"
+detail = "289 n45_51.jm2 line 27: '0 57 26: master_crafter' (no master_crafter_2733; 3 master_crafter rows). Void falador.npc-spawns.toml line 5: master_crafter_3 at (2937,3290) = local 57,26 (no master_crafter_2733). Numbers checked: 57, 26, line 5, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-crafter-3"
+claim_hash = "b4f1b6aa0c"
+result = "ok"
+detail = "289 n45_51.jm2 lines 23, 24, 27 (master_crafter at 0 51 16, 0 52 23, 0 57 26; 3 rows; no master_crafter_3). Void falador.npc-spawns.toml line 5: master_crafter_3 at (2937,3290) = local 57,26; only master_crafter_3 row in the square. Numbers checked: 57, 26, line 5, count 1, rows 3, level 0 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-3673"
+claim_hash = "0c22e5c072"
+result = "ok"
+detail = "289 n45_51.jm2 has no ram_3673 (lines 15-17 are sheepunsheered and cow rows). Void falador.npc-spawns.toml line 187: ram_lletya at (2924,3318) = local 44,54; line 188: ram_lletya at (2924,3325) = local 44,61. Numbers checked: 44, 54, 44, 61, lines 187, 188 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-armed"
+claim_hash = "7dda9a6c98"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/falador.npc-spawns.toml line 38: rimmington_hobgoblin_armed at x=2909,y=3294 = local (29,30); the only in-square row; no level field. 289 content/289/maps/n45_51.jm2 line 6: '0 29 30: hobgoblin_armed'; the only hobgoblin_armed row; no rimmington_hobgoblin_armed row. Numbers checked: count 1, tile 29,30, line 38, bounds 2880-2943 / 3264-3327. Void file read from the working tree; the e235f58 pin was not checked (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-unarmed"
+claim_hash = "58c9dc457e"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 29-32: x,y = 2905,3295 / 2906,3288 / 2912,3279 / 2920,3266 = local (25,31) (26,24) (32,15) (40,2); 4 in-square rows; no level fields. 289 n45_51.jm2 has no rimmington_hobgoblin_unarmed; hobgoblin_unarmed at lines 1,2,3,4,5,7,8,10,12 = 9 rows (25,31 26,24 28,27 29,18 29,21 32,15 35,9 37,5 40,2). Numbers checked: counts 4 and 9, tiles, lines 29-32. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-unarmed-brown"
+claim_hash = "af2b341b57"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 33-34: x,y = 2909,3285 / 2915,3273 = local (29,21) (35,9); 2 in-square rows; no level fields. 289 n45_51.jm2 has no rimmington_hobgoblin_unarmed_brown; hobgoblin_unarmed has 9 rows (same list as the unarmed entry). Numbers checked: count 2, tiles, lines 33-34, and the 9-row count. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-unarmed-red"
+claim_hash = "c8aee87bf0"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 35-37: x,y = 2908,3291 / 2909,3282 / 2917,3269 = local (28,27) (29,18) (37,5); 3 in-square rows; no level fields. 289 n45_51.jm2 has no rimmington_hobgoblin_unarmed_red; hobgoblin_unarmed has 9 rows (same list as the unarmed entry). Numbers checked: count 3, tiles, lines 35-37. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep"
+claim_hash = "870784fd33"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 9-11: id sheep at x,y = 2923,3325 / 2926,3322 / 2921,3319 = local (43,61) (46,58) (41,55); 3 in-square rows; no level fields. 289 n45_51.jm2 has no sheep; sheepunsheered at lines 15,19,21 = 3 rows (43,61 45,60 46,58). Numbers checked: count 3, tiles, lines 9-11. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-1765"
+claim_hash = "b991849a83"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 12-13: sheep_2 at x,y = 2920,3320 / 2922,3320 = local (40,56) (42,56). The Void file has no sheep_1765 row (grep). 289 n45_51.jm2 has no sheep_1765 (grep). The 289 rows cited (lines 12, 13, 16) are hobgoblin_unarmed and cow, as the claim's listing shows. Numbers checked: lines 12-13, tiles 40,56 and 42,56. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5161"
+claim_hash = "e2cc1dfff8"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 14-15: sheep_light_6 at x,y = 2925,3324 (line 14) and 2920,3318 (line 15) = local (45,60) and (40,54). The Void file has no sheep_5161 row (grep). 289 n45_51.jm2 has no sheep_5161 (grep); sheepunsheered has 3 rows (43,61 45,60 46,58). Numbers checked: lines 14-15, tiles 40,54 and 45,60, count 3. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-8876"
+claim_hash = "6934775f14"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 249-258: black_sheep at x,y 2893,3324 / 2895,3323 / 2895,3326 / 2897,3324 / 2899,3326 / 2900,3324 / 2902,3326 / 2905,3324 / 2907,3326 / 2908,3324 = local (13,60) (15,59) (15,62) (17,60) (19,62) (20,60) (22,62) (25,60) (27,62) (28,60); all 10 match the claim. No sheep_8876 row in Void (grep). 289 n45_51.jm2 has no sheep_8876 (grep). Numbers checked: lines 249-258 and each tile. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-6"
+claim_hash = "478caf8582"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 14-15: sheep_light_6 at x,y = 2925,3324 (line 14) and 2920,3318 (line 15) = local (45,60) and (40,54); 2 in-square rows; no level fields. 289 n45_51.jm2 has no sheep_light_6 (grep); sheepunsheered has 3 rows. Numbers checked: count 2, tiles, lines 14-15. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-multi-assistant-craft"
+claim_hash = "df19d9a236"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 197: assistant_brock_falador at x,y = 2925,3303 = local (45,39); no level field. The Void file has no zep_multi_assistant_craft row (grep). 289 n45_51.jm2 has no zep row (grep). Numbers checked: line 197, tile 45,39. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

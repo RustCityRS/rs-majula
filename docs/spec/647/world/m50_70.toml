@@ -70,18 +70,84 @@ kind = "cache"
 ref = "loc:sand_detail2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bat-pen-swept-away"
 kind = "void"
 ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 121-128 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-blackbird-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-holding-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lottie-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-reptile-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snail-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-pen-swept-away"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-lottie"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-a"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-b"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-c"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-d"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-e"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-f"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swept-puzzle2-creature-g"
+kind = "void"
+ref = "data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-ladders"
@@ -148,151 +214,167 @@ impl = "content/647/maps/l50_70.jm2:1"
 [[facts]]
 id = "npc-bat-pen-swept-away"
 section = "spawns"
-claim = "Spawns of bat_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,33]"
-sources = ["void-npc"]
+claim = "Spawns of bat_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,33 (line 4)]"
+sources = ["void-npc-bat-pen-swept-away"]
 status = "gap"
 see = "npcs/bat_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blackbird-pen-swept-away"
 section = "spawns"
-claim = "Spawns of blackbird_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,33]"
-sources = ["void-npc"]
+claim = "Spawns of blackbird_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 5)]"
+sources = ["void-npc-blackbird-pen-swept-away"]
 status = "gap"
 see = "npcs/blackbird_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-holding-pen-swept-away"
 section = "spawns"
-claim = "Spawns of holding_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,43]"
-sources = ["void-npc"]
+claim = "Spawns of holding_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,43 (line 3)]"
+sources = ["void-npc-holding-pen-swept-away"]
 status = "gap"
 see = "npcs/holding_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lottie-swept-away"
 section = "spawns"
-claim = "Spawns of lottie_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,43]"
-sources = ["void-npc"]
+claim = "Spawns of lottie_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,43 (line 11)]"
+sources = ["void-npc-lottie-swept-away"]
 status = "gap"
 see = "npcs/lottie_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-pen-swept-away"
 section = "spawns"
-claim = "Spawns of rat_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,33]"
-sources = ["void-npc"]
+claim = "Spawns of rat_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,33 (line 6)]"
+sources = ["void-npc-rat-pen-swept-away"]
 status = "gap"
 see = "npcs/rat_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-reptile-pen-swept-away"
 section = "spawns"
-claim = "Spawns of reptile_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,23]"
-sources = ["void-npc"]
+claim = "Spawns of reptile_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,23 (line 9)]"
+sources = ["void-npc-reptile-pen-swept-away"]
 status = "gap"
 see = "npcs/reptile_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snail-pen-swept-away"
 section = "spawns"
-claim = "Spawns of snail_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,24]"
-sources = ["void-npc"]
+claim = "Spawns of snail_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,24 (line 7)]"
+sources = ["void-npc-snail-pen-swept-away"]
 status = "gap"
 see = "npcs/snail_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-pen-swept-away"
 section = "spawns"
-claim = "Spawns of spider_pen_swept_away: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,24]"
-sources = ["void-npc"]
+claim = "Spawns of spider_pen_swept_away inside this mapsquare (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,24 (line 8)]"
+sources = ["void-npc-spider-pen-swept-away"]
 status = "gap"
 see = "npcs/spider_pen_swept_away"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-swept-lottie"
 section = "spawns"
-claim = "Spawns of swept_lottie: 647 file 1. Tiles (level:x,z): 647 [0:22,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_lottie; it has rows named lottie_swept_away (not swept_lottie) at Void local x,z (level: prefix only where the Void row has a level field) [22,43 (line 11)]"
+sources = ["void-npc-swept-lottie"]
+status = "gap"
 see = "npcs/swept_lottie"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-a"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_a: 647 file 1. Tiles (level:x,z): 647 [0:31,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_a; it has rows named holding_pen_swept_away (not swept_puzzle2_creature_a) at Void local x,z (level: prefix only where the Void row has a level field) [31,43 (line 3)]"
+sources = ["void-npc-swept-puzzle2-creature-a"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_a"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-b"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_b: 647 file 1. Tiles (level:x,z): 647 [0:22,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_b; it has rows named bat_pen_swept_away (not swept_puzzle2_creature_b) at Void local x,z (level: prefix only where the Void row has a level field) [22,33 (line 4)]"
+sources = ["void-npc-swept-puzzle2-creature-b"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_b"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-c"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_c: 647 file 1. Tiles (level:x,z): 647 [0:31,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_c; it has rows named blackbird_pen_swept_away (not swept_puzzle2_creature_c) at Void local x,z (level: prefix only where the Void row has a level field) [31,33 (line 5)]"
+sources = ["void-npc-swept-puzzle2-creature-c"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_c"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-d"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_d: 647 file 1. Tiles (level:x,z): 647 [0:40,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_d; it has rows named rat_pen_swept_away (not swept_puzzle2_creature_d) at Void local x,z (level: prefix only where the Void row has a level field) [40,33 (line 6)]"
+sources = ["void-npc-swept-puzzle2-creature-d"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_d"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-e"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_e: 647 file 1. Tiles (level:x,z): 647 [0:22,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_e; it has rows named snail_pen_swept_away (not swept_puzzle2_creature_e) at Void local x,z (level: prefix only where the Void row has a level field) [22,24 (line 7)]"
+sources = ["void-npc-swept-puzzle2-creature-e"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_e"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-f"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_f: 647 file 1. Tiles (level:x,z): 647 [0:31,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_f; it has rows named spider_pen_swept_away (not swept_puzzle2_creature_f) at Void local x,z (level: prefix only where the Void row has a level field) [31,24 (line 8)]"
+sources = ["void-npc-swept-puzzle2-creature-f"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_f"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-swept-puzzle2-creature-g"
 section = "spawns"
-claim = "Spawns of swept_puzzle2_creature_g: 647 file 1. Tiles (level:x,z): 647 [0:40,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named swept_puzzle2_creature_g; it has rows named reptile_pen_swept_away (not swept_puzzle2_creature_g) at Void local x,z (level: prefix only where the Void row has a level field) [40,23 (line 9)]"
+sources = ["void-npc-swept-puzzle2-creature-g"]
+status = "gap"
 see = "npcs/swept_puzzle2_creature_g"
 impl = "content/647/maps/n50_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

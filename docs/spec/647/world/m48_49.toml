@@ -95,7 +95,52 @@ kind = "289"
 ref = "content/289/maps/n48_49.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-aluft-gnome-mage"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mysterious-ghost-wizards-tower"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-professor-onglewip"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-secret-ghost5"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-traiborn"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-grayzag"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-grayzag-npc"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-mizgog"
 kind = "void"
 ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
 
@@ -119,7 +164,7 @@ kind = "289"
 ref = "content/289/maps/o48_49.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-leather-boots"
 kind = "void"
 ref = "data/area/misthalin/wizards_tower/wizards_tower.item-spawns.toml@e235f58"
 
@@ -136,6 +181,11 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-logs"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -246,138 +296,150 @@ impl = "content/647/maps/l48_49.jm2:1"
 [[facts]]
 id = "npc-aluft-gnome-mage"
 section = "spawns"
-claim = "Spawns of aluft_gnome_mage: 647 file 1. Tiles (level:x,z): 647 [0:38,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named aluft_gnome_mage. Void's spawn rows for this square have no row named aluft_gnome_mage; it has rows named professor_onglewip (not aluft_gnome_mage) at Void local x,z (level: prefix only where the Void row has a level field) [38,21 (line 11)]"
+sources = ["s289-n", "void-npc-aluft-gnome-mage"]
 status = "gap"
 see = "npcs/aluft_gnome_mage"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:38,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-armourmaking-wizard"
 section = "spawns"
-claim = "Spawns of armourmaking_wizard: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [1:36,25]"
+claim = "Spawns of armourmaking_wizard inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:36,25]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/armourmaking_wizard"
-note = "IMPL GAP: 289 spawns not in 647: 1:36,25"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 1:36,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon"
 section = "spawns"
-claim = "Spawns of lesser_demon: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [2:38,21]; 289 [2:38,21]; Void [2:38,21]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of lesser_demon inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [2:38,21]; Void local x,z (level: prefix only where the Void row has a level field) [2:38,21 (line 4)]"
+sources = ["s289-n", "void-npc-lesser-demon"]
 status = "gap"
 see = "npcs/lesser_demon"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:38,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mysterious-ghost-wizards-tower"
 section = "spawns"
-claim = "Spawns of mysterious_ghost_wizards_tower: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,22]"
-sources = ["void-npc"]
+claim = "Spawns of mysterious_ghost_wizards_tower inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,22 (line 10)]. The 289 map file for this square has no spawn named mysterious_ghost_wizards_tower"
+sources = ["s289-n", "void-npc-mysterious-ghost-wizards-tower"]
 status = "gap"
 see = "npcs/mysterious_ghost_wizards_tower"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-professor-onglewip"
 section = "spawns"
-claim = "Spawns of professor_onglewip: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,21]"
-sources = ["void-npc"]
+claim = "Spawns of professor_onglewip inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,21 (line 11)]. The 289 map file for this square has no spawn named professor_onglewip"
+sources = ["s289-n", "void-npc-professor-onglewip"]
 status = "gap"
 see = "npcs/professor_onglewip"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-secret-ghost5"
 section = "spawns"
-claim = "Spawns of secret_ghost5: 647 file 1. Tiles (level:x,z): 647 [0:40,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named secret_ghost5. Void's spawn rows for this square have no row named secret_ghost5; it has rows named mysterious_ghost_wizards_tower (not secret_ghost5) at Void local x,z (level: prefix only where the Void row has a level field) [40,22 (line 10)]"
+sources = ["s289-n", "void-npc-secret-ghost5"]
 status = "gap"
 see = "npcs/secret_ghost5"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-traiborn"
 section = "spawns"
-claim = "Spawns of traiborn: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [1:40,26]; 289 [1:40,26]; Void [1:40,26]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of traiborn inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [1:40,26]; Void local x,z (level: prefix only where the Void row has a level field) [1:40,26 (line 3)]"
+sources = ["s289-n", "void-npc-traiborn"]
 status = "gap"
 see = "npcs/traiborn"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:40,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard"
 section = "spawns"
-claim = "Spawns of wizard: 647 file 6, 289 6, Void 6. Tiles (level:x,z): 647 [0:35,22 0:38,22 0:39,30 0:39,32 1:35,21 1:40,21]; 289 [0:35,22 0:38,22 0:39,30 0:39,32 1:35,21 1:40,21]; Void [0:35,22 0:38,22 0:39,30 0:39,32 1:35,21 1:40,21]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wizard inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 6, Void 6. Tiles: 289 level:x,z [0:35,22 0:38,22 0:39,30 0:39,32 1:35,21 1:40,21]; Void local x,z (level: prefix only where the Void row has a level field) [35,22 (line 14) 38,22 (line 15) 39,30 (line 16) 39,32 (line 17) 1:35,21 (line 18) 1:40,21 (line 19)]"
+sources = ["s289-n", "void-npc-wizard"]
 status = "gap"
 see = "npcs/wizard"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:35,22 0:38,22 0:39,30 0:39,32 1:35,21 1:40,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-grayzag"
 section = "spawns"
-claim = "Spawns of wizard_grayzag: 647 file 0, 289 1, Void 1. Tiles (level:x,z): 647 none; 289 [2:38,25]; Void [2:38,25]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wizard_grayzag inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [2:38,25]; Void local x,z (level: prefix only where the Void row has a level field) [2:38,25 (line 6)]"
+sources = ["s289-n", "void-npc-wizard-grayzag"]
 status = "gap"
 see = "npcs/wizard_grayzag"
-note = "IMPL GAP: 289 spawns not in 647: 2:38,25"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 2:38,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-grayzag-npc"
 section = "spawns"
-claim = "Spawns of wizard_grayzag_npc: 647 file 1. Tiles (level:x,z): 647 [2:38,25]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named wizard_grayzag_npc; it has rows named wizard_grayzag (not wizard_grayzag_npc) at level:x,z [2:38,25] (1 rows in the file). Void's spawn rows for this square have no row named wizard_grayzag_npc; it has rows named wizard_grayzag (not wizard_grayzag_npc) at Void local x,z (level: prefix only where the Void row has a level field) [2:38,25 (line 6)]"
+sources = ["s289-n", "void-npc-wizard-grayzag-npc"]
 status = "gap"
 see = "npcs/wizard_grayzag_npc"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:38,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-mizgog"
 section = "spawns"
-claim = "Spawns of wizard_mizgog: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [2:31,27]; 289 [2:31,27]; Void [2:31,27]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wizard_mizgog inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [2:31,27]; Void local x,z (level: prefix only where the Void row has a level field) [2:31,27 (line 5)]"
+sources = ["s289-n", "void-npc-wizard-mizgog"]
 status = "gap"
 see = "npcs/wizard_mizgog"
 impl = "content/647/maps/n48_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:31,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (48,49), Misthalin, at 2011 (rev 647). The Wizards' Tower: \"a leather boot spawn on the table in the library. At the staircases there are three log spawns\" (2011 wiki, Wizards' Tower, rev 561782, 2011-05-01; Leather boots, rev 540446, counts 3 boot spawns). 289's 3 logs and 2 boots, on the tiles Void-634 has."
-sources = ["wiki-540446", "wiki-561782", "s289-o"]
+claim = "The 2011 wiki (Leather boots rev 540446; Wizards' Tower rev 561782) writes of these ground item spawns: \"a leather boot spawn on the table in the library. At the staircases there are three log spawns\""
+sources = ["wiki-540446", "wiki-561782"]
 status = "single"
 impl = "content/647/maps/o48_49.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (48,49), Misthalin, at 2011 (rev 647). The Wizards' Tower: \"a leather boot spawn on the table in the library. At the staircases there are three log spawns\" (2011 wiki, Wizards' Tower, rev 561782, 2011-05-01; Leather boots, rev 540446, counts 3 boot spawns). 289's 3 logs and 2 boots, on the tiles Void-634 has."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-leather-boots"
 section = "spawns"
-claim = "Ground spawns of leather_boots: 647 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:39,23 1:40,19]; 289 [0:39,23 1:40,19]; Void [0:39,23 1:40,19] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of leather_boots inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:39,23 1:40,19]; Void local x,z (level: prefix only where the Void row has a level field) [39,23 (line 3) 1:40,19 (line 4)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-leather-boots"]
 status = "gap"
 see = "items/leather_boots"
 impl = "content/647/maps/o48_49.jm2:1"
+note = "ours (647 o-file, impl): 2 at [0:39,23 1:40,19]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-logs"
 section = "spawns"
-claim = "Ground spawns of logs: 647 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:33,23 0:34,23 0:34,24]; 289 [0:33,23 0:34,23 0:34,24]; Void [0:33,23 0:34,23 0:34,24] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of logs inside this mapsquare (world x 3072-3135, z 3136-3199; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:33,23 0:34,23 0:34,24]; Void local x,z (level: prefix only where the Void row has a level field) [33,23 (line 5) 34,23 (line 6) 34,24 (line 7)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-logs"]
 status = "gap"
 see = "items/logs"
 impl = "content/647/maps/o48_49.jm2:1"
+note = "ours (647 o-file, impl): 3 at [0:33,23 0:34,23 0:34,24]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

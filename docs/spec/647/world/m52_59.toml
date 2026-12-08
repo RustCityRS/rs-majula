@@ -25,7 +25,7 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fishing-spot-wilderness"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -67,9 +67,9 @@ impl = "content/647/maps/l52_59.jm2:1"
 [[facts]]
 id = "npc-fishing-spot-wilderness"
 section = "spawns"
-claim = "Spawns of fishing_spot_wilderness: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:18,54 0:21,17 0:22,41]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_wilderness inside this mapsquare (world x 3328-3391, z 3776-3839; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,54 (line 266) 21,17 (line 267) 22,41 (line 268)]"
+sources = ["void-npc-fishing-spot-wilderness"]
 status = "gap"
 see = "npcs/fishing_spot_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,54 0:21,17 0:22,41"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,54 0:21,17 0:22,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

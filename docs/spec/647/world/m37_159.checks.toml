@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-hallvar-jatizso-troll-cave"
+claim_hash = "2e094b185c"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, @e235f58 not checkable) line 2: hallvar_jatizso_troll_cave x=2422, y=10181. Local = (2422-2368, 10181-10176) = (54,5). Count 1, matches 'Void 1'. No level field, so no prefix. Numbers checked: 1, 54, 5, 2 (line), 2368, 2431, 10176, 10239 all match. Void source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-fremennik-isle"
+claim_hash = "352d1d9691"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, @e235f58 not checkable) lines 18-20: ice_troll_female_fremennik_isle at (2401,10217)->(33,41) line 18; (2402,10223)->(34,47) line 19; (2409,10223)->(41,47) line 20. Count 3, matches 'Void 3'. Numbers checked: 3, 33, 41, 34, 47, 41, 47, 18, 19, 20, 2368, 10176 all match. Void source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-fremennik-isle"
+claim_hash = "4e51475ea2"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, @e235f58 not checkable) lines 16-17: ice_troll_male_fremennik_isle at (2400,10220)->(32,44) line 16; (2411,10218)->(43,42) line 17. Count 2, matches 'Void 2'. Numbers checked: 2, 32, 44, 43, 42, 16, 17, 2368, 10176 all match. Void source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-fremennik-isle"
+claim_hash = "074aef3613"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, @e235f58 not checkable) lines 12-15: ice_troll_runt_fremennik_isle at (2378,10216)->(10,40) line 12; (2402,10225)->(34,49) line 13; (2408,10227)->(40,51) line 14; (2420,10215)->(52,39) line 15. Count 4, matches 'Void 4'. Numbers checked: 4, 10, 40, 34, 49, 40, 51, 52, 39, 12, 13, 14, 15, 2368, 10176 all match. Void source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-neitiznot"
+claim_hash = "fbc82750a9"
+result = "ok"
+detail = "Void data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml, line 11: { id = \"ice_troll_runt_neitiznot\", x = 2404, y = 10215 }. Local = world - (2368, 10176) = (36, 39), matching the claim's 36,39 (line 11). Only one ice_troll_runt_neitiznot row in the file, matching 'Void 1'. Tile is inside the mapsquare bounds. Numbers checked: 1 spawn, 36, 39, line 11. Caveat: Bash is disabled in this session, so I read the working-tree copy of the file and could not confirm it is the e235f58 blob; HEAD is refs/heads/main."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miner-jatizso-troll-cave"
+claim_hash = "53b89af850"
+result = "ok"
+detail = "Void data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml, lines 3-10, all miner_jatizso_troll_cave. Local = world - (2368, 10176): line 3 (2376,10198)->(8,22); line 4 (2386,10185)->(18,9); line 5 (2386,10197)->(18,21); line 6 (2389,10209)->(21,33); line 7 (2401,10189)->(33,13); line 8 (2407,10214)->(39,38); line 9 (2411,10192)->(43,16); line 10 (2420,10199)->(52,23). All eight match the claim's tiles and line numbers, and all are inside the mapsquare. Count is 8, matching 'Void 8'. No other miner_jatizso_troll_cave rows in the file. Numbers checked: 8, 8,22, 18,9, 18,21, 21,33, 33,13, 39,38, 43,16, 52,23, lines 3-10. Caveat: same as above; Bash is disabled, so I read the working-tree copy and could not confirm the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-atfrem-elite-ore-certer"
+claim_hash = "f7f78dd071"
+result = "ok"
+detail = "Void data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml (read from ~/src/void working tree; commit e235f58 not checked out): line 2 is hallvar_jatizso_troll_cave at x=2422,y=10181 = local 54,5, no level field. Grep for atfrem_elite_ore_certer across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239 are 37*64 and 159*64 plus 63. ice_troll_caves.npc-spawns.toml has no row with y in 10176-10239 (all y >= 10257), so no other Void spawn row falls in this square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-baby-troll"
+claim_hash = "6cc29a8f5a"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, not e235f58): line 11 is ice_troll_runt_neitiznot at x=2404,y=10215 = local 36,39, no level field. Grep for fris_baby_troll across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239 (37*64, 159*64, +63). ice_troll_caves.npc-spawns.toml has no rows in this square (all y >= 10257)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-baby-troll-pc"
+claim_hash = "d6eeb47ba1"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, not e235f58): line 12 ice_troll_runt_fremennik_isle x=2378,y=10216 = local 10,40; line 13 x=2402,y=10225 = 34,49; line 14 x=2408,y=10227 = 40,51; line 15 x=2420,y=10215 = 52,39. No level fields. Grep for fris_baby_troll_pc across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239. ice_troll_caves.npc-spawns.toml has no rows in this square (all y >= 10257)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf-pc"
+claim_hash = "c9d28479da"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, not e235f58): line 18 ice_troll_female_fremennik_isle x=2401,y=10217 = local 33,41; line 19 x=2402,y=10223 = 34,47; line 20 x=2409,y=10223 = 41,47. No level fields. Grep for fris_trollf_pc across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239. ice_troll_caves.npc-spawns.toml has no rows in this square (all y >= 10257)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm-pc"
+claim_hash = "3ee045cd68"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, not e235f58): line 16 ice_troll_male_fremennik_isle x=2400,y=10220 = local 32,44; line 17 x=2411,y=10218 = 43,42. No level fields. Grep for fris_trollm_pc across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239. ice_troll_caves.npc-spawns.toml has no rows in this square (all y >= 10257)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-village-miner2"
+claim_hash = "ed5cec33ad"
+result = "ok"
+detail = "Void jatizso_troll_cave.npc-spawns.toml (working tree, not e235f58): lines 3-10 are miner_jatizso_troll_cave at local 8,22 (line 3, x=2376,y=10198), 18,9 (line 4), 18,21 (line 5), 21,33 (line 6), 33,13 (line 7), 39,38 (line 8), 43,16 (line 9), 52,23 (line 10). No level fields. Grep for frisd_village_miner2 across ~/src/void returns no matches. Square bounds 2368-2431 / 10176-10239. ice_troll_caves.npc-spawns.toml has no rows in this square (all y >= 10257)."
+checked = "2026-12-08"
+by = "haiku-5.5"

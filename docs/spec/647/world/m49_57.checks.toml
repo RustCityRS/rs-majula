@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-zombie2"
+claim_hash = "b4f840443a"
+result = "ok"
+detail = "289 content/289/maps/n49_57.jm2 lines 1-21 contain zombie2 on lines 1,2,4,5,8,9,12,13,14,15,17,18,19,20,21 = 15 spawns. The first six tiles match: 0 16 26; 0 17 10; 0 21 33; 0 22 28; 0 29 30; 0 30 15. The remaining nine are the other zombie2 lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "a806690fd1"
+result = "ok"
+detail = "289 content/289/maps/n49_57.jm2 lines 3,6,7,10,11,16 contain zombie_armed = 6 spawns at 0 17 28; 0 26 17; 0 27 37; 0 32 20; 0 35 27; 0 40 34, all matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-crossbow"
+claim_hash = "0218f446f8"
+result = "ok"
+detail = "289 content/289/maps/o49_57.jm2:9 `0 38 15: crossbow 1` is the only crossbow line, so 1 spawn at [0:38,15]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-dagger"
+claim_hash = "0ac64b54f4"
+result = "ok"
+detail = "289 content/289/maps/o49_57.jm2:5 `0 20 35: iron_dagger 1` is the only iron_dagger line, so 1 spawn at [0:20,35]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-med-helm"
+claim_hash = "8abbb1da32"
+result = "ok"
+detail = "content/289/maps/o49_57.jm2 line 11 '0 42 36: iron_med_helm 1'. Full file read: this is the only iron_med_helm line, so 1 spawn at level 0, x 42, z 36. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rooftile"
+claim_hash = "44e50a4ed0"
+result = "ok"
+detail = "content/289/maps/o49_57.jm2 lines 2 '0 13 26: rooftile 1', 7 '0 29 12: rooftile 1', 10 '0 38 40: rooftile 1', 13 '0 48 24: rooftile 1'. Full file read: 4 rooftile lines, at 0:13,26 0:29,12 0:38,40 0:48,24. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-dagger"
+claim_hash = "c37cd99532"
+result = "ok"
+detail = "content/289/maps/o49_57.jm2 line 6 '0 22 24: steel_dagger 1'. Full file read: the only steel_dagger line, 1 spawn at 0:22,24. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "2db422e611"
+result = "ok"
+detail = "content/289/maps/o49_57.jm2 lines 1 '0 12 23', 3 '0 18 11', 4 '0 18 22', 8 '0 35 32', 12 '0 46 21' (all woodplank 1). Full file read: 5 woodplank lines at 0:12,23 0:18,11 0:18,22 0:35,32 0:46,21. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-wilderness"
+claim_hash = "5080f4fcd2"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml:96 is { id = \"banker_wilderness\", x = 3185, y = 3694 }, which is local 49,46 in this square. It is the only banker_wilderness spawn row in the file. 289 content/289/maps/n49_57.jm2 has no banker_wilderness spawn (its 21 lines are all zombie2/zombie_armed)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "fe88436e47"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml:18 is { id = \"greater_demon\", x = 3172, y = 3709 }, which is local 36,61. It is the only greater_demon row in this square (wilderness.npc-spawns.toml:366 is at 3286,3882, outside). 289 n49_57.jm2 has no greater_demon spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-2"
+claim_hash = "fb5167fa3f"
+result = "ok"
+detail = "void bounty_hunter.npc-spawns.toml:19 is { id = \"greater_demon_2\", x = 3146, y = 3703 }, which is local 10,55. It is the only greater_demon_2 row in this square (wilderness.npc-spawns.toml:287 is at 3304,3886, outside). 289 n49_57.jm2 has no greater_demon_2 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-3"
+claim_hash = "b9e21ddcb0"
+result = "ok"
+detail = "void bounty_hunter.npc-spawns.toml:20 is { id = \"greater_demon_3\", x = 3160, y = 3704 }, which is local 24,56. It is the only greater_demon_3 row in this square (wilderness.npc-spawns.toml:288 is at 3296,3872, outside). 289 n49_57.jm2 has no greater_demon_3 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "dfaf63e4af"
+result = "ok"
+detail = "void bounty_hunter.npc-spawns.toml:21 is { id = \"greater_demon_4\", x = 3138, y = 3679, members = true }, which is local 2,31. It is the only greater_demon_4 row in this square (wilderness.npc-spawns.toml:290-291 are at 3030,10259 and 3282,3880, outside). 289 n49_57.jm2 has no greater_demon_4 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-5"
+claim_hash = "eb984209a4"
+result = "ok"
+detail = "void bounty_hunter.npc-spawns.toml:22 is { id = \"greater_demon_5\", x = 3148, y = 3691, members = true }, which is local 12,43. It is the only greater_demon_5 row in this square (wilderness.npc-spawns.toml:292-293 are at 3287,3894 and 3028,10250, outside). 289 n49_57.jm2 has no greater_demon_5 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-greater-demon-4698"
+claim_hash = "902f43993c"
+result = "ok"
+detail = "s289-n content/289/maps/n49_57.jm2 (read in full, 21 spawn lines, all 'zombie2'/'zombie_armed'): no line names greater_demon_4698; Grep for 'greater_demon' in the file returns 0 matches. The claim is an absence claim, so the number 4698 has no counterpart in the source by design."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4699"
+claim_hash = "9c56dce90d"
+result = "ok"
+detail = "s289-n content/289/maps/n49_57.jm2 (read in full, 21 spawn lines, all 'zombie2'/'zombie_armed'): no line names greater_demon_4699; Grep for 'greater_demon' in the file returns 0 matches. The claim is an absence claim, so the number 4699 has no counterpart in the source by design."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "b66871d54c"
+result = "ok"
+detail = "s289-n content/289/maps/n49_57.jm2: no line names greater_demon_4700; Grep returns 0 'greater_demon' matches; lines shown ('4: 0 21 33: zombie2', '12: 0 36 21: zombie2') are zombies. void-npc-greater-demon-4700: data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml line 21 = { id = \"greater_demon_4\", x = 3138, y = 3679, members = true }; 3138-3136 = local x 2, 3679-3648 = local z 31, so [2,31] matches; no greater_demon_4700 row exists in the file. Caveat: I read the working-tree copy of the Void file, not the pinned commit e235f58 (no shell access to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4701"
+claim_hash = "b4f2401771"
+result = "ok"
+detail = "s289-n content/289/maps/n49_57.jm2 (read in full): no line names greater_demon_4701; Grep for 'greater_demon' in the file returns 0 matches. The claim is an absence claim, so the number 4701 has no counterpart in the source by design."
+checked = "2026-12-08"
+by = "haiku-5.5"

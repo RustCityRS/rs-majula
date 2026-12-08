@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-barrel-rusty-anchor-cellar"
+claim_hash = "2699221d4b"
+result = "ok"
+detail = "Void spawn file (working tree, not verified at e235f58): 16 barrel_rusty_anchor_cellar rows, lines 3-18, world (x,z) 4380,5593 / 4380,5597 / 4381,5592 / 4381,5599 / 4382,5600 / 4382,5601 / 4383,5592 / 4383,5593 / 4383,5597 / 4383,5600 / 4384,5595 / 4385,5594 / 4385,5597 / 4385,5600 / 4386,5592 / 4386,5598. Local x,z = 28,25 / 28,29 / 29,24 / 29,31 / 30,32 / 30,33 / 31,24 / 31,25 / 31,29 / 31,32 / 32,27 / 33,26 / 33,29 / 33,32 / 34,24 / 34,30, matching the claim's list. Numbers checked: 16 (count matches), 4352/4415/5568/5631 bounds (all rows inside), line numbers 3-18 match. Source is Void, so this is code only, not a 2011 source; not marked source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-empty-barrel-rusty-anchor-cellar"
+claim_hash = "e305cc12d2"
+result = "ok"
+detail = "Void spawn file (working tree, not verified at e235f58): line 2 is empty_barrel_rusty_anchor_cellar at world 4381,5593, local 29,25. Count 1 matches the claim's 'Void 1'. Bounds 4352-4415 / 5568-5631 contain it. Void is code only, not a 2011 source; not marked source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-vkq2-pushable-barrel"
+claim_hash = "2dee117dc2"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml (working-tree copy read; Bash is disabled so e235f58 itself was not diffed). All 16 rows are in the square's bounds (x 4380-4386, z 5592-5601). Local coords are x-4352, z-5568. Rows match the claim in order: line 3 (4380,5593)=28,25; line 4 (4380,5597)=28,29; line 5 (4381,5592)=29,24; line 6 (4381,5599)=29,31; line 7 (4382,5600)=30,32; line 8 (4382,5601)=30,33; line 9 (4383,5592)=31,24; line 10 (4383,5593)=31,25; line 11 (4383,5597)=31,29; line 12 (4383,5600)=31,32; line 13 (4384,5595)=32,27; line 14 (4385,5594)=33,26; line 15 (4385,5597)=33,29; line 16 (4385,5600)=33,32; line 17 (4386,5592)=34,24; line 18 (4386,5598)=34,30. All are named barrel_rusty_anchor_cellar. No row is named vkq2_pushable_barrel, and a grep of the whole Void tree finds no vkq2_pushable_barrel. Rows have no level field, so no prefix. Numbers checked: bounds 4352/4415/5568/5631 match 68*64, 87*64 and +63; 16 rows and line numbers 3-18 match; the 1-based line numbering is taken from the file as read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-sokobeer-empty-barrel"
+claim_hash = "172f270bdf"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml (working-tree copy read; e235f58 not diffed, Bash disabled). Line 2 is { id = \"empty_barrel_rusty_anchor_cellar\", x = 4381, y = 5593 }, which is local 29,25 (4381-4352, 5593-5568). The row has no level field, so no prefix. No row is named vkq2_sokobeer_empty_barrel, and a grep of the whole Void tree finds none. Numbers checked: bounds 4352/4415/5568/5631 match 68*64, 87*64 and +63; local 29,25; line 2."
+checked = "2026-12-08"
+by = "haiku-5.5"

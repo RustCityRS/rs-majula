@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-big-snake"
+claim_hash = "03551210b4"
+result = "ok"
+detail = "void-npc-big-snake (data/area/kandarin/ape_atoll/crash_island/snake_pit/snake_pit.npc-spawns.toml, cited @e235f58): the file has 3 big_snake rows, at lines 2-4: (3021,5488), (3023,5486), (3025,5489). Converted to local (x-3008, z-5440): [13,48], [15,46], [17,49], matching the claim. The row has no level field, so no level prefix. Count 3 matches. The square bounds 3008-3071 / 5440-5503 are the 64-tile square for (47,85); the file has no bounds text, but all three tiles fall inside them. Caveat: I could not run git (Bash is disabled), so I did not confirm that commit e235f58 holds this content; I read the working-tree copy only. Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hundred-ilm-snake"
+claim_hash = "c3d5616794"
+result = "ok"
+detail = "Source void-npc-hundred-ilm-snake: data/area/kandarin/ape_atoll/crash_island/snake_pit/snake_pit.npc-spawns.toml (read from the Void working tree, not at commit e235f58; git show was unavailable in this session, so that commit is unverified). Lines 2-4 are: line 2 { id = \"big_snake\", x = 3021, y = 5488 }, line 3 { id = \"big_snake\", x = 3023, y = 5486 }, line 4 { id = \"big_snake\", x = 3025, y = 5489 }. Rows have no level field. Local coords with origin 3008,5440: 3021-3008=13, 5488-5440=48; 3023-3008=15, 5486-5440=46; 3025-3008=17, 5489-5440=49. These match the claim's 13,48 / 15,46 / 17,49. Grep for 'hundred_ilm' across ~/src/void returned no files, so no hundred_ilm_snake row exists. The square bounds 3008 and 5440 come from the claim, not the source file."
+checked = "2026-12-08"
+by = "haiku-5.5"

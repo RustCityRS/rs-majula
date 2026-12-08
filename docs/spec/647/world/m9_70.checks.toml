@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-ferret-dungeoneering"
+claim_hash = "3324e3f8c5"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (local main = e235f58; read from the working tree, git show not available). ferret_dungeoneering rows 360-363 are x=627,y=4490 / x=629,y=4519 / x=634,y=4533 / x=637,y=4507. Local = x-576, y-4480 gives 51,10 / 53,39 / 58,53 / 61,27, matching the claim. These are the only ferret_dungeoneering rows with y in 4480-4543 (rows 359 y=4420 and 364 y=4564 fall outside), so the count is 4. No level field on these rows. Numbers checked: 4 (count), 51,10 / 53,39 / 58,53 / 61,27 (local tiles), 360/361/362/363 (line numbers), 576/639/4480/4543 (mapsquare bounds from the spec header; the spawn tiles fall inside them, the bounds themselves are not in the source). Void code is judged for content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-2"
+claim_hash = "6078cd7cb9"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (local main = e235f58; working tree read). ferret_dungeoneering_2 rows 395-398: x=627,y=4524 / x=628,y=4483 / x=635,y=4540 / x=636,y=4500 -> local 51,44 / 52,3 / 59,60 / 60,20, matching the claim. Only these 4 rows of ferret_dungeoneering_2 have y in 4480-4543 (rows 392 y=4454 and 399 y=4582 are outside). No level field. Numbers checked: 4 (count), 51,44 / 52,3 / 59,60 / 60,20 (local tiles), 395/396/397/398 (line numbers), 576/639/4480/4543 (spec header bounds; spawn tiles are inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-3"
+claim_hash = "98678e371f"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (local main = e235f58; working tree read). ferret_dungeoneering_3 rows 430-433: x=626,y=4516 / x=627,y=4538 / x=630,y=4508 / x=635,y=4483 -> local 50,36 / 51,58 / 54,28 / 59,3, matching the claim. Only these 4 rows have y in 4480-4543 (row 429 y=4439 and row 434 y=4551 are outside). No level field. Numbers checked: 4 (count), 50,36 / 51,58 / 54,28 / 59,3 (local tiles), 430/431/432/433 (line numbers), 576/639/4480/4543 (spec header bounds; spawn tiles are inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-4"
+claim_hash = "9e079da4a9"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (local main = e235f58; working tree read). ferret_dungeoneering_4 rows 465-468: x=629,y=4502 / x=631,y=4539 / x=634,y=4517 / x=636,y=4492 -> local 53,22 / 55,59 / 58,37 / 60,12, matching the claim. Only these 4 rows have y in 4480-4543 (row 464 y=4442 and row 469 y=4586 are outside; row 472 y=4630 is also outside). No level field. Numbers checked: 4 (count), 53,22 / 55,59 / 58,37 / 60,12 (local tiles), 465/466/467/468 (line numbers), 576/639/4480/4543 (spec header bounds; spawn tiles are inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-5"
+claim_hash = "ecbe820bf1"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (local main = e235f58; working tree read). ferret_dungeoneering_5 rows 500-503: x=628,y=4533 / x=632,y=4501 / x=633,y=4524 / x=636,y=4485 -> local 52,53 / 56,21 / 57,44 / 60,5, matching the claim. Only these 4 rows have y in 4480-4543 (row 499 y=4456 and row 504 y=4571 are outside). No level field. Numbers checked: 4 (count), 52,53 / 56,21 / 57,44 / 60,5 (local tiles), 500/501/502/503 (line numbers), 576/639/4480/4543 (spec header bounds; spawn tiles are inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-blue"
+claim_hash = "063413fc93"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (read from the working tree; lines 395-398 match the cited lines): the string rand_pressure_pads_critter_blue appears nowhere in ~/src/void. The four cited tiles (world 627,4524 / 628,4483 / 635,4540 / 636,4500 = local 51,44 / 52,3 / 59,60 / 60,20) are rows named ferret_dungeoneering_2 (lines 395-398). The code does not contain the claimed NPC name at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-green"
+claim_hash = "b97459ec87"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (working tree; lines 465-468 match): rand_pressure_pads_critter_green appears nowhere in ~/src/void. The four cited tiles (local 53,22 / 55,59 / 58,37 / 60,12 = world 629,4502 / 631,4539 / 634,4517 / 636,4492) are rows named ferret_dungeoneering_4 (lines 465-468). The code does not contain the claimed NPC name at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-orange"
+claim_hash = "264b564656"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (working tree; lines 500-503 match): rand_pressure_pads_critter_orange appears nowhere in ~/src/void. The four cited tiles (local 52,53 / 56,21 / 57,44 / 60,5 = world 628,4533 / 632,4501 / 633,4524 / 636,4485) are rows named ferret_dungeoneering_5 (lines 500-503). The code does not contain the claimed NPC name at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-red"
+claim_hash = "a24f9ad883"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (working tree; lines 360-363 match): rand_pressure_pads_critter_red appears nowhere in ~/src/void. The four cited tiles (local 51,10 / 53,39 / 58,53 / 61,27 = world 627,4490 / 629,4519 / 634,4533 / 637,4507) are rows named ferret_dungeoneering (lines 360-363). The code does not contain the claimed NPC name at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-yellow"
+claim_hash = "34fca42d19"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (working tree; lines 430-433 match): rand_pressure_pads_critter_yellow appears nowhere in ~/src/void. The four cited tiles (local 50,36 / 51,58 / 54,28 / 59,3 = world 626,4516 / 627,4538 / 630,4508 / 635,4483) are rows named ferret_dungeoneering_3 (lines 430-433). The code does not contain the claimed NPC name at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"

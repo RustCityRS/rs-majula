@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "da977fb116"
+result = "ok"
+detail = "s289-n content/289/maps/n42_49.jm2 line 10 '0 44 40: monkey' and line 14 '0 54 23: monkey' (2 monkey spawns, level 0, matching tiles 0:44,40 and 0:54,23). No Void 'monkey' spawn is claimed; the Void monkey file has only monkey_brown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tribesman-doorman"
+claim_hash = "313930d810"
+result = "ok"
+detail = "s289-n n42_49.jm2 line 15 '0 57 16: tribesman_doorman' is the only tribesman_doorman spawn (1 spawn, level 0, tile 0:57,16). Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-saniboch"
+claim_hash = "ac16f68919"
+result = "ok"
+detail = "Void data/area/karamja/brimhaven/brimhaven.npc-spawns.toml (working tree; commit e235f58 not verified here): line 16 is saniboch at x 2744, y 3152, which is local 56,16 inside the square; it is the only saniboch row, so Void 1 as claimed. 289 content/289/maps/n42_49.jm2 has no saniboch; its nearest entry is line 15 tribesman_doorman at 0 57 16, a different tile. Numbers checked: 1, 56, 16, line 16, 2744, 3152."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "497e691020"
+result = "ok"
+detail = "289 content/289/maps/n42_49.jm2: snake at lines 11, 12, 13, 16, 17 = 0 45 29, 0 46 11, 0 51 33, 0 61 15, 0 63 30, so 289 5 as claimed. Void data/area/karamja/brimhaven/brimhaven.npc-spawns.toml (working tree; commit e235f58 not verified here): snake rows inside the square are lines 17 (2739,3169 = 51,33), 18 (2733,3165 = 45,29), 19 (2751,3166 = 63,30), 20 (2734,3147 = 46,11), 21 (2749,3151 = 61,15), so Void 5 with the tiles listed. Snake rows on lines 12-14 and 23 fall outside the bounds. Numbers checked: 289 5, Void 5, all ten tile coordinates, lines 17-21 and 11-17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tribesman"
+claim_hash = "83c7836e84"
+result = "ok"
+detail = "289 content/289/maps/n42_49.jm2: tribesman at lines 1-9 = 0 35 23, 0 36 22, 0 36 25, 0 37 27, 0 40 22, 0 41 22, 0 41 28, 0 42 26, 0 43 25, so 289 9 as claimed. Void data/area/karamja/karamja.npc-spawns.toml (working tree; commit e235f58 not verified here): tribesman at lines 277-285 = 2723,3159 (35,23), 2724,3158 (36,22), 2724,3161 (36,25), 2725,3163 (37,27), 2728,3158 (40,22), 2729,3158 (41,22), 2729,3164 (41,28), 2730,3162 (42,26), 2731,3161 (43,25), so Void 9 as claimed. Other tribesman rows are outside the bounds. Numbers checked: 289 9, Void 9, all nine tile coordinates, lines 277-285 and 1-9, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "e054c7469f"
+result = "ok"
+detail = "Void data/entity/npc/animal/monkey/monkey.npc-spawns.toml, read from the working tree (e235f58 not checked: Bash is disabled in this session). Lines 30 and 31 are the only monkey_brown rows inside x 2688-2751, z 3136-3199: line 30 (2742,3159) = local 54,23 and line 31 (2732,3176) = local 44,40. Count 2 matches, and the Void rows have no level field, so no level prefix. Other rows fall outside the box (e.g. line 30-31 are the only x values under 2752 in the file before line 42, and lines 42-53 start at x 2787). 289 content/289/maps/n42_49.jm2 (full file, 17 lines): line 10 '0 44 40: monkey' and line 14 '0 54 23: monkey'. Grep for 'monkey_brown' returns 0 matches; the 'monkey' rows are exactly 2. Numbers checked: 2688, 2751, 3136, 3199 (square bounds, from 42*64 and 49*64), 2 (Void count), 2 (289 row count), 44, 40, 54, 23, lines 30 and 31, and 0 (level). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

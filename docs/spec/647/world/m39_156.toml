@@ -50,14 +50,69 @@ kind = "cache"
 ref = "loc:horror_ladder_join"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n39_156.jm2"
+
+[[sources]]
+id = "void-npc-dagannoth-lighthouse-melee-92"
 kind = "void"
 ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n39_156.jm2"
+id = "void-npc-dagannoth-lighthouse-melee-92-1"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-lighthouse-melee-92-2"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-lighthouse-range-74"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-lighthouse-range-74-1"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-lighthouse-range-74-2"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagannoth-medium"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagannoth-medium-darker"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagannoth-medium-lighter"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagganoth-jr"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagganoth-jr-darker"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-dagganoth-jr-lighter"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -105,113 +160,125 @@ impl = "content/647/maps/l39_156.jm2:1"
 [[facts]]
 id = "npc-dagannoth-lighthouse-melee-92"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_melee_92: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:19,32 0:27,35]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_melee_92 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,32 (line 24) 27,35 (line 33)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_melee_92; it has rows named horror_dagannoth_medium (not dagannoth_lighthouse_melee_92) at level:x,z [0:19,32 0:27,35] (2 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-melee-92"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_melee_92"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-lighthouse-melee-92-1"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_melee_92_1: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:15,36 0:18,43 0:38,41]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_melee_92_1 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,36 (line 20) 18,43 (line 23) 38,41 (line 40)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_melee_92_1; it has rows named horror_dagannoth_medium_darker (not dagannoth_lighthouse_melee_92_1) at level:x,z [0:15,36 0:18,43 0:38,41] (3 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-melee-92-1"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_melee_92_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-lighthouse-melee-92-2"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_melee_92_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:23,47 0:31,40]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_melee_92_2 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,47 (line 28) 31,40 (line 38)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_melee_92_2; it has rows named horror_dagannoth_medium_lighter (not dagannoth_lighthouse_melee_92_2) at level:x,z [0:23,47 0:31,40] (2 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-melee-92-2"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_melee_92_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-lighthouse-range-74"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_range_74: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_range_74 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,34 (line 21) 22,43 (line 27) 24,34 (line 29) 26,44 (line 32) 31,35 (line 37)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_range_74; it has rows named horror_dagganoth_jr (not dagannoth_lighthouse_range_74) at level:x,z [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35] (5 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-range-74"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_range_74"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-lighthouse-range-74-1"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_range_74_1: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 +1]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_range_74_1 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,46 (line 25) 22,29 (line 26) 25,31 (line 30) 26,39 (line 31) 28,49 (line 35) 36,39 (line 39) 39,46 (line 41)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_range_74_1; it has rows named horror_dagganoth_jr_darker (not dagannoth_lighthouse_range_74_1) at level:x,z [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 0:39,46] (7 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-range-74-1"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_range_74_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-lighthouse-range-74-2"
 section = "spawns"
-claim = "Spawns of dagannoth_lighthouse_range_74_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:18,28 0:28,30 0:30,51]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_lighthouse_range_74_2 inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,28 (line 22) 28,30 (line 34) 30,51 (line 36)]. The 289 map file for this square has no spawn named dagannoth_lighthouse_range_74_2; it has rows named horror_dagganoth_jr_lighter (not dagannoth_lighthouse_range_74_2) at level:x,z [0:18,28 0:28,30 0:30,51] (3 rows in the file)"
+sources = ["s289-n", "void-npc-dagannoth-lighthouse-range-74-2"]
 status = "gap"
 see = "npcs/dagannoth_lighthouse_range_74_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagannoth-medium"
 section = "spawns"
-claim = "Spawns of horror_dagannoth_medium: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:19,32 0:27,35]; 289 [0:19,32 0:27,35]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagannoth_medium inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:19,32 0:27,35]"
+sources = ["s289-n", "void-npc-horror-dagannoth-medium"]
 status = "gap"
 see = "npcs/horror_dagannoth_medium"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:19,32 0:27,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagannoth-medium-darker"
 section = "spawns"
-claim = "Spawns of horror_dagannoth_medium_darker: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:15,36 0:18,43 0:38,41]; 289 [0:15,36 0:18,43 0:38,41]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagannoth_medium_darker inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:15,36 0:18,43 0:38,41]"
+sources = ["s289-n", "void-npc-horror-dagannoth-medium-darker"]
 status = "gap"
 see = "npcs/horror_dagannoth_medium_darker"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:15,36 0:18,43 0:38,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagannoth-medium-lighter"
 section = "spawns"
-claim = "Spawns of horror_dagannoth_medium_lighter: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:23,47 0:31,40]; 289 [0:23,47 0:31,40]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagannoth_medium_lighter inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:23,47 0:31,40]"
+sources = ["s289-n", "void-npc-horror-dagannoth-medium-lighter"]
 status = "gap"
 see = "npcs/horror_dagannoth_medium_lighter"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,47 0:31,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagganoth-jr"
 section = "spawns"
-claim = "Spawns of horror_dagganoth_jr: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35]; 289 [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagganoth_jr inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35]"
+sources = ["s289-n", "void-npc-horror-dagganoth-jr"]
 status = "gap"
 see = "npcs/horror_dagganoth_jr"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:17,34 0:22,43 0:24,34 0:26,44 0:31,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagganoth-jr-darker"
 section = "spawns"
-claim = "Spawns of horror_dagganoth_jr_darker: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 +1]; 289 [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 +1]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagganoth_jr_darker inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 +1]"
+sources = ["s289-n", "void-npc-horror-dagganoth-jr-darker"]
 status = "gap"
 see = "npcs/horror_dagganoth_jr_darker"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:19,46 0:22,29 0:25,31 0:26,39 0:28,49 0:36,39 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-dagganoth-jr-lighter"
 section = "spawns"
-claim = "Spawns of horror_dagganoth_jr_lighter: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:18,28 0:28,30 0:30,51]; 289 [0:18,28 0:28,30 0:30,51]"
-sources = ["s289-n"]
+claim = "Spawns of horror_dagganoth_jr_lighter inside this mapsquare (world x 2496-2559, z 9984-10047; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:18,28 0:28,30 0:30,51]"
+sources = ["s289-n", "void-npc-horror-dagganoth-jr-lighter"]
 status = "gap"
 see = "npcs/horror_dagganoth_jr_lighter"
 impl = "content/647/maps/n39_156.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:18,28 0:28,30 0:30,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

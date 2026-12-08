@@ -85,7 +85,82 @@ kind = "cache"
 ref = "loc:snow1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-butterfly-glacialis"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-snowy"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cerulean-twitch"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-erjolf-base"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-bird-polar"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-expert-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-polar-information"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-snow-tiger"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-sabreteeth"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah1-erjolf-canoe-multi"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah1-natural-historian-multi"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-natural-historian-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sabre-toothed-kebbit"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sabre-toothed-kyatt"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sapphire-glacialis"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snowy-knight"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
 
@@ -154,151 +229,167 @@ impl = "content/647/maps/l42_59.jm2:1"
 [[facts]]
 id = "npc-butterfly-glacialis"
 section = "spawns"
-claim = "Spawns of butterfly_glacialis: 647 file 16. Tiles (level:x,z): 647 [0:10,19 0:11,11 0:12,6 0:12,25 0:16,21 0:21,14 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named butterfly_glacialis; it has rows named sapphire_glacialis (not butterfly_glacialis) at Void local x,z (level: prefix only where the Void row has a level field) [10,19 (line 19) 11,11 (line 20) 12,6 (line 21) 12,25 (line 22) 16,21 (line 23) 21,14 (line 24) 25,7 (line 25) 26,18 (line 26) 47,12 (line 27) 53,7 (line 28) 1:15,46 (line 29) 1:20,46 (line 30) 1:27,32 (line 31) 1:32,29 (line 32) 1:32,58 (line 33) 1:46,47 (line 34)]"
+sources = ["void-npc-butterfly-glacialis"]
+status = "gap"
 see = "npcs/butterfly_glacialis"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:10,19 0:11,11 0:12,6 0:12,25 0:16,21 0:21,14 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-butterfly-snowy"
 section = "spawns"
-claim = "Spawns of butterfly_snowy: 647 file 12. Tiles (level:x,z): 647 [0:12,15 0:19,17 0:29,16 0:37,10 0:41,3 0:41,17 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named butterfly_snowy; it has rows named snowy_knight (not butterfly_snowy) at Void local x,z (level: prefix only where the Void row has a level field) [12,15 (line 7) 19,17 (line 8) 29,16 (line 9) 37,10 (line 10) 41,3 (line 11) 41,17 (line 12) 44,10 (line 13) 49,2 (line 14) 49,16 (line 15) 1:20,39 (line 16) 1:37,57 (line 17) 1:42,30 (line 18)]"
+sources = ["void-npc-butterfly-snowy"]
+status = "gap"
 see = "npcs/butterfly_snowy"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:12,15 0:19,17 0:29,16 0:37,10 0:41,3 0:41,17 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cerulean-twitch"
 section = "spawns"
-claim = "Spawns of cerulean_twitch: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:14,53 1:29,28 1:31,40 1:34,57 1:35,60]"
-sources = ["void-npc"]
+claim = "Spawns of cerulean_twitch inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:14,53 (line 2) 1:29,28 (line 3) 1:31,40 (line 4) 1:34,57 (line 5) 1:35,60 (line 6)]"
+sources = ["void-npc-cerulean-twitch"]
 status = "gap"
 see = "npcs/cerulean_twitch"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-erjolf-base"
 section = "spawns"
-claim = "Spawns of erjolf_base: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,18]"
-sources = ["void-npc"]
+claim = "Spawns of erjolf_base inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 66)]"
+sources = ["void-npc-erjolf-base"]
 status = "gap"
 see = "npcs/erjolf_base"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-bird-polar"
 section = "spawns"
-claim = "Spawns of hunting_bird_polar: 647 file 5. Tiles (level:x,z): 647 [1:14,53 1:29,28 1:31,40 1:34,57 1:35,60]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named hunting_bird_polar; it has rows named cerulean_twitch (not hunting_bird_polar) at Void local x,z (level: prefix only where the Void row has a level field) [1:14,53 (line 2) 1:29,28 (line 3) 1:31,40 (line 4) 1:34,57 (line 5) 1:35,60 (line 6)]"
+sources = ["void-npc-hunting-bird-polar"]
+status = "gap"
 see = "npcs/hunting_bird_polar"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:14,53 1:29,28 1:31,40 1:34,57 1:35,60]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hunting-expert-rellekka"
 section = "spawns"
-claim = "Spawns of hunting_expert_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:22,54]"
-sources = ["void-npc"]
+claim = "Spawns of hunting_expert_rellekka inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:22,54 (line 45)]"
+sources = ["void-npc-hunting-expert-rellekka"]
 status = "gap"
 see = "npcs/hunting_expert_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-polar-information"
 section = "spawns"
-claim = "Spawns of hunting_polar_information: 647 file 1. Tiles (level:x,z): 647 [1:22,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named hunting_polar_information; it has rows named hunting_expert_rellekka (not hunting_polar_information) at Void local x,z (level: prefix only where the Void row has a level field) [1:22,54 (line 45)]"
+sources = ["void-npc-hunting-polar-information"]
+status = "gap"
 see = "npcs/hunting_polar_information"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:22,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hunting-snow-tiger"
 section = "spawns"
-claim = "Spawns of hunting_snow_tiger: 647 file 6. Tiles (level:x,z): 647 [0:8,14 0:14,14 0:20,20 0:37,15 0:46,4 0:53,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named hunting_snow_tiger; it has rows named sabre_toothed_kyatt (not hunting_snow_tiger) at Void local x,z (level: prefix only where the Void row has a level field) [8,14 (line 39) 14,14 (line 40) 20,20 (line 41) 37,15 (line 42) 46,4 (line 43) 53,14 (line 44)]"
+sources = ["void-npc-hunting-snow-tiger"]
+status = "gap"
 see = "npcs/hunting_snow_tiger"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:8,14 0:14,14 0:20,20 0:37,15 0:46,4 0:53,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-sabreteeth"
 section = "spawns"
-claim = "Spawns of huntingbeast_sabreteeth: 647 file 4. Tiles (level:x,z): 647 [0:17,4 0:23,2 0:27,3 0:29,0]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named huntingbeast_sabreteeth; it has rows named sabre_toothed_kebbit (not huntingbeast_sabreteeth) at Void local x,z (level: prefix only where the Void row has a level field) [17,4 (line 35) 23,2 (line 36) 27,3 (line 37) 29,0 (line 38)]"
+sources = ["void-npc-huntingbeast-sabreteeth"]
+status = "gap"
 see = "npcs/huntingbeast_sabreteeth"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:17,4 0:23,2 0:27,3 0:29,0]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mah1-erjolf-canoe-multi"
 section = "spawns"
-claim = "Spawns of mah1_erjolf_canoe_multi: 647 file 1. Tiles (level:x,z): 647 [0:7,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named mah1_erjolf_canoe_multi; it has rows named erjolf_base (not mah1_erjolf_canoe_multi) at Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 66)]"
+sources = ["void-npc-mah1-erjolf-canoe-multi"]
+status = "gap"
 see = "npcs/mah1_erjolf_canoe_multi"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mah1-natural-historian-multi"
 section = "spawns"
-claim = "Spawns of mah1_natural_historian_multi: 647 file 1. Tiles (level:x,z): 647 [1:47,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named mah1_natural_historian_multi; it has rows named natural_historian_rellekka (not mah1_natural_historian_multi) at Void local x,z (level: prefix only where the Void row has a level field) [1:47,48 (line 67)]"
+sources = ["void-npc-mah1-natural-historian-multi"]
+status = "gap"
 see = "npcs/mah1_natural_historian_multi"
 impl = "content/647/maps/n42_59.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:47,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-natural-historian-rellekka"
 section = "spawns"
-claim = "Spawns of natural_historian_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:47,48]"
-sources = ["void-npc"]
+claim = "Spawns of natural_historian_rellekka inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:47,48 (line 67)]"
+sources = ["void-npc-natural-historian-rellekka"]
 status = "gap"
 see = "npcs/natural_historian_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sabre-toothed-kebbit"
 section = "spawns"
-claim = "Spawns of sabre_toothed_kebbit: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:17,4 0:23,2 0:27,3 0:29,0]"
-sources = ["void-npc"]
+claim = "Spawns of sabre_toothed_kebbit inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,4 (line 35) 23,2 (line 36) 27,3 (line 37) 29,0 (line 38)]"
+sources = ["void-npc-sabre-toothed-kebbit"]
 status = "gap"
 see = "npcs/sabre_toothed_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sabre-toothed-kyatt"
 section = "spawns"
-claim = "Spawns of sabre_toothed_kyatt: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:8,14 0:14,14 0:20,20 0:37,15 0:46,4 0:53,14]"
-sources = ["void-npc"]
+claim = "Spawns of sabre_toothed_kyatt inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,14 (line 39) 14,14 (line 40) 20,20 (line 41) 37,15 (line 42) 46,4 (line 43) 53,14 (line 44)]"
+sources = ["void-npc-sabre-toothed-kyatt"]
 status = "gap"
 see = "npcs/sabre_toothed_kyatt"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sapphire-glacialis"
 section = "spawns"
-claim = "Spawns of sapphire_glacialis: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:10,19 0:11,11 0:12,6 0:12,25 0:16,21 0:21,14 +10]"
-sources = ["void-npc"]
+claim = "Spawns of sapphire_glacialis inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,19 (line 19) 11,11 (line 20) 12,6 (line 21) 12,25 (line 22) 16,21 (line 23) 21,14 (line 24) 25,7 (line 25) 26,18 (line 26) 47,12 (line 27) 53,7 (line 28) 1:15,46 (line 29) 1:20,46 (line 30) 1:27,32 (line 31) 1:32,29 (line 32) 1:32,58 (line 33) 1:46,47 (line 34)]"
+sources = ["void-npc-sapphire-glacialis"]
 status = "gap"
 see = "npcs/sapphire_glacialis"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snowy-knight"
 section = "spawns"
-claim = "Spawns of snowy_knight: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:12,15 0:19,17 0:29,16 0:37,10 0:41,3 0:41,17 +6]"
-sources = ["void-npc"]
+claim = "Spawns of snowy_knight inside this mapsquare (world x 2688-2751, z 3776-3839; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,15 (line 7) 19,17 (line 8) 29,16 (line 9) 37,10 (line 10) 41,3 (line 11) 41,17 (line 12) 44,10 (line 13) 49,2 (line 14) 49,16 (line 15) 1:20,39 (line 16) 1:37,57 (line 17) 1:42,30 (line 18)]"
+sources = ["void-npc-snowy-knight"]
 status = "gap"
 see = "npcs/snowy_knight"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

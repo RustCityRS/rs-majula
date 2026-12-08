@@ -55,7 +55,12 @@ kind = "289"
 ref = "content/289/maps/n42_143.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mm-warehouse-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-ape-atoll"
 kind = "void"
 ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
 
@@ -106,18 +111,20 @@ impl = "content/647/maps/l42_143.jm2:1"
 [[facts]]
 id = "npc-mm-warehouse-spider"
 section = "spawns"
-claim = "Spawns of mm_warehouse_spider: 647 file 16, 289 16. Tiles (level:x,z): 647 [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 +10]; 289 [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 +10]"
-sources = ["s289-n"]
+claim = "Spawns of mm_warehouse_spider inside this mapsquare (world x 2688-2751, z 9152-9215; Void rows outside these bounds belong to other squares): 289 16. Tiles: 289 level:x,z [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 +10]"
+sources = ["s289-n", "void-npc-mm-warehouse-spider"]
 status = "gap"
 see = "npcs/mm_warehouse_spider"
 impl = "content/647/maps/n42_143.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 +10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-ape-atoll"
 section = "spawns"
-claim = "Spawns of spider_ape_atoll: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 +10]"
-sources = ["void-npc"]
+claim = "Spawns of spider_ape_atoll inside this mapsquare (world x 2688-2751, z 9152-9215; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,19 (line 59) 11,50 (line 60) 13,27 (line 61) 13,42 (line 62) 16,50 (line 63) 18,42 (line 64) 19,18 (line 65) 21,23 (line 66) 34,21 (line 67) 35,46 (line 68) 37,43 (line 69) 38,29 (line 70) 40,51 (line 71) 44,26 (line 72) 44,47 (line 73) 46,18 (line 74)]. The 289 map file for this square has no spawn named spider_ape_atoll; it has rows named mm_warehouse_spider (not spider_ape_atoll) at level:x,z [0:9,19 0:11,50 0:13,27 0:13,42 0:16,50 0:18,42 0:19,18 0:21,23 0:34,21 0:35,46 0:37,43 0:38,29 0:40,51 0:44,26 0:44,47 0:46,18] (16 rows in the file)"
+sources = ["s289-n", "void-npc-spider-ape-atoll"]
 status = "gap"
 see = "npcs/spider_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

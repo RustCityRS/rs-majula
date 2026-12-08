@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-jungle-eagle-eagles-eyrie"
+claim_hash = "4c432bcc2e"
+result = "ok"
+detail = "Void eagles_eyrie.npc-spawns.toml@e235f58 lines 4-5: jungle_eagle_eagles_eyrie at x=2516,y=9322 (line 4) and x=2523,y=9317 (line 5). Mapsquare origin is 2496,9280 (39*64, 145*64), so local coords are 20,42 and 27,37, both inside the bounds. Count is 2, and the rows have no level field, so there is no level prefix. Numbers checked: 2, 20, 42, 27, 37, lines 4 and 5, bounds 2496/2559/9280/9343. All match. Void is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-jungle"
+claim_hash = "ee50000c51"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml (working-tree copy; commit e235f58 not verified, Bash unavailable). No row contains 'eaglepeak' (case-sensitive search of the eagles_eyrie directory returned no matches). Line 4: jungle_eagle_eagles_eyrie at x=2516, y=9322 gives local 20,42 (2516-2496, 9322-9280), and the row has no level field so no level prefix. Line 5: jungle_eagle_eagles_eyrie at x=2523, y=9317 gives local 27,37. Numbers checked: bounds 2496/2559/9280/9343 (from the header, not the source; both rows fall inside), local 20/42/27/37 (all match), line 4 and line 5 (match). Void is later code, so this is judged only on whether the code says the claim, not on date."
+checked = "2026-12-08"
+by = "haiku-5.5"

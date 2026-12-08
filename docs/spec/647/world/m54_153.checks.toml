@@ -1,0 +1,250 @@
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "47bd0c1544"
+result = "ok"
+detail = "289 n54_153.jm2 giantrat rows: line 19 (0 24 38), 22 (0 28 32), 32 (0 39 20), 34 (0 46 14): 4 at level 0, matches the tile list. Line 34 appears only in the giant-rat lines of this same source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "d1a22f4c8c"
+result = "ok"
+detail = "289 n54_153.jm2 giantrat1 rows: line 1 (0 7 21), 2 (0 8 26), 11 (0 13 24): 3 at level 0, matches the tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin"
+claim_hash = "afb3aea145"
+result = "ok"
+detail = "289 n54_153.jm2 goblin rows: line 5 (0 10 6) only: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "648fdace9c"
+result = "ok"
+detail = "289 n54_153.jm2 goblin_armed rows: line 3 (0 9 5) only: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-helmet"
+claim_hash = "74e00b03b9"
+result = "ok"
+detail = "289 n54_153.jm2 goblin_helmet rows: line 4 (0 10 4) only: 1, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "d4bd703a77"
+result = "ok"
+detail = "289 n54_153.jm2 lines 7 and 13: '0 11 5: poisonspider' and '0 15 4: poisonspider' (2 spawns, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-harold-evans"
+claim_hash = "7f3d8d82e5"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 40: '3 48 45: route_harold_evans'. Grep for route_ lists every route spawn in the file (lines 36-45); route_harold_evans appears once, at level 3 (48,45)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-ivan-strom"
+claim_hash = "126b72ee12"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 38: '0 57 51: route_ivan_strom' and line 44: '3 57 51: route_ivan_strom'. Two spawns, levels 0 and 3, tile (57,51)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-polmafi-ferdygris"
+claim_hash = "df6984af7c"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 39: '0 58 46: route_polmafi_ferdygris' and line 45: '3 58 46: route_polmafi_ferdygris'. Two spawns, levels 0 and 3, tile (58,46)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-radigad-ponfit"
+claim_hash = "8688674b50"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 37: '0 53 39: route_radigad_ponfit' and line 43: '3 53 39: route_radigad_ponfit'. Two spawns, levels 0 and 3, tile (53,39)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-sani-piliu"
+claim_hash = "dcf3435227"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 42: '3 52 45: route_sani_piliu'. Only route_sani_piliu row in the file, at level 3 (52,45)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-route-veliaf-hurtz"
+claim_hash = "9edebc45dc"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 36: '0 50 46: route_veliaf_hurtz' and line 41: '3 50 46: route_veliaf_hurtz'. Two spawns, levels 0 and 3, tile (50,46)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "76ad5ec39e"
+result = "ok"
+detail = "289 n54_153.jm2 lines 6 and 14: 0 10 23 and 0 15 14 deadly_red_spider (2 total). Void npc-spawns.toml@e235f58 lines 60 and 61: deadly_red_spider at (3466,9815) and (3471,9806), local 10,23 and 15,14, no level field, so no prefix (2 total). Numbers checked: 289 count 2, Void count 2, tiles 10,23 / 15,14, level 0, lines 60/61 all match. Bounds 3456-3519 / 9792-9855 are the mapsquare frame (54*64, 153*64) and are not stated in either source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog"
+claim_hash = "40ea2f553b"
+result = "ok"
+detail = "289 n54_153.jm2 lines 10 and 12: 0 13 14 dog and 0 14 12 dog (2 total). Void npc-spawns.toml@e235f58 lines 87 and 88: dog at (3469,9806) and (3470,9804), local 13,14 and 14,12, no level field (2 total). Numbers checked: counts 2 and 2, tiles 13,14 / 14,12, level 0, lines 87/88 all match. Bounds are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harold-evans-meiyerditch-tunnels"
+claim_hash = "a2f40dc87f"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 line 53: harold_evans_meiyerditch_tunnels at (3504,9837) level 2, local 48,45 (1 total, level prefix 2 matches). 289 n54_153.jm2 has no name harold_evans_meiyerditch_tunnels (only route_harold_evans at 3 48 45, line 40), so the absence claim holds. Numbers checked: count 1, tile 48,45, level 2, line 53 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "4e331ba058"
+result = "ok"
+detail = "289 content/289/maps/n54_153.jm2 line 8: '0 13 4: hobgoblin_armed' (1 row, level 0). Void data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml line 28: hobgoblin_armed at (3469,9796), local 13,4, no level field, members=true (1 row in square). Numbers checked: counts 1 and 1, tile 13,4, level 0, line 28 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "ed01835861"
+result = "ok"
+detail = "289 n54_153.jm2 line 9: '0 13 5: hobgoblin_unarmed' (1 row, level 0). Void npc-spawns.toml line 27: hobgoblin_unarmed at (3469,9797), local 13,5, no level field (1 row in square). Numbers checked: counts 1 and 1, tile 13,5, level 0, line 27 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "23f364dac6"
+result = "ok"
+detail = "289 n54_153.jm2 rat rows: lines 15, 16, 17, 18, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 35 = 17 rows, all level 0, tiles 20,50 23,43 23,48 23,49 24,49 25,36 29,52 29,53 30,30 30,51 30,52 30,53 31,51 31,52 36,23 41,16 46,16. Void npc-spawns.toml lines 3-19: 17 rows named rat, no level field, local tiles 20,50 (line 3), 23,49 (4), 24,49 (5), 23,48 (6), 29,53 (7), 30,53 (8), 29,52 (9), 30,52 (10), 31,52 (11), 30,51 (12), 31,51 (13), 23,43 (14), 25,36 (15), 30,30 (16), 36,23 (17), 41,16 (18), 46,16 (19). Numbers checked: counts 17 and 17, every listed tile, level 0 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sani-piliu-meiyerditch-tunnels"
+claim_hash = "146210fd18"
+result = "ok"
+detail = "Void npc-spawns.toml line 52: sani_piliu_meiyerditch_tunnels at (3508,9837), local 52,45, level 2 (2:52,45); it is the only row with that name (count 1). 289 n54_153.jm2 has no sani_piliu_meiyerditch_tunnels name; it has route_sani_piliu only at 3 52 45 (line 42), which the claim does not cite as a tile. Numbers checked: count 1, tile 52,45, level 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "e7ee2e904b"
+result = "ok"
+detail = "Void working-tree spawns file, giant_rat rows in bounds: lines 20 (3480,9830 -> 24,38), 21 (3484,9824 -> 28,32), 22 (3495,9812 -> 39,20), 23 (3502,9806 -> 46,14), 85 (3479,9832 -> 23,40); 5 rows, none with a level field, matching 'Void 5' and the tile list. 289 n54_153.jm2: 'giantrat' at lines 19 (0 24 38), 22 (0 28 32), 32 (0 39 20), 34 (0 46 14); 4 rows, no 'giant_rat' name, matching the claim. Numbers checked: 5, 4, 23,40 / 24,38 / 28,32 / 39,20 / 46,14, lines 85/20/21/22/23, 19/22/32/34. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4926"
+claim_hash = "bba05cf31a"
+result = "ok"
+detail = "289 n54_153.jm2: no 'giant_rat_4926'; 'giantrat1' at lines 1 (0 7 21), 2 (0 8 26), 11 (0 13 24) = 3 rows, matching. Void working-tree file: no 'giant_rat_4926'; 'giant_rat_brimhaven' at line 24 (3463,9813 -> 7,21) and line 25 (3469,9816 -> 13,24), matching. Numbers checked: 3, 7,21, 8,26, 13,24, lines 24/25. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-brimhaven"
+claim_hash = "450a9ffc29"
+result = "ok"
+detail = "Void working-tree file: giant_rat_brimhaven at line 24 (3463,9813 -> 7,21) and line 25 (3469,9816 -> 13,24); 2 rows in bounds, no level field, matching 'Void 2'. 289 n54_153.jm2: no 'giant_rat_brimhaven'; 'giantrat1' at lines 1 (0 7 21), 2 (0 8 26), 11 (0 13 24) = 3 rows, matching. Numbers checked: 2, 3, 7,21, 13,24, 8,26, lines 24/25. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "4ee8b48a67"
+result = "ok"
+detail = "Void working-tree file: giant_rat_dark_injured at line 86 (3464,9818 -> 8,26); 1 row in bounds, matching 'Void 1'. 289 n54_153.jm2: no 'giant_rat_dark_injured'; 'giantrat1' at lines 1 (0 7 21), 2 (0 8 26), 11 (0 13 24) = 3 rows, matching. Numbers checked: 1, 3, 8,26, lines 86, 3 rows. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-12361"
+claim_hash = "f3e755906c"
+result = "ok"
+detail = "289 n54_153.jm2: no 'goblin_12361'; 'goblin_armed' at line 3 (0 9 5) = 1 row, matching. Void working-tree file: no 'goblin_12361'; 'goblin_light_grey_bald_spear' at line 26 (3465,9797 -> 9,5), matching. Numbers checked: 9,5, 1, line 26, line 3. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-bald-spear"
+claim_hash = "ba60c7a668"
+result = "ok"
+detail = "Void working-tree file: goblin_light_grey_bald_spear at line 26 (3465,9797 -> 9,5); 1 row in bounds, matching 'Void 1'. 289 n54_153.jm2: no 'goblin_light_grey_bald_spear'; 'goblin_armed' at line 3 (0 9 5) = 1 row, matching. Numbers checked: 1, 9,5, 1, line 26. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "b191ac90b9"
+result = "ok"
+detail = "289 n54_153.jm2: no 'hobgoblin'; 'hobgoblin_unarmed' at line 9 (0 13 5) = 1 row, matching. Void working-tree file: no plain 'hobgoblin'; 'hobgoblin_unarmed' at line 27 (3469,9797 -> 13,5), matching. Numbers checked: 1, 13,5, line 27. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ivan-strom-meiyerditch-tunnels"
+claim_hash = "3da7bca3ac"
+result = "ok"
+detail = "Void working-tree file: ivan_strom_meiyerditch_tunnels at line 58 (3513,9843 -> 57,51, no level) and line 59 (same tile, level = 2 -> 2:57,51); 2 rows in bounds, matching 'Void 2'. 289 n54_153.jm2: no 'ivan_strom_meiyerditch_tunnels'; 'route_ivan_strom' at line 38 (0 57 51) and line 44 (3 57 51) = 2 rows, matching. Numbers checked: 2, 57,51, 2, lines 58/59, 2 rows, 0/3 levels. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "70e927d12a"
+result = "ok"
+detail = "Void working-tree file: poison_spider rows at line 48 (3467,9797 -> 11,5) and line 49 (3471,9796 -> 15,4); 2 in bounds, matching 'Void 2'. 289 n54_153.jm2: no 'poison_spider'; 'poisonspider' at line 7 (0 11 5) and line 13 (0 15 4) = 2 rows, matching. Numbers checked: 2, 11,5, 15,4, lines 48/49, 2 rows. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-polmafi-ferdygris"
+claim_hash = "a5e68526ce"
+result = "ok"
+detail = "Void working-tree file: polmafi_ferdygris at line 56 (3514,9838 -> 58,46, no level) and line 57 (same tile, level = 2 -> 2:58,46); 2 rows in bounds, matching 'Void 2'. 289 n54_153.jm2: no 'polmafi_ferdygris'; 'route_polmafi_ferdygris' at line 39 (0 58 46) and line 45 (3 58 46) = 2 rows, matching. Numbers checked: 2, 58,46, 2, lines 56/57, 2 rows, 0/3 levels. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radigad-ponfit"
+claim_hash = "6032a145fb"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml, lines 54-55: radigad_ponfit x=3509, y=9831 (no level) and x=3509, y=9831 level=2. Local (3509-3456, 9831-9792) = 53,39. That is 2 rows, at 0:53,39 and 2:53,39, matching the claim. Bounds 3456-3519 / 9792-9855 contain the tile. Caveat: I read the working-tree file; I could not confirm it matches commit e235f58 because Bash is unavailable. 289 content/289/maps/n54_153.jm2 has no radigad_ponfit spawn; it has route_radigad_ponfit at 0:53,39 (line 37) and 3:53,39 (line 43), which does not contradict the Void rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veliaf-hurtz-meiyerditch-tunnels"
+claim_hash = "7ecff20ef6"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml, lines 50-51: veliaf_hurtz_meiyerditch_tunnels x=3506, y=9838 (no level) and x=3506, y=9838 level=2. Local (3506-3456, 9838-9792) = 50,46. That is 2 rows, at 0:50,46 and 2:50,46, matching the claim. Caveat: I read the working-tree file; I could not confirm it matches commit e235f58 because Bash is unavailable. 289 content/289/maps/n54_153.jm2 has no veliaf_hurtz_meiyerditch_tunnels spawn; it has route_veliaf_hurtz at 0:50,46 (line 36) and 3:50,46 (line 41), which does not contradict the Void rows."
+checked = "2026-12-08"
+by = "haiku-5.5"

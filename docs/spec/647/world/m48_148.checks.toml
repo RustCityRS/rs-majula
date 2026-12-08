@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-newbie-combat-instructor"
+claim_hash = "39f63bcbf7"
+result = "ok"
+detail = "289 content/289/maps/n48_148.jm2 line 12: '0 34 37: newbie_combat_instructor'. One spawn, level 0, local [34,37]. Count of 1 matches. Checked the 289 code only, as the rule for 289 sources requires."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-newbie-mining-instructor"
+claim_hash = "2f80bcf78b"
+result = "ok"
+detail = "289 content/289/maps/n48_148.jm2 line 1: '0 9 32: newbie_mining_instructor'. One spawn, level 0, local [9,32]. Count of 1 matches. Checked the 289 code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-newbiegiantrat"
+claim_hash = "32735fcd4a"
+result = "ok"
+detail = "289 content/289/maps/n48_148.jm2 lines 2-11 and 13-15: 13 rows of '0 x z: newbiegiantrat' at (26,47) (27,42) (28,45) (28,49) (30,41) (31,46) (31,49) (32,40) (33,42) (33,46) (35,44) (35,49) (37,46). The claimed first six and the +7 match, total 13, level 0. Checked the 289 code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-combat-instructor"
+claim_hash = "c51a6151a6"
+result = "ok"
+detail = "void data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58 line 24: { id = combat_instructor, x = 3106, y = 9509 }. Local = (3106-3072, 9509-9472) = 34,37. This is the only combat_instructor row in the file. Claim numbers: 1 row (matches), 34 and 37 (match local conversion), line 24 (matches), bounds 3072/3135/9472/9535 (square 48,148 arithmetic, not stated in the source; the Void row lies inside them). 289 content/289/maps/n48_148.jm2 line 12: 0 34 37 newbie_combat_instructor. Same tile, different id; it does not contradict the Void spawn, and the claim makes no assertion about 289 naming. Level prefix not applicable (Void row has no level field)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-tutorial-island"
+claim_hash = "9c300170b5"
+result = "ok"
+detail = "void data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58 lines 26-38, 13 giant_rat_tutorial_island rows, all with local = absolute minus (3072, 9472): line 26 (3098,9519)=26,47; line 27 (3099,9514)=27,42; line 28 (3100,9517)=28,45; line 29 (3100,9521)=28,49; line 30 (3102,9513)=30,41; line 31 (3103,9518)=31,46; line 32 (3103,9521)=31,49; line 33 (3104,9512)=32,40; line 34 (3105,9514)=33,42; line 35 (3105,9518)=33,46; line 36 (3107,9516)=35,44; line 37 (3107,9521)=35,49; line 38 (3109,9518)=37,46. All match the claim's 13 pairs and line numbers, and all rows lie inside the square bounds. Count 13 matches. 289 content/289/maps/n48_148.jm2 lines 2-11, 13-15: 13 newbiegiantrat rows at level 0 with the same 13 tiles (claim says 13 rows; matches). Bounds 3072/3135/9472/9535 are square-arithmetic, not stated in the sources."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mining-instructor"
+claim_hash = "3f169b67b1"
+result = "ok"
+detail = "void data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58 line 25: { id = mining_instructor, x = 3081, y = 9504 }. Local = (3081-3072, 9504-9472) = 9,32. Only mining_instructor row in the file; count 1 matches. 289 content/289/maps/n48_148.jm2 line 1: 0 9 32 newbie_mining_instructor. Same tile, different id; it does not contradict the Void spawn. Line 25 matches. Bounds 3072/3135/9472/9535 are square-arithmetic, not stated in the sources; the Void row lies inside them. Level prefix not applicable (Void row has no level field)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "1b462a4f24"
+result = "ok"
+detail = "Void working-tree file data/skill/dungeoneering/dungeoneering.npc-spawns.toml (not checked at commit e235f58: git was unavailable, so the commit hash is unverified). Rows with smuggler_dungeoneering in the square (x 64-127, y 5440-5503): lines 129-132 only, all with y=5445: x=73 (line 129), 87 (line 130), 103 (line 131), 119 (line 132). Numbers: count 4 = 4 rows; local x 9, 23, 39, 55 = 73-64, 87-64, 103-64, 119-64; local z 5 = 5445-5440; line numbers 129, 130, 131, 132 match; bounds 64, 127, 5440, 5503. No level field on these rows, so no level prefix is needed. Rows at y 5381-5429 (lines 113-128) and y 5509-5573 (lines 133-152) fall outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "6f187bcd6d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; not confirmed against e235f58). No line contains rand_smuggler anywhere in the file. smuggler_dungeoneering rows inside x 64-127, z 5440-5503: line 129 x=73 y=5445 -> local 9,5; line 130 x=87 y=5445 -> 23,5; line 131 x=103 y=5445 -> 39,5; line 132 x=119 y=5445 -> 55,5. Rows at y 5429 and below, and at y 5509 and above, are outside the square. Void rows carry no level field, so no level prefix. Numbers: the claim's local coordinates 9,5 / 23,5 / 39,5 / 55,5 and line numbers 129-132 all match the source after subtracting the square origin (64, 5440). The square bounds 64-127 and 5440-5503 are not written in the Void file; they come from the square definition, and every row listed falls inside them. Void source is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

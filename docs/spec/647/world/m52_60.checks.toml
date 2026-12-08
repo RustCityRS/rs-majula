@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-edward"
+claim_hash = "45b3077734"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 248 (working-tree copy; commit e235f58 not verified because Bash is disabled): { id = 'edward', x = 3354, y = 3884 }. Numbers: count 1 (one edward row in the file); local x 26 = 3354 - 3328; local z 44 = 3884 - 3840; line 248; bounds 3328-3391 and 3840-3903 both contain 3354/3884. The row has no level field, so no level prefix. Void is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-wilderness-capeseller-5"
+claim_hash = "c2d6bec67f"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (working tree, not verified at e235f58) line 248: { id = \"edward\", x = 3354, y = 3884 }, which is local [26,44] from origin 3328,3840. Grep for 'capeseller' across ~/src/void returns no matches, so no wilderness_capeseller_5 row exists. Numbers: 248 (line), 26,44 (matches 3354-3328, 3884-3840), 3328/3391/3840/3903 (square bounds from the mapsquare definition, not present in the Void file). Source is Void later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

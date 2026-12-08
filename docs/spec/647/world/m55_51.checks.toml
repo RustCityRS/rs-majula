@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-route-cyreg-paddlehorn"
+claim_hash = "e2f0cc3de0"
+result = "ok"
+detail = "289 content/289/maps/n55_51.jm2 line 1: '0 2 20: route_cyreg_paddlehorn'. That is one spawn at level 0, x 2, z 20, matching '1 at [0:2,20]'. Only one line in the file, so the count is 1. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-strange-old-man"
+claim_hash = "7850b94b5b"
+result = "ok"
+detail = "Void barrows.npc-spawns.toml@e235f58 line 3 is { id = 'strange_old_man', x = 3565, y = 3288 }, local 45,24 = [45,24 (line 3)]. It is the only other Void npc row inside the square bounds (grep), so 'Void 1' holds. 289 n55_51.jm2 has no strange_old_man spawn (single line, route_cyreg only). Numbers checked: 3520, 3583, 3264, 3327, 1, 45, 24, 3 (line), all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-crumbling-tome"
+claim_hash = "f3345664ce"
+result = "ok"
+detail = "Void barrows.item-spawns.toml@e235f58 line 3 is { id = 'crumbling_tome', x = 3571, y = 3312, delay = 100, members = true }, local 51,48 = [51,48 (line 3)]. Only one crumbling_tome row exists in the file, so 'Void 1' holds. delay = 100 matches 'Void rows give delay = 100'. Numbers checked: 3520, 3583, 3264, 3327, 1, 51, 48, 3 (line), 100, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "3886e0ddd3"
+result = "ok"
+detail = "Void barrows.item-spawns.toml@e235f58 line 4 is { id = 'spade', x = 3572, y = 3312, delay = 100, members = true }, local 52,48 = [52,48 (line 4)]. Only one spade row exists in the file, so 'Void 1' holds. delay = 100 matches. Numbers checked: 3520, 3583, 3264, 3327, 1, 52, 48, 4 (line), 100, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-barrows-oldman"
+claim_hash = "31c4ec9860"
+result = "ok"
+detail = "s289-n content/289/maps/n55_51.jm2 has one row, '0 2 20: route_cyreg_paddlehorn', and no barrows_oldman. Void data/minigame/barrows_brothers/barrows.npc-spawns.toml line 3 is { id = \"strange_old_man\", x = 3565, y = 3288 } (no level field), which is local 45,24 for square 55,51 (3565-3520, 3288-3264). No row named barrows_oldman appears anywhere in the file. Numbers checked: 45, 24, line 3, all found. Void commit e235f58 not verified: read the working-tree copy, Bash unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyreg-paddlehorn"
+claim_hash = "8027c353d0"
+result = "ok"
+detail = "Void barrows.npc-spawns.toml line 2 is { id = \"cyreg_paddlehorn\", x = 3522, y = 3284, members = true }, the only cyreg_paddlehorn row in the file. It is inside squares 3520-3583 / 3264-3327 and maps to local 2,20 (3522-3520, 3284-3264), so the count of 1 and the tile match. s289-n content/289/maps/n55_51.jm2 line 1 is '0 2 20: route_cyreg_paddlehorn' (wrapped in route_, not cyreg_paddlehorn), matching the claim's '(1 rows in the file)'. Numbers checked: 1, 2, 20, line 2, all found. Void commit e235f58 not verified: read the working-tree copy, Bash unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

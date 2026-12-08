@@ -1,0 +1,424 @@
+[[checks]]
+fact = "npc-apothecary"
+claim_hash = "c275a9d380"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 32: { id = apothecary, x = 1871, y = 5522 }. Local 1871-1856=15, 5522-5504=18 -> [15,18]. Only apothecary row in file, so count 1 holds. Bounds 1856-1919 / 5504-5567 match mapsquare 29,86 (29*64, 86*64). Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-defender-of-varrock-3"
+claim_hash = "f152f2417a"
+result = "ok"
+detail = "Void file line 40: { armoured_zombie_defender_of_varrock_3, x = 1888, y = 5560 } -> local 32,56. Line 41: x = 1889, y = 5561 -> local 33,57. Other _3 rows (lines 78-90) have y >= 5582, outside the square. Count 2 and tiles match. Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-defender-of-varrock-4"
+claim_hash = "f9e9ab1729"
+result = "ok"
+detail = "Void file line 42: x = 1889, y = 5567 -> local 33,63 (5567 is the square's inclusive top edge). Line 43: x = 1893, y = 5559 -> local 37,55. Line 44: x = 1895, y = 5562 -> local 39,58. Other _4 rows (lines 91-108) have y >= 5575, outside the square. Count 3 and tiles match. Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-defender-of-varrock-5"
+claim_hash = "9ee1d79383"
+result = "ok"
+detail = "Void file line 45: x = 1884, y = 5563 -> local 28,59. Line 46: x = 1888, y = 5565 -> local 32,61. Line 47: x = 1889, y = 5563 -> local 33,59. Other _5 rows (lines 109-122) have y >= 5582, outside the square. Count 3 and tiles match. Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baraek"
+claim_hash = "ca358bcd61"
+result = "ok"
+detail = "Void file line 15: { baraek, x = 1893, y = 5553 } -> local 37,49. Only baraek row in file, so count 1 holds. Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-defender-of-varrock"
+claim_hash = "f1d5ff8287"
+result = "ok"
+detail = "Void file line 21: { barbarian_defender_of_varrock, x = 1901, y = 5520 } -> local 45,16. Only barbarian_defender_of_varrock row in file, so count 1 holds. Working tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bartender-blue-moon-inn"
+claim_hash = "fb2a8a3d99"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 36: bartender_blue_moon_inn x=1902 y=5517 members=true, no level field. Local = (1902-1856, 5517-5504) = 46,13. Count 1 in square. Numbers checked: 1856/1919/5504/5567 (square bounds), 1, 46, 13, 36, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-benny"
+claim_hash = "09e9495b63"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 28: benny x=1895 y=5550, no level field. Local = (39,46). Count 1 in square. Numbers checked: 1, 39, 46, 28, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charlie-the-tramp"
+claim_hash = "3df6aa1303"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 33: charlie_the_tramp x=1884 y=5509, no level field. Local = (28,5). Count 1 in square. Numbers checked: 1, 28, 5, 33, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-blue-moon-inn"
+claim_hash = "4b468c6abc"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 22: cook_blue_moon_inn x=1906 y=5519, no level field. Local = (50,15). Count 1 in square. Numbers checked: 1, 50, 15, 22, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dr-harlow"
+claim_hash = "669a794e6d"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 37: dr_harlow x=1898 y=5515, no level field. Local = (42,11). Count 1 in square. Numbers checked: 1, 42, 11, 37, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-varrock"
+claim_hash = "05089a2e28"
+result = "ok"
+detail = "defender_of_varrock.npc-spawns.toml line 25: guard_varrock x=1856 y=5519, no level field. Local = (0,15). The file's other guard_varrock row (line 53, y=5614) is outside z 5504-5567, so count 1 in square. Numbers checked: 1, 0, 15, 25, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gypsy-aris"
+claim_hash = "37a34783c2"
+result = "ok"
+detail = "demon_slayer.npc-spawns.toml line 3: gypsy_aris x=1878 y=5542, no level field. Local = (22,38). Only gypsy_aris row in the file. Numbers checked: 1, 22, 38, 3, all match. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horvik"
+claim_hash = "8ee6627867"
+result = "ok"
+detail = "void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 17: { id = 'horvik', x = 1905, y = 5556 } = local 49,52. It is the only horvik row in that file. The horvik row at 3229,3438 in data/area/misthalin/varrock/varrock.npc-spawns.toml line 196 is outside the square. Numbers checked: count 1, tile 49,52, line 17, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iffie"
+claim_hash = "bd5f3ce26d"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npc-spawns.toml line 78: { id = 'iffie', x = 1880, y = 5537, direction = 'SOUTH' } = local 24,33. The iffie row at line 77 (3204,3419) is outside the square. Numbers checked: count 1, tile 24,33, line 78, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "48c125732e"
+result = "ok"
+detail = "void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 35: { id = 'imp', x = 1914, y = 5508 } = local 58,4. The imp row at line 59 (1910,5624) is outside the square. Numbers checked: count 1, tile 58,4, line 35, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jonny-the-beard"
+claim_hash = "fba264fc12"
+result = "ok"
+detail = "void defender_of_varrock.npc-spawns.toml line 34: { id = 'jonny_the_beard', x = 1899, y = 5513 } = local 43,9. It is the only jonny_the_beard row. Numbers checked: count 1, tile 43,9, line 34, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lowe"
+claim_hash = "ede488291c"
+result = "ok"
+detail = "void defender_of_varrock.npc-spawns.toml line 18: { id = 'lowe', x = 1908, y = 5541 } = local 52,37. It is the only lowe row in the file. Numbers checked: count 1, tile 52,37, line 18, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock"
+claim_hash = "1387d5f1b0"
+result = "ok"
+detail = "void defender_of_varrock.npc-spawns.toml line 5: { id = 'man_varrock', x = 1910, y = 5516 } = local 54,12; line 6: { id = 'man_varrock', x = 1913, y = 5524 } = local 57,20. These are the only two man_varrock rows in the file. Numbers checked: count 2, tiles 54,12 and 57,20, lines 5 and 6, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock-2"
+claim_hash = "bd7695dce9"
+result = "ok"
+detail = "void defender_of_varrock.npc-spawns.toml line 7: { id = 'man_varrock_2', x = 1870, y = 5514 } = local 14,10; line 8: x = 1914, y = 5524 = local 58,20; line 9: x = 1907, y = 5517, level = 1 = local 1:51,13. These are the only three man_varrock_2 rows in the file. Numbers checked: count 3, tiles, level 1 on line 9, lines 7/8/9, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock-3"
+claim_hash = "9eb92dff5a"
+result = "ok"
+detail = "void defender_of_varrock.npc-spawns.toml line 26: { id = 'man_varrock_3', x = 1907, y = 5513, level = 1 } = local 1:51,9. It is the only man_varrock_3 row in the file. Numbers checked: count 1, tile 51,9, level 1, line 26, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-varrock"
+claim_hash = "d3e99fdab2"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 3: one row, market_guard_varrock x=1890 y=5543. Local 1890-1856=34, 5543-5504=39. Count 1, line 3 match. Bounds 1856-1919 / 5504-5567 are the square frame (29*64, 86*64), not stated in the file; the world coords fall inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sani"
+claim_hash = "ca1d2da6ce"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 11: one row, sani x=1863 y=5541. Local 1863-1856=7, 5541-5504=37. Count 1, line 11 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilop"
+claim_hash = "f4641f35e6"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 38: one row, shilop x=1897 y=5552. Local 1897-1856=41, 5552-5504=48. Count 1, line 38 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shop-assistant-varrock"
+claim_hash = "0135e7830a"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 13: one row, shop_assistant_varrock x=1893 y=5529. Local 1893-1856=37, 5529-5504=25. Count 1, line 13 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-varrock"
+claim_hash = "d4b9d40134"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 12: one row, shopkeeper_varrock x=1894 y=5533. Local 1894-1856=38, 5533-5504=29. Count 1, line 12 match (line 19 is sword_shopkeeper_varrock, a different id). Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-defender-of-varrock"
+claim_hash = "25ae9fcc90"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 23: one row, stray_dog_defender_of_varrock x=1876 y=5517. Local 1876-1856=20, 5517-5504=13. Count 1, line 23 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-defender-of-varrock-2"
+claim_hash = "815b3af89e"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 24: one row, stray_dog_defender_of_varrock_2 x=1909 y=5512. Local 1909-1856=53, 5512-5504=8. Count 1, line 24 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-shop-assistant-varrock"
+claim_hash = "549372d389"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 20: one row, sword_shop_assistant_varrock x=1881 y=5517. Local 1881-1856=25, 5517-5504=13. Count 1, line 20 match. Bounds are the square frame, world coords inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-shopkeeper-varrock"
+claim_hash = "9f953187f5"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 19: sword_shopkeeper_varrock x=1879 y=5515, which is local 23,11 (1879-1856, 5515-5504). It is the only in-square row for this id, so the count is 1. No level field, matching the claim. Read from the Void working tree; commit e235f58 not checked (git unavailable). Void code judged on content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thessalia"
+claim_hash = "828cad49fe"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 16: thessalia x=1880 y=5535, which is local 24,31. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang"
+claim_hash = "5ecef3f3f0"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 29: thief_black_arm_gang x=1906 y=5509, which is local 50,5. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-blonde"
+claim_hash = "0d9e6fb242"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 31: thief_black_arm_gang_blonde x=1861 y=5508, which is local 5,4. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-black-arm-gang-red"
+claim_hash = "82bcd35a38"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 30: thief_black_arm_gang_red x=1860 y=5507, which is local 4,3. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp-varrock"
+claim_hash = "5f460e7959"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 2: tramp_varrock x=1911 y=5519, which is local 55,15. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp-varrock-2"
+claim_hash = "8fb9d81d69"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 10: tramp_varrock_2 x=1904 y=5530, which is local 48,26. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-urist-loric"
+claim_hash = "9203bb316e"
+result = "ok"
+detail = "Void defender_of_varrock.npc-spawns.toml line 4: urist_loric x=1898 y=5542, which is local 42,38. Only in-square row, count 1. No level field. Read from the Void working tree; e235f58 not checked. Content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilough"
+claim_hash = "6eab058152"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 39: { id = \"wilough\", x = 1897, y = 5553 }, no level field. Local tile = (1897-1856, 5553-5504) = (41,49). Only wilough row inside the square. Other wilough row, data/area/misthalin/varrock/varrock.npc-spawns.toml:358 (3221,3435), is outside the bounds. Numbers: count 1 = one row; 41,49 = computed local tile, matches; line 39 matches; 1856/1919/5504/5567 are the square frame (29*64, 86*64, +63), not stated by the source, and 1897,5553 lie inside. Read the working-tree file; not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-varrock"
+claim_hash = "c778391415"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 27: { id = \"woman_varrock\", x = 1894, y = 5513 }, no level field. Local tile = (1894-1856, 5513-5504) = (38,9). Only woman_varrock row inside the square. Other woman_varrock rows, data/area/misthalin/varrock/varrock.npc-spawns.toml:243-244 (3218,3395 and 3279,3496), are outside the bounds. Numbers: count 1 = one row; 38,9 = computed local tile, matches; line 27 matches; 1856/1919/5504/5567 are the square frame (29*64, 86*64, +63), not stated by the source, and 1894,5513 lie inside. Read the working-tree file; not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zaff"
+claim_hash = "8e9f99afcc"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 14: { id = \"zaff\", x = 1879, y = 5551 }, no level field. Local tile = (1879-1856, 5551-5504) = (23,47). Only zaff row inside the square. Other zaff row, data/area/misthalin/varrock/varrock.npc-spawns.toml:195 (3203,3433), is outside the bounds. Numbers: count 1 = one row; 23,47 = computed local tile, matches; line 14 matches; 1856/1919/5504/5567 are the square frame (29*64, 86*64, +63), not stated by the source, and 1879,5551 lie inside. Read the working-tree file; not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aide-tutor-smithing-master"
+claim_hash = "4cd36dc065"
+result = "ok"
+detail = "Source void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml (commit e235f58; working tree read, commit not verified): line 11 is { id = 'sani', x = 1863, y = 5541 }, which is local 7,37 (1863-1856, 5541-5504). No row named aide_tutor_smithing_master in that file or in demon_slayer.npc-spawns.toml; a search of void/data for the id finds none. Bounds 1856/1919/5504/5567 are 29x64, 86x64 and +63 (mapsquare arithmetic), not stated in the source. Void code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-8161"
+claim_hash = "2a5ef00b50"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 40 is armoured_zombie_defender_of_varrock_3 at 1888,5560 = local 32,56; line 41 is armoured_zombie_defender_of_varrock_3 at 1889,5561 = local 33,57. No armoured_zombie_8161 id anywhere in void/data. Other _3 rows (lines 78-90) have z >= 5582, outside the square. Numbers checked: 32, 56, 40, 33, 57, 41, 3 all match. Bounds are mapsquare arithmetic (see npc-aide-tutor-smithing-master)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-8162"
+claim_hash = "e31122b3c2"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 42 is armoured_zombie_defender_of_varrock_4 at 1889,5567 = local 33,63; line 43 at 1893,5559 = local 37,55; line 44 at 1895,5562 = local 39,58. No armoured_zombie_8162 id in void/data. Other _4 rows (lines 91-108) have z >= 5575, outside the square. Numbers checked: 33, 63, 42, 37, 55, 43, 39, 58, 44, 4 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armoured-zombie-8163"
+claim_hash = "5c630171d0"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 45 is armoured_zombie_defender_of_varrock_5 at 1884,5563 = local 28,59; line 46 at 1888,5565 = local 32,61; line 47 at 1889,5563 = local 33,59. No armoured_zombie_8163 id in void/data. Other _5 rows (lines 109-122) have z >= 5582 or are outside the square. Numbers checked: 28, 59, 45, 32, 61, 46, 33, 47, 5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarianwoman-varrock"
+claim_hash = "55ad686884"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 21 is { id = 'barbarian_defender_of_varrock', x = 1901, y = 5520 } = local 45,16. No barbarianwoman_varrock id in void/data. Numbers checked: 45, 16, 21 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-stray"
+claim_hash = "07cf7e03cc"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 23 is { id = 'stray_dog_defender_of_varrock', x = 1876, y = 5517 } = local 20,13. No dog_stray id in void/data. Numbers checked: 20, 13, 23 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-stray2"
+claim_hash = "bea1a9491b"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 24 is { id = 'stray_dog_defender_of_varrock_2', x = 1909, y = 5512, members = true } = local 53,8. No dog_stray2 id in void/data. Numbers checked: 53, 8, 24 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gypsy-aris-9362"
+claim_hash = "e071af59f2"
+result = "ok"
+detail = "Source void data/quest/free/demon_slayer/demon_slayer.npc-spawns.toml (e235f58, working tree): line 3 is { id = 'gypsy_aris', x = 1878, y = 5542 } = local 22,38. No gypsy_aris_9362 id in void/data. Numbers checked: 22, 38, 3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horvik-the-armourer"
+claim_hash = "71fcb23b0e"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 17 is { id = 'horvik', x = 1905, y = 5556 } = local 49,52. No horvik_the_armourer id in void/data. Numbers checked: 49, 52, 17 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-motwl-imp-3"
+claim_hash = "0903b01130"
+result = "ok"
+detail = "Source void defender_of_varrock.npc-spawns.toml (e235f58, working tree): line 28 is { id = 'benny', x = 1895, y = 5550 } = local 39,46. No motwl_imp_3 id in void/data. Numbers checked: 39, 46, 28 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-zaff"
+claim_hash = "b7a49f887f"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 14: { id = \"zaff\", x = 1879, y = 5551 }. Local x,z = 1879-1856 = 23, 5551-5504 = 47, matching [23,47]. No row named surok_zaff in this file. The row has no level field, so no level prefix. Numbers checked: 1856, 1919, 5504, 5567 (square bounds, from the task framing, not stated in the Void file; the row sits inside them), 23, 47, 14. Checked the working tree of ~/src/void, not commit e235f58 directly (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramppg"
+claim_hash = "42514b7842"
+result = "ok"
+detail = "Void data/quest/members/defender_of_varrock/defender_of_varrock.npc-spawns.toml line 33: { id = \"charlie_the_tramp\", x = 1884, y = 5509 }. Local x,z = 1884-1856 = 28, 5509-5504 = 5, matching [28,5]. No row named tramppg in this file. No level field, so no level prefix. Numbers checked: 1856, 1919, 5504, 5567 (square bounds, from the task framing, not stated in the Void file; the row sits inside them), 28, 5, 33. Checked the working tree of ~/src/void, not commit e235f58 directly (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-granny-1"
+claim_hash = "557efc59c5"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 78: { id = \"iffie\", x = 1880, y = 5537, direction = \"SOUTH\" }. Local x,z = 1880-1856 = 24, 5537-5504 = 33, matching [24,33]. No row named varrock_granny_1 in this file. The row has no level field, so no level prefix. Numbers checked: 1856, 1919, 5504, 5567 (square bounds, from the task framing, not stated in the Void file; the row sits inside them), 24, 33, 78. Checked the working tree of ~/src/void, not commit e235f58 directly (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

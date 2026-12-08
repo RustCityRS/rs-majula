@@ -1,0 +1,961 @@
+[[checks]]
+fact = "npc-aris"
+claim_hash = "fff26484e1"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 2: '0 3 32: aris' (level 0, local x=3, z=32). Only aris line in the file. Matches '289 1 at [0:3,32]'. 289 is later code, cited for the gap, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "b9831eaa31"
+result = "ok"
+detail = "289 n50_53.jm2 lines 27, 29, 31: '0 53 26: banker1', '0 54 26: banker1', '0 56 26: banker1'. Grep of the whole file finds no other banker1 line, so 289 3 at [0:53,26 0:54,26 0:56,26]. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "547ac73ba2"
+result = "ok"
+detail = "289 n50_53.jm2 lines 25 and 28: '0 52 26: banker2', '0 54 25: banker2'. Grep finds no other banker2 line, so 289 2 at [0:52,26 0:54,25]. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-woman"
+claim_hash = "23e1023008"
+result = "ok"
+detail = "289 n50_53.jm2 line 15: '0 25 3: barbarian_woman' (289 1 at [0:25,3]). Only barbarian_woman line in the file. No barbarian_woman in the void varrock.npc-spawns.toml, which matches the claim (no Void count). 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bioguard1"
+claim_hash = "908e31c30d"
+result = "ok"
+detail = "289 n50_53.jm2 line 33 '0 63 15: bioguard1'; only bioguard1 line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bluemoon-bartender"
+claim_hash = "c1c772578c"
+result = "ok"
+detail = "289 n50_53.jm2 line 16 '0 26 7: bluemoon_bartender'; only bluemoon_bartender line in the file. No bluemoon_bartender in the Void varrock data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-curator"
+claim_hash = "7d0d6e41bf"
+result = "ok"
+detail = "289 n50_53.jm2 line 30 '0 55 53: curator'; only curator line in the file. No plain 'curator' spawn in Void data (only curator_haig_halen)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalassistant2"
+claim_hash = "df24e988ff"
+result = "ok"
+detail = "Numbers: count 1, level 0, tile 17,19. 289 content/289/maps/n50_53.jm2 line 7: '0 17 19: generalassistant2' (one match only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalshopkeeper2"
+claim_hash = "fc0ab8c042"
+result = "ok"
+detail = "Numbers: count 1, level 0, tile 18,23. 289 content/289/maps/n50_53.jm2 line 8: '0 18 23: generalshopkeeper2' (one match only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horvik-the-armourer"
+claim_hash = "45af1b82fb"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 17: '0 29 46: horvik_the_armourer', the only horvik_the_armourer line. So 289 1 at [0:29,46]. Number 1 matches. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "c1e6014efa"
+result = "ok"
+detail = "289 n50_53.jm2 line 13: '0 23 6: man', line 20: '0 37 14: man', line 24: '0 45 3: man'. Those are the only man lines, so 289 3 at [0:23,6 0:37,14 0:45,3]. Number 3 matches. No Void row is claimed. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "d8cbbf0fe2"
+result = "ok"
+detail = "289 n50_53.jm2 line 32: '0 61 10: man2', the only man2 line, so 289 1 at [0:61,10]. Number 1 matches. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "239aeceb31"
+result = "ok"
+detail = "289 n50_53.jm2 line 22: '0 38 14: man3' and line 34: '1 31 7: man3'. Those are the only man3 lines, so 289 2 at [0:38,14 1:31,7]. Numbers 2, 0, 38, 14, 1, 31, 7 match. 289 is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "19ffa7bbc2"
+result = "ok"
+detail = "Numbers: 289 count 1 (only rat row, line 23 '0 43 1: rat'); level 0, x 43, z 1 matches [0:43,1]. Code source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romeo"
+claim_hash = "483dbf9411"
+result = "ok"
+detail = "Numbers: 289 count 1 (line 6 '0 11 33: romeo'); level 0, x 11, z 33 matches [0:11,33]. Code source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "f3635c35e4"
+result = "ok"
+detail = "289 n50_53.jm2 line 21: '0 38 0: spider'. Count 1, level 0, tile (38,0) all match. Only one spider row in the 289 file. The IMPL GAP line in the note is not part of the claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swordshop1"
+claim_hash = "9d6eeb0527"
+result = "ok"
+detail = "289 n50_53.jm2 line 1: '0 3 5: swordshop1'. Count 1, level 0, tile (3,5) all match. Only one swordshop1 row in the 289 file. The IMPL GAP and note lines were not part of the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swordshop2"
+claim_hash = "cb0c3b78d1"
+result = "ok"
+detail = "289 n50_53.jm2 line 5: '0 5 7: swordshop2'. One spawn, level 0, local 5,7. Numbers checked: 1 spawn, 0:5,7 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp"
+claim_hash = "059a602bcd"
+result = "ok"
+detail = "289 line 19: '0 35 9: tramp' (level 0, 35,9). Numbers checked: 289 1, 0:35,9 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman2"
+claim_hash = "06f2a1f30f"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 14 '0 23 9: woman2'. Numbers: 289 count 1 (matches '289 1'); tile 0:23,9 matches; mapsquare bounds 3200-3263 / 3392-3455 match n50_53."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-platebody"
+claim_hash = "c74af28eba"
+result = "ok"
+detail = "289 o50_53.jm2:7 '0 54 61: iron_platebody 1' -> 289 count 1 at 0:54,61. No iron_platebody ground row in Void item-spawns (only shop stock matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-platelegs"
+claim_hash = "67fc3074f1"
+result = "ok"
+detail = "289 o50_53.jm2:6 '0 54 60: iron_platelegs 1' -> 289 count 1 at 0:54,60. No iron_platelegs ground row in Void item-spawns (only shop stock matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-sword"
+claim_hash = "d016463da1"
+result = "ok"
+detail = "289 o50_53.jm2:5 '0 54 59: iron_sword 1' -> 289 count 1 at 0:54,59. No iron_sword ground row in Void item-spawns (only shop stock matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-armour"
+claim_hash = "1a8568f7bd"
+result = "ok"
+detail = "289 o50_53.jm2:4 '0 44 6: leather_armour 1' -> 289 count 1 at 0:44,6. No Void leather_armour ground row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-lit-candle"
+claim_hash = "53f7c63add"
+result = "ok"
+detail = "289 o50_53.jm2:8 '1 8 3: lit_candle 1' -> 289 count 1 at 1:8,3. No lit_candle ground row in Void item-spawns."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-pot-empty"
+claim_hash = "08bf42a9c4"
+result = "ok"
+detail = "289 content/289/maps/o50_53.jm2 line 1: '0 32 7: pot_empty 1' (1 pot_empty, level 0, local x,z 32,7). Numbers checked: count 1, level 0, 32, 7. All match. No Void source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-art-critic-jacques"
+claim_hash = "2ccfe4005b"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml@e235f58 line 256 art_critic_jacques at 3257,3454 level 2 = local 2:57,62; it is the only in-square row (count 1). 289 n50_53.jm2 has no art_critic_jacques line. Numbers checked: 1, 2, 57, 62, 256."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ash-cleaner"
+claim_hash = "e97a9e9fab"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml@e235f58 line 76 ash_cleaner at 3250,3429 = local 50,37; the only ash_cleaner row (count 1). 289 n50_53.jm2 has no ash_cleaner line. Numbers checked: 1, 50, 37, 76."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aubury"
+claim_hash = "8ea6794c62"
+result = "ok"
+detail = "289 n50_53.jm2 line 26 '0 53 10: aubury' is the only aubury (count 1 matches 289 1, tile 0:53,10). Void varrock.npc-spawns.toml@e235f58 line 79 aubury at 3253,3402 = local 53,10; the only Void aubury (count 1). Numbers checked: 1, 0, 53, 10, 79."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baraek"
+claim_hash = "dc775aec38"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 9: '0 18 43: baraek' (only baraek row, count 1). Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 81: baraek x=3217 y=3435 (only baraek row, count 1), local 3217-3200=17, 3435-3392=43. Numbers checked: 289 count 1, Void count 1, level 0, 18, 43, 17, 43, line 81 all found. Bounds 3200/3263/3392/3455 follow from mapsquare 50,53 (50*64, 53*64, +63). Void file read from the working tree; its line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barnabus-hurma"
+claim_hash = "1a4ef3d42e"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 258: barnabus_hurma x=3255 y=3442 (only row), local 3255-3200=55, 3442-3392=50. 289 content/289/maps/n50_53.jm2 has no barnabus_hurma row. Numbers checked: Void 1, 55, 50, line 258 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-benny"
+claim_hash = "12b0c5b81b"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 245: benny x=3219 y=3432 (only benny row), local 3219-3200=19, 3432-3392=40. 289 n50_53.jm2 has no benny row. Numbers checked: Void 1, 19, 40, line 245 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caden-azro"
+claim_hash = "ca5debd31f"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 260: caden_azro x=3259 y=3443 (only row), local 3259-3200=59, 3443-3392=51. 289 n50_53.jm2 has no caden_azro row. Numbers checked: Void 1, 59, 51, line 260 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-blue-moon-inn"
+claim_hash = "6ed45fb64e"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 204: cook_blue_moon_inn x=3230 y=3401 (only row), local 3230-3200=30, 3401-3392=9. 289 n50_53.jm2 has no cook_blue_moon_inn row. Numbers checked: Void 1, 30, 9, line 204 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-curator-haig-halen"
+claim_hash = "475f801ecc"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 327: curator_haig_halen x=3257 y=3447 (only row), local 3257-3200=57, 3447-3392=55. 289 n50_53.jm2 has no curator_haig_halen row (its 'curator' at 0 55 53, line 30, is a different name). Numbers checked: Void 1, 57, 55, line 327 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dealga"
+claim_hash = "16f2d92aaf"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 119: dealga x=3206 y=3400 (only row, members=true), local 3206-3200=6, 3400-3392=8. 289 n50_53.jm2 has no dealga row. Numbers checked: Void 1, 6, 8, line 119 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dr-harlow"
+claim_hash = "0480e3ace7"
+result = "ok"
+detail = "289 n50_53.jm2 has no dr_harlow row. Void varrock.npc-spawns.toml (working-tree copy, not checked against e235f58): dr_harlow is the only such row, at line 352 x=3222 y=3397, which gives local 22,5 (base x 3200, z 3392). Numbers in claim: 1 (count); 22,5; line 352; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gypsy-aris"
+claim_hash = "d7c850c3f1"
+result = "ok"
+detail = "289 n50_53.jm2 has no gypsy_aris row (the 289 row is 'aris' at line 2, 0 3 32). Void varrock.npc-spawns.toml (working-tree copy, not checked against e235f58): gypsy_aris at line 82 x=3202 y=3424 gives local 2,32; it is the only gypsy_aris row in the square. Numbers in claim: 1 (count); 2,32; line 82; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iffie"
+claim_hash = "539b832597"
+result = "ok"
+detail = "289 n50_53.jm2 has no iffie row. Void varrock.npc-spawns.toml (working-tree copy, not checked against e235f58): iffie at line 77 x=3204 y=3419 gives local 4,27; the other iffie row (line 78, x=1880 y=5537) is outside the square. Numbers in claim: 1 (count); 4,27; line 77; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-information-clerk"
+claim_hash = "ce394d5893"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml@e235f58 line 264: { id = \"information_clerk\", x = 3253, y = 3454 } gives local 53,62 (3253-3200, 3454-3392), no level field. Only one information_clerk row in the file. 289 n50_53.jm2 lines 1-34 have no information_clerk. Numbers: 53, 62, 264, 1, 0 (none in 289). Void-only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jonny-the-beard"
+claim_hash = "957872ca2e"
+result = "ok"
+detail = "289 n50_53.jm2 line 12: '0 23 3: jonny_the_beard' gives level 0, x 23, z 3 (count 1). Void line 326: { id = \"jonny_the_beard\", x = 3223, y = 3395 } gives local 23,3, no level field (count 1). Numbers: 1, 1, 0, 23, 3, 326 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lowe"
+claim_hash = "3316717c5c"
+result = "ok"
+detail = "289 n50_53.jm2 line 18: '0 32 31: lowe' gives level 0, x 32, z 31 (count 1). Void line 197: { id = \"lowe\", x = 3232, y = 3423 } gives local 32,31 (count 1; no other lowe row in the file). Numbers: 1, 1, 0, 32, 31, 197 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock-3"
+claim_hash = "9dc27e8705"
+result = "ok"
+detail = "Void line 241: { id = \"man_varrock_3\", x = 3231, y = 3395, level = 1 } gives 1:31,3 (in bounds). Line 242 (3277,3495) is outside bounds and excluded. Count 1. 289 n50_53.jm2 has no man_varrock_3. Numbers: 1, 241, 3231, 3395, 31, 3, 242 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock-4"
+claim_hash = "d2003cb3d2"
+result = "ok"
+detail = "Void line 124: { id = \"man_varrock_4\", x = 3259, y = 3404 } gives local 59,12 (count 1). Line 123 (3234,3385) has z 3385, outside 3392-3455, and is excluded. 289 n50_53.jm2 has no man_varrock_4. Numbers: 1, 124, 59, 12, 123, 3385 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-marfet"
+claim_hash = "cd182ca322"
+result = "ok"
+detail = "Void line 266: { id = \"marfet\", x = 3262, y = 3442, level = 1 } gives 1:62,50 (3262-3200, 3442-3392), in bounds, count 1. 289 n50_53.jm2 has no marfet. Numbers: 1, 266, 1, 62, 50 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-marius-giste"
+claim_hash = "8d55d87c3a"
+result = "ok"
+detail = "Void line 259: { id = \"marius_giste\", x = 3254, y = 3443, members = true } gives local 54,51 (count 1, no level). 289 n50_53.jm2 has no marius_giste. Numbers: 1, 259, 54, 51 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-varrock"
+claim_hash = "9a2fbd535c"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 117: market_guard_varrock at x=3214,y=3425 -> local 14,33 (mapsquare 3200-3263, 3392-3455); only row with that id, so count 1. 289 n50_53.jm2 has no market_guard_varrock line (names listed lines 1-34). Numbers checked: 14, 33, 117, 1 all match. Void checkout is main at the working tree; could not confirm commit e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-museum-guard"
+claim_hash = "7006110584"
+result = "ok"
+detail = "Void line 267: museum_guard at x=3260,y=3447 -> local 60,55; only museum_guard row inside the mapsquare, count 1. 289 n50_53.jm2 has no museum_guard line. Numbers checked: 60, 55, 267, 1 match. Void commit e235f58 not confirmed (Bash disabled); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-museum-guard-2"
+claim_hash = "37ca22933c"
+result = "ok"
+detail = "Void line 268: museum_guard_2 at x=3263,y=3441 -> local 63,49; count 1 inside the mapsquare. 289 n50_53.jm2 has no museum_guard_2 line. Numbers checked: 63, 49, 268, 1 match. Void commit e235f58 not confirmed (Bash disabled); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-naff"
+claim_hash = "2489451aa6"
+result = "ok"
+detail = "Void line 184: naff at x=3203,y=3435 -> local 3,43; only naff row, count 1 inside the mapsquare. 289 n50_53.jm2 has no naff line. Numbers checked: 3, 43, 184, 1 match. Void commit e235f58 not confirmed (Bash disabled); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rogue"
+claim_hash = "1091d538a3"
+result = "ok"
+detail = "Void line 361: rogue at x=3238,y=3412 -> local 38,20; only rogue row, count 1 inside the mapsquare. 289 n50_53.jm2 has no rogue line. Numbers checked: 38, 20, 361, 1 match. Void commit e235f58 not confirmed (Bash disabled); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-schoolboy-2"
+claim_hash = "bc43083ab1"
+result = "ok"
+detail = "Void line 285: schoolboy_2 at x=3261,y=3455 -> local 61,63; other schoolboy_2 rows (lines 278-284, 3-digit x around 1740-1785) fall outside the mapsquare, so count 1 inside. 289 n50_53.jm2 has no schoolboy_2 line. Numbers checked: 61, 63, 285, 1 match. Void commit e235f58 not confirmed (Bash disabled); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-schoolgirl-2"
+claim_hash = "557929faef"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 318: schoolgirl_2 x=3263 y=3452 -> local 63,60, no level field; lines 313-317 are outside the square. Count 1 in bounds. 289 n50_53.jm2 has no schoolgirl_2 (lines 1-34 checked). Void is later code (void-sourced, no source-late judgement)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilop"
+claim_hash = "83b32f033b"
+result = "ok"
+detail = "289 n50_53.jm2 line 10: '0 21 42: shilop' (count 1). Void line 356: shilop x=3221 y=3434 -> local 21,42 (count 1 in bounds). Void is later code (void-sourced, no source-late judgement)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-defender-of-varrock"
+claim_hash = "ec2f574679"
+result = "ok"
+detail = "Void line 90: x=3200 y=3399 -> local 0,7; line 91: x=3262 y=3410 -> local 62,18 (count 2 in bounds). Line 92 (x=3277 y=3381) is outside the square. 289 has no stray_dog_defender_of_varrock. Void is later code (void-sourced, no source-late judgement)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-defender-of-varrock-2"
+claim_hash = "f93efccd67"
+result = "ok"
+detail = "Void line 94: x=3233 y=3394 -> local 33,2 (count 1 in bounds). Line 93 (x=3168 y=3440) is outside the square. 289 has no stray_dog_defender_of_varrock_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-teacher-and-pupil-2"
+claim_hash = "55071eab52"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml lines 290 (x=3260,y=3452 -> local 60,60, no level) and 291 (x=3261,y=3451,level=2 -> local 61,59); the other teacher_and_pupil_2 rows (286-289) are outside the square. 289 n50_53.jm2 has no teacher_and_pupil spawn. Numbers checked: 2, 60, 60, 61, 59, 2, lines 290, 291."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thessalia"
+claim_hash = "2b21fec680"
+result = "ok"
+detail = "289 n50_53.jm2 line 4: '0 4 25: thessalia' (1 spawn). Void varrock.npc-spawns.toml line 80: thessalia x=3204,y=3417 -> local 4,25 (1 row). Numbers checked: 289 1, Void 1, 0, 4, 25, line 80."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thias-leacke"
+claim_hash = "c8572d5ded"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 261: thias_leacke x=3260,y=3442 -> local 60,50 (1 row in square). 289 n50_53.jm2 has no thias_leacke spawn. Numbers checked: 1, 60, 50, line 261."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-torrcs"
+claim_hash = "7ee8280e21"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 265: torrcs x=3253,y=3453,level=1 -> local 53,61 with level 1 (1 row in square). 289 n50_53.jm2 has no torrcs spawn. Numbers checked: 1, 1, 53, 61, line 265."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-crier-varrock"
+claim_hash = "47e918fd28"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 319: town_crier_varrock x=3253,y=3429 -> local 53,37 (1 row in square). 289 n50_53.jm2 has no town_crier_varrock spawn. Numbers checked: 1, 53, 37, line 319."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp-varrock-2"
+claim_hash = "0ea9167193"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 171: tramp_varrock_2 x=3228,y=3412 -> local 28,20 (1 row in square). 289 n50_53.jm2 has no tramp_varrock_2 spawn. Numbers checked: 1, 28, 20, line 171."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-urist-loric"
+claim_hash = "7fd5a39161"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 118: urist_loric x=3222,y=3424 -> local 22,32 (1 row in square). 289 n50_53.jm2 has no urist_loric spawn. Numbers checked: 1, 22, 32, line 118."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilough"
+claim_hash = "17c3c3925d"
+result = "ok"
+detail = "289 n50_53.jm2 line 11 is '0 21 43: wilough' -> 0:21,43. Void line 358 is wilough x=3221,y=3435 -> local 21,43; it is the only wilough row in the spawns file. Numbers 289 count 1, Void count 1, 21, 43, 358 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-varrock"
+claim_hash = "d088a0a07a"
+result = "ok"
+detail = "289 n50_53.jm2 has no woman_varrock (it has woman2 at line 14, a different name). Void line 243 is woman_varrock x=3218,y=3395 -> local 18,3. Line 244 (x=3279,y=3496) is outside the square (x>3263), so the in-square Void count is 1. Numbers 18, 3, 243 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zaff"
+claim_hash = "93bb915bdf"
+result = "ok"
+detail = "289 n50_53.jm2 line 3 is '0 3 41: zaff' -> 0:3,41. Void line 195 is zaff x=3203,y=3433 -> local 3,41; it is the only zaff spawn. Numbers 289 count 1, Void count 1, 3, 41, 195 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-empty-pot"
+claim_hash = "a0abc73f4b"
+result = "ok"
+detail = "Void varrock.item-spawns.toml line 38 is empty_pot x=3232,y=3399, delay=100 -> local 32,7. Line 24 (x=3144,y=3449) is outside the square, so the in-square count is 1. Numbers 32, 7, 38, delay 100 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "6ce7e1903f"
+result = "ok"
+detail = "289 content/289/maps/o50_53.jm2 line 10 '1 18 26: knife 1' (1 knife at level 1, x18 z26). Void data/area/misthalin/varrock/varrock.item-spawns.toml line 43 {id knife, x 3218, y 3418, level 1, delay 100} = local 18,26 at level 1, delay 100. Numbers checked: 289 count 1, Void count 1, tile 1:18,26, line 43, delay 100; all match. Void read from the working tree (Bash unavailable, so e235f58 was not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-body"
+claim_hash = "57194c5179"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.item-spawns.toml line 41 {id leather_body, x 3244, y 3398, delay 100, no level} = local 44,6, delay 100. Numbers checked: Void count 1, tile 44,6, line 41, delay 100; all match. The 289 file has leather_armour (not leather_body) at 0 44 6, which this claim does not cover. Void read from the working tree (Bash unavailable, so e235f58 was not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-logs"
+claim_hash = "823f0e4a5c"
+result = "ok"
+detail = "289 content/289/maps/o50_53.jm2 lines 2-3 '0 43 3: logs 1' and '0 43 5: logs 1' (2 logs at level 0). Void varrock.item-spawns.toml line 39 {logs, x 3243, y 3397, delay 100} = local 43,5 and line 40 {logs, x 3243, y 3395, delay 100} = local 43,3, both delay 100 with no level. Numbers checked: 289 count 2, Void count 2, tiles 0:43,3 and 0:43,5, lines 39 and 40, delay 100; all match. Void read from the working tree (Bash unavailable, so e235f58 was not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "1800599fbe"
+result = "ok"
+detail = "289 content/289/maps/o50_53.jm2 line 9 '1 18 20: spade 1' (1 spade at level 1, x18 z20). Void varrock.item-spawns.toml line 42 {spade, x 3218, y 3412, level 1, delay 100} = local 18,20 at level 1, delay 100. Numbers checked: 289 count 1, Void count 1, tile 1:18,20, line 42, delay 100; all match. Void read from the working tree (Bash unavailable, so e235f58 was not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-1st4h-man"
+claim_hash = "be8b81abc9"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 (full file, 34 rows): no row named 1st4h_man. Rows named man at 0 23 6 (line 13), 0 37 14 (line 20), 0 45 3 (line 24): 3 rows, as claimed. Void varrock.npc-spawns.toml: no 1st4h_man row. man_varrock at 3234,3398 / 3237,3406 / 3245,3395 = local 34,6 / 37,14 / 45,3 on lines 120, 121, 122, none with a level field. Numbers checked: 23,6; 37,14; 45,3; 3; 34,6; 120; 121; 122; level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-1st4h-man2"
+claim_hash = "69b81fd04a"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 (full file): no row named 1st4h_man2. Void varrock.npc-spawns.toml: no 1st4h_man2 row. man_varrock_4 at 3259,3404 = local 59,12 on line 124 (line 123 is at z 3385, outside this square, so excluded). Numbers checked: 59,12; 124."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-1st4h-man3"
+claim_hash = "8f4a73e636"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 (full file): no row named 1st4h_man3. Rows named man3 at 0 38 14 (line 22) and 1 31 7 (line 34): 2 rows, as claimed. Void varrock.npc-spawns.toml: no 1st4h_man3 row. man_varrock_2 at 3238,3406 = local 38,14 on line 126 (no level field); at 3231,3399 level 1 = local 31,7 on line 127 (level field present). Line 125 (x 3194) is outside the square. Numbers checked: 38,14; 1:31,7; 2; 126; 127."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker"
+claim_hash = "43e95080b6"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml: banker rows inside the square are lines 83, 84, 85 at 3251,3418 / 3252,3418 / 3253,3418 = local 51,26 / 52,26 / 53,26; count 3. Other banker rows (lines 32-49, x 3147-3191, and line 46-49 at x 3163-3166) are outside the square. banker_2 rows (lines 86-88) are excluded. 289 content/289/maps/n50_53.jm2: no row named banker. banker1 rows at 0 53 26 (line 27), 0 54 26 (line 29), 0 56 26 (line 31): 3 rows. banker2 rows at 0 52 26 (line 25), 0 54 25 (line 28): 2 rows. Numbers checked: 3; 51,26; 52,26; 53,26; 53,26; 54,26; 56,26; 52,26; 54,25; lines 83, 84, 85."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1-new"
+claim_hash = "deebf00a6a"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2: no row named banker1_new. banker1 rows at 0 53 26, 0 54 26, 0 56 26 (3 rows); banker2 rows at 0 52 26, 0 54 25 (2 rows), as claimed. Void varrock.npc-spawns.toml: no banker1_new row. banker rows at local 51,26 / 52,26 / 53,26 on lines 83, 84, 85. Numbers checked: 3; 2; 53,26; 54,26; 56,26; 52,26; 54,25; 51,26; 52,26; 53,26; 83; 84; 85."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-2"
+claim_hash = "13c64375d9"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml: banker_2 rows inside the square are lines 86, 87, 88 at 3254,3418 / 3255,3418 / 3256,3418 = local 54,26 / 55,26 / 56,26; count 3. Earlier banker_2 rows (lines 33, 37-39, 43-45) are at x 3148-3191, outside the square. 289 content/289/maps/n50_53.jm2: no row named banker_2; banker1 rows at 0 53 26, 0 54 26, 0 56 26 (3 rows), as claimed. Numbers checked: 3; 54,26; 55,26; 56,26; 86; 87; 88; 53,26; 54,26; 56,26."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-2759"
+claim_hash = "1d6b7a326a"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2: no row named banker_2759; banker1 rows at 0 53 26, 0 54 26, 0 56 26 (3 rows), as claimed. Void varrock.npc-spawns.toml: no banker_2759 row. banker_2 rows at local 54,26 / 55,26 / 56,26 on lines 86, 87, 88. Numbers checked: 3; 53,26; 54,26; 56,26; 54,26; 55,26; 56,26; 86; 87; 88."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarianwoman-varrock"
+claim_hash = "b3545e7215"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 (full file): no row named barbarianwoman_varrock. The square's only barbarian row is barbarian_woman at 0 25 3 (line 15). Void varrock.npc-spawns.toml: grep for barbarianwoman found no row, so the note's Void statement also holds. The claim has no numbers beyond the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bartender-blue-moon-inn"
+claim_hash = "2e233731ca"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml: one bartender_blue_moon_inn row, at 3226,3399 = local 26,7 on line 89; count 1. 289 content/289/maps/n50_53.jm2: no row named bartender_blue_moon_inn; bluemoon_bartender at 0 26 7 (line 16), 1 row, as claimed. Numbers checked: 1; 26,7; 89; 0 26 7; 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-circus-barker"
+claim_hash = "1dc09b677e"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 (full file, 34 rows): no row named circus_barker. Void varrock.npc-spawns.toml: grep for circus_barker found no row. The claim has no numbers beyond the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-stray"
+claim_hash = "bba375f055"
+result = "ok"
+detail = "289 n50_53.jm2 lines 1-34: no dog_stray row. Void varrock.npc-spawns.toml: no dog_stray row; line 90 stray_dog_defender_of_varrock x=3200 y=3399 -> local 0,7; line 91 x=3262 y=3410 -> local 62,18. Numbers 0,7 / 62,18 / lines 90,91 all match. Line 92 (3277,3381) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-stray2"
+claim_hash = "3e2d48bbef"
+result = "ok"
+detail = "289 n50_53.jm2: no dog_stray2 row. Void: no dog_stray2 row; line 94 stray_dog_defender_of_varrock_2 x=3233 y=3394 -> local 33,2. Numbers 33,2 and line 94 match. Line 93 (3168,3440) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-varrock-bluemoon-chef"
+claim_hash = "4b35a2cf73"
+result = "ok"
+detail = "289 n50_53.jm2: no fai_varrock_bluemoon_chef row (only bluemoon_bartender at 0 26 7). Void: no fai_varrock_bluemoon_chef row; line 204 cook_blue_moon_inn x=3230 y=3401 -> local 30,9. Numbers 30,9 and line 204 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-varrock-cleaner"
+claim_hash = "6e251a719d"
+result = "ok"
+detail = "289 n50_53.jm2: no fai_varrock_cleaner row. Void: no fai_varrock_cleaner row; line 76 ash_cleaner x=3250 y=3429 -> local 50,37. Numbers 50,37 and line 76 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-biohazard"
+claim_hash = "adc77c6bad"
+result = "ok"
+detail = "Void: guard_biohazard appears only at line 186 x=3263 y=3407 -> local 63,15 (x=3263 is on the inclusive edge); count 1. 289 line 33 '0 63 15: bioguard1' is the only row at that tile; no guard_biohazard row. Numbers 63,15, line 186, count 1 and 1 row all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gypsy-aris-9362"
+claim_hash = "dade60003f"
+result = "ok"
+detail = "289 n50_53.jm2: no gypsy_aris_9362 row (aris at line 2, '0 3 32'). Void: no gypsy_aris_9362 row; line 82 gypsy_aris x=3202 y=3424 -> local 2,32. Numbers 2,32 and line 82 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horvik"
+claim_hash = "be88e1afe2"
+result = "ok"
+detail = "Void: horvik appears only at line 196 x=3229 y=3438 -> local 29,46; count 1. 289 line 17 '0 29 46: horvik_the_armourer' is the only row there; no horvik row. Numbers 29,46, line 196, count 1 and 1 row all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock"
+claim_hash = "dfd47f9a78"
+result = "ok"
+detail = "Void: man_varrock at line 120 (3234,3398 -> 34,6), line 121 (3237,3406 -> 37,14), line 122 (3245,3395 -> 45,3); count 3, all inside the square. 289 lines 13, 20, 24 ('0 23 6 man', '0 37 14 man', '0 45 3 man'): 3 rows named man, no man_varrock row. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-varrock-2"
+claim_hash = "72721c21f7"
+result = "ok"
+detail = "Void: man_varrock_2 at line 126 (3238,3406 -> 38,14) and line 127 (3231,3399, level 1 -> 1:31,7); count 2. Line 125 (3194,3396) is outside the square. 289 lines 22 '0 38 14 man3' and 34 '1 31 7 man3': 2 rows; no man_varrock_2 row. Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-market-guard-11269"
+claim_hash = "14c154af8f"
+result = "ok"
+detail = "289 n50_53.jm2: no market_guard_11269 row. Void: no 11269 anywhere in the file; line 117 market_guard_varrock x=3214 y=3425 -> local 14,33. Numbers 14,33 and line 117 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-dealga"
+claim_hash = "c36d81afdb"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has 34 rows (lines 1-34) and none is named mm_dealga. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 119: { id = \"dealga\", x = 3206, y = 3400, members = true } = local 6,8, no level field. No mm_dealga row in Void. Numbers checked: 6,8, line 119."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pillory-tramp-thrower-varrock"
+claim_hash = "3ced7df63c"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has no row named pillory_tramp_thrower_varrock. Lines 19-34 show tramp (0 35 9) and no pillory name. Void varrock.npc-spawns.toml line 171: { id = \"tramp_varrock_2\", x = 3228, y = 3412 } = local 28,20, no level field. No pillory row in Void. Numbers checked: 28,20, line 171."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pmod-town-crier-varrock"
+claim_hash = "00fcb6721b"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has no row named pmod_town_crier_varrock. Void varrock.npc-spawns.toml line 319: { id = \"town_crier_varrock\", x = 3253, y = 3429 } = local 53,37, no level field. No pmod row in Void. Numbers checked: 53,37, line 319."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-soa-newspaperseller"
+claim_hash = "6f60f686e4"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has no row named qip_soa_newspaperseller. Void varrock.npc-spawns.toml line 245: { id = \"benny\", x = 3219, y = 3432 } = local 19,40, no level field. No qip_soa row in Void. Numbers checked: 19,40, line 245."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shop-assistant-varrock"
+claim_hash = "6f201c3bfc"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 7: 0 17 19: generalassistant2 (1 row, no shop_assistant_varrock). Void varrock.npc-spawns.toml line 75: { id = \"shop_assistant_varrock\", x = 3217, y = 3411 } = local 17,19, no level field; only Void row with this name. Inside bounds 3200-3263 / 3392-3455. Numbers checked: 1 Void row, 17,19, line 75, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-varrock"
+claim_hash = "911426627b"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 8: 0 18 23: generalshopkeeper2 (1 row, no shopkeeper_varrock). Void varrock.npc-spawns.toml line 74: { id = \"shopkeeper_varrock\", x = 3218, y = 3415 } = local 18,23, no level field; only Void row with this name. Numbers checked: 1 Void row, 18,23, line 74, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skillcape-museum-guard"
+claim_hash = "5983c6d7ae"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has no row named skillcape_museum_guard (34 rows, lines 1-34). The claim only asserts the 289 absence; the note's Void statement was not part of the claim and was not checked against a Void line."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sum2-rogue-prisoner-multi2"
+claim_hash = "b43482bb98"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 has no row named sum2_rogue_prisoner_multi2. Void varrock.npc-spawns.toml line 361: { id = \"rogue\", x = 3238, y = 3412, members = true } = local 38,20, no level field. No sum2 row in Void. Numbers checked: 38,20, line 361."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-shop-assistant-varrock"
+claim_hash = "fbe8e23c6d"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 5: 0 5 7: swordshop2 (1 row, no sword_shop_assistant_varrock). Void varrock.npc-spawns.toml line 199: { id = \"sword_shop_assistant_varrock\", x = 3205, y = 3399 } = local 5,7, no level field; only Void row with this name. Numbers checked: 1 Void row, 5,7, line 199, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-shopkeeper-varrock"
+claim_hash = "3c73c6ad5c"
+result = "ok"
+detail = "289 content/289/maps/n50_53.jm2 line 1: 0 3 5: swordshop1 (1 row, no sword_shopkeeper_varrock). Void varrock.npc-spawns.toml line 198: { id = \"sword_shopkeeper_varrock\", x = 3203, y = 3397 } = local 3,5, no level field; only Void row with this name. Numbers checked: 1 Void row, 3,5, line 198, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp-varrock"
+claim_hash = "5c92c15158"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 line 19 is '0 35 9: tramp' (level 0, 35,9). The file has no tramp_varrock row. void data/area/misthalin/varrock/varrock.npc-spawns.toml line 116 is { id = 'tramp_varrock', x = 3235, y = 3401 } = local 35,9 (3235-3200, 3401-3392), no level field. It is the only exact-name tramp_varrock row in the square (line 171 tramp_varrock_2 is a different name). Numbers 35, 9, 116, 1 row, level 0 all match. Void checked is the working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-urns-collector"
+claim_hash = "777761557f"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 (34 rows) has no urns_collector row. The claim cites no Void source; the Void file has no urns_collector row either. No other numbers in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-granny-1"
+claim_hash = "d2608f3b79"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no varrock_granny_1 row. void varrock.npc-spawns.toml line 77 is { id = 'iffie', x = 3204, y = 3419, direction = 'SOUTH' } = local 4,27, no level field so no prefix. The file has no varrock_granny_1 row. Numbers 4, 27, line 77 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-man1"
+claim_hash = "27027ac730"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no varrock_man1 row. void varrock.npc-spawns.toml line 241 is { id = 'man_varrock_3', x = 3231, y = 3395, level = 1 } = local 31,3 with level prefix 1:. The file has no varrock_man1 row. Numbers 1, 31, 3, line 241 match. (line 277 man_varrock_3 at x=3277 is outside the square.)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-rune-seller"
+claim_hash = "9122f982a9"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 line 26 is '0 53 10: aubury' (the only aubury row, level 0, 53,10); no varrock_rune_seller row. void varrock.npc-spawns.toml line 79 is { id = 'aubury', x = 3253, y = 3402 } = local 53,10, no level field. No varrock_rune_seller row in the file. Numbers 0, 53, 10, 79, 1 row match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-varrock-woman1"
+claim_hash = "a9214065fb"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no varrock_woman1 row. void varrock.npc-spawns.toml line 243 is { id = 'woman_varrock', x = 3218, y = 3395 } = local 18,3, no level field. No varrock_woman1 row in the file. Numbers 18, 3, 243 match. (line 244 woman_varrock at x=3279 is outside the square.)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-advent-01"
+claim_hash = "cbb5238bdf"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no vm_advent_01 row. void varrock.npc-spawns.toml line 265 is { id = 'torrcs', x = 3253, y = 3453, level = 1 } = local 53,61 with prefix 1:. No vm_advent_01 row in the file. Numbers 1, 53, 61, 265 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-advent-02"
+claim_hash = "b883c2d8b1"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no vm_advent_02 row. void varrock.npc-spawns.toml line 266 is { id = 'marfet', x = 3262, y = 3442, level = 1 } = local 62,50 with prefix 1:. No vm_advent_02 row in the file. Numbers 1, 62, 50, 266 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist1-npc-dummy"
+claim_hash = "675d1cc701"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no vm_archaeologist1_npc_dummy row. void varrock.npc-spawns.toml line 258 is { id = 'barnabus_hurma', x = 3255, y = 3442, members = true } = local 55,50, no level field so no prefix. No vm_archaeologist1_npc_dummy row in the file. Numbers 55, 50, 258 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist2-npc-dummy"
+claim_hash = "60009525ec"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2 has no vm_archaeologist2_npc_dummy row. void varrock.npc-spawns.toml line 259 is { id = 'marius_giste', x = 3254, y = 3443, members = true } = local 54,51, no level field so no prefix. No vm_archaeologist2_npc_dummy row in the file. Numbers 54, 51, 259 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist3-npc-dummy"
+claim_hash = "4ac7faf3a3"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_archaeologist3_npc_dummy (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 260 is caden_azro at x=3259, y=3443, which is local 59,51 from base 3200,3392, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist4-npc-dummy"
+claim_hash = "3afa7d85bf"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_archaeologist4_npc_dummy (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 261 is thias_leacke at x=3260, y=3442, which is local 60,50, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-art-critic"
+claim_hash = "4bf6f5f0c3"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_art_critic (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 256 is art_critic_jacques at x=3257, y=3454, level=2, which is 2:57,62. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-info-booth-lady"
+claim_hash = "97cdc9c5bd"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_info_booth_lady (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 264 is information_clerk at x=3253, y=3454, which is local 53,62, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-museum-guard"
+claim_hash = "3acc0018e2"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_museum_guard (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 267 is museum_guard at x=3260, y=3447, which is local 60,55, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-museum-guard3"
+claim_hash = "57134c8b1c"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_museum_guard3 (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 268 is museum_guard_2 at x=3263, y=3441, which is local 63,49, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-school-boy-blonde"
+claim_hash = "84aed11241"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_school_boy_blonde (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 285 is schoolboy_2 at x=3261, y=3455, which is local 61,63, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-school-girl-blonde"
+claim_hash = "ac6201ef75"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_school_girl_blonde (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 318 is schoolgirl_2 at x=3263, y=3452, which is local 63,60, no level field. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-teacher-girl-multi"
+claim_hash = "39e1230eed"
+result = "ok"
+detail = "s289-n content/289/maps/n50_53.jm2: no spawn named vm_teacher_girl_multi (grep: no match). Void data/area/misthalin/varrock/varrock.npc-spawns.toml: no vm_ rows; line 290 is teacher_and_pupil_2 at x=3260, y=3452, which is local 60,60, no level field; line 291 is teacher_and_pupil_2 at x=3261, y=3451, level=2, which is 2:61,59. Void read from the working tree, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-flying-female-vampire"
+claim_hash = "28d8b25107"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml lines 190-192: flying_female_vampire at (3641,3344) = local 57,16 (line 190); (3636,3349) = 52,21 (line 191); (3646,3351) = 62,23 (line 192). Three rows in the square, so Void 3 matches. Void code only, not 2011; judged on content, not date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-safalaan-darkmeyer"
+claim_hash = "a8e476cc6d"
+result = "ok"
+detail = "Void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 2: safalaan_darkmeyer at (3589,3335) = local 5,7. One row in the square, so Void 1 matches. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sarius-guile-darkmeyer"
+claim_hash = "122e41dfd0"
+result = "ok"
+detail = "Void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 3: sarius_guile_darkmeyer at (3590,3337) = local 6,9. One row in the square, so Void 1 matches. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-12"
+claim_hash = "c66abfe42e"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml line 193: vyrewatch_meiyerditch_12 at (3634,3344) = local 50,16. One row in the square, so Void 1 matches. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-flying-female-vampire-7613"
+claim_hash = "35450160a8"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree, not checked against e235f58 because Bash is unavailable). Lines 190-192 are flying_female_vampire at (3641,3344), (3636,3349), (3646,3351), which are local (57,16), (52,21), (62,23) for the square origin 3584,3328. No spawn row named flying_female_vampire_7613 exists in the file or anywhere under void/data (7613 appears only as an NPC id in meiyerditch.npcs.toml:323). No row has a level field. Numbers checked: 52,21, 57,16, 62,23, lines 190, 191, 192, all within bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-multi-sarius-castle"
+claim_hash = "bb48aa93b2"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml (working tree, not checked against e235f58 because Bash is unavailable). Line 3 is sarius_guile_darkmeyer at (3590,3337), which is local (6,9). No row named myq3_multi_sarius_castle exists anywhere under void/data. Numbers checked: 6,9, line 3, within bounds. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-multi-safalaan-castle"
+claim_hash = "b1f46284d3"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml (working tree, not checked against e235f58 because Bash is unavailable). Line 2 is safalaan_darkmeyer at (3589,3335), which is local (5,7). No row named myreque_pt3_multi_safalaan_castle exists anywhere under void/data. Numbers checked: 5,7, line 2, within bounds. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7622"
+claim_hash = "998196bd49"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree, not checked against e235f58 because Bash is unavailable). Line 193 is vyrewatch_meiyerditch_12 at (3634,3344), which is local (50,16). No spawn row named vyrewatch_7622 exists; 7622 appears only as an NPC id in meiyerditch.npcs.toml:332. Numbers checked: 50,16, line 193, within bounds. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"

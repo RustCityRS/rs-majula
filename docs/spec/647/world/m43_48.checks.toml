@@ -1,0 +1,290 @@
+[[checks]]
+fact = "npc-jiminua"
+claim_hash = "d00943e009"
+result = "ok"
+detail = "289 n43_48.jm2 line 1: '0 15 50: jiminua' is the only spawn named jiminua; count 1, level 0, tile 15,50 as claimed. The Void jiminua_tai_bwo_wannai row is a different id and is not counted here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "5fb30131ba"
+result = "ok"
+detail = "289 n43_48.jm2 lines 4,7,8,9,10,11 are jungle_spider at 0 25 44, 0 44 32, 0 44 44, 0 45 40, 0 46 35, 0 47 43: count 6, tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-timfraku"
+claim_hash = "f5a7e27537"
+result = "ok"
+detail = "s289-n content/289/maps/n43_48.jm2 line 15: '1 28 15: tbwt_timfraku' is the only tbwt_timfraku spawn: count 1, level 1, tile 28,15 as claimed. Code only; no May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trufitus"
+claim_hash = "679ffadd30"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 line 13: '0 57 14: trufitus'. It is the only trufitus row in the file, so the count of 1 and the tile [0:57,14] both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-monkey-tai-bwo-wannai"
+claim_hash = "c069bb951b"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named baby_monkey_tai_bwo_wannai. Void rows inside the square bounds: lines 44-48 at 2800,3108 / 2804,3100 / 2806,3110 / 2809,3101 / 2812,3105 = local 48,36 / 52,28 / 54,38 / 57,29 / 60,33, no level field. Count 5 matches. Numbers: 5, 48,36, 52,28, 54,38, 57,29, 60,33, lines 44-48 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fanellaman-tai-bwo-wannai"
+claim_hash = "c7c1ce0d71"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named fanellaman_tai_bwo_wannai. Void line 29: fanellaman_tai_bwo_wannai at 2759,3096 = local 7,24, no level field. Count 1 matches. Numbers: 1, 7,24, line 29 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imiago-tai-bwo-wannai"
+claim_hash = "5c70a0aa98"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named imiago_tai_bwo_wannai. Void line 51: imiago_tai_bwo_wannai at 2795,3104 = local 43,32, no level field. Numbers: 1, 43,32, line 51 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jiminua-tai-bwo-wannai"
+claim_hash = "c961ab32ac"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named jiminua_tai_bwo_wannai (the 289 row is named jiminua, line 1). Void line 35: jiminua_tai_bwo_wannai at 2766,3122 = local 14,50, no level field. Numbers: 1, 14,50, line 35 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karaday-tai-bwo-wannai"
+claim_hash = "099c102597"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named karaday_tai_bwo_wannai. Void line 26: karaday_tai_bwo_wannai at 2799,3084 = local 47,12, no level field. Numbers: 1, 47,12, line 26 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-layleen-tai-bwo-wannai"
+claim_hash = "1efc610c7a"
+result = "ok"
+detail = "289 n43_48.jm2 has no spawn named layleen_tai_bwo_wannai. Void line 25: layleen_tai_bwo_wannai at 2786,3074 = local 34,2 with level = 1, so the 1: prefix is correct. Numbers: 1, level 1, 34,2, line 25 all match. Void file read from working tree; not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mamma-bufetta-tai-bwo-wannai"
+claim_hash = "7fd25d96b8"
+result = "ok"
+detail = "Void tai_bwo_wannai.npc-spawns.toml line 24: mamma_bufetta_tai_bwo_wannai x=2794 y=3076 (local 42,4). It is the only Void row with that name. 289 n43_48.jm2 has no mamma_bufetta spawn. Numbers: Void 1, 42, 4, line 24 all match. Commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-tai-bwo-wannai"
+claim_hash = "a442399d20"
+result = "ok"
+detail = "Void line 9: musician_tai_bwo_wannai x=2771 y=3131 direction SOUTH (local 19,59). 289 n43_48.jm2 has no musician spawn; its lines 14 and 15 are snake 0 59 40 and tbwt_timfraku 1 28 15. Numbers: Void 1, 19, 59, line 9 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-my-arm-tai-bwo-wannai"
+claim_hash = "5ded578116"
+result = "ok"
+detail = "Void line 33: my_arm_tai_bwo_wannai x=2782 y=3121 (local 30,49). It is the only Void row with that name. 289 n43_48.jm2 has no my_arm spawn. Numbers: Void 1, 30, 49, line 33 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-boat-tai-bwo-wannai"
+claim_hash = "28722e3afe"
+result = "ok"
+detail = "Void line 32: ogre_boat_tai_bwo_wannai x=2753 y=3081 (local 1,9). It is the only Void row with that name. 289 n43_48.jm2 has no ogre_boat spawn. Numbers: Void 1, 1, 9, line 32 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rionasta-tai-bwo-wannai"
+claim_hash = "b9ce0348ca"
+result = "ok"
+detail = "Void line 31: rionasta_tai_bwo_wannai x=2782 y=3094 (local 30,22). It is the only Void row with that name. 289 n43_48.jm2 has no rionasta spawn. Numbers: Void 1, 30, 22, line 31 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-safta-doc-tai-bwo-wannai"
+claim_hash = "a54b1dd238"
+result = "ok"
+detail = "Void line 27: safta_doc_tai_bwo_wannai x=2790 y=3100 (local 38,28). It is the only Void row with that name. 289 n43_48.jm2 has no safta_doc spawn. Numbers: Void 1, 38, 28, line 27 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sharimika-tai-bwo-wannai"
+claim_hash = "6c2bb962fb"
+result = "ok"
+detail = "Void line 23: sharimika_tai_bwo_wannai x=2794 y=3076 level=1 (local 1:42,4). It is the only Void row with that name. 289 n43_48.jm2 has no sharimika spawn. Numbers: Void 1, level 1, 42, 4, line 23 match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "38dc122359"
+result = "ok"
+detail = "Void snake rows, all inside the square: line 10 (52,44), line 11 (59,40), line 12 (32,32), line 13 (33,29), line 14 (20,21), line 15 (23,17). That is 6 Void snakes. 289 n43_48.jm2 snake lines: 2 (0 20 21), 3 (0 23 17), 5 (0 32 32), 6 (0 33 29), 12 (0 52 44), 14 (0 59 40). That is 6 289 snakes. Numbers: 289 6, Void 6, every tile and line number match. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-tai-bwo-wannai"
+claim_hash = "547442fe7f"
+result = "ok"
+detail = "Void tai_bwo_wannai.npc-spawns.toml@e235f58 line 50 is the only tool_leprechaun_tai_bwo_wannai row: x=2797 y=3104, no level field, inside the square. Local 2797-2752=45, 3104-3072=32, so [45,32]. 289 n43_48.jm2 (15 rows, listed in the claim) has no tool_leprechaun spawn. Numbers checked: 45, 32, line 50, count 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "a815942e02"
+result = "ok"
+detail = "289 content/289/maps/o43_48.jm2 lines 1-5 are seaweed at 0 1 47, 0 4 3, 0 4 53, 0 5 37, 0 55 57 (five lines, each 'seaweed 1'), so 289 5 and the level 0 prefixes hold. Void data/area/karamja/tai_bwo_wannai/tai_bwo_wannai.item-spawns.toml (ref @e235f58; working-tree copy read, commit not checked): in-bounds rows are line 4 (2756,3075 = 4,3), line 9 (2756,3125 = 4,53), line 10 (2753,3119 = 1,47), line 11 (2757,3109 = 5,37), giving Void 4. The other four rows (z 3008-3049 and 3071) fall outside the square. All rows have delay = 100. Numbers checked: 289 5, Void 4, 1,47, 4,3, 4,53, 5,37, 0,55,57, lines 4/9/10/11, delay 100, 2752-2815, 3072-3135. Source is code only (not 2011) and is not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-100-jubbly-multi-boat-karamja"
+claim_hash = "764ab78f4b"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 has no row named 100_jubbly_multi_boat_karamja (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 32: ogre_boat_tai_bwo_wannai at x=2753,y=3081 → local 1,9, no level field. Numbers: line 32, 1, 9 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-wreath"
+claim_hash = "c7f7fa2cb2"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named farming_tools_leprechaun_wreath (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 50: tool_leprechaun_tai_bwo_wannai at x=2797,y=3104 → local 45,32, no level field. Numbers: line 50, 45, 32 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-6"
+claim_hash = "d141ad0908"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named hunting_baby_monkey_6 (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml lines 44-48: baby_monkey_tai_bwo_wannai at (2800,3108)→48,36; (2804,3100)→52,28; (2806,3110)→54,38; (2809,3101)→57,29; (2812,3105)→60,33; no level fields. Numbers: 5 rows, lines 44-48, all coordinates match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "ebe59079f7"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named jungle_spider_hazelmeres_island (name search: 0 matches); it has 6 rows named jungle_spider at lines 4,7,8,9,10,11 with local coords 25,44; 44,32; 44,44; 45,40; 46,35; 47,43 (level 0). Void tai_bwo_wannai.npc-spawns.toml has 8 jungle_spider_hazelmeres_island rows (lines 36-43); lines 36-37 (y=3029, 3031) fall outside the square and are excluded; lines 38-43 are inside, giving local 25,44 / 44,32 / 44,44 / 45,40 / 46,35 / 47,43. Numbers: count 6, lines 38-43, bounds 2752-2815 and 3072-3135, coordinates all match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm-multi-village"
+claim_hash = "043eeecdfe"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named myarm_multi_village (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 33: my_arm_tai_bwo_wannai at x=2782,y=3121 → local 30,49, no level field. Numbers: line 33, 30, 49 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-karamja-north"
+claim_hash = "15f6bf52b4"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named rest_musician_karamja_north (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 9: musician_tai_bwo_wannai at x=2771,y=3131 → local 19,59, no level field. Numbers: line 9, 19, 59 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbw-imiago-multi"
+claim_hash = "e02e2b9c18"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named tbw_imiago_multi (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 51: imiago_tai_bwo_wannai at x=2795,y=3104 → local 43,32, no level field. Numbers: line 51, 43, 32 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-fanellaman-multinpc"
+claim_hash = "70ef76296b"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named tbwcu_fanellaman_multinpc (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 29: fanellaman_tai_bwo_wannai at x=2759,y=3096 → local 7,24, no level field. Numbers: line 29, 7, 24 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-karaday-multinpc"
+claim_hash = "c1810a985c"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named tbwcu_karaday_multinpc (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 26: karaday_tai_bwo_wannai at x=2799,y=3084 → local 47,12, no level field. Numbers: line 26, 47, 12 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-layleen-multinpc"
+claim_hash = "046ecab86d"
+result = "ok"
+detail = "289 n43_48.jm2 has no row named tbwcu_layleen_multinpc (name search: 0 matches). Void tai_bwo_wannai.npc-spawns.toml line 25: layleen_tai_bwo_wannai at x=2786,y=3074 → local 34,2, with level = 1 (prefix 1:). Numbers: line 25, level 1, 34, 2 match. Void commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-mamma-bufetta-multinpc"
+claim_hash = "8cb392d44b"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 has 15 rows, none named tbwcu_mamma_bufetta_multinpc. Void data/area/karamja/tai_bwo_wannai/tai_bwo_wannai.npc-spawns.toml line 24: mamma_bufetta_tai_bwo_wannai at x=2794 y=3076, local 42,4, no level field. No tbwcu_mamma_bufetta_multinpc row in the Void spawn file. Numbers 42, 4, 24 all match. Void code, not source-late. Void read from working tree; local main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-rionasta-multinpc"
+claim_hash = "f0e0c10aa5"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 has no tbwcu_rionasta_multinpc row. Void tai_bwo_wannai.npc-spawns.toml line 31: rionasta_tai_bwo_wannai at x=2782 y=3094, local 30,22, no level field. No tbwcu_rionasta_multinpc row in the Void spawn file. Numbers 30, 22, 31 all match. Void code, not source-late. Working tree read; main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-safta-doc-multinpc"
+claim_hash = "8cf37289a8"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 has no tbwcu_safta_doc_multinpc row. Void tai_bwo_wannai.npc-spawns.toml line 27: safta_doc_tai_bwo_wannai at x=2790 y=3100, local 38,28, no level field. No tbwcu_safta_doc_multinpc row in the Void spawn file. Numbers 38, 28, 27 all match. Void code, not source-late. Working tree read; main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-sharimika-multinpc"
+claim_hash = "257cb46138"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 has no tbwcu_sharimika_multinpc row. Void tai_bwo_wannai.npc-spawns.toml line 23: sharimika_tai_bwo_wannai at x=2794 y=3076 with level = 1, local 1:42,4. No tbwcu_sharimika_multinpc row in the Void spawn file. Numbers 1, 42, 4, 23 all match. Void code, not source-late. Working tree read; main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-timfraku-tai-bwo-wannai"
+claim_hash = "12cfed5c6c"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 line 15: '1 28 15: tbwt_timfraku', the only timfraku row (level 1, local 28,15), so 1 row in the file and no row named timfraku_tai_bwo_wannai. Void tai_bwo_wannai.npc-spawns.toml line 16: timfraku_tai_bwo_wannai at x=2780 y=3087 with level = 1, local 1:28,15, and it is the only such row in the Void data/area/karamja tree. Bounds 2752-2815 / 3072-3135 hold. Numbers 1, 28, 15, 16 all match. Void and 289 code, not source-late. Working tree read; main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trufitus-tai-bwo-wannai"
+claim_hash = "8b71b41f53"
+result = "ok"
+detail = "289 content/289/maps/n43_48.jm2 line 13: '0 57 14: trufitus' (level 0, local 57,14), 1 row, and no row named trufitus_tai_bwo_wannai. Void tai_bwo_wannai.npc-spawns.toml line 49: trufitus_tai_bwo_wannai at x=2809 y=3086, local 57,14, no level field, and it is the only such row in the Void data/area/karamja tree. Bounds hold. Numbers 57, 14, 49, 1 all match. Void and 289 code, not source-late. Working tree read; main HEAD is e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

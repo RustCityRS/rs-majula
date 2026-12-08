@@ -1,0 +1,217 @@
+[[checks]]
+fact = "npc-advanced-pickpocketing-trainer"
+claim_hash = "4965c56e6b"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml line 37: advanced_pickpocketing_trainer x=4758 y=5787 (no level field). Minus mapsquare origin (4736, 5760) gives local 22,27. Lines 36 (x=4630) and 38 (z=5915) fall outside the square, so Void count 1 holds. Read from the working tree; the blob at e235f58 was not separately checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chief-thief-robin"
+claim_hash = "c4b9c90b66"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 8: chief_thief_robin x=4761 y=5776 (no level field). Local 25,16. Lines 6, 7, 9 fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-coshing-volunteer"
+claim_hash = "6897e1e246"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 23: coshing_volunteer x=4757 y=5791 (no level field). Local 21,31. Lines 22 (x=4629) and 24 (z=5919) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-coshing-volunteer-2"
+claim_hash = "20a6809a15"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 26: coshing_volunteer_2 x=4759 y=5790 (no level field). Local 23,30. Lines 25 (x=4631) and 27 (z=5918) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-coshing-volunteer-3"
+claim_hash = "eeda386793"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 29: coshing_volunteer_3 x=4761 y=5789 (no level field). Local 25,29. Lines 28 (x=4633) and 30 (z=5917) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dodgy-derek"
+claim_hash = "ae1eea8637"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 40: dodgy_derek x=4746 y=5787 (no level field). Local 10,27. Line 39 (x=4618) falls outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guildmaster-darren"
+claim_hash = "4b3c856705"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 4: guildmaster_darren x=4760 y=5775 (no level field). Local 24,15. Lines 2 and 3 (x=4632, 4662) and line 5 (z=5903) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locks-and-traps-trainer"
+claim_hash = "7e8ae1b1f7"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 32: locks_and_traps_trainer x=4774 y=5789 (no level field). Local 38,29. Lines 31 (x=4646) and 33 (z=5917) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mr-pinsworth"
+claim_hash = "21e0b07547"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 41: mr_pinsworth x=4745 y=5795 (no level field). Local 9,35. Only row for this id, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pickpocketing-trainer"
+claim_hash = "a814c356e3"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml line 11: pickpocketing_trainer x=4764 y=5793 (no level field). Local 28,33. Lines 10 (x=4636) and 12 (z=5921) fall outside the square, so count 1 holds. Working-tree read; e235f58 blob not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pickpocketing-volunteer"
+claim_hash = "1a5baa8658"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 14: { id = 'pickpocketing_volunteer', x = 4762, y = 5796 }. Local = (4762-4736, 5796-5760) = [26,36]. Only in-bounds row for this id: line 13 (x=4634) and line 15 (z=5924) are outside. No level field on any row, so no prefix. Count 1 matches. Checked the working-tree copy; HEAD of void main is e235f58 but git status was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pickpocketing-volunteer-2"
+claim_hash = "ee39c6a325"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 17: { id = 'pickpocketing_volunteer_2', x = 4764, y = 5796 }. Local = (4764-4736, 5796-5760) = [28,36]. Only in-bounds row for this id: line 16 (x=4636) and line 18 (z=5924) are outside. No level field, so no prefix. Count 1 matches. Checked the working-tree copy; HEAD of void main is e235f58 but git status was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pickpocketing-volunteer-3"
+claim_hash = "ae83b971c3"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 20: { id = 'pickpocketing_volunteer_3', x = 4766, y = 5796 }. Local = (4766-4736, 5796-5760) = [30,36]. Only in-bounds row for this id: line 19 (x=4638) and line 21 (z=5924) are outside. No level field, so no prefix. Count 1 matches. Checked the working-tree copy; HEAD of void main is e235f58 but git status was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-safe-cracking-trainer"
+claim_hash = "16523ca95a"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 35: { id = 'safe_cracking_trainer', x = 4772, y = 5799 }. Local = (4772-4736, 5799-5760) = [36,39]. Only in-bounds row for this id: line 34 (x=4644) is outside. No level field, so no prefix. Count 1 matches. Checked the working-tree copy; HEAD of void main is e235f58 but git status was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-thigui-coshtarget-1"
+claim_hash = "8b1959bc44"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_coshtarget_1; grep for thigui finds no spawn rows. Line 23 {id=coshing_volunteer, x=4757, y=5791} -> local [21,31] in square x 4736-4799, z 5760-5823. No level field, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-coshtarget-2"
+claim_hash = "f473180cc4"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_coshtarget_2; grep for thigui finds no spawn rows. Line 26 {id=coshing_volunteer_2, x=4759, y=5790} -> local [23,30]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-coshtarget-3"
+claim_hash = "fb33d5e16d"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_coshtarget_3; grep for thigui finds no spawn rows. Line 29 {id=coshing_volunteer_3, x=4761, y=5789} -> local [25,29]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-coshtrainer"
+claim_hash = "53a51ed0fa"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_coshtrainer; grep for thigui finds no spawn rows. Line 37 {id=advanced_pickpocketing_trainer, x=4758, y=5787} -> local [22,27]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-guildmaster"
+claim_hash = "f6ca492c4d"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_guildmaster; grep for thigui finds no spawn rows. Line 4 {id=guildmaster_darren, x=4760, y=5775} -> local [24,15]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-locktrainer"
+claim_hash = "1fc5c5b4af"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_locktrainer; grep for thigui finds no spawn rows. Line 32 {id=locks_and_traps_trainer, x=4774, y=5789} -> local [38,29]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-picktarget-1"
+claim_hash = "1f9f4b0ec9"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_picktarget_1; grep for thigui finds no spawn rows. Line 14 {id=pickpocketing_volunteer, x=4762, y=5796} -> local [26,36]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-picktarget-2"
+claim_hash = "7d42be4659"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_picktarget_2; grep for thigui finds no spawn rows. Line 17 {id=pickpocketing_volunteer_2, x=4764, y=5796} -> local [28,36]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-picktarget-3"
+claim_hash = "92f82c8e7d"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_picktarget_3; grep for thigui finds no spawn rows. Line 20 {id=pickpocketing_volunteer_3, x=4766, y=5796} -> local [30,36]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-picktrainer"
+claim_hash = "7134284a2e"
+result = "ok"
+detail = "void thieves_guild.npc-spawns.toml (working tree; @e235f58 not verified, Bash disabled): no row named thigui_picktrainer; grep for thigui finds no spawn rows. Line 11 {id=pickpocketing_trainer, x=4764, y=5793} -> local [28,33]. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-robin"
+claim_hash = "00d5e15235"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 8: { id = \"chief_thief_robin\", x = 4761, y = 5776 }. 4761-4736=25, 5776-5760=16, so local [25,16]. The other chief_thief_robin rows (lines 6, 7, 9) fall outside 4736-4799 x 5760-5823. No row named thigui_robin appears anywhere in the file or in the thieves_guild directory (grep 'thigui' returned nothing). Numbers checked: 4736, 4799, 5760, 5823 are the mapsquare bounds (74*64, 90*64, +63), not stated in the Void file; the row falls inside them. 25,16 (derived from 4761,5776), line 8. Caveat: I read the working-tree copy of the Void file, not the e235f58 blob (Bash was unavailable, so I could not run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-safetrainer"
+claim_hash = "991e4ed86a"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 35: { id = \"safe_cracking_trainer\", x = 4772, y = 5799 }. 4772-4736=36, 5799-5760=39, so local [36,39]. The other safe_cracking_trainer row (line 34, x=4644) is outside 4736-4799. No row named thigui_safetrainer appears in the file or the thieves_guild directory. Numbers checked: 4736, 4799, 5760, 5823 are the mapsquare bounds (not stated in the Void file; the row falls inside them); 36,39 (derived from 4772,5799); line 35. Caveat: read from the working-tree copy, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-shopkeeper"
+claim_hash = "62151dc240"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml@e235f58 line 40: { id = \"dodgy_derek\", x = 4746, y = 5787 }. 4746-4736=10, 5787-5760=27, so local [10,27]. The other dodgy_derek row (line 39, x=4618) is outside 4736-4799. No row named thigui_shopkeeper appears in the file or the thieves_guild directory. Numbers checked: 4736, 4799, 5760, 5823 are the mapsquare bounds (not stated in the Void file; the row falls inside them); 10,27 (derived from 4746,5787); line 40. Caveat: read from the working-tree copy, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -75,7 +75,52 @@ kind = "cache"
 ref = "loc:starfish"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-customs-officer"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-customs-officer-2"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-rock-island"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-locker-officer"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-misc-seagull"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-7859"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rocko-customs-officer-female"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rocko-customs-officer-male"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rocko-files-guard"
+kind = "void"
+ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-young-ralph-rock-island-prison"
 kind = "void"
 ref = "data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58"
 
@@ -162,94 +207,104 @@ impl = "content/647/maps/l47_46.jm2:1"
 [[facts]]
 id = "npc-customs-officer"
 section = "spawns"
-claim = "Spawns of customs_officer: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:23,33 0:28,37 1:23,40 1:26,32 2:21,39 2:22,41 +1]"
-sources = ["void-npc"]
+claim = "Spawns of customs_officer inside this mapsquare (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,33 (line 8) 28,37 (line 9) 1:23,40 (line 10) 1:26,32 (line 11) 2:21,39 (line 12) 2:22,41 (line 13) 2:28,41 (line 14)]"
+sources = ["void-npc-customs-officer"]
 status = "gap"
 see = "npcs/customs_officer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-customs-officer-2"
 section = "spawns"
-claim = "Spawns of customs_officer_2: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:22,37 0:24,40 1:20,39 1:22,34 1:28,41 2:21,35 +2]"
-sources = ["void-npc"]
+claim = "Spawns of customs_officer_2 inside this mapsquare (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,37 (line 15) 24,40 (line 16) 1:20,39 (line 17) 1:22,34 (line 18) 1:28,41 (line 19) 2:21,35 (line 20) 2:23,33 (line 21) 2:29,34 (line 22)]"
+sources = ["void-npc-customs-officer-2"]
 status = "gap"
 see = "npcs/customs_officer_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-rock-island"
 section = "spawns"
-claim = "Spawns of gull_rock_island: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:5,17 0:7,51 0:32,13 0:43,32 0:46,26 0:59,53]"
-sources = ["void-npc"]
+claim = "Spawns of gull_rock_island inside this mapsquare (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,17 (line 2) 7,51 (line 3) 32,13 (line 4) 43,32 (line 5) 46,26 (line 6) 59,53 (line 7)]"
+sources = ["void-npc-gull-rock-island"]
 status = "gap"
 see = "npcs/gull_rock_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-locker-officer"
 section = "spawns"
-claim = "Spawns of locker_officer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:24,35]"
-sources = ["void-npc"]
+claim = "Spawns of locker_officer inside this mapsquare (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:24,35 (line 23)]"
+sources = ["void-npc-locker-officer"]
 status = "gap"
 see = "npcs/locker_officer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-misc-seagull"
 section = "spawns"
-claim = "Spawns of misc_seagull: 647 file 6. Tiles (level:x,z): 647 [0:5,17 0:7,51 0:32,13 0:43,32 0:46,26 0:59,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named misc_seagull; it has rows named gull_rock_island (not misc_seagull) at Void local x,z (level: prefix only where the Void row has a level field) [5,17 (line 2) 7,51 (line 3) 32,13 (line 4) 43,32 (line 5) 46,26 (line 6) 59,53 (line 7)]"
+sources = ["void-npc-misc-seagull"]
+status = "gap"
 see = "npcs/misc_seagull"
 impl = "content/647/maps/n47_46.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:5,17 0:7,51 0:32,13 0:43,32 0:46,26 0:59,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-npc-7859"
 section = "spawns"
-claim = "Spawns of npc_7859: 647 file 1. Tiles (level:x,z): 647 [0:27,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named npc_7859; it has rows named young_ralph_rock_island_prison (not npc_7859) at Void local x,z (level: prefix only where the Void row has a level field) [27,42 (line 24)]"
+sources = ["void-npc-npc-7859"]
+status = "gap"
 see = "npcs/npc_7859"
 impl = "content/647/maps/n47_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rocko-customs-officer-female"
 section = "spawns"
-claim = "Spawns of rocko_customs_officer_female: 647 file 7. Tiles (level:x,z): 647 [0:23,33 0:28,37 1:23,40 1:26,32 2:21,39 2:22,41 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named rocko_customs_officer_female; it has rows named customs_officer (not rocko_customs_officer_female) at Void local x,z (level: prefix only where the Void row has a level field) [23,33 (line 8) 28,37 (line 9) 1:23,40 (line 10) 1:26,32 (line 11) 2:21,39 (line 12) 2:22,41 (line 13) 2:28,41 (line 14)]"
+sources = ["void-npc-rocko-customs-officer-female"]
+status = "gap"
 see = "npcs/rocko_customs_officer_female"
 impl = "content/647/maps/n47_46.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:23,33 0:28,37 1:23,40 1:26,32 2:21,39 2:22,41 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rocko-customs-officer-male"
 section = "spawns"
-claim = "Spawns of rocko_customs_officer_male: 647 file 8. Tiles (level:x,z): 647 [0:22,37 0:24,40 1:20,39 1:22,34 1:28,41 2:21,35 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named rocko_customs_officer_male; it has rows named customs_officer_2 (not rocko_customs_officer_male) at Void local x,z (level: prefix only where the Void row has a level field) [22,37 (line 15) 24,40 (line 16) 1:20,39 (line 17) 1:22,34 (line 18) 1:28,41 (line 19) 2:21,35 (line 20) 2:23,33 (line 21) 2:29,34 (line 22)]"
+sources = ["void-npc-rocko-customs-officer-male"]
+status = "gap"
 see = "npcs/rocko_customs_officer_male"
 impl = "content/647/maps/n47_46.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:22,37 0:24,40 1:20,39 1:22,34 1:28,41 2:21,35 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rocko-files-guard"
 section = "spawns"
-claim = "Spawns of rocko_files_guard: 647 file 1. Tiles (level:x,z): 647 [2:24,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named rocko_files_guard; it has rows named locker_officer (not rocko_files_guard) at Void local x,z (level: prefix only where the Void row has a level field) [2:24,35 (line 23)]"
+sources = ["void-npc-rocko-files-guard"]
+status = "gap"
 see = "npcs/rocko_files_guard"
 impl = "content/647/maps/n47_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:24,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-young-ralph-rock-island-prison"
 section = "spawns"
-claim = "Spawns of young_ralph_rock_island_prison: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,42]"
-sources = ["void-npc"]
+claim = "Spawns of young_ralph_rock_island_prison inside this mapsquare (world x 3008-3071, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,42 (line 24)]"
+sources = ["void-npc-young-ralph-rock-island-prison"]
 status = "gap"
 see = "npcs/young_ralph_rock_island_prison"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

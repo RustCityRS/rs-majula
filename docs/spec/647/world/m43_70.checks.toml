@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-skeletal-miner-sitting"
+claim_hash = "e189590f02"
+result = "ok"
+detail = "289 content/289/maps/n43_70.jm2 lines 4-9, 12, 15, 17, 18, 22-25: 14 skeletal_miner_sitting entries. The first six tiles (0 10 29, 0 15 43, 0 17 21, 0 17 37, 0 21 35, 0 21 52) match the claim, and the count of 14 matches. The cited source says exactly the claim. Note: Void abandoned_mine.npc-spawns.toml lines 32-45 names corpse_abandoned_mine on these same 14 tiles; that source is not cited for this fact (see npc-corpse-abandoned-mine). Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "d52d9cba00"
+result = "ok"
+detail = "289 content/289/maps/n43_70.jm2 lines 1, 2, 3, 10, 11, 16: small_bat at 0 7 18, 0 9 15, 0 10 20, 0 30 11, 0 31 7, 0 40 8 (6, matches the claim's count and tiles). The cited source says exactly the claim. Note: Void bat.npc-spawns.toml names bat on these same six tiles; that source is not cited for this fact (see npc-bat). Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-pickaxe"
+claim_hash = "eb33886840"
+result = "ok"
+detail = "289 content/289/maps/o43_70.jm2 lines 7-8: 0 49 13 bronze_pickaxe 1; 0 49 33 bronze_pickaxe 1 (2 ground spawns, tiles match the claim). Cited source says exactly the claim. Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chisel"
+claim_hash = "292c8c5734"
+result = "ok"
+detail = "289 content/289/maps/o43_70.jm2 lines 6 and 9: 0 48 20 chisel 1; 0 51 11 chisel 1 (2 ground spawns, tiles match the claim). Cited source says exactly the claim. Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "669ee09f65"
+result = "ok"
+detail = "289 content/289/maps/o43_70.jm2 lines 2-5: coins 3 at 0 18 36, coins 10 at 0 19 36, coins 4 at 0 20 35, coins 2 at 0 20 37 (4 ground spawns, tiles match the claim). Cited source says exactly the claim. Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-pickaxe"
+claim_hash = "70bf79b0c7"
+result = "ok"
+detail = "289 content/289/maps/o43_70.jm2 line 1: 0 18 35 iron_pickaxe 1 (1 ground spawn, tile matches the claim). Cited source says exactly the claim. Not 2011 source; no source-late applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "e556c6430f"
+result = "ok"
+detail = "289 content/289/maps/n43_70.jm2 (full file, 25 lines): bat at line 13 (0 35 23) and line 14 (0 37 19), which is 2 and matches the claimed count and tiles. The other small_bat lines (1, 2, 3, 10, 11, 16) are a different spawn. Void data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58: the only bat rows inside x 2752-2815, z 4480-4543 are lines 52-57, which is 6. Local = world minus (2752,4480): line 52 (2782,4491) = 30,11; line 53 (2783,4487) = 31,7; line 54 (2792,4488) = 40,8; line 55 (2759,4498) = 7,18; line 56 (2761,4495) = 9,15; line 57 (2762,4500) = 10,20. Every number in the claim (bounds, 2, 6, 0:35,23, 0:37,19, the six local tiles, lines 52-57) matches. Void and 289 code, not dated, so no source-late applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "a26c54d709"
+result = "ok"
+detail = "289 content/289/maps/n43_70.jm2 (full file): rat at line 19 (0 46 51), line 20 (0 48 46) and line 21 (0 51 46), which is 3 at the claimed tiles. Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58: rat rows at lines 3-5 are inside the square: line 3 (2798,4531) = local 46,51; line 4 (2800,4526) = 48,46; line 5 (2803,4526) = 51,46, which is 3. Rows at lines 7-15 have z 4577-4599, outside the square. Every number in the claim matches. Void and 289 code, not dated, so no source-late applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-corpse-abandoned-mine"
+claim_hash = "b2f470cfdf"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml lines 32-45 are 14 corpse_abandoned_mine spawns inside x 2752-2815, z 4480-4543. Local coords (x-2752, y-4480) are 10,29 (L32) 15,43 (L33) 17,21 (L34) 17,37 (L35) 21,35 (L36) 21,52 (L37) 31,14 (L38) 37,36 (L39) 40,10 (L40) 43,16 (L41) 52,45 (L42) 54,22 (L43) 55,33 (L44) 56,38 (L45), all matching the claim. Lines 46-52 (z 4567+) are outside the square. Count 14 matches. 289 content/289/maps/n43_70.jm2 has 14 skeletal_miner_sitting rows (lines 4-9, 12, 15, 17, 18, 22-25) at the listed 0:x,z tiles, and no corpse or corpse_abandoned_mine row (grep count 0). Not verified: the commit e235f58 itself (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "842640ee38"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 152-153 are giant_bat at (2787,4503) and (2789,4499), giving local 35,23 and 37,19 inside x 2752-2815, z 4480-4543. Count 2 matches. No other giant_bat row falls inside the square. 289 content/289/maps/n43_70.jm2 has no giant_bat row (grep count 0); it has bat rows at 0:35,23 (line 13) and 0:37,19 (line 14), 2 rows, matching the claim. Not verified: the commit e235f58 itself (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

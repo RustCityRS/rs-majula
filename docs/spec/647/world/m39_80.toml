@@ -35,7 +35,102 @@ kind = "cache"
 ref = "loc:lavabubbles"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dillo-tzhaar-hur-frok"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-hur"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-hur5"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-hur-3"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-hur-frok"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-ket"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-ket-2615"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-ket-grol"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-ket-maul"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-ket-rok"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-mej-2592"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-mej-2594"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-mej-horn"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-mej-horns"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-mej-malk"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-xil"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-xil-2607"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-xil-knife"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-xil-swords"
+kind = "void"
+ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tzhaar-xil-tog"
 kind = "void"
 ref = "data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml@e235f58"
 
@@ -77,192 +172,211 @@ impl = "content/647/maps/l39_80.jm2:1"
 [[facts]]
 id = "npc-dillo-tzhaar-hur-frok"
 section = "spawns"
-claim = "Spawns of dillo_tzhaar_hur_frok: 647 file 1. Tiles (level:x,z): 647 [0:12,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named dillo_tzhaar_hur_frok; it has rows named tzhaar_hur_frok (not dillo_tzhaar_hur_frok) at Void local x,z (level: prefix only where the Void row has a level field) [12,59 (line 76)]"
+sources = ["void-npc-dillo-tzhaar-hur-frok"]
+status = "gap"
 see = "npcs/dillo_tzhaar_hur_frok"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-hur"
 section = "spawns"
-claim = "Spawns of tzhaar_hur: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,53]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_hur inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,53 (line 15)]"
+sources = ["void-npc-tzhaar-hur"]
 status = "gap"
 see = "npcs/tzhaar_hur"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,53"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,53"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-hur5"
 section = "spawns"
-claim = "Spawns of tzhaar_hur5: 647 file 1. Tiles (level:x,z): 647 [0:19,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_hur5; it has rows named tzhaar_hur_3 (not tzhaar_hur5) at Void local x,z (level: prefix only where the Void row has a level field) [19,50 (line 21)]"
+sources = ["void-npc-tzhaar-hur5"]
+status = "gap"
 see = "npcs/tzhaar_hur5"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-hur-3"
 section = "spawns"
-claim = "Spawns of tzhaar_hur_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,50]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_hur_3 inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,50 (line 21)]"
+sources = ["void-npc-tzhaar-hur-3"]
 status = "gap"
 see = "npcs/tzhaar_hur_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-hur-frok"
 section = "spawns"
-claim = "Spawns of tzhaar_hur_frok: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,59]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_hur_frok inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,59 (line 76)]"
+sources = ["void-npc-tzhaar-hur-frok"]
 status = "gap"
 see = "npcs/tzhaar_hur_frok"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-ket"
 section = "spawns"
-claim = "Spawns of tzhaar_ket: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:15,54]; Void [0:15,54]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_ket inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,54 (line 43)]"
+sources = ["void-npc-tzhaar-ket"]
 status = "gap"
 see = "npcs/tzhaar_ket"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-ket-2615"
 section = "spawns"
-claim = "Spawns of tzhaar_ket_2615: 647 file 1. Tiles (level:x,z): 647 [0:31,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_ket_2615; it has rows named tzhaar_ket_maul (not tzhaar_ket_2615) at Void local x,z (level: prefix only where the Void row has a level field) [31,56 (line 55)]"
+sources = ["void-npc-tzhaar-ket-2615"]
+status = "gap"
 see = "npcs/tzhaar_ket_2615"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-ket-grol"
 section = "spawns"
-claim = "Spawns of tzhaar_ket_grol: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:17,48]; Void [0:17,48]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_ket_grol inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,48 (line 77)]"
+sources = ["void-npc-tzhaar-ket-grol"]
 status = "gap"
 see = "npcs/tzhaar_ket_grol"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-ket-maul"
 section = "spawns"
-claim = "Spawns of tzhaar_ket_maul: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,56]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_ket_maul inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,56 (line 55)]"
+sources = ["void-npc-tzhaar-ket-maul"]
 status = "gap"
 see = "npcs/tzhaar_ket_maul"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-ket-rok"
 section = "spawns"
-claim = "Spawns of tzhaar_ket_rok: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:32,59]; Void [0:32,59]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_ket_rok inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,59 (line 78)]"
+sources = ["void-npc-tzhaar-ket-rok"]
 status = "gap"
 see = "npcs/tzhaar_ket_rok"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-mej-2592"
 section = "spawns"
-claim = "Spawns of tzhaar_mej_2592: 647 file 1. Tiles (level:x,z): 647 [0:28,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_mej_2592; it has rows named tzhaar_mej_horns (not tzhaar_mej_2592) at Void local x,z (level: prefix only where the Void row has a level field) [28,55 (line 4)]"
+sources = ["void-npc-tzhaar-mej-2592"]
+status = "gap"
 see = "npcs/tzhaar_mej_2592"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-mej-2594"
 section = "spawns"
-claim = "Spawns of tzhaar_mej_2594: 647 file 1. Tiles (level:x,z): 647 [0:5,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_mej_2594; it has rows named tzhaar_mej_horn (not tzhaar_mej_2594) at Void local x,z (level: prefix only where the Void row has a level field) [5,57 (line 5)]"
+sources = ["void-npc-tzhaar-mej-2594"]
+status = "gap"
 see = "npcs/tzhaar_mej_2594"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-mej-horn"
 section = "spawns"
-claim = "Spawns of tzhaar_mej_horn: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,57]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_mej_horn inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,57 (line 5)]"
+sources = ["void-npc-tzhaar-mej-horn"]
 status = "gap"
 see = "npcs/tzhaar_mej_horn"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-mej-horns"
 section = "spawns"
-claim = "Spawns of tzhaar_mej_horns: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,55]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_mej_horns inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,55 (line 4)]"
+sources = ["void-npc-tzhaar-mej-horns"]
 status = "gap"
 see = "npcs/tzhaar_mej_horns"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-mej-malk"
 section = "spawns"
-claim = "Spawns of tzhaar_mej_malk: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:16,59]; Void [0:16,59]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_mej_malk inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,59 (line 74)]"
+sources = ["void-npc-tzhaar-mej-malk"]
 status = "gap"
 see = "npcs/tzhaar_mej_malk"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-xil"
 section = "spawns"
-claim = "Spawns of tzhaar_xil: 647 file 1. Tiles (level:x,z): 647 [0:13,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_xil; it has rows named tzhaar_xil_swords (not tzhaar_xil) at Void local x,z (level: prefix only where the Void row has a level field) [13,51 (line 27)]"
+sources = ["void-npc-tzhaar-xil"]
+status = "gap"
 see = "npcs/tzhaar_xil"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-xil-2607"
 section = "spawns"
-claim = "Spawns of tzhaar_xil_2607: 647 file 1. Tiles (level:x,z): 647 [0:26,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares) have no row named tzhaar_xil_2607; it has rows named tzhaar_xil_knife (not tzhaar_xil_2607) at Void local x,z (level: prefix only where the Void row has a level field) [26,51 (line 36)]"
+sources = ["void-npc-tzhaar-xil-2607"]
+status = "gap"
 see = "npcs/tzhaar_xil_2607"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tzhaar-xil-knife"
 section = "spawns"
-claim = "Spawns of tzhaar_xil_knife: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,51]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_xil_knife inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,51 (line 36)]"
+sources = ["void-npc-tzhaar-xil-knife"]
 status = "gap"
 see = "npcs/tzhaar_xil_knife"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-xil-swords"
 section = "spawns"
-claim = "Spawns of tzhaar_xil_swords: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,51]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_xil_swords inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,51 (line 27)]"
+sources = ["void-npc-tzhaar-xil-swords"]
 status = "gap"
 see = "npcs/tzhaar_xil_swords"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tzhaar-xil-tog"
 section = "spawns"
-claim = "Spawns of tzhaar_xil_tog: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:14,59]; Void [0:14,59]"
-sources = ["void-npc"]
+claim = "Spawns of tzhaar_xil_tog inside this mapsquare (world x 2496-2559, z 5120-5183; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,59 (line 75)]"
+sources = ["void-npc-tzhaar-xil-tog"]
 status = "gap"
 see = "npcs/tzhaar_xil_tog"
 impl = "content/647/maps/n39_80.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

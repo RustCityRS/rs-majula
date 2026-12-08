@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-fairy-very-wise"
+claim_hash = "61d9330b19"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58 (read from the working tree; refs/heads/main is e235f58). Only two fairy_very_wise rows exist: line 76 `{ id = \"fairy_very_wise\", x = 2447, y = 4427, members = true }`, which is outside the bounds (z 4427 > 4415), and line 121 `{ id = \"fairy_very_wise\", x = 2453, y = 4395, members = true }`, which is inside. So Void 1 inside the square. Local x = 2453-2432 = 21 and local z = 4395-4352 = 43, giving [21,43]. The row has no level field, so no level prefix. Numbers checked: 1, 21, 43, 121, 2432, 2495, 4352, 4415, 2453, 4395, 2447, 4427, all match. Fairy HQ spawn file rows for fairy_very_wise use other ids and lie outside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fairy-henchman1-multi"
+claim_hash = "6ce9b53249"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58. Grep for 'henchman' across data/area/misthalin/zanaris finds no matches, so no fairy_henchman1_multi row. Line 121: { id = \"fairy_very_wise\", x = 2453, y = 4395, members = true }, no level field. Local x = 2453-2432 = 21, local z = 4395-4352 = 43, so [21,43] is in bounds. Line 76 (fairy_very_wise, x 2447, y 4427) has y outside 4352-4415 and belongs to another square, as the claim notes. Numbers checked: bounds 2432-2495 and 4352-4415 (square 38,68 = 38*64 and 68*64, +63), line 121, local 21 and 43, and coordinates 2453/4395. All match. Void source, so no wiki date check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

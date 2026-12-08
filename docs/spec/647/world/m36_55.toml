@@ -90,7 +90,52 @@ kind = "cache"
 ref = "loc:dugupsoil1_light"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-butterfly-ruby"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chinchompa"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dark-kebbit"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dashing-kebbit"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-chinchompa"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-claws"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-silent"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-speedy2"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ruby-harvest"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wild-kebbit"
 kind = "void"
 ref = "data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml@e235f58"
 
@@ -168,94 +213,104 @@ impl = "content/647/maps/l36_55.jm2:1"
 [[facts]]
 id = "npc-butterfly-ruby"
 section = "spawns"
-claim = "Spawns of butterfly_ruby: 647 file 25. Tiles (level:x,z): 647 [0:9,18 0:10,31 0:10,52 0:10,62 0:14,59 0:16,15 +19]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named butterfly_ruby; it has rows named ruby_harvest (not butterfly_ruby) at Void local x,z (level: prefix only where the Void row has a level field) [9,18 (line 40) 10,31 (line 41) 10,52 (line 42) 10,62 (line 43) 14,59 (line 44) 16,15 (line 45) 19,32 (line 46) 21,23 (line 47) 22,7 (line 48) 27,20 (line 49) 30,24 (line 50) 35,26 (line 51) 35,37 (line 52) 38,20 (line 53) 39,5 (line 54) 44,14 (line 55) 45,34 (line 56) 48,20 (line 57) 48,29 (line 58) 48,63 (line 59) +5 more]"
+sources = ["void-npc-butterfly-ruby"]
+status = "gap"
 see = "npcs/butterfly_ruby"
 impl = "content/647/maps/n36_55.jm2:1"
+note = "ours (647 spawn file, impl): 25 at [0:9,18 0:10,31 0:10,52 0:10,62 0:14,59 0:16,15 +19]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chinchompa"
 section = "spawns"
-claim = "Spawns of chinchompa: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:11,25 0:11,29 0:13,19 0:18,25 0:46,20 0:47,14 +5]"
-sources = ["void-npc"]
+claim = "Spawns of chinchompa inside this mapsquare (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,25 (line 18) 11,29 (line 19) 13,19 (line 20) 18,25 (line 21) 46,20 (line 22) 47,14 (line 23) 50,16 (line 24) 52,20 (line 25) 56,49 (line 26) 57,41 (line 27) 60,45 (line 28)]"
+sources = ["void-npc-chinchompa"]
 status = "gap"
 see = "npcs/chinchompa"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dark-kebbit"
 section = "spawns"
-claim = "Spawns of dark_kebbit: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:61,59]"
-sources = ["void-npc"]
+claim = "Spawns of dark_kebbit inside this mapsquare (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,59 (line 121)]"
+sources = ["void-npc-dark-kebbit"]
 status = "gap"
 see = "npcs/dark_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dashing-kebbit"
 section = "spawns"
-claim = "Spawns of dashing_kebbit: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:63,56]"
-sources = ["void-npc"]
+claim = "Spawns of dashing_kebbit inside this mapsquare (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [63,56 (line 122)]"
+sources = ["void-npc-dashing-kebbit"]
 status = "gap"
 see = "npcs/dashing_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-chinchompa"
 section = "spawns"
-claim = "Spawns of hunting_chinchompa: 647 file 11. Tiles (level:x,z): 647 [0:11,25 0:11,29 0:13,19 0:18,25 0:46,20 0:47,14 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named hunting_chinchompa; it has rows named chinchompa (not hunting_chinchompa) at Void local x,z (level: prefix only where the Void row has a level field) [11,25 (line 18) 11,29 (line 19) 13,19 (line 20) 18,25 (line 21) 46,20 (line 22) 47,14 (line 23) 50,16 (line 24) 52,20 (line 25) 56,49 (line 26) 57,41 (line 27) 60,45 (line 28)]"
+sources = ["void-npc-hunting-chinchompa"]
+status = "gap"
 see = "npcs/hunting_chinchompa"
 impl = "content/647/maps/n36_55.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:11,25 0:11,29 0:13,19 0:18,25 0:46,20 0:47,14 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-claws"
 section = "spawns"
-claim = "Spawns of huntingbeast_claws: 647 file 20. Tiles (level:x,z): 647 [0:2,21 0:3,21 0:3,57 0:5,57 0:11,3 0:11,6 +14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named huntingbeast_claws; it has rows named wild_kebbit (not huntingbeast_claws) at Void local x,z (level: prefix only where the Void row has a level field) [2,21 (line 101) 3,21 (line 102) 3,57 (line 103) 5,57 (line 104) 11,3 (line 105) 11,6 (line 106) 12,40 (line 107) 14,40 (line 108) 26,30 (line 109) 26,32 (line 110) 38,24 (line 111) 39,24 (line 112) 44,3 (line 113) 45,3 (line 114) 46,43 (line 115) 47,43 (line 116) 58,57 (line 117) 58,58 (line 118) 59,17 (line 119) 59,20 (line 120)]"
+sources = ["void-npc-huntingbeast-claws"]
+status = "gap"
 see = "npcs/huntingbeast_claws"
 impl = "content/647/maps/n36_55.jm2:1"
+note = "ours (647 spawn file, impl): 20 at [0:2,21 0:3,21 0:3,57 0:5,57 0:11,3 0:11,6 +14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-silent"
 section = "spawns"
-claim = "Spawns of huntingbeast_silent: 647 file 1. Tiles (level:x,z): 647 [0:61,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named huntingbeast_silent; it has rows named dark_kebbit (not huntingbeast_silent) at Void local x,z (level: prefix only where the Void row has a level field) [61,59 (line 121)]"
+sources = ["void-npc-huntingbeast-silent"]
+status = "gap"
 see = "npcs/huntingbeast_silent"
 impl = "content/647/maps/n36_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:61,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-speedy2"
 section = "spawns"
-claim = "Spawns of huntingbeast_speedy2: 647 file 1. Tiles (level:x,z): 647 [0:63,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named huntingbeast_speedy2; it has rows named dashing_kebbit (not huntingbeast_speedy2) at Void local x,z (level: prefix only where the Void row has a level field) [63,56 (line 122)]"
+sources = ["void-npc-huntingbeast-speedy2"]
+status = "gap"
 see = "npcs/huntingbeast_speedy2"
 impl = "content/647/maps/n36_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:63,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ruby-harvest"
 section = "spawns"
-claim = "Spawns of ruby_harvest: 647 file 0, Void 25. Tiles (level:x,z): 647 none; Void [0:9,18 0:10,31 0:10,52 0:10,62 0:14,59 0:16,15 +19]"
-sources = ["void-npc"]
+claim = "Spawns of ruby_harvest inside this mapsquare (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares): Void 25. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,18 (line 40) 10,31 (line 41) 10,52 (line 42) 10,62 (line 43) 14,59 (line 44) 16,15 (line 45) 19,32 (line 46) 21,23 (line 47) 22,7 (line 48) 27,20 (line 49) 30,24 (line 50) 35,26 (line 51) 35,37 (line 52) 38,20 (line 53) 39,5 (line 54) 44,14 (line 55) 45,34 (line 56) 48,20 (line 57) 48,29 (line 58) 48,63 (line 59) +5 more]"
+sources = ["void-npc-ruby-harvest"]
 status = "gap"
 see = "npcs/ruby_harvest"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wild-kebbit"
 section = "spawns"
-claim = "Spawns of wild_kebbit: 647 file 0, Void 20. Tiles (level:x,z): 647 none; Void [0:2,21 0:3,21 0:3,57 0:5,57 0:11,3 0:11,6 +14]"
-sources = ["void-npc"]
+claim = "Spawns of wild_kebbit inside this mapsquare (world x 2304-2367, z 3520-3583; Void rows outside these bounds belong to other squares): Void 20. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,21 (line 101) 3,21 (line 102) 3,57 (line 103) 5,57 (line 104) 11,3 (line 105) 11,6 (line 106) 12,40 (line 107) 14,40 (line 108) 26,30 (line 109) 26,32 (line 110) 38,24 (line 111) 39,24 (line 112) 44,3 (line 113) 45,3 (line 114) 46,43 (line 115) 47,43 (line 116) 58,57 (line 117) 58,58 (line 118) 59,17 (line 119) 59,20 (line 120)]"
+sources = ["void-npc-wild-kebbit"]
 status = "gap"
 see = "npcs/wild_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

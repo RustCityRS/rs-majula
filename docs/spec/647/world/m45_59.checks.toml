@@ -1,0 +1,320 @@
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp"
+claim_hash = "96d7983ea3"
+result = "ok"
+detail = "Void data/quest/members/while_guthix_sleeps/luciens_camp/luciens_camp.npc-spawns.toml lines 2-11: 10 spawns of elite_black_knight_luciens_camp, all inside x 2880-2943, z 3776-3839. Local (x-2880, z-3776): [31,35] [31,36] [31,37] [45,45] [45,46] [45,47] [49,22] [56,14] [56,34] [59,47], matching the claim. Numbers checked: 10 spawns; mapsquare origin 2880/3776; all ten tiles. No level field on these rows. Commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp-2"
+claim_hash = "cdf44f293a"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml line 12: elite_black_knight_luciens_camp_2 at x 2933, y 3807, local [53,31], matching the claim. Numbers checked: 1 spawn; 2933-2880=53; 3807-3776=31. Commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp-3"
+claim_hash = "fbe614b0a3"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml line 13: elite_black_knight_luciens_camp_3 at x 2941, y 3823 (members = true), local [61,47], matching the claim. Numbers checked: 1 spawn; 2941-2880=61; 3823-3776=47. Commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-mage-luciens-camp"
+claim_hash = "d8ec0c603a"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) lines 36-41: undead_mage_luciens_camp at x,y 2907,3804 (line 36); 2908,3811 (37); 2912,3809 (38); 2918,3822 (39); 2923,3820 (40); 2925,3827 (41). Local = world minus 2880,3776 gives 27,28; 28,35; 32,33; 38,46; 43,44; 45,51, all matching the claim. Count 6 matches. Numbers checked: 6, lines 36-41, the six tile pairs. Bounds 2880-2943 and 3776-3839 are the square 45,59 (45x64, 59x64, +63), not in the file; all rows fall inside them. No level field, so no prefix. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp"
+claim_hash = "2c85dd49b3"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) line 14: undead_troll_luciens_camp at 2910,3810, local 30,34. Count 1 matches; it is the only row with this exact id. Numbers checked: 1, line 14, 30,34. Bounds are from square 45,59, not the file; the row is inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-10"
+claim_hash = "5b72e3d728"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) line 25: undead_troll_luciens_camp_10 at 2921,3824, local 41,48. Count 1 matches. Numbers checked: 1, line 25, 41,48. Bounds are from square 45,59, not the file; the row is inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-11"
+claim_hash = "999dbe988a"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) line 26: undead_troll_luciens_camp_11 at 2934,3786, local 54,10. Count 1 matches. Numbers checked: 1, line 26, 54,10. Bounds are from square 45,59, not the file; the row is inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-12"
+claim_hash = "8a9bf1d476"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) lines 27-28: undead_troll_luciens_camp_12 at 2935,3784 (line 27, local 55,8) and 2940,3827 (line 28, local 60,51). Count 2 matches. Numbers checked: 2, lines 27-28, 55,8, 60,51. Bounds are from square 45,59, not the file; both rows are inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-13"
+claim_hash = "000a22da23"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) line 29: undead_troll_luciens_camp_13 at 2937,3785, local 57,9. Count 1 matches. Numbers checked: 1, line 29, 57,9. Bounds are from square 45,59, not the file; the row is inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-14"
+claim_hash = "3f61dba32e"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working-tree copy; e235f58 not confirmed) lines 30-31: undead_troll_luciens_camp_14 at 2935,3781 (line 30, local 55,5) and 2939,3829 (line 31, local 59,53). Count 2 matches. Numbers checked: 2, lines 30-31, 55,5, 59,53. Bounds are from square 45,59, not the file; both rows are inside them. No level field. Void source, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-15"
+claim_hash = "2ec4f880e6"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 32 undead_troll_luciens_camp_15 x=2937,y=3780 -> local 57,4; line 33 x=2940,y=3833 -> local 60,57. Count 2 matches. Both inside the mapsquare bounds. No level field on these rows, so no level prefix. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-16"
+claim_hash = "cb5a580621"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 34 undead_troll_luciens_camp_16 x=2938,y=3782 -> local 58,6; line 35 x=2938,y=3831 -> local 58,55. Count 2 matches. Both inside the mapsquare bounds. No level field, so no level prefix. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-2"
+claim_hash = "e3c6a298cb"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 15 undead_troll_luciens_camp_2 x=2910,y=3808 -> local 30,32. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-3"
+claim_hash = "77f0ce6d60"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 16 undead_troll_luciens_camp_3 x=2906,y=3808 -> local 26,32. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-4"
+claim_hash = "79317ca1d3"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 17 undead_troll_luciens_camp_4 x=2907,y=3806 -> local 27,30. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-5"
+claim_hash = "87be3d9cc5"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 18 undead_troll_luciens_camp_5 x=2910,y=3805 -> local 30,29. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-6"
+claim_hash = "b1ed76b324"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 19 undead_troll_luciens_camp_6 x=2912,y=3812 -> local 32,36; line 20 x=2923,y=3823 -> local 43,47. Count 2 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-7"
+claim_hash = "62592b16d3"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 21 undead_troll_luciens_camp_7 x=2908,y=3809 -> local 28,33; line 22 x=2919,y=3823 -> local 39,47. Count 2 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-8"
+claim_hash = "296bb4be1f"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 23 undead_troll_luciens_camp_8 x=2922,y=3827 -> local 42,51. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-9"
+claim_hash = "0ea58a3aa0"
+result = "ok"
+detail = "Void working-tree file (not e235f58; Bash unavailable): line 24 undead_troll_luciens_camp_9 x=2924,y=3825 -> local 44,49. Count 1 matches. Inside bounds. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-noattack"
+claim_hash = "b752859dd1"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_elite_black_knight_noattack. Line 12 is { id = elite_black_knight_luciens_camp_2, x = 2933, y = 3807 } -> local 53,31. Numbers checked: line 12, 53, 31. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-noattack-stop"
+claim_hash = "e54d518180"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_elite_black_knight_noattack_stop. Line 13 is { id = elite_black_knight_luciens_camp_3, x = 2941, y = 3823, members = true } -> local 61,47. Numbers checked: line 13, 61, 47. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-pray-none"
+claim_hash = "a01efad404"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_elite_black_knight_pray_none. Lines 2-11 are elite_black_knight_luciens_camp (no suffix); local tiles 31,35 (l2) 31,36 (l3) 31,37 (l4) 45,45 (l5) 45,46 (l6) 45,47 (l7) 49,22 (l8) 56,14 (l9) 56,34 (l10) 59,47 (l11) all match. Numbers checked: 10 tile pairs, lines 2-11. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-01"
+claim_hash = "3f3b6650bf"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_01. Line 14 is undead_troll_luciens_camp (no suffix) at 2910,3810 -> local 30,34. Numbers checked: line 14, 30, 34. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-02"
+claim_hash = "6f672a2f8a"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_02. Line 15 is undead_troll_luciens_camp_2 at 2910,3808 -> local 30,32. Numbers checked: line 15, 30, 32. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-03"
+claim_hash = "a1e712e6f7"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_03. Line 16 is undead_troll_luciens_camp_3 at 2906,3808 -> local 26,32. Numbers checked: line 16, 26, 32. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-04"
+claim_hash = "86cfb0d48c"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_04. Line 17 is undead_troll_luciens_camp_4 at 2907,3806 -> local 27,30. Numbers checked: line 17, 27, 30. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-05"
+claim_hash = "a93168f7c5"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_05. Line 18 is undead_troll_luciens_camp_5 at 2910,3805 -> local 30,29. Numbers checked: line 18, 30, 29. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-06"
+claim_hash = "3be69c63ec"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_06. Line 19 is undead_troll_luciens_camp_6 at 2912,3812 -> local 32,36; line 20 is undead_troll_luciens_camp_6 at 2923,3823 -> local 43,47. Numbers checked: lines 19-20, 32,36, 43,47. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-07"
+claim_hash = "cfb0c39ec3"
+result = "ok"
+detail = "Void luciens_camp.npc-spawns.toml (working tree; blob e235f58 not checked): no row named luc2_undead_troll_07. Line 21 is undead_troll_luciens_camp_7 at 2908,3809 -> local 28,33; line 22 is undead_troll_luciens_camp_7 at 2919,3823 -> local 39,47. Numbers checked: lines 21-22, 28,33, 39,47. Void is not source-late (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-08"
+claim_hash = "c7a17dc0c0"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/luciens_camp/luciens_camp.npc-spawns.toml@e235f58 (checked the working-tree copy; e235f58 is in main history), line 23: { id = undead_troll_luciens_camp_8, x = 2922, y = 3827 } = local [42,51] with base 2880,3776. A grep for 'luc2_' in the file finds no matches, so no luc2_undead_troll_08 row. Numbers: 08 (name), 42, 51, 23 all match. 2880/2943/3776/3839 are the mapsquare bounds, not in the file; the 2880/3776 base is confirmed by the coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-09"
+claim_hash = "afbc477464"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 24: { id = undead_troll_luciens_camp_9, x = 2924, y = 3825 } = local [44,49]. No luc2_ rows in the file. Numbers: 09, 44, 49, 24 match. Bounds 2880/2943/3776/3839 are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-10"
+claim_hash = "871606fa66"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 25: { id = undead_troll_luciens_camp_10, x = 2921, y = 3824 } = local [41,48]. No luc2_ rows in the file. Numbers: 10, 41, 48, 25 match. Bounds 2880/2943/3776/3839 are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-1"
+claim_hash = "485b8592f8"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 26: { id = undead_troll_luciens_camp_11, x = 2934, y = 3786 } = local [54,10]. No luc2_ rows in the file. Numbers: 11, 54, 10, 26 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-2"
+claim_hash = "2db1a8a08e"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 27: { id = undead_troll_luciens_camp_12, x = 2935, y = 3784 } = local [55,8]; line 28: { id = undead_troll_luciens_camp_12, x = 2940, y = 3827 } = local [60,51]. No luc2_ rows in the file. Numbers: 12, 55, 8, 60, 51, 27, 28 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-3"
+claim_hash = "dcb5702c0c"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 29: { id = undead_troll_luciens_camp_13, x = 2937, y = 3785 } = local [57,9]. No luc2_ rows in the file. Numbers: 13, 57, 9, 29 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-4"
+claim_hash = "aaba400784"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 30: { id = undead_troll_luciens_camp_14, x = 2935, y = 3781 } = local [55,5]; line 31: { id = undead_troll_luciens_camp_14, x = 2939, y = 3829 } = local [59,53]. No luc2_ rows in the file. Numbers: 14, 55, 5, 59, 53, 30, 31 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-5"
+claim_hash = "dfd6901754"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 32: { id = undead_troll_luciens_camp_15, x = 2937, y = 3780 } = local [57,4]; line 33: { id = undead_troll_luciens_camp_15, x = 2940, y = 3833 } = local [60,57]. No luc2_ rows in the file. Numbers: 15, 57, 4, 60, 57, 32, 33 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-pickaxe-6"
+claim_hash = "0ef9927a31"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), line 34: { id = undead_troll_luciens_camp_16, x = 2938, y = 3782 } = local [58,6]; line 35: { id = undead_troll_luciens_camp_16, x = 2938, y = 3831 } = local [58,55]. No luc2_ rows in the file. Numbers: 16, 58, 6, 58, 55, 34, 35 match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-mage"
+claim_hash = "ecab1561a2"
+result = "ok"
+detail = "void luciens_camp.npc-spawns.toml@e235f58 (working-tree copy), lines 36-41, all { id = undead_mage_luciens_camp }: (2907,3804)=[27,28] line 36; (2908,3811)=[28,35] line 37; (2912,3809)=[32,33] line 38; (2918,3822)=[38,46] line 39; (2923,3820)=[43,44] line 40; (2925,3827)=[45,51] line 41. No row named undead_mage (the file only has undead_mage_luciens_camp). Numbers: 27, 28, 32, 33, 35, 38, 43, 44, 45, 46, 51, 36-41 all match. Bounds are mapsquare scope, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

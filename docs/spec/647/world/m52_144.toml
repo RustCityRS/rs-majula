@@ -30,7 +30,52 @@ kind = "cache"
 ref = "loc:inviswall_serverside"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-high-priest-of-scabaras-scabaras-dungeon"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-hp"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-archer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-lancer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-mage"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-mage-b"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-lancer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-mage-scabaras-dungeon"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-mage-scabaras-dungeon-2"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-ranger"
 kind = "void"
 ref = "data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58"
 
@@ -81,94 +126,104 @@ impl = "content/647/maps/l52_144.jm2:1"
 [[facts]]
 id = "npc-high-priest-of-scabaras-scabaras-dungeon"
 section = "spawns"
-claim = "Spawns of high_priest_of_scabaras_scabaras_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:40,47]"
-sources = ["void-npc"]
+claim = "Spawns of high_priest_of_scabaras_scabaras_dungeon inside this mapsquare (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:40,47 (line 34)]"
+sources = ["void-npc-high-priest-of-scabaras-scabaras-dungeon"]
 status = "gap"
 see = "npcs/high_priest_of_scabaras_scabaras_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scab-hp"
 section = "spawns"
-claim = "Spawns of scab_hp: 647 file 1. Tiles (level:x,z): 647 [1:40,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares) have no row named scab_hp; it has rows named high_priest_of_scabaras_scabaras_dungeon (not scab_hp) at Void local x,z (level: prefix only where the Void row has a level field) [1:40,47 (line 34)]"
+sources = ["void-npc-scab-hp"]
+status = "gap"
 see = "npcs/scab_hp"
 impl = "content/647/maps/n52_144.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:40,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-archer"
 section = "spawns"
-claim = "Spawns of scab_insectoid_archer: 647 file 9. Tiles (level:x,z): 647 [1:30,17 1:35,30 1:41,17 1:45,30 1:49,28 1:53,9 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_archer; it has rows named scabaras_ranger (not scab_insectoid_archer) at Void local x,z (level: prefix only where the Void row has a level field) [1:30,17 (line 8) 1:35,30 (line 9) 1:41,17 (line 10) 1:45,30 (line 11) 1:49,28 (line 12) 1:53,9 (line 13) 1:61,25 (line 14) 1:63,14 (line 15) 1:63,21 (line 16)]"
+sources = ["void-npc-scab-insectoid-archer"]
+status = "gap"
 see = "npcs/scab_insectoid_archer"
 impl = "content/647/maps/n52_144.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [1:30,17 1:35,30 1:41,17 1:45,30 1:49,28 1:53,9 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-lancer"
 section = "spawns"
-claim = "Spawns of scab_insectoid_lancer: 647 file 8. Tiles (level:x,z): 647 [1:33,22 1:35,25 1:45,25 1:46,9 1:51,14 1:55,16 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_lancer; it has rows named scabaras_lancer (not scab_insectoid_lancer) at Void local x,z (level: prefix only where the Void row has a level field) [1:33,22 (line 17) 1:35,25 (line 18) 1:45,25 (line 19) 1:46,9 (line 20) 1:51,14 (line 21) 1:55,16 (line 22) 1:59,13 (line 23) 1:61,20 (line 24)]"
+sources = ["void-npc-scab-insectoid-lancer"]
+status = "gap"
 see = "npcs/scab_insectoid_lancer"
 impl = "content/647/maps/n52_144.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [1:33,22 1:35,25 1:45,25 1:46,9 1:51,14 1:55,16 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-mage"
 section = "spawns"
-claim = "Spawns of scab_insectoid_mage: 647 file 1. Tiles (level:x,z): 647 [1:38,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_mage; it has rows named scabaras_mage_scabaras_dungeon (not scab_insectoid_mage) at Void local x,z (level: prefix only where the Void row has a level field) [1:38,38 (line 25)]"
+sources = ["void-npc-scab-insectoid-mage"]
+status = "gap"
 see = "npcs/scab_insectoid_mage"
 impl = "content/647/maps/n52_144.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:38,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-mage-b"
 section = "spawns"
-claim = "Spawns of scab_insectoid_mage_b: 647 file 3. Tiles (level:x,z): 647 [1:35,15 1:41,38 1:42,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_mage_b; it has rows named scabaras_mage_scabaras_dungeon_2 (not scab_insectoid_mage_b) at Void local x,z (level: prefix only where the Void row has a level field) [1:35,15 (line 28) 1:41,38 (line 29) 1:42,10 (line 30)]"
+sources = ["void-npc-scab-insectoid-mage-b"]
+status = "gap"
 see = "npcs/scab_insectoid_mage_b"
 impl = "content/647/maps/n52_144.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [1:35,15 1:41,38 1:42,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scabaras-lancer"
 section = "spawns"
-claim = "Spawns of scabaras_lancer: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [1:33,22 1:35,25 1:45,25 1:46,9 1:51,14 1:55,16 +2]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_lancer inside this mapsquare (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,22 (line 17) 1:35,25 (line 18) 1:45,25 (line 19) 1:46,9 (line 20) 1:51,14 (line 21) 1:55,16 (line 22) 1:59,13 (line 23) 1:61,20 (line 24)]"
+sources = ["void-npc-scabaras-lancer"]
 status = "gap"
 see = "npcs/scabaras_lancer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scabaras-mage-scabaras-dungeon"
 section = "spawns"
-claim = "Spawns of scabaras_mage_scabaras_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:38,38]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_mage_scabaras_dungeon inside this mapsquare (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:38,38 (line 25)]"
+sources = ["void-npc-scabaras-mage-scabaras-dungeon"]
 status = "gap"
 see = "npcs/scabaras_mage_scabaras_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scabaras-mage-scabaras-dungeon-2"
 section = "spawns"
-claim = "Spawns of scabaras_mage_scabaras_dungeon_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [1:35,15 1:41,38 1:42,10]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_mage_scabaras_dungeon_2 inside this mapsquare (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:35,15 (line 28) 1:41,38 (line 29) 1:42,10 (line 30)]"
+sources = ["void-npc-scabaras-mage-scabaras-dungeon-2"]
 status = "gap"
 see = "npcs/scabaras_mage_scabaras_dungeon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scabaras-ranger"
 section = "spawns"
-claim = "Spawns of scabaras_ranger: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [1:30,17 1:35,30 1:41,17 1:45,30 1:49,28 1:53,9 +3]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_ranger inside this mapsquare (world x 3328-3391, z 9216-9279; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,17 (line 8) 1:35,30 (line 9) 1:41,17 (line 10) 1:45,30 (line 11) 1:49,28 (line 12) 1:53,9 (line 13) 1:61,25 (line 14) 1:63,14 (line 15) 1:63,21 (line 16)]"
+sources = ["void-npc-scabaras-ranger"]
 status = "gap"
 see = "npcs/scabaras_ranger"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

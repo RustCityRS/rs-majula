@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:transportation_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ft3-tooth-breegth-enemy"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ft3-tooth-gromblod-enemy"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ft3-tooth-shredflesh-enemy"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ivory-breegth-cursed"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ivory-gromblod-cursed"
+kind = "void"
+ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ivory-shredflesh-cursed"
 kind = "void"
 ref = "data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml@e235f58"
 
@@ -53,56 +78,62 @@ impl = "content/647/maps/l25_65.jm2:1"
 [[facts]]
 id = "npc-ft3-tooth-breegth-enemy"
 section = "spawns"
-claim = "Spawns of ft3_tooth_breegth_enemy: 647 file 12. Tiles (level:x,z): 647 [0:9,39 0:9,53 0:16,26 0:23,39 0:23,53 0:29,29 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares) have no row named ft3_tooth_breegth_enemy; it has rows named ivory_breegth_cursed (not ft3_tooth_breegth_enemy) at Void local x,z (level: prefix only where the Void row has a level field) [9,39 (line 26) 9,53 (line 27) 16,26 (line 28) 23,39 (line 29) 23,53 (line 30) 29,29 (line 31) 37,53 (line 32) 38,39 (line 33) 39,25 (line 34) 49,53 (line 35) 54,25 (line 36) 54,39 (line 37)]"
+sources = ["void-npc-ft3-tooth-breegth-enemy"]
+status = "gap"
 see = "npcs/ft3_tooth_breegth_enemy"
 impl = "content/647/maps/n25_65.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:9,39 0:9,53 0:16,26 0:23,39 0:23,53 0:29,29 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ft3-tooth-gromblod-enemy"
 section = "spawns"
-claim = "Spawns of ft3_tooth_gromblod_enemy: 647 file 12. Tiles (level:x,z): 647 [0:11,39 0:11,53 0:18,26 0:25,39 0:25,53 0:31,29 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares) have no row named ft3_tooth_gromblod_enemy; it has rows named ivory_gromblod_cursed (not ft3_tooth_gromblod_enemy) at Void local x,z (level: prefix only where the Void row has a level field) [11,39 (line 14) 11,53 (line 15) 18,26 (line 16) 25,39 (line 17) 25,53 (line 18) 31,29 (line 19) 39,53 (line 20) 40,39 (line 21) 41,25 (line 22) 51,53 (line 23) 56,26 (line 24) 56,39 (line 25)]"
+sources = ["void-npc-ft3-tooth-gromblod-enemy"]
+status = "gap"
 see = "npcs/ft3_tooth_gromblod_enemy"
 impl = "content/647/maps/n25_65.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:11,39 0:11,53 0:18,26 0:25,39 0:25,53 0:31,29 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ft3-tooth-shredflesh-enemy"
 section = "spawns"
-claim = "Spawns of ft3_tooth_shredflesh_enemy: 647 file 12. Tiles (level:x,z): 647 [0:10,41 0:10,55 0:17,28 0:24,41 0:24,55 0:30,31 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares) have no row named ft3_tooth_shredflesh_enemy; it has rows named ivory_shredflesh_cursed (not ft3_tooth_shredflesh_enemy) at Void local x,z (level: prefix only where the Void row has a level field) [10,41 (line 2) 10,55 (line 3) 17,28 (line 4) 24,41 (line 5) 24,55 (line 6) 30,31 (line 7) 38,55 (line 8) 39,41 (line 9) 40,27 (line 10) 50,55 (line 11) 55,28 (line 12) 55,41 (line 13)]"
+sources = ["void-npc-ft3-tooth-shredflesh-enemy"]
+status = "gap"
 see = "npcs/ft3_tooth_shredflesh_enemy"
 impl = "content/647/maps/n25_65.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:10,41 0:10,55 0:17,28 0:24,41 0:24,55 0:30,31 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ivory-breegth-cursed"
 section = "spawns"
-claim = "Spawns of ivory_breegth_cursed: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:9,39 0:9,53 0:16,26 0:23,39 0:23,53 0:29,29 +6]"
-sources = ["void-npc"]
+claim = "Spawns of ivory_breegth_cursed inside this mapsquare (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,39 (line 26) 9,53 (line 27) 16,26 (line 28) 23,39 (line 29) 23,53 (line 30) 29,29 (line 31) 37,53 (line 32) 38,39 (line 33) 39,25 (line 34) 49,53 (line 35) 54,25 (line 36) 54,39 (line 37)]"
+sources = ["void-npc-ivory-breegth-cursed"]
 status = "gap"
 see = "npcs/ivory_breegth_cursed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ivory-gromblod-cursed"
 section = "spawns"
-claim = "Spawns of ivory_gromblod_cursed: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:11,39 0:11,53 0:18,26 0:25,39 0:25,53 0:31,29 +6]"
-sources = ["void-npc"]
+claim = "Spawns of ivory_gromblod_cursed inside this mapsquare (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,39 (line 14) 11,53 (line 15) 18,26 (line 16) 25,39 (line 17) 25,53 (line 18) 31,29 (line 19) 39,53 (line 20) 40,39 (line 21) 41,25 (line 22) 51,53 (line 23) 56,26 (line 24) 56,39 (line 25)]"
+sources = ["void-npc-ivory-gromblod-cursed"]
 status = "gap"
 see = "npcs/ivory_gromblod_cursed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ivory-shredflesh-cursed"
 section = "spawns"
-claim = "Spawns of ivory_shredflesh_cursed: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:10,41 0:10,55 0:17,28 0:24,41 0:24,55 0:30,31 +6]"
-sources = ["void-npc"]
+claim = "Spawns of ivory_shredflesh_cursed inside this mapsquare (world x 1600-1663, z 4160-4223; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,41 (line 2) 10,55 (line 3) 17,28 (line 4) 24,41 (line 5) 24,55 (line 6) 30,31 (line 7) 38,55 (line 8) 39,41 (line 9) 40,27 (line 10) 50,55 (line 11) 55,28 (line 12) 55,41 (line 13)]"
+sources = ["void-npc-ivory-shredflesh-cursed"]
 status = "gap"
 see = "npcs/ivory_shredflesh_cursed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

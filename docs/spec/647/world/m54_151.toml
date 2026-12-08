@@ -45,14 +45,29 @@ kind = "cache"
 ref = "loc:tombgravestone"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n54_151.jm2"
+
+[[sources]]
+id = "void-npc-asyn-shadow-shade-catacombs"
 kind = "void"
 ref = "data/minigame/shades_of_mort'ton/shade_catacombs/shade_catacombs.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n54_151.jm2"
+id = "void-npc-fiyr-shadow-shade-catacombs"
+kind = "void"
+ref = "data/minigame/shades_of_mort'ton/shade_catacombs/shade_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-phrin-shadow-shade-catacombs"
+kind = "void"
+ref = "data/minigame/shades_of_mort'ton/shade_catacombs/shade_catacombs.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-riyl-shadow-shade-catacombs"
+kind = "void"
+ref = "data/minigame/shades_of_mort'ton/shade_catacombs/shade_catacombs.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-lair"
@@ -92,76 +107,79 @@ impl = "content/647/maps/l54_151.jm2:1"
 [[facts]]
 id = "npc-asyn-shadow-shade-catacombs"
 section = "spawns"
-claim = "Spawns of asyn_shadow_shade_catacombs: 647 file 0, Void 29. Tiles (level:x,z): 647 none; Void [0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 +23]"
-sources = ["void-npc"]
+claim = "Spawns of asyn_shadow_shade_catacombs inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): Void 29. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,2 (line 30) 4,9 (line 31) 4,16 (line 32) 4,23 (line 33) 12,12 (line 34) 13,7 (line 35) 13,19 (line 36) 14,23 (line 37) 21,3 (line 38) 21,10 (line 39) 21,17 (line 40) 28,3 (line 41) 29,10 (line 42) 29,17 (line 43) 37,13 (line 44) 38,3 (line 45) 38,18 (line 46) 38,24 (line 47) 41,9 (line 48) 42,19 (line 49) +9 more]. The 289 map file for this square has no spawn named asyn_shadow_shade_catacombs; it has rows named shadeshadow_level4 (not asyn_shadow_shade_catacombs) at level:x,z [0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 0:13,19 0:14,23 0:21,3 0:21,10 0:21,17 0:28,3 0:29,10 0:29,17 0:37,13 0:38,3 0:38,18 0:38,24 0:41,9 0:42,19 0:48,10 0:48,21 0:49,4 0:51,16 0:57,3 0:58,15 0:58,21 0:60,11 0:62,3] (29 rows in the file)"
+sources = ["s289-n", "void-npc-asyn-shadow-shade-catacombs"]
 status = "gap"
 see = "npcs/asyn_shadow_shade_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fiyr-shadow-shade-catacombs"
 section = "spawns"
-claim = "Spawns of fiyr_shadow_shade_catacombs: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 +2]"
-sources = ["void-npc"]
+claim = "Spawns of fiyr_shadow_shade_catacombs inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,38 (line 59) 2,47 (line 60) 2,56 (line 61) 3,47 (line 62) 7,34 (line 63) 7,47 (line 64) 7,59 (line 65) 8,51 (line 66)]. The 289 map file for this square has no spawn named fiyr_shadow_shade_catacombs; it has rows named shadeshadow_level5 (not fiyr_shadow_shade_catacombs) at level:x,z [0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 0:7,59 0:8,51] (8 rows in the file)"
+sources = ["s289-n", "void-npc-fiyr-shadow-shade-catacombs"]
 status = "gap"
 see = "npcs/fiyr_shadow_shade_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-phrin-shadow-shade-catacombs"
 section = "spawns"
-claim = "Spawns of phrin_shadow_shade_catacombs: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 +6]"
-sources = ["void-npc"]
+claim = "Spawns of phrin_shadow_shade_catacombs inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,61 (line 2) 18,58 (line 3) 25,60 (line 4) 29,57 (line 5) 30,60 (line 6) 35,60 (line 7) 38,58 (line 8) 43,58 (line 9) 43,59 (line 10) 46,59 (line 11) 52,61 (line 12) 56,57 (line 13)]. The 289 map file for this square has no spawn named phrin_shadow_shade_catacombs; it has rows named shadeshadow_level2 (not phrin_shadow_shade_catacombs) at level:x,z [0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 0:38,58 0:43,58 0:43,59 0:46,59 0:52,61 0:56,57] (12 rows in the file)"
+sources = ["s289-n", "void-npc-phrin-shadow-shade-catacombs"]
 status = "gap"
 see = "npcs/phrin_shadow_shade_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-riyl-shadow-shade-catacombs"
 section = "spawns"
-claim = "Spawns of riyl_shadow_shade_catacombs: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:14,41 0:15,53 0:18,50 0:22,42 0:26,52 0:28,43 +10]"
-sources = ["void-npc"]
+claim = "Spawns of riyl_shadow_shade_catacombs inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,41 (line 14) 15,53 (line 15) 18,50 (line 16) 22,42 (line 17) 26,52 (line 18) 28,43 (line 19) 30,49 (line 20) 32,40 (line 21) 38,43 (line 22) 42,51 (line 23) 44,42 (line 24) 49,50 (line 25) 51,41 (line 26) 55,50 (line 27) 59,42 (line 28) 61,50 (line 29)]. The 289 map file for this square has no spawn named riyl_shadow_shade_catacombs; it has rows named shadeshadow_level3 (not riyl_shadow_shade_catacombs) at level:x,z [0:14,41 0:15,53 0:18,50 0:22,42 0:26,53 0:28,43 0:30,49 0:32,40 0:38,43 0:42,51 0:44,42 0:49,50 0:51,41 0:55,50 0:59,42 0:61,50] (16 rows in the file)"
+sources = ["s289-n", "void-npc-riyl-shadow-shade-catacombs"]
 status = "gap"
 see = "npcs/riyl_shadow_shade_catacombs"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,52"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,52"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadeshadow-level2"
 section = "spawns"
-claim = "Spawns of shadeshadow_level2: 647 file 0, 289 12. Tiles (level:x,z): 647 none; 289 [0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 +6]"
+claim = "Spawns of shadeshadow_level2 inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 +6]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/shadeshadow_level2"
-note = "IMPL GAP: 289 spawns not in 647: 0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 +6"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:13,61 0:18,58 0:25,60 0:29,57 0:30,60 0:35,60 +6"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadeshadow-level3"
 section = "spawns"
-claim = "Spawns of shadeshadow_level3: 647 file 0, 289 16. Tiles (level:x,z): 647 none; 289 [0:14,41 0:15,53 0:18,50 0:22,42 0:26,53 0:28,43 +10]"
+claim = "Spawns of shadeshadow_level3 inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): 289 16. Tiles: 289 level:x,z [0:14,41 0:15,53 0:18,50 0:22,42 0:26,53 0:28,43 +10]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/shadeshadow_level3"
-note = "IMPL GAP: 289 spawns not in 647: 0:14,41 0:15,53 0:18,50 0:22,42 0:26,53 0:28,43 +10"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:14,41 0:15,53 0:18,50 0:22,42 0:26,53 0:28,43 +10"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadeshadow-level4"
 section = "spawns"
-claim = "Spawns of shadeshadow_level4: 647 file 0, 289 29. Tiles (level:x,z): 647 none; 289 [0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 +23]"
+claim = "Spawns of shadeshadow_level4 inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): 289 29. Tiles: 289 level:x,z [0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 +23]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/shadeshadow_level4"
-note = "IMPL GAP: 289 spawns not in 647: 0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 +23"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:3,2 0:4,9 0:4,16 0:4,23 0:12,12 0:13,7 +23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadeshadow-level5"
 section = "spawns"
-claim = "Spawns of shadeshadow_level5: 647 file 0, 289 8. Tiles (level:x,z): 647 none; 289 [0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 +2]"
+claim = "Spawns of shadeshadow_level5 inside this mapsquare (world x 3456-3519, z 9664-9727; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 +2]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/shadeshadow_level5"
-note = "IMPL GAP: 289 spawns not in 647: 0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 +2"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:2,38 0:2,47 0:2,56 0:3,47 0:7,34 0:7,47 +2"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

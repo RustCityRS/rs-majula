@@ -1,0 +1,169 @@
+[[checks]]
+fact = "npc-dragonslayer-ned"
+claim_hash = "91a2052f65"
+result = "ok"
+detail = "289 content/289/maps/n44_50.jm2 line 12: '0 38 35: dragonslayer_ned' (level 0, local x 38, z 35). Only dragonslayer_ned row in the file. Code source, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "4c18bab0d0"
+result = "ok"
+detail = "289 content/289/maps/n44_50.jm2 lines 3, 4, 6: '0 11 46: mossgiant', '0 15 43: mossgiant', '0 18 42: mossgiant'. Exactly 3 mossgiant rows, matching the claimed tiles. Code source, no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "6a0ca7a8bf"
+result = "ok"
+detail = "289 content/289/maps/n44_50.jm2 lines 1, 2, 5, 7, 8, 9, 10, 11, 13 are skeleton_armed at local 4,59 / 8,37 / 16,34 / 24,38 / 30,49 / 34,47 / 34,56 / 36,60 / 38,49. That is 9 rows, matching the claimed count and tile list. Code source, no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "bf902dd930"
+result = "ok"
+detail = "289 content/289/maps/o44_50.jm2 lines 1-5: woodplank 1 at level 0 (31,32), (31,38), (35,39), (40,31), (40,36). All five tiles match the claim, count 5. Lines 4-5 came from the same file via grep. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ned-crandor"
+claim_hash = "4af79b1665"
+result = "ok"
+detail = "Void e235f58 line 19: ned_crandor x=2849 y=3235 level=1 = local 1:33,35, the only ned_crandor row in bounds. 289 n44_50.jm2 has no spawn named ned_crandor (line 12 is 0 38 35: dragonslayer_ned). Numbers checked: 1 (count), 1 (level), 33, 35, 19 (line), all match. The claim text is cut off after the 289 sentence; the part shown is supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "ec09060b1d"
+result = "ok"
+detail = "Void crandor.item-spawns.toml lines 3 to 7 are five plank rows with delay = 100 at (2847,3238), (2851,3239), (2856,3236), (2856,3231) and (2846,3232). These are local 31,38; 35,39; 40,36; 40,31; and 30,32, which matches the claim's list and count of 5. Caveat: working-tree read only, commit e235f58 not confirmed (Bash disabled). The claim's note that the item name is not in all.obj was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dragonslayer-ned-on-crandor"
+claim_hash = "2810318089"
+result = "ok"
+detail = "289 content/289/maps/n44_50.jm2 line 12: '0 38 35: dragonslayer_ned'. No row named dragonslayer_ned_on_crandor in the file (13 rows). Void data/area/karamja/crandor/crandor.npc-spawns.toml line 19: ned_crandor x=2849 y=3235 level=1, which is local 1:33,35 (x-2816, y-3200). No row named dragonslayer_ned_on_crandor. Numbers: 1 (count), 1 (level), 33, 35, line 12, line 19 all match. Void commit e235f58 was not verified (no git access); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "702a165fdd"
+result = "ok"
+detail = "Void crandor.npc-spawns.toml line 2: moss_giant x=2831 y=3243 = local 15,43. It is the only moss_giant row in the square's bounds; the rows at lines 3 and 4 are moss_giant_2 and moss_giant_3. 289 n44_50.jm2 has no moss_giant row; mossgiant rows are at lines 3, 4, 6: 0 11 46, 0 15 43, 0 18 42 (3 rows). Numbers: count 1, tile 15,43, line 2, 3 rows, levels 0, tiles 11,46 / 15,43 / 18,42 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-2"
+claim_hash = "3bee5d0b47"
+result = "ok"
+detail = "Void crandor.npc-spawns.toml line 3: moss_giant_2 x=2834 y=3242 = local 18,42. Only moss_giant_2 row in bounds. 289 n44_50.jm2 has no moss_giant_2 row; mossgiant rows at lines 3, 4, 6: 0 11 46, 0 15 43, 0 18 42 (3 rows). Numbers: count 1, tile 18,42, line 3, 3 rows, level 0 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-3"
+claim_hash = "b9bfd96701"
+result = "ok"
+detail = "Void crandor.npc-spawns.toml line 4: moss_giant_3 x=2827 y=3246 = local 11,46. Only moss_giant_3 row in bounds. 289 n44_50.jm2 has no moss_giant_3 row; mossgiant rows at lines 3, 4, 6: 0 11 46, 0 15 43, 0 18 42 (3 rows). Numbers: count 1, tile 11,46, line 4, 3 rows, level 0 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant2"
+claim_hash = "c3b9bce42e"
+result = "ok"
+detail = "289 n44_50.jm2 has no mossgiant2 row; mossgiant rows at lines 3, 4, 6: 0 11 46, 0 15 43, 0 18 42 (3 rows). Void crandor.npc-spawns.toml has no mossgiant2 row; the row at line 3 is moss_giant_2 x=2834 y=3242 = local 18,42. Numbers: 3 rows, line 3, tile 18,42, level 0 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant3"
+claim_hash = "6b96e70e1a"
+result = "ok"
+detail = "289 n44_50.jm2 has no mossgiant3 row; mossgiant rows at lines 3, 4, 6: 0 11 46, 0 15 43, 0 18 42 (3 rows). Void crandor.npc-spawns.toml has no mossgiant3 row; the row at line 4 is moss_giant_3 x=2827 y=3246 = local 11,46. Numbers: 3 rows, line 4, tile 11,46, level 0 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "def44d9fd4"
+result = "ok"
+detail = "289 n44_50.jm2 has no skeleton_armed2 row; skeleton_armed rows are at lines 1, 2, 5, 7, 8, 9, 10, 11, 13 (9 rows). Void crandor.npc-spawns.toml has no skeleton_armed2 row; skeleton_axe_shield rows at line 13 x=2832 y=3234 = local 16,34 and line 14 x=2854 y=3249 = local 38,49. Numbers: 9 rows, lines 13 and 14, tiles 16,34 and 38,49 all match. Void lines 20-22 are skeleton_mace_shield rows inside the square (local 4,59 / 8,37 / 34,56); the claim does not mention them and does not say the list is complete. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "cd47176670"
+result = "ok"
+detail = "289 n44_50.jm2 has no skeleton_armed3 row; skeleton_armed rows at lines 1, 2, 5, 7, 8, 9, 10, 11, 13 (9 rows). Void crandor.npc-spawns.toml has no skeleton_armed3 row; skeleton_sword_shield rows at line 15 x=2840 y=3238 = local 24,38 and line 16 x=2852 y=3260 = local 36,60. Numbers: 9 rows, lines 15 and 16, tiles 24,38 and 36,60 all match. The in-square skeleton_mace_shield rows are not mentioned by the claim, which does not say the list is complete. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "1beb689acb"
+result = "ok"
+detail = "289 n44_50.jm2 has no skeleton_armed4 row; skeleton_armed rows at lines 1, 2, 5, 7, 8, 9, 10, 11, 13 (9 rows). Void crandor.npc-spawns.toml has no skeleton_armed4 row; the row at line 17 is skeleton_longsword x=2846 y=3249 = local 30,49. Numbers: 9 rows, line 17, tile 30,49 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "ef205d3d1c"
+result = "ok"
+detail = "289 n44_50.jm2 has no skeleton_armed5 row; skeleton_armed rows at lines 1, 2, 5, 7, 8, 9, 10, 11, 13 (9 rows). Void crandor.npc-spawns.toml has no skeleton_armed5 row; the row at line 18 is skeleton_flail x=2850 y=3247 = local 34,47. Numbers: 9 rows, line 18, tile 34,47 all match. Void commit e235f58 not verified; working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "74a36c0264"
+result = "ok"
+detail = "void crandor.npc-spawns.toml (working-tree copy, e235f58 not checked) lines 13 (2832,3234 -> local 16,34) and 14 (2854,3249 -> 38,49): 2 rows, tiles and line numbers match. 289 n44_50.jm2 has 9 skeleton_armed rows at the listed tiles and no skeleton_axe_shield row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "b689bb54dd"
+result = "ok"
+detail = "void crandor.npc-spawns.toml (working-tree copy, e235f58 not checked) line 18 (2850,3247 -> local 34,47): 1 row, matches. 289 n44_50.jm2 has 9 skeleton_armed rows at the listed tiles and no skeleton_flail row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "1603a284fd"
+result = "ok"
+detail = "void crandor.npc-spawns.toml (working-tree copy, e235f58 not checked) line 17 (2846,3249 -> local 30,49): 1 row, matches. 289 n44_50.jm2 has 9 skeleton_armed rows at the listed tiles and no skeleton_longsword row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "956747f78c"
+result = "ok"
+detail = "void crandor.npc-spawns.toml (working-tree copy, e235f58 not checked) lines 20 (2820,3259 -> 4,59), 21 (2824,3237 -> 8,37), 22 (2850,3256 -> 34,56): 3 rows, matches. 289 n44_50.jm2 has 9 skeleton_armed rows at the listed tiles and no skeleton_mace_shield row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "47ac648eca"
+result = "ok"
+detail = "void crandor.npc-spawns.toml (working-tree copy, e235f58 not checked) lines 15 (2840,3238 -> 24,38) and 16 (2852,3260 -> 36,60): 2 rows, matches. 289 n44_50.jm2 has 9 skeleton_armed rows at the listed tiles and no skeleton_sword_shield row."
+checked = "2026-12-08"
+by = "haiku-5.5"

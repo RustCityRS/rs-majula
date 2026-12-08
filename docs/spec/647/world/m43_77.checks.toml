@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-mummy"
+claim_hash = "0b06395cbf"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml (refs/heads/main = e235f58; read from working tree, git not runnable here) lines 2-5 are mummy rows with level = 1 at (2764,4944), (2796,4976), (2798,4950), (2806,4939), which give local (12,16), (44,48), (46,22), (54,11) against origin (2752,4928). Line 6 (2832,4959) is outside x 2752-2815 and is excluded. Count 4 matches. Numbers checked: 4, 1, 12, 16, 44, 48, 46, 22, 54, 11, lines 2, 3, 4, 5, bounds 2752-2815 and 4928-4991 (origin = 43*64, 77*64, arithmetic, not from the file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-2"
+claim_hash = "f751897d55"
+result = "ok"
+detail = "Void file (same path, working tree of e235f58) lines 21-25 are mummy_2 rows with level = 1 at (2762,4962), (2763,4973), (2780,4977), (2787,4967), (2796,4959), giving local (10,34), (11,45), (28,49), (35,39), (44,31). Line 26 (2838,4948) and line 27 (2900,4948) are outside x 2752-2815 and are excluded. Count 5 matches. Numbers checked: 5, 1, 10, 34, 11, 45, 28, 49, 35, 39, 44, 31, lines 21-25."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female"
+claim_hash = "1f6100fb1d"
+result = "ok"
+detail = "Void file (same path, working tree of e235f58) lines 37-41 are mummy_female rows with level = 1 at (2771,4947), (2775,4963), (2781,4948), (2792,4942), (2798,4954), giving local (19,19), (23,35), (29,20), (40,14), (46,26). Line 42 (2858,4964) and line 43 (2926,4965) are outside x 2752-2815 and are excluded. Count 5 matches. Numbers checked: 5, 1, 19, 19, 23, 35, 29, 20, 40, 14, 46, 26, lines 37-41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female-2"
+claim_hash = "1c937fc18d"
+result = "ok"
+detail = "Void file (same path, working tree of e235f58) lines 54-65 are mummy_female_2 rows with level = 1 at (2761,4950), (2765,4938), (2770,4955), (2772,4940), (2777,4943), (2782,4967), (2797,4965), (2799,4937), (2799,4941), (2807,4968), (2808,4975), (2809,4953), giving local (9,22), (13,10), (18,27), (20,12), (25,15), (30,39), (45,37), (47,9), (47,13), (55,40), (56,47), (57,25). Line 66 (2864,4946) is outside x 2752-2815 and is excluded. Count 12 matches. Numbers checked: 12, 1, all 24 local coordinates, lines 54-65."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-scab-mummy-5-on-fire"
+claim_hash = "96caaaf7b2"
+result = "ok"
+detail = "Void source data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml (void code, later than 647, so no source-late test): no string 'scab_mummy' or 'scab mummy' anywhere in ~/src/void (Grep). In-square rows (world x 2752-2815, z 4928-4991) with id mummy are file lines 2-5 only: (2764,4944) level 1 -> local 1:12,16; (2796,4976) level 1 -> 1:44,48; (2798,4950) level 1 -> 1:46,22; (2806,4939) level 1 -> 1:54,11. Line 6 (2832,4959, level 2) is outside x 2815 and belongs to another square, as the claim says. Numbers checked: 2752, 2815, 4928, 4991, 1:12,16, 1:44,48, 1:46,22, 1:54,11, lines 2-5, 4 rows, level 1 all match. Caveat: Bash is disabled in this session, so I read the working-tree copy of the file, not the e235f58 blob; I could not confirm the working tree is at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

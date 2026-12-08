@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-sir-vant-unstable-foundations"
+claim_hash = "d6a6ad8a79"
+result = "ok"
+detail = "Void data/quest/free/unstable_foundations/unstable_foundations.npc-spawns.toml line 2: { id = 'sir_vant_unstable_foundations', x = 3294, y = 4937, direction = 'SOUTH' }. This is the only row in the file, so Void 1 holds. Local x = 3294 - 3264 = 30 and local z = 4937 - 4928 = 9, matching [30,9 (line 2)]. The row has no level field, so no level prefix is needed. The square bounds 3264/3327/4928/4991 are the mapsquare frame (51*64, 77*64, +63), not Void text; the spawn falls inside them. Void is later code, cited to fill a gap, so no date check. Checked against the working tree of the Void clone; the reflog shows the clone was made at e235f58, but git could not be run to confirm the tree matches that commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-tutorial2-knight-sitting"
+claim_hash = "6640316ba6"
+result = "ok"
+detail = "Void data/quest/free/unstable_foundations/unstable_foundations.npc-spawns.toml (working tree, not checked against e235f58) has one spawn row, line 2: { id = \"sir_vant_unstable_foundations\", x = 3294, y = 4937, direction = \"SOUTH\" }. No row is named tutorial2_knight_sitting, and grep for tutorial2 across the unstable_foundations folder finds nothing. 3294-3264 = 30 and 4937-4928 = 9 give local [30,9]. The row has no level field, so no level prefix. The square bounds 3264, 3327, 4928 and 4991 are not in the source file; they come from the square definition, and 3294,4937 falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

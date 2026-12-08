@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-man"
+claim_hash = "bc6f30d58f"
+result = "ok"
+detail = "Void harvest_hollow.npc-spawns.toml (working tree, not verified at e235f58): 16 id=\"man\" rows inside x 6208-6271, z 6272-6335 at file lines 23-38. Local tiles: 9,12 (l23) 9,44 (l24) 9,52 (l25) 10,27 (l26) 19,10 (l27) 27,4 (l28) 29,52 (l29) 32,36 (l30) 35,8 (l31) 43,19 (l32) 44,51 (l33) 50,34 (l34) 51,2 (l35) 54,43 (l36) 56,17 (l37) 59,12 (l38). All 16 match the claim. Numbers checked: 16, 6208, 6271, 6272, 6335, and 16 tile pairs. No level field on these rows. Man rows on lines 2-22 and 39-64 fall outside the square. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "d4f8393012"
+result = "ok"
+detail = "Void harvest_hollow.npc-spawns.toml (working tree): 11 id=\"man_2\" rows inside the square at file lines 77-87. Local tiles: 14,39 (l77) 20,53 (l78) 21,29 (l79) 34,26 (l80) 36,16 (l81) 39,2 (l82) 39,44 (l83) 52,19 (l84) 53,3 (l85) 56,48 (l86) 57,12 (l87). All 11 match the claim. No level field. man_2 rows on lines 66-76 and 88-108 fall outside the square. Numbers checked: 11, 6208, 6271, 6272, 6335, and 11 tile pairs. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "f7557f733d"
+result = "ok"
+detail = "Void harvest_hollow.npc-spawns.toml (working tree): 10 id=\"man_3\" rows inside the square at file lines 117-126. Local tiles: 5,55 (l117) 7,39 (l118) 8,22 (l119) 13,2 (l120) 36,54 (l121) 41,36 (l122) 47,14 (l123) 50,8 (l124) 60,11 (l125) 1:61,2 (l126, level=1). All 10 match the claim, including the level prefix on line 126. man_3 rows on lines 109-116 and 127-150 fall outside the square. Numbers checked: 10, 6208, 6271, 6272, 6335, and 10 tile pairs. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "d4f8393012"
+result = "ok"
+detail = "placeholder"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "2f48f4e15d"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml (read from the working tree, not verified against commit e235f58). No row has id 'man2'. The square's id 'man_2' rows (world x 6208-6271, z 6272-6335) are at lines 77-87, giving local x,z 14,39 20,53 21,29 34,26 36,16 39,2 39,44 52,19 53,3 56,48 57,12, all matching the claim. None has a level field, so no prefix. Numbers checked: 6208, 6271, 6272, 6335 (bounds given in the task), 2, lines 77-87, and all 11 local coordinate pairs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "c10cd99d40"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml (read from the working tree, not verified against commit e235f58). No row has id 'man3'. The square's id 'man_3' rows (world x 6208-6271, z 6272-6335) are at lines 117-126, giving local x,z 5,55 7,39 8,22 13,2 36,54 41,36 47,14 50,8 60,11 and 1:61,2 (line 126 has level = 1, so the prefix applies), all matching the claim. Numbers checked: 6208, 6271, 6272, 6335 (bounds given in the task), 3, lines 117-126, and all 10 local coordinate pairs with the level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -45,7 +45,17 @@ kind = "289"
 ref = "content/289/maps/n36_51.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-deadly-red-spider"
+kind = "void"
+ref = "data/area/kandarin/arandar/arandar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dire-wolf"
+kind = "void"
+ref = "data/area/kandarin/arandar/arandar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-direwolf"
 kind = "void"
 ref = "data/area/kandarin/arandar/arandar.npc-spawns.toml@e235f58"
 
@@ -55,7 +65,7 @@ kind = "289"
 ref = "content/289/maps/o36_51.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-red-spiders-eggs"
 kind = "void"
 ref = "data/area/kandarin/arandar/arandar.item-spawns.toml@e235f58"
 
@@ -97,39 +107,41 @@ impl = "content/647/maps/l36_51.jm2:1"
 [[facts]]
 id = "npc-deadly-red-spider"
 section = "spawns"
-claim = "Spawns of deadly_red_spider: 647 file 7, 289 10, Void 7. Tiles (level:x,z): 647 [0:34,46 0:37,45 0:39,45 0:40,54 0:41,46 0:41,48 +1]; 289 [0:33,47 0:33,50 0:34,46 0:37,45 0:38,47 0:39,45 +4]; Void [0:34,46 0:37,45 0:39,45 0:40,54 0:41,46 0:41,48 +1]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of deadly_red_spider inside this mapsquare (world x 2304-2367, z 3264-3327; Void rows outside these bounds belong to other squares): 289 10, Void 7. Tiles: 289 level:x,z [0:33,47 0:33,50 0:34,46 0:37,45 0:38,47 0:39,45 +4]; Void local x,z (level: prefix only where the Void row has a level field) [34,46 (line 8) 37,45 (line 9) 39,45 (line 10) 40,54 (line 11) 41,46 (line 12) 41,48 (line 13) 46,46 (line 14)]"
+sources = ["s289-n", "void-npc-deadly-red-spider"]
 status = "gap"
 see = "npcs/deadly_red_spider"
 impl = "content/647/maps/n36_51.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:33,47 0:33,50 0:38,47"
+note = "ours (647 spawn file, impl): 7 at [0:34,46 0:37,45 0:39,45 0:40,54 0:41,46 0:41,48 +1]; IMPL GAP: 289 spawns not in 647: 0:33,47 0:33,50 0:38,47"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dire-wolf"
 section = "spawns"
-claim = "Spawns of dire_wolf: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15]"
-sources = ["void-npc"]
+claim = "Spawns of dire_wolf inside this mapsquare (world x 2304-2367, z 3264-3327; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,7 (line 2) 13,7 (line 3) 16,2 (line 4) 31,12 (line 5) 35,8 (line 6) 35,15 (line 7)]. The 289 map file for this square has no spawn named dire_wolf; it has rows named direwolf (not dire_wolf) at level:x,z [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15] (6 rows in the file)"
+sources = ["s289-n", "void-npc-dire-wolf"]
 status = "gap"
 see = "npcs/dire_wolf"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-direwolf"
 section = "spawns"
-claim = "Spawns of direwolf: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15]; 289 [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15]"
-sources = ["s289-n"]
+claim = "Spawns of direwolf inside this mapsquare (world x 2304-2367, z 3264-3327; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15]"
+sources = ["s289-n", "void-npc-direwolf"]
 status = "gap"
 see = "npcs/direwolf"
 impl = "content/647/maps/n36_51.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:7,7 0:13,7 0:16,2 0:31,12 0:35,8 0:35,15]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-red-spiders-eggs"
 section = "spawns"
-claim = "Ground spawns of red_spiders_eggs: 647 0, 289 6, Void 3. 647 has none; 289 [0:32,52 0:34,49 0:35,45 0:36,48 0:39,49 0:42,46]; Void [0:32,52 0:35,45 0:36,48] respawn delay 65 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of red_spiders_eggs inside this mapsquare (world x 2304-2367, z 3264-3327; Void rows outside these bounds belong to other squares): 289 6, Void 3. Tiles: 289 level:x,z [0:32,52 0:34,49 0:35,45 0:36,48 0:39,49 0:42,46]; Void local x,z (level: prefix only where the Void row has a level field) [32,52 (line 5) 35,45 (line 3) 36,48 (line 4)]; Void rows give delay = 65"
+sources = ["s289-o", "void-item-red-spiders-eggs"]
 status = "gap"
 see = "items/red_spiders_eggs"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:32,52 0:34,49 0:35,45 0:36,48 0:39,49 0:42,46"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:32,52 0:34,49 0:35,45 0:36,48 0:39,49 0:42,46"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

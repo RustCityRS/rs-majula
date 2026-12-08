@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-billy-goat"
+claim_hash = "331426b2a2"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 100: billy_goat x=3324 y=2841 -> local 60,25 (3324-3264, 2841-2816), inside the square. It is the only billy_goat row, so count 1. Read the Void working tree; commit e235f58 could not be checked because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crocodile-kharidian-desert"
+claim_hash = "9485aaf590"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml lines 49-57 are the nine crocodile_kharidian_desert rows inside x 3264-3327, z 2816-2879: 3276,2828 (line 49) -> 12,12; 3276,2835 (50) -> 12,19; 3276,2870 (51) -> 12,54; 3276,2876 (52) -> 12,60; 3279,2839 (53) -> 15,23; 3280,2824 (54) -> 16,8; 3284,2837 (55) -> 20,21; 3284,2866 (56) -> 20,50; 3292,2845 (57) -> 28,29. Count 9 matches claim. Lines 41-48 have x<3264, line 58 has z 2881 (>2879), lines 59+ are outside. Working tree read; e235f58 not checkable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat"
+claim_hash = "ab34242b0c"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml line 95: goat x=3326 y=2847 -> local 62,31; line 96: goat x=3327 y=2844 -> local 63,28. Both inside the square. Count 2 matches claim. Line 97 (goat x=3337 y=3020) is outside. Working tree read; e235f58 not checkable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-2"
+claim_hash = "5f71e2e0d2"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml line 98: goat_2 x=3325 y=2843 -> local 61,27; line 99: goat_2 x=3325 y=2845 -> local 61,29. Both inside the square. Count 2 matches claim. Working tree read; e235f58 not checkable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "b97a660e38"
+result = "ok"
+detail = "Thirteen jackal rows inside x 3264-3327, z 2816-2879, all matching the claim's local coordinates. Dog file (dog.npc-spawns.toml): line 25 3314,2861 -> 50,45; line 26 3319,2873 -> 55,57; line 27 3321,2871 -> 57,55; line 28 3324,2870 -> 60,54; line 29 3327,2858 -> 63,42; line 35 3306,2817 -> 42,1; line 36 3308,2818 -> 44,2; line 37 3309,2816 -> 45,0; line 38 3312,2817 -> 48,1. Kharidian file: line 69 3318,2818 -> 54,2; line 70 3319,2821 -> 55,5; line 71 3321,2819 -> 57,3; line 72 3323,2821 -> 59,5. Total 9 + 4 = 13, matching the claim. Other jackal rows are outside the bounds. Working tree read; e235f58 not checkable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-kharidian-desert"
+claim_hash = "5c3b7ee863"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified, no shell). Local = world minus (3264, 2816), which matches the claim's own examples. Line 82: monkey_kharidian_desert x=3288 y=2816 gives local 24,0. Line 84 (x=3243, y=2820) is outside the square, so the count is 1. Numbers checked: 1, 24, 0, 82 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-osman-kharidian-desert"
+claim_hash = "1ded390ba2"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified, no shell). Line 101: osman_kharidian_desert x=3292 y=2821 gives local 28,5. It is the only osman_kharidian_desert line, so the count is 1. Numbers checked: 1, 28, 5, 101 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priest-kharidian-desert"
+claim_hash = "8852af6dc2"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified, no shell). Line 39: priest_kharidian_desert x=3294 y=2820 gives local 30,4. Line 40: x=3300 y=2820 gives local 36,4. Both are in the square, so the count is 2. Numbers checked: 2, 30, 4, 39, 36, 40 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture-agility-pyramid"
+claim_hash = "86ba879e8f"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified, no shell). Lines 88, 89, 90: x=3295 y=2866 gives local 31,50; x=3297 y=2863 gives local 33,47; x=3301 y=2864 gives local 37,48. Lines 85-87 (x=3215-3220) are outside the square. The count is 3. Numbers checked: 3, 31, 50, 88, 33, 47, 89, 37, 48, 90 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wanderer-kharidian-desert"
+claim_hash = "10d154c814"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree of ~/src/void; commit e235f58 not verified, no shell). Line 80: wanderer_kharidian_desert x=3315 y=2849 gives local 51,33. It is the only wanderer_kharidian_desert line, so the count is 1. Numbers checked: 1, 51, 33, 80 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-desert-goat-white1"
+claim_hash = "9b14b12d44"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id desert_goat_white1 in data/. Rows id = goat at line 95 abs (3326,2847)=local 62,31 and line 96 abs (3327,2844)=local 63,28. Line 97 goat (3337,3020) is outside the square. Numbers: 2 rows, lines 95-96, coords 62,31 and 63,28 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white2"
+claim_hash = "ef679fcd2e"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id desert_goat_white2 in data/. Rows id = goat_2 at line 98 abs (3325,2843)=local 61,27 and line 99 abs (3325,2845)=local 61,29. Numbers: 2 rows, lines 98-99, coords 61,27 and 61,29 match. The kalphite_hive and nardah goat_2 rows are other files and other squares."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white3"
+claim_hash = "b01bdd39a6"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id desert_goat_white3 in data/. Row id = billy_goat at line 100 abs (3324,2841)=local 60,25. Numbers: 1 row, line 100, coords 60,25 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "5a11dc22f1"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): no exact id ics_little_jackal in data/. In-square rows are id = jackal, 13 total. kharidian_desert.npc-spawns.toml lines 69-72: abs (3318,2818)=54,2; (3319,2821)=55,5; (3321,2819)=57,3; (3323,2821)=59,5. dog.npc-spawns.toml lines 25-29: (3314,2861)=50,45; (3319,2873)=55,57; (3321,2871)=57,55; (3324,2870)=60,54; (3327,2858)=63,42. dog.npc-spawns.toml lines 35-38: (3306,2817)=42,1; (3308,2818)=44,2; (3309,2816)=45,0; (3312,2817)=48,1. Numbers: 13 rows, all 26 coords match, and the line numbers match. Other jackal rows in both files are outside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-multi-wanderer"
+claim_hash = "0a4de7c609"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id ics_little_multi_wanderer in data/. Row id = wanderer_kharidian_desert at line 80 abs (3315,2849)=local 51,33. Numbers: 1 row, line 80, coords 51,33 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-multi-monkey1"
+claim_hash = "0a3f774b08"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id magic_carpet_multi_monkey1 in data/. Row id = monkey_kharidian_desert at line 82 abs (3288,2816)=local 24,0. Line 84 (3243,2820) is outside the square. Numbers: 1 row, line 82, coords 24,0 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-5283"
+claim_hash = "6ef0f57a15"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id npc_5283 in data/. Row id = osman_kharidian_desert at line 101 abs (3292,2821)=local 28,5. Numbers: 1 row, line 101, coords 28,5 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priest-1989"
+claim_hash = "1607f69d51"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id priest_1989 in data/. Rows id = priest_kharidian_desert at line 39 abs (3294,2820)=local 30,4 and line 40 abs (3300,2820)=local 36,4. Numbers: 2 rows, lines 39-40, coords 30,4 and 36,4 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture"
+claim_hash = "1f83516f23"
+result = "ok"
+detail = "void working tree (not git-verified at e235f58): kharidian_desert.npc-spawns.toml. No exact id vulture in data/. Rows id = vulture_agility_pyramid at line 88 abs (3295,2866)=local 31,50; line 89 (3297,2863)=33,47; line 90 (3301,2864)=37,48. Lines 85-87 (x 3215-3220) are outside the square. Numbers: 3 rows, lines 88-90, coords 31,50 / 33,47 / 37,48 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crocodile"
+claim_hash = "7743273c70"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (read from the working tree at ~/src/void; git was unavailable, so the pinned commit e235f58 was not checked). No row has id = \"crocodile\" (grep: 0 matches), and the file has no level fields. The rows named crocodile_kharidian_desert at lines 49-57 are (3276,2828) (3276,2835) (3276,2870) (3276,2876) (3279,2839) (3280,2824) (3284,2837) (3284,2866) (3292,2845). Subtracting the square origin (3264,2816) gives local 12,12 12,19 12,54 12,60 15,23 16,8 20,21 20,50 28,29, which match the claim. The other crocodile_kharidian_desert rows (lines 41-48, 58-68) fall outside x 3264-3327 / z 2816-2879. Numbers checked: origin 3264, 2816; bounds 3264-3327, 2816-2879; line numbers 49-57; local coordinates as listed. Void code is later than the build date, so it was judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

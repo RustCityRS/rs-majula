@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-ferret-dungeoneering"
+claim_hash = "8d613bfd3d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not e235f58): ferret_dungeoneering in-square rows are lines 374-377 (world 627,4746 / 629,4775 / 634,4789 / 637,4763) = local 51,10 / 53,39 / 58,53 / 61,27; 4 rows, matching 'Void 4'. Other rows of this id are outside z 4736-4799. No level field, so no prefix. Code-only source, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-2"
+claim_hash = "0cd93db887"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not e235f58): ferret_dungeoneering_2 in-square rows are lines 409-412 (world 627,4780 / 628,4739 / 635,4796 / 636,4756) = local 51,44 / 52,3 / 59,60 / 60,20; 4 rows, matching 'Void 4'. Code-only source, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-3"
+claim_hash = "e037bc6c20"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not e235f58): ferret_dungeoneering_3 in-square rows are lines 444-447 (world 626,4772 / 627,4794 / 630,4764 / 635,4739) = local 50,36 / 51,58 / 54,28 / 59,3; 4 rows, matching 'Void 4'. Code-only source, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-4"
+claim_hash = "9d6378169e"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not e235f58): ferret_dungeoneering_4 in-square rows are lines 479-482 (world 629,4758 / 631,4795 / 634,4773 / 636,4748) = local 53,22 / 55,59 / 58,37 / 60,12; 4 rows, matching 'Void 4'. Code-only source, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-5"
+claim_hash = "652d28d94a"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not e235f58): ferret_dungeoneering_5 in-square rows are lines 514-517 (world 628,4789 / 632,4757 / 633,4780 / 636,4741) = local 52,53 / 56,21 / 57,44 / 60,5; 4 rows, matching 'Void 4'. Code-only source, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-blue"
+claim_hash = "6a8fd4dcac"
+result = "ok"
+detail = "Read void data/skill/dungeoneering/dungeoneering.npc-spawns.toml in the working tree (Bash is disabled, so commit e235f58 was not checked directly; the cited line numbers match). Grep for rand_pressure finds no rows in the file. Lines 409-412 are ferret_dungeoneering_2 at abs x,y 627,4780 / 628,4739 / 635,4796 / 636,4756, which is local (x-576, y-4736) 51,44 / 52,3 / 59,60 / 60,20. The rows have no level field. Numbers: 576/4736 are the square base used for the local conversion (not stated in the source); 51,44 52,3 59,60 60,20 and lines 409-412 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-green"
+claim_hash = "3dc389e0f8"
+result = "ok"
+detail = "Read void data/skill/dungeoneering/dungeoneering.npc-spawns.toml in the working tree (Bash is disabled, so commit e235f58 was not checked directly; the cited line numbers match). Grep for rand_pressure finds no rows in the file. Lines 479-482 are ferret_dungeoneering_4 at abs x,y 629,4758 / 631,4795 / 634,4773 / 636,4748, which is local (x-576, y-4736) 53,22 / 55,59 / 58,37 / 60,12. The rows have no level field. Numbers: 576/4736 are the square base used for the local conversion (not stated in the source); 53,22 55,59 58,37 60,12 and lines 479-482 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-orange"
+claim_hash = "6b58ac24db"
+result = "ok"
+detail = "Read void data/skill/dungeoneering/dungeoneering.npc-spawns.toml in the working tree (Bash is disabled, so commit e235f58 was not checked directly; the cited line numbers match). Grep for rand_pressure finds no rows in the file. Lines 514-517 are ferret_dungeoneering_5 at abs x,y 628,4789 / 632,4757 / 633,4780 / 636,4741, which is local (x-576, y-4736) 52,53 / 56,21 / 57,44 / 60,5. The rows have no level field. Numbers: 576/4736 are the square base used for the local conversion (not stated in the source); 52,53 56,21 57,44 60,5 and lines 514-517 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-red"
+claim_hash = "50b2f0b964"
+result = "ok"
+detail = "Read void data/skill/dungeoneering/dungeoneering.npc-spawns.toml in the working tree (Bash is disabled, so commit e235f58 was not checked directly; the cited line numbers match). Grep for rand_pressure finds no rows in the file. Lines 374-377 are ferret_dungeoneering (no suffix) at abs x,y 627,4746 / 629,4775 / 634,4789 / 637,4763, which is local (x-576, y-4736) 51,10 / 53,39 / 58,53 / 61,27. The rows have no level field. Numbers: 576/4736 are the square base used for the local conversion (not stated in the source); 51,10 53,39 58,53 61,27 and lines 374-377 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-yellow"
+claim_hash = "108e9c2b17"
+result = "ok"
+detail = "Read void data/skill/dungeoneering/dungeoneering.npc-spawns.toml in the working tree (Bash is disabled, so commit e235f58 was not checked directly; the cited line numbers match). Grep for rand_pressure finds no rows in the file. Lines 444-447 are ferret_dungeoneering_3 at abs x,y 626,4772 / 627,4794 / 630,4764 / 635,4739, which is local (x-576, y-4736) 50,36 / 51,58 / 54,28 / 59,3. The rows have no level field. Numbers: 576/4736 are the square base used for the local conversion (not stated in the source); 50,36 51,58 54,28 59,3 and lines 444-447 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

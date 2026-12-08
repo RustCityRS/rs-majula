@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "e594ed6778"
+result = "ok"
+detail = "289 n44_155.jm2 lines 5-7: 0 18 20, 0 20 33, 0 28 24 = icewarrior at local (18,20) (20,33) (28,24); 3 total, no others."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior-queen"
+claim_hash = "699152f699"
+result = "ok"
+detail = "289 n44_155.jm2 lines 9-15 with id icewarrior_queen: 0 48 30, 0 49 31, 0 50 28, 0 51 28, 0 51 31, 0 52 30 = 6 spawns at local (48,30) (49,31) (50,28) (51,28) (51,31) (52,30); no others."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ice-queen"
+claim_hash = "50e544dbe6"
+result = "ok"
+detail = "Numbers: 289 count 1, Void count 1, tile 50,36, Void line 26. 289 content/289/maps/n44_155.jm2 line 12 '0 50 36: ice_queen' is the only ice_queen row (count 1). Void ice_queens_lair.npc-spawns.toml line 26 'ice_queen, x = 2866, y = 9956': local 2866-2816=50, 9956-9920=36, the only ice_queen row in the square (count 1). Void was read from the working tree of ~/src/void, not checked out at e235f58 (git unavailable); the 289 map independently agrees. Later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-spider"
+claim_hash = "0ae13d747d"
+result = "ok"
+detail = "Numbers: 289 count 6, Void count 6, tiles 3,30; 8,14; 11,5; 12,36; 41,49; 56,52. 289 n44_155.jm2 lines 1-4 (3,30; 8,14; 11,5; 12,36), line 8 (41,49), line 16 (56,52): 6 ice_spider rows. Void lines 18-23 map to local 3,30; 8,14; 11,5; 12,36; 41,49; 56,52 (world minus 2816,9920). Void lines 24 (2885,9962) and 25 (2887,9936) fall at local x 69/71, outside the square, so excluded. Void read from working tree, not e235f58 (git unavailable). Later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "1a65b40796"
+result = "ok"
+detail = "Void data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58 lines 4-6 are three id = \"ice_warrior\" spawns at x/y 2834,9940 (local 18,20), 2836,9953 (local 20,33) and 2844,9944 (local 28,24), all inside the mapsquare bounds (2816-2879, 9920-9983). Count 3 and all three tiles match the claim; the Void rows have no level field, so no level prefix applies. Claim numbers checked: 3, 18, 20, 33, 28, 24, lines 4/5/6, mapsquare bounds 2816-2879 and 9920-9983, all found. The 289 file content/289/maps/n44_155.jm2 lines 5-7 have the same three tiles under the name icewarrior (not ice_warrior), as the claim says. Void and 289 are later code, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior-ice-queens-lair"
+claim_hash = "b6d3bb5b3c"
+result = "ok"
+detail = "Void data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npc-spawns.toml@e235f58 lines 7-12 are six id = \"ice_warrior_ice_queens_lair\" spawns (members = true) at x/y 2864,9950 (local 48,30), 2865,9951 (49,31), 2866,9948 (50,28), 2867,9948 (51,28), 2867,9951 (51,31) and 2868,9950 (52,30), all inside the mapsquare bounds. Count 6 and all six tiles match the claim, with lines 7-12 as stated. Claim numbers checked: 6, 48, 30, 49, 31, 50, 28, 51, 28, 51, 31, 52, 30, lines 7-12, mapsquare bounds 2816-2879 and 9920-9983, all found. The 289 file content/289/maps/n44_155.jm2 lines 9-15 has the same six tiles under the name icewarrior_queen, as the claim says. Void and 289 are later code, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

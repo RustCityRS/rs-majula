@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "26878d0a26"
+result = "ok"
+detail = "289 content/289/maps/n42_52.jm2 lines 16 and 18 are '2 43 49: banker1' and '2 44 53: banker1'. These are the only banker1 rows, so the count is 2 and the level-2 tiles match. Later-code source, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "a50a8ffc85"
+result = "ok"
+detail = "289 content/289/maps/n42_52.jm2 lines 17 and 19 are '2 44 51: banker2' and '2 45 49: banker2'. These are the only banker2 rows, so the count is 2 and the level-2 tiles match. Later-code source, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "0b3a6a7adb"
+result = "ok"
+detail = "289 content/289/maps/n42_52.jm2 lines 1-9 are all brownbear: 0 3 13, 0 4 5, 0 6 16, 0 10 3, 0 14 16, 0 18 2, 0 20 8, 0 28 8, 0 30 2. That is 9 rows, and the first six tiles listed in the claim match. Later-code source, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-legends-guild-guard1"
+claim_hash = "f9f7de2e1e"
+result = "ok"
+detail = "289 content/289/maps/n42_52.jm2 line 12 '0 38 21: legends_guild_guard1' is the only legends_guild_guard1 row, so 1 spawn at 0:38,21, inside the square. Claim matches. Note field (647 at 0:43,20) not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-legends-guild-guard2"
+claim_hash = "f71c8042ed"
+result = "ok"
+detail = "289 content/289/maps/n42_52.jm2 line 13 '0 43 20: legends_guild_guard2' is the only legends_guild_guard2 row, so 1 spawn at 0:43,20, inside the square. Claim matches. Note field (647 at 0:38,21) not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fionella"
+claim_hash = "278d5a92b0"
+result = "ok"
+detail = "Void legends_guild.npc-spawns.toml line 10: fionella at (2725,3378) level 1, local 1:37,50, count 1. 289 n42_52.jm2 line 14: 1 37 50 fionella, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent"
+claim_hash = "63feaecd64"
+result = "ok"
+detail = "Void legends_guild.npc-spawns.toml line 7: kent at (2726,3347), local 38,19, count 1 in the square. 289 n42_52.jm2 (full file) has no kent."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radimus-erkle"
+claim_hash = "fc9866a518"
+result = "ok"
+detail = "Void legends_guild.npc-spawns.toml line 8: radimus_erkle at (2724,3368), local 36,40, count 1 (radimus_erkle_2 is a separate name). 289 n42_52.jm2 lines 10-11: 0 36 40 and 0 36 50 radimus_erkle, count 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radimus-erkle-2"
+claim_hash = "9ea36ce4dd"
+result = "ok"
+detail = "Void legends_guild.npc-spawns.toml line 9: radimus_erkle_2 at (2724,3377), local 36,49, count 1. 289 n42_52.jm2 (full file) has no radimus_erkle_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-siegfried-erkle"
+claim_hash = "16d7b7c70a"
+result = "ok"
+detail = "289 n42_52.jm2 line 15 is '2 37 53: siegfried_erkle' (one row in the square). Void legends_guild.npc-spawns.toml line 11 is siegfried_erkle at x=2725,y=3381,level=2, which is local 37,53 (only Void row for this NPC). Counts 289 1 and Void 1 match; numbers checked: 2, 37, 53, line 11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-papyrus"
+claim_hash = "053dcfcd43"
+result = "ok"
+detail = "289 o42_52.jm2 line 1 is '0 36 39: papyrus 1' (one row in the square). Void legends_guild.item-spawns.toml line 3 is papyrus at x=2724,y=3367,delay=100, which is local 36,39 (no level field, so no prefix). Counts 289 1 and Void 1 match; numbers checked: 36, 39, 100 (delay), line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "a5fb580ca9"
+result = "ok"
+detail = "void data/area/kandarin/legends_guild/legends_guild.npc-spawns.toml lines 3-4: banker_3 at (2732,3381) and (2731,3377), both level=2, which map to local (44,53) and (43,49); 2 rows. 289 n42_52.jm2 lines 16 '2 43 49: banker1' and 18 '2 44 53: banker1'; no banker_3 row; 2 rows. Numbers checked: 2 (count), 2 (level), 43,49 and 44,53 (local), 2 rows in file; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "3b0d193f7a"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml lines 5-6: banker_4 at (2732,3379) and (2733,3377), both level=2, which map to local (44,51) and (45,49); 2 rows. 289 n42_52.jm2 lines 17 '2 44 51: banker2' and 19 '2 45 49: banker2'; no banker_4 row; 2 rows. Numbers checked: 2 (count), 2 (level), 44,51 and 45,49 (local), 2 rows; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grizzly-bear"
+claim_hash = "22aa1b6395"
+result = "ok"
+detail = "void data/entity/npc/animal/bear/bear.npc-spawns.toml lines 18-26: grizzly_bear at (2691,3341), (2692,3333), (2694,3344), (2698,3331), (2702,3344), (2706,3330), (2708,3336), (2716,3336), (2718,3330), which map to local (3,13), (4,5), (6,16), (10,3), (14,16), (18,2), (20,8), (28,8), (30,2); 9 rows, no level field so no prefix. Other grizzly_bear rows (lines 3, 5, 7, 8, 10-13, 15-16) are outside the square. 289 n42_52.jm2 lines 1-9 brownbear at level 0 on the same local tiles (0 3 13, 0 4 5, 0 6 16, 0 10 3, 0 14 16, 0 18 2, 0 20 8, 0 28 8, 0 30 2); 9 rows; no grizzly_bear row. Numbers checked: 9 (count), 0 (level), 9 local tile pairs and their line numbers 18-26; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kent-legendsguild"
+claim_hash = "9e8f2400d2"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml line 7: kent at (2726,3347), no level field, which maps to local (38,19). No ken_kent_legendsguild row in the file. 289 n42_52.jm2 has no ken_kent_legendsguild row. Numbers checked: 38,19 (local), line 7; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-legends-guard-east"
+claim_hash = "dd80b49b56"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml line 13: legends_guard_east at (2731,3348), no level field, which maps to local (43,20); 1 row. 289 n42_52.jm2 line 13 '0 43 20: legends_guild_guard2'; no legends_guard_east row; 1 row. Numbers checked: 43,20 (local), line 13, 1 row, level 0; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-legends-guard-west"
+claim_hash = "b075a26cea"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml line 12: legends_guard_west at (2726,3349), no level field, which maps to local (38,21); 1 row. 289 n42_52.jm2 line 12 '0 38 21: legends_guild_guard1'; no legends_guard_west row; 1 row. Numbers checked: 38,21 (local), line 12, 1 row, level 0; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radimus-erkle-multi-1"
+claim_hash = "338e65156a"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml line 8: radimus_erkle at (2724,3368), no level field, which maps to local (36,40); no radimus_erkle_multi_1 row. 289 n42_52.jm2 lines 10-11 '0 36 40: radimus_erkle' and '0 36 50: radimus_erkle'; no radimus_erkle_multi_1 row; 2 rows. Numbers checked: 36,40 (local), line 8, 2 rows; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radimus-erkle-multi-2"
+claim_hash = "3a99487b7e"
+result = "ok"
+detail = "void legends_guild.npc-spawns.toml line 9: radimus_erkle_2 at (2724,3377), no level field, which maps to local (36,49); no radimus_erkle_multi_2 row. 289 n42_52.jm2 has no radimus_erkle_multi_2 row. Numbers checked: 36,49 (local), line 9; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-darkbear"
+claim_hash = "29faf3da1d"
+result = "ok"
+detail = "void bear.npc-spawns.toml lines 18-26: rows named grizzly_bear at local (3,13), (4,5), (6,16), (10,3), (14,16), (18,2), (20,8), (28,8), (30,2); 9 rows; no regicide_darkbear row. 289 n42_52.jm2 lines 1-9: brownbear at level 0 on the same 9 local tiles; 9 rows; no regicide_darkbear row. Numbers checked: 9 (count), 0 (level), 9 tile pairs and line numbers 18-26; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

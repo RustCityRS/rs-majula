@@ -30,14 +30,29 @@ kind = "cache"
 ref = "loc:gnome_glider"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n46_46.jm2"
+
+[[sources]]
+id = "void-npc-captain-klemfoodle"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey"
+kind = "void"
+ref = "data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-brown"
+kind = "void"
+ref = "data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pilot-karamja"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -45,7 +60,12 @@ kind = "289"
 ref = "content/289/maps/o46_46.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-premade-blurberry-special"
+kind = "void"
+ref = "data/area/karamja/karamja.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-seaweed"
 kind = "void"
 ref = "data/area/karamja/karamja.item-spawns.toml@e235f58"
 
@@ -87,67 +107,71 @@ impl = "content/647/maps/l46_46.jm2:1"
 [[facts]]
 id = "npc-captain-klemfoodle"
 section = "spawns"
-claim = "Spawns of captain_klemfoodle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,29]"
-sources = ["void-npc"]
+claim = "Spawns of captain_klemfoodle inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,29 (line 4)]. The 289 map file for this square has no spawn named captain_klemfoodle; it has rows named gnomepilot (not captain_klemfoodle) at level:x,z [0:26,29] (1 rows in the file)"
+sources = ["s289-n", "void-npc-captain-klemfoodle"]
 status = "gap"
 see = "npcs/captain_klemfoodle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gnomepilot"
 section = "spawns"
-claim = "Spawns of gnomepilot: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:26,29]"
+claim = "Spawns of gnomepilot inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:26,29]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/gnomepilot"
-note = "IMPL GAP: 289 spawns not in 647: 0:26,29; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:26,29; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey"
 section = "spawns"
-claim = "Spawns of monkey: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21]; 289 [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21]"
-sources = ["s289-n"]
+claim = "Spawns of monkey inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21]"
+sources = ["s289-n", "void-npc-monkey"]
 status = "gap"
 see = "npcs/monkey"
 impl = "content/647/maps/n46_46.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-brown"
 section = "spawns"
-claim = "Spawns of monkey_brown: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_brown inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,26 (line 5) 4,57 (line 3) 6,53 (line 4) 8,29 (line 6) 9,21 (line 7)]. The 289 map file for this square has no spawn named monkey_brown; it has rows named monkey (not monkey_brown) at level:x,z [0:4,26 0:4,57 0:6,53 0:8,29 0:9,21] (5 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-brown"]
 status = "gap"
 see = "npcs/monkey_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pilot-karamja"
 section = "spawns"
-claim = "Spawns of pilot_karamja: 647 file 1. Tiles (level:x,z): 647 [0:26,29]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named pilot_karamja; it has rows named gnomepilot (not pilot_karamja) at level:x,z [0:26,29] (1 rows in the file). Void's spawn rows for this square have no row named pilot_karamja; it has rows named captain_klemfoodle (not pilot_karamja) at Void local x,z (level: prefix only where the Void row has a level field) [26,29 (line 4)]"
+sources = ["s289-n", "void-npc-pilot-karamja"]
 status = "gap"
 see = "npcs/pilot_karamja"
 impl = "content/647/maps/n46_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-premade-blurberry-special"
 section = "spawns"
-claim = "Ground spawns of premade_blurberry_special: 647 0, 289 1, Void 1. 647 has none; 289 [0:28,28]; Void [0:28,28] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of premade_blurberry_special inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:28,28]; Void local x,z (level: prefix only where the Void row has a level field) [28,28 (line 28)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-premade-blurberry-special"]
 status = "gap"
 see = "items/premade_blurberry_special"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:28,28"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:28,28"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-seaweed"
 section = "spawns"
-claim = "Ground spawns of seaweed: 647 0, 289 2, Void 2. 647 has none; 289 [0:8,7 0:16,15]; Void [0:8,7 0:16,15] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of seaweed inside this mapsquare (world x 2944-3007, z 2944-3007; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:8,7 0:16,15]; Void local x,z (level: prefix only where the Void row has a level field) [8,7 (line 26) 16,15 (line 27)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-seaweed"]
 status = "gap"
 see = "items/seaweed"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:8,7 0:16,15"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:8,7 0:16,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -40,7 +40,12 @@ kind = "cache"
 ref = "loc:deadtree2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fenris-wolf-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-wolf"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
@@ -91,18 +96,20 @@ impl = "content/647/maps/l40_56.jm2:1"
 [[facts]]
 id = "npc-fenris-wolf-rellekka"
 section = "spawns"
-claim = "Spawns of fenris_wolf_rellekka: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:54,59 0:55,44 0:55,48 0:57,62 0:58,42 0:59,57]"
-sources = ["void-npc"]
+claim = "Spawns of fenris_wolf_rellekka inside this mapsquare (world x 2560-2623, z 3584-3647; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,59 (line 129) 55,44 (line 130) 55,48 (line 131) 57,62 (line 132) 58,42 (line 133) 59,57 (line 134)]"
+sources = ["void-npc-fenris-wolf-rellekka"]
 status = "gap"
 see = "npcs/fenris_wolf_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-wolf"
 section = "spawns"
-claim = "Spawns of viking_wolf: 647 file 6. Tiles (level:x,z): 647 [0:54,59 0:55,44 0:55,48 0:57,62 0:58,42 0:59,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named viking_wolf; it has rows named fenris_wolf_rellekka (not viking_wolf) at Void local x,z (level: prefix only where the Void row has a level field) [54,59 (line 129) 55,44 (line 130) 55,48 (line 131) 57,62 (line 132) 58,42 (line 133) 59,57 (line 134)]"
+sources = ["void-npc-viking-wolf"]
+status = "gap"
 see = "npcs/viking_wolf"
 impl = "content/647/maps/n40_56.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:54,59 0:55,44 0:55,48 0:57,62 0:58,42 0:59,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

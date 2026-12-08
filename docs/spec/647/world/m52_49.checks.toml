@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-mound-desert-strykewyrm"
+claim_hash = "ada5fe5e5f"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/desert_strykewyrm/desert_strykewyrm.npc-spawns.toml (read from the ~/src/void working tree; pinned commit e235f58 could not be checked, Bash is disabled): 12 rows, lines 2-13, all id mound_desert_strykewyrm, no level field. x,y: (3363,3155) (3364,3147) (3366,3161) (3371,3154) (3371,3166) (3373,3143) (3375,3158) (3378,3141) (3378,3148) (3378,3161) (3384,3153) (3384,3163). All inside x 3328-3391, z 3136-3199. Subtracting 3328/3136 gives the claimed local tiles in the same line order: 35,19 36,11 38,25 43,18 43,30 45,7 47,22 50,5 50,12 50,25 56,17 56,27. Numbers checked: 12 (row count), 3328, 3391, 3136, 3199 (bounds, arithmetic from the mapsquare), lines 2-13, all 24 tile coordinates. Void is later code; judged on content only, not on date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-strykewyrm-mound-desert"
+claim_hash = "0f3e590f28"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/desert_strykewyrm/desert_strykewyrm.npc-spawns.toml (commit e235f58; read from the working-tree copy because Bash is disabled, not confirmed against the commit). Lines 2-13 hold 12 rows, all with id = \"mound_desert_strykewyrm\" and members = true, and none has a level field. Converted to local coords (x-3328, z-3136): 3363,3155->35,19 (line 2); 3364,3147->36,11 (line 3); 3366,3161->38,25 (line 4); 3371,3154->43,18 (line 5); 3371,3166->43,30 (line 6); 3373,3143->45,7 (line 7); 3375,3158->47,22 (line 8); 3378,3141->50,5 (line 9); 3378,3148->50,12 (line 10); 3378,3161->50,25 (line 11); 3384,3153->56,17 (line 12); 3384,3163->56,27 (line 13). All 12 fall inside the square bounds (x 3328-3391, z 3136-3199). Grep for 'strykewyrm_mound_desert' across kharidian_desert returns no match, so the gap holds. Count 12 matches the claim. The .npcs.toml file defines [mound_desert_strykewyrm], which is the type name, not a spawn row."
+checked = "2026-12-08"
+by = "haiku-5.5"

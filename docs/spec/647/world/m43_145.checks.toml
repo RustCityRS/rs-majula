@@ -1,0 +1,35 @@
+[[checks]]
+fact = "npc-deathwing"
+claim_hash = "7d7b116ed2"
+result = "ok"
+detail = "289 content/289/maps/n43_145.jm2 lines 2-9, all level 0: deathwing at 44,24; 47,28; 48,21; 51,16; 54,12; 56,28; 59,16; 59,21. That is 8 spawns, matching the count, the listed tiles, and the +2 (59,16 and 59,21). The 289 file is later code, judged on its content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ungadulu-good"
+claim_hash = "b3f0ed4974"
+result = "ok"
+detail = "289 content/289/maps/n43_145.jm2 line 1: '0 40 47: ungadulu_good'. That is 1 spawn at level 0, local 40,47, matching the claim. The 289 file is later code, judged on its content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-death-wing-kharazi-caves"
+claim_hash = "9dd10e6668"
+result = "unresolved"
+detail = "Void data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58 lines 40-47 list death_wing_kharazi_caves at (x,y) 2796,9304 / 2799,9308 / 2800,9301 / 2803,9296 / 2806,9292 / 2808,9308 / 2811,9296 / 2811,9301. Converted to local (x-2752, y-9280) these are 44,24 / 47,28 / 48,21 / 51,16 / 54,12 / 56,28 / 59,16 / 59,21, which matches all 8 claimed tiles and the count of 8; no level field. 289 content/289/maps/n43_145.jm2 lines 2-9 list the same 8 tiles at level 0 but name the NPC deathwing, not death_wing_kharazi_caves. Tiles and count agree in both sources; the NPC name conflicts, and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ungadulu-kharazi-caves"
+claim_hash = "3aff95ef93"
+result = "unresolved"
+detail = "Void data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58 line 48 lists ungadulu_kharazi_caves at x=2792, y=9327. Local (2792-2752, 9327-9280) = 40,47, which matches the claim; no level field. 289 content/289/maps/n43_145.jm2 line 1 lists the same tile at level 0 but names the NPC ungadulu_good, not ungadulu_kharazi_caves. Tile and count agree in both sources; the NPC name conflicts, and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"

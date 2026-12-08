@@ -40,18 +40,19 @@ kind = "cache"
 ref = "loc:stool"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-brian-o-richard"
 kind = "void"
 ref = "data/area/asgarnia/burthorpe/rogues_den/rogues_den.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 177-184 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-emerald-benedict"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/rogues_den/rogues_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-martin-thwait"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/rogues_den/rogues_den.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-agility"
@@ -100,39 +101,40 @@ impl = "content/647/maps/l47_77.jm2:1"
 [[facts]]
 id = "npc-brian-o-richard"
 section = "spawns"
-claim = "Spawns of brian_o_richard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:41,49]"
-sources = ["void-npc"]
+claim = "Spawns of brian_o_richard inside this mapsquare (world x 3008-3071, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:41,49 (line 4)]"
+sources = ["void-npc-brian-o-richard"]
 status = "gap"
 see = "npcs/brian_o_richard"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:41,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:41,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-emerald-benedict"
 section = "spawns"
-claim = "Spawns of emerald_benedict: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:34,44]"
-sources = ["void-npc"]
+claim = "Spawns of emerald_benedict inside this mapsquare (world x 3008-3071, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:34,44 (line 2)]"
+sources = ["void-npc-emerald-benedict"]
 status = "gap"
 see = "npcs/emerald_benedict"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:34,44"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:34,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-martin-thwait"
 section = "spawns"
-claim = "Spawns of martin_thwait: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:43,46]"
-sources = ["void-npc"]
+claim = "Spawns of martin_thwait inside this mapsquare (world x 3008-3071, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:43,46 (line 3)]"
+sources = ["void-npc-martin-thwait"]
 status = "gap"
 see = "npcs/martin_thwait"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:43,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:43,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-roguesden-trader"
 section = "spawns"
-claim = "Spawns of roguesden_trader: 647 file 1. Tiles (level:x,z): 647 [0:26,33]"
+claim = "Spawns of roguesden_trader: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/roguesden_trader"
 impl = "content/647/maps/n47_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []

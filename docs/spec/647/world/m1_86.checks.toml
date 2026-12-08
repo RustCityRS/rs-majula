@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "f5f567104d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 133-148 are the 16 smuggler_dungeoneering rows with x 73/87/103/119 and y 5509/5525/5541/5557. Mapsquare x 64-127, z 5504-5567 gives local x = x-64 (9, 23, 39, 55) and local z = y-5504 (5, 21, 37, 53), matching all 16 claimed tiles. The rows carry no level field, so no level prefix. Rows 149-152 (y 5573) fall outside the square and are excluded. Read from the working-tree copy; git show at e235f58 was unavailable (Bash disabled), so the commit blob itself was not checked. Void npcs.toml:13 confirms [smuggler_dungeoneering]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "89723fc118"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; Bash disabled so commit e235f58 not separately read). Lines 133-148 are the 16 smuggler_dungeoneering rows for x 73/87/103/119 and y 5509/5525/5541/5557, i.e. local x 9/23/39/55 and z 5/21/37/53 (world x 64-127, z 5504-5567). Rows carry no level field, so no level prefix. Grep for rand_smuggler across ~/src/void returns no files. Numbers checked: 16 rows, lines 133-148, local x 9/23/39/55, local z 5/21/37/53, all match. Void is later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

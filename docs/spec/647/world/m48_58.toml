@@ -20,7 +20,32 @@ kind = "289"
 ref = "content/289/maps/n48_58.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-skeleton-axe-shield-85"
+kind = "void"
+ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-hammer-shield"
+kind = "void"
+ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-sword-shield-85"
+kind = "void"
+ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sos-death-skeleton-armed"
+kind = "void"
+ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sos-death-skeleton-armed2"
+kind = "void"
+ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sos-death-skeleton-armed3"
 kind = "void"
 ref = "data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58"
 
@@ -53,66 +78,72 @@ impl = "content/647/maps/l48_58.jm2:1"
 [[facts]]
 id = "npc-hobgoblin-unarmed"
 section = "spawns"
-claim = "Spawns of hobgoblin_unarmed: 647 file 0, 289 26. Tiles (level:x,z): 647 none; 289 [0:3,36 0:4,62 0:6,30 0:6,42 0:6,52 0:8,38 +20]"
+claim = "Spawns of hobgoblin_unarmed inside this mapsquare (world x 3072-3135, z 3712-3775; Void rows outside these bounds belong to other squares): 289 26. Tiles: 289 level:x,z [0:3,36 0:4,62 0:6,30 0:6,42 0:6,52 0:8,38 +20]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/hobgoblin_unarmed"
-note = "IMPL GAP: 289 spawns not in 647: 0:3,36 0:4,62 0:6,30 0:6,42 0:6,52 0:8,38 +20; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:3,36 0:4,62 0:6,30 0:6,42 0:6,52 0:8,38 +20; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-axe-shield-85"
 section = "spawns"
-claim = "Spawns of skeleton_axe_shield_85: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:20,5 0:33,9 0:41,28]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_axe_shield_85 inside this mapsquare (world x 3072-3135, z 3712-3775; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,5 (line 3) 33,9 (line 7) 41,28 (line 8)]. The 289 map file for this square has no spawn named skeleton_axe_shield_85"
+sources = ["s289-n", "void-npc-skeleton-axe-shield-85"]
 status = "gap"
 see = "npcs/skeleton_axe_shield_85"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-hammer-shield"
 section = "spawns"
-claim = "Spawns of skeleton_hammer_shield: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:25,16 0:56,7 0:58,42]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_hammer_shield inside this mapsquare (world x 3072-3135, z 3712-3775; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,16 (line 5) 56,7 (line 10) 58,42 (line 12)]. The 289 map file for this square has no spawn named skeleton_hammer_shield"
+sources = ["s289-n", "void-npc-skeleton-hammer-shield"]
 status = "gap"
 see = "npcs/skeleton_hammer_shield"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-sword-shield-85"
 section = "spawns"
-claim = "Spawns of skeleton_sword_shield_85: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:24,26 0:30,4 0:46,21 0:56,29]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_sword_shield_85 inside this mapsquare (world x 3072-3135, z 3712-3775; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,26 (line 4) 30,4 (line 6) 46,21 (line 9) 56,29 (line 11)]. The 289 map file for this square has no spawn named skeleton_sword_shield_85"
+sources = ["s289-n", "void-npc-skeleton-sword-shield-85"]
 status = "gap"
 see = "npcs/skeleton_sword_shield_85"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sos-death-skeleton-armed"
 section = "spawns"
-claim = "Spawns of sos_death_skeleton_armed: 647 file 3. Tiles (level:x,z): 647 [0:25,16 0:56,7 0:58,42]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sos_death_skeleton_armed. Void's spawn rows for this square have no row named sos_death_skeleton_armed; it has rows named skeleton_hammer_shield (not sos_death_skeleton_armed) at Void local x,z (level: prefix only where the Void row has a level field) [25,16 (line 5) 56,7 (line 10) 58,42 (line 12)]"
+sources = ["s289-n", "void-npc-sos-death-skeleton-armed"]
 status = "gap"
 see = "npcs/sos_death_skeleton_armed"
 impl = "content/647/maps/n48_58.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:25,16 0:56,7 0:58,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sos-death-skeleton-armed2"
 section = "spawns"
-claim = "Spawns of sos_death_skeleton_armed2: 647 file 3. Tiles (level:x,z): 647 [0:20,5 0:33,9 0:41,28]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sos_death_skeleton_armed2. Void's spawn rows for this square have no row named sos_death_skeleton_armed2; it has rows named skeleton_axe_shield_85 (not sos_death_skeleton_armed2) at Void local x,z (level: prefix only where the Void row has a level field) [20,5 (line 3) 33,9 (line 7) 41,28 (line 8)]"
+sources = ["s289-n", "void-npc-sos-death-skeleton-armed2"]
 status = "gap"
 see = "npcs/sos_death_skeleton_armed2"
 impl = "content/647/maps/n48_58.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:20,5 0:33,9 0:41,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sos-death-skeleton-armed3"
 section = "spawns"
-claim = "Spawns of sos_death_skeleton_armed3: 647 file 4. Tiles (level:x,z): 647 [0:24,26 0:30,4 0:46,21 0:56,29]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sos_death_skeleton_armed3. Void's spawn rows for this square have no row named sos_death_skeleton_armed3; it has rows named skeleton_sword_shield_85 (not sos_death_skeleton_armed3) at Void local x,z (level: prefix only where the Void row has a level field) [24,26 (line 4) 30,4 (line 6) 46,21 (line 9) 56,29 (line 11)]"
+sources = ["s289-n", "void-npc-sos-death-skeleton-armed3"]
 status = "gap"
 see = "npcs/sos_death_skeleton_armed3"
 impl = "content/647/maps/n48_58.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:24,26 0:30,4 0:46,21 0:56,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

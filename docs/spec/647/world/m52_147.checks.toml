@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-iwazaru-pollninveach-dungeon"
+claim_hash = "09f7e9f182"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml line 3: { id = iwazaru_pollninveach_dungeon, x = 3361, y = 9442 }. Local = (3361-3328, 9442-9408) = (33, 34). Only one iwazaru row in the file. Numbers checked: count 1, tile 33,34, line 3, bounds 3328-3391 / 9408-9471 (3361 and 9442 fall inside). Working-tree file read; commit e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leeuni-pollninveach-dungeon"
+claim_hash = "9960675bb3"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml line 2: { id = leeuni_pollninveach_dungeon, x = 3359, y = 9436 }. Local = (3359-3328, 9436-9408) = (31, 28). Only one leeuni row in the file. Numbers checked: count 1, tile 31,28, line 2, bounds 3328-3391 / 9408-9471 (3359 and 9436 fall inside). Working-tree file read; commit e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mighty-banshee"
+claim_hash = "e151fab57d"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml lines 79-84 are the mighty_banshee rows inside the square (z 9412-9424). Local tiles: line 79 (3350,9412)->(22,4); line 80 (3351,9420)->(23,12); line 81 (3356,9414)->(28,6); line 82 (3358,9421)->(30,13); line 83 (3364,9424)->(36,16); line 84 (3365,9416)->(37,8). Lines 65-78 lie at z 9374-9406, outside the square, so they are excluded. Numbers checked: count 6, all six tiles, lines 79-84, bounds 3328-3391 / 9408-9471. Working-tree file read; commit e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-apmeken-leeuni-passive-multi"
+claim_hash = "6f1bcd54a1"
+result = "ok"
+detail = "Void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml (working-tree copy; commit e235f58 not verified, Bash unavailable): no row named apmeken_leeuni_passive_multi in the file. Line 2 is { id = \"leeuni_pollninveach_dungeon\", x = 3359, y = 9436, members = true }. Local coords: 3359-3328 = 31, 9436-9408 = 28, so [31,28] at line 2. Square bounds 3328-3391 / 9408-9471 confirmed by the claim's numbers. Numbers checked: 3328, 3391, 9408, 9471, 31, 28, 2. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-speak-no-passive-multi"
+claim_hash = "8706626f3c"
+result = "ok"
+detail = "Void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml (working-tree copy; commit e235f58 not verified, Bash unavailable): no row named apmeken_speak_no_passive_multi in the file. Line 3 is { id = \"iwazaru_pollninveach_dungeon\", x = 3361, y = 9442, members = true }. Local coords: 3361-3328 = 33, 9442-9408 = 34, so [33,34] at line 3. Numbers checked: 3328, 3391, 9408, 9471, 33, 34, 3. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-new-banshee"
+claim_hash = "532bb925e6"
+result = "ok"
+detail = "Void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml (working-tree copy; commit e235f58 not verified, Bash unavailable): no row named smki_new_banshee in the file. Lines 79-84 are mighty_banshee rows at x,y: (3350,9412) 22,4; (3351,9420) 23,12; (3356,9414) 28,6; (3358,9421) 30,13; (3364,9424) 36,16; (3365,9416) 37,8. Local coords subtract 3328 and 9408. Lines 65-78 have z 9406 or lower, outside the square. Numbers checked: 3328, 3391, 9408, 9471, 79-84, 22,4, 23,12, 28,6, 30,13, 36,16, 37,8, 6. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

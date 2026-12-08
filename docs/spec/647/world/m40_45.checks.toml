@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-barb-tailed-kebbit"
+claim_hash = "d7c23c00b6"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58 lines 162-176 are the 15 barb_tailed_kebbit rows, all inside x 2560-2623, z 2880-2943 (x 2565-2584, z 2884-2931). Claim numbers: 15 (count); lines 162, 163, 167, 169, 170, 171, 172, 173, 174, 175, 176 and 165, 166, 168 (all 162-176); local coords 5,23 / 7,23 / 12,49 / 12,51 / 13,16 / 13,18 / 14,29 / 14,31 / 15,36 / 15,46 / 17,46 / 21,4 / 21,6 / 24,32 / 24,34 all equal world x-2560, z-2880. The file gives world coordinates; the local values are that subtraction. No wiki or 2011 source was cited; Void is later code, so no source-late mark."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-warlock-feldip-hills"
+claim_hash = "abb2ae9c99"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml@e235f58: 14 black_warlock_feldip_hills rows total (lines 148-161). Only lines 160 (x 2563, z 2920) and 161 (x 2566, z 2886) fall inside the square; lines 148-159 have x 2524-2558 and are outside. Claim numbers: 2 (count); line 160 and 161; local 3,40 and 6,6 equal world minus 2560/2880. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crimson-swift"
+claim_hash = "6aa5b45779"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml@e235f58 lines 110-124 are the 15 crimson_swift rows, all inside the square (x 2585-2615, z 2881-2938). Claim numbers: 15 (count); lines 110-124; local coords 25,4 / 28,6 / 31,1 / 44,36 / 45,42 / 46,13 / 47,49 / 49,17 / 49,38 / 50,54 / 52,13 / 52,20 / 52,45 / 54,58 / 55,53 all equal world minus 2560/2880. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spined-larupia"
+claim_hash = "63e1b49d00"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml@e235f58 lines 177-181 are the 5 spined_larupia rows. Only lines 180 (x 2563, z 2888) and 181 (x 2573, z 2883) are inside the square; lines 177-179 have x 2544-2556 and are outside. Claim numbers: 2 (count); lines 180 and 181; local 3,8 and 13,3 equal world minus 2560/2880. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-butterfly-warlock"
+claim_hash = "7913065be0"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58 directly): no row named butterfly_warlock anywhere in ~/src/void. Rows named black_warlock_feldip_hills at lines 160 (x2563,y2920 -> local 3,40) and 161 (x2566,y2886 -> local 6,6); the other black_warlock rows (lines 148-159) fall outside x2560-2623. Numbers checked: square 2560-2623 / 2880-2943, lines 160, 161, locals 3,40 and 6,6 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-bird-jungle"
+claim_hash = "b7332913ba"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58 directly): no row named hunting_bird_jungle anywhere in ~/src/void. Rows named crimson_swift at lines 110-124, 15 rows, all inside the square: 110 (2585,2884)->25,4; 111 (2588,2886)->28,6; 112 (2591,2881)->31,1; 113 (2604,2916)->44,36; 114 (2605,2922)->45,42; 115 (2606,2893)->46,13; 116 (2607,2929)->47,49; 117 (2609,2897)->49,17; 118 (2609,2918)->49,38; 119 (2610,2934)->50,54; 120 (2612,2893)->52,13; 121 (2612,2900)->52,20; 122 (2612,2925)->52,45; 123 (2614,2938)->54,58; 124 (2615,2933)->55,53. Numbers checked: square bounds, lines 110-124, and all 15 local coordinate pairs match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-jaguar"
+claim_hash = "1ece94cc25"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58 directly): no row named hunting_jaguar anywhere in ~/src/void. Rows named spined_larupia at line 180 (2563,2888 -> local 3,8) and line 181 (2573,2883 -> local 13,3). Other spined_larupia rows (177-179: x2544, 2550, 2556) fall outside x2560-2623. Numbers checked: square bounds, lines 180, 181, locals 3,8 and 13,3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-barbedtail"
+claim_hash = "00784f8c8d"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml (working tree, not e235f58 directly): no row named huntingbeast_barbedtail anywhere in ~/src/void. Rows named barb_tailed_kebbit at lines 162-176, 15 rows, all inside the square: 162 (2565,2903)->5,23; 163 (2567,2903)->7,23; 164 (2572,2929)->12,49; 165 (2572,2931)->12,51; 166 (2573,2896)->13,16; 167 (2573,2898)->13,18; 168 (2574,2909)->14,29; 169 (2574,2911)->14,31; 170 (2575,2916)->15,36; 171 (2575,2926)->15,46; 172 (2577,2926)->17,46; 173 (2581,2884)->21,4; 174 (2581,2886)->21,6; 175 (2584,2912)->24,32; 176 (2584,2914)->24,34. Numbers checked: square bounds, lines 162-176, and all 15 local coordinate pairs match."
+checked = "2026-12-08"
+by = "haiku-5.5"

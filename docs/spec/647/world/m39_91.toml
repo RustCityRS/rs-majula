@@ -75,7 +75,12 @@ kind = "cache"
 ref = "loc:inviswall_no_blockrange"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-light-creature-white"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-chasm-light-creature"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml@e235f58"
 
@@ -144,18 +149,20 @@ impl = "content/647/maps/l39_91.jm2:1"
 [[facts]]
 id = "npc-light-creature-white"
 section = "spawns"
-claim = "Spawns of light_creature_white: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:44,60 0:44,61 0:44,62 0:45,60 0:45,61 0:45,62 +3]"
-sources = ["void-npc"]
+claim = "Spawns of light_creature_white inside this mapsquare (world x 2496-2559, z 5824-5887; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,60 (line 2) 44,61 (line 3) 44,62 (line 4) 45,60 (line 5) 45,61 (line 6) 45,62 (line 7) 46,60 (line 8) 46,61 (line 9) 46,62 (line 10)]"
+sources = ["void-npc-light-creature-white"]
 status = "gap"
 see = "npcs/light_creature_white"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-luc2-chasm-light-creature"
 section = "spawns"
-claim = "Spawns of luc2_chasm_light_creature: 647 file 9. Tiles (level:x,z): 647 [0:44,60 0:44,61 0:44,62 0:45,60 0:45,61 0:45,62 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 5824-5887; Void rows outside these bounds belong to other squares) have no row named luc2_chasm_light_creature; it has rows named light_creature_white (not luc2_chasm_light_creature) at Void local x,z (level: prefix only where the Void row has a level field) [44,60 (line 2) 44,61 (line 3) 44,62 (line 4) 45,60 (line 5) 45,61 (line 6) 45,62 (line 7) 46,60 (line 8) 46,61 (line 9) 46,62 (line 10)]"
+sources = ["void-npc-luc2-chasm-light-creature"]
+status = "gap"
 see = "npcs/luc2_chasm_light_creature"
 impl = "content/647/maps/n39_91.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:44,60 0:44,61 0:44,62 0:45,60 0:45,61 0:45,62 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -50,9 +50,34 @@ kind = "cache"
 ref = "loc:pileofrope"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sailing-transport-trader-stan-crew-man1"
 kind = "void"
-ref = "data/area/tirannwn/port_tyras/port_tyras.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman1"
+kind = "void"
+ref = "data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-tyras-guard"
+kind = "void"
+ref = "data/area/tirannwn/port_tyras/port_tyras.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-black"
+kind = "void"
+ref = "data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-pink"
+kind = "void"
+ref = "data/area/tirannwn/tyras_camp/tyras_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tyras-guard-port-tyras"
+kind = "void"
+ref = "data/area/tirannwn/port_tyras/port_tyras.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-riverside"
@@ -101,56 +126,62 @@ impl = "content/647/maps/l33_48.jm2:1"
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man1"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man1: 647 file 1. Tiles (level:x,z): 647 [0:32,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named sailing_transport_trader_stan_crew_man1; it has rows named trader_crewmember_black (not sailing_transport_trader_stan_crew_man1) at Void local x,z (level: prefix only where the Void row has a level field) [32,50 (line 30)]"
+sources = ["void-npc-sailing-transport-trader-stan-crew-man1"]
+status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man1"
 impl = "content/647/maps/n33_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman1"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman1: 647 file 1. Tiles (level:x,z): 647 [0:33,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named sailing_transport_trader_stan_crew_woman1; it has rows named trader_crewmember_pink (not sailing_transport_trader_stan_crew_woman1) at Void local x,z (level: prefix only where the Void row has a level field) [33,50 (line 31)]"
+sources = ["void-npc-sailing-transport-trader-stan-crew-woman1"]
+status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman1"
 impl = "content/647/maps/n33_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sailing-transport-tyras-guard"
 section = "spawns"
-claim = "Spawns of sailing_transport_tyras_guard: 647 file 6. Tiles (level:x,z): 647 [0:29,50 0:36,50 0:42,49 0:42,51 0:47,53 0:48,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named sailing_transport_tyras_guard; it has rows named tyras_guard_port_tyras (not sailing_transport_tyras_guard) at Void local x,z (level: prefix only where the Void row has a level field) [29,50 (line 6) 36,50 (line 7) 42,49 (line 2) 42,51 (line 3) 47,53 (line 4) 48,50 (line 5)]"
+sources = ["void-npc-sailing-transport-tyras-guard"]
+status = "gap"
 see = "npcs/sailing_transport_tyras_guard"
 impl = "content/647/maps/n33_48.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:29,50 0:36,50 0:42,49 0:42,51 0:47,53 0:48,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-trader-crewmember-black"
 section = "spawns"
-claim = "Spawns of trader_crewmember_black: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,50]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_black inside this mapsquare (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,50 (line 30)]"
+sources = ["void-npc-trader-crewmember-black"]
 status = "gap"
 see = "npcs/trader_crewmember_black"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-pink"
 section = "spawns"
-claim = "Spawns of trader_crewmember_pink: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,50]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_pink inside this mapsquare (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,50 (line 31)]"
+sources = ["void-npc-trader-crewmember-pink"]
 status = "gap"
 see = "npcs/trader_crewmember_pink"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tyras-guard-port-tyras"
 section = "spawns"
-claim = "Spawns of tyras_guard_port_tyras: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:29,50 0:36,50 0:42,49 0:42,51 0:47,53 0:48,50]"
-sources = ["void-npc"]
+claim = "Spawns of tyras_guard_port_tyras inside this mapsquare (world x 2112-2175, z 3072-3135; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,50 (line 6) 36,50 (line 7) 42,49 (line 2) 42,51 (line 3) 47,53 (line 4) 48,50 (line 5)]"
+sources = ["void-npc-tyras-guard-port-tyras"]
 status = "gap"
 see = "npcs/tyras_guard_port_tyras"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

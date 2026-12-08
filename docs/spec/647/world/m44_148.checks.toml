@@ -1,0 +1,51 @@
+[[checks]]
+fact = "npc-jogre"
+claim_hash = "ffc102eae3"
+result = "ok"
+detail = "content/289/maps/n44_148.jm2 has 12 lines named 'jogre' at 0 10 46, 0 18 27, 0 18 41, 0 20 50, 0 22 18, 0 32 11, 0 33 45, 0 41 29, 0 41 51, 0 44 45, 0 47 21, 0 50 40. The count (12) and the first six tiles in the claim match. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-jogre-3449"
+claim_hash = "e113ed94ef"
+result = "unsupported"
+detail = "The name jogre_3449 appears in neither source. The tiles do match: 289 content/289/maps/n44_148.jm2 lines 4, 6, 8, 10 give 0 20 50, 0 32 11, 0 41 29, 0 44 45 as name jogre; Void data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml lines 6-9 give the same local tiles (20,50 32,11 41,29 44,45) as jogre_pothole_dungeon. Only the name is unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-3450"
+claim_hash = "3952b9aebe"
+result = "unsupported"
+detail = "The name jogre_3450 appears in neither source. The tiles do match: 289 content/289/maps/n44_148.jm2 lines 3, 5, 9, 11 give 0 18 41, 0 22 18, 0 41 51, 0 47 21 as name jogre; Void data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml lines 10-13 give the same local tiles (18,41 22,18 41,51 47,21) as jogre_pothole_dungeon_2. Only the name is unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-ardougne"
+claim_hash = "06157deb8b"
+result = "ok"
+detail = "Void data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml lines 2-5 are jogre_ardougne at world 2826,9518 / 2834,9499 / 2849,9517 / 2866,9512, which are local 10,46 / 18,27 / 33,45 / 50,40. Numbers checked: count 4 (4 rows), tiles 10,46 18,27 33,45 50,40, lines 2-5, bounds 2816-2879 and 9472-9535 (all four rows inside), 12 rows in 289 n44_148.jm2 (12 lines). Void is a later-code source, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon"
+claim_hash = "7d13d6cdd3"
+result = "ok"
+detail = "Void data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml lines 6-9 are jogre_pothole_dungeon at world 2836,9522 / 2848,9483 / 2857,9501 / 2860,9517, which are local 20,50 / 32,11 / 41,29 / 44,45. Numbers checked: count 4 (4 rows), lines 6-9, tiles 20,50 32,11 41,29 44,45, bounds 2816-2879 and 9472-9535 (all four rows inside), 12 rows in 289 n44_148.jm2. Void is a later-code source, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon-2"
+claim_hash = "9d1b2dba49"
+result = "ok"
+detail = "Void data/area/karamja/pothole_dungeon/pothole_dungeon.npc-spawns.toml lines 10-13 are jogre_pothole_dungeon_2 at world 2834,9513 / 2838,9490 / 2857,9523 / 2863,9493, which are local 18,41 / 22,18 / 41,51 / 47,21. Numbers checked: count 4 (4 rows), lines 10-13, tiles 18,41 22,18 41,51 47,21, bounds 2816-2879 and 9472-9535 (all four rows inside), 12 rows in 289 n44_148.jm2. Void is a later-code source, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"

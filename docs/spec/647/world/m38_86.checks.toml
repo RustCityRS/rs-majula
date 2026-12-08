@@ -1,0 +1,224 @@
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station-5"
+claim_hash = "2dc42b28e6"
+result = "ok"
+detail = "Void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml line 23: dwarf_dorgesh_kaan_station_5 at x=2439, y=5520. Local = (2439-2432, 5520-5504) = 7,16. Only row with this id, so count 1. Void rows carry no level field. Commit e235f58 not verified (no git access); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station-6"
+claim_hash = "5ab83d1afc"
+result = "ok"
+detail = "Void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml line 24: dwarf_dorgesh_kaan_station_6 at x=2487, y=5538. Local = (2487-2432, 5538-5504) = 55,34. Only row with this id, so count 1. Void rows carry no level field. Commit e235f58 not verified (no git access); working tree read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ticket-dwarf-dorgesh-kaan-station"
+claim_hash = "a20072baec"
+result = "ok"
+detail = "void dorgesh_kaan_station.npc-spawns.toml@e235f58 (working-tree copy) line 25: { id = ticket_dwarf_dorgesh_kaan_station, x = 2438, y = 5535 }. Only one ticket_dwarf row in the file, so 'Void 1' matches. Local = world minus (2432, 5504): 2438-2432 = 6, 5535-5504 = 31, so [6,31] matches. The row is inside the square. Bounds 2432-2495 and 5504-5567 are not written in the Void file; they are the square frame from the task header (38*64, 86*64, +63). Commit e235f58 not checked directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ticket-goblin-dorgesh-kaan-station"
+claim_hash = "f463a0176d"
+result = "ok"
+detail = "void dorgesh_kaan_station.npc-spawns.toml@e235f58 (working-tree copy) line 15: { id = ticket_goblin_dorgesh_kaan_station, x = 2485, y = 5540 }. Only one ticket_goblin row in the file, so 'Void 1' matches. Local = 2485-2432 = 53, 5540-5504 = 36, so [53,36] matches. Bounds 2432-2495 and 5504-5567 are not written in the Void file; they are the square frame from the task header. Commit e235f58 not checked directly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station"
+claim_hash = "c3c9189b51"
+result = "ok"
+detail = "Void file lines 2 (world 2487,5519 = local 55,15). Count 1 matches. No level field, so no prefix. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2432, 2495, 5504, 5567, 1, 55, 15 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station-2"
+claim_hash = "e88593ec5a"
+result = "ok"
+detail = "Void file lines 3 (world 2484,5522 = local 52,18) and 4 (world 2486,5548 = local 54,44). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 52, 18, 54, 44 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station-3"
+claim_hash = "2498402dea"
+result = "ok"
+detail = "Void file lines 5 (world 2439,5525 = local 7,21) and 6 (world 2487,5542 = local 55,38). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 7, 21, 55, 38 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station-4"
+claim_hash = "fd62ee45e3"
+result = "ok"
+detail = "Void file lines 7 (world 2436,5553 = local 4,49), 8 (world 2439,5532 = local 7,28) and 9 (world 2487,5530 = local 55,26). Count 3 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 3, 4, 49, 7, 28, 55, 26 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station-5"
+claim_hash = "e2b73d5756"
+result = "ok"
+detail = "Void file lines 10 (world 2439,5539 = local 7,35), 11 (world 2483,5539 = local 51,35) and 12 (world 2484,5552 = local 52,48). Count 3 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 3, 7, 35, 51, 52, 48 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-goblin-dorgesh-kaan-station-6"
+claim_hash = "81d785d993"
+result = "ok"
+detail = "Void file lines 13 (world 2439,5549 = local 7,45) and 14 (world 2484,5544 = local 52,40). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 7, 45, 52, 40 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station"
+claim_hash = "f4f24a9a4b"
+result = "ok"
+detail = "Void file lines 16 (world 2439,5544 = local 7,40) and 17 (world 2485,5535 = local 53,31). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 7, 40, 53, 31 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station-2"
+claim_hash = "d36e4d7523"
+result = "ok"
+detail = "Void file line 18 (world 2436,5540 = local 4,36). Count 1 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 1, 4, 36 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station-3"
+claim_hash = "c9113ab34a"
+result = "ok"
+detail = "Void file lines 19 (world 2437,5549 = local 5,45) and 20 (world 2484,5531 = local 52,27). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 5, 45, 52, 27 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dorgesh-kaan-station-4"
+claim_hash = "00c5bcfb88"
+result = "ok"
+detail = "Void file lines 21 (world 2436,5526 = local 4,22) and 22 (world 2486,5525 = local 54,21). Count 2 matches. Source is void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml@e235f58 (read from working tree). Numbers: 2, 4, 22, 54, 21 all found or derived."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-slice-cave-goblin1"
+claim_hash = "1ad86252e0"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (read from the working-tree copy at ~/src/void; the e235f58 blob could not be confirmed because Bash is disabled) has no row whose id starts with slice_ (all 25 rows checked). Line 2 is cave_goblin_dorgesh_kaan_station x=2487 y=5519, which is local 55,15 (2487-2432, 5519-5504). Numbers: 2432, 2495, 5504, 5567 are the square bounds (38*64, 86*64), not literal text in the file; 55, 15 and line 2 match. No level field, so no level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin2"
+claim_hash = "f5d085c2bc"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 3 is cave_goblin_dorgesh_kaan_station_2 x=2484 y=5522, local 52,18. Line 4 is cave_goblin_dorgesh_kaan_station_2 x=2486 y=5548, local 54,44. Numbers: 52, 18, 54, 44, lines 3 and 4 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin3"
+claim_hash = "a2f848446d"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 5 is cave_goblin_dorgesh_kaan_station_3 x=2439 y=5525, local 7,21. Line 6 is cave_goblin_dorgesh_kaan_station_3 x=2487 y=5542, local 55,38. Numbers: 7, 21, 55, 38, lines 5 and 6 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin4"
+claim_hash = "e94e33d4e7"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 7 is cave_goblin_dorgesh_kaan_station_4 x=2436 y=5553, local 4,49. Line 8 is the same id at x=2439 y=5532, local 7,28. Line 9 is the same id at x=2487 y=5530, local 55,26. Numbers: 4, 49, 7, 28, 55, 26, lines 7-9 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin5"
+claim_hash = "7768e0826e"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 10 is cave_goblin_dorgesh_kaan_station_5 x=2439 y=5539, local 7,35. Line 11 is the same id at x=2483 y=5539, local 51,35. Line 12 is the same id at x=2484 y=5552, local 52,48. Numbers: 7, 35, 51, 35, 52, 48, lines 10-12 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin6"
+claim_hash = "74436e7425"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 13 is cave_goblin_dorgesh_kaan_station_6 x=2439 y=5549, local 7,45. Line 14 is the same id at x=2484 y=5544, local 52,40. Numbers: 7, 45, 52, 40, lines 13 and 14 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-cave-goblin-inspector"
+claim_hash = "030246581d"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 15 is ticket_goblin_dorgesh_kaan_station x=2485 y=5540, local 53,36. Numbers: 53, 36, line 15 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf1"
+claim_hash = "14e8f4d496"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 16 is dwarf_dorgesh_kaan_station x=2439 y=5544, local 7,40. Line 17 is the same id at x=2485 y=5535, local 53,31. Numbers: 7, 40, 53, 31, lines 16 and 17 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf2"
+claim_hash = "21e6446369"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 18 is dwarf_dorgesh_kaan_station_2 x=2436 y=5540, local 4,36. Numbers: 4, 36, line 18 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf3"
+claim_hash = "62c4ec15f3"
+result = "ok"
+detail = "Void dorgesh_kaan_station.npc-spawns.toml (working-tree copy; e235f58 blob not confirmed) has no slice_ row. Line 19 is dwarf_dorgesh_kaan_station_3 x=2437 y=5549, local 5,45. Line 20 is the same id at x=2484 y=5531, local 52,27. Numbers: 5, 45, 52, 27, lines 19 and 20 match; bounds derived from the square as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf4"
+claim_hash = "a28965d0a5"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml (working-tree copy; the pinned e235f58 blob could not be read because Bash is unavailable). No row is named slice_dwarf* anywhere under data/area/misthalin/dorgesh_kaan. Line 21: dwarf_dorgesh_kaan_station_4 at x=2436,y=5526 = local 4,22. Line 22: dwarf_dorgesh_kaan_station_4 at x=2486,y=5525 = local 54,21. Both rows are inside the square bounds (x 2432-2495, z 5504-5567). Numbers checked: 4, 22, 54, 21, lines 21-22, bounds 2432/2495/5504/5567 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf5"
+claim_hash = "76e610f728"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml (working-tree copy; pinned e235f58 not readable without Bash). No slice_dwarf* row exists under that directory. Line 23: dwarf_dorgesh_kaan_station_5 at x=2439,y=5520 = local 7,16, inside the square bounds. Numbers checked: 7, 16, line 23, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf6"
+claim_hash = "4bfec06f83"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml (working-tree copy; pinned e235f58 not readable without Bash). No slice_dwarf* row exists under that directory. Line 24: dwarf_dorgesh_kaan_station_6 at x=2487,y=5538 = local 55,34, inside the square bounds. Numbers checked: 55, 34, line 24, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf-inspector"
+claim_hash = "a0df9090cb"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/station/dorgesh_kaan_station.npc-spawns.toml (working-tree copy; pinned e235f58 not readable without Bash). No slice_dwarf_inspector row exists under that directory. Line 25: ticket_dwarf_dorgesh_kaan_station at x=2438,y=5535 = local 6,31, inside the square bounds. Rows have no level field, so no level prefix applies. Numbers checked: 6, 31, line 25, bounds all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

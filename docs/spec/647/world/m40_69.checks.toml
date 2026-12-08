@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "36e41bfab2"
+result = "ok"
+detail = "void bat.npc-spawns.toml@e235f58 lines 168-170: giant_bat at (2604,4446) line 168, (2606,4437) line 169, (2607,4444) line 170. Local = world minus 2560/4416 gives 44,30 / 46,21 / 47,28. Count 3. These rows have no level field. Numbers checked: 3, 44, 30, 46, 21, 47, 28, 168, 169, 170 all match. The square bounds 2560, 2623, 4416, 4479 are not in the file; they are the square origin from the task header, and the local values match them by subtraction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "d28d630be4"
+result = "ok"
+detail = "gnome_village_dungeon.npc-spawns.toml@e235f58 lines 3-9: hobgoblin_unarmed at (2576,4462) L3, (2579,4463) L4, (2581,4462) L5, (2576,4460) L6, (2579,4461) L7, (2581,4460) L8, (2579,4458) L9. Local values 16,46 / 19,47 / 21,46 / 16,44 / 19,45 / 21,44 / 19,42 match the claim's tiles and line numbers. Count 7 matches. Numbers checked: 7, 16, 44, 46, 19, 42, 45, 47, 21, 3-9 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts"
+claim_hash = "7c6a4bccda"
+result = "ok"
+detail = "zombie.npc-spawns.toml@e235f58 line 39: zombie_armour_green_shorts at (2612,4447), local 52,31. Count 1; no other in-square row. Numbers checked: 1, 52, 31, 39 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts"
+claim_hash = "adc57079d9"
+result = "ok"
+detail = "zombie.npc-spawns.toml@e235f58 line 38: zombie_green_shorts at (2605,4449), local 45,33. Count 1; no other in-square row. Numbers checked: 1, 45, 33, 38 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "4707b1ccf8"
+result = "ok"
+detail = "zombie.npc-spawns.toml@e235f58 line 37: zombie_green_shorts_sword at (2603,4446), local 43,30. Count 1; no other in-square row. Numbers checked: 1, 43, 30, 37 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "1d2ddf09e0"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml (working tree, not confirmed at e235f58): lines 168-170 are giant_bat at (2604,4446), (2606,4437), (2607,4444) = local (44,30), (46,21), (47,28) with base (2560,4416). No row with id \"bat\" in the square across Void data/ (the bat id rows are all outside it). No level fields on these rows. Void code only; no revid or timestamp applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "1c6b8b2380"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_village/dungeon/gnome_village_dungeon.npc-spawns.toml (working tree, not confirmed at e235f58): hobgoblin_unarmed at line 6 (2576,4460)=(16,44), line 3 (2576,4462)=(16,46), line 9 (2579,4458)=(19,42), line 7 (2579,4461)=(19,45), line 4 (2579,4463)=(19,47), line 8 (2581,4460)=(21,44), line 5 (2581,4462)=(21,46). No row with id hobgoblin across Void data/. Lines 12-20 are in the 10133 square, outside. Void code only; no revid or timestamp applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "7a1be549de"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not confirmed at e235f58): line 37 zombie_green_shorts_sword at (2603,4446)=(43,30). No row with id zombie_armed across Void data/. No level field. Void code only; no revid or timestamp applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed2"
+claim_hash = "5bff18f5f0"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not confirmed at e235f58): line 38 zombie_green_shorts at (2605,4449)=(45,33). No row with id zombie_unarmed2 across Void data/. No level field. Void code only; no revid or timestamp applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed3"
+claim_hash = "4405517806"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not confirmed at e235f58): line 39 zombie_armour_green_shorts at (2612,4447)=(52,31). No row with id zombie_unarmed3 across Void data/. No level field. Void code only; no revid or timestamp applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

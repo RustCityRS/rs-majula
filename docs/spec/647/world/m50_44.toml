@@ -20,9 +20,44 @@ kind = "cache"
 ref = "loc:dugupsoil1_desert"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crocodile"
 kind = "void"
-ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ics-little-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magic-carpet-multi-monkey1"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture-agility-pyramid"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-trees"
@@ -44,75 +79,83 @@ impl = "content/647/maps/l50_44.jm2:1"
 [[facts]]
 id = "npc-crocodile"
 section = "spawns"
-claim = "Spawns of crocodile: 647 file 6. Tiles (level:x,z): 647 [0:51,21 0:52,15 0:53,27 0:54,54 0:55,35 0:55,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named crocodile; it has rows named crocodile_kharidian_desert (not crocodile) at Void local x,z (level: prefix only where the Void row has a level field) [51,21 (line 41) 52,15 (line 42) 53,27 (line 43) 54,54 (line 44) 55,35 (line 45) 55,43 (line 46)]"
+sources = ["void-npc-crocodile"]
+status = "gap"
 see = "npcs/crocodile"
 impl = "content/647/maps/n50_44.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:51,21 0:52,15 0:53,27 0:54,54 0:55,35 0:55,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crocodile-kharidian-desert"
 section = "spawns"
-claim = "Spawns of crocodile_kharidian_desert: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:51,21 0:52,15 0:53,27 0:54,54 0:55,35 0:55,43]"
-sources = ["void-npc"]
+claim = "Spawns of crocodile_kharidian_desert inside this mapsquare (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,21 (line 41) 52,15 (line 42) 53,27 (line 43) 54,54 (line 44) 55,35 (line 45) 55,43 (line 46)]"
+sources = ["void-npc-crocodile-kharidian-desert"]
 status = "gap"
 see = "npcs/crocodile_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ics-little-jackal"
 section = "spawns"
-claim = "Spawns of ics_little_jackal: 647 file 13. Tiles (level:x,z): 647 [0:12,47 0:13,50 0:15,47 0:16,49 0:16,52 0:18,15 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named ics_little_jackal; it has rows named jackal (not ics_little_jackal) at Void local x,z (level: prefix only where the Void row has a level field) [12,47 (line 7) 13,50 (line 8) 15,47 (line 9) 16,49 (line 10) 16,52 (line 11) 18,15 (line 12) 20,14 (line 13) 20,17 (line 14) 21,15 (line 15) 38,29 (line 3) 40,29 (line 4) 41,27 (line 5) 41,31 (line 6)]"
+sources = ["void-npc-ics-little-jackal"]
+status = "gap"
 see = "npcs/ics_little_jackal"
 impl = "content/647/maps/n50_44.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:12,47 0:13,50 0:15,47 0:16,49 0:16,52 0:18,15 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jackal"
 section = "spawns"
-claim = "Spawns of jackal: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:12,47 0:13,50 0:15,47 0:16,49 0:16,52 0:18,15 +7]"
-sources = ["void-npc"]
+claim = "Spawns of jackal inside this mapsquare (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,47 (line 7) 13,50 (line 8) 15,47 (line 9) 16,49 (line 10) 16,52 (line 11) 18,15 (line 12) 20,14 (line 13) 20,17 (line 14) 21,15 (line 15) 38,29 (line 3) 40,29 (line 4) 41,27 (line 5) 41,31 (line 6)]"
+sources = ["void-npc-jackal"]
 status = "gap"
 see = "npcs/jackal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-carpet-multi-monkey1"
 section = "spawns"
-claim = "Spawns of magic_carpet_multi_monkey1: 647 file 1. Tiles (level:x,z): 647 [0:43,4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named magic_carpet_multi_monkey1; it has rows named monkey_kharidian_desert (not magic_carpet_multi_monkey1) at Void local x,z (level: prefix only where the Void row has a level field) [43,4 (line 84)]"
+sources = ["void-npc-magic-carpet-multi-monkey1"]
+status = "gap"
 see = "npcs/magic_carpet_multi_monkey1"
 impl = "content/647/maps/n50_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-monkey-kharidian-desert"
 section = "spawns"
-claim = "Spawns of monkey_kharidian_desert: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,4]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_kharidian_desert inside this mapsquare (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,4 (line 84)]"
+sources = ["void-npc-monkey-kharidian-desert"]
 status = "gap"
 see = "npcs/monkey_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vulture"
 section = "spawns"
-claim = "Spawns of vulture: 647 file 3. Tiles (level:x,z): 647 [0:15,25 0:17,29 0:20,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named vulture; it has rows named vulture_agility_pyramid (not vulture) at Void local x,z (level: prefix only where the Void row has a level field) [15,25 (line 85) 17,29 (line 86) 20,25 (line 87)]"
+sources = ["void-npc-vulture"]
+status = "gap"
 see = "npcs/vulture"
 impl = "content/647/maps/n50_44.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:15,25 0:17,29 0:20,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vulture-agility-pyramid"
 section = "spawns"
-claim = "Spawns of vulture_agility_pyramid: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:15,25 0:17,29 0:20,25]"
-sources = ["void-npc"]
+claim = "Spawns of vulture_agility_pyramid inside this mapsquare (world x 3200-3263, z 2816-2879; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,25 (line 85) 17,29 (line 86) 20,25 (line 87)]"
+sources = ["void-npc-vulture-agility-pyramid"]
 status = "gap"
 see = "npcs/vulture_agility_pyramid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

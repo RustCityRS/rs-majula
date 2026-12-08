@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "a4a36e0ef6"
+result = "ok"
+detail = "falador.npc-spawns.toml line 56: { id = \"duck_grey_swim\", x = 3982, y = 3357 }, inside x 3968-4031 and z 3328-3391. Local tile = (3982-3968, 3357-3328) = (14, 29). It is the only duck_grey_swim row in this square; the other duck_grey_swim rows (2989,3384; 2992,3384; 2968,3359; 2976,3359; 3016,3284) fall outside it. The row has no level field, so no level prefix. Numbers checked: count 1, tile 14,29, line 56, bounds 3968-4031 / 3328-3391. Caveat: read from the working tree, not the pinned commit e235f58 (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "2f601d900f"
+result = "ok"
+detail = "Void working tree (~/src/void, data/area/asgarnia/falador/falador.npc-spawns.toml) line 56: { id = \"duck_grey_swim\", x = 3982, y = 3357 }. Local coords with square origin (3968, 3328) are (14, 29), matching [14,29]. The row has no level field, so no prefix. A whole-tree Grep for \"duck_female\" in ~/src/void returned no matches, so no Void row is named duck_female anywhere. The only Void row in the square's bounds in that file is line 56. Numbers: 14 and 29 are derived from 3982-3968 and 3357-3328; 3968, 4031, 3328, 3391 are the square bounds from the task, not literal strings in the source; line 56 matches. Caveat: git show e235f58 could not run (Bash unavailable), so this reads the working tree, not that commit. Void code is not dated, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

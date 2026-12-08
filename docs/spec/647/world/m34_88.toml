@@ -50,7 +50,72 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-foreman-jaak-lava-flow-mine"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine-2"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine-3"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine-4"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine-5"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lava-flow-miner-lava-flow-mine-6"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-foreman-postquest"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-1"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-2"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-3"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-4"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-5"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ra4-lfm-miner-6"
 kind = "void"
 ref = "data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58"
 
@@ -101,132 +166,146 @@ impl = "content/647/maps/l34_88.jm2:1"
 [[facts]]
 id = "npc-foreman-jaak-lava-flow-mine"
 section = "spawns"
-claim = "Spawns of foreman_jaak_lava_flow_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:3,32]"
-sources = ["void-npc"]
+claim = "Spawns of foreman_jaak_lava_flow_mine inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,32 (line 2)]"
+sources = ["void-npc-foreman-jaak-lava-flow-mine"]
 status = "gap"
 see = "npcs/foreman_jaak_lava_flow_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:8,7 0:8,47 0:15,23 0:30,40 0:37,17]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,7 (line 3) 8,47 (line 4) 15,23 (line 5) 30,40 (line 6) 37,17 (line 7)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine-2"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:8,28 0:30,55 0:37,32]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine_2 inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,28 (line 8) 30,55 (line 9) 37,32 (line 10)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine-2"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine-3"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine_3: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:15,55 0:21,23 0:30,7 0:37,50]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine_3 inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,55 (line 11) 21,23 (line 12) 30,7 (line 13) 37,50 (line 14)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine-3"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine-4"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine_4: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:8,21 0:15,7 0:21,47]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine_4 inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,21 (line 15) 15,7 (line 16) 21,47 (line 17)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine-4"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine-5"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine_5: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:8,38 0:37,8 0:37,56]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine_5 inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,38 (line 18) 37,8 (line 19) 37,56 (line 20)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine-5"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lava-flow-miner-lava-flow-mine-6"
 section = "spawns"
-claim = "Spawns of lava_flow_miner_lava_flow_mine_6: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:8,13 0:37,40]"
-sources = ["void-npc"]
+claim = "Spawns of lava_flow_miner_lava_flow_mine_6 inside this mapsquare (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,13 (line 21) 37,40 (line 22)]"
+sources = ["void-npc-lava-flow-miner-lava-flow-mine-6"]
 status = "gap"
 see = "npcs/lava_flow_miner_lava_flow_mine_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ra4-foreman-postquest"
 section = "spawns"
-claim = "Spawns of ra4_foreman_postquest: 647 file 1. Tiles (level:x,z): 647 [0:3,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_foreman_postquest; it has rows named foreman_jaak_lava_flow_mine (not ra4_foreman_postquest) at Void local x,z (level: prefix only where the Void row has a level field) [3,32 (line 2)]"
+sources = ["void-npc-ra4-foreman-postquest"]
+status = "gap"
 see = "npcs/ra4_foreman_postquest"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:3,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-1"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_1: 647 file 5. Tiles (level:x,z): 647 [0:8,7 0:8,47 0:15,23 0:30,40 0:37,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_1; it has rows named lava_flow_miner_lava_flow_mine (not ra4_lfm_miner_1) at Void local x,z (level: prefix only where the Void row has a level field) [8,7 (line 3) 8,47 (line 4) 15,23 (line 5) 30,40 (line 6) 37,17 (line 7)]"
+sources = ["void-npc-ra4-lfm-miner-1"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_1"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:8,7 0:8,47 0:15,23 0:30,40 0:37,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-2"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_2: 647 file 3. Tiles (level:x,z): 647 [0:8,28 0:30,55 0:37,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_2; it has rows named lava_flow_miner_lava_flow_mine_2 (not ra4_lfm_miner_2) at Void local x,z (level: prefix only where the Void row has a level field) [8,28 (line 8) 30,55 (line 9) 37,32 (line 10)]"
+sources = ["void-npc-ra4-lfm-miner-2"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_2"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:8,28 0:30,55 0:37,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-3"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_3: 647 file 4. Tiles (level:x,z): 647 [0:15,55 0:21,23 0:30,7 0:37,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_3; it has rows named lava_flow_miner_lava_flow_mine_3 (not ra4_lfm_miner_3) at Void local x,z (level: prefix only where the Void row has a level field) [15,55 (line 11) 21,23 (line 12) 30,7 (line 13) 37,50 (line 14)]"
+sources = ["void-npc-ra4-lfm-miner-3"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_3"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:15,55 0:21,23 0:30,7 0:37,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-4"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_4: 647 file 3. Tiles (level:x,z): 647 [0:8,21 0:15,7 0:21,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_4; it has rows named lava_flow_miner_lava_flow_mine_4 (not ra4_lfm_miner_4) at Void local x,z (level: prefix only where the Void row has a level field) [8,21 (line 15) 15,7 (line 16) 21,47 (line 17)]"
+sources = ["void-npc-ra4-lfm-miner-4"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_4"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:8,21 0:15,7 0:21,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-5"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_5: 647 file 3. Tiles (level:x,z): 647 [0:8,38 0:37,8 0:37,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_5; it has rows named lava_flow_miner_lava_flow_mine_5 (not ra4_lfm_miner_5) at Void local x,z (level: prefix only where the Void row has a level field) [8,38 (line 18) 37,8 (line 19) 37,56 (line 20)]"
+sources = ["void-npc-ra4-lfm-miner-5"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_5"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:8,38 0:37,8 0:37,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ra4-lfm-miner-6"
 section = "spawns"
-claim = "Spawns of ra4_lfm_miner_6: 647 file 2. Tiles (level:x,z): 647 [0:8,13 0:37,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2176-2239, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named ra4_lfm_miner_6; it has rows named lava_flow_miner_lava_flow_mine_6 (not ra4_lfm_miner_6) at Void local x,z (level: prefix only where the Void row has a level field) [8,13 (line 21) 37,40 (line 22)]"
+sources = ["void-npc-ra4-lfm-miner-6"]
+status = "gap"
 see = "npcs/ra4_lfm_miner_6"
 impl = "content/647/maps/n34_88.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:8,13 0:37,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

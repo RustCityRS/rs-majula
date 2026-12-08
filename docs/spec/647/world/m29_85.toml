@@ -70,9 +70,69 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barbassault-pen-fighter-tutor"
 kind = "void"
-ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-pen-healer-tutor"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-pen-ranger-tutor"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-barbassault-pen-runner-tutor"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-egg-launcher-barbarian-assault"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-major-attack-barbarian-assault"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-major-collect-barbarian-assault"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-major-defend-barbarian-assault"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-major-heal-barbarian-assault"
+kind = "void"
+ref = "data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penance-fighter"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penance-healer"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penance-ranger"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penance-runner"
+kind = "void"
+ref = "data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-assault-and-battery"
@@ -157,125 +217,133 @@ impl = "content/647/maps/l29_85.jm2:1"
 [[facts]]
 id = "npc-barbassault-pen-fighter-tutor"
 section = "spawns"
-claim = "Spawns of barbassault_pen_fighter_tutor: 647 file 1. Tiles (level:x,z): 647 [0:24,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named barbassault_pen_fighter_tutor; it has rows named penance_fighter (not barbassault_pen_fighter_tutor) at Void local x,z (level: prefix only where the Void row has a level field) [24,46 (line 24)]"
+sources = ["void-npc-barbassault-pen-fighter-tutor"]
+status = "gap"
 see = "npcs/barbassault_pen_fighter_tutor"
 impl = "content/647/maps/n29_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-pen-healer-tutor"
 section = "spawns"
-claim = "Spawns of barbassault_pen_healer_tutor: 647 file 1. Tiles (level:x,z): 647 [0:36,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named barbassault_pen_healer_tutor; it has rows named penance_healer (not barbassault_pen_healer_tutor) at Void local x,z (level: prefix only where the Void row has a level field) [36,46 (line 27)]"
+sources = ["void-npc-barbassault-pen-healer-tutor"]
+status = "gap"
 see = "npcs/barbassault_pen_healer_tutor"
 impl = "content/647/maps/n29_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-pen-ranger-tutor"
 section = "spawns"
-claim = "Spawns of barbassault_pen_ranger_tutor: 647 file 1. Tiles (level:x,z): 647 [0:18,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named barbassault_pen_ranger_tutor; it has rows named penance_ranger (not barbassault_pen_ranger_tutor) at Void local x,z (level: prefix only where the Void row has a level field) [18,45 (line 25)]"
+sources = ["void-npc-barbassault-pen-ranger-tutor"]
+status = "gap"
 see = "npcs/barbassault_pen_ranger_tutor"
 impl = "content/647/maps/n29_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-barbassault-pen-runner-tutor"
 section = "spawns"
-claim = "Spawns of barbassault_pen_runner_tutor: 647 file 1. Tiles (level:x,z): 647 [0:42,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named barbassault_pen_runner_tutor; it has rows named penance_runner (not barbassault_pen_runner_tutor) at Void local x,z (level: prefix only where the Void row has a level field) [42,45 (line 26)]"
+sources = ["void-npc-barbassault-pen-runner-tutor"]
+status = "gap"
 see = "npcs/barbassault_pen_runner_tutor"
 impl = "content/647/maps/n29_85.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-egg-launcher-barbarian-assault"
 section = "spawns"
-claim = "Spawns of egg_launcher_barbarian_assault: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:21,34 0:40,34]"
-sources = ["void-npc"]
+claim = "Spawns of egg_launcher_barbarian_assault inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,34 (line 3) 40,34 (line 4)]"
+sources = ["void-npc-egg-launcher-barbarian-assault"]
 status = "gap"
 see = "npcs/egg_launcher_barbarian_assault"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,34 0:40,34"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,34 0:40,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-major-attack-barbarian-assault"
 section = "spawns"
-claim = "Spawns of major_attack_barbarian_assault: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,37]"
-sources = ["void-npc"]
+claim = "Spawns of major_attack_barbarian_assault inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,37 (line 6)]"
+sources = ["void-npc-major-attack-barbarian-assault"]
 status = "gap"
 see = "npcs/major_attack_barbarian_assault"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,37"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-major-collect-barbarian-assault"
 section = "spawns"
-claim = "Spawns of major_collect_barbarian_assault: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,37]"
-sources = ["void-npc"]
+claim = "Spawns of major_collect_barbarian_assault inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,37 (line 8)]"
+sources = ["void-npc-major-collect-barbarian-assault"]
 status = "gap"
 see = "npcs/major_collect_barbarian_assault"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:35,37"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:35,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-major-defend-barbarian-assault"
 section = "spawns"
-claim = "Spawns of major_defend_barbarian_assault: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,26]"
-sources = ["void-npc"]
+claim = "Spawns of major_defend_barbarian_assault inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,26 (line 10)]"
+sources = ["void-npc-major-defend-barbarian-assault"]
 status = "gap"
 see = "npcs/major_defend_barbarian_assault"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:35,26"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:35,26"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-major-heal-barbarian-assault"
 section = "spawns"
-claim = "Spawns of major_heal_barbarian_assault: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,26]"
-sources = ["void-npc"]
+claim = "Spawns of major_heal_barbarian_assault inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,26 (line 12)]"
+sources = ["void-npc-major-heal-barbarian-assault"]
 status = "gap"
 see = "npcs/major_heal_barbarian_assault"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,26"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:26,26"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penance-fighter"
 section = "spawns"
-claim = "Spawns of penance_fighter: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,46]"
-sources = ["void-npc"]
+claim = "Spawns of penance_fighter inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,46 (line 24)]"
+sources = ["void-npc-penance-fighter"]
 status = "gap"
 see = "npcs/penance_fighter"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penance-healer"
 section = "spawns"
-claim = "Spawns of penance_healer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,46]"
-sources = ["void-npc"]
+claim = "Spawns of penance_healer inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,46 (line 27)]"
+sources = ["void-npc-penance-healer"]
 status = "gap"
 see = "npcs/penance_healer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penance-ranger"
 section = "spawns"
-claim = "Spawns of penance_ranger: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,45]"
-sources = ["void-npc"]
+claim = "Spawns of penance_ranger inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,45 (line 25)]"
+sources = ["void-npc-penance-ranger"]
 status = "gap"
 see = "npcs/penance_ranger"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penance-runner"
 section = "spawns"
-claim = "Spawns of penance_runner: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,45]"
-sources = ["void-npc"]
+claim = "Spawns of penance_runner inside this mapsquare (world x 1856-1919, z 5440-5503; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,45 (line 26)]"
+sources = ["void-npc-penance-runner"]
 status = "gap"
 see = "npcs/penance_runner"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

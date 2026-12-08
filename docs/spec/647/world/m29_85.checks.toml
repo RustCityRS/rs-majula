@@ -1,0 +1,104 @@
+[[checks]]
+fact = "npc-egg-launcher-barbarian-assault"
+claim_hash = "4ea7eb4ef0"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml (working tree; e235f58 not verified): line 3 x=1877,y=5474 → local [21,34]; line 4 x=1896,y=5474 → local [40,34]; line 2 (y=5410) is outside the square. Numbers: count 2 ✓; 21 ✓ (1877-1856); 34 ✓ (5474-5440); 40 ✓ (1896-1856); bounds 1856/1919/5440/5503 ✓ (29*64, 85*64, +63)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-attack-barbarian-assault"
+claim_hash = "8652a36c4c"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml (working tree; e235f58 not verified): line 6 x=1882,y=5477 → local [26,37]; line 5 (y=5401) is outside the square. Numbers: count 1 ✓; 26 ✓ (1882-1856); 37 ✓ (5477-5440); line 6 ✓; bounds ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-collect-barbarian-assault"
+claim_hash = "1e9bf8edf3"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml (working tree; e235f58 not verified): line 8 x=1891,y=5477 → local [35,37]; line 7 (y=5401) is outside the square. Numbers: count 1 ✓; 35 ✓ (1891-1856); 37 ✓ (5477-5440); line 8 ✓; bounds ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-defend-barbarian-assault"
+claim_hash = "b2f82fe09b"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml (working tree; e235f58 not verified): line 10 x=1891,y=5466 → local [35,26]; line 9 (y=5401) is outside the square. Numbers: count 1 ✓; 35 ✓ (1891-1856); 26 ✓ (5466-5440); line 10 ✓; bounds ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-heal-barbarian-assault"
+claim_hash = "eaf938ff78"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml (working tree; e235f58 not verified): line 12 x=1882,y=5466 → local [26,26]; line 11 (y=5401) is outside the square. Numbers: count 1 ✓; 26 ✓ (1882-1856); 26 ✓ (5466-5440); line 12 ✓; bounds ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penance-fighter"
+claim_hash = "ad2066241f"
+result = "ok"
+detail = "Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml (working tree; e235f58 not verified): line 24 penance_fighter x=1880,y=5486 → local [24,46]. Numbers: count 1 ✓; 24 ✓ (1880-1856); 46 ✓ (5486-5440); line 24 ✓; bounds ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penance-healer"
+claim_hash = "31906ff222"
+result = "ok"
+detail = "void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 27: { id = \"penance_healer\", x = 1892, y = 5486, members = true }. One penance_healer row. Local = world minus (1856, 5440): 1892-1856 = 36, 5486-5440 = 46. Rows use absolute world coords and have no level field, so no prefix. Numbers checked: count 1, tile 36,46, line 27. Read from the working tree at ~/src/void, not the e235f58 blob (Bash unavailable), so the commit match is unverified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penance-ranger"
+claim_hash = "f917886ffb"
+result = "ok"
+detail = "void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 25: { id = \"penance_ranger\", x = 1874, y = 5485, members = true }. One penance_ranger row. Local: 1874-1856 = 18, 5485-5440 = 45. No level field. Numbers checked: count 1, tile 18,45, line 25. Read from the working tree at ~/src/void, not the e235f58 blob (Bash unavailable), so the commit match is unverified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penance-runner"
+claim_hash = "a023b9bc3d"
+result = "ok"
+detail = "void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 26: { id = \"penance_runner\", x = 1898, y = 5485, members = true }. One penance_runner row. Local: 1898-1856 = 42, 5485-5440 = 45. No level field. Numbers checked: count 1, tile 42,45, line 26. Read from the working tree at ~/src/void, not the e235f58 blob (Bash unavailable), so the commit match is unverified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-barbassault-pen-fighter-tutor"
+claim_hash = "9a7943d257"
+result = "ok"
+detail = "Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 24: { id = \"penance_fighter\", x = 1880, y = 5486 }. Local = (1880-1856, 5486-5440) = (24,46). Grep for barbassault_pen_(fighter|healer|ranger|runner)_tutor under data/area: no matches. Caveats: read from the working tree, not verified at e235f58 (git unavailable); the square bounds 1856/1919/5440/5503 are not written in the file, but the row coordinates fall inside them and 1856 = 1880-24, 5440 = 5486-46 agree with the local offsets."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-pen-healer-tutor"
+claim_hash = "4804ef32ac"
+result = "ok"
+detail = "Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 27: { id = \"penance_healer\", x = 1892, y = 5486 }. Local = (1892-1856, 5486-5440) = (36,46). Grep for barbassault_pen_healer_tutor under data/area: no matches. Caveats: working tree only, not verified at e235f58 (git unavailable); square bounds 1856/1919/5440/5503 are not written in the file, but the row lies inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-pen-ranger-tutor"
+claim_hash = "1cdeeae6c8"
+result = "ok"
+detail = "Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 25: { id = \"penance_ranger\", x = 1874, y = 5485 }. Local = (1874-1856, 5485-5440) = (18,45). Grep for barbassault_pen_ranger_tutor under data/area: no matches. Caveats: working tree only, not verified at e235f58 (git unavailable); square bounds 1856/1919/5440/5503 are not written in the file, but the row lies inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-pen-runner-tutor"
+claim_hash = "ef2f1b1209"
+result = "ok"
+detail = "Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 26: { id = \"penance_runner\", x = 1898, y = 5485 }. Local = (1898-1856, 5485-5440) = (42,45). Grep for barbassault_pen_runner_tutor under data/area: no matches. Caveats: working tree only, not verified at e235f58 (git unavailable); square bounds 1856/1919/5440/5503 are not written in the file, but the row lies inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

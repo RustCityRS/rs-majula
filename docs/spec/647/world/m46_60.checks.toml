@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "442c5529be"
+result = "ok"
+detail = "289 content/289/maps/n46_60.jm2 icegiant lines: 3 (0 3 55), 7 (0 8 62), 9 (0 9 49), 12 (0 10 54), 15 (0 14 58). That is 5 spawns, matching the claimed tiles [0:3,55 0:8,62 0:9,49 0:10,54 0:14,58]. Grep of the full file, not only the lines shown in the source. Read from ~/src/rs-majula, not the worktree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "1f3aafff50"
+result = "ok"
+detail = "289 content/289/maps/n46_60.jm2 icewarrior lines: 1 (0 1 26), 2 (0 2 17), 4 (0 4 38), 5 (0 4 46), 6 (0 8 34), 8 (0 9 18), 10 (0 10 37), 11 (0 10 43), 13 (0 13 47), 14 (0 14 26), 16 (0 15 36), 17 (0 18 43), 18 (0 19 34). That is 13 spawns; the first six match the claim and the +7 are the remaining seven. Grep of the full file. Read from ~/src/rs-majula, not the worktree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cosmicrune"
+claim_hash = "6715bbab53"
+result = "ok"
+detail = "289 content/289/maps/o46_60.jm2 line 1: '0 3 58: cosmicrune 3', one ground spawn at level 0 tile [3,58]. It is the only cosmic rune line in the 46_60 files. Read from ~/src/rs-majula, not the worktree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-waterrune"
+claim_hash = "72dd521591"
+result = "ok"
+detail = "289 content/289/maps/o46_60.jm2 line 2: '0 16 59: waterrune 5', one ground spawn at level 0, tile [16,59]. grep for waterrune in the file returns only this line. This is 289 code, so the source date is not checked against the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-darren"
+claim_hash = "f5daaf2b7a"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 247: { id = \"darren\", x = 3007, y = 3860 } = local 63,20 (3007-2944, 3860-3840). Only darren row in Void file; count 1. No level field on row. 289 n46_60.jm2 has no darren line (18 spawn lines, all icewarrior/icegiant). Numbers checked: 1, 63, 20, 247, 2944, 3840 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light"
+claim_hash = "4810c11337"
+result = "ok"
+detail = "Void npc-spawns line 25: ice_giant_light x=2955,y=3895 -> local 11,55. Count 1. 289 n46_60.jm2 has no ice_giant_light line. Numbers checked: 1, 11, 55, 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "f69bd3cb06"
+result = "ok"
+detail = "Void npc-spawns lines 26 and 27: ice_giant_light_hair x=2948,y=3896 -> local 4,56 (line 26); x=2959,y=3899 -> local 15,59 (line 27). Count 2. 289 n46_60.jm2 has no ice_giant_light_hair line. Numbers checked: 2, 4, 56, 15, 59, 26, 27 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cosmic-rune"
+claim_hash = "ec6019db38"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 49: { id = \"cosmic_rune\", x = 2947, y = 3898, amount = 3, delay = 100 } = local 3,58. Count 1. delay = 100 on the row. Numbers checked: 1, 3, 58, 49, 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-water-rune"
+claim_hash = "5c62a48831"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 48: { id = \"water_rune\", x = 2960, y = 3899, amount = 5, delay = 100 } = local 16,59. Count 1. delay = 100 on the row. Numbers checked: 1, 16, 59, 48, 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "5183bdec2c"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml: exact id ice_giant at line 23 (x 2954, y 3890 -> local 10,50) and line 24 (x 2952, y 3902 -> local 8,62); two rows, no level field. Line 25 is ice_giant_light, not counted. 289 n46_60.jm2 has no ice_giant; icegiant rows at lines 3 (0 3 55), 7 (0 8 62), 9 (0 9 49), 12 (0 10 54), 15 (0 14 58), five rows in total. Numbers checked: 2, 8, 62, 10, 50, 23, 24, 3, 55, 9, 49, 54, 14, 58, 5, 2944, 3007, 3840, 3903 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "7a460e955e"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml: 13 exact ice_warrior rows at lines 188-200, each mapping to the local x,z listed (188 4,38; 189 4,46; 190 6,20; 191 7,24; 192 8,34; 193 9,18; 194 10,43; 195 10,37; 196 13,47; 197 14,26; 198 15,36; 199 18,43; 200 19,34). 289 n46_60.jm2 has 13 icewarrior rows (lines 1,2,4,5,6,8,10,11,13,14,16,17,18), matching the listed level 0 coordinates, and no ice_warrior. Numbers checked: 13, 188-200, all coordinates, 2944, 3007, 3840, 3903 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant2"
+claim_hash = "481d82e25c"
+result = "ok"
+detail = "289 n46_60.jm2 (full file, 18 rows): no row named icegiant2. Void wilderness.npc-spawns.toml: no row named icegiant2. Absence confirmed by search of both files."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "7960d1f3e9"
+result = "ok"
+detail = "289 n46_60.jm2 (full file, 18 rows): no row named icegiant3. Void wilderness.npc-spawns.toml: no row named icegiant3. Absence confirmed by search of both files."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilderness-capeseller-4"
+claim_hash = "a7f5f5dcd5"
+result = "ok"
+detail = "289 n46_60.jm2 (full file): no row named wilderness_capeseller_4. Void wilderness.npc-spawns.toml: no row named wilderness_capeseller_4; one row named darren at line 247 (x 3007, y 3860 -> local 63,20). Numbers checked: 63, 20, 247, 3007, 3860 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

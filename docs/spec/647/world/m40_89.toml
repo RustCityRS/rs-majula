@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:di2_torch_metal"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-luc2-undead-demon-01-mage-pray-melee"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tormented-demon-melee"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml@e235f58"
 
@@ -30,18 +35,20 @@ impl = "content/647/maps/l40_89.jm2:1"
 [[facts]]
 id = "npc-luc2-undead-demon-01-mage-pray-melee"
 section = "spawns"
-claim = "Spawns of luc2_undead_demon_01_mage_pray_melee: 647 file 6. Tiles (level:x,z): 647 [0:29,18 0:29,38 0:41,14 0:42,41 0:50,14 0:53,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 5696-5759; Void rows outside these bounds belong to other squares) have no row named luc2_undead_demon_01_mage_pray_melee; it has rows named tormented_demon_melee (not luc2_undead_demon_01_mage_pray_melee) at Void local x,z (level: prefix only where the Void row has a level field) [29,18 (line 11) 29,38 (line 12) 41,14 (line 13) 42,41 (line 14) 50,14 (line 15) 53,36 (line 16)]"
+sources = ["void-npc-luc2-undead-demon-01-mage-pray-melee"]
+status = "gap"
 see = "npcs/luc2_undead_demon_01_mage_pray_melee"
 impl = "content/647/maps/n40_89.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:29,18 0:29,38 0:41,14 0:42,41 0:50,14 0:53,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tormented-demon-melee"
 section = "spawns"
-claim = "Spawns of tormented_demon_melee: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:29,18 0:29,38 0:41,14 0:42,41 0:50,14 0:53,36]"
-sources = ["void-npc"]
+claim = "Spawns of tormented_demon_melee inside this mapsquare (world x 2560-2623, z 5696-5759; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,18 (line 11) 29,38 (line 12) 41,14 (line 13) 42,41 (line 14) 50,14 (line 15) 53,36 (line 16)]"
+sources = ["void-npc-tormented-demon-melee"]
 status = "gap"
 see = "npcs/tormented_demon_melee"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

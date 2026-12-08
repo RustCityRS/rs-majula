@@ -15,9 +15,69 @@ kind = "cache"
 ref = "loc:rockslide5"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bat"
 kind = "void"
-ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-dark-injured"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-skeleton-shadow-dungeon"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-skeleton-shadow-dungeon-2"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantrat"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-dog-wild"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-hound"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sword-skeleton-3"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sword-skeleton-3b"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-scenery"
@@ -30,125 +90,136 @@ impl = "content/647/maps/l42_79.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 1, Void 8. Tiles (level:x,z): 647 [0:21,30]; Void [0:5,46 0:11,27 0:19,50 0:33,6 0:47,17 0:47,49 +2]"
-sources = ["void-npc"]
+claim = "Spawns of bat inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,46 (line 64) 11,27 (line 63) 19,50 (line 65) 33,6 (line 66) 47,17 (line 61) 47,49 (line 59) 54,41 (line 60) 56,9 (line 62)]"
+sources = ["void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
 impl = "content/647/maps/n42_79.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 1 at [0:21,30]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-bat"
 section = "spawns"
-claim = "Spawns of giant_bat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,30]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,30 (line 185)]"
+sources = ["void-npc-giant-bat"]
 status = "gap"
 see = "npcs/giant_bat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat"
 section = "spawns"
-claim = "Spawns of giant_rat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,46]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,46 (line 15)]"
+sources = ["void-npc-giant-rat"]
 status = "gap"
 see = "npcs/giant_rat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-dark-injured"
 section = "spawns"
-claim = "Spawns of giant_rat_dark_injured: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,6]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_dark_injured inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,6 (line 16)]"
+sources = ["void-npc-giant-rat-dark-injured"]
 status = "gap"
 see = "npcs/giant_rat_dark_injured"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:49,6"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:49,6"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-skeleton-shadow-dungeon"
 section = "spawns"
-claim = "Spawns of giant_skeleton_shadow_dungeon: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:5,19 0:7,33 0:9,40 0:15,8 0:22,49 0:31,22 +9]"
-sources = ["void-npc"]
+claim = "Spawns of giant_skeleton_shadow_dungeon inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,19 (line 24) 7,33 (line 25) 9,40 (line 26) 15,8 (line 27) 22,49 (line 28) 31,22 (line 29) 31,56 (line 30) 32,40 (line 31) 38,30 (line 32) 41,40 (line 33) 47,5 (line 34) 52,13 (line 35) 52,29 (line 36) 58,36 (line 37) 58,58 (line 38)]"
+sources = ["void-npc-giant-skeleton-shadow-dungeon"]
 status = "gap"
 see = "npcs/giant_skeleton_shadow_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-skeleton-shadow-dungeon-2"
 section = "spawns"
-claim = "Spawns of giant_skeleton_shadow_dungeon_2: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:5,9 0:5,33 0:16,35 0:22,39 0:24,20 0:26,52 +7]"
-sources = ["void-npc"]
+claim = "Spawns of giant_skeleton_shadow_dungeon_2 inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,9 (line 57) 5,33 (line 58) 16,35 (line 59) 22,39 (line 60) 24,20 (line 61) 26,52 (line 62) 28,36 (line 63) 31,15 (line 64) 34,5 (line 65) 44,31 (line 66) 51,22 (line 67) 52,48 (line 68) 59,27 (line 69)]"
+sources = ["void-npc-giant-skeleton-shadow-dungeon-2"]
 status = "gap"
 see = "npcs/giant_skeleton_shadow_dungeon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat"
 section = "spawns"
-claim = "Spawns of giantrat: 647 file 1. Tiles (level:x,z): 647 [0:33,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named giantrat; it has rows named giant_rat (not giantrat) at Void local x,z (level: prefix only where the Void row has a level field) [33,46 (line 15)]"
+sources = ["void-npc-giantrat"]
+status = "gap"
 see = "npcs/giantrat"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 12, Void 12. Tiles (level:x,z): 647 [0:5,55 0:11,13 0:12,5 0:18,58 0:19,23 0:20,14 +6]; Void [0:5,55 0:11,13 0:12,5 0:18,58 0:19,23 0:20,14 +6]"
-sources = ["void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,55 (line 3) 11,13 (line 11) 12,5 (line 13) 18,58 (line 4) 19,23 (line 8) 20,14 (line 12) 24,54 (line 5) 25,5 (line 14) 33,20 (line 9) 36,57 (line 6) 51,56 (line 7) 53,21 (line 10)]"
+sources = ["void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:5,55 0:11,13 0:12,5 0:18,58 0:19,23 0:20,14 +6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadow-dog-wild"
 section = "spawns"
-claim = "Spawns of shadow_dog_wild: 647 file 10. Tiles (level:x,z): 647 [0:6,11 0:29,25 0:30,52 0:33,48 0:38,35 0:43,4 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named shadow_dog_wild; it has rows named shadow_hound (not shadow_dog_wild) at Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 39) 29,25 (line 40) 30,52 (line 41) 33,48 (line 42) 38,35 (line 43) 43,4 (line 44) 44,17 (line 45) 52,27 (line 46) 54,47 (line 47) 59,38 (line 48)]"
+sources = ["void-npc-shadow-dog-wild"]
+status = "gap"
 see = "npcs/shadow_dog_wild"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:6,11 0:29,25 0:30,52 0:33,48 0:38,35 0:43,4 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-shadow-hound"
 section = "spawns"
-claim = "Spawns of shadow_hound: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:6,11 0:29,25 0:30,52 0:33,48 0:38,35 0:43,4 +4]"
-sources = ["void-npc"]
+claim = "Spawns of shadow_hound inside this mapsquare (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 39) 29,25 (line 40) 30,52 (line 41) 33,48 (line 42) 38,35 (line 43) 43,4 (line 44) 44,17 (line 45) 52,27 (line 46) 54,47 (line 47) 59,38 (line 48)]"
+sources = ["void-npc-shadow-hound"]
 status = "gap"
 see = "npcs/shadow_hound"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-small-bat"
 section = "spawns"
-claim = "Spawns of small_bat: 647 file 8. Tiles (level:x,z): 647 [0:5,46 0:11,27 0:19,50 0:33,6 0:47,17 0:47,49 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named small_bat; it has rows named bat (not small_bat) at Void local x,z (level: prefix only where the Void row has a level field) [5,46 (line 64) 11,27 (line 63) 19,50 (line 65) 33,6 (line 66) 47,17 (line 61) 47,49 (line 59) 54,41 (line 60) 56,9 (line 62)]"
+sources = ["void-npc-small-bat"]
+status = "gap"
 see = "npcs/small_bat"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:5,46 0:11,27 0:19,50 0:33,6 0:47,17 0:47,49 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sword-skeleton-3"
 section = "spawns"
-claim = "Spawns of sword_skeleton_3: 647 file 15. Tiles (level:x,z): 647 [0:5,19 0:7,33 0:9,40 0:15,8 0:22,49 0:31,22 +9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named sword_skeleton_3; it has rows named giant_skeleton_shadow_dungeon (not sword_skeleton_3) at Void local x,z (level: prefix only where the Void row has a level field) [5,19 (line 24) 7,33 (line 25) 9,40 (line 26) 15,8 (line 27) 22,49 (line 28) 31,22 (line 29) 31,56 (line 30) 32,40 (line 31) 38,30 (line 32) 41,40 (line 33) 47,5 (line 34) 52,13 (line 35) 52,29 (line 36) 58,36 (line 37) 58,58 (line 38)]"
+sources = ["void-npc-sword-skeleton-3"]
+status = "gap"
 see = "npcs/sword_skeleton_3"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 15 at [0:5,19 0:7,33 0:9,40 0:15,8 0:22,49 0:31,22 +9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sword-skeleton-3b"
 section = "spawns"
-claim = "Spawns of sword_skeleton_3b: 647 file 13. Tiles (level:x,z): 647 [0:5,9 0:5,33 0:16,35 0:22,39 0:24,20 0:26,52 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named sword_skeleton_3b; it has rows named giant_skeleton_shadow_dungeon_2 (not sword_skeleton_3b) at Void local x,z (level: prefix only where the Void row has a level field) [5,9 (line 57) 5,33 (line 58) 16,35 (line 59) 22,39 (line 60) 24,20 (line 61) 26,52 (line 62) 28,36 (line 63) 31,15 (line 64) 34,5 (line 65) 44,31 (line 66) 51,22 (line 67) 52,48 (line 68) 59,27 (line 69)]"
+sources = ["void-npc-sword-skeleton-3b"]
+status = "gap"
 see = "npcs/sword_skeleton_3b"
 impl = "content/647/maps/n42_79.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:5,9 0:5,33 0:16,35 0:22,39 0:24,20 0:26,52 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

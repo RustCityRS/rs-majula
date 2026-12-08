@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-clay-golem-scabaras-dungeon"
+claim_hash = "33f69daad4"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58 (read from working tree, main = e235f58): only in-square row is line 33, clay_golem_scabaras_dungeon x=3442 y=9245 level=1 -> local 50,29 (3442-3392, 9245-9216). Count 1, level prefix 1:, line 33 all match. Frame 3392-3455 / 9216-9279 is the mapsquare bounds, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-mage-scabaras-dungeon"
+claim_hash = "6cd930f75f"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58: in-square rows are line 26 x=3398 y=9232 -> 6,16 and line 27 x=3409 y=9230 -> 17,14, all level=1. Line 25 (x=3366, y=9254) is outside the square. Count 2, lines 26 and 27, 1: prefix, and coordinates all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-mage-scabaras-dungeon-2"
+claim_hash = "2c4a5f88fe"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58: in-square rows are line 31 x=3397 y=9225 -> 5,9 and line 32 x=3408 y=9226 -> 16,10, all level=1, members=true. Lines 28-30 are outside the square. Count 2, lines 31 and 32, 1: prefix, and coordinates all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scarab-larva-scabaras-dungeon"
+claim_hash = "dbd890059a"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58: in-square rows are lines 2-7 with level=1: 3395,9229 -> 3,13; 3396,9233 -> 4,17; 3401,9232 -> 9,16; 3404,9233 -> 12,17; 3405,9225 -> 13,9; 3409,9232 -> 17,16. Count 6, lines 2-7, 1: prefix, and all coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-scab-golem"
+claim_hash = "1b3216fdac"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml (working tree; Bash disabled so e235f58 not checked out). In-bounds rows (x 3392-3455, z 9216-9279) are the 6 scarab_larva rows, 2 scabaras_mage rows, 2 scabaras_mage_2 rows, and clay_golem_scabaras_dungeon at line 33 {x=3442, y=9245, level=1} = local 50,29, level 1. Grep finds no scab_golem row. Numbers checked: level 1, local 50, 29, line 33. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-mage"
+claim_hash = "e2aecceb86"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml (working tree; Bash disabled so e235f58 not checked out). scabaras_mage_scabaras_dungeon rows in bounds: line 26 {x=3398, y=9232, level=1} = local 6,16; line 27 {x=3409, y=9230, level=1} = local 17,14. Line 25 (x=3366) is outside the square and is correctly omitted. No scab_insectoid_mage row exists. Numbers checked: 6, 16, 17, 14, level 1, lines 26 and 27. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-mage-b"
+claim_hash = "2edfe60b0b"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml (working tree; Bash disabled so e235f58 not checked out). scabaras_mage_scabaras_dungeon_2 rows in bounds: line 31 {x=3397, y=9225, level=1, members=true} = local 5,9; line 32 {x=3408, y=9226, level=1, members=true} = local 16,10. Lines 28-30 (x=3363, 3369, 3370) are outside the square and are correctly omitted. No scab_insectoid_mage_b row exists. Numbers checked: 5, 9, 16, 10, level 1, lines 31 and 32. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-larvae"
+claim_hash = "a2ece01c3d"
+result = "ok"
+detail = "Void file data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml (working tree; Bash disabled so e235f58 not checked out). scarab_larva_scabaras_dungeon rows, all in bounds: line 2 {3395,9229} = local 3,13; line 3 {3396,9233} = 4,17; line 4 {3401,9232} = 9,16; line 5 {3404,9233} = 12,17; line 6 {3405,9225} = 13,9; line 7 {3409,9232} = 17,16; all level 1. No scab_larvae row exists. Numbers checked: all 12 local coordinates, level 1, lines 2-7. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

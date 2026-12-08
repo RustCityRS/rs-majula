@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-agility-instructor-iceberg"
+claim_hash = "bb8af99724"
+result = "ok"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml line 8: agility_instructor_iceberg x=2653 y=4038 level=1. Local = (2653-2624, 4038-4032) = (29,6), inside the square. Only one such row, so Void 1 matches. Level prefix 1 matches the level field. Void is later code, so not dated. Checked the working-tree file; I could not run git show e235f58 (Bash disabled), so the commit match is not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-army-commander-iceberg"
+claim_hash = "c14aa19a68"
+result = "ok"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml line 9: army_commander_iceberg x=2637 y=4041 level=1. Local = (2637-2624, 4041-4032) = (13,9), inside the square. Only one such row, so Void 1 matches. Level prefix 1 matches. Void is later code, not dated. Working-tree file only; e235f58 commit not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crusher-iceberg"
+claim_hash = "63d90b5928"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml line 46: crusher_iceberg x=2629 y=4053 -> local (5,21). Line 47: crusher_iceberg x=2633 y=4053 -> local (9,21). Two rows, so Void 2 matches. Rows have no level field, so no prefix, which matches. Void is later code, not dated. Working-tree file only; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crusher-iceberg-2"
+claim_hash = "d3f59af604"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml line 48: crusher_iceberg_2 x=2630 y=4056 -> local (6,24). Line 49: crusher_iceberg_2 x=2632 y=4056 -> local (8,24). Two rows, so Void 2 matches. No level field, no prefix, matches. Void is later code, not dated. Working-tree file only; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crusher-iceberg-3"
+claim_hash = "42c4a81d8c"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml line 50: crusher_iceberg_3 x=2631 y=4053 -> local (7,21). One row, so Void 1 matches. No level field, no prefix, matches. Void is later code, not dated. Working-tree file only; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crusher-iceberg-4"
+claim_hash = "f52f3b4275"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml line 51: crusher_iceberg_4 x=2634 y=4056 -> local (10,24). One row, so Void 1 matches. No level field, no prefix, matches. Void is later code, not dated. Working-tree file only; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penguin-iceberg-2"
+claim_hash = "76628d357b"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml lines 10-21: 12 penguin_iceberg_2 rows, x 2633-2634, y 4039-4044, level = 1. Local (x-2624, y-4032) gives 9,7 to 9,12 and 10,7 to 10,12, with level prefix 1, matching every claimed tile and line number. Numbers: 12 rows = 'Void 12'; level 1 = level = 1; line 10 to line 21 match. Square bounds 2624/2687/4032/4095 are not written in the source, but all rows lie inside them (x 2633-2641, y 4037-4046). Read from the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penguin-iceberg-3"
+claim_hash = "312cc126e3"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml lines 22-33: 12 penguin_iceberg_3 rows, x 2636-2641, y 4037-4038, level = 1. Local gives 12,5 12,6 13,5 13,6 14,5 14,6 15,5 15,6 16,5 16,6 17,5 17,6, matching the claimed tiles and lines 22-33. Numbers: 12 rows = 'Void 12'; level 1 matches. Square bounds are not written in the source, but all rows lie inside them. Read from the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penguin-iceberg-4"
+claim_hash = "697863ff47"
+result = "ok"
+detail = "Void iceberg.npc-spawns.toml lines 34-45: 12 penguin_iceberg_4 rows, x 2636-2641, y 4045-4046, level = 1. Local gives 12,13 12,14 13,13 13,14 14,13 14,14 15,13 15,14 16,13 16,14 17,13 17,14, matching the claimed tiles and lines 34-45. Numbers: 12 rows = 'Void 12'; level 1 matches. Square bounds are not written in the source, but all rows lie inside them. Read from the working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-peng-agility-crushcourse-crushblock01-npc"
+claim_hash = "7bce8b3850"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml lines 46-47: crusher_iceberg at (2629,4053) and (2633,4053), no level field, so local 5,21 and 9,21 with no level prefix. Grep finds no 'peng_' in the iceberg directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-agility-crushcourse-crushblock02-npc"
+claim_hash = "cfb6faa783"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml lines 48-49: crusher_iceberg_2 at (2630,4056) and (2632,4056), no level field, so local 6,24 and 8,24. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-agility-crushcourse-crushblock03-npc"
+claim_hash = "e59463d65a"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml line 50: crusher_iceberg_3 at (2631,4053), no level field, so local 7,21. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-agility-crushcourse-crushblock04-npc"
+claim_hash = "79888d46e6"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml line 51: crusher_iceberg_4 at (2634,4056), no level field, so local 10,24. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-agility-instructor"
+claim_hash = "a377878108"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml line 8: agility_instructor_iceberg at (2653,4038), level = 1, so 1:29,6. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-commander"
+claim_hash = "9d42307dc8"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml line 9: army_commander_iceberg at (2637,4041), level = 1, so 1:13,9. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-pushups"
+claim_hash = "f65b4468dc"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml lines 34-45: penguin_iceberg_4, 12 rows, level = 1, x 2636-2641 (local 12-17) and z 4045-4046 (local 13-14). Each claimed line and coordinate matches. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-situps"
+claim_hash = "b2c9084b9e"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml lines 22-33: penguin_iceberg_3, 12 rows, level = 1, x 2636-2641 (local 12-17) and z 4037-4038 (local 5-6). Each claimed line and coordinate matches. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-starjump"
+claim_hash = "3212263510"
+result = "ok"
+detail = "void iceberg.npc-spawns.toml lines 10-21: penguin_iceberg_2, 12 rows, level = 1, x 2633-2634 (local 9-10) and z 4039-4044 (local 7-12). Each claimed line and coordinate matches. No 'peng_' rows in the directory. Working-tree file read; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"

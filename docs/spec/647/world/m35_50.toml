@@ -80,7 +80,112 @@ kind = "289"
 ref = "content/289/maps/n35_50.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-35-50-freshfish"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly2"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-1"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-2"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-5"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-viceroy"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-isafdar"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gren-grenwall"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grenwall"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pawya"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pawya-pawya"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-air-rune-temple"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-isafdar"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-isafdar-2"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-bunny1"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-bunny2"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-rabbit"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-willothewisp1"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-willothewisp2"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-will-o-the-wisp"
+kind = "void"
+ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-will-o-the-wisp-2"
 kind = "void"
 ref = "data/area/tirannwn/isafdar/isafdar.npc-spawns.toml@e235f58"
 
@@ -158,208 +263,230 @@ impl = "content/647/maps/l35_50.jm2:1"
 [[facts]]
 id = "npc-0-35-50-freshfish"
 section = "spawns"
-claim = "Spawns of 0_35_50_freshfish: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48]; 289 [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48]"
-sources = ["s289-n"]
+claim = "Spawns of 0_35_50_freshfish inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48]"
+sources = ["s289-n", "void-npc-0-35-50-freshfish"]
 status = "gap"
 see = "npcs/0_35_50_freshfish"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly"
 section = "spawns"
-claim = "Spawns of butterfly: 647 file 13, 289 13. Tiles (level:x,z): 647 [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 +7]; 289 [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 +7]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 13. Tiles: 289 level:x,z [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 +7]"
+sources = ["s289-n", "void-npc-butterfly"]
 status = "gap"
 see = "npcs/butterfly"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly2"
 section = "spawns"
-claim = "Spawns of butterfly2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:28,28]; 289 [0:28,28]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,28]"
+sources = ["s289-n", "void-npc-butterfly2"]
 status = "gap"
 see = "npcs/butterfly2"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-1"
 section = "spawns"
-claim = "Spawns of butterfly_1: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 +7]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_1 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,60 (line 68) 10,57 (line 70) 10,59 (line 69) 12,61 (line 67) 13,56 (line 71) 22,26 (line 74) 24,25 (line 76) 26,29 (line 72) 28,27 (line 73) 29,22 (line 79) 29,24 (line 77) 30,23 (line 78) 30,26 (line 75)]. The 289 map file for this square has no spawn named butterfly_1; it has rows named butterfly (not butterfly_1) at level:x,z [0:9,60 0:10,57 0:10,59 0:12,61 0:13,56 0:22,26 0:24,25 0:26,29 0:28,27 0:29,22 0:29,24 0:30,23 0:30,26] (13 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-1"]
 status = "gap"
 see = "npcs/butterfly_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-2"
 section = "spawns"
-claim = "Spawns of butterfly_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,28]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,28 (line 66)]. The 289 map file for this square has no spawn named butterfly_2; it has rows named butterfly2 (not butterfly_2) at level:x,z [0:28,28] (1 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-2"]
 status = "gap"
 see = "npcs/butterfly_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-5"
 section = "spawns"
-claim = "Spawns of butterfly_5: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_5 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,16 (line 61) 22,10 (line 62) 31,4 (line 63) 54,19 (line 60) 56,6 (line 64) 58,1 (line 65)]. The 289 map file for this square has no spawn named butterfly_5; it has rows named butterfly_viceroy (not butterfly_5) at level:x,z [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1] (6 rows in the file)"
+sources = ["s289-n", "void-npc-butterfly-5"]
 status = "gap"
 see = "npcs/butterfly_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-viceroy"
 section = "spawns"
-claim = "Spawns of butterfly_viceroy: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1]; 289 [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1]"
-sources = ["s289-n"]
+claim = "Spawns of butterfly_viceroy inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1]"
+sources = ["s289-n", "void-npc-butterfly-viceroy"]
 status = "gap"
 see = "npcs/butterfly_viceroy"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:15,16 0:22,10 0:31,4 0:54,19 0:56,6 0:58,1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-isafdar"
 section = "spawns"
-claim = "Spawns of fishing_spot_isafdar: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_isafdar inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,58 (line 80) 27,53 (line 81) 34,48 (line 82) 35,40 (line 83) 42,48 (line 84)]. The 289 map file for this square has no spawn named fishing_spot_isafdar; it has rows named 0_35_50_freshfish (not fishing_spot_isafdar) at level:x,z [0:24,58 0:27,53 0:34,48 0:35,40 0:42,48] (5 rows in the file)"
+sources = ["s289-n", "void-npc-fishing-spot-isafdar"]
 status = "gap"
 see = "npcs/fishing_spot_isafdar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gren-grenwall"
 section = "spawns"
-claim = "Spawns of gren_grenwall: 647 file 4. Tiles (level:x,z): 647 [0:8,52 0:15,62 0:25,47 0:34,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named gren_grenwall. Void's spawn rows for this square have no row named gren_grenwall; it has rows named grenwall (not gren_grenwall) at Void local x,z (level: prefix only where the Void row has a level field) [8,52 (line 129) 15,62 (line 130) 25,47 (line 131) 34,36 (line 132)]"
+sources = ["s289-n", "void-npc-gren-grenwall"]
 status = "gap"
 see = "npcs/gren_grenwall"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:8,52 0:15,62 0:25,47 0:34,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grenwall"
 section = "spawns"
-claim = "Spawns of grenwall: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:8,52 0:15,62 0:25,47 0:34,36]"
-sources = ["void-npc"]
+claim = "Spawns of grenwall inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,52 (line 129) 15,62 (line 130) 25,47 (line 131) 34,36 (line 132)]. The 289 map file for this square has no spawn named grenwall"
+sources = ["s289-n", "void-npc-grenwall"]
 status = "gap"
 see = "npcs/grenwall"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pawya"
 section = "spawns"
-claim = "Spawns of pawya: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:12,50 0:16,52 0:17,56 0:17,61 0:22,62 0:24,38 +4]"
-sources = ["void-npc"]
+claim = "Spawns of pawya inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,50 (line 141) 16,52 (line 142) 17,56 (line 143) 17,61 (line 144) 22,62 (line 145) 24,38 (line 146) 27,43 (line 147) 29,45 (line 148) 29,49 (line 149) 30,39 (line 150)]. The 289 map file for this square has no spawn named pawya"
+sources = ["s289-n", "void-npc-pawya"]
 status = "gap"
 see = "npcs/pawya"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pawya-pawya"
 section = "spawns"
-claim = "Spawns of pawya_pawya: 647 file 10. Tiles (level:x,z): 647 [0:12,50 0:16,52 0:17,56 0:17,61 0:22,62 0:24,38 +4]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named pawya_pawya. Void's spawn rows for this square have no row named pawya_pawya; it has rows named pawya (not pawya_pawya) at Void local x,z (level: prefix only where the Void row has a level field) [12,50 (line 141) 16,52 (line 142) 17,56 (line 143) 17,61 (line 144) 22,62 (line 145) 24,38 (line 146) 27,43 (line 147) 29,45 (line 148) 29,49 (line 149) 30,39 (line 150)]"
+sources = ["s289-n", "void-npc-pawya-pawya"]
 status = "gap"
 see = "npcs/pawya_pawya"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:12,50 0:16,52 0:17,56 0:17,61 0:22,62 0:24,38 +4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-air-rune-temple"
 section = "spawns"
-claim = "Spawns of rabbit_air_rune_temple: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,19 0:56,50]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_air_rune_temple inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,19 (line 93) 56,50 (line 94)]. The 289 map file for this square has no spawn named rabbit_air_rune_temple; it has rows named regicide_rabbit (not rabbit_air_rune_temple) at level:x,z [0:39,19 0:56,50] (2 rows in the file)"
+sources = ["s289-n", "void-npc-rabbit-air-rune-temple"]
 status = "gap"
 see = "npcs/rabbit_air_rune_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-isafdar"
 section = "spawns"
-claim = "Spawns of rabbit_isafdar: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,50]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_isafdar inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,50 (line 98)]. The 289 map file for this square has no spawn named rabbit_isafdar; it has rows named regicide_bunny1 (not rabbit_isafdar) at level:x,z [0:55,50] (1 rows in the file)"
+sources = ["s289-n", "void-npc-rabbit-isafdar"]
 status = "gap"
 see = "npcs/rabbit_isafdar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-isafdar-2"
 section = "spawns"
-claim = "Spawns of rabbit_isafdar_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,49]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_isafdar_2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,49 (line 102)]. The 289 map file for this square has no spawn named rabbit_isafdar_2; it has rows named regicide_bunny2 (not rabbit_isafdar_2) at level:x,z [0:56,49] (1 rows in the file)"
+sources = ["s289-n", "void-npc-rabbit-isafdar-2"]
 status = "gap"
 see = "npcs/rabbit_isafdar_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-bunny1"
 section = "spawns"
-claim = "Spawns of regicide_bunny1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:55,50]; 289 [0:55,50]"
-sources = ["s289-n"]
+claim = "Spawns of regicide_bunny1 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:55,50]"
+sources = ["s289-n", "void-npc-regicide-bunny1"]
 status = "gap"
 see = "npcs/regicide_bunny1"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-bunny2"
 section = "spawns"
-claim = "Spawns of regicide_bunny2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:56,49]; 289 [0:56,49]"
-sources = ["s289-n"]
+claim = "Spawns of regicide_bunny2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:56,49]"
+sources = ["s289-n", "void-npc-regicide-bunny2"]
 status = "gap"
 see = "npcs/regicide_bunny2"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,49]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-rabbit"
 section = "spawns"
-claim = "Spawns of regicide_rabbit: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:39,19 0:56,50]; 289 [0:39,19 0:56,50]"
-sources = ["s289-n"]
+claim = "Spawns of regicide_rabbit inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:39,19 0:56,50]"
+sources = ["s289-n", "void-npc-regicide-rabbit"]
 status = "gap"
 see = "npcs/regicide_rabbit"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:39,19 0:56,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-willothewisp1"
 section = "spawns"
-claim = "Spawns of regicide_willothewisp1: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 +2]; 289 [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 +2]"
-sources = ["s289-n"]
+claim = "Spawns of regicide_willothewisp1 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 +2]"
+sources = ["s289-n", "void-npc-regicide-willothewisp1"]
 status = "gap"
 see = "npcs/regicide_willothewisp1"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-willothewisp2"
 section = "spawns"
-claim = "Spawns of regicide_willothewisp2: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62]; 289 [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62]"
-sources = ["s289-n"]
+claim = "Spawns of regicide_willothewisp2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62]"
+sources = ["s289-n", "void-npc-regicide-willothewisp2"]
 status = "gap"
 see = "npcs/regicide_willothewisp2"
 impl = "content/647/maps/n35_50.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-will-o-the-wisp"
 section = "spawns"
-claim = "Spawns of will_o_the_wisp: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 +2]"
-sources = ["void-npc"]
+claim = "Spawns of will_o_the_wisp inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,26 (line 110) 9,27 (line 111) 9,58 (line 112) 11,60 (line 113) 19,11 (line 114) 27,23 (line 115) 27,25 (line 116) 58,62 (line 117)]. The 289 map file for this square has no spawn named will_o_the_wisp; it has rows named regicide_willothewisp1 (not will_o_the_wisp) at level:x,z [0:7,26 0:9,27 0:9,58 0:11,60 0:19,11 0:27,23 0:27,25 0:58,62] (8 rows in the file)"
+sources = ["s289-n", "void-npc-will-o-the-wisp"]
 status = "gap"
 see = "npcs/will_o_the_wisp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-will-o-the-wisp-2"
 section = "spawns"
-claim = "Spawns of will_o_the_wisp_2: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62]"
-sources = ["void-npc"]
+claim = "Spawns of will_o_the_wisp_2 inside this mapsquare (world x 2240-2303, z 3200-3263; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,25 (line 119) 8,27 (line 120) 11,57 (line 121) 13,59 (line 122) 28,24 (line 123) 51,62 (line 124)]. The 289 map file for this square has no spawn named will_o_the_wisp_2; it has rows named regicide_willothewisp2 (not will_o_the_wisp_2) at level:x,z [0:8,25 0:8,27 0:11,57 0:13,59 0:28,24 0:51,62] (6 rows in the file)"
+sources = ["s289-n", "void-npc-will-o-the-wisp-2"]
 status = "gap"
 see = "npcs/will_o_the_wisp_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

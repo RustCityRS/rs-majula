@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "81782eb57c"
+result = "ok"
+detail = "289 content/289/maps/n41_152.jm2 line 1 '0 24 33: giantspider1' and line 2 '0 29 36: giantspider1'. Two spawns at level 0 (24,33) and (29,36). Matches claim count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ikov-bootsoflightness"
+claim_hash = "72284e821e"
+result = "ok"
+detail = "289 content/289/maps/o41_152.jm2 line 2 '0 30 39: ikov_bootsoflightness 1'. One ground spawn at level 0 (30,39). Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "4e2bf732df"
+result = "ok"
+detail = "289 content/289/maps/o41_152.jm2 line 1 '0 29 39: knife 1'. One ground spawn at level 0 (29,39). Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-rock-crab-light"
+claim_hash = "2cc30b69a4"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml lines 124-126 (working-tree copy; the @e235f58 pin was not separately checked): giant_rock_crab_light at x,y 2631,9751 / 2641,9742 / 2657,9737, which is local 7,23 / 17,14 / 33,9 from origin 2624,9728. 3 rows, no level field. 289 content/289/maps/n41_152.jm2 has only two lines (0 24 33 and 0 29 36, both giantspider1) and no giant_rock_crab_light. Numbers checked: 3, 7, 23, 17, 14, 33, 9, lines 124/125/126, 2624, 9728; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-rockcrab-deeper"
+claim_hash = "f8a142161e"
+result = "ok"
+detail = "289 content/289/maps/n41_152.jm2 has only giantspider1 rows (0 24 33, 0 29 36); no giant_rockcrab_deeper row. Void data/entity/npc/animal/crab/crab.npc-spawns.toml (working tree; commit e235f58 not re-checked) has no giant_rockcrab_deeper. Its giant_rock_crab_light rows are at lines 124 (2631,9751 -> local 7,23), 125 (2641,9742 -> local 17,14), 126 (2657,9737 -> local 33,9), none with a level field. Numbers checked: 7,23 / 17,14 / 33,9 / lines 124,125,126 all match; square origin 2624,9728 used for local coords."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "919f9fae9e"
+result = "ok"
+detail = "Void data/area/kandarin/seers_village/temple_of_ikov_dungeon.npc-spawns.toml (working tree; commit e235f58 not re-checked) has 2 giant_spider rows: line 3 at 2653,9764 (local 29,36) and line 4 at 2648,9761 (local 24,33), no level field; both inside the square (2624-2687, 9728-9791). 289 content/289/maps/n41_152.jm2 has no giant_spider; it has giantspider1 at 0 24 33 and 0 29 36 (2 rows, level 0). Numbers checked: count 2, tiles 24,33 and 29,36, lines 3 and 4, level 0, 2 rows all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

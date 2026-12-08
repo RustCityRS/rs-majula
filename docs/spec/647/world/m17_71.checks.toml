@@ -1,0 +1,104 @@
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "fff3b9b486"
+result = "ok"
+detail = "Void resource_dungeons.npc-spawns.toml@e235f58 lines 3-5: hill_giant at 1108,4580 (line 3) -> local 20,36; 1119,4575 (line 4) -> 31,31; 1123,4578 (line 5) -> 35,34. Count 3, matches 'Void 3'. No level field, so no level prefix. Bounds 1088-1151 / 4544-4607 match mapsquare (17,71). Source is Void code, not a 2011 source, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-2"
+claim_hash = "a37274fb44"
+result = "ok"
+detail = "Void resource_dungeons.npc-spawns.toml@e235f58 lines 6-8: hill_giant_2 at 1113,4577 (line 6) -> 25,33; 1114,4569 (line 7) -> 26,25; 1129,4572 (line 8) -> 41,28. Count 3, matches 'Void 3'. No level field. Bounds match mapsquare (17,71)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "92c2a2c0b9"
+result = "ok"
+detail = "Void resource_dungeons.npc-spawns.toml@e235f58 lines 9-10: hill_giant_3 at 1109,4571 (line 9) -> 21,27; 1124,4573 (line 10) -> 36,29. Count 2, matches 'Void 2'. No level field. Bounds match mapsquare (17,71)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4"
+claim_hash = "81ecda503e"
+result = "ok"
+detail = "Void resource_dungeons.npc-spawns.toml@e235f58 line 11: hill_giant_4 at 1131,4578 -> local 43,34. Count 1, matches 'Void 1'. No level field. Bounds match mapsquare (17,71)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-5"
+claim_hash = "efac26a910"
+result = "ok"
+detail = "void data/skill/dungeoneering/resource_dungeons/resource_dungeons.npc-spawns.toml line 12: { id = \"hill_giant_5\", x = 1119, y = 4568 }. Local = (1119-1088, 4568-4544) = (31,24), inside the mapsquare. One spawn, so count 1 matches. Read from the working-tree copy, not verified at commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-6"
+claim_hash = "ffcac7c8ac"
+result = "ok"
+detail = "void data/skill/dungeoneering/resource_dungeons/resource_dungeons.npc-spawns.toml line 13: { id = \"hill_giant_6\", x = 1113, y = 4573 }. Local = (1113-1088, 4573-4544) = (25,29), inside the mapsquare. One spawn, so count 1 matches. Read from the working-tree copy, not verified at commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-limpwurt-root"
+claim_hash = "8002f6ab00"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/dungeon/resource_dungeon/edgeville_hill_giants_resource_dungeon.item-spawns.toml lines 2-5, all limpwurt_root with delay = 100. Local coords: line 2 (1122,4565)=(34,21); line 3 (1107,4569)=(19,25); line 4 (1106,4577)=(18,33); line 5 (1110,4583)=(22,39). All four inside the mapsquare, count 4 matches. Read from the working-tree copy, not verified at commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant"
+claim_hash = "e212ed6722"
+result = "ok"
+detail = "void data/skill/dungeoneering/resource_dungeons/resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"giant\" row; grep for giant returns only hill_giant and moss_giant ids. hill_giant rows at lines 3-5: (1108,4580)->local 20,36; (1119,4575)->31,31; (1123,4578)->35,34. Bounds 1088-1151 / 4544-4607 match mapsquare (17,71). Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4689"
+claim_hash = "29d2dd7d10"
+result = "ok"
+detail = "void resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"hill_giant_4689\" row. hill_giant_2 rows at lines 6-8: (1113,4577)->local 25,33; (1114,4569)->26,25; (1129,4572)->41,28. Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "54006148af"
+result = "ok"
+detail = "void resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"hill_giant_4690\" row. hill_giant_3 rows at lines 9-10: (1109,4571)->local 21,27; (1124,4573)->36,29. Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4691"
+claim_hash = "921741c057"
+result = "ok"
+detail = "void resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"hill_giant_4691\" row. hill_giant_4 row at line 11: (1131,4578)->local 43,34. Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4692"
+claim_hash = "f6b331fde5"
+result = "ok"
+detail = "void resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"hill_giant_4692\" row. hill_giant_5 row at line 12: (1119,4568)->local 31,24. Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4693"
+claim_hash = "9d07f31bc5"
+result = "ok"
+detail = "void resource_dungeons.npc-spawns.toml (working tree; e235f58 not checked directly). No id = \"hill_giant_4693\" row. hill_giant_6 row at line 13: (1113,4573)->local 25,29. Void source, later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

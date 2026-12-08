@@ -1,0 +1,42 @@
+[[checks]]
+fact = "npc-kingscorpion"
+claim_hash = "9947ae55b2"
+result = "ok"
+detail = "s289-n (content/289/maps/n47_59.jm2) lines 1-2: '0 62 53: kingscorpion' and '0 62 60: kingscorpion'. Count 2, tiles 0:62,53 and 0:62,60, matching the claim. The IMPL GAP in the note (647 has 0:61,60 where 289 has 0:62,60) is not part of the claim text and was not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "63f30940da"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml lines 29-54 are the 26 hobgoblin_unarmed rows, all inside x 3008-3071, z 3776-3839 (local x 6-38, z 11-37), so Void count 26 holds. The tile list matches the same rows as npc-hobgoblin (lines 51, 29, 52, 48, 37, 50, 43, 33, 38, 53, 44, 30, 49, 45, 39, 34, 46, 40, 54, 31 verified; the six unlisted lines 32, 35, 36, 41, 42, 47 are in-square). content/289/maps/n47_59.jm2 contains no hobgoblin_unarmed spawn (only kingscorpion at lines 1-2). Numbers checked: 3008, 3071, 3776, 3839, 26, 6, 11, 7, 37, 9, 5, 9, 17, 9, 27, 11, 13, 11, 22, 12, 33, 14, 29, 16, 5, 16, 20, 16, 36, 18, 15, 19, 21, 19, 28, 20, 33, 23, 19, 23, 26, 25, 9, 25, 35, 6 more, lines 29-54."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-full-helm"
+claim_hash = "e752713386"
+result = "ok"
+detail = "content/289/maps/o47_59.jm2 line 1 '0 61 55: iron_full_helm 1' is one 289 ground spawn at 0:61,55. Void data/area/wilderness/wilderness.item-spawns.toml line 51 is the only iron_full_helm row: x=3068,y=3831 -> local 60,55, delay = 500. Numbers checked: 289 count 1, Void count 1, 0:61,55, 60,55, line 51, delay 500, square bounds 3008-3071 and 3776-3839."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "5eabf50103"
+result = "ok"
+detail = "s289-n: content/289/maps/n47_59.jm2 has only 2 spawn rows (lines 1-2, both kingscorpion); no hobgoblin row, case-insensitive. void-npc-hobgoblin: data/area/wilderness/wilderness.npc-spawns.toml lines 29-54 are 26 rows, all id hobgoblin_unarmed, all inside x 3008-3071 / z 3776-3839. Local x,z for lines 29-54 match the claim: 7,37 (29), 16,36 (30), 25,35 (31), 12,33 (33), 20,33 (34), 27,30 (35, not in claim list), 30,33 (32, not in claim list), 9,27 (37), 14,29 (38), 19,28 (39), 23,26 (40), 28,24 (41, not in claim list), 36,26 (36, not in claim list), 38,21 (42, not in claim list), 11,22 (43), 16,20 (44), 19,21 (45), 23,19 (46), 28,19 (47, not in claim list), 9,17 (48), 18,15 (49), 11,13 (50), 6,11 (51), 9,5 (52), 16,5 (53), 25,9 (54). All 20 listed rows and the 6 'more' rows account for the full 26. Caveat: Bash was unavailable, so I read the working-tree copy of the Void file, not the pinned commit e235f58; the pinned commit was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-scorpion"
+claim_hash = "737b0f338f"
+result = "ok"
+detail = "void-npc-king-scorpion: data/area/wilderness/wilderness.npc-spawns.toml lines 231-234 are king_scorpion rows at (3069,3836), (3070,3829), (3075,3848), (3090,3841). Inside the square: line 231 = local 61,60 and line 232 = local 62,53; lines 233 and 234 fall outside (z=72 and x=82), so the count is 2. s289-n: content/289/maps/n47_59.jm2 line 1 '0 62 53: kingscorpion' and line 2 '0 62 60: kingscorpion'; 2 rows, no king_scorpion name. Caveat: Bash was unavailable, so I read the working-tree copy of the Void file, not the pinned commit e235f58; the pinned commit was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

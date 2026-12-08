@@ -1,0 +1,138 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "d31936b2b7"
+result = "ok"
+detail = "289 content/289/maps/n40_148.jm2 (45-line file) has 8 'bat' entries inside the square: lines 7 (0 9 58), 8 (0 11 53), 9 (0 15 53), 28 (0 39 13), 29 (0 40 8), 30 (0 41 6), 31 (0 42 12), 32 (0 47 13). Tile list and count of 8 match. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "e532caa55c"
+result = "ok"
+detail = "289 content/289/maps/n40_148.jm2 lines 1-6 are 'giantskeleton' inside the square (6 entries): 0 2 34, 0 4 32, 0 4 37, 0 5 35, 0 7 34, 0 8 37. Count 6 and tiles match. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "de06c99949"
+result = "ok"
+detail = "289 content/289/maps/n40_148.jm2 lines 15,17,18,21,22,23,24,25 are 'zombie_armed' inside the square (8 entries): 0 23 21, 0 24 19, 0 27 20, 0 30 19, 0 30 21, 0 31 20, 0 33 19, 0 33 20. Count 8 and tile list (incl. the +2 at 33,19 and 33,20) match. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-chaos-druid"
+claim_hash = "cd5ba5698a"
+result = "ok"
+detail = "289 content/289/maps/n40_148.jm2 lines 33-45: 11 chaos_druid rows, local 51,11 51,15 52,16 53,10 53,49 54,11 54,49 54,53 55,15 56,12 56,50 (level 0). Void data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npc-spawns.toml lines 20-30: 11 chaos_druid rows at the same local tiles (x-2560, z-9472), all inside the square. Numbers: 11 and 11 match; all 11 tiles match in both sources. Void checkout is at e235f58 (.git/refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-warrior"
+claim_hash = "85bc373e28"
+result = "ok"
+detail = "289 n40_148.jm2 lines 10-14, 16, 20, 26, 27: 9 chaos_druid_warrior rows at level 0 local 16,29 18,28 19,36 20,25 20,30 23,27 28,26 34,26 38,25. Void yanille_agility_dungeon.npc-spawns.toml lines 31-39: 9 chaos_druid_warrior rows at the same local tiles. Numbers: 9 and 9 match; all tiles match. Void at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salarin-the-twisted"
+claim_hash = "9de4d235f9"
+result = "ok"
+detail = "289 n40_148.jm2 line 39: 0 53 51 salarin_the_twisted (count 1). Void yanille_agility_dungeon.npc-spawns.toml line 40: salarin_the_twisted at 2613,9523 = local 53,51 (count 1). Numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sigbert-the-adventurer"
+claim_hash = "14d9d1a1a7"
+result = "ok"
+detail = "289 n40_148.jm2 line 37: 0 53 34 sigbert_the_adventurer (count 1). Void yanille_agility_dungeon.npc-spawns.toml line 41: sigbert_the_adventurer at 2613,9506 = local 53,34 (count 1). Numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-frumscone"
+claim_hash = "960e552550"
+result = "ok"
+detail = "289 n40_148.jm2 line 19: 0 28 17 wizard_frumscone (count 1). Void yanille_agility_dungeon.npc-spawns.toml line 42: wizard_frumscone at 2588,9489 = local 28,17 (count 1). Numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-herring"
+claim_hash = "116d2fee91"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.item-spawns.toml@e235f58 line 4 lists herring at x=2563,y=9511 (local 3,39) with delay = 100. 289 content/289/maps/o40_148.jm2 line 1 '0 3 39: herring 1' gives one herring at level 0, tile 3,39. Counts (289 1, Void 1), tile, line 4, and delay 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "135b01a9f9"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.item-spawns.toml@e235f58 line 3 lists knife at x=2567,y=9526 (local 7,54) with delay = 100. 289 content/289/maps/o40_148.jm2 line 2 '0 7 54: knife 1' gives one knife at level 0, tile 7,54. Counts (289 1, Void 1), tile, line 3, and delay 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "13130a50b8"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 138-145 (under '# 10388 Yanille Agility Dungeon') are giant_bat rows at 2599,9485 2600,9480 2601,9478 2602,9484 2607,9485 2569,9530 2571,9525 2575,9525. Local x,z (minus 2560,9472) are 39,13 40,8 41,6 42,12 47,13 9,58 11,53 15,53, all inside the square. Count 8 and line numbers 138-145 match the claim. Numbers checked: 2560, 2623, 9472, 9535, 8, 138-145, all tile coords. Void read from working tree, not verified at @e235f58. 289 content/289/maps/n40_148.jm2 lines 7-9 and 28-32 have the same 8 tiles but name them bat, not giant_bat; this is a name difference only and 289 is later code, so it does not change the result."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "7f1535fe4f"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npc-spawns.toml lines 51-56 are skeleton_sword_shield_45 at 2562,9506 2564,9504 2564,9509 2565,9507 2567,9506 2568,9509. Local x,z are 2,34 4,32 4,37 5,35 7,34 8,37, all inside the square. Count 6 and line numbers 51-56 match. Numbers checked: 2560, 2623, 9472, 9535, 6, 51-56, all tile coords. Void read from working tree, not verified at @e235f58. 289 content/289/maps/n40_148.jm2 lines 1-6 have the same tiles named giantskeleton (name difference only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed2"
+claim_hash = "01cf4acf49"
+result = "unsupported"
+detail = "No cited source contains the name zombie_armed2. Void yanille_agility_dungeon.npc-spawns.toml lines 43-45 place zombie_armour_green_shorts_sword at 2584,9491 2591,9492 2593,9491, local 24,19 31,20 33,19, which matches the 3 tiles in the note. 289 content/289/maps/n40_148.jm2 lines 17, 23, 24 place zombie_armed at 0:24,19 0:31,20 0:33,19. The name zombie_armed2 is not in either source. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed3"
+claim_hash = "08002b6fda"
+result = "unsupported"
+detail = "No cited source contains the name zombie_armed3. Void yanille_agility_dungeon.npc-spawns.toml lines 46-47 place zombie_armour_grey_shorts_sword at 2587,9492 2590,9491, local 27,20 30,19, which matches the 2 tiles in the note. 289 content/289/maps/n40_148.jm2 lines 18 and 21 place zombie_armed at 0:27,20 and 0:30,19. The name zombie_armed3 is not in either source. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts-sword"
+claim_hash = "2a7afbe3dc"
+result = "ok"
+detail = "Void yanille_agility_dungeon.npc-spawns.toml lines 43-45 are zombie_armour_green_shorts_sword at 2584,9491 2591,9492 2593,9491, local 24,19 31,20 33,19. Count 3 and line numbers match. Numbers checked: 2560, 2623, 9472, 9535, 3, 43-45, all tile coords. Void read from working tree, not verified at @e235f58. 289 lines 17, 23, 24 name these tiles zombie_armed (name difference only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-grey-shorts-sword"
+claim_hash = "21cce730d2"
+result = "ok"
+detail = "Void yanille_agility_dungeon.npc-spawns.toml lines 46-47 are zombie_armour_grey_shorts_sword at 2587,9492 2590,9491, local 27,20 30,19. Count 2 and line numbers match. Numbers checked: 2560, 2623, 9472, 9535, 2, 46-47, all tile coords. Void read from working tree, not verified at @e235f58. 289 lines 18 and 21 name these tiles zombie_armed (name difference only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "f5548f790d"
+result = "ok"
+detail = "Void yanille_agility_dungeon.npc-spawns.toml lines 48-50 are zombie_green_shorts_sword at 2583,9493 2590,9493 2593,9492, local 23,21 30,21 33,20. Count 3 and line numbers match. Numbers checked: 2560, 2623, 9472, 9535, 3, 48-50, all tile coords. Void read from working tree, not verified at @e235f58. 289 lines 15, 22, 25 name these tiles zombie_armed (name difference only)."
+checked = "2026-12-08"
+by = "haiku-5.5"

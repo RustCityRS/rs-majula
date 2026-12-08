@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-sakirth-dragonkin-castle"
+claim_hash = "21591c995d"
+result = "ok"
+detail = "void data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml line 4 (working tree, e235f58 not verified): { id = \"sakirth_dragonkin_castle\", x = 3425, y = 4958, members = true }. Count: 1 row. Local x = 3425-3392 = 33, local z = 4958-4928 = 30, so [33,30] at line 4. Inside bounds. No level field, so no level prefix. Bounds 3392-3455 / 4928-4991 are not in the Void file; they follow from the mapsquare id (53*64=3392, 77*64=4928, +63 each) and do not conflict with the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sithaph-dragonkin-castle"
+claim_hash = "99efba0dcc"
+result = "ok"
+detail = "void data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml line 2 (working tree, e235f58 not verified): { id = \"sithaph_dragonkin_castle\", x = 3423, y = 4961, members = true }. Count: 1 row. Local x = 3423-3392 = 31, local z = 4961-4928 = 33, so [31,33] at line 2. Inside bounds. No level field, so no level prefix. Bounds 3392-3455 / 4928-4991 are not in the Void file; they follow from the mapsquare id and do not conflict with the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strisath-dragonkin-castle"
+claim_hash = "24cd9f4048"
+result = "ok"
+detail = "void data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml line 3 (working tree, e235f58 not verified): { id = \"strisath_dragonkin_castle\", x = 3421, y = 4958, members = true }. Count: 1 row. Local x = 3421-3392 = 29, local z = 4958-4928 = 30, so [29,30] at line 3. Inside bounds. No level field, so no level prefix. Bounds 3392-3455 / 4928-4991 are not in the Void file; they follow from the mapsquare id and do not conflict with the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sakirth"
+claim_hash = "5843c89e10"
+result = "unsupported"
+detail = "Void working tree data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml (not checked against commit e235f58; Bash is disabled here). Line 4 is { id = \"sakirth_dragonkin_castle\", x = 3425, y = 4958, members = true }. No row is named sakirth, and the file has only 3 rows, all inside the square. The claim's 'no row named sakirth' and 'no level prefix' parts are supported. The claim's local tile [33,30] is not in the source, which gives absolute world tiles 3425,4958; 3425-3392=33 and 4958-4928=30, but the source does not state local coordinates, and the square bounds 3392-3455 / 4928-4991 are not in the source either."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sithaph"
+claim_hash = "5cec6f71d6"
+result = "unsupported"
+detail = "Void working tree data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml (not checked against commit e235f58; Bash is disabled here). Line 2 is { id = \"sithaph_dragonkin_castle\", x = 3423, y = 4961, members = true }. No row is named sithaph, and the file has only 3 rows, all inside the square. The claim's 'no row named sithaph' and 'no level prefix' parts are supported. The claim's local tile [31,33] is not in the source, which gives absolute world tiles 3423,4961; 3423-3392=31 and 4961-4928=33, but the source does not state local coordinates, and the square bounds 3392-3455 / 4928-4991 are not in the source either."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strisath"
+claim_hash = "4fa47c9770"
+result = "unsupported"
+detail = "Void working tree data/area/realm/dragonkin_castle/dragonkin_castle.npc-spawns.toml (not checked against commit e235f58; Bash is disabled here). Line 3 is { id = \"strisath_dragonkin_castle\", x = 3421, y = 4958, members = true }. No row is named strisath, and the file has only 3 rows, all inside the square. The claim's 'no row named strisath' and 'no level prefix' parts are supported. The claim's local tile [29,30] is not in the source, which gives absolute world tiles 3421,4958; 3421-3392=29 and 4958-4928=30, but the source does not state local coordinates, and the square bounds 3392-3455 / 4928-4991 are not in the source either."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,7 +25,117 @@ kind = "cache"
 ref = "loc:fishing_point_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-38-45-memberfish"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-0-38-45-rarefish"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-0-38-45-saltfish"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afr-ogress-champion-final-graphics"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afr-ogress-warrior1"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afr-ogress-warrior2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afr-ogress-warrior-fierce1"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afr-ogress-warrior-fierce2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-big-net-harpoon-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-cage-harpoon-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-small-net-bait-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-spider"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-spider-mid"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantspider1"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantspider2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mound-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogress-champion"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogress-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogress-feldip-hills-2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogress-warrior"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogress-warrior-2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strykewyrm-mound"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wolf"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
 
@@ -49,218 +159,241 @@ impl = "content/647/maps/l38_45.jm2:1"
 [[facts]]
 id = "npc-0-38-45-memberfish"
 section = "spawns"
-claim = "Spawns of 0_38_45_memberfish: 647 file 3. Tiles (level:x,z): 647 [0:3,15 0:10,37 0:17,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named 0_38_45_memberfish; it has rows named fishing_spot_big_net_harpoon_feldip_hills (not 0_38_45_memberfish) at Void local x,z (level: prefix only where the Void row has a level field) [3,15 (line 20) 10,37 (line 21) 17,42 (line 22)]"
+sources = ["void-npc-0-38-45-memberfish"]
+status = "gap"
 see = "npcs/0_38_45_memberfish"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:3,15 0:10,37 0:17,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-0-38-45-rarefish"
 section = "spawns"
-claim = "Spawns of 0_38_45_rarefish: 647 file 2. Tiles (level:x,z): 647 [0:3,13 0:24,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named 0_38_45_rarefish; it has rows named fishing_spot_cage_harpoon_feldip_hills (not 0_38_45_rarefish) at Void local x,z (level: prefix only where the Void row has a level field) [3,13 (line 25) 24,50 (line 26)]"
+sources = ["void-npc-0-38-45-rarefish"]
+status = "gap"
 see = "npcs/0_38_45_rarefish"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:3,13 0:24,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-0-38-45-saltfish"
 section = "spawns"
-claim = "Spawns of 0_38_45_saltfish: 647 file 2. Tiles (level:x,z): 647 [0:10,35 0:34,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named 0_38_45_saltfish; it has rows named fishing_spot_small_net_bait_feldip_hills (not 0_38_45_saltfish) at Void local x,z (level: prefix only where the Void row has a level field) [10,35 (line 23) 34,56 (line 24)]"
+sources = ["void-npc-0-38-45-saltfish"]
+status = "gap"
 see = "npcs/0_38_45_saltfish"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:10,35 0:34,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-afr-ogress-champion-final-graphics"
 section = "spawns"
-claim = "Spawns of afr_ogress_champion_final_graphics: 647 file 2. Tiles (level:x,z): 647 [0:43,16 0:44,3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named afr_ogress_champion_final_graphics; it has rows named ogress_champion (not afr_ogress_champion_final_graphics) at Void local x,z (level: prefix only where the Void row has a level field) [43,16 (line 188) 44,3 (line 189)]"
+sources = ["void-npc-afr-ogress-champion-final-graphics"]
+status = "gap"
 see = "npcs/afr_ogress_champion_final_graphics"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:43,16 0:44,3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-afr-ogress-warrior1"
 section = "spawns"
-claim = "Spawns of afr_ogress_warrior1: 647 file 2. Tiles (level:x,z): 647 [0:48,12 0:52,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named afr_ogress_warrior1; it has rows named ogress_feldip_hills (not afr_ogress_warrior1) at Void local x,z (level: prefix only where the Void row has a level field) [48,12 (line 206) 52,37 (line 207)]"
+sources = ["void-npc-afr-ogress-warrior1"]
+status = "gap"
 see = "npcs/afr_ogress_warrior1"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:48,12 0:52,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-afr-ogress-warrior2"
 section = "spawns"
-claim = "Spawns of afr_ogress_warrior2: 647 file 2. Tiles (level:x,z): 647 [0:51,3 0:59,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named afr_ogress_warrior2; it has rows named ogress_feldip_hills_2 (not afr_ogress_warrior2) at Void local x,z (level: prefix only where the Void row has a level field) [51,3 (line 212) 59,21 (line 213)]"
+sources = ["void-npc-afr-ogress-warrior2"]
+status = "gap"
 see = "npcs/afr_ogress_warrior2"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:51,3 0:59,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-afr-ogress-warrior-fierce1"
 section = "spawns"
-claim = "Spawns of afr_ogress_warrior_fierce1: 647 file 2. Tiles (level:x,z): 647 [0:45,23 0:46,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named afr_ogress_warrior_fierce1; it has rows named ogress_warrior (not afr_ogress_warrior_fierce1) at Void local x,z (level: prefix only where the Void row has a level field) [45,23 (line 194) 46,27 (line 195)]"
+sources = ["void-npc-afr-ogress-warrior-fierce1"]
+status = "gap"
 see = "npcs/afr_ogress_warrior_fierce1"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:45,23 0:46,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-afr-ogress-warrior-fierce2"
 section = "spawns"
-claim = "Spawns of afr_ogress_warrior_fierce2: 647 file 2. Tiles (level:x,z): 647 [0:48,36 0:60,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named afr_ogress_warrior_fierce2; it has rows named ogress_warrior_2 (not afr_ogress_warrior_fierce2) at Void local x,z (level: prefix only where the Void row has a level field) [48,36 (line 200) 60,8 (line 201)]"
+sources = ["void-npc-afr-ogress-warrior-fierce2"]
+status = "gap"
 see = "npcs/afr_ogress_warrior_fierce2"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:48,36 0:60,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fishing-spot-big-net-harpoon-feldip-hills"
 section = "spawns"
-claim = "Spawns of fishing_spot_big_net_harpoon_feldip_hills: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:3,15 0:10,37 0:17,42]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_big_net_harpoon_feldip_hills inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,15 (line 20) 10,37 (line 21) 17,42 (line 22)]"
+sources = ["void-npc-fishing-spot-big-net-harpoon-feldip-hills"]
 status = "gap"
 see = "npcs/fishing_spot_big_net_harpoon_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-cage-harpoon-feldip-hills"
 section = "spawns"
-claim = "Spawns of fishing_spot_cage_harpoon_feldip_hills: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,13 0:24,50]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_cage_harpoon_feldip_hills inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,13 (line 25) 24,50 (line 26)]"
+sources = ["void-npc-fishing-spot-cage-harpoon-feldip-hills"]
 status = "gap"
 see = "npcs/fishing_spot_cage_harpoon_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-small-net-bait-feldip-hills"
 section = "spawns"
-claim = "Spawns of fishing_spot_small_net_bait_feldip_hills: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:10,35 0:34,56]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_small_net_bait_feldip_hills inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,35 (line 23) 34,56 (line 24)]"
+sources = ["void-npc-fishing-spot-small-net-bait-feldip-hills"]
 status = "gap"
 see = "npcs/fishing_spot_small_net_bait_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-spider"
 section = "spawns"
-claim = "Spawns of giant_spider: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:51,29 0:51,32 0:52,41 0:55,19 0:56,8 0:58,3 +5]"
-sources = ["void-npc"]
+claim = "Spawns of giant_spider inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,29 (line 33) 51,32 (line 32) 52,41 (line 31) 55,19 (line 35) 56,8 (line 37) 58,3 (line 39) 58,15 (line 36) 59,56 (line 29) 60,24 (line 34) 60,50 (line 30) 62,8 (line 38)]"
+sources = ["void-npc-giant-spider"]
 status = "gap"
 see = "npcs/giant_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-spider-mid"
 section = "spawns"
-claim = "Spawns of giant_spider_mid: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:42,11 0:53,25]"
-sources = ["void-npc"]
+claim = "Spawns of giant_spider_mid inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,11 (line 28) 53,25 (line 27)]"
+sources = ["void-npc-giant-spider-mid"]
 status = "gap"
 see = "npcs/giant_spider_mid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantspider1"
 section = "spawns"
-claim = "Spawns of giantspider1: 647 file 11. Tiles (level:x,z): 647 [0:51,29 0:51,32 0:52,41 0:55,19 0:56,8 0:58,3 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named giantspider1; it has rows named giant_spider (not giantspider1) at Void local x,z (level: prefix only where the Void row has a level field) [51,29 (line 33) 51,32 (line 32) 52,41 (line 31) 55,19 (line 35) 56,8 (line 37) 58,3 (line 39) 58,15 (line 36) 59,56 (line 29) 60,24 (line 34) 60,50 (line 30) 62,8 (line 38)]"
+sources = ["void-npc-giantspider1"]
+status = "gap"
 see = "npcs/giantspider1"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:51,29 0:51,32 0:52,41 0:55,19 0:56,8 0:58,3 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-giantspider2"
 section = "spawns"
-claim = "Spawns of giantspider2: 647 file 2. Tiles (level:x,z): 647 [0:42,11 0:53,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named giantspider2; it has rows named giant_spider_mid (not giantspider2) at Void local x,z (level: prefix only where the Void row has a level field) [42,11 (line 28) 53,25 (line 27)]"
+sources = ["void-npc-giantspider2"]
+status = "gap"
 see = "npcs/giantspider2"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:42,11 0:53,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mound-feldip-hills"
 section = "spawns"
-claim = "Spawns of mound_feldip_hills: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:13,16 0:18,22 0:19,14 0:19,35 0:21,28 0:25,33 +5]"
-sources = ["void-npc"]
+claim = "Spawns of mound_feldip_hills inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,16 (line 219) 18,22 (line 220) 19,14 (line 221) 19,35 (line 222) 21,28 (line 223) 25,33 (line 224) 26,39 (line 225) 27,22 (line 226) 28,26 (line 227) 33,31 (line 228) 34,41 (line 229)]"
+sources = ["void-npc-mound-feldip-hills"]
 status = "gap"
 see = "npcs/mound_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogress-champion"
 section = "spawns"
-claim = "Spawns of ogress_champion: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:43,16 0:44,3]"
-sources = ["void-npc"]
+claim = "Spawns of ogress_champion inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,16 (line 188) 44,3 (line 189)]"
+sources = ["void-npc-ogress-champion"]
 status = "gap"
 see = "npcs/ogress_champion"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogress-feldip-hills"
 section = "spawns"
-claim = "Spawns of ogress_feldip_hills: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:48,12 0:52,37]"
-sources = ["void-npc"]
+claim = "Spawns of ogress_feldip_hills inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,12 (line 206) 52,37 (line 207)]"
+sources = ["void-npc-ogress-feldip-hills"]
 status = "gap"
 see = "npcs/ogress_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogress-feldip-hills-2"
 section = "spawns"
-claim = "Spawns of ogress_feldip_hills_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:51,3 0:59,21]"
-sources = ["void-npc"]
+claim = "Spawns of ogress_feldip_hills_2 inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,3 (line 212) 59,21 (line 213)]"
+sources = ["void-npc-ogress-feldip-hills-2"]
 status = "gap"
 see = "npcs/ogress_feldip_hills_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogress-warrior"
 section = "spawns"
-claim = "Spawns of ogress_warrior: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:45,23 0:46,27]"
-sources = ["void-npc"]
+claim = "Spawns of ogress_warrior inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,23 (line 194) 46,27 (line 195)]"
+sources = ["void-npc-ogress-warrior"]
 status = "gap"
 see = "npcs/ogress_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogress-warrior-2"
 section = "spawns"
-claim = "Spawns of ogress_warrior_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:48,36 0:60,8]"
-sources = ["void-npc"]
+claim = "Spawns of ogress_warrior_2 inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,36 (line 200) 60,8 (line 201)]"
+sources = ["void-npc-ogress-warrior-2"]
 status = "gap"
 see = "npcs/ogress_warrior_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strykewyrm-mound"
 section = "spawns"
-claim = "Spawns of strykewyrm_mound: 647 file 11. Tiles (level:x,z): 647 [0:13,16 0:18,22 0:19,14 0:19,35 0:21,28 0:25,33 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named strykewyrm_mound; it has rows named mound_feldip_hills (not strykewyrm_mound) at Void local x,z (level: prefix only where the Void row has a level field) [13,16 (line 219) 18,22 (line 220) 19,14 (line 221) 19,35 (line 222) 21,28 (line 223) 25,33 (line 224) 26,39 (line 225) 27,22 (line 226) 28,26 (line 227) 33,31 (line 228) 34,41 (line 229)]"
+sources = ["void-npc-strykewyrm-mound"]
+status = "gap"
 see = "npcs/strykewyrm_mound"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:13,16 0:18,22 0:19,14 0:19,35 0:21,28 0:25,33 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-wolf"
 section = "spawns"
-claim = "Spawns of wolf: 647 file 5, Void 5. Tiles (level:x,z): 647 [0:22,0 0:35,2 0:48,44 0:51,7 0:60,28]; Void [0:22,0 0:35,2 0:48,44 0:51,7 0:60,28]"
-sources = ["void-npc"]
+claim = "Spawns of wolf inside this mapsquare (world x 2432-2495, z 2880-2943; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,0 (line 44) 35,2 (line 43) 48,44 (line 40) 51,7 (line 42) 60,28 (line 41)]"
+sources = ["void-npc-wolf"]
 status = "gap"
 see = "npcs/wolf"
 impl = "content/647/maps/n38_45.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:22,0 0:35,2 0:48,44 0:51,7 0:60,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

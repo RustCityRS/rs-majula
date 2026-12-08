@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-black-warlock-feldip-hills"
+claim_hash = "e49b46e575"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml lines 148-159 are black_warlock_feldip_hills rows at world (2524,2906), (2528,2911), (2532,2905), (2535,2900), (2540,2898), (2540,2914), (2544,2906), (2550,2893), (2551,2901), (2551,2915), (2556,2910), (2558,2914). Subtracting the square origin (2496,2880) gives the claimed local tiles 28,26 / 32,31 / 36,25 / 39,20 / 44,18 / 44,34 / 48,26 / 54,13 / 55,21 / 55,35 / 60,30 / 62,34. Lines 160-161 (x 2563, 2566) fall outside x 2496-2559, so the in-square count is 12. Rows carry no level field. Numbers checked: 12, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 2496, 2559, 2880, 2943 (all found). Source is in the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-carnivorous-chinchompa"
+claim_hash = "91c472ffe6"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml lines 125-147 are carnivorous_chinchompa rows, all inside x 2496-2559 and z 2880-2943 (23 rows). Local tiles from origin (2496,2880): line 125 0,0; 126 0,56; 127 1,20; 128 2,17; 129 3,62; 130 5,58; 131 10,22; 132 10,26; 133 12,19; 134 12,29; 135 13,22; 136 22,20; 137 25,1; 138 26,15; 139 29,1; 140 29,19; 141 31,16; 142 57,55; 143 60,34; 144 61,52; 145 61,56; 146 63,31; 147 63,38. The claim's '+3 more' covers lines 145-147. Numbers checked: 23, 0, 0, 56, 1, 20, 2, 17, 3, 62, 5, 58, 10, 22, 10, 26, 12, 19, 12, 29, 13, 22, 22, 20, 25, 1, 26, 15, 29, 1, 29, 19, 31, 16, 57, 55, 60, 34, 61, 52 (all found). Source is in the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-expert-feldip-hills"
+claim_hash = "3c5ba0a6cb"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml line 182: hunting_expert_feldip_hills at world (2525,2917), local 29,37 after subtracting (2496,2880). It is the only such row and lies inside the square. Numbers checked: 1, 182, 29, 37 (all found). Source is in the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spined-larupia"
+claim_hash = "43b051cdf1"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml lines 177-179 are spined_larupia rows at world (2544,2910), (2550,2904), (2556,2895), giving local 48,30 / 54,24 / 60,15 after subtracting (2496,2880). Lines 180-181 (x 2563, 2573) fall outside the square, so the count is 3. Numbers checked: 3, 177, 178, 179, 48, 30, 54, 24, 60, 15 (all found). Source is in the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tropical-wagtail"
+claim_hash = "ce23fdaf35"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml lines 98-109 are tropical_wagtail rows, all inside the square (12 rows). Local tiles from origin (2496,2880): line 98 1,23; 99 2,22; 100 3,21; 101 15,34; 102 17,31; 103 19,34; 104 27,59; 105 29,53; 106 30,59; 107 42,4; 108 47,7; 109 49,2. Lines 110+ are crimson_swift. Numbers checked: 12, 98-109, and all 24 local coordinates (all found). Source is in the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-warlock"
+claim_hash = "fb7e9d6590"
+result = "ok"
+detail = "Working-tree feldip_hills.npc-spawns.toml (not checked at e235f58; Bash disabled): no row named butterfly_warlock; Grep of ~/src/void finds no butterfly_warlock. Rows black_warlock_feldip_hills at lines 148-159 map to local x,z 28,26 32,31 36,25 39,20 44,18 44,34 48,26 54,13 55,21 55,35 60,30 62,34 (world x-2496, z-2880; all 12 numbers match). Lines 160-161 (x 2563, 2566) fall outside the square and are excluded, as the claim does."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-chinchompa-big"
+claim_hash = "565aba0398"
+result = "ok"
+detail = "Working-tree file (not checked at e235f58; Bash disabled): no row named hunting_chinchompa_big anywhere in ~/src/void. carnivorous_chinchompa rows lines 125-147 (23 rows, all inside x 2496-2559, z 2880-2943) map to local x,z 0,0 0,56 1,20 2,17 3,62 5,58 10,22 10,26 12,19 12,29 13,22 22,20 25,1 26,15 29,1 29,19 31,16 57,55 60,34 61,52 (lines 125-144 listed in the claim) plus 61,56 63,31 63,38 (lines 145-147, the '+3 more'). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-jaguar"
+claim_hash = "f602fb8d68"
+result = "ok"
+detail = "Working-tree file (not checked at e235f58; Bash disabled): no row named hunting_jaguar anywhere in ~/src/void. spined_larupia rows at lines 177-179 are in the square: local x,z 48,30 54,24 60,15 (world 2544,2910 / 2550,2904 / 2556,2895). Lines 180-181 (x 2563, 2573) are outside the square and are correctly excluded. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-jungle-information"
+claim_hash = "804824be16"
+result = "ok"
+detail = "Working-tree file (not checked at e235f58; Bash disabled): no row named hunting_jungle_information anywhere in ~/src/void. hunting_expert_feldip_hills at line 182 (world 2525,2917) maps to local 29,37 (2525-2496, 2917-2880). Numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-multicoloured-bird"
+claim_hash = "e9895ef394"
+result = "ok"
+detail = "Working-tree file (not checked at e235f58; Bash disabled): no row named multicoloured_bird anywhere in ~/src/void. tropical_wagtail rows at lines 98-109 (12 rows) map to local x,z 1,23 2,22 3,21 15,34 17,31 19,34 27,59 29,53 30,59 42,4 47,7 49,2 (lines 98-109 in the claim). All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"

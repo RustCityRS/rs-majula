@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-dwarf-temple-of-light"
+claim_hash = "a761acdf5b"
+result = "ok"
+detail = "void-npc-dwarf-temple-of-light (void data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml@e235f58) lines 29-30: { id = 'dwarf_temple_of_light', x = 1949, y = 4549 } and { id = 'dwarf_temple_of_light', x = 1949, y = 4552 }. Local tiles (x - 1920, z - 4544) are 29,5 and 29,8, matching the claim. Count 2 matches 'Void 2'. The rows have no level field, so no level prefix, as claimed. The square bounds 1920-1983 / 4544-4607 come from the header, not the source, but both spawns fall inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-wtl-miner-dwarf"
+claim_hash = "387502cd4f"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/west/temple_of_light/temple_of_light.npc-spawns.toml (read from the working tree, not verified at e235f58, since Bash is disabled in this session). No row named wtl_miner_dwarf in that file, and a repo-wide search of ~/src/void finds no wtl_miner_dwarf anywhere. Rows inside the square (x 1920-1983, z 4544-4607) are only the two dwarf_temple_of_light rows: line 29 {x=1949, y=4549} -> local 29,5 and line 30 {x=1949, y=4552} -> local 29,8. No level field on either row, so no level prefix, which matches the claim. Numbers: 1949/4549/4552 and local 29,5 / 29,8 / lines 29 and 30 all match. The square bounds 1920, 1983, 4544, 4607 are not in the file; they come from the square definition, and the two rows fall inside them. Void is later code, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

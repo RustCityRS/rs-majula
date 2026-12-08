@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-rogue"
+claim_hash = "1db8e270eb"
+result = "ok"
+detail = "289 content/289/maps/n51_61.jm2 lines 1-20 are all rogue, 20 rows in total. The first six tiles match the claim: 0 12 26, 0 12 29, 0 14 23, 0 17 30, 0 20 25, 0 21 29 (+14 more). The file has no further lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mysterious-ghost-wilderness-5"
+claim_hash = "9a4ff71b3c"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml:265 is { id = mysterious_ghost_wilderness_5, x = 3294, y = 3934, level = 1 }. Local (x-3264, y-3904) = 30,30, level 1. It is the only occurrence of this id in the Void wilderness spawn files, so Void count = 1. 289 content/289/maps/n51_61.jm2 has no 'mysterious' match; all 20 rows are 'rogue' (lines 1-20). Numbers checked: 3294, 3934, 3264, 3904, level 1, local 30,30, count 1, line 265. Mapsquare bounds 3264-3327 / 3904-3967 match 51*64 and 61*64 plus 63."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rogue-wilderness"
+claim_hash = "7b3a67049c"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml:365 is { id = rogue_wilderness, x = 3285, y = 3940 } with no level. Local 21,36. Only one occurrence in that file (Void count = 1). 289 n51_61.jm2 has no 'rogue_wilderness' name, and its rogue rows are 0 21 29 and 0 21 35, not 0 21 36, so the Void tile is not on a 289 spawn. Numbers checked: 3285, 3940, 21, 36, count 1, line 365."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-sq-shield"
+claim_hash = "3e59298927"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml:204 is { id = bronze_sq_shield, x = 3294, y = 3935, level = 1, delay = 230 }. Local 30,31, level 1, delay 230. It is the only bronze_sq_shield row in that file. 289 content/289/maps/o51_61.jm2 line 5 is '1 30 31: bronze_sq_shield 1' (level 1, x 30, y 31, count 1). Numbers checked: 3294, 3935, 3264, 3904, 30, 31, level 1, delay 230, count 1 (289) and 1 (Void)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-gold-ore"
+claim_hash = "2ab603fbf7"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml lines 199-203 are the five in-square gold_ore rows, all delay 500: line 199 (3290,3928) -> 26,24; line 200 (3292,3933) -> 28,29; line 201 (3289,3926) -> 25,22; line 202 (3287,3932, level 1) -> 1:23,28; line 203 (3283,3936, level 3) -> 3:19,32. Void count = 5. The other gold_ore row (line 150, x 3230) is outside the square. 289 content/289/maps/o51_61.jm2 lines 1-4 and 7 are gold_ore 1 at 0 25 22, 0 26 24, 0 28 29, 1 23 28, 3 19 32 (count 5, all with ground count 1). Numbers checked: 5, 5, delay 500 (x5), levels 0/1/3, coordinates above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-dagger"
+claim_hash = "cc9ddad6a2"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml:205 is { id = iron_dagger, x = 3279, y = 3938, level = 3, delay = 500 }. Local 15,34, level 3, delay 500. The other iron_dagger row (line 128, x 3217) is outside the square, so Void count = 1. 289 content/289/maps/o51_61.jm2 line 6 is '3 15 34: iron_dagger 1' (count 1). Numbers checked: 3279, 3938, 3264, 3904, 15, 34, level 3, delay 500, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rogue-castle"
+claim_hash = "d078956f74"
+result = "ok"
+detail = "Void data/area/wilderness/rogues_castle/rogues_castle.npc-spawns.toml, lines 3-33: 31 rogue_castle spawns inside x 3264-3327, z 3904-3967 (lines 35-36 at x 3076/3079 are outside, excluded). Local x,z match every listed line: line 3=12,26; 4=12,29; 5=12,35; 6=14,23; 7=15,37; 8=17,30; 9=20,25; 10=20,42; 11=21,29; 12=21,35; 13=21,39; 14=23,26; 15=24,42; 16=26,34; 17=27,28; 18=28,20; 19=32,35; 21=18,27; 22=23,29; 23=22,23; 20 shown + 11 more = 31. Levels 1-3 rows (lines 24-33) give the level-1/2/3 tiles the claim omits from the list, consistent with the 'level prefix only where the row has a level field' rule. Void revision e235f58 is the clone HEAD per .git/logs/HEAD; I read the working-tree copy because Bash is disabled here, so I did not diff it against e235f58. content/289/maps/n51_61.jm2: 20 lines named rogue, none named rogue_castle, levels and x,z match the claim's list exactly. Gap list: Void level-0 tiles with no 289 level-0 row are 12,35; 15,37; 20,42; 21,39; 24,42; 26,34 (+5: 32,35; 33,38; 18,27; 23,29; 22,23) = 11, matching the claim's six shown plus +5. Void has 21 level-0 tiles, 289 has 10 matching level-0 rows, so 11 gaps. content/647: no file references rogue_castle, so 'ours: none' holds. Mapsquare bounds 3264/3327/3904/3967 are derived from the square name n51_61 (51x64, 61x64), not stated in either source. The 289 and Void sources are judged for what they say only, not for date."
+checked = "2026-12-08"
+by = "haiku-5.5"

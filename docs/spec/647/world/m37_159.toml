@@ -40,7 +40,62 @@ kind = "cache"
 ref = "loc:bgsound_bubbling_stream_10"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-atfrem-elite-ore-certer"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-baby-troll"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-baby-troll-pc"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-trollf-pc"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-trollm-pc"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frisd-village-miner2"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hallvar-jatizso-troll-cave"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-female-fremennik-isle"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-male-fremennik-isle"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-runt-fremennik-isle"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-runt-neitiznot"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-miner-jatizso-troll-cave"
 kind = "void"
 ref = "data/area/fremennik_province/fremennik_isles/jatizso/troll_cave/jatizso_troll_cave.npc-spawns.toml@e235f58"
 
@@ -91,113 +146,125 @@ impl = "content/647/maps/l37_159.jm2:1"
 [[facts]]
 id = "npc-atfrem-elite-ore-certer"
 section = "spawns"
-claim = "Spawns of atfrem_elite_ore_certer: 647 file 1. Tiles (level:x,z): 647 [0:54,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named atfrem_elite_ore_certer; it has rows named hallvar_jatizso_troll_cave (not atfrem_elite_ore_certer) at Void local x,z (level: prefix only where the Void row has a level field) [54,5 (line 2)]"
+sources = ["void-npc-atfrem-elite-ore-certer"]
+status = "gap"
 see = "npcs/atfrem_elite_ore_certer"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-baby-troll"
 section = "spawns"
-claim = "Spawns of fris_baby_troll: 647 file 1. Tiles (level:x,z): 647 [0:36,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named fris_baby_troll; it has rows named ice_troll_runt_neitiznot (not fris_baby_troll) at Void local x,z (level: prefix only where the Void row has a level field) [36,39 (line 11)]"
+sources = ["void-npc-fris-baby-troll"]
+status = "gap"
 see = "npcs/fris_baby_troll"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-baby-troll-pc"
 section = "spawns"
-claim = "Spawns of fris_baby_troll_pc: 647 file 4. Tiles (level:x,z): 647 [0:10,40 0:34,49 0:40,51 0:52,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named fris_baby_troll_pc; it has rows named ice_troll_runt_fremennik_isle (not fris_baby_troll_pc) at Void local x,z (level: prefix only where the Void row has a level field) [10,40 (line 12) 34,49 (line 13) 40,51 (line 14) 52,39 (line 15)]"
+sources = ["void-npc-fris-baby-troll-pc"]
+status = "gap"
 see = "npcs/fris_baby_troll_pc"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:10,40 0:34,49 0:40,51 0:52,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-trollf-pc"
 section = "spawns"
-claim = "Spawns of fris_trollf_pc: 647 file 3. Tiles (level:x,z): 647 [0:33,41 0:34,47 0:41,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named fris_trollf_pc; it has rows named ice_troll_female_fremennik_isle (not fris_trollf_pc) at Void local x,z (level: prefix only where the Void row has a level field) [33,41 (line 18) 34,47 (line 19) 41,47 (line 20)]"
+sources = ["void-npc-fris-trollf-pc"]
+status = "gap"
 see = "npcs/fris_trollf_pc"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:33,41 0:34,47 0:41,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-trollm-pc"
 section = "spawns"
-claim = "Spawns of fris_trollm_pc: 647 file 2. Tiles (level:x,z): 647 [0:32,44 0:43,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named fris_trollm_pc; it has rows named ice_troll_male_fremennik_isle (not fris_trollm_pc) at Void local x,z (level: prefix only where the Void row has a level field) [32,44 (line 16) 43,42 (line 17)]"
+sources = ["void-npc-fris-trollm-pc"]
+status = "gap"
 see = "npcs/fris_trollm_pc"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:32,44 0:43,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-frisd-village-miner2"
 section = "spawns"
-claim = "Spawns of frisd_village_miner2: 647 file 8. Tiles (level:x,z): 647 [0:8,22 0:18,9 0:18,21 0:21,33 0:33,13 0:39,38 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares) have no row named frisd_village_miner2; it has rows named miner_jatizso_troll_cave (not frisd_village_miner2) at Void local x,z (level: prefix only where the Void row has a level field) [8,22 (line 3) 18,9 (line 4) 18,21 (line 5) 21,33 (line 6) 33,13 (line 7) 39,38 (line 8) 43,16 (line 9) 52,23 (line 10)]"
+sources = ["void-npc-frisd-village-miner2"]
+status = "gap"
 see = "npcs/frisd_village_miner2"
 impl = "content/647/maps/n37_159.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:8,22 0:18,9 0:18,21 0:21,33 0:33,13 0:39,38 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hallvar-jatizso-troll-cave"
 section = "spawns"
-claim = "Spawns of hallvar_jatizso_troll_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,5]"
-sources = ["void-npc"]
+claim = "Spawns of hallvar_jatizso_troll_cave inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,5 (line 2)]"
+sources = ["void-npc-hallvar-jatizso-troll-cave"]
 status = "gap"
 see = "npcs/hallvar_jatizso_troll_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-female-fremennik-isle"
 section = "spawns"
-claim = "Spawns of ice_troll_female_fremennik_isle: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:33,41 0:34,47 0:41,47]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_female_fremennik_isle inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,41 (line 18) 34,47 (line 19) 41,47 (line 20)]"
+sources = ["void-npc-ice-troll-female-fremennik-isle"]
 status = "gap"
 see = "npcs/ice_troll_female_fremennik_isle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-male-fremennik-isle"
 section = "spawns"
-claim = "Spawns of ice_troll_male_fremennik_isle: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:32,44 0:43,42]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_male_fremennik_isle inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,44 (line 16) 43,42 (line 17)]"
+sources = ["void-npc-ice-troll-male-fremennik-isle"]
 status = "gap"
 see = "npcs/ice_troll_male_fremennik_isle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-runt-fremennik-isle"
 section = "spawns"
-claim = "Spawns of ice_troll_runt_fremennik_isle: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,40 0:34,49 0:40,51 0:52,39]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_runt_fremennik_isle inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,40 (line 12) 34,49 (line 13) 40,51 (line 14) 52,39 (line 15)]"
+sources = ["void-npc-ice-troll-runt-fremennik-isle"]
 status = "gap"
 see = "npcs/ice_troll_runt_fremennik_isle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-runt-neitiznot"
 section = "spawns"
-claim = "Spawns of ice_troll_runt_neitiznot: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,39]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_runt_neitiznot inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,39 (line 11)]"
+sources = ["void-npc-ice-troll-runt-neitiznot"]
 status = "gap"
 see = "npcs/ice_troll_runt_neitiznot"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-miner-jatizso-troll-cave"
 section = "spawns"
-claim = "Spawns of miner_jatizso_troll_cave: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:8,22 0:18,9 0:18,21 0:21,33 0:33,13 0:39,38 +2]"
-sources = ["void-npc"]
+claim = "Spawns of miner_jatizso_troll_cave inside this mapsquare (world x 2368-2431, z 10176-10239; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,22 (line 3) 18,9 (line 4) 18,21 (line 5) 21,33 (line 6) 33,13 (line 7) 39,38 (line 8) 43,16 (line 9) 52,23 (line 10)]"
+sources = ["void-npc-miner-jatizso-troll-cave"]
 status = "gap"
 see = "npcs/miner_jatizso_troll_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

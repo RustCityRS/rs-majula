@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-vampyre-god-wars"
+claim_hash = "3c6982a657"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (Void code, not a 2011 source, so source-late does not apply). Read from the working tree at ~/src/void; I could not run git show e235f58 because Bash is disabled, so the commit itself was not checked. Lines 291 and 292 are { id = \"vampyre_god_wars\", x = 2950, y = 5272, level = 2 } and { id = \"vampyre_god_wars\", x = 2954, y = 5275, level = 2 }. Only these two rows fall in x 2944-3007 and z 5248-5311: all other vampyre_god_wars rows have x <= 2898. Local coordinates: 2950-2944=6, 5272-5248=24 gives 2:6,24; 2954-2944=10, 5275-5248=27 gives 2:10,27. Numbers checked: bounds 2944/3007/5248/5311 (46*64, 82*64, +63, consistent with mapsquare 46,82); count 2; local 6,24 and 10,27; lines 291 and 292; level 2. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vampire-6214"
+claim_hash = "6ad1f0e619"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml (read from the working tree, not the pinned e235f58 blob; Bash was unavailable so I could not confirm the two match). Grep finds no 'vampire_6214' row. Lines 291 and 292 are vampyre_god_wars rows at world (2950,5272) and (2954,5275), both level = 2. Against square origin (2944,5248) these are local (6,24) and (10,27), so they are the only rows in bounds. Numbers checked: 2944, 3007, 5248, 5311, 2, 6, 24, 10, 27, 291, 292 all match. Other vampyre_god_wars rows fall outside x 2944-3007 (e.g. x 2829-2898) and belong to other squares. Void code is judged on content only, so no date check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

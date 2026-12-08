@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-jury-courtroom"
+claim_hash = "db4680f1c7"
+result = "ok"
+detail = "void data/area/kandarin/camelot/courtroom/courtroom.npc-spawns.toml (working tree, cited @e235f58): line 2 { id = \"jury_courtroom\", x = 1815, y = 4243 }, line 3 { id = \"jury_courtroom\", x = 1815, y = 4272 }; no level field, so no level prefix. Local = x-1792, z-4224: (23,19) and (23,48), both inside mapsquare 28,66. Count 2 matches. Numbers checked: 2, 23, 19, 23, 48, lines 2 and 3, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-kr-jury-dummy"
+claim_hash = "a920604d06"
+result = "ok"
+detail = "No 'kr_jury_dummy' string anywhere in ~/src/void (grep, no matches). data/area/kandarin/camelot/courtroom/courtroom.npc-spawns.toml has exactly two rows, both id 'jury_courtroom', no level field: line 2 x=1815 y=4243, line 3 x=1815 y=4272. Local coords vs square origin (1792, 4224): 1815-1792=23, 4243-4224=19 -> [23,19 (line 2)]; 4272-4224=48 -> [23,48 (line 3)]. Both rows fall inside x 1792-1855, z 4224-4287. Numbers checked: 1792, 1855, 4224, 4287 (square bounds, consistent with the two rows; the bounds themselves are not written in the void file), 23, 19, 48, 2, 3, 1815, 4243, 4272 all match. Caveat: read from the working tree, not commit e235f58 (Bash unavailable to run git show). Void is code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

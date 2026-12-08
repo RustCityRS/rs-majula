@@ -60,7 +60,17 @@ kind = "289"
 ref = "content/289/maps/n48_149.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chicken"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sedridor"
+kind = "void"
+ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard"
 kind = "void"
 ref = "data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58"
 
@@ -134,49 +144,52 @@ impl = "content/647/maps/l48_149.jm2:1"
 [[facts]]
 id = "npc-chicken"
 section = "spawns"
-claim = "Spawns of chicken: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:37,33]; 289 [0:37,33]; Void [0:37,33]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of chicken inside this mapsquare (world x 3072-3135, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:37,33]; Void local x,z (level: prefix only where the Void row has a level field) [37,33 (line 9)]"
+sources = ["s289-n", "void-npc-chicken"]
 status = "gap"
 see = "npcs/chicken"
 impl = "content/647/maps/n48_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-head-wizard"
 section = "spawns"
-claim = "Spawns of head_wizard: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:31,35]"
+claim = "Spawns of head_wizard inside this mapsquare (world x 3072-3135, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,35]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/head_wizard"
-note = "IMPL GAP: 289 spawns not in 647: 0:31,35; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:31,35; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sedridor"
 section = "spawns"
-claim = "Spawns of sedridor: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:31,35]; Void [0:31,35]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of sedridor inside this mapsquare (world x 3072-3135, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,35 (line 8)]. The 289 map file for this square has no spawn named sedridor; it has rows named head_wizard (not sedridor) at level:x,z [0:31,35] (1 rows in the file)"
+sources = ["s289-n", "void-npc-sedridor"]
 status = "gap"
 see = "npcs/sedridor"
 impl = "content/647/maps/n48_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard"
 section = "spawns"
-claim = "Spawns of wizard: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:37,22]; 289 [0:37,22]; Void [0:37,22]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wizard inside this mapsquare (world x 3072-3135, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:37,22]; Void local x,z (level: prefix only where the Void row has a level field) [37,22 (line 13)]"
+sources = ["s289-n", "void-npc-wizard"]
 status = "gap"
 see = "npcs/wizard"
 impl = "content/647/maps/n48_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-ghostskull"
 section = "spawns"
-claim = "Ground spawns of ghostskull: 647 0, 289 1. 647 has none; 289 [0:48,31]"
+claim = "Ground spawns of ghostskull inside this mapsquare (world x 3072-3135, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:48,31]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/ghostskull"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:48,31"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:48,31"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

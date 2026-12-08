@@ -30,9 +30,94 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-corpse-spider"
 kind = "void"
-ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-corpse-torso"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-corpse-torso-1"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-corpse-torso-2"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crawling-corpse-torso-3"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-tomb-wraith-skeleton"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-tomb-wraith-torso-01"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-tomb-wraith-torso-02"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-tomb-wraith-torso-03"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-tomb-wraith-torso-04"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-warped-insect"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-warped-rat"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbcat-wraith-spider"
+kind = "void"
+ref = "data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-catacombs"
+kind = "void"
+ref = "data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warped-bat"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warped-cockroach"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warped-fly"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warped-rat"
+kind = "void"
+ref = "data/entity/npc/monster/undead/warped/warped.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-dead-and-buried"
@@ -72,171 +157,189 @@ impl = "content/647/maps/l62_86.jm2:1"
 [[facts]]
 id = "npc-corpse-spider"
 section = "spawns"
-claim = "Spawns of corpse_spider: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:13,47 0:13,50 0:15,48 0:16,50 0:18,49 0:20,49 +4]"
-sources = ["void-npc"]
+claim = "Spawns of corpse_spider inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,47 (line 35) 13,50 (line 36) 15,48 (line 37) 16,50 (line 38) 18,49 (line 39) 20,49 (line 40) 22,50 (line 41) 23,48 (line 42) 25,47 (line 43) 25,50 (line 44)]"
+sources = ["void-npc-corpse-spider"]
 status = "gap"
 see = "npcs/corpse_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-corpse-torso"
 section = "spawns"
-claim = "Spawns of crawling_corpse_torso: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:41,39 0:45,41]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_corpse_torso inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,39 (line 29) 45,41 (line 34)]"
+sources = ["void-npc-crawling-corpse-torso"]
 status = "gap"
 see = "npcs/crawling_corpse_torso"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-corpse-torso-1"
 section = "spawns"
-claim = "Spawns of crawling_corpse_torso_1: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:41,41 0:45,39]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_corpse_torso_1 inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,41 (line 30) 45,39 (line 33)]"
+sources = ["void-npc-crawling-corpse-torso-1"]
 status = "gap"
 see = "npcs/crawling_corpse_torso_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-corpse-torso-2"
 section = "spawns"
-claim = "Spawns of crawling_corpse_torso_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,39 0:43,41]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_corpse_torso_2 inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,39 (line 27) 43,41 (line 32)]"
+sources = ["void-npc-crawling-corpse-torso-2"]
 status = "gap"
 see = "npcs/crawling_corpse_torso_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crawling-corpse-torso-3"
 section = "spawns"
-claim = "Spawns of crawling_corpse_torso_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,41 0:43,39]"
-sources = ["void-npc"]
+claim = "Spawns of crawling_corpse_torso_3 inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,41 (line 28) 43,39 (line 31)]"
+sources = ["void-npc-crawling-corpse-torso-3"]
 status = "gap"
 see = "npcs/crawling_corpse_torso_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lumbcat-tomb-wraith-skeleton"
 section = "spawns"
-claim = "Spawns of lumbcat_tomb_wraith_skeleton: 647 file 13. Tiles (level:x,z): 647 [0:52,27 0:53,30 0:54,19 0:54,25 0:54,28 0:55,22 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_tomb_wraith_skeleton; it has rows named skeleton_catacombs (not lumbcat_tomb_wraith_skeleton) at Void local x,z (level: prefix only where the Void row has a level field) [52,27 (line 30) 53,30 (line 31) 54,19 (line 32) 54,25 (line 33) 54,28 (line 34) 55,22 (line 35) 56,27 (line 36) 57,20 (line 37) 57,24 (line 38) 57,30 (line 39) 58,27 (line 40) 59,23 (line 41) 60,30 (line 42)]"
+sources = ["void-npc-lumbcat-tomb-wraith-skeleton"]
+status = "gap"
 see = "npcs/lumbcat_tomb_wraith_skeleton"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:52,27 0:53,30 0:54,19 0:54,25 0:54,28 0:55,22 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-tomb-wraith-torso-01"
 section = "spawns"
-claim = "Spawns of lumbcat_tomb_wraith_torso_01: 647 file 2. Tiles (level:x,z): 647 [0:41,39 0:45,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_tomb_wraith_torso_01; it has rows named crawling_corpse_torso (not lumbcat_tomb_wraith_torso_01) at Void local x,z (level: prefix only where the Void row has a level field) [41,39 (line 29) 45,41 (line 34)]"
+sources = ["void-npc-lumbcat-tomb-wraith-torso-01"]
+status = "gap"
 see = "npcs/lumbcat_tomb_wraith_torso_01"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:41,39 0:45,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-tomb-wraith-torso-02"
 section = "spawns"
-claim = "Spawns of lumbcat_tomb_wraith_torso_02: 647 file 2. Tiles (level:x,z): 647 [0:41,41 0:45,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_tomb_wraith_torso_02; it has rows named crawling_corpse_torso_1 (not lumbcat_tomb_wraith_torso_02) at Void local x,z (level: prefix only where the Void row has a level field) [41,41 (line 30) 45,39 (line 33)]"
+sources = ["void-npc-lumbcat-tomb-wraith-torso-02"]
+status = "gap"
 see = "npcs/lumbcat_tomb_wraith_torso_02"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:41,41 0:45,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-tomb-wraith-torso-03"
 section = "spawns"
-claim = "Spawns of lumbcat_tomb_wraith_torso_03: 647 file 2. Tiles (level:x,z): 647 [0:39,39 0:43,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_tomb_wraith_torso_03; it has rows named crawling_corpse_torso_2 (not lumbcat_tomb_wraith_torso_03) at Void local x,z (level: prefix only where the Void row has a level field) [39,39 (line 27) 43,41 (line 32)]"
+sources = ["void-npc-lumbcat-tomb-wraith-torso-03"]
+status = "gap"
 see = "npcs/lumbcat_tomb_wraith_torso_03"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:39,39 0:43,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-tomb-wraith-torso-04"
 section = "spawns"
-claim = "Spawns of lumbcat_tomb_wraith_torso_04: 647 file 2. Tiles (level:x,z): 647 [0:39,41 0:43,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_tomb_wraith_torso_04; it has rows named crawling_corpse_torso_3 (not lumbcat_tomb_wraith_torso_04) at Void local x,z (level: prefix only where the Void row has a level field) [39,41 (line 28) 43,39 (line 31)]"
+sources = ["void-npc-lumbcat-tomb-wraith-torso-04"]
+status = "gap"
 see = "npcs/lumbcat_tomb_wraith_torso_04"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:39,41 0:43,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-warped-insect"
 section = "spawns"
-claim = "Spawns of lumbcat_warped_insect: 647 file 8. Tiles (level:x,z): 647 [0:20,41 0:22,39 0:23,42 0:24,38 0:27,38 0:29,39 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_warped_insect; it has rows named warped_fly (not lumbcat_warped_insect) at Void local x,z (level: prefix only where the Void row has a level field) [20,41 (line 8) 22,39 (line 9) 23,42 (line 10) 24,38 (line 11) 27,38 (line 12) 29,39 (line 13) 31,38 (line 14) 31,41 (line 15)]"
+sources = ["void-npc-lumbcat-warped-insect"]
+status = "gap"
 see = "npcs/lumbcat_warped_insect"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:20,41 0:22,39 0:23,42 0:24,38 0:27,38 0:29,39 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-warped-rat"
 section = "spawns"
-claim = "Spawns of lumbcat_warped_rat: 647 file 5. Tiles (level:x,z): 647 [0:51,42 0:54,37 0:55,41 0:58,37 0:60,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_warped_rat; it has rows named warped_rat (not lumbcat_warped_rat) at Void local x,z (level: prefix only where the Void row has a level field) [51,42 (line 16) 54,37 (line 17) 55,41 (line 18) 58,37 (line 19) 60,40 (line 20)]"
+sources = ["void-npc-lumbcat-warped-rat"]
+status = "gap"
 see = "npcs/lumbcat_warped_rat"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:51,42 0:54,37 0:55,41 0:58,37 0:60,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lumbcat-wraith-spider"
 section = "spawns"
-claim = "Spawns of lumbcat_wraith_spider: 647 file 10. Tiles (level:x,z): 647 [0:13,47 0:13,50 0:15,48 0:16,50 0:18,49 0:20,49 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named lumbcat_wraith_spider; it has rows named corpse_spider (not lumbcat_wraith_spider) at Void local x,z (level: prefix only where the Void row has a level field) [13,47 (line 35) 13,50 (line 36) 15,48 (line 37) 16,50 (line 38) 18,49 (line 39) 20,49 (line 40) 22,50 (line 41) 23,48 (line 42) 25,47 (line 43) 25,50 (line 44)]"
+sources = ["void-npc-lumbcat-wraith-spider"]
+status = "gap"
 see = "npcs/lumbcat_wraith_spider"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:13,47 0:13,50 0:15,48 0:16,50 0:18,49 0:20,49 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-skeleton-catacombs"
 section = "spawns"
-claim = "Spawns of skeleton_catacombs: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:52,27 0:53,30 0:54,19 0:54,25 0:54,28 0:55,22 +7]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_catacombs inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,27 (line 30) 53,30 (line 31) 54,19 (line 32) 54,25 (line 33) 54,28 (line 34) 55,22 (line 35) 56,27 (line 36) 57,20 (line 37) 57,24 (line 38) 57,30 (line 39) 58,27 (line 40) 59,23 (line 41) 60,30 (line 42)]"
+sources = ["void-npc-skeleton-catacombs"]
 status = "gap"
 see = "npcs/skeleton_catacombs"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-warped-bat"
 section = "spawns"
-claim = "Spawns of warped_bat: 647 file 9, Void 9. Tiles (level:x,z): 647 [0:45,7 0:46,12 0:48,3 0:48,7 0:50,11 0:51,4 +3]; Void [0:45,7 0:46,12 0:48,3 0:48,7 0:50,11 0:51,4 +3]"
-sources = ["void-npc"]
+claim = "Spawns of warped_bat inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,7 (line 21) 46,12 (line 22) 48,3 (line 23) 48,7 (line 24) 50,11 (line 25) 51,4 (line 26) 55,5 (line 27) 55,13 (line 28) 56,9 (line 29)]"
+sources = ["void-npc-warped-bat"]
 status = "gap"
 see = "npcs/warped_bat"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:45,7 0:46,12 0:48,3 0:48,7 0:50,11 0:51,4 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-warped-cockroach"
 section = "spawns"
-claim = "Spawns of warped_cockroach: 647 file 5, Void 5. Tiles (level:x,z): 647 [0:2,48 0:3,51 0:4,47 0:4,49 0:5,50]; Void [0:2,48 0:3,51 0:4,47 0:4,49 0:5,50]"
-sources = ["void-npc"]
+claim = "Spawns of warped_cockroach inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,48 (line 3) 3,51 (line 4) 4,47 (line 5) 4,49 (line 6) 5,50 (line 7)]"
+sources = ["void-npc-warped-cockroach"]
 status = "gap"
 see = "npcs/warped_cockroach"
 impl = "content/647/maps/n62_86.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:2,48 0:3,51 0:4,47 0:4,49 0:5,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-warped-fly"
 section = "spawns"
-claim = "Spawns of warped_fly: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:20,41 0:22,39 0:23,42 0:24,38 0:27,38 0:29,39 +2]"
-sources = ["void-npc"]
+claim = "Spawns of warped_fly inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,41 (line 8) 22,39 (line 9) 23,42 (line 10) 24,38 (line 11) 27,38 (line 12) 29,39 (line 13) 31,38 (line 14) 31,41 (line 15)]"
+sources = ["void-npc-warped-fly"]
 status = "gap"
 see = "npcs/warped_fly"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-warped-rat"
 section = "spawns"
-claim = "Spawns of warped_rat: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:51,42 0:54,37 0:55,41 0:58,37 0:60,40]"
-sources = ["void-npc"]
+claim = "Spawns of warped_rat inside this mapsquare (world x 3968-4031, z 5504-5567; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,42 (line 16) 54,37 (line 17) 55,41 (line 18) 58,37 (line 19) 60,40 (line 20)]"
+sources = ["void-npc-warped-rat"]
 status = "gap"
 see = "npcs/warped_rat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -45,7 +45,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-avatar-of-destruction-soul-wars"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-8598"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-soul-wars"
+kind = "void"
+ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snp-red-boss"
 kind = "void"
 ref = "data/minigame/soul_wars/soul_wars.npc-spawns.toml@e235f58"
 
@@ -105,37 +120,41 @@ impl = "content/647/maps/l30_50.jm2:1"
 [[facts]]
 id = "npc-avatar-of-destruction-soul-wars"
 section = "spawns"
-claim = "Spawns of avatar_of_destruction_soul_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,49]"
-sources = ["void-npc"]
+claim = "Spawns of avatar_of_destruction_soul_wars inside this mapsquare (world x 1920-1983, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,49 (line 15)]"
+sources = ["void-npc-avatar-of-destruction-soul-wars"]
 status = "gap"
 see = "npcs/avatar_of_destruction_soul_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pyrefiend-8598"
 section = "spawns"
-claim = "Spawns of pyrefiend_8598: 647 file 6. Tiles (level:x,z): 647 [0:1,10 0:3,5 0:5,14 0:7,10 0:8,7 0:11,13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 3200-3263; Void rows outside these bounds belong to other squares) have no row named pyrefiend_8598; it has rows named pyrefiend_soul_wars (not pyrefiend_8598) at Void local x,z (level: prefix only where the Void row has a level field) [1,10 (line 23) 3,5 (line 24) 5,14 (line 25) 7,10 (line 26) 8,7 (line 27) 11,13 (line 28)]"
+sources = ["void-npc-pyrefiend-8598"]
+status = "gap"
 see = "npcs/pyrefiend_8598"
 impl = "content/647/maps/n30_50.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:1,10 0:3,5 0:5,14 0:7,10 0:8,7 0:11,13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend-soul-wars"
 section = "spawns"
-claim = "Spawns of pyrefiend_soul_wars: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:1,10 0:3,5 0:5,14 0:7,10 0:8,7 0:11,13]"
-sources = ["void-npc"]
+claim = "Spawns of pyrefiend_soul_wars inside this mapsquare (world x 1920-1983, z 3200-3263; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,10 (line 23) 3,5 (line 24) 5,14 (line 25) 7,10 (line 26) 8,7 (line 27) 11,13 (line 28)]"
+sources = ["void-npc-pyrefiend-soul-wars"]
 status = "gap"
 see = "npcs/pyrefiend_soul_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snp-red-boss"
 section = "spawns"
-claim = "Spawns of snp_red_boss: 647 file 1. Tiles (level:x,z): 647 [0:45,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 3200-3263; Void rows outside these bounds belong to other squares) have no row named snp_red_boss; it has rows named avatar_of_destruction_soul_wars (not snp_red_boss) at Void local x,z (level: prefix only where the Void row has a level field) [45,49 (line 15)]"
+sources = ["void-npc-snp-red-boss"]
+status = "gap"
 see = "npcs/snp_red_boss"
 impl = "content/647/maps/n30_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

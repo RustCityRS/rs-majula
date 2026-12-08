@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-crab-mos-le-harmless"
+claim_hash = "3200008fd7"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (pin e235f58; read from the working tree, which matches the file's lines). 16 crab_mos_le_harmless rows fall inside x 3712-3775, z 3008-3071: lines 109-124. Each local tile (x-3712, z-3008) matches the claim: 6,46 14,55 16,51 23,50 25,44 25,54 29,48 30,58 43,39 44,48 46,54 52,34 52,45 52,51 57,39 60,53. Numbers checked: count 16, line refs 109-124, all 32 coordinates. Other crab rows are outside the bounds. No level fields on these rows. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-mosquito"
+claim_hash = "f355e7e7af"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (pin e235f58; read from the working tree). 21 giant_mosquito rows fall inside the bounds: lines 143-163. Local tiles (x-3712, z-3008): 17,37 (143) 18,36 (144) 18,39 (145) 22,37 (146) 23,37 (147) 24,42 (148) 28,25 (149) 29,27 (150) 29,45 (151) 30,11 (152) 30,27 (153) 30,45 (154) 33,18 (155) 34,17 (156) 35,19 (157) 43,21 (158) 47,18 (159) 48,19 (160) 54,28 (161) 54,29 (162) 54,37 (163, the '+1 more'). Numbers checked: count 21, line refs 143-163, all coordinates. Rows 125-142 are outside the bounds (x below 3712 or z below 3008). Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-horror"
+claim_hash = "08bc2abc77"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (pin e235f58; read from the working tree). 36 jungle_horror rows fall inside the bounds: lines 195-230. Listed lines 195-214 match: 1,16 2,29 5,28 6,21 10,32 14,3 16,13 17,24 18,7 18,20 19,15 20,9 20,29 24,11 24,34 27,27 29,29 29,34 37,42 39,16. The remaining 16 ('+16 more') are lines 215-230. Numbers checked: count 36, line refs 195-230, all listed coordinates. Rows 164-194 are outside the bounds (for example 3698,3008 has x 3698 below 3712; 3744,3002 has z below 3008). Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-mos-le-harmless"
+claim_hash = "e46024b99a"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (pin e235f58; read from the working tree). 7 monkey_mos_le_harmless rows fall inside the bounds: lines 88-94. Local tiles (x-3712, z-3008): 0,35 (88) 8,21 (89) 31,6 (90) 36,40 (91) 42,25 (92) 46,13 (93) 62,31 (94). Numbers checked: count 7, line refs 88-94, all 14 coordinates. Rows 80-87 are outside the bounds. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-mos-le-harmless"
+claim_hash = "99fa4f041c"
+result = "ok"
+detail = "void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (pin e235f58; read from the working tree). 5 snake_mos_le_harmless rows fall inside the bounds: lines 75-79. Local tiles (x-3712, z-3008): 10,6 (75) 10,40 (76) 32,40 (77) 41,30 (78) 43,8 (79). Numbers checked: count 5, line refs 75-79, all 10 coordinates. Rows 66-74 are outside the bounds. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-harmless-island-crab"
+claim_hash = "ccacae03ea"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working tree, not checked against commit e235f58). grep for harmless_island returns 0 matches. The crab_mos_le_harmless rows in the square are lines 109-124, 16 rows, with local x,z = x-3712, y-3008: 6,46 (l.109); 14,55 (l.110); 16,51 (l.111); 23,50 (l.112); 25,44 (l.113); 25,54 (l.114); 29,48 (l.115); 30,58 (l.116); 43,39 (l.117); 44,48 (l.118); 46,54 (l.119); 52,34 (l.120); 52,45 (l.121); 52,51 (l.122); 57,39 (l.123); 60,53 (l.124). All match the claim. No crab row in the square has a level field, so no level prefix applies. Numbers checked: 16 rows; the 16 coordinate pairs above; line numbers 109-124. The square bounds 3712-3775 / 3008-3071 are not written in the file; they follow from mapsquare (58,47) as 58x64, 47x64, +63. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-jungle-horror-guard"
+claim_hash = "d5600f274e"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working tree). grep for harmless_island and jungle_horror_guard returns 0 matches. The jungle_horror rows in the square are lines 195-230, 36 rows, with local x,z = x-3712, y-3008: 1,16 (l.195); 2,29 (l.196); 5,28 (l.197); 6,21 (l.198); 10,32 (l.199); 14,3 (l.200); 16,13 (l.201); 17,24 (l.202); 18,7 (l.203); 18,20 (l.204); 19,15 (l.205); 20,9 (l.206); 20,29 (l.207); 24,11 (l.208); 24,34 (l.209); 27,27 (l.210); 29,29 (l.211); 29,34 (l.212); 37,42 (l.213); 39,16 (l.214); then 39,21; 39,27; 43,10; 43,23; 48,1; 48,23; 52,38; 53,36; 54,42; 55,41; 57,15; 57,45; 59,44; 61,34; 62,8; 63,45 (l.215-230). The claim's first 20 pairs and the total of 36 match. No level field on these rows. Numbers checked: 36 rows; the 20 listed pairs; line numbers 195-230; +16 more. The square bounds are derived as in the crab entry. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-monkey"
+claim_hash = "086e481ddc"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working tree). grep for harmless_island returns 0 matches. The monkey_mos_le_harmless rows inside the square are lines 88-94, 7 rows, local x,z = x-3712, y-3008: 0,35 (l.88); 8,21 (l.89); 31,6 (l.90); 36,40 (l.91); 42,25 (l.92); 46,13 (l.93); 62,31 (l.94). Other monkey rows fall outside the bounds (for example l.84 y=3005, l.87 y=2975). The claim's 7 pairs and the '+1 more' count are consistent with the file (7 total). No level field. Numbers checked: 7 rows; the 7 coordinate pairs; line numbers 88-94. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-mosquito"
+claim_hash = "7edba902e2"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working tree). grep for harmless_island returns 0 matches. The giant_mosquito rows inside the square are lines 143-163, 21 rows, local x,z = x-3712, y-3008: 17,37 (l.143); 18,36 (l.144); 18,39 (l.145); 22,37 (l.146); 23,37 (l.147); 24,42 (l.148); 28,25 (l.149); 29,27 (l.150); 29,45 (l.151); 30,11 (l.152); 30,27 (l.153); 30,45 (l.154); 33,18 (l.155); 34,17 (l.156); 35,19 (l.157); 43,21 (l.158); 47,18 (l.159); 48,19 (l.160); 54,28 (l.161); 54,29 (l.162); 54,37 (l.163, the '+1 more'). Giant_mosquito rows at lines 125-142 are outside the bounds (x below 3712 or y below 3008). No level field. Numbers checked: 21 rows; the 20 listed pairs plus 1 more; line numbers 143-163. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-snake"
+claim_hash = "1cb194a48d"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml (working tree). grep for harmless_island returns 0 matches. The snake_mos_le_harmless rows inside the square are lines 75-79, 5 rows, local x,z = x-3712, y-3008: 10,6 (l.75); 10,40 (l.76); 32,40 (l.77); 41,30 (l.78); 43,8 (l.79). Other snake rows are outside the bounds (for example l.66 x=3689 is below 3712; l.71 y=3004 is below 3008). No level field. Numbers checked: 5 rows; the 5 coordinate pairs; line numbers 75-79. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -30,7 +30,22 @@ kind = "cache"
 ref = "loc:pileofrope"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sailing-transport-trader-stan-crew-man2"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman2"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-grey"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-purple"
 kind = "void"
 ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
 
@@ -63,37 +78,41 @@ impl = "content/647/maps/l57_45.jm2:1"
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man2"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man2: 647 file 1. Tiles (level:x,z): 647 [0:23,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named sailing_transport_trader_stan_crew_man2; it has rows named trader_crewmember_grey (not sailing_transport_trader_stan_crew_man2) at Void local x,z (level: prefix only where the Void row has a level field) [23,50 (line 9)]"
+sources = ["void-npc-sailing-transport-trader-stan-crew-man2"]
+status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man2"
 impl = "content/647/maps/n57_45.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:23,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman2"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman2: 647 file 1. Tiles (level:x,z): 647 [0:24,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named sailing_transport_trader_stan_crew_woman2; it has rows named trader_crewmember_purple (not sailing_transport_trader_stan_crew_woman2) at Void local x,z (level: prefix only where the Void row has a level field) [24,50 (line 10)]"
+sources = ["void-npc-sailing-transport-trader-stan-crew-woman2"]
+status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman2"
 impl = "content/647/maps/n57_45.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-trader-crewmember-grey"
 section = "spawns"
-claim = "Spawns of trader_crewmember_grey: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:23,50]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_grey inside this mapsquare (world x 3648-3711, z 2880-2943; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,50 (line 9)]"
+sources = ["void-npc-trader-crewmember-grey"]
 status = "gap"
 see = "npcs/trader_crewmember_grey"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-purple"
 section = "spawns"
-claim = "Spawns of trader_crewmember_purple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,50]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_purple inside this mapsquare (world x 3648-3711, z 2880-2943; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,50 (line 10)]"
+sources = ["void-npc-trader-crewmember-purple"]
 status = "gap"
 see = "npcs/trader_crewmember_purple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

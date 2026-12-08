@@ -1,0 +1,377 @@
+[[checks]]
+fact = "npc-caroline"
+claim_hash = "15732b9307"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 line 5: '5: 0 28 38: caroline' (level 0, x 28, z 38). One spawn named exactly caroline."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holgartland"
+claim_hash = "18c89883f1"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 line 6: '0 32 42: holgartland' (level 0, local x 32, z 42). Matches 'Tiles: 289 level:x,z [0:32,42]'. 289 code only, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-brother-maledict-witchaven"
+claim_hash = "0b89b17a4e"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml line 9: brother_maledict_witchaven x=2722 y=3283, no level field, local 34,19 (2722-2688, 3283-3264). It is the only row with this id, so Void 1. Line 9 matches. Bounds 2688/2751/3264/3327: all Void rows lie within x 2691-2740, z 3271-3310. 289 n42_51.jm2 has 6 lines (chicken x4, caroline, holgartland); none is brother_maledict_witchaven. Numbers checked: 34, 19, 1, 9, 2688, 2751, 3264, 3327, 289 (label), all matched or inside bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caroline-witchaven-2"
+claim_hash = "193c385f9c"
+result = "ok"
+detail = "Void line 29: caroline_witchaven_2 x=2730 y=3281, no level field, local 42,17 (2730-2688, 3281-3264). Only row with this id, so Void 1. 289 n42_51.jm2 has no caroline_witchaven_2 entry (lines 5-6 are caroline and holgartland). Numbers checked: 1, 42, 17, 29, 2688/2751/3264/3327 bounds, all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caroline-witchaven-3"
+claim_hash = "223f061ff6"
+result = "ok"
+detail = "Void line 30: caroline_witchaven_3 x=2731 y=3281, no level field, local 43,17 (2731-2688, 3281-3264). Only row with this id, so Void 1. 289 n42_51.jm2 has no caroline_witchaven_3 entry. Numbers checked: 1, 43, 17, 30, bounds, all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caroline-witchaven-4"
+claim_hash = "16c80ad0f8"
+result = "ok"
+detail = "Void line 31: caroline_witchaven_4 x=2709 y=3284 level=1, local 21,20 (2709-2688, 3284-3264). Level prefix 1 matches the level field. Only row with this id, so Void 1. 289 n42_51.jm2 has no caroline_witchaven_4 entry. Numbers checked: 1 (count), 1 (level), 21, 20, 31, bounds, all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chair-witchaven"
+claim_hash = "9d05627728"
+result = "ok"
+detail = "Void line 7: chair_witchaven x=2740 y=3310, no level field, local 52,46 (2740-2688, 3310-3264). Only row with this id, so Void 1. 289 n42_51.jm2 has no chair_witchaven entry. Numbers checked: 1, 52, 46, 7, bounds, all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "e71484e93d"
+result = "ok"
+detail = "289 n42_51.jm2 has 4 chicken lines: '0 3 9', '0 3 13', '0 4 7', '0 7 10' (count 4, levels 0). Void lines 3 and 4 are chicken x=2691 y=3273 (local 3,9) and chicken x=2695 y=3274 (local 7,10), no level fields, so Void 2. Numbers checked: 289 count 4, Void count 2, levels 0, coordinates 3,9 / 7,10 / 3,13 / 4,7 (the last two appear in the 289 file), lines 3 and 4, all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeb-witchaven"
+claim_hash = "349086c097"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml line 17: { id = 'jeb_witchaven', x = 2719, y = 3304 }, no level field, so local 31,40 (2719-2688, 3304-3264). It is the only row with this name, so Void 1. Bounds 2688/2751/3264/3327 are not in the source text; they follow from the square name n42_51 (42x64, 51x64). All 36 Void rows fall inside the bounds (x 2691-2740, z 3271-3310). 289 content/289/maps/n42_51.jm2 has 6 rows (chicken x4, caroline, holgartland) and no jeb_witchaven. 289 and Void are later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith-witchaven"
+claim_hash = "2cb080f8f1"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/witchaven/witchaven.npc-spawns.toml@e235f58 line 18: { id = kennith_witchaven, x = 2710, y = 3283 }, no level field. Local 2710-2688=22, 3283-3264=19. Only row with this name, so Void 1 matches. 289 content/289/maps/n42_51.jm2 has only chicken, caroline and holgartland lines, no kennith_witchaven. Frame numbers 2688/2751/3264/3327 are the mapsquare (42,51) x 64 frame, not stated in either source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith-witchaven-2"
+claim_hash = "584aeb9c21"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 34: { id = kennith_witchaven_2, x = 2710, y = 3282 }, no level field. Local 22,18. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kennith_witchaven_2. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent-witchaven"
+claim_hash = "11a3352c1b"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 19: { id = kent_witchaven, x = 2710, y = 3281, level = 1 }. Local 22,17, level 1, matching [1:22,17 (line 19)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kent_witchaven. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent-witchaven-2"
+claim_hash = "6877e93470"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 28: { id = kent_witchaven_2, x = 2710, y = 3282, level = 1 }. Local 22,18, level 1, matching [1:22,18 (line 28)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kent_witchaven_2. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent-witchaven-3"
+claim_hash = "1c93d85f19"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 35: { id = kent_witchaven_3, x = 2730, y = 3282 }, no level field. Local 2730-2688=42, 3282-3264=18, matching [42,18 (line 35)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kent_witchaven_3. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kimberly-witchaven"
+claim_hash = "0ec660d4ea"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 32: { id = kimberly_witchaven, x = 2714, y = 3308 }, no level field. Local 2714-2688=26, 3308-3264=44, matching [26,44 (line 32)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kimberly_witchaven. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kimberly-witchaven-2"
+claim_hash = "cd88a42db4"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 33: { id = kimberly_witchaven_2, x = 2735, y = 3290 }, no level field. Local 2735-2688=47, 3290-3264=26, matching [47,26 (line 33)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no kimberly_witchaven_2. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mayor-hobb-witchaven"
+claim_hash = "82aeac6bf0"
+result = "ok"
+detail = "void witchaven.npc-spawns.toml@e235f58 line 8: { id = mayor_hobb_witchaven, x = 2711, y = 3292 }, no level field. Local 2711-2688=23, 3292-3264=28, matching [23,28 (line 8)]. Only row with this name, so Void 1 matches. 289 n42_51.jm2 has no mayor_hobb_witchaven. Frame numbers 2688/2751/3264/3327 are the mapsquare frame, not stated in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven"
+claim_hash = "28b04a4fd1"
+result = "ok"
+detail = "289 n42_51.jm2 lines 1-6: no witchaven_villager_witchaven. Void has exactly 2 rows of that name in the square: line 10 at 2715,3278 = local 27,14 and line 11 at 2721,3292 = local 33,28; both inside the square bounds. Numbers 2, 27, 14, 33, 28, 10, 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven-2"
+claim_hash = "cbe8aafc71"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml lines 12-14 (working tree; not pinned to e235f58) list 3 spawns of witchaven_villager_witchaven_2: (2706,3287) -> local 18,23; (2716,3289) -> 28,25; (2733,3284) -> 45,20. All inside x 2688-2751, z 3264-3327. 289 content/289/maps/n42_51.jm2 (worktree) contains no 'witchaven' string; its 6 spawns are chicken, caroline, holgartland. Numbers checked: 3, 18, 23, 28, 25, 45, 20, 13, 14, 12, 2688, 2751, 3264, 3327 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven-3"
+claim_hash = "c4bf364900"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml lines 15-16 (working tree; not pinned to e235f58) list 2 spawns of witchaven_villager_witchaven_3: (2728,3274) -> local 40,10; (2737,3300) -> 49,36. Both inside the square. 289 content/289/maps/n42_51.jm2 (worktree) contains no 'witchaven' string. Numbers checked: 2, 40, 10, 49, 36, 15, 16 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven-4"
+claim_hash = "5601b9d667"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml lines 20-21 (working tree; not pinned to e235f58) list 2 spawns of witchaven_villager_witchaven_4: (2716,3278) -> local 28,14; (2722,3292) -> 34,28. Both inside the square. 289 content/289/maps/n42_51.jm2 (worktree) contains no 'witchaven' string. Numbers checked: 2, 28, 14, 34, 28, 20, 21 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven-5"
+claim_hash = "b3124c5e3f"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml lines 22-24 (working tree; not pinned to e235f58) list 3 spawns of witchaven_villager_witchaven_5: (2707,3287) -> local 19,23; (2717,3289) -> 29,25; (2734,3284) -> 46,20. All inside the square. 289 content/289/maps/n42_51.jm2 (worktree) contains no 'witchaven' string. Numbers checked: 3, 19, 23, 29, 25, 46, 20, 22, 23, 24 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchaven-villager-witchaven-6"
+claim_hash = "76b784d9fb"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml line 25 (working tree; not pinned to e235f58) lists 1 spawn of witchaven_villager_witchaven_6: (2729,3274) -> local 41,10. Inside the square. 289 content/289/maps/n42_51.jm2 (worktree) contains no 'witchaven' string. Numbers checked: 1, 41, 10, 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-caroline-multi"
+claim_hash = "b20367a389"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 line 5 '0 28 38: caroline' is the only caroline row; no caroline_multi row. Void witchaven.npc-spawns.toml line 27 is caroline_witchaven at x=2716,y=3302 = local 28,38; no caroline_multi row in the file. Numbers checked: 28, 38, line 27, level 0, 1 row. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caroline-witchaven"
+claim_hash = "c3b08767dc"
+result = "ok"
+detail = "Void witchaven.npc-spawns.toml line 27 is the only caroline_witchaven row: x=2716,y=3302 = local 28,38, inside the square bounds. 289 n42_51.jm2 line 5 '0 28 38: caroline' has no caroline_witchaven name and is the only caroline row. Numbers checked: 1 spawn, 28, 38, line 27, level 0, 1 row. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "d89b7aa019"
+result = "ok"
+detail = "Void lines 5 and 6 are chicken_brown: line 5 x=2691,y=3277 = local 3,13; line 6 x=2692,y=3271 = local 4,7; 2 spawns in bounds. 289 n42_51.jm2 lines 1-4 are chicken rows '0 3 9', '0 3 13', '0 4 7', '0 7 10' = 4 rows, no chicken_brown name. Numbers checked: 2, 3, 13, 4, 7, 5, 6, 4 rows, level 0. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holgart-witchaven"
+claim_hash = "3a9fdd6de8"
+result = "ok"
+detail = "Void line 26 is the only holgart_witchaven row: x=2720,y=3306 = local 32,42, in bounds. 289 n42_51.jm2 line 6 '0 32 42: holgartland' is the only row there and has no holgart_witchaven name. Numbers checked: 1 spawn, 32, 42, line 26, level 0, 1 row. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-caroline-insidehouse"
+claim_hash = "967e92bd1c"
+result = "ok"
+detail = "Void line 31 is caroline_witchaven_4: x=2709,y=3284,level=1 = level 1, local 21,20. Void has no ken_caroline_insidehouse row. 289 n42_51.jm2 has no ken_caroline_insidehouse name (only chicken, caroline, holgartland). Numbers checked: line 31, level 1, 21, 20. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-caroline-outsidehouse"
+claim_hash = "db43222049"
+result = "ok"
+detail = "Void line 29 is caroline_witchaven_2: x=2730,y=3281 = local 42,17. Void has no ken_caroline_outsidehouse row. 289 n42_51.jm2 has no ken_caroline_outsidehouse name. Numbers checked: line 29, 42, 17. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-caroline-outsidehouse-notarguing"
+claim_hash = "af21b5f8d0"
+result = "ok"
+detail = "Void line 30 is caroline_witchaven_3: x=2731,y=3281 = local 43,17. Void has no ken_caroline_outsidehouse_notarguing row. 289 n42_51.jm2 has no such name. Numbers checked: line 30, 43, 17. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kennith-house"
+claim_hash = "6551e34c09"
+result = "ok"
+detail = "Void line 34 is kennith_witchaven_2: x=2710,y=3282 = local 22,18. Void has no ken_kennith_house row. 289 n42_51.jm2 has no ken_kennith_house name. Numbers checked: line 34, 22, 18. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kent-house"
+claim_hash = "3aba82e3a4"
+result = "ok"
+detail = "Void line 28 is kent_witchaven_2: x=2710,y=3282,level=1 = level 1, local 22,18. Void has no ken_kent_house row. 289 n42_51.jm2 has no ken_kent_house name. Numbers checked: line 28, level 1, 22, 18. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kent-outsidehouse"
+claim_hash = "46391791fb"
+result = "ok"
+detail = "Void line 35 is kent_witchaven_3: x=2730,y=3282 = local 42,18. Void has no ken_kent_outsidehouse row. 289 n42_51.jm2 has no ken_kent_outsidehouse name. Numbers checked: line 35, 42, 18. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kimberly-ezekialhouse"
+claim_hash = "828a119932"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6 (chicken x4, caroline, holgartland): no ken_kimberly_ezekialhouse. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 33 is { id = 'kimberly_witchaven_2', x = 2735, y = 3290 }, local 47,26 (2735-2688, 3290-3264), no level field. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kimberly-house"
+claim_hash = "e113e0597a"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no ken_kimberly_house. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 32 is { id = 'kimberly_witchaven', x = 2714, y = 3308 }, local 26,44 (2714-2688, 3308-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith-land"
+claim_hash = "a12be300d4"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no kennith_land. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 18 is { id = 'kennith_witchaven', x = 2710, y = 3283 }, local 22,19 (2710-2688, 3283-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent-land"
+claim_hash = "7b819bd2ea"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no kent_land. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 19 is { id = 'kent_witchaven', x = 2710, y = 3281, level = 1 }, local 1:22,17 (2710-2688, 3281-3264)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-hobb"
+claim_hash = "665610bab8"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_hobb. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 8 is { id = 'mayor_hobb_witchaven', x = 2711, y = 3292 }, local 23,28 (2711-2688, 3292-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-jeb"
+claim_hash = "c915fb1000"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_jeb. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 17 is { id = 'jeb_witchaven', x = 2719, y = 3304 }, local 31,40 (2719-2688, 3304-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-maledict"
+claim_hash = "7b4d102137"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_maledict. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 9 is { id = 'brother_maledict_witchaven', x = 2722, y = 3283 }, local 34,19 (2722-2688, 3283-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-oniall"
+claim_hash = "fb16301b24"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_oniall. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; line 7 is { id = 'chair_witchaven', x = 2740, y = 3310 }, local 52,46 (2740-2688, 3310-3264), no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager1-stage1-multi"
+claim_hash = "0f874cc37f"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_villager1_stage1_multi. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; lines 10 and 11 are witchaven_villager_witchaven at { x = 2715, y = 3278 } = local 27,14 and { x = 2721, y = 3292 } = local 33,28, no level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager1-stage2-multi"
+claim_hash = "6e4c5d1b93"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lines 1-6: no slug2_villager1_stage2_multi. Void witchaven.npc-spawns.toml@e235f58 has no row with that name; lines 20 and 21 are witchaven_villager_witchaven_4 at { x = 2716, y = 3278 } = local 28,14 and { x = 2722, y = 3292 } = local 34,28, no level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager2-stage1-multi"
+claim_hash = "c7ce5790b4"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 lists only chicken, caroline and holgartland spawns (lines 1-6); no slug2_villager2_stage1_multi. Void data/area/kandarin/ardougne/witchaven/witchaven.npc-spawns.toml (working-tree copy; Bash unavailable, so the e235f58 blob was not diffed) has no slug2 rows. witchaven_villager_witchaven_2 is on lines 12, 13, 14 at 2706,3287 / 2716,3289 / 2733,3284 = local (18,23) (28,25) (45,20) with origin 2688,3264. Numbers checked: lines 12, 13, 14, local 18, 23, 28, 25, 45, 20. No level field on these rows, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager2-stage2-multi"
+claim_hash = "349ccf4132"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 has no slug2_villager2_stage2_multi (only chicken, caroline, holgartland). Void witchaven.npc-spawns.toml (working-tree copy; e235f58 blob not diffed) has no slug2 rows. witchaven_villager_witchaven_5 is on lines 22, 23, 24 at 2707,3287 / 2717,3289 / 2734,3284 = local (19,23) (29,25) (46,20). Numbers checked: lines 22, 23, 24, local 19, 23, 29, 25, 46, 20. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager3-stage1-multi"
+claim_hash = "cd5849b297"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 has no slug2_villager3_stage1_multi (only chicken, caroline, holgartland). Void witchaven.npc-spawns.toml (working-tree copy; e235f58 blob not diffed) has no slug2 rows. witchaven_villager_witchaven_3 is on lines 15, 16 at 2728,3274 / 2737,3300 = local (40,10) (49,36). Numbers checked: lines 15, 16, local 40, 10, 49, 36. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-villager3-stage2-multi"
+claim_hash = "84545fa273"
+result = "ok"
+detail = "289 content/289/maps/n42_51.jm2 has no slug2_villager3_stage2_multi (only chicken, caroline, holgartland). Void witchaven.npc-spawns.toml (working-tree copy; e235f58 blob not diffed) has no slug2 rows. witchaven_villager_witchaven_6 is on line 25 at 2729,3274 = local (41,10). Numbers checked: line 25, local 41, 10. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,7 +25,72 @@ kind = "cache"
 ref = "loc:mining_site_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-juvinate-guard"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-juvinate-guard-4773"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-juvinate-guard-meiyerditch-daeyalt-mine"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-juvinate-guard-meiyerditch-daeyalt-mine-2"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-2"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-3"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-4"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-5"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-miner1"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-miner2"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-miner3"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-miner5"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-miner6"
 kind = "void"
 ref = "data/area/morytania/meiyerditch/daeyalt_mine/meiyerditch_daeyalt_mine.npc-spawns.toml@e235f58"
 
@@ -58,132 +123,146 @@ impl = "content/647/maps/l35_72.jm2:1"
 [[facts]]
 id = "npc-juvinate-guard"
 section = "spawns"
-claim = "Spawns of juvinate_guard: 647 file 2. Tiles (level:x,z): 647 [2:23,11 2:24,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named juvinate_guard; it has rows named juvinate_guard_meiyerditch_daeyalt_mine (not juvinate_guard) at Void local x,z (level: prefix only where the Void row has a level field) [2:23,11 (line 7) 2:24,15 (line 8)]"
+sources = ["void-npc-juvinate-guard"]
+status = "gap"
 see = "npcs/juvinate_guard"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:23,11 2:24,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-juvinate-guard-4773"
 section = "spawns"
-claim = "Spawns of juvinate_guard_4773: 647 file 2. Tiles (level:x,z): 647 [2:12,19 2:18,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named juvinate_guard_4773; it has rows named juvinate_guard_meiyerditch_daeyalt_mine_2 (not juvinate_guard_4773) at Void local x,z (level: prefix only where the Void row has a level field) [2:12,19 (line 9) 2:18,24 (line 10)]"
+sources = ["void-npc-juvinate-guard-4773"]
+status = "gap"
 see = "npcs/juvinate_guard_4773"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:12,19 2:18,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-juvinate-guard-meiyerditch-daeyalt-mine"
 section = "spawns"
-claim = "Spawns of juvinate_guard_meiyerditch_daeyalt_mine: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:23,11 2:24,15]"
-sources = ["void-npc"]
+claim = "Spawns of juvinate_guard_meiyerditch_daeyalt_mine inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:23,11 (line 7) 2:24,15 (line 8)]"
+sources = ["void-npc-juvinate-guard-meiyerditch-daeyalt-mine"]
 status = "gap"
 see = "npcs/juvinate_guard_meiyerditch_daeyalt_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-juvinate-guard-meiyerditch-daeyalt-mine-2"
 section = "spawns"
-claim = "Spawns of juvinate_guard_meiyerditch_daeyalt_mine_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:12,19 2:18,24]"
-sources = ["void-npc"]
+claim = "Spawns of juvinate_guard_meiyerditch_daeyalt_mine_2 inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:12,19 (line 9) 2:18,24 (line 10)]"
+sources = ["void-npc-juvinate-guard-meiyerditch-daeyalt-mine-2"]
 status = "gap"
 see = "npcs/juvinate_guard_meiyerditch_daeyalt_mine_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-meiyerditch-miner-meiyerditch-daeyalt-mine"
 section = "spawns"
-claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:24,18]"
-sources = ["void-npc"]
+claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:24,18 (line 2)]"
+sources = ["void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine"]
 status = "gap"
 see = "npcs/meiyerditch_miner_meiyerditch_daeyalt_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-meiyerditch-miner-meiyerditch-daeyalt-mine-2"
 section = "spawns"
-claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:27,23]"
-sources = ["void-npc"]
+claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_2 inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:27,23 (line 3)]"
+sources = ["void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-2"]
 status = "gap"
 see = "npcs/meiyerditch_miner_meiyerditch_daeyalt_mine_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-meiyerditch-miner-meiyerditch-daeyalt-mine-3"
 section = "spawns"
-claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:21,26]"
-sources = ["void-npc"]
+claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_3 inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:21,26 (line 4)]"
+sources = ["void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-3"]
 status = "gap"
 see = "npcs/meiyerditch_miner_meiyerditch_daeyalt_mine_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-meiyerditch-miner-meiyerditch-daeyalt-mine-4"
 section = "spawns"
-claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:15,28]"
-sources = ["void-npc"]
+claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_4 inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:15,28 (line 5)]"
+sources = ["void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-4"]
 status = "gap"
 see = "npcs/meiyerditch_miner_meiyerditch_daeyalt_mine_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-meiyerditch-miner-meiyerditch-daeyalt-mine-5"
 section = "spawns"
-claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:10,16]"
-sources = ["void-npc"]
+claim = "Spawns of meiyerditch_miner_meiyerditch_daeyalt_mine_5 inside this mapsquare (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:10,16 (line 6)]"
+sources = ["void-npc-meiyerditch-miner-meiyerditch-daeyalt-mine-5"]
 status = "gap"
 see = "npcs/meiyerditch_miner_meiyerditch_daeyalt_mine_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myreque-pt3-miner1"
 section = "spawns"
-claim = "Spawns of myreque_pt3_miner1: 647 file 1. Tiles (level:x,z): 647 [2:24,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_miner1; it has rows named meiyerditch_miner_meiyerditch_daeyalt_mine (not myreque_pt3_miner1) at Void local x,z (level: prefix only where the Void row has a level field) [2:24,18 (line 2)]"
+sources = ["void-npc-myreque-pt3-miner1"]
+status = "gap"
 see = "npcs/myreque_pt3_miner1"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:24,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myreque-pt3-miner2"
 section = "spawns"
-claim = "Spawns of myreque_pt3_miner2: 647 file 1. Tiles (level:x,z): 647 [2:27,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_miner2; it has rows named meiyerditch_miner_meiyerditch_daeyalt_mine_2 (not myreque_pt3_miner2) at Void local x,z (level: prefix only where the Void row has a level field) [2:27,23 (line 3)]"
+sources = ["void-npc-myreque-pt3-miner2"]
+status = "gap"
 see = "npcs/myreque_pt3_miner2"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:27,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myreque-pt3-miner3"
 section = "spawns"
-claim = "Spawns of myreque_pt3_miner3: 647 file 1. Tiles (level:x,z): 647 [2:21,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_miner3; it has rows named meiyerditch_miner_meiyerditch_daeyalt_mine_3 (not myreque_pt3_miner3) at Void local x,z (level: prefix only where the Void row has a level field) [2:21,26 (line 4)]"
+sources = ["void-npc-myreque-pt3-miner3"]
+status = "gap"
 see = "npcs/myreque_pt3_miner3"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:21,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myreque-pt3-miner5"
 section = "spawns"
-claim = "Spawns of myreque_pt3_miner5: 647 file 1. Tiles (level:x,z): 647 [2:15,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_miner5; it has rows named meiyerditch_miner_meiyerditch_daeyalt_mine_4 (not myreque_pt3_miner5) at Void local x,z (level: prefix only where the Void row has a level field) [2:15,28 (line 5)]"
+sources = ["void-npc-myreque-pt3-miner5"]
+status = "gap"
 see = "npcs/myreque_pt3_miner5"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:15,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myreque-pt3-miner6"
 section = "spawns"
-claim = "Spawns of myreque_pt3_miner6: 647 file 1. Tiles (level:x,z): 647 [2:10,16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_miner6; it has rows named meiyerditch_miner_meiyerditch_daeyalt_mine_5 (not myreque_pt3_miner6) at Void local x,z (level: prefix only where the Void row has a level field) [2:10,16 (line 6)]"
+sources = ["void-npc-myreque-pt3-miner6"]
+status = "gap"
 see = "npcs/myreque_pt3_miner6"
 impl = "content/647/maps/n35_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:10,16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

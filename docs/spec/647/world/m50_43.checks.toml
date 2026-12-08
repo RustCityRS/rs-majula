@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-rug-merchant-attendant"
+claim_hash = "adf06d0f79"
+result = "ok"
+detail = "Void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml line 72: { id = \"rug_merchant_attendant\", x = 3243, y = 2813 }. Local x = 3243-3200 = 43 and local z = 2813-2752 = 61, so it is inside the square at [43,61]. It is the only rug_merchant_attendant row in the file, which matches 'Void 1'. Numbers checked: 1, 43, 61, line 72. The file was read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-magic-carpet-seller7"
+claim_hash = "386157117d"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml line 72: { id = \"rug_merchant_attendant\", x = 3243, y = 2813 }. Local x = 3243-3200 = 43, local z = 2813-2752 = 61, so [43,61] at line 72 matches. The row has no level field, so no level prefix. Repo-wide grep of ~/src/void for magic_carpet_seller7 returns no files. Caveat: this checked the working-tree file, not commit e235f58 (Bash is unavailable, so the commit hash could not be verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-rat"
+claim_hash = "8ec538a749"
+result = "ok"
+detail = "Void meiyerditch_tunnels.npc-spawns.toml (working tree, not checked at commit e235f58): rat entries inside x 3584-3647, z 9664-9727 are at file lines 30 (3632,9696 = local 48,32), 31 (3629,9690 = local 45,26), 32 (3629,9683 = local 45,19), 33 (3636,9684 = local 52,20). Total 4. None has a level field. No other rat entry falls in these bounds (the other rats are at x 3476-3502, outside)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-haemalchemy-vol-1"
+claim_hash = "91f86f9d8e"
+result = "ok"
+detail = "Void meiyerditch_tunnels.item-spawns.toml (working tree, not checked at commit e235f58): line 3 is haemalchemy_vol_1 at x=3624, y=9690, delay = 15, which is local 40,26 (3624-3584, 9690-9664). It is the only ground spawn of this item in the bounds, so the count of 1 matches. The claim's delay = 15 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"

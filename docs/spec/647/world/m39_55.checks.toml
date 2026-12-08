@@ -1,0 +1,297 @@
+[[checks]]
+fact = "npc-barbarian"
+claim_hash = "a03117f127"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 lines 1,5,6,7,9,10 are the six 'barbarian' spawns at 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count 6 and tile list match the claim. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-woman"
+claim_hash = "f0fc167dac"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 lines 8 and 11: barbarian_woman at 0 52 38 and 0 54 43. Count 2 and tiles match. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbguard1"
+claim_hash = "2cc6f9e35b"
+result = "ok"
+detail = "s289-n (content/289/maps/n39_55.jm2, lines 3-4): '0 48 47: barbguard1' and '0 48 51: barbguard1'. Count 2 and tiles [0:48,47 0:48,51] match. 289 is later code, so only the content was judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-questscorpionb"
+claim_hash = "3fede92502"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 line 12: \"0 56 50: questscorpionb\". This is the only questscorpionb line in the file, so it is 1 spawn at level 0, (56,50)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "b3284182fb"
+result = "ok"
+detail = "289 content/289/maps/o39_55.jm2 lines 1-4: \"0 56 54: woodplank 1\", \"0 57 55: woodplank 1\", \"0 58 54: woodplank 1\", \"0 60 53: woodplank 1\". That is 4 spawns at level 0, (56,54), (57,55), (58,54), (60,53), and no other woodplank lines in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "1da0c573a2"
+result = "ok"
+detail = "289 n39_55.jm2 lines 13-15: chicken at 0 57 42, 0 57 45, 0 58 43 = 3 spawns, matching '289 3' and tiles [0:57,42 0:57,45 0:58,43]. Void data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml line 272: chicken at x=2554,y=3563 = local [58,43]. Other chicken rows (lines 230-278) are outside the square bounds, so Void 1 matches. Numbers: 3, line 272, local 58,43 match. Working tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-commander-connad-barbarian-outpost"
+claim_hash = "a37dddfc0c"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 18: commander_connad_barbarian_outpost at x=2536,y=3577 = local [40,57]; only row, inside the square bounds, count 1. 289 n39_55.jm2 has no spawn named commander_connad_barbarian_outpost. Numbers: line 18, local 40,57, count 1 match. Working tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-barbarian-outpost"
+claim_hash = "85e1f02935"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml lines 7-9: three fishing_spot_barbarian_outpost rows at (2498,3547), (2511,3562), (2516,3575), which are local 2,27 / 15,42 / 20,55, all inside the square bounds (count 3). 289 content/289/maps/n39_55.jm2 has no spawn named fishing_spot_barbarian_outpost. Read from the working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gunnjorn"
+claim_hash = "2f74501a92"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 line 2: '0 44 28: gunnjorn' (count 1). Void barbarian_outpost.npc-spawns.toml line 2: gunnjorn at (2540,3548), which is local 44,28 (count 1). Read from the working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-paldon"
+claim_hash = "4feec2c052"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 22: private_paldon at (2526,3575), which is local 30,55 (count 1). 289 content/289/maps/n39_55.jm2 has no spawn named private_paldon. Read from the working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-pendron"
+claim_hash = "2b4e0e3296"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 20: private_pendron at (2525,3564), which is local 29,44 (count 1). 289 content/289/maps/n39_55.jm2 has no spawn named private_pendron. Read from the working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-pierreb"
+claim_hash = "a028270e4d"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml (working-tree copy; pinned @e235f58 not checked) line 21: { id = 'private_pierreb', x = 2520, y = 3568 }. Local = 2520-2496 = 24, 3568-3520 = 48, so [24,48 (line 21)] matches; only one private_pierreb row, so Void 1 matches. Mapsquare bounds 2496-2559 / 3520-3583 match the claim. 289 content/289/maps/n39_55.jm2: full-file grep for 'pierreb' returned no match, so 'no spawn named private_pierreb' holds. Numbers checked: 24, 48, 21, 1, 2496, 2559, 3520, 3583 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "724d21f153"
+result = "ok"
+detail = "Void barbarian_outpost.item-spawns.toml (working-tree copy; pinned @e235f58 not checked) lines 3-6, all plank with delay = 100: line 3 x=2550,y=3575 -> local 54,55; line 4 x=2553,y=3576 -> 57,56; line 5 x=2554,y=3575 -> 58,55; line 6 x=2556,y=3573 -> 60,53. Four rows, so Void 4 matches; delay = 100 matches on every row. Numbers checked: 4, 54, 55, 57, 56, 58, 60, 53, 3, 4, 5, 6, 100, 2496, 2559, 3520, 3583 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-39-55-saltfish"
+claim_hash = "ea255021d8"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 is 15 rows (lines 1-15) and has no saltfish row. Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml@e235f58 lines 7, 8, 9 are fishing_spot_barbarian_outpost at 2498,3547 / 2511,3562 / 2516,3575, which are local 2,27 / 15,42 / 20,55. No 0_39_55_saltfish row exists in the Void file. Void rows have no level field. Numbers 2, 27, 15, 42, 20, 55 and lines 7, 8, 9 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-alberich"
+claim_hash = "12745a277d"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 10: barbarian_alberich at 2546,3560, which is local 50,40 and inside the square bounds. Count of 1 matches. 289 n39_55.jm2 has no barbarian_alberich. It has 6 barbarian rows at lines 1, 5, 6, 7, 9, 10: 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count of 6 matches. Numbers 1, 50, 40, 10, 6 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-brunnhilde"
+claim_hash = "0aefe299c3"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 15: barbarian_brunnhilde at 2550,3563, which is local 54,43. Count of 1 matches. 289 n39_55.jm2 has no barbarian_brunnhilde. It has 2 barbarian_woman rows at lines 8 and 11: 0 52 38 and 0 54 43. Count of 2 matches. Numbers 1, 54, 43, 15, 2 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-edelschwarz"
+claim_hash = "f42092d78c"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 16: barbarian_edelschwarz at 2548,3558, which is local 52,38. Count of 1 matches. 289 n39_55.jm2 has no barbarian_edelschwarz. It has 2 barbarian_woman rows at lines 8 and 11: 0 52 38 and 0 54 43. Count of 2 matches. Numbers 1, 52, 38, 16, 2 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-fafner"
+claim_hash = "31ad82de02"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 11: barbarian_fafner at 2546,3565, which is local 50,45. Count of 1 matches. 289 n39_55.jm2 has no barbarian_fafner. It has 6 barbarian rows at lines 1, 5, 6, 7, 9, 10: 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count of 6 matches. Numbers 1, 50, 45, 11, 6 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-fasolt"
+claim_hash = "c9b7a0afe0"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 12: barbarian_fasolt at 2549,3566, which is local 53,46. Count of 1 matches. 289 n39_55.jm2 has no barbarian_fasolt. It has 6 barbarian rows at lines 1, 5, 6, 7, 9, 10: 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count of 6 matches. Numbers 1, 53, 46, 12, 6 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-guard"
+claim_hash = "85890118f1"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 lines 3 and 4: barbarian_guard at 2544,3567 and 2544,3571, which are local 48,47 and 48,51. Count of 2 matches. 289 n39_55.jm2 has no barbarian_guard. It has 2 barbguard1 rows at lines 3 and 4: 0 48 47 and 0 48 51. Count of 2 matches. Numbers 2, 48, 47, 51, 3, 4 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-minarch"
+claim_hash = "b078a0441c"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 14: barbarian_minarch at 2544,3577, which is local 48,57. Count of 1 matches. 289 n39_55.jm2 has no barbarian_minarch. It has 6 barbarian rows at lines 1, 5, 6, 7, 9, 10: 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count of 6 matches. Numbers 1, 48, 57, 14, 6 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-siegfried"
+claim_hash = "b8fe41689d"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml@e235f58 line 13: barbarian_siegfried at 2549,3570, which is local 53,50. Count of 1 matches. 289 n39_55.jm2 has no barbarian_siegfried. It has 6 barbarian rows at lines 1, 5, 6, 7, 9, 10: 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50. Count of 6 matches. Numbers 1, 53, 50, 13, 6 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-03"
+claim_hash = "ac57ef67f9"
+result = "ok"
+detail = "289 n39_55.jm2 has no barbassault_barbarian_army_03 row (grep for barbassault returned nothing). Void barbarian_outpost.npc-spawns.toml@e235f58 has no barbassault_barbarian_army_03 row. Its line 20 is private_pendron at 2525,3564, which is local 29,44 with no level field. Numbers 29, 44, 20 all match. Void and 289 are later code, so no date check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-04"
+claim_hash = "54fa94dcf3"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 lines 1-15 are the whole file; no row named barbassault_barbarian_army_04. Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml line 21: private_pierreb at x=2520,y=3568, local 24,48 (2496/3520 origin). No barbassault row in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-05"
+claim_hash = "44fcc2af58"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 lines 1-15; no row named barbassault_barbarian_army_05. Void barbarian_outpost.npc-spawns.toml line 22: private_paldon at x=2526,y=3575, local 30,55. No barbassault row in the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-captain"
+claim_hash = "42be18a6b6"
+result = "ok"
+detail = "289 n39_55.jm2 lines 1,5,6,7,9,10 are barbarian at 0 38 48, 0 48 57, 0 50 40, 0 50 45, 0 53 46, 0 53 50 (6 rows); no barbassault_barbarian_captain row. Void barbarian_outpost.npc-spawns.toml line 19: captain_cain_barbarian_outpost at x=2534,y=3568, local 38,48; no barbassault row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-commander"
+claim_hash = "2623c18afc"
+result = "ok"
+detail = "289 n39_55.jm2: no row named barbassault_barbarian_commander. Void barbarian_outpost.npc-spawns.toml line 18: commander_connad_barbarian_outpost at x=2536,y=3577, local 40,57; no barbassault row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-cain-barbarian-outpost"
+claim_hash = "ea544de330"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 19: captain_cain_barbarian_outpost at x=2534,y=3568, local 38,48 (inside 2496-2559 / 3520-3583; only in-bounds row with this name, count 1). 289 n39_55.jm2: no row named captain_cain_barbarian_outpost; barbarian rows at 0 38 48 etc. (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "a4b854f0fe"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml lines 5-6: chicken_brown at x=2553,y=3562 (local 57,42) and x=2553,y=3565 (local 57,45); both in bounds, count 2. 289 n39_55.jm2 lines 13-15: chicken at 0 57 42, 0 57 45, 0 58 43 (3 rows); no chicken_brown row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-1"
+claim_hash = "2eb7f532ff"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 10: barbarian_alberich at x=2546,y=3560, local 50,40; no fai_barbarian_1 row. 289 n39_55.jm2 line 6: barbarian at 0 50 40 (6 barbarian rows in file); no fai_barbarian_1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-2"
+claim_hash = "bc8a61ae5b"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 11: barbarian_fafner at x=2546,y=3565, local 50,45; no fai_barbarian_2 row. 289 n39_55.jm2 line 7: barbarian at 0 50 45; no fai_barbarian_2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-3"
+claim_hash = "2fea4ddc1e"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 12: barbarian_fasolt at x=2549,y=3566, local 53,46; no fai_barbarian_3 row. 289 n39_55.jm2 line 9: barbarian at 0 53 46; no fai_barbarian_3 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-5"
+claim_hash = "f3cf2a9c78"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml line 13: barbarian_siegfried at x=2549,y=3570, local 53,50; no fai_barbarian_5 row. 289 n39_55.jm2 line 10: barbarian at 0 53 50; no fai_barbarian_5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-8"
+claim_hash = "acedaa8d09"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 (full file, 15 rows): no row named fai_barbarian_8. Rows named barbarian at 0:38,48 (line 1), 0:48,57 (line 5), 0:50,40 (line 6), 0:50,45 (line 7), 0:53,46 (line 9), 0:53,50 (line 10): 6 rows, all match. Void data/area/kandarin/barbarian_outpost/barbarian_outpost.npc-spawns.toml: no fai_barbarian_8. barbarian_minarch at x=2544,z=3577 gives local 48,57 (line 14), matching. Numbers checked: 6 rows, 0:38,48, 0:48,57, 0:50,40, 0:50,45, 0:53,46, 0:53,50, 48,57, line 14. Caveat: I read the Void working-tree file, not the e235f58 revision named in the source; that revision was not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-1"
+claim_hash = "8489068128"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 (full file, 15 rows): no row named fai_barbarian_female_1. barbarian_woman rows at 0:52,38 (line 8) and 0:54,43 (line 11): 2 rows, match. Void barbarian_outpost.npc-spawns.toml: no fai_barbarian_female_1. barbarian_brunnhilde at x=2550,z=3563 gives local 54,43 (line 15), matching. Numbers checked: 2 rows, 0:54,43, 0:52,38, 54,43, line 15. Caveat: Void working-tree file read, not the e235f58 revision; not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-3"
+claim_hash = "082037c591"
+result = "ok"
+detail = "289 content/289/maps/n39_55.jm2 (full file, 15 rows): no row named fai_barbarian_female_3. barbarian_woman rows at 0:52,38 (line 8) and 0:54,43 (line 11): 2 rows, match. Void barbarian_outpost.npc-spawns.toml: no fai_barbarian_female_3. barbarian_edelschwarz at x=2548,z=3558 gives local 52,38 (line 16), matching. Numbers checked: 2 rows, 0:52,38, 0:54,43, 52,38, line 16. Caveat: Void working-tree file read, not the e235f58 revision; not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kharid-scorpion-barbarian-outpost"
+claim_hash = "b464b3b73c"
+result = "ok"
+detail = "Void barbarian_outpost.npc-spawns.toml: one kharid_scorpion_barbarian_outpost row at x=2552,z=3570 (line 17), local 56,50, inside the square bounds 2496-2559 / 3520-3583; count 1, matches. 289 content/289/maps/n39_55.jm2 (full file, 15 rows): no row named kharid_scorpion_barbarian_outpost; questscorpionb at 0:56,50 (line 12), 1 row, matches. Numbers checked: count 1, 56,50, line 17, 1 row, 0:56,50, line 12. Caveat: Void working-tree file read, not the e235f58 revision; not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

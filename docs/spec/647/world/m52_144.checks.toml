@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-high-priest-of-scabaras-scabaras-dungeon"
+claim_hash = "2b0b85f3c5"
+result = "ok"
+detail = "Void data/area/kharidian_desert/ullek/scabaras_dungeon/scabaras_dungeon.npc-spawns.toml@e235f58 line 34: { id = high_priest_of_scabaras_scabaras_dungeon, x = 3368, y = 9263, level = 1 }. Local x = 3368-3328 = 40, z = 9263-9216 = 47, so 1:40,47. Only row with this id. Numbers checked: count 1 (found), 40 and 47 (found), level 1 (found), line 34 (found). Square bounds 3328/3391/9216/9279 come from the claim header, not the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-lancer"
+claim_hash = "e395622932"
+result = "ok"
+detail = "Void file @e235f58 lines 17-24, all scabaras_lancer rows, converted with local = world - (3328, 9216): line 17 3361,9238 -> 33,22; line 18 3363,9241 -> 35,25; line 19 3373,9241 -> 45,25; line 20 3374,9225 -> 46,9; line 21 3379,9230 -> 51,14; line 22 3383,9232 -> 55,16; line 23 3387,9229 -> 59,13; line 24 3389,9236 -> 61,20. All 8 rows are inside the square; no lancer row lies outside it. Numbers checked: count 8 (found), level 1 (found), all 16 coordinates and lines 17-24 (found). Square bounds come from the claim header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-mage-scabaras-dungeon"
+claim_hash = "c3a4886d00"
+result = "ok"
+detail = "Void file @e235f58 line 25: { id = scabaras_mage_scabaras_dungeon, x = 3366, y = 9254, level = 1 } -> local 38,38. Lines 26 (x 3398) and 27 (x 3409) are outside the square. Numbers checked: count 1 (found), 38 and 38 (found), level 1 (found), line 25 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-mage-scabaras-dungeon-2"
+claim_hash = "5437e7ab6b"
+result = "ok"
+detail = "Void file @e235f58 lines 28-30, scabaras_mage_scabaras_dungeon_2 rows: line 28 3363,9231 -> 35,15; line 29 3369,9254 -> 41,38; line 30 3370,9226 -> 42,10. Lines 31 (x 3397) and 32 (x 3408) are outside the square. Numbers checked: count 3 (found), level 1 (found), all six coordinates (found), lines 28, 29, 30 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-ranger"
+claim_hash = "8dd21c57bc"
+result = "ok"
+detail = "Void file @e235f58 lines 8-16, all scabaras_ranger rows: line 8 3358,9233 -> 30,17; line 9 3363,9246 -> 35,30; line 10 3369,9233 -> 41,17; line 11 3373,9246 -> 45,30; line 12 3377,9244 -> 49,28; line 13 3381,9225 -> 53,9; line 14 3389,9241 -> 61,25; line 15 3391,9230 -> 63,14; line 16 3391,9237 -> 63,21. All 9 are inside the square. Lines 2-7 are scarab_larva rows, not rangers. Numbers checked: count 9 (found), level 1 (found), all 18 coordinates (found), lines 8-16 (found)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-scab-hp"
+claim_hash = "92064ddf4d"
+result = "ok"
+detail = "Void e235f58 (working tree; .git/logs/HEAD shows clone at e235f58), scabaras_dungeon.npc-spawns.toml: grep for 'scab_' gives 0 matches, so no scab_hp row. Only high_priest_of_scabaras_scabaras_dungeon matches, line 34: x=3368, y=9263, level=1. Local = (3368-3328, 9263-9216) = (40,47); level field present so '1:' prefix. Numbers checked: 3328, 3391, 9216, 9279 (square bounds, 52*64 and 144*64, not stated in the Void file), 1, 40, 47, 34 all match. Only this row is inside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-archer"
+claim_hash = "3998f63cbf"
+result = "ok"
+detail = "Void e235f58 (working tree; HEAD clone at e235f58), scabaras_dungeon.npc-spawns.toml: grep for 'scab_' gives 0 matches, so no scab_insectoid_archer row. scabaras_ranger rows in square, lines 8-16, all level=1: (3358,9233)->1:30,17 L8; (3363,9246)->1:35,30 L9; (3369,9233)->1:41,17 L10; (3373,9246)->1:45,30 L11; (3377,9244)->1:49,28 L12; (3381,9225)->1:53,9 L13; (3389,9241)->1:61,25 L14; (3391,9230)->1:63,14 L15; (3391,9237)->1:63,21 L16. Numbers checked: 3328, 3391, 9216, 9279, 1, all 9 local coordinates, lines 8-16 match. Count 9 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-lancer"
+claim_hash = "bbd0e00e7d"
+result = "ok"
+detail = "Void e235f58 (working tree; HEAD clone at e235f58), scabaras_dungeon.npc-spawns.toml: grep for 'scab_' gives 0 matches, so no scab_insectoid_lancer row. scabaras_lancer rows in square, lines 17-24, all level=1: (3361,9238)->1:33,22 L17; (3363,9241)->1:35,25 L18; (3373,9241)->1:45,25 L19; (3374,9225)->1:46,9 L20; (3379,9230)->1:51,14 L21; (3383,9232)->1:55,16 L22; (3387,9229)->1:59,13 L23; (3389,9236)->1:61,20 L24. Numbers checked: 3328, 3391, 9216, 9279, 1, all 8 local coordinates, lines 17-24 match. Count 8 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-mage"
+claim_hash = "23ac2bdcd2"
+result = "ok"
+detail = "Void e235f58 (working tree; HEAD clone at e235f58), scabaras_dungeon.npc-spawns.toml: grep for 'scab_' gives 0 matches, so no scab_insectoid_mage row. scabaras_mage_scabaras_dungeon in square: (3366,9254) -> 1:38,38, line 25, level=1. The other two rows of that id (lines 26-27, x=3398 and x=3409) are outside x 3328-3391. Numbers checked: 3328, 3391, 9216, 9279, 1, 38, 38, 25 all match. Count 1 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-mage-b"
+claim_hash = "79c6356c2a"
+result = "ok"
+detail = "Void e235f58 (working tree; HEAD clone at e235f58), scabaras_dungeon.npc-spawns.toml: grep for 'scab_' gives 0 matches, so no scab_insectoid_mage_b row. scabaras_mage_scabaras_dungeon_2 rows in square, all level=1, members=true: (3363,9231)->1:35,15 L28; (3369,9254)->1:41,38 L29; (3370,9226)->1:42,10 L30. The rows at lines 31-32 (x=3397 and x=3408) are outside the square. Numbers checked: 3328, 3391, 9216, 9279, 1, 35, 15, 41, 38, 42, 10, lines 28-30 all match. Count 3 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"

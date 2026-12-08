@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-blast-furnace-foreman"
+claim_hash = "b4bb7d10b4"
+result = "ok"
+detail = "Void data/minigame/blast_furnace/blast_furnace.npc-spawns.toml line 2: { id = blast_furnace_foreman, x = 1944, y = 4958 }. Local = (1944-1920, 4958-4928) = (24,30). One row in the file, so the count is 1. Matches claim 'Void 1', [24,30 (line 2)]. Read from the working tree of ~/src/void; could not confirm the @e235f58 commit (Bash unavailable). No other Void file places blast_furnace_foreman."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jorzik"
+claim_hash = "5569019a73"
+result = "ok"
+detail = "Void blast_furnace.npc-spawns.toml line 4: { id = jorzik, x = 1939, y = 4968 }. Local = (19,40). One row, count 1. Matches claim 'Void 1', [19,40 (line 4)]. No other Void spawn row for jorzik. Working tree read; @e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ordan"
+claim_hash = "9f8d777287"
+result = "ok"
+detail = "Void blast_furnace.npc-spawns.toml line 3: { id = ordan, x = 1936, y = 4966 }. Local = (16,38). One row, count 1. Matches claim 'Void 1', [16,38 (line 3)]. No other Void spawn row for ordan. Working tree read; @e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "f762cdf770"
+result = "ok"
+detail = "Void blast_furnace.item-spawns.toml line 4: { id = bucket, x = 1943, y = 4956, delay = 100 }. Local = (23,28). One row, count 1. Matches claim 'Void 1', [23,28 (line 4)], and 'delay = 100'. Grep for bucket/spade rows inside x 1920-1983, z 4928-4991 across ~/src/void/data finds only this file. Working tree read; @e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "466f45628d"
+result = "ok"
+detail = "Void blast_furnace.item-spawns.toml line 3: { id = spade, x = 1951, y = 4964, delay = 100 }. Local = (31,36). One row, count 1. Matches claim 'Void 1', [31,36 (line 3)], and 'delay = 100'. Grep for bucket/spade rows inside the square across ~/src/void/data finds only this file. Working tree read; @e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blast-furnace-instructor"
+claim_hash = "64f802d170"
+result = "ok"
+detail = "void data/minigame/blast_furnace/blast_furnace.npc-spawns.toml (working tree; e235f58 not checked, Bash disabled). Rows: line 2 { id = \"blast_furnace_foreman\", x = 1944, y = 4958 } -> local 24,30 (1944-1920, 4958-4928). No row named blast_furnace_instructor in this file; a repo-wide grep finds no blast_furnace_instructor at all. Numbers checked: 1920-1983 and 4928-4991 are task bounds (rows lie inside them, not stated in source); 24,30 matches; line 2 matches. No level field on the row, so no level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smithing-guild-buyer"
+claim_hash = "25551e91fc"
+result = "ok"
+detail = "void data/minigame/blast_furnace/blast_furnace.npc-spawns.toml (working tree; e235f58 not checked, Bash disabled). Row: line 4 { id = \"jorzik\", x = 1939, y = 4968 } -> local 19,40 (1939-1920, 4968-4928). No row named smithing_guild_buyer in this file; repo-wide grep finds no smithing_guild_buyer. Numbers checked: 19,40 matches; line 4 matches; bounds are task bounds (row inside them). No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smithing-guild-ore-seller"
+claim_hash = "d284e3657b"
+result = "ok"
+detail = "void data/minigame/blast_furnace/blast_furnace.npc-spawns.toml (working tree; e235f58 not checked, Bash disabled). Row: line 3 { id = \"ordan\", x = 1936, y = 4966 } -> local 16,38 (1936-1920, 4966-4928). No row named smithing_guild_ore_seller in this file; repo-wide grep finds no smithing_guild_ore_seller. Numbers checked: 16,38 matches; line 3 matches; bounds are task bounds (row inside them). No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

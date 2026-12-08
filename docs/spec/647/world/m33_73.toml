@@ -50,14 +50,39 @@ kind = "cache"
 ref = "loc:dugupsoil1_upass"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n33_73.jm2"
+
+[[sources]]
+id = "void-npc-giant-bat-ibans-lair"
 kind = "void"
 ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n33_73.jm2"
+id = "void-npc-half-soulless-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-non-combat-bat"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-souless"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-soulless-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-soulman"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-iban"
@@ -115,57 +140,62 @@ impl = "content/647/maps/l33_73.jm2:1"
 [[facts]]
 id = "npc-giant-bat-ibans-lair"
 section = "spawns"
-claim = "Spawns of giant_bat_ibans_lair: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [1:15,7 1:17,41 1:33,4 1:34,19 1:37,39 1:49,48 +1]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat_ibans_lair inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:15,7 (line 31) 1:17,41 (line 32) 1:33,4 (line 33) 1:34,19 (line 34) 1:37,39 (line 35) 1:49,48 (line 36) 1:53,23 (line 37)]. The 289 map file for this square has no spawn named giant_bat_ibans_lair; it has rows named non_combat_bat (not giant_bat_ibans_lair) at level:x,z [1:15,7 1:20,40 1:31,3 1:34,19 1:37,39 1:49,48 1:53,20] (7 rows in the file)"
+sources = ["s289-n", "void-npc-giant-bat-ibans-lair"]
 status = "gap"
 see = "npcs/giant_bat_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-half-soulless-ibans-lair"
 section = "spawns"
-claim = "Spawns of half_soulless_ibans_lair: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 +10]"
-sources = ["void-npc"]
+claim = "Spawns of half_soulless_ibans_lair inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:8,36 (line 46) 1:9,42 (line 47) 1:10,23 (line 48) 1:10,48 (line 49) 1:11,29 (line 50) 1:16,47 (line 51) 1:17,26 (line 52) 1:17,35 (line 53) 1:17,53 (line 54) 1:22,30 (line 55) 1:24,46 (line 56) 1:25,53 (line 57) 1:27,25 (line 58) 1:29,37 (line 59) 1:33,31 (line 60) 1:33,49 (line 61)]. The 289 map file for this square has no spawn named half_soulless_ibans_lair; it has rows named soulman (not half_soulless_ibans_lair) at level:x,z [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 1:17,26 1:17,35 1:17,53 1:22,30 1:24,46 1:25,53 1:27,25 1:29,37 1:33,31 1:33,49] (16 rows in the file)"
+sources = ["s289-n", "void-npc-half-soulless-ibans-lair"]
 status = "gap"
 see = "npcs/half_soulless_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-non-combat-bat"
 section = "spawns"
-claim = "Spawns of non_combat_bat: 647 file 7, 289 7. Tiles (level:x,z): 647 [1:15,7 1:17,41 1:33,4 1:34,19 1:37,39 1:49,48 +1]; 289 [1:15,7 1:20,40 1:31,3 1:34,19 1:37,39 1:49,48 +1]"
-sources = ["s289-n"]
+claim = "Spawns of non_combat_bat inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [1:15,7 1:20,40 1:31,3 1:34,19 1:37,39 1:49,48 +1]"
+sources = ["s289-n", "void-npc-non-combat-bat"]
 status = "gap"
 see = "npcs/non_combat_bat"
 impl = "content/647/maps/n33_73.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 1:20,40 1:31,3 1:53,20; 647 spawns not in 289: 1:17,41 1:33,4 1:53,23"
+note = "ours (647 spawn file, impl): 7 at [1:15,7 1:17,41 1:33,4 1:34,19 1:37,39 1:49,48 +1]; IMPL GAP: 289 spawns not in 647: 1:20,40 1:31,3 1:53,20; 647 spawns not in 289: 1:17,41 1:33,4 1:53,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-souless"
 section = "spawns"
-claim = "Spawns of souless: 647 file 5, 289 5. Tiles (level:x,z): 647 [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17]; 289 [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17]"
-sources = ["s289-n"]
+claim = "Spawns of souless inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17]"
+sources = ["s289-n", "void-npc-souless"]
 status = "gap"
 see = "npcs/souless"
 impl = "content/647/maps/n33_73.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-soulless-ibans-lair"
 section = "spawns"
-claim = "Spawns of soulless_ibans_lair: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17]"
-sources = ["void-npc"]
+claim = "Spawns of soulless_ibans_lair inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:42,14 (line 41) 1:42,23 (line 42) 1:43,36 (line 43) 1:45,27 (line 44) 1:49,17 (line 45)]. The 289 map file for this square has no spawn named soulless_ibans_lair; it has rows named souless (not soulless_ibans_lair) at level:x,z [1:42,14 1:42,23 1:43,36 1:45,27 1:49,17] (5 rows in the file)"
+sources = ["s289-n", "void-npc-soulless-ibans-lair"]
 status = "gap"
 see = "npcs/soulless_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-soulman"
 section = "spawns"
-claim = "Spawns of soulman: 647 file 16, 289 16. Tiles (level:x,z): 647 [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 +10]; 289 [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 +10]"
-sources = ["s289-n"]
+claim = "Spawns of soulman inside this mapsquare (world x 2112-2175, z 4672-4735; Void rows outside these bounds belong to other squares): 289 16. Tiles: 289 level:x,z [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 +10]"
+sources = ["s289-n", "void-npc-soulman"]
 status = "gap"
 see = "npcs/soulman"
 impl = "content/647/maps/n33_73.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [1:8,36 1:9,42 1:10,23 1:10,48 1:11,29 1:16,47 +10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

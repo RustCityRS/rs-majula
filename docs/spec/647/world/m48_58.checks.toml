@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "cde2494909"
+result = "ok"
+detail = "content/289/maps/n48_58.jm2 (289 code) has 26 lines, all 'level x z: hobgoblin_unarmed' with level 0. The first six, 0 3 36, 0 4 62, 0 6 30, 0 6 42, 0 6 52, 0 8 38, match the claim's listed tiles, and the remaining 20 lines make up the '+20'. Judged as later 289 code: the code says the claim, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-axe-shield-85"
+claim_hash = "d8e2cec2e3"
+result = "ok"
+detail = "Void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml (read from working tree ~/src/void; commit e235f58 not checked, Bash unavailable): skeleton_axe_shield_85 at line 3 (3092,3717), line 7 (3105,3721), line 8 (3113,3740). Count 3. Local x,z = x-3072, z-3712: 20,5 / 33,9 / 41,28. All inside 3072-3135 x 3712-3775. Rows have no level field. 289 content/289/maps/n48_58.jm2 has no skeleton or sos_death line (only hobgoblin_unarmed), matching 'no spawn named'. Numbers checked: 3, lines 3/7/8, 20,5, 33,9, 41,28, 3072, 3135, 3712, 3775 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-hammer-shield"
+claim_hash = "c9bf4954d6"
+result = "ok"
+detail = "Void bounty_hunter.npc-spawns.toml (working tree; e235f58 not checked): skeleton_hammer_shield at line 5 (3097,3728), line 10 (3128,3719), line 12 (3130,3754). Count 3. Local: 25,16 / 56,7 / 58,42. All in bounds. 289 n48_58.jm2 has no skeleton line. Numbers checked: 3, lines 5/10/12, 25,16, 56,7, 58,42, bounds (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-85"
+claim_hash = "05081ecd99"
+result = "ok"
+detail = "Void bounty_hunter.npc-spawns.toml (working tree; e235f58 not checked): skeleton_sword_shield_85 at line 4 (3096,3738), line 6 (3102,3716), line 9 (3118,3733), line 11 (3128,3741). Count 4. Local: 24,26 / 30,4 / 46,21 / 56,29. All in bounds. 289 n48_58.jm2 has no skeleton line. Numbers checked: 4, lines 4/6/9/11, 24,26, 30,4, 46,21, 56,29, bounds (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sos-death-skeleton-armed"
+claim_hash = "c611233e94"
+result = "ok"
+detail = "289 content/289/maps/n48_58.jm2 lines 1-26 are all hobgoblin_unarmed; no sos_death_skeleton_armed row. Void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 has no sos_death match anywhere in ~/src/void. Its skeleton_hammer_shield rows at local 25,16 (line 5), 56,7 (line 10), 58,42 (line 12) match the claim exactly (world 3097,3728 / 3128,3719 / 3130,3754). Void rows have no level field. 289 and Void are not 2011 sources, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-death-skeleton-armed2"
+claim_hash = "c86e940592"
+result = "ok"
+detail = "289 content/289/maps/n48_58.jm2 lines 1-26 are all hobgoblin_unarmed; no sos_death_skeleton_armed2 row. Void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 has no sos_death match anywhere in ~/src/void. Its skeleton_axe_shield_85 rows at local 20,5 (line 3), 33,9 (line 7), 41,28 (line 8) match the claim exactly (world 3092,3717 / 3105,3721 / 3113,3740). No level field. 289 and Void are not 2011 sources, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-death-skeleton-armed3"
+claim_hash = "7731396b86"
+result = "ok"
+detail = "289 content/289/maps/n48_58.jm2 lines 1-26 are all hobgoblin_unarmed; no sos_death_skeleton_armed3 row. Void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 has no sos_death match anywhere in ~/src/void. Its skeleton_sword_shield_85 rows at local 24,26 (line 4), 30,4 (line 6), 46,21 (line 9), 56,29 (line 11) match the claim exactly (world 3096,3738 / 3102,3716 / 3118,3733 / 3128,3741). No level field. 289 and Void are not 2011 sources, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

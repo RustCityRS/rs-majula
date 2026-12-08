@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-ice-troll-female-fremennik-isle"
+claim_hash = "d90e9c7393"
+result = "ok"
+detail = "Void fremennik_isle.npc-spawns.toml@e235f58 lines 46-54 are ice_troll_female_fremennik_isle rows inside x 2304-2367, z 3840-3903. Local tiles (x-2304, z-3840): line 46 2318,3891 -> 14,51; line 47 2321,3894 -> 17,54; line 48 2327,3858 -> 23,18; line 49 2342,3894 -> 38,54; line 50 2343,3890 -> 39,50; line 51 2346,3863 -> 42,23; line 52 2355,3865 -> 51,25; line 53 2361,3894 -> 57,54; line 54 2362,3890 -> 58,50. Count 9. Lines 55-57 (x 2374, 2377, 2403) are outside the square. Rows have no level field, so no level prefix. Numbers checked: 2304, 2367, 3840, 3903, 9, lines 46-54, and all nine tile pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-grunt-fremennik-isle"
+claim_hash = "2f3220641b"
+result = "ok"
+detail = "Void fremennik_isle.npc-spawns.toml@e235f58 lines 58-60 are ice_troll_grunt_fremennik_isle rows inside the square. Local tiles: line 58 2323,3892 -> 19,52; line 59 2341,3890 -> 37,50; line 60 2364,3891 -> 60,51. Count 3. Line 61 (x 2379) is outside. Rows have no level field. Numbers checked: 2304, 2367, 3840, 3903, 3, lines 58-60, and all three tile pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-fremennik-isle"
+claim_hash = "4f796f5a86"
+result = "ok"
+detail = "Void fremennik_isle.npc-spawns.toml@e235f58 lines 36-41 are ice_troll_male_fremennik_isle rows inside the square. Local tiles: line 36 2320,3889 -> 16,49; line 37 2324,3860 -> 20,20; line 38 2343,3861 -> 39,21; line 39 2344,3893 -> 40,53; line 40 2351,3865 -> 47,25; line 41 2359,3892 -> 55,52. Count 6. Lines 42-45 (x 2376-2408) are outside. Rows have no level field. Numbers checked: 2304, 2367, 3840, 3903, 6, lines 36-41, and all six tile pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-fremennik-isle"
+claim_hash = "ef20db4712"
+result = "ok"
+detail = "Void fremennik_isle.npc-spawns.toml@e235f58 lines 26-31 are ice_troll_runt_fremennik_isle rows inside the square. Local tiles: line 26 2321,3891 -> 17,51; line 27 2325,3862 -> 21,22; line 28 2340,3892 -> 36,52; line 29 2341,3862 -> 37,22; line 30 2354,3863 -> 50,23; line 31 2362,3892 -> 58,52. Count 6. Lines 32-35 (x 2374-2406) are outside. Rows have no level field. Numbers checked: 2304, 2367, 3840, 3903, 6, lines 26-31, and all six tile pairs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iceberg-fremennik-isle"
+claim_hash = "ca2cb55a50"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/fremennik_isle.npc-spawns.toml (read from the working tree; Bash was unavailable, so commit e235f58 was not checked directly). Rows with id iceberg_fremennik_isle inside world x 2304-2367, z 3840-3903: line 2 (2317,3870), line 3 (2327,3879), line 4 (2337,3868), line 5 (2342,3881), line 6 (2366,3877). Local (x-2304, y-3840): 13,30; 23,39; 33,28; 38,41; 62,37. Count 5. Line 7 (2392,3877) is outside the square. No level fields on these rows. Numbers checked: 2304, 2367, 3840, 3903, 5, 13, 30, 23, 39, 33, 28, 38, 41, 62, 37, lines 2-6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iceberg-fremennik-isle-2"
+claim_hash = "a8e6560b54"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/fremennik_isle.npc-spawns.toml (read from the working tree; Bash was unavailable, so commit e235f58 was not checked directly). Rows with id iceberg_fremennik_isle_2 inside world x 2304-2367, z 3840-3903: line 10 (2311,3866), line 11 (2334,3875), line 12 (2356,3879). Local (x-2304, y-3840): 7,26; 30,35; 52,39. Count 3. Line 13 (2378,3877) is outside the square. No level fields on these rows. Numbers checked: 2304, 2367, 3840, 3903, 3, 7, 26, 30, 35, 52, 39, lines 10-12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fris-baby-troll-pc"
+claim_hash = "dea254b8f5"
+result = "wrong"
+detail = "Void data/area/fremennik_province/fremennik_isles/fremennik_isle.npc-spawns.toml, lines 26-31 (working-tree copy; the e235f58 blob was not re-read): six ice_troll_runt_fremennik_isle rows at world x,y 2321,3891 / 2325,3862 / 2340,3892 / 2341,3862 / 2354,3863 / 2362,3892. Local offsets from base 2304,3840 are 17,51 21,22 36,52 37,22 50,23 58,52, matching the claimed coordinates. The file has no row containing 'fris', so the claimed id fris_baby_troll_pc is not in the source; the same six tiles name ice_troll_runt_fremennik_isle."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-ice-chunk-one"
+claim_hash = "db9202f075"
+result = "wrong"
+detail = "Void fremennik_isle.npc-spawns.toml, lines 2-6 (working-tree copy): iceberg_fremennik_isle at world 2317,3870 / 2327,3879 / 2337,3868 / 2342,3881 / 2366,3877 = local 13,30 23,39 33,28 38,41 62,37, matching the claimed coordinates. No row named fris_ice_chunk_one exists; the same five tiles are named iceberg_fremennik_isle."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-ice-chunk-two"
+claim_hash = "a10f272145"
+result = "wrong"
+detail = "Void fremennik_isle.npc-spawns.toml, lines 10-12 (working-tree copy): iceberg_fremennik_isle_2 at world 2311,3866 / 2334,3875 / 2356,3879 = local 7,26 30,35 52,39, matching the claimed coordinates (rows at x 2378 and 2400 fall outside this square). No row named fris_ice_chunk_two exists; the same three tiles are named iceberg_fremennik_isle_2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-troll-bodyguard-pc"
+claim_hash = "5b5e4fe585"
+result = "wrong"
+detail = "Void fremennik_isle.npc-spawns.toml, lines 58-60 (working-tree copy): ice_troll_grunt_fremennik_isle at world 2323,3892 / 2341,3890 / 2364,3891 = local 19,52 37,50 60,51, matching the claimed coordinates (line 61, x 2379, is outside this square). No row named fris_troll_bodyguard_pc exists; the same three tiles are named ice_troll_grunt_fremennik_isle."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf-pc"
+claim_hash = "e29a3abe37"
+result = "wrong"
+detail = "Void fremennik_isle.npc-spawns.toml, lines 46-54 (working-tree copy): nine ice_troll_female_fremennik_isle rows at world 2318,3891 / 2321,3894 / 2327,3858 / 2342,3894 / 2343,3890 / 2346,3863 / 2355,3865 / 2361,3894 / 2362,3890 = local 14,51 17,54 23,18 38,54 39,50 42,23 51,25 57,54 58,50, matching all nine claimed coordinates. No row named fris_trollf_pc exists; the same tiles are named ice_troll_female_fremennik_isle."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm-pc"
+claim_hash = "f51c8693a3"
+result = "wrong"
+detail = "Void fremennik_isle.npc-spawns.toml, lines 36-41 (working-tree copy): six ice_troll_male_fremennik_isle rows at world 2320,3889 / 2324,3860 / 2343,3861 / 2344,3893 / 2351,3865 / 2359,3892 = local 16,49 20,20 39,21 40,53 47,25 55,52, matching all six claimed coordinates (rows at x 2376 and beyond fall outside this square). No row named fris_trollm_pc exists; the same tiles are named ice_troll_male_fremennik_isle."
+checked = "2026-12-08"
+by = "haiku-5.5"

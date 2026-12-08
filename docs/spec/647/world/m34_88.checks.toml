@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-foreman-jaak-lava-flow-mine"
+claim_hash = "2e006cb3c7"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml line 2: foreman_jaak_lava_flow_mine at (2179,5664) = local 3,32. Count 1, all rows inside the square. Void code is later than 2011 and is judged only for what it says. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine"
+claim_hash = "124aa0ded5"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 3-7: lava_flow_miner_lava_flow_mine at (2184,5639)=8,7; (2184,5679)=8,47; (2191,5655)=15,23; (2206,5672)=30,40; (2213,5649)=37,17. Count 5. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine-2"
+claim_hash = "15fecdfde7"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 8-10: lava_flow_miner_lava_flow_mine_2 at (2184,5660)=8,28; (2206,5687)=30,55; (2213,5664)=37,32. Count 3. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine-3"
+claim_hash = "bcefb270e2"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 11-14: lava_flow_miner_lava_flow_mine_3 at (2191,5687)=15,55; (2197,5655)=21,23; (2206,5639)=30,7; (2213,5682)=37,50. Count 4. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine-4"
+claim_hash = "277c5a089c"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 15-17: lava_flow_miner_lava_flow_mine_4 at (2184,5653)=8,21; (2191,5639)=15,7; (2197,5679)=21,47. Count 3. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine-5"
+claim_hash = "79b6451af6"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 18-20: lava_flow_miner_lava_flow_mine_5 at (2184,5670)=8,38; (2213,5640)=37,8; (2213,5688)=37,56. Count 3. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-lava-flow-mine-6"
+claim_hash = "daa3aea643"
+result = "ok"
+detail = "Void lava_flow_mine.npc-spawns.toml lines 21-22: lava_flow_miner_lava_flow_mine_6 at (2184,5645)=8,13; (2213,5672)=37,40. Count 2. Working-tree copy read; commit e235f58 not separately confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ra4-foreman-postquest"
+claim_hash = "66b5907c35"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/lava_flow_mine/lava_flow_mine/lava_flow_mine.npc-spawns.toml@e235f58 line 2: { id = \"foreman_jaak_lava_flow_mine\", x = 2179, y = 5664 }. Local 2179-2176=3, 5664-5632=32 -> [3,32]. No row named ra4_* exists in the Void data tree (grep for ra4_foreman_postquest / ra4_lfm_miner found no files). No level field, so no prefix. Square bounds 34*64=2176..2239, 88*64=5632..5695 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-1"
+claim_hash = "e6125f6ce8"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 3-7, all id = \"lava_flow_miner_lava_flow_mine\": line 3 (2184,5639)->[8,7]; line 4 (2184,5679)->[8,47]; line 5 (2191,5655)->[15,23]; line 6 (2206,5672)->[30,40]; line 7 (2213,5649)->[37,17]. Local = world minus 2176 (x) and 5632 (z). No ra4_lfm_miner_1 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-2"
+claim_hash = "430f9e2239"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 8-10, id = \"lava_flow_miner_lava_flow_mine_2\": line 8 (2184,5660)->[8,28]; line 9 (2206,5687)->[30,55]; line 10 (2213,5664)->[37,32]. No ra4_lfm_miner_2 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-3"
+claim_hash = "ed8376e565"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 11-14, id = \"lava_flow_miner_lava_flow_mine_3\": line 11 (2191,5687)->[15,55]; line 12 (2197,5655)->[21,23]; line 13 (2206,5639)->[30,7]; line 14 (2213,5682)->[37,50]. No ra4_lfm_miner_3 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-4"
+claim_hash = "c246de39f4"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 15-17, id = \"lava_flow_miner_lava_flow_mine_4\": line 15 (2184,5653)->[8,21]; line 16 (2191,5639)->[15,7]; line 17 (2197,5679)->[21,47]. No ra4_lfm_miner_4 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-5"
+claim_hash = "e527d9b1d8"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 18-20, id = \"lava_flow_miner_lava_flow_mine_5\": line 18 (2184,5670)->[8,38]; line 19 (2213,5640)->[37,8]; line 20 (2213,5688)->[37,56]. No ra4_lfm_miner_5 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-6"
+claim_hash = "42c27aea8d"
+result = "ok"
+detail = "void ...lava_flow_mine.npc-spawns.toml@e235f58 lines 21-22, id = \"lava_flow_miner_lava_flow_mine_6\": line 21 (2184,5645)->[8,13]; line 22 (2213,5672)->[37,40]. No ra4_lfm_miner_6 row in Void data."
+checked = "2026-12-08"
+by = "haiku-5.5"

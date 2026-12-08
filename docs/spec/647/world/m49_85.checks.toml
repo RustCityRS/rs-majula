@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-animated-spade"
+claim_hash = "a110b27b41"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 335-341: animated_spade at (3176,5454) (3176,5457) (3179,5448) (3183,5447) (3185,5448) (3187,5452) (3187,5458), i.e. local 40,14 40,17 43,8 47,7 49,8 51,12 51,18. 7 rows in this square; line 342 (3308,5565) is outside. No level field in the file. Numbers checked: 3136, 3199, 5440, 5503 (bounds), 7, and each tile and line number. Void source, not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gargoyle"
+claim_hash = "9288e13a84"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 105-108: gargoyle at (3173,5476) (3178,5468) (3179,5479) (3182,5470), i.e. local 37,36 42,28 43,39 46,30. 4 rows in this square. Numbers checked: 4, 37,36 (105), 42,28 (106), 43,39 (107), 46,30 (108). Void source, not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-neitiznot"
+claim_hash = "7921a1110d"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 349-357: ice_troll_female_neitiznot at local 6,6 12,10 14,15 16,14 16,17 20,21 25,10 31,8 32,5 (world 3142,5446 through 3168,5445). 9 rows, all in this square. Numbers checked: 9 and each tile and line number. Void source, not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-neitiznot"
+claim_hash = "48b2a7b900"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 343-348: ice_troll_male_neitiznot at local 8,5 9,10 20,10 23,8 23,12 30,10. 6 rows, all in this square. Numbers checked: 6 and each tile and line number. Void source, not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-zamorak"
+claim_hash = "8825381420"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 168-189: monk_of_zamorak, 22 rows, all in this square. Listed tiles match lines 168-187 (3,55 4,52 6,52 6,55 7,53 7,57 8,55 10,53 10,55 11,50 15,48 15,49 15,57 19,51 19,57 20,55 20,59 21,53 22,57 22,60). The two truncated by '+2 more' are lines 188 (23,55) and 189 (24,56). Numbers checked: 22 and each tile and line number. Void source, not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy"
+claim_hash = "c5f35389cc"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 190-192 hold mummy at (3146,5476), (3162,5478), (3167,5459); local x,z = (10,36), (26,38), (31,19), so count 3 and all three tiles match. No level field on these rows. The spawn file has no other mummy rows in this square; a search of the whole Void tree found none. Claim numbers: 3, 10, 36, 26, 38, 31, 19, 190, 191, 192 all match; the frame 3136-3199 / 5440-5503 is the mapsquare id (49,85) x64, not a source value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-2"
+claim_hash = "8cdc358133"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 193-196 hold mummy_2 at (3146,5469), (3155,5476), (3161,5482), (3167,5470); local x,z = (10,29), (19,36), (25,42), (31,30), so count 4 and all four tiles match. No level field on these rows. Whole-tree search found no other mummy_2 rows in this square. Claim numbers: 4, 10, 29, 19, 36, 25, 42, 31, 30, 193, 194, 195, 196 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female"
+claim_hash = "52fa712692"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 197-200 hold mummy_female at (3147,5473), (3147,5479), (3161,5479), (3169,5463); local x,z = (11,33), (11,39), (25,39), (33,23), so count 4 and all four tiles match. No level field on these rows. Whole-tree search found no other mummy_female rows in this square. Claim numbers: 4, 11, 33, 39, 25, 23, 197, 198, 199, 200 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female-2"
+claim_hash = "fbac461d8a"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 201-204 hold mummy_female_2 at (3144,5479), (3145,5465), (3145,5475), (3151,5475); local x,z = (8,39), (9,25), (9,35), (15,35), so count 4 and all four tiles match. No level field on these rows. Whole-tree search found no other mummy_female_2 rows in this square. Claim numbers: 4, 8, 39, 9, 25, 35, 15, 201, 202, 203, 204 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-possessed-pickaxe"
+claim_hash = "2893d3d660"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 328-334 hold possessed_pickaxe at (3174,5454), (3177,5452), (3177,5456), (3178,5450), (3186,5450), (3186,5456), (3187,5457); local x,z = (38,14), (41,12), (41,16), (42,10), (50,10), (50,16), (51,17), so count 7 and all seven tiles match. Whole-tree search found no other possessed_pickaxe rows in this square. Claim numbers: 7, 38, 14, 41, 12, 16, 42, 10, 50, 51, 17, 328-334 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-chaos-tunnels"
+claim_hash = "2d537a35e9"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 307-327 hold 21 skeleton_chaos_tunnels rows inside the square; local x,z match the claim for all 20 listed tiles, e.g. line 307 (3168,5493) = (32,53), line 308 = (34,50), line 327 (3196,5459) = (60,19) for the '+1 more' entry. Count 21 matches. Whole-tree search found no other skeleton_chaos_tunnels rows in this square. Claim numbers: 21, 32, 53, 34, 50, 35, 56, 37, 54, 39, 51, 41, 43, 48, 49, 46, 52, 44, 55, 29, 41, 58, 4, 13, 22, 26, 8, 19, 307-327 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tarns-lair-red-boots"
+claim_hash = "8b1d7c9b23"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml lines 157-165 hold zombie_tarns_lair_red_boots at (3170,5495), (3172,5491), (3187,5485), (3192,5470), (3192,5466), (3195,5460), (3195,5456), (3195,5451), (3193,5447); local x,z = (34,55), (36,51), (51,45), (56,30), (56,26), (59,20), (59,16), (59,11), (57,7), so count 9 and all nine tiles match. Lines 167+ are at y 4546-4603 (outside the square). Claim numbers: 9, 34, 55, 36, 51, 45, 56, 30, 26, 59, 20, 16, 11, 57, 7, 157-165 all match; frame numbers as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-chaosmonk3"
+claim_hash = "536d1c8740"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 168-189: 22 monk_of_zamorak rows, no chaosmonk3 anywhere in void data/. All local coords match (x-3136, y-5440), including the +2 at lines 188 (23,55) and 189 (24,56). Not in the cited lines: square bounds 3136/3199/5440/5503. 3136 and 5440 appear only as x/y min in chaos_tunnels.areas.toml (not cited); 3199 and 5503 appear nowhere in void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf"
+claim_hash = "9e585df2a3"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 349-357: 9 ice_troll_female_neitiznot rows, all members=true, no level field. All 9 local coords match. No fris_trollf anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm"
+claim_hash = "d079af2dc0"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 343-348: 6 ice_troll_male_neitiznot rows, all members=true, no level field. All 6 local coords match. No fris_trollm anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-possessed-pickaxe"
+claim_hash = "510a9f707e"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 328-334: 7 possessed_pickaxe rows, all members=true, no level field. All 7 local coords match. No lotr_possessed_pickaxe anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-possessed-spade"
+claim_hash = "ef84fb2db8"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 335-341: 7 animated_spade rows, all local coords match. Line 342 (3308,5565) is outside the bounds and correctly excluded. No lotr_possessed_spade anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-zombie1-lvl-53"
+claim_hash = "774b205045"
+result = "unsupported"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 lines 157-165: 9 zombie_tarns_lair_red_boots rows, all members=true, no level field. All 9 line numbers and local coords match (e.g. line 160 = 56,30, line 165 = 57,7). No lotr_zombie1_lvl_53 anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-5-on-fire"
+claim_hash = "acbc1ede00"
+result = "unsupported"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 190-192: 3 mummy rows (not level-prefixed), local coords 10,36 / 26,38 / 31,19 match. No scab_mummy_5_on_fire anywhere in void data/. Not in the cited lines: square bounds 3136/3199/5440/5503 (see npc-chaosmonk3)."
+checked = "2026-12-08"
+by = "haiku-5.5"

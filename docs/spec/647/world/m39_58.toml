@@ -45,12 +45,67 @@ kind = "cache"
 ref = "loc:snow1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-akeladden"
 kind = "void"
-ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-bardur-waterbirth-island"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evq-bardur-multi"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hobgoblin"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hobgoblin-unarmed"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-small-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jarvald-waterbirth-island"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock-1"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-askelapen-dagganoth-mountain"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-dagganoth-cave-ferryman-island"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-snape-grass"
 kind = "void"
 ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.item-spawns.toml@e235f58"
 
@@ -101,123 +156,135 @@ impl = "content/647/maps/l39_58.jm2:1"
 [[facts]]
 id = "npc-akeladden"
 section = "spawns"
-claim = "Spawns of akeladden: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,27]"
-sources = ["void-npc"]
+claim = "Spawns of akeladden inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,27 (line 41)]"
+sources = ["void-npc-akeladden"]
 status = "gap"
 see = "npcs/akeladden"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bardur-waterbirth-island"
 section = "spawns"
-claim = "Spawns of bardur_waterbirth_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,31]"
-sources = ["void-npc"]
+claim = "Spawns of bardur_waterbirth_island inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,31 (line 42)]"
+sources = ["void-npc-bardur-waterbirth-island"]
 status = "gap"
 see = "npcs/bardur_waterbirth_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evq-bardur-multi"
 section = "spawns"
-claim = "Spawns of evq_bardur_multi: 647 file 1. Tiles (level:x,z): 647 [0:32,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named evq_bardur_multi; it has rows named bardur_waterbirth_island (not evq_bardur_multi) at Void local x,z (level: prefix only where the Void row has a level field) [32,31 (line 42)]"
+sources = ["void-npc-evq-bardur-multi"]
+status = "gap"
 see = "npcs/evq_bardur_multi"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hobgoblin"
 section = "spawns"
-claim = "Spawns of hobgoblin: 647 file 2. Tiles (level:x,z): 647 [0:7,18 0:30,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named hobgoblin; it has rows named hobgoblin_unarmed (not hobgoblin) at Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 2) 30,27 (line 3)]"
+sources = ["void-npc-hobgoblin"]
+status = "gap"
 see = "npcs/hobgoblin"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:7,18 0:30,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hobgoblin-unarmed"
 section = "spawns"
-claim = "Spawns of hobgoblin_unarmed: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:7,18 0:30,27]"
-sources = ["void-npc"]
+claim = "Spawns of hobgoblin_unarmed inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 2) 30,27 (line 3)]"
+sources = ["void-npc-hobgoblin-unarmed"]
 status = "gap"
 see = "npcs/hobgoblin_unarmed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-rockcrab-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_inactive: 647 file 7. Tiles (level:x,z): 647 [0:6,42 0:18,54 0:26,4 0:27,11 0:38,7 0:41,53 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named horror_rockcrab_inactive; it has rows named rock (not horror_rockcrab_inactive) at Void local x,z (level: prefix only where the Void row has a level field) [6,42 (line 27) 18,54 (line 28) 26,4 (line 29) 27,11 (line 30) 38,7 (line 31) 41,53 (line 32) 57,34 (line 33)]"
+sources = ["void-npc-horror-rockcrab-inactive"]
+status = "gap"
 see = "npcs/horror_rockcrab_inactive"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:6,42 0:18,54 0:26,4 0:27,11 0:38,7 0:41,53 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-horror-rockcrab-small-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_small_inactive: 647 file 12. Tiles (level:x,z): 647 [0:5,43 0:16,53 0:16,54 0:25,44 0:28,12 0:33,28 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named horror_rockcrab_small_inactive; it has rows named rock_1 (not horror_rockcrab_small_inactive) at Void local x,z (level: prefix only where the Void row has a level field) [5,43 (line 34) 16,53 (line 35) 16,54 (line 36) 25,44 (line 37) 28,12 (line 38) 33,28 (line 39) 34,50 (line 40) 35,9 (line 41) 36,48 (line 42) 45,45 (line 43) 47,42 (line 44) 52,22 (line 45)]"
+sources = ["void-npc-horror-rockcrab-small-inactive"]
+status = "gap"
 see = "npcs/horror_rockcrab_small_inactive"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:5,43 0:16,53 0:16,54 0:25,44 0:28,12 0:33,28 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jarvald-waterbirth-island"
 section = "spawns"
-claim = "Spawns of jarvald_waterbirth_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,49]"
-sources = ["void-npc"]
+claim = "Spawns of jarvald_waterbirth_island inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,49 (line 40)]"
+sources = ["void-npc-jarvald-waterbirth-island"]
 status = "gap"
 see = "npcs/jarvald_waterbirth_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock"
 section = "spawns"
-claim = "Spawns of rock: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:6,42 0:18,54 0:26,4 0:27,11 0:38,7 0:41,53 +1]"
-sources = ["void-npc"]
+claim = "Spawns of rock inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,42 (line 27) 18,54 (line 28) 26,4 (line 29) 27,11 (line 30) 38,7 (line 31) 41,53 (line 32) 57,34 (line 33)]"
+sources = ["void-npc-rock"]
 status = "gap"
 see = "npcs/rock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock-1"
 section = "spawns"
-claim = "Spawns of rock_1: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:5,43 0:16,53 0:16,54 0:25,44 0:28,12 0:33,28 +6]"
-sources = ["void-npc"]
+claim = "Spawns of rock_1 inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,43 (line 34) 16,53 (line 35) 16,54 (line 36) 25,44 (line 37) 28,12 (line 38) 33,28 (line 39) 34,50 (line 40) 35,9 (line 41) 36,48 (line 42) 45,45 (line 43) 47,42 (line 44) 52,22 (line 45)]"
+sources = ["void-npc-rock-1"]
 status = "gap"
 see = "npcs/rock_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-askelapen-dagganoth-mountain"
 section = "spawns"
-claim = "Spawns of viking_askelapen_dagganoth_mountain: 647 file 1. Tiles (level:x,z): 647 [0:43,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named viking_askelapen_dagganoth_mountain; it has rows named akeladden (not viking_askelapen_dagganoth_mountain) at Void local x,z (level: prefix only where the Void row has a level field) [43,27 (line 41)]"
+sources = ["void-npc-viking-askelapen-dagganoth-mountain"]
+status = "gap"
 see = "npcs/viking_askelapen_dagganoth_mountain"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-viking-dagganoth-cave-ferryman-island"
 section = "spawns"
-claim = "Spawns of viking_dagganoth_cave_ferryman_island: 647 file 1. Tiles (level:x,z): 647 [0:48,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named viking_dagganoth_cave_ferryman_island; it has rows named jarvald_waterbirth_island (not viking_dagganoth_cave_ferryman_island) at Void local x,z (level: prefix only where the Void row has a level field) [48,49 (line 40)]"
+sources = ["void-npc-viking-dagganoth-cave-ferryman-island"]
+status = "gap"
 see = "npcs/viking_dagganoth_cave_ferryman_island"
 impl = "content/647/maps/n39_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "item-snape-grass"
 section = "spawns"
-claim = "Ground spawns of snape_grass: 647 0, Void 24. 647 has none; Void [0:4,18 0:4,19 0:5,15 0:5,17 0:5,20 0:6,14 +18] respawn delay 30 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of snape_grass inside this mapsquare (world x 2496-2559, z 3712-3775; Void rows outside these bounds belong to other squares): Void 24. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,18 (line 20) 4,19 (line 21) 5,15 (line 17) 5,17 (line 19) 5,20 (line 22) 6,14 (line 18) 6,41 (line 10) 6,44 (line 11) 6,45 (line 12) 7,21 (line 23) 7,46 (line 13) 7,47 (line 14) 8,20 (line 24) 8,41 (line 9) 10,19 (line 25) 29,39 (line 7) 31,34 (line 8) 32,4 (line 26) 33,23 (line 16) 35,23 (line 15) +4 more]; Void rows give delay = 30"
+sources = ["void-item-snape-grass"]
 status = "gap"
 see = "items/snape_grass"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:4,18 0:4,19 0:5,15 0:5,17 0:5,20 0:6,14 +18"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:4,18 0:4,19 0:5,15 0:5,17 0:5,20 0:6,14 +18"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

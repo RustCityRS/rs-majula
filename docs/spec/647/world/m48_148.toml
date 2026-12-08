@@ -60,14 +60,39 @@ kind = "cache"
 ref = "loc:sticks_twigs"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n48_148.jm2"
+
+[[sources]]
+id = "void-npc-combat-instructor"
 kind = "void"
 ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n48_148.jm2"
+id = "void-npc-giant-rat-tutorial-island"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mining-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-combat-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-mining-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbiegiantrat"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-scape-cave"
@@ -125,56 +150,62 @@ impl = "content/647/maps/l48_148.jm2:1"
 [[facts]]
 id = "npc-combat-instructor"
 section = "spawns"
-claim = "Spawns of combat_instructor: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,37]"
-sources = ["void-npc"]
+claim = "Spawns of combat_instructor inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,37 (line 24)]. The 289 map file for this square has no spawn named combat_instructor; it has rows named newbie_combat_instructor (not combat_instructor) at level:x,z [0:34,37] (1 rows in the file)"
+sources = ["s289-n", "void-npc-combat-instructor"]
 status = "gap"
 see = "npcs/combat_instructor"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-tutorial-island"
 section = "spawns"
-claim = "Spawns of giant_rat_tutorial_island: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 +7]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_tutorial_island inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,47 (line 26) 27,42 (line 27) 28,45 (line 28) 28,49 (line 29) 30,41 (line 30) 31,46 (line 31) 31,49 (line 32) 32,40 (line 33) 33,42 (line 34) 33,46 (line 35) 35,44 (line 36) 35,49 (line 37) 37,46 (line 38)]. The 289 map file for this square has no spawn named giant_rat_tutorial_island; it has rows named newbiegiantrat (not giant_rat_tutorial_island) at level:x,z [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 0:31,49 0:32,40 0:33,42 0:33,46 0:35,44 0:35,49 0:37,46] (13 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-tutorial-island"]
 status = "gap"
 see = "npcs/giant_rat_tutorial_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mining-instructor"
 section = "spawns"
-claim = "Spawns of mining_instructor: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,32]"
-sources = ["void-npc"]
+claim = "Spawns of mining_instructor inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,32 (line 25)]. The 289 map file for this square has no spawn named mining_instructor; it has rows named newbie_mining_instructor (not mining_instructor) at level:x,z [0:9,32] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mining-instructor"]
 status = "gap"
 see = "npcs/mining_instructor"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-combat-instructor"
 section = "spawns"
-claim = "Spawns of newbie_combat_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:34,37]; 289 [0:34,37]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_combat_instructor inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:34,37]"
+sources = ["s289-n", "void-npc-newbie-combat-instructor"]
 status = "gap"
 see = "npcs/newbie_combat_instructor"
 impl = "content/647/maps/n48_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-mining-instructor"
 section = "spawns"
-claim = "Spawns of newbie_mining_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:9,32]; 289 [0:9,32]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_mining_instructor inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,32]"
+sources = ["s289-n", "void-npc-newbie-mining-instructor"]
 status = "gap"
 see = "npcs/newbie_mining_instructor"
 impl = "content/647/maps/n48_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbiegiantrat"
 section = "spawns"
-claim = "Spawns of newbiegiantrat: 647 file 13, 289 13. Tiles (level:x,z): 647 [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 +7]; 289 [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 +7]"
-sources = ["s289-n"]
+claim = "Spawns of newbiegiantrat inside this mapsquare (world x 3072-3135, z 9472-9535; Void rows outside these bounds belong to other squares): 289 13. Tiles: 289 level:x,z [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 +7]"
+sources = ["s289-n", "void-npc-newbiegiantrat"]
 status = "gap"
 see = "npcs/newbiegiantrat"
 impl = "content/647/maps/n48_148.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:26,47 0:27,42 0:28,45 0:28,49 0:30,41 0:31,46 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

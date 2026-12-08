@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-baby-mole"
+claim_hash = "ddf2557311"
+result = "ok"
+detail = "void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy; commit e235f58 not verified): baby_mole rows inside z 5184-5247 are lines 4-7: (1776,5241)=local 48,57 line 4; (1736,5227)=local 8,43 line 5; (1772,5200)=local 44,16 line 6; (1741,5188)=local 13,4 line 7. Count 4. Lines 8-12 have z 5156-5178, outside the mapsquare. Source has absolute coords; local = world minus (1728,5184). No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-2"
+claim_hash = "45f9e681dd"
+result = "ok"
+detail = "void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy; commit e235f58 not verified): baby_mole_2 rows inside z 5184-5247 are lines 13-17: (1746,5221)=local 18,37 line 13; (1770,5226)=local 42,42 line 14; (1734,5202)=local 6,18 line 15; (1755,5199)=local 27,15 line 16; (1783,5191)=local 55,7 line 17. Count 5. Lines 18-22 have z 5152-5181, outside the mapsquare. Source has absolute coords; local = world minus (1728,5184). No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-3"
+claim_hash = "cd1bec64ba"
+result = "ok"
+detail = "void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy; commit e235f58 not verified): baby_mole_3 rows inside z 5184-5247 are lines 23-27: (1778,5232)=local 50,48 line 23; (1737,5209)=local 9,25 line 24; (1760,5215)=local 32,31 line 25; (1779,5210)=local 51,26 line 26; (1763,5196)=local 35,12 line 27. Count 5. Lines 28-33 have z 5163-5182, outside the mapsquare. Source has absolute coords; local = world minus (1728,5184). No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-mole"
+claim_hash = "ad63fbc13c"
+result = "ok"
+detail = "void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy; commit e235f58 not verified): giant_mole row line 3: (1759,5189)=local 31,5. Count 1. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-mole-3342"
+claim_hash = "d1bbaae891"
+result = "ok"
+detail = "Void giant_mole_lair.npc-spawns.toml (read from the working tree; Bash was unavailable so commit e235f58 was not checked against it). No row is named baby_mole_3342. Five rows named baby_mole_2 fall inside the square (x 1728-1791, z 5184-5247): line 13 (1746,5221) = local 18,37; line 14 (1770,5226) = 42,42; line 15 (1734,5202) = 6,18; line 16 (1755,5199) = 27,15; line 17 (1783,5191) = 55,7. All five match the claimed local coordinates and line numbers. The rows carry no level field, so no level prefix applies. Numbers checked: 6,18 / 18,37 / 27,15 / 42,42 / 55,7 and lines 13-17, all match. The square bounds 1728-1791 / 5184-5247 are used for the in-square test. Rows at z 5152-5181 fall outside and are excluded."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-3343"
+claim_hash = "4a2ade1400"
+result = "ok"
+detail = "Void giant_mole_lair.npc-spawns.toml (read from the working tree; Bash was unavailable so commit e235f58 was not checked against it). No row is named baby_mole_3343. Five rows named baby_mole_3 fall inside the square (x 1728-1791, z 5184-5247): line 23 (1778,5232) = local 50,48; line 24 (1737,5209) = 9,25; line 25 (1760,5215) = 32,31; line 26 (1779,5210) = 51,26; line 27 (1763,5196) = 35,12. All five match the claimed local coordinates and line numbers. The rows carry no level field, so no level prefix applies. Numbers checked: 9,25 / 32,31 / 35,12 / 50,48 / 51,26 and lines 23-27, all match. Rows at z 5152-5182 fall outside the square and are excluded."
+checked = "2026-12-08"
+by = "haiku-5.5"

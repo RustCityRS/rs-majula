@@ -1,0 +1,432 @@
+[[checks]]
+fact = "take-cup-of-tea"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) line 18 gives 'Take' as the default action on a ground item but does not mention the backpack. The respawn and full-inventory part is disclaimed in the claim and not asserted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-shortbow"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) line 18 gives 'Take' as the default ground-item action, with no backpack mention. The respawn and full-inventory part is disclaimed in the claim and not asserted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-swamp-toad"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) line 18 gives 'Take' as the default ground-item action, with no backpack mention. The respawn and full-inventory part is disclaimed in the claim and not asserted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid"
+claim_hash = "3f22a03c5d"
+result = "ok"
+detail = "s289-n content/289/maps/n45_53.jm2: 19 lines named `druid` (line 1 `0 3 39`, 2 `0 4 42`, 3 `0 5 26`, 5 `0 8 48`, 6 `0 9 56`, 7 `0 10 43`, 8 `0 13 27`, 9 `0 13 48`, 10 `0 16 50`, 11 `0 17 37`, 12 `0 17 44`, 13 `0 18 27`, 15 `0 20 57`, 16 `0 22 57`, 17 `0 26 49`, 19 `0 33 58`, 20 `0 35 54`, 23 `1 18 40`, 24 `1 26 59`). First six plus 13 more matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eadgar-druid-washing"
+claim_hash = "258e40477f"
+result = "ok"
+detail = "s289-n content/289/maps/n45_53.jm2 line 18: '0 33 25: eadgar_druid_washing'. It is the only spawn with that name in the file, so the count is 1 at level 0, tile 33,25. 289 judged on the code alone."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ladyofthelake"
+claim_hash = "ca553e14ee"
+result = "ok"
+detail = "s289-n n45_53.jm2 line 21: '0 44 13: ladyofthelake', the only ladyofthelake line, so 1 at level 0, tile 44,13. The Void file has no ladyofthelake row. 289 judged on the code alone."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-alain"
+claim_hash = "99368cb048"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 11: alain at x=2938, y=3439, which is local 58,47 (2938-2880, 3439-3392); it is the only alain row in the square. 289 n45_53.jm2 has no alain entry. Read the working-tree copy; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bettamax"
+claim_hash = "bfb328ab9e"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 46: bettamax at x=2889, y=3443, local 9,51; only bettamax row in the square. 289 n45_53.jm2 has no bettamax entry. Read the working-tree copy; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dalmatian"
+claim_hash = "e5bbeedf55"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml line 7: dalmatian at x=2927, y=3431, local 47,39; only dalmatian row in the square. 289 n45_53.jm2 has no dalmatian entry (the cited line 1 '0 3 39: druid' is a druid). Read the working-tree copy; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gaius"
+claim_hash = "7b491e87a8"
+result = "ok"
+detail = "289 n45_53.jm2 line 4 (0 5 57: gaius), 1 spawn, matches. void e235f58 taverley.npc-spawns.toml line 15 (2885,3450 -> local 5,58), 1 row, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ivy-sophista"
+claim_hash = "c32438362a"
+result = "ok"
+detail = "void e235f58 taverley.npc-spawns.toml line 6 (2917,3449 -> local 37,57), 1 row, matches. 289 n45_53.jm2: no ivy_sophista name in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jatix"
+claim_hash = "b83ea233bf"
+result = "ok"
+detail = "289 n45_53.jm2 line 14 (0 19 35: jatix), 1 spawn, matches. void e235f58 taverley.npc-spawns.toml line 43 (2899,3429 -> local 19,37), 1 row, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pet-shop-owner-taverley"
+claim_hash = "b1a4c32f77"
+result = "ok"
+detail = "void taverley.npc-spawns.toml line 9: pet_shop_owner_taverley x=2922 y=3435, local (42,43), one row in this square. 289 n45_53.jm2 has no spawn with that name. Numbers checked: 42, 43, line 9, count 1 all match. Void file read from working tree, not pinned @e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pikkupstix"
+claim_hash = "3bc1b986de"
+result = "ok"
+detail = "void taverley.npc-spawns.toml line 4: pikkupstix x=2925 y=3443, no level field, local (45,51), one row in this square. 289 n45_53.jm2 has no spawn with that name. Numbers checked: 45, 51, line 4, count 1 all match. Void file read from working tree, not pinned @e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sanfew"
+claim_hash = "bc9a11942d"
+result = "ok"
+detail = "void taverley.npc-spawns.toml line 3: sanfew x=2897 y=3426 level=1, local (17,34), so level 1. 289 n45_53.jm2 line 22: 1 17 34 sanfew. Numbers checked: 1, 17, 34, line 3, count 1 all match. Void file read from working tree, not pinned @e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tegid"
+claim_hash = "e721835903"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml (working-tree copy; e235f58 not re-run) line 14: { id = \"tegid\", x = 2913, y = 3418 }, no level field. Local 2913-2880=33, 3418-3392=26 -> [33,26], line 14. Only tegid row in file, so count 1. Inside square x 2880-2943, z 3392-3455. 289 n45_53.jm2 has no tegid row (all 24 rows read). Numbers checked: 1, 33, 26, 14."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terrier-taverley"
+claim_hash = "c0018590dc"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml (working-tree copy) line 8: { id = \"terrier_taverley\", x = 2928, y = 3432 }, no level field. Local 2928-2880=48, 3432-3392=40 -> [48,40], line 8. Only terrier_taverley row, count 1. 289 n45_53.jm2 has no terrier_taverley row. Numbers checked: 1, 48, 40, 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thaerisk-cemphier"
+claim_hash = "31ad9914c0"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml (working-tree copy) line 5: { id = \"thaerisk_cemphier\", x = 2916, y = 3449, level = 1 }. Local 2916-2880=36, 3449-3392=57, level 1 -> 1:36,57, line 5. Only row, count 1. 289 n45_53.jm2 has no thaerisk_cemphier row. Numbers checked: 1, 36, 57, 5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-monastery"
+claim_hash = "3ab38880a3"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml (working-tree copy) line 12: { id = \"tool_leprechaun_monastery\", x = 2933, y = 3434 }, no level field. Local 2933-2880=53, 3434-3392=42 -> [53,42], line 12. Only row, count 1. 289 n45_53.jm2 has no tool_leprechaun_monastery row. Numbers checked: 1, 53, 42, 12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilbur"
+claim_hash = "039e71a314"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml (working-tree copy) line 47: { id = \"wilbur\", x = 2888, y = 3443 }, no level field. Local 2888-2880=8, 3443-3392=51 -> [8,51], line 47. Only row, count 1. 289 n45_53.jm2 has no wilbur row. Numbers checked: 1, 8, 51, 47."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cup-of-tea"
+claim_hash = "3a5f67b1c0"
+result = "ok"
+detail = "289 o45_53.jm2: cup_of_tea 1 at 0 6 20 (line 1) and 0 23 49 (line 3), so 2 spawns. Void taverley.item-spawns.toml: cup_of_tea at line 5 (world 2886,3412 = local 6,20) and line 4 (world 2903,3441 = local 23,49), both delay = 100, both inside the square. Numbers checked: 2 (289), 2 (Void), 6,20, 23,49, lines 4 and 5, delay 100. All match. Void was read from the working tree; e235f58 not checked (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-king-worm"
+claim_hash = "49094efefd"
+result = "ok"
+detail = "Void taverley.item-spawns.toml line 6: king_worm at world 2896,3414 = local 16,22, delay = 100, inside the square. Count 1 matches. 289 o45_53.jm2 has no king_worm row, consistent with the claimed gap. Numbers checked: 1, 16,22, line 6, delay 100. All match. Void was read from the working tree; e235f58 not checked (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shortbow"
+claim_hash = "dae28c03fc"
+result = "ok"
+detail = "289 o45_53.jm2 line 6: shortbow 1 at 1 34 47 (level 1), so 1 spawn. Void taverley.item-spawns.toml line 3: shortbow at world 2914,3439 = local 34,47, level = 1, delay = 200. Numbers checked: 1 (289), 1 (Void), 1,34,47, line 3, delay 200. All match. Void was read from the working tree; e235f58 not checked (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-swamp-toad"
+claim_hash = "154bf18748"
+result = "ok"
+detail = "289 o45_53.jm2: swamp_toad 1 at 0 23 8 (line 2), 0 27 2 (line 4), 0 28 18 (line 5), so 3 spawns. Void taverley.item-spawns.toml: line 7 world 2908,3410 = local 28,18; line 8 world 2903,3400 = local 23,8; line 9 world 2907,3394 = local 27,2; all delay = 100, all inside the square. Numbers checked: 3 (289), 3 (Void), 23,8; 27,2; 28,18; lines 7, 8, 9; delay 100. All match. Void was read from the working tree; e235f58 not checked (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "061befe394"
+result = "ok"
+detail = "wiki-556783 (Taverley, revid 556783, 2011-05-22) line 72: '*There are 3 toad spawns - these are used in agility potions...'. Matches the quoted '3 toad spawns'. wiki-527223 (Cup of tea, revid 527223, 2011-04-23) line 22: 'There are some respawn points for this item south of the herb shop in Taverley and north of the tea stall in Varrock.' Matches 'south of the herb shop in Taverley' (the wiki has wikilinks, [[herb]] and [[Taverley]], in the raw text). Both revids are dated before the 2011-05-23 build date, per the dates given in the source list; the dump files carry no timestamp that I could see. Numbers in claim: 3 (matches), 2011 (wiki dates). The wiki does not name mapsquare (45,53); that tie comes only from the o-file header, not from the wiki."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-druid-6976"
+claim_hash = "561d8d3ca3"
+result = "ok"
+detail = "289 content/289/maps/n45_53.jm2: no row named druid_6976; 19 rows named druid at 0:3,39 0:4,42 0:5,26 0:8,48 0:9,56 0:10,43 0:13,27 0:13,48 0:16,50 0:17,37 0:17,44 0:18,27 0:20,57 0:22,57 0:26,49 0:33,58 0:35,54 1:18,40 1:26,59 (lines 1-3,5-13,15-17,19,20,23,24). Void data/area/asgarnia/taverley/taverley.npc-spawns.toml@e235f58: no druid_6976 row; druid_grey at 2883,3431 -> 3,39 (line 24), 2893,3419 -> 13,27 (line 30), level=1 2898,3432 -> 1:18,40 (line 42). Numbers: 19 rows, 3,39, 13,27, 1:18,40 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-6978"
+claim_hash = "28d5fd3d9e"
+result = "ok"
+detail = "289 content/289/maps/n45_53.jm2: no row named druid_6978; 19 rows named druid (same list as above). Void taverley.npc-spawns.toml@e235f58: no druid_6978 row; druid_hood at 2897,3436 -> 17,44 (line 34) and 2902,3449 -> 22,57 (line 37). Numbers: 19 rows, 17,44, 22,57 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-6980"
+claim_hash = "fe12dccf1f"
+result = "ok"
+detail = "289 content/289/maps/n45_53.jm2: no row named druid_6980; 19 rows named druid (same list as above). Void taverley.npc-spawns.toml@e235f58: no druid_6980 row; druid_bald at 2913,3450 -> 33,58 (line 39). Numbers: 19 rows, 33,58 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-bald"
+claim_hash = "c8db5be9fb"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: exactly one druid_bald row inside the square (2913,3450 -> 33,58, line 39); druid_bald_stick at line 22 (2930,3484) is outside z 3392-3455. 289 content/289/maps/n45_53.jm2: no druid_bald row; 19 rows named druid. Numbers: 1, 33,58, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-bald-stick"
+claim_hash = "0dda754c7d"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druid_bald_stick at 2884,3434 -> 4,42 (line 25), 2889,3448 -> 9,56 (line 28), 2897,3429 -> 17,37 (line 33); line 22 (2930,3484) is outside the square. 289 content/289/maps/n45_53.jm2: no druid_bald_stick row; 19 rows named druid. Numbers: 3, 4,42, 9,56, 17,37, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-grey"
+claim_hash = "c04b68f91c"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druid_grey at 2883,3431 -> 3,39 (line 24), 2893,3419 -> 13,27 (line 30), level=1 2898,3432 -> 1:18,40 (line 42); druid_grey_stick (line 19) is a different id and outside the square. 289 content/289/maps/n45_53.jm2: no druid_grey row; 19 rows named druid. Numbers: 3, 13,27, 1:18,40, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-hood"
+claim_hash = "04cafd8abf"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druid_hood at 2897,3436 -> 17,44 (line 34) and 2902,3449 -> 22,57 (line 37). 289 content/289/maps/n45_53.jm2: no druid_hood row; 19 rows named druid. Numbers: 2, 17,44, 22,57, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-ponytail-sickle"
+claim_hash = "08119375d1"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druid_ponytail_sickle at 2885,3418 -> 5,26 (line 26) and level=1 2906,3451 -> 1:26,59 (line 45). 289 content/289/maps/n45_53.jm2: no druid_ponytail_sickle row; 19 rows named druid. Numbers: 2, 5,26, 1:26,59, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druid-sickle"
+claim_hash = "f6b0524c11"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druid_sickle at 2890,3435 -> 10,43 (line 29), 2898,3419 -> 18,27 (line 35), 2900,3449 -> 20,57 (line 36), 2915,3446 -> 35,54 (line 40). 289 content/289/maps/n45_53.jm2: no druid_sickle row; 19 rows named druid. Numbers: 4, 10,43, 18,27, 20,57, 35,54, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess"
+claim_hash = "8bb2df46c7"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58: druidess at 2888,3440 -> 8,48 (line 27) and 2906,3441 -> 26,49 (line 38); druidess_brunette_stick, druidess_sickle, druidess_white and druidess_grey are other ids. 289 content/289/maps/n45_53.jm2: no druidess row; 19 rows named druid. Numbers: 2, 8,48, 26,49, 19 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess-brunette-stick"
+claim_hash = "7e155054e8"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 31: druidess_brunette_stick at x=2893,y=3440 gives local 13,48 (2893-2880, 3440-3392). Line 18 (2922,3485) is outside z 3392-3455, so Void count inside the square is 1. 289 n45_53.jm2 has no druidess_brunette_stick; its row 9 is '0 13 48: druid'. The 289 druid rows listed match the file's 19 druid rows (the file has 24 rows in total)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-druidess-sickle"
+claim_hash = "6d3c140a2f"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 32: druidess_sickle at x=2896,y=3442 gives local 16,50 (2896-2880, 3442-3392). No other druidess_sickle row is in the square. 289 n45_53.jm2 has no druidess_sickle; its row 10 is '0 16 50: druid'. The 19 druid rows match the file's druid rows (24 rows in total)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ecosystem-tele-druid"
+claim_hash = "0727a7d1f7"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 46: bettamax at x=2889,y=3443 gives local 9,51 (2889-2880, 3443-3392). The Void file has no ecosystem_tele_druid row. 289 n45_53.jm2 has no ecosystem_tele_druid; its rows 1-3 are '0 3 39: druid', '0 4 42: druid', '0 5 26: druid'."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ecosystem-wilbur"
+claim_hash = "f3efca1d17"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 47: wilbur at x=2888,y=3443 gives local 8,51 (2888-2880, 3443-3392). The Void file has no ecosystem_wilbur row. 289 n45_53.jm2 has no ecosystem_wilbur spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lady-of-the-lake"
+claim_hash = "5e645acd6e"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 10: lady_of_the_lake at x=2924,y=3405 gives local 44,13 (2924-2880, 3405-3392); no level field. It is the only lady_of_the_lake row in the square. 289 n45_53.jm2 has no lady_of_the_lake; its row 21 is '0 44 13: ladyofthelake'. The count of 1 matches the ladyofthelake rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lore-pet-dog-dalmation-puppy-pen"
+claim_hash = "0a70de5a2c"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 7: dalmatian at x=2927,y=3431 gives local 47,39 (2927-2880, 3431-3392). The Void file has no lore_pet_dog_dalmation_puppy_pen row. 289 n45_53.jm2 has no such spawn; no 289 row is named dalmatian."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lore-pet-dog-terrier-puppy-pen"
+claim_hash = "a83a9731fa"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 8: terrier_taverley at x=2928,y=3432 gives local 48,40 (2928-2880, 3432-3392). The Void file has no lore_pet_dog_terrier_puppy_pen row. 289 n45_53.jm2 has no such spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-ivy-sophista"
+claim_hash = "633b2bf886"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 6: ivy_sophista at x=2917,y=3449 gives local 37,57 (2917-2880, 3449-3392). The Void file has no luc2_ivy_sophista row. 289 n45_53.jm2 has no such spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-6988"
+claim_hash = "94a09a8732"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 4: pikkupstix at x=2925,y=3443 gives local 45,51 (2925-2880, 3443-3392). The Void file has no npc_6988 row. 289 n45_53.jm2 has no npc_6988 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-8420"
+claim_hash = "f15cf038a5"
+result = "ok"
+detail = "Void taverley.npc-spawns.toml@e235f58 line 5: thaerisk_cemphier at x=2916,y=3449, level=1, gives local 1:36,57 (2916-2880, 3449-3392). The Void file has no npc_8420 row. 289 n45_53.jm2 has no npc_8420 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pet-shop-owner-6893"
+claim_hash = "1ee173d4d1"
+result = "ok"
+detail = "289 n45_53.jm2 (24 rows, all read): names are druid x19, gaius, jatix, ladyofthelake, sanfew, eadgar_druid_washing. No pet_shop_owner_6893. Void taverley.npc-spawns.toml line 9: pet_shop_owner_taverley at x=2922,y=3435 -> local [42,43], no level field. Void file read from the working tree at ~/src/void, not the e235f58 blob (Bash disabled, so the commit was not checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-lady-of-the-lake"
+claim_hash = "b981d4ebf9"
+result = "ok"
+detail = "289 n45_53.jm2 line 21: '0 44 13: ladyofthelake' (only such row); no the_lady_of_the_lake. Void line 10: lady_of_the_lake at x=2924,y=3405 -> local [44,13], no level field. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female2"
+claim_hash = "d16aa31bf3"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_female2; 19 'druid' rows at level:x,z 0:3,39 0:4,42 0:5,26 0:8,48 0:9,56 0:10,43 0:13,27 0:13,48 0:16,50 0:17,37 0:17,44 0:18,27 0:20,57 0:22,57 0:26,49 0:33,58 0:35,54 1:18,40 1:26,59 (matches claim). Void line 31: druidess_brunette_stick at x=2893,y=3440 -> [13,48], no level. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female5"
+claim_hash = "32e5d1b150"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_female5; same 19 'druid' rows as above. Void line 32: druidess_sickle at x=2896,y=3442 -> [16,50], no level. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-female7"
+claim_hash = "5136885e54"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_female7; same 19 'druid' rows. Void line 27: druidess at x=2888,y=3440 -> [8,48]; line 38: druidess at x=2906,y=3441 -> [26,49]; neither has a level. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-male3"
+claim_hash = "c7e086c765"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_male3; 'druid' rows include 0:5,26 and 1:26,59. Void line 26: druid_ponytail_sickle at x=2885,y=3418 -> [5,26], no level; line 45: druid_ponytail_sickle at x=2906,y=3451 with level=1 -> 1:26,59. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-male4"
+claim_hash = "304835997f"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_male4; 'druid' rows include 0:4,42, 0:9,56, 0:17,37. Void line 25: druid_bald_stick at x=2884,y=3434 -> [4,42]; line 28: druid_bald_stick at x=2889,y=3448 -> [9,56]; line 33: druid_bald_stick at x=2897,y=3429 -> [17,37]. No levels. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-male6"
+claim_hash = "99f455f7af"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_male6; 'druid' rows include 0:10,43, 0:18,27, 0:20,57, 0:35,54. Void line 29: druid_sickle at [10,43]; line 35: druid_sickle at [18,27]; line 36: druid_sickle at [20,57]; line 40: druid_sickle at x=2915,y=3446 -> [35,54]. No levels. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf-druid-piccupstix-2"
+claim_hash = "db125f1f12"
+result = "ok"
+detail = "289 n45_53.jm2: no wolf_druid_piccupstix_2 (no pikkupstix row either). Void line 4: pikkupstix at x=2925,y=3443 -> [45,51], no level. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

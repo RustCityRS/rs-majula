@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-armoured-zombie-defender-of-varrock"
+claim_hash = "bfcfe3b94a"
+result = "ok"
+detail = "Void chaos_temple_dungeon.npc-spawns.toml line 57: { id = \"armoured_zombie_defender_of_varrock\", x = 3276, y = 10030, members = true }, no level field, so no level prefix. Only row for this id inside the square; the defender_of_varrock quest file rows are at x 1872-1908 and fall outside it. Numbers: 3264, 3327, 9984, 10047 are the square bounds from 51,156 x 64 (not stated in the Void file). 12 = 3276-3264; 46 = 10030-9984; 57 = line number; 1 = count of rows in the square. All match. Revision e235f58 not re-checked (no shell access); working-tree file used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-armoured-zombie-8159"
+claim_hash = "8c198de4cb"
+result = "ok"
+detail = "Void file data/area/wilderness/chaos_temple_dungeon/chaos_temple_dungeon.npc-spawns.toml, line 57: { id = \"armoured_zombie_defender_of_varrock\", x = 3276, y = 10030, members = true }. Local x,z = 3276-3264 = 12, 10030-9984 = 46. This is the only row inside the square bounds (x 3264-3327, z 9984-10047); all other rows have x 3206-3252. No row named armoured_zombie_8159 appears in the file. The row has no level field, so no level prefix. Numbers checked: 3264, 3327, 9984, 10047, 3276, 10030, 12, 46, line 57, all match. Limit: Bash is disabled, so I could not run git show e235f58; I read the working-tree copy of the file and did not confirm it is byte-identical to e235f58. Void is later code, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

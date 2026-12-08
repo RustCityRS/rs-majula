@@ -45,7 +45,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fairy-mindslayer-guard-multi"
+kind = "void"
+ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fungi-large"
+kind = "void"
+ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gatekeeper-2"
+kind = "void"
+ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-mutated-zygomite-adult-cap"
 kind = "void"
 ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
 
@@ -105,37 +120,41 @@ impl = "content/647/maps/l37_68.jm2:1"
 [[facts]]
 id = "npc-fairy-mindslayer-guard-multi"
 section = "spawns"
-claim = "Spawns of fairy_mindslayer_guard_multi: 647 file 1. Tiles (level:x,z): 647 [0:33,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named fairy_mindslayer_guard_multi; it has rows named gatekeeper_2 (not fairy_mindslayer_guard_multi) at Void local x,z (level: prefix only where the Void row has a level field) [33,26 (line 78)]"
+sources = ["void-npc-fairy-mindslayer-guard-multi"]
+status = "gap"
 see = "npcs/fairy_mindslayer_guard_multi"
 impl = "content/647/maps/n37_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fungi-large"
 section = "spawns"
-claim = "Spawns of fungi_large: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:44,18 0:48,24 0:51,22 0:52,25 0:53,18]"
-sources = ["void-npc"]
+claim = "Spawns of fungi_large inside this mapsquare (world x 2368-2431, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,18 (line 85) 48,24 (line 86) 51,22 (line 87) 52,25 (line 88) 53,18 (line 89)]"
+sources = ["void-npc-fungi-large"]
 status = "gap"
 see = "npcs/fungi_large"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gatekeeper-2"
 section = "spawns"
-claim = "Spawns of gatekeeper_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,26]"
-sources = ["void-npc"]
+claim = "Spawns of gatekeeper_2 inside this mapsquare (world x 2368-2431, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,26 (line 78)]"
+sources = ["void-npc-gatekeeper-2"]
 status = "gap"
 see = "npcs/gatekeeper_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slayer-mutated-zygomite-adult-cap"
 section = "spawns"
-claim = "Spawns of slayer_mutated_zygomite_adult_cap: 647 file 5. Tiles (level:x,z): 647 [0:44,18 0:48,24 0:51,22 0:52,25 0:53,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named slayer_mutated_zygomite_adult_cap; it has rows named fungi_large (not slayer_mutated_zygomite_adult_cap) at Void local x,z (level: prefix only where the Void row has a level field) [44,18 (line 85) 48,24 (line 86) 51,22 (line 87) 52,25 (line 88) 53,18 (line 89)]"
+sources = ["void-npc-slayer-mutated-zygomite-adult-cap"]
+status = "gap"
 see = "npcs/slayer_mutated_zygomite_adult_cap"
 impl = "content/647/maps/n37_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:44,18 0:48,24 0:51,22 0:52,25 0:53,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

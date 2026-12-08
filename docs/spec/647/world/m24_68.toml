@@ -40,7 +40,52 @@ kind = "cache"
 ref = "loc:standing_torch"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-baby-black-dragon"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon3"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon4"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon5"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon-evil-chicken-lair"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon-evil-chicken-lair-2"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-dragon-evil-chicken-lair-3"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chickenquest-baby-black-dragon"
+kind = "void"
+ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kklik"
 kind = "void"
 ref = "data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58"
 
@@ -82,95 +127,104 @@ impl = "content/647/maps/l24_68.jm2:1"
 [[facts]]
 id = "npc-baby-black-dragon"
 section = "spawns"
-claim = "Spawns of baby_black_dragon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,41]"
-sources = ["void-npc"]
+claim = "Spawns of baby_black_dragon inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,41 (line 4)]"
+sources = ["void-npc-baby-black-dragon"]
 status = "gap"
 see = "npcs/baby_black_dragon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon"
 section = "spawns"
-claim = "Spawns of black_dragon: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:28,24]; Void [0:28,24]"
-sources = ["void-npc"]
+claim = "Spawns of black_dragon inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,24 (line 8)]"
+sources = ["void-npc-black-dragon"]
 status = "gap"
 see = "npcs/black_dragon"
 impl = "content/647/maps/n24_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon3"
 section = "spawns"
-claim = "Spawns of black_dragon3: 647 file 1. Tiles (level:x,z): 647 [0:27,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named black_dragon3; it has rows named black_dragon_evil_chicken_lair (not black_dragon3) at Void local x,z (level: prefix only where the Void row has a level field) [27,7 (line 5)]"
+sources = ["void-npc-black-dragon3"]
+status = "gap"
 see = "npcs/black_dragon3"
 impl = "content/647/maps/n24_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-dragon4"
 section = "spawns"
-claim = "Spawns of black_dragon4: 647 file 1. Tiles (level:x,z): 647 [0:22,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named black_dragon4; it has rows named black_dragon_evil_chicken_lair_2 (not black_dragon4) at Void local x,z (level: prefix only where the Void row has a level field) [22,18 (line 6)]"
+sources = ["void-npc-black-dragon4"]
+status = "gap"
 see = "npcs/black_dragon4"
 impl = "content/647/maps/n24_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-dragon5"
 section = "spawns"
-claim = "Spawns of black_dragon5: 647 file 1. Tiles (level:x,z): 647 [0:16,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named black_dragon5; it has rows named black_dragon_evil_chicken_lair_3 (not black_dragon5) at Void local x,z (level: prefix only where the Void row has a level field) [16,7 (line 7)]"
+sources = ["void-npc-black-dragon5"]
+status = "gap"
 see = "npcs/black_dragon5"
 impl = "content/647/maps/n24_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-dragon-evil-chicken-lair"
 section = "spawns"
-claim = "Spawns of black_dragon_evil_chicken_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,7]"
-sources = ["void-npc"]
+claim = "Spawns of black_dragon_evil_chicken_lair inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,7 (line 5)]"
+sources = ["void-npc-black-dragon-evil-chicken-lair"]
 status = "gap"
 see = "npcs/black_dragon_evil_chicken_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon-evil-chicken-lair-2"
 section = "spawns"
-claim = "Spawns of black_dragon_evil_chicken_lair_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,18]"
-sources = ["void-npc"]
+claim = "Spawns of black_dragon_evil_chicken_lair_2 inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,18 (line 6)]"
+sources = ["void-npc-black-dragon-evil-chicken-lair-2"]
 status = "gap"
 see = "npcs/black_dragon_evil_chicken_lair_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-dragon-evil-chicken-lair-3"
 section = "spawns"
-claim = "Spawns of black_dragon_evil_chicken_lair_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,7]"
-sources = ["void-npc"]
+claim = "Spawns of black_dragon_evil_chicken_lair_3 inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,7 (line 7)]"
+sources = ["void-npc-black-dragon-evil-chicken-lair-3"]
 status = "gap"
 see = "npcs/black_dragon_evil_chicken_lair_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chickenquest-baby-black-dragon"
 section = "spawns"
-claim = "Spawns of chickenquest_baby_black_dragon: 647 file 1. Tiles (level:x,z): 647 [0:6,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named chickenquest_baby_black_dragon; it has rows named baby_black_dragon (not chickenquest_baby_black_dragon) at Void local x,z (level: prefix only where the Void row has a level field) [6,41 (line 4)]"
+sources = ["void-npc-chickenquest-baby-black-dragon"]
+status = "gap"
 see = "npcs/chickenquest_baby_black_dragon"
 impl = "content/647/maps/n24_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kklik"
 section = "spawns"
-claim = "Spawns of kklik: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,49]"
-sources = ["void-npc"]
+claim = "Spawns of kklik inside this mapsquare (world x 1536-1599, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,49 (line 3)]"
+sources = ["void-npc-kklik"]
 status = "gap"
 see = "npcs/kklik"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,49"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

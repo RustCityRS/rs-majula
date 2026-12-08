@@ -1,0 +1,593 @@
+[[checks]]
+fact = "take-bucket-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls (revid 533770, 2011-04-29) does not mention the backpack and does not contradict it. The respawn-time and full-inventory parts of the claim are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-cook-egg"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls (revid 533770, 2011-04-29) does not mention the backpack and does not contradict it. The respawn-time and full-inventory parts of the claim are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-egg"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, before build 2011-05-23): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls (revid 533770, 2011-04-29) does not mention the backpack and does not contradict it. The respawn-time and full-inventory parts of the claim are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow"
+claim_hash = "93be451c8a"
+result = "ok"
+detail = "289 n50_51.jm2 rows 36-42 (level 0) are cow: (43,31) (44,25) (47,20) (55,14) (56,28) (61,6) (61,28) = 7 (claim lists six plus +1), matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "0f3c70e418"
+result = "ok"
+detail = "289 n50_51.jm2 has 10 'duck' spawns (lines 4,7,8,12,14,17,24,28,29,33) at 0:11,58 / 0:14,50 / 0:14,54 / 0:16,50 / 0:18,23 / 0:23,17 / 0:31,7 / 0:33,3 / 0:33,6 / 0:35,1. Count 10 and all listed tiles (the +4 being 31,7 33,3 33,6 35,1) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "e58c75c83b"
+result = "ok"
+detail = "289 n50_51.jm2 has 7 'duck_female' spawns (lines 6,9,11,15,16,31,32) at 0:14,49 / 0:14,56 / 0:15,39 / 0:19,21 / 0:19,24 / 0:34,3 / 0:34,4. Count 7 and listed tiles (the +1 being 34,4) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer1"
+claim_hash = "a97d122317"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 lines 19 '0 27 26: farmer1', 30 '0 33 44: farmer1', 43 '0 62 61: farmer1'. These are the only three farmer1 rows; all are level 0. Numbers: 289 count 3, level 0, tiles 27,26 / 33,44 / 62,61 all match. Not a Void claim, so no Void check was needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "0001d80cc4"
+result = "ok"
+detail = "289 n50_51.jm2: goblin_armed at line 10 '0 15 12' and line 13 '0 17 14', so count 2 at [0:15,12 0:17,14] as claimed. Void lumbridge.npc-spawns.toml: no goblin_armed row, consistent with the claim not mentioning Void. Numbers 2, 15, 12, 17, 14 match. Void read from working tree, not at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "90eb7e9404"
+result = "ok"
+detail = "289 n50_51.jm2 has exactly 3 sheepunsheered lines: 0 2 7, 0 5 2, 0 10 10, matching the claim's count 3 and tiles [0:2,7 0:5,2 0:10,10]. The 289 file is later code, used only for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "391b55b629"
+result = "ok"
+detail = "289 content/289/maps/o50_51.jm2 line 1: '0 25 30: bucket_empty 1' (level 0, x 25, z 30, count 1). Full-file grep for bucket_empty returns only this line. Numbers checked: count 1, tile 0:25,30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-sheep"
+claim_hash = "191106d616"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml lines 238-240 (working-tree copy; pinned e235f58 not separately checked): black_sheep at 3208,3272 / 3208,3267 / 3201,3271 = local 8,8 / 8,3 / 1,7; the other black_sheep rows (3195,3263 and 3207,3262) are outside z 3264-3327. Count inside square = 3. 289 n50_51.jm2 has no black_sheep line. Numbers checked: 3, 1,7, 8,3, 8,8, lines 240/239/238."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "8f7f2f497a"
+result = "ok"
+detail = "289 n50_51.jm2 lines 18-35: 9 chicken spawns (0:25,36 0:28,33 0:28,35 0:30,34 0:30,35 0:31,33 0:31,36 0:32,35 0:35,34); the claim's six listed plus '+3' match. Void lumbridge.npc-spawns.toml lines 230-234 chicken: 3231,3300 / 3230,3299 / 3230,3298 / 3235,3298 / 3237,3323 = local 31,36 / 30,35 / 30,34 / 35,34 / 37,59. Count 5. Numbers checked: 289 9, Void 5, all tiles and lines 230-234. Void read from working tree, not separately checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-2"
+claim_hash = "5190141228"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 lines 216, 217, 218 are cow_calf_2 at (3247,3287), (3261,3289), (3256,3273). Local x,z (minus 3200, 3264) = 47,23 (line 216), 61,25 (line 217), 56,9 (line 218). Count 3. No level field on these rows. 289 n50_51.jm2 has no cow_calf_2 (only cow, farmer1, duck, chicken, imp entries)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-3"
+claim_hash = "a8e07eccdf"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 line 219 is cow_calf_3 at (3262,3287) = local 62,23. Count 1. No level field. 289 n50_51.jm2 has no cow_calf_3 (only cow, duck, chicken, farmer1, imp entries)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow"
+claim_hash = "877da5cfd2"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 line 241 is crow at (3258,3318) = local 58,54. Count 1 (crow_4 and crow_5 rows in this square are different names and are not counted). 289 n50_51.jm2 has no crow spawn (only duck entries at 11,58 and 14,54)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-2"
+claim_hash = "383c9f3171"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 line 242 is crow_2 at (3260,3317) = local 60,53. Count 1 (only row named crow_2). 289 n50_51.jm2 has no crow_2 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-3"
+claim_hash = "93cd4b277d"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml (working-tree copy; commit e235f58 not re-read, git show was unavailable): only crow_3 row is line 243, x=3258 y=3315, which is local 58,51 (x-3200, y-3264). Count 1. 289 n50_51.jm2 grep for crow: no hits, so no crow_3 spawn. Numbers checked: 1, 58, 51, 243, 3200, 3263, 3264, 3327 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-4"
+claim_hash = "7cc47ed6b4"
+result = "ok"
+detail = "Void working-tree file: crow_4 rows line 244 (3208,3300 = local 8,36) and line 254 (3204,3298 = local 4,34). Count 2. 289 n50_51.jm2 grep for crow: no hits. Lines 18-43 quoted from 289 are not crow spawns and are consistent. Numbers checked: 2, 4,34, 8,36, lines 244 and 254 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow-5"
+claim_hash = "b32136b005"
+result = "ok"
+detail = "Void working-tree file: crow_5 rows line 245 (3207,3293 = local 7,29) and line 261 (3201,3296 = local 1,32). Count 2. 289 n50_51.jm2 grep for crow: no hits. Numbers checked: 2, 1,32, 7,29, lines 245 and 261 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drake"
+claim_hash = "ef4a2d4c26"
+result = "ok"
+detail = "Void working-tree file: drake row line 208 (3228,3282 = local 28,18). Count 1. 289 n50_51.jm2 grep for drake: no hits. Numbers checked: 1, 28,18, line 208 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-walk"
+claim_hash = "22264714f1"
+result = "ok"
+detail = "Void working-tree file: duck_grey_walk rows line 206 (3226,3283 = local 26,19) and line 207 (3229,3280 = local 29,16). Count 2. 289 n50_51.jm2 grep for duck_grey: no hits. Numbers checked: 2, 26,19, 29,16, lines 206 and 207 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-lumbridge"
+claim_hash = "fb9871ed78"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 258: dwarf_lumbridge at 3224,3286, i.e. local 24,22; it is the only dwarf_lumbridge row. 289 n50_51.jm2 has no dwarf_lumbridge; the quoted lines 16-43 match the file. Working tree read, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer"
+claim_hash = "7b941bc5dd"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 265: farmer at 3227,3292, i.e. local 27,28; the only exact 'farmer' row. 289 n50_51.jm2 has no farmer spawn (only farmer1); quoted lines 19-21 match (19: 0 27 26 farmer1, 20-21: chicken at 0 28 33 and 0 28 35). Working tree read, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-lumbridge-2"
+claim_hash = "b83ed97c21"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 253: farmer_lumbridge_2 at 3250,3310, i.e. local 50,46; the only farmer_lumbridge_2 row. 289 n50_51.jm2 (full file) has no farmer_lumbridge_2. All quoted lines 7-43 match the file. Working tree read, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gillie-groats"
+claim_hash = "564b6bd17d"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 249: gillie_groats x=3254 y=3274, local 54,10. Only gillie_groats row inside the square (x 3200-3263, z 3264-3327); no other gillie_groats in the file. 289 n50_51.jm2 full read: no gillie_groats. Numbers checked: 1, 54, 10, 249, 3200-3263, 3264-3327 all match. Caveat: working-tree copy of the Void file, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-member-lumbridge"
+claim_hash = "cc6874b04a"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 259: ham_member_lumbridge x=3230 y=3285, members=true, no level field, local 30,21. Only ham_member_lumbridge row in the Void file. No ham_member_lumbridge in 289 n50_51.jm2 (full read). Numbers checked: 1, 30, 21, 259 match. Caveat: working-tree copy of the Void file, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "0b39faf772"
+result = "ok"
+detail = "289 n50_51.jm2 line 5: 0 14 17: imp and line 35: 0 40 43: imp (2 imps, level 0). Void lumbridge.npc-spawns.toml line 266: imp x=3214 y=3281, local 14,17; line 267: imp x=3240 y=3307, local 40,43. Other imp rows (e.g. line 90, 3223,3223) are outside the square. Numbers checked: 2, 0, 14, 17, 40, 43, 266, 267 match. Caveat: working-tree copy of the Void file, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seth-groats-lumbridge"
+claim_hash = "bf32bd397e"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml@e235f58 line 260: seth_groats_lumbridge at x=3223 y=3293, which is local 23,29 (3223-3200, 3293-3264). It is the only row with that name in the file. No level field, so no level prefix. 289 content/289/maps/n50_51.jm2 has no seth_groats_lumbridge entry (grep). Numbers checked: 23, 29, 260, 1 (count) all match; bounds 3200-3263 / 3264-3327 match m50_51."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-lumbridge"
+claim_hash = "d2b52de536"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 line 268: tool_leprechaun_lumbridge at x=3231 y=3320, local 31,56. It is the only row with that name. No level field. 289 content/289/maps/n50_51.jm2 has no tool_leprechaun_lumbridge entry (grep). Numbers checked: 31, 56, 268, 1 match. The 289 file has tool_leprechaun only in other forms, which the claim does not address."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vasquen"
+claim_hash = "1338c9629a"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml@e235f58 line 255: vasquen at x=3226 y=3311, local 26,47. It is the only row with that name. No level field. 289 content/289/maps/n50_51.jm2 has no vasquen entry (grep). Numbers checked: 26, 47, 255, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wheelbarrow-lumbridge"
+claim_hash = "616d953f79"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/lumbridge.npc-spawns.toml:269 has one wheelbarrow_lumbridge at x=3231, y=3321, which is local 31,57 in this square. A grep of the whole lumbridge/ directory finds no other wheelbarrow_lumbridge spawn. The 289 file content/289/maps/n50_51.jm2 was read in full (lines 1-43) and contains no wheelbarrow_lumbridge spawn. Numbers checked: count 1 (one spawn); local 31 = 3231-3200; local 57 = 3321-3264; line 269. Bounds 3200-3263 and 3264-3327 come from the task header (50x64, 51x64), not from a source. Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "80e9503ce4"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/lumbridge.item-spawns.toml: line 21 bucket at x=3263, y=3277 (local 63,13, delay 100); line 22 bucket at x=3225, y=3294 (local 25,30, delay 100). Numbers checked: count 2; local 25,30 and 63,13; lines 21 and 22; delay 100; bounds as in the header (3263 is inside x 3200-3263). The 'bucket' id matches the claim. Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-egg"
+claim_hash = "4d2bffdf4c"
+result = "ok"
+detail = "289 content/289/maps/o50_51.jm2 (read in full): line 2 '0 26 37: egg 1' and line 3 '0 29 35: egg 1', i.e. 2 eggs at level 0 x26,z37 and x29,z35; line 1 is bucket_empty, not an egg. Void data/area/misthalin/lumbridge/lumbridge.item-spawns.toml: line 23 egg (26,37 local), line 24 egg (33,36), line 25 egg (30,35), line 26 egg (29,36), all delay 30. Numbers checked: 289 count 2; Void count 4; delay 30; the coordinates 26,37 / 29,35 / 26,37 / 33,36 / 30,35 / 29,36; lines 23, 24, 25, 26; bounds as in the header. Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-super-large-egg"
+claim_hash = "d01400916e"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/lumbridge.item-spawns.toml:27 super_large_egg at x=3227, y=3299 (local 27,35, delay 100). Numbers checked: count 1; local 27,35; line 27; delay 100; bounds as in the header. Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "ff61808d81"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml lines 279-283 (chicken_brown at 3225,3300 / 3228,3297 / 3228,3299 / 3231,3297 / 3232,3299) = local (25,36) (28,33) (28,35) (31,33) (32,35); 5 rows inside the square, matching the claim's count and tiles. 289 n50_51.jm2 has no chicken_brown; its 9 chicken rows (18,20,21,22,23,25,26,27,34) match the claim's list. Numbers checked: 5, 279-283, 25,36 28,33 28,35 31,33 32,35, 9. Void file read from the working tree; the e235f58 commit could not be compared (Bash unavailable). freds_farm chicken_brown rows (x 3187-3191) are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12362"
+claim_hash = "fa0893c8a9"
+result = "ok"
+detail = "289 n50_51.jm2 rows 36-42 hold 7 cow rows at (43,31) (44,25) (47,20) (55,14) (56,28) (61,6) (61,28); no cow_12362 in the file. Void lumbridge.npc-spawns.toml lines 220-223 are cow_2 at local (52,24) (47,20) (61,18) (58,1); grep of Void data/ finds no cow_12362. Numbers checked: 7, 47,20 52,24 58,1 61,18, lines 220-223. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12363"
+claim_hash = "94d0e24222"
+result = "ok"
+detail = "289 n50_51.jm2 rows 36-42 hold 7 cow rows; no cow_12363 in the file. Void lumbridge.npc-spawns.toml lines 224-226 are cow_brown_2 at local (61,28) (44,25) (55,14); grep of Void data/ finds no cow_12363. Numbers checked: 7, 44,25 55,14 61,28, lines 224-226. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-12365"
+claim_hash = "c9588583dd"
+result = "ok"
+detail = "289 n50_51.jm2 rows 36-42 hold 7 cow rows; no cow_12365 in the file. Void lumbridge.npc-spawns.toml lines 227-229 are cow_light_spots_2 at local (43,31) (56,28) (61,6); grep of Void data/ finds no cow_12365. Numbers checked: 7, 43,31 56,28 61,6, lines 227-229. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-2"
+claim_hash = "90d6e34efe"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml: cow_2 rows at lines 220-223 give local (52,24) (47,20) (61,18) (58,1), 4 inside the square. cow_2 rows at lines 136-137 (z 3262, 3260) are outside the square and excluded. 289 n50_51.jm2 has no cow_2 (it has cow rows only). Numbers checked: 4, 47,20 52,24 58,1 61,18, lines 220-223. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-brown-2"
+claim_hash = "bdf3924f2c"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml: cow_brown_2 rows at lines 224-226 give local (61,28) (44,25) (55,14), 3 inside the square. Lines 138-139 (z 3258, 3259) are outside and excluded. 289 n50_51.jm2 has no cow_brown_2. Numbers checked: 3, 44,25 55,14 61,28, lines 224-226. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12364"
+claim_hash = "4d107187b2"
+result = "ok"
+detail = "289 n50_51.jm2 has no cow_calf rows. Void lumbridge.npc-spawns.toml lines 216-218 are cow_calf_2 at local (47,23) (61,25) (56,9); grep of Void data/ finds no cow_calf_12364. Numbers checked: 47,23 56,9 61,25, lines 216-218. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf-12366"
+claim_hash = "08df673323"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 219: cow_calf_3 at (3262,3287) = local (62,23), the only cow_calf_3 row. 289 n50_51.jm2 has no cow_calf rows. Grep of Void data/ finds no cow_calf_12366. Numbers checked: 62,23, line 219. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-light-spots-2"
+claim_hash = "ad6275127e"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml: cow_light_spots_2 rows at lines 227-229 give local (43,31) (56,28) (61,6), 3 inside the square. Line 140 (z 3255) is outside and excluded. 289 n50_51.jm2 has no cow_light_spots_2. Numbers checked: 3, 43,31 56,28 61,6, lines 227-229. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow2"
+claim_hash = "f5caa81136"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 242: crow_2 at (3260,3317) = local (60,53), the only crow_2 row in the square. 289 n50_51.jm2 has no crow2 and no crow rows. Grep of Void data/ finds no crow2. Numbers checked: 60,53, line 242. Working tree only (commit e235f58 not compared)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow3"
+claim_hash = "ae2c38ca1e"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows, names: sheepunsheered, duck, imp, duck_female, goblin_armed, chicken, farmer1, cow): no crow3. Void lumbridge.npc-spawns.toml line 243: crow_3 at 3258,3315 = local 58,51, no level field; no row named crow3 anywhere in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow4"
+claim_hash = "9091aadaac"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no crow4. The 289 claim is the only one made; Void has crow_4 rows at lines 244 (3208,3300) and 254 (3204,3298), which are not named crow4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow5"
+claim_hash = "5835fd4bad"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no crow5. Void has crow_5 rows at lines 245 (3207,3293) and 261 (3201,3296); the claim is only about 289 and these are not named crow5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crow6"
+claim_hash = "4c4f863444"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no crow6."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-delivery-dwarf"
+claim_hash = "290fd47a4d"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no dttd_delivery_dwarf. Void lumbridge.npc-spawns.toml line 258: dwarf_lumbridge at 3224,3286 = local 24,22, members=true, no level field; no row named dttd_delivery_dwarf in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-mill-man-crate"
+claim_hash = "974545d4a7"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no dttd_mill_man_crate. Void lumbridge.npc-spawns.toml line 259: ham_member_lumbridge at 3230,3285 = local 30,21, members=true, no level field; no row named dttd_mill_man_crate in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "dfc9119a1e"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml: duck_grey_swim rows in square (x 3200-3263, z 3264-3327) are lines 209-215, exactly 7: 3214,3320 (14,56); 3214,3313 (14,49); 3215,3303 (15,39); 3219,3288 (19,24); 3219,3285 (19,21); 3234,3268 (34,4); 3234,3267 (34,3). Lines 133-135 are outside the square (z 3235-3246). 289 n50_51.jm2 has no duck_grey_swim; it has 7 duck_female rows at level 0: lines 6, 9, 11, 15, 16, 31, 32 = 0 14 49, 0 14 56, 0 15 39, 0 19 21, 0 19 24, 0 34 3, 0 34 4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "7a00b3714e"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml: duck_swim rows in square are lines 198-205 and 262-263, exactly 10: 3235,3265 (35,1); 3233,3267 (33,3); 3233,3270 (33,6); 3231,3271 (31,7); 3216,3314 (16,50); 3214,3314 (14,50); 3214,3318 (14,54); 3211,3322 (11,58); 3218,3287 (18,23); 3223,3281 (23,17). Lines 123-130 are outside the square (z 3212-3259). 289 n50_51.jm2 has no duck_swim; it has 10 duck rows at level 0: lines 4, 7, 8, 12, 14, 17, 24, 28, 29, 33 = 0 11 58, 0 14 50, 0 14 54, 0 16 50, 0 18 23, 0 23 17, 0 31 7, 0 33 3, 0 33 6, 0 35 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-drake"
+claim_hash = "e6ca7749d2"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no duck_update_on_land_drake. Void lumbridge.npc-spawns.toml line 208: drake at 3228,3282 = local 28,18, no level field; no row named duck_update_on_land_drake in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-duck"
+claim_hash = "2e81e82db7"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 read in full (43 rows): no duck_update_on_land_duck. Void lumbridge.npc-spawns.toml lines 206-207: duck_grey_walk at 3226,3283 = local 26,19 and 3229,3280 = local 29,16, no level field; no row named duck_update_on_land_duck in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer2"
+claim_hash = "fe104eae40"
+result = "ok"
+detail = "289 n50_51.jm2: lines 1-43 list no farmer2; farmer1 at 0 27 26 (line 19), 0 33 44 (line 30), 0 62 61 (line 43). Void lumbridge.npc-spawns.toml: no farmer2 row; farmer_lumbridge at 3233,3308 = local 33,44 (line 251)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer3"
+claim_hash = "4011e6a2b1"
+result = "ok"
+detail = "289 n50_51.jm2: no farmer3; farmer1 at 0 27 26, 0 33 44, 0 62 61 (lines 19, 30, 43). Void: no farmer3 row; farmer_lumbridge_3 at 3262,3325 = local 62,61 (line 252)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-farming"
+claim_hash = "3eb31fb4d3"
+result = "ok"
+detail = "289 n50_51.jm2: no farmer_farming (duck at 0 14 50 and 0 16 50 only in this area). Void: no farmer_farming row; farmer_lumbridge_2 at 3250,3310 = local 50,46 (line 253)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-lumbridge"
+claim_hash = "e78bec6c60"
+result = "ok"
+detail = "289 n50_51.jm2: no farmer_lumbridge; farmer1 at 0 27 26, 0 33 44, 0 62 61 (3 rows, lines 19, 30, 43). Void: 1 farmer_lumbridge in square at 3233,3308 = local 33,44 (line 251)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-lumbridge-3"
+claim_hash = "d19cd02a04"
+result = "ok"
+detail = "289 n50_51.jm2: no farmer_lumbridge_3; farmer1 at 0 27 26, 0 33 44, 0 62 61 (3 rows, lines 19, 30, 43). Void: 1 farmer_lumbridge_3 in square at 3262,3325 = local 62,61 (line 252)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-sitting-lumbridge"
+claim_hash = "21948b9248"
+result = "ok"
+detail = "289 n50_51.jm2: no farming_tools_leprechaun_sitting_lumbridge. Void: no such row; tool_leprechaun_lumbridge at 3231,3320 = local 31,56 (line 268). tool_leprechaun at 3196,3231 lies outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-seth-groats"
+claim_hash = "9e04be3246"
+result = "ok"
+detail = "289 n50_51.jm2: no favour_seth_groats. Void: no such row; seth_groats_lumbridge at 3223,3293 = local 23,29 (line 260, members = true, not mentioned in claim)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gillie-the-milkmaid"
+claim_hash = "2f9f7ff112"
+result = "ok"
+detail = "289 n50_51.jm2: no gillie_the_milkmaid. Void: no such row; gillie_groats at 3254,3274 = local 54,10 (line 249)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-12353"
+claim_hash = "20f960ce9c"
+result = "ok"
+detail = "289 n50_51.jm2: no goblin_12353; goblin_armed at 0 15 12 (line 10) and 0 17 14 (line 13), 2 rows. Void: no such row; goblin_light_grey_bald at 3217,3278 = local 17,14 (line 246)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-12354"
+claim_hash = "dc5116cd52"
+result = "ok"
+detail = "289 n50_51.jm2: no goblin_12354; goblin_armed at 0 15 12 (line 10) and 0 17 14 (line 13), 2 rows. Void: no such row; goblin_turquoise_topless_mohawk at 3215,3276 = local 15,12 (line 247). The 3224,3262 mohawk (line 248) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-bald"
+claim_hash = "3aaa19de4f"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 246: goblin_light_grey_bald at x=3217,y=3278 → local 17,14. It is the only goblin_light_grey_bald row inside x 3200-3263, z 3264-3327 (other rows at 3198,3257 / 3184,3249 / 3184,3259 / 3141,3261 / 3255,3238 / 3258,3245 are outside). 289 content/289/maps/n50_51.jm2 has no goblin_light_grey_bald; it has goblin_armed at 0 15 12 (line 10) and 0 17 14 (line 13), i.e. 2 rows. Numbers checked: 17,14, line 246, Void 1, 2 rows, 15,12 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-turquoise-topless-mohawk"
+claim_hash = "af86a27930"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 247: goblin_turquoise_topless_mohawk at x=3215,y=3276 → local 15,12. The other in-file rows of this id at 3224,3262 (line 248, z 3262 is outside the square) and 3142,3260 etc. are outside, so Void count inside the square is 1. 289 content/289/maps/n50_51.jm2 has no goblin_turquoise_topless_mohawk; it has goblin_armed at 0 15 12 (line 10) and 0 17 14 (line 13), 2 rows. Numbers checked: 15,12, line 247, Void 1, 2 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leprechaun-update-wheelbarrow-wheel-lumbridge"
+claim_hash = "bfb1ed6af0"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 has no row named leprechaun_update_wheelbarrow_wheel_lumbridge (grep: only sheepunsheered rows match sheep/leprechaun-type names; no leprechaun row at all). Void lumbridge.npc-spawns.toml has no row named leprechaun_update_* (grep empty); its in-square row is wheelbarrow_lumbridge at x=3231,y=3321 → local 31,57 on line 269. Numbers checked: 31,57, line 269, Void 1 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5157"
+claim_hash = "24e3fcb021"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 has no sheep_5157; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Void lumbridge.npc-spawns.toml has no sheep_5157 (grep empty); its row is sheep_light_2 at x=3205,y=3266 → local 5,2 on line 237. Numbers checked: 5,2, line 237, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5160"
+claim_hash = "29686a95e2"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 has no sheep_5160; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Void lumbridge.npc-spawns.toml has no sheep_5160 (grep empty); its row is sheep_light_5 at x=3202,y=3271 → local 2,7 on line 235. Numbers checked: 2,7, line 235, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5161"
+claim_hash = "b025e8334a"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 has no sheep_5161; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Void lumbridge.npc-spawns.toml has no sheep_5161 (grep empty); its row is sheep_light_6 at x=3210,y=3274 → local 10,10 on line 236. Numbers checked: 10,10, line 236, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-8876"
+claim_hash = "e0345ea174"
+result = "ok"
+detail = "289 content/289/maps/n50_51.jm2 has no sheep_8876 (only sheepunsheered rows at lines 1-3). Void lumbridge.npc-spawns.toml has no sheep_8876 (grep over data/ finds no such row). Numbers checked: none beyond the square bounds - matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-2"
+claim_hash = "1969a4b327"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 237: sheep_light_2 at x=3205,y=3266 → local 5,2. Only in-square row of this id (the file has no other sheep_light_2 rows). 289 content/289/maps/n50_51.jm2 has no sheep_light_2; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Numbers checked: 5,2, line 237, Void 1, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-5"
+claim_hash = "0a9ca7b6e9"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 235: sheep_light_5 at x=3202,y=3271 → local 2,7. Line 20 has sheep_light_5 at x=3197,y=3263, outside the square (x<3200, z<3264), so Void 1 in square. 289 content/289/maps/n50_51.jm2 has no sheep_light_5; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Numbers checked: 2,7, line 235, Void 1, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-6"
+claim_hash = "a288e9565f"
+result = "ok"
+detail = "Void lumbridge.npc-spawns.toml line 236: sheep_light_6 at x=3210,y=3274 → local 10,10. Only in-square row of this id. 289 content/289/maps/n50_51.jm2 has no sheep_light_6; it has sheepunsheered at 0 2 7 (line 1), 0 5 2 (line 2), 0 10 10 (line 3) = 3 rows. Numbers checked: 10,10, line 236, Void 1, 3 rows - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-warped-tortoise"
+claim_hash = "f21f7e12df"
+result = "ok"
+detail = "Cited Void file data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml: line 42 is warped_tortoise x=1936 y=4167 level=1, line 43 is warped_tortoise x=1936 y=4174 level=1. Local coords from the square origin (30*64=1920, 65*64=4160): 1936-1920=16, 4167-4160=7 gives 1:16,7; 4174-4160=14 gives 1:16,14. Both rows carry level=1, so the 1: prefix is correct. Lines 44-57 are the other warped_tortoise rows, all with x>=1996, outside x 1920-1983, so the count is 2. Numbers checked: 2, 1920, 1983, 4160, 4223 (square bounds, derived from the mapsquare, not stated in the source), 16, 7, 16, 14, 1, 42, 43. All match the source or the square arithmetic. Bash was unavailable, so commit e235f58 was checked via the working tree only. Void code is later than the build date and is not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-pog-mutated-tortoise-invulnerable"
+claim_hash = "a6cb2cb0b0"
+result = "ok"
+detail = "Void repo (working-tree copy of data/area/tirannwn/poison_waste/slayer_dungeon/poison_waste_slayer_dungeon.npc-spawns.toml; not checked at pinned commit e235f58, since Bash was unavailable): no row or name matching pog_mutated_tortoise_invulnerable anywhere in ~/src/void. Lines 42 and 43 are { id = \"warped_tortoise\", x = 1936, y = 4167, level = 1 } and { id = \"warped_tortoise\", x = 1936, y = 4174, level = 1 }. Local coords (x-1920, y-4160) are 16,7 and 16,14 with level 1, giving 1:16,7 and 1:16,14. Numbers checked: 1920 and 4160 (square origin), 16, 7, 14 (local), 1936, 4167, 4174 (absolute), level 1, lines 42 and 43. All match. Other warped_tortoise rows (x 2000 to 2039, y 4165 to 4259) lie outside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"

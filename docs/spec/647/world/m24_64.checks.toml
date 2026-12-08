@@ -1,0 +1,25 @@
+[[checks]]
+fact = "npc-fairy-godfather"
+claim_hash = "bcf6b149b8"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml line 44: fairy_godfather at world 1583,4144. Local = 1583-1536=47, 4144-4096=48, so [47,48]. Exactly one fairy_godfather row in the file, so Void 1. No level field, so no level prefix. Numbers checked: 1, 47, 48, line 44 all match. The bounds 1536-1599 and 4096-4159 are not written in the Void file; they are the mapsquare frame (24*64=1536, 64*64=4096). Source is later code (Void @e235f58, read from the working tree; git was unavailable to confirm the commit), so judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-patch-orks-rift"
+claim_hash = "74e68e21d6"
+result = "ok"
+detail = "Void orks_rift.npc-spawns.toml lines 38-40 are in this square: 1576,4120 -> local 40,24; 1584,4122 -> 48,26; 1590,4129 -> 54,33. Lines 41-43 (1640,4120; 1648,4122; 1654,4129) are local x 104-118, outside 1536-1599, so they are excluded as the claim says. Result Void 3 matches. Numbers checked: 3, 40, 24, 48, 26, 54, 33, lines 38, 39, 40 all match. Bounds not written in the Void file (mapsquare frame, as above). Later code, judged on content only; read from the working tree, commit e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ft3-patch-empty"
+claim_hash = "31ad4fbc10"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml, working tree (commit e235f58 not checked out; no git access). Lines 38-40 are farming_patch_orks_rift at (1576,4120), (1584,4122), (1590,4129), i.e. local (40,24), (48,26), (54,33) for the square x 1536-1599, z 4096-4159. Lines 41-43 (x 1640-1654) fall in another square. A grep of the orks_rift directory finds no ft3_patch_empty row. The rows have no level field, so no level prefix applies. Numbers checked: 40, 24, 48, 26, 54, 33, 38, 39, 40, 1536, 1599, 4096, 4159 all match the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,176 @@
+[[checks]]
+fact = "npc-cyrisus-while-guthix-sleeps"
+claim_hash = "1a8fee8fca"
+result = "ok"
+detail = "void while_guthix_sleeps.npc-spawns.toml lines 6-9: cyrisus_while_guthix_sleeps at world (3434,5098) (3436,5098) (3437,5102) (3452,5093) = local (42,42) (44,42) (45,46) (60,37) with origin 3392,5056; exactly 4 cyrisus rows, all inside bounds; no level field. Numbers: 4, lines 6-9, all local coords match. Bounds 3392/3455/5056/5119 are not printed in the file; they are the square origin (53*64, 79*64) used for the conversion. Not checked against e235f58 blob (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duradel-while-guthix-sleeps"
+claim_hash = "97ca38fbae"
+result = "ok"
+detail = "void lines 14-16: duradel_while_guthix_sleeps at world (3435,5100) (3438,5103) (3453,5091) = local (43,44) (46,47) (61,35); exactly 3 rows, inside bounds. Numbers: 3, lines 14-16, local coords all match; bounds are square origin (not in file). Not checked against e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp"
+claim_hash = "0ab5831590"
+result = "ok"
+detail = "void lines 20-23: elite_black_knight_luciens_camp at world (3427,5102) (3428,5099) (3428,5102) (3430,5099) = local (35,46) (36,43) (36,46) (38,43); exactly 4 rows, inside bounds. Numbers: 4, lines 20-23, local coords all match; bounds are square origin (not in file). Not checked against e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghommal-while-guthix-sleeps"
+claim_hash = "f1977d52c7"
+result = "ok"
+detail = "void lines 10-11: ghommal_while_guthix_sleeps at world (3441,5102) (3453,5092) = local (49,46) (61,36); exactly 2 rows, inside bounds. Numbers: 2, lines 10-11, local coords all match; bounds are square origin (not in file). Not checked against e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harrallak-menarous-while-guthix-sleeps"
+claim_hash = "b3817abdd0"
+result = "ok"
+detail = "void lines 2-3: harrallak_menarous_while_guthix_sleeps at world (3436,5103) (3452,5091) = local (44,47) (60,35); exactly 2 rows, inside bounds. Numbers: 2, lines 2-3, local coords all match; bounds are square origin (not in file). Not checked against e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hazelmere-while-guthix-sleeps"
+claim_hash = "eb961b1b85"
+result = "ok"
+detail = "void lines 26-27: hazelmere_while_guthix_sleeps at world (3439,5103) (3452,5092) = local (47,47) (60,36); exactly 2 rows, inside bounds. Numbers: 2, lines 26-27, local coords all match; bounds are square origin (not in file). Not checked against e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lucien-while-guthix-sleeps"
+claim_hash = "f0496d15d1"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (e235f58 per citation; working-tree file read) line 25: lucien_while_guthix_sleeps at (3434,5095), local [42,39]. Count 1 matches. The file has no other lucien_while_guthix_sleeps rows, and the row is inside x 3392-3455, z 5056-5119. Numbers checked: count 1, line 25, local 42,39, bounds from the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mazchna-while-guthix-sleeps"
+claim_hash = "54ccacd383"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (e235f58 per citation; working-tree file read) lines 12-13: mazchna_while_guthix_sleeps at (3435,5103) and (3453,5090), local [43,47] and [61,34]. Count 2 matches. Both rows are inside the square. Numbers checked: count 2, lines 12 and 13, local 43,47 and 61,34, bounds from the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sloane-while-guthix-sleeps"
+claim_hash = "912c6000a2"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (e235f58 per citation; working-tree file read) lines 17-19: sloane_while_guthix_sleeps at (3437,5100), (3440,5103) and (3453,5094), local [45,44], [48,47] and [61,38]. Count 3 matches. All rows are inside the square. Numbers checked: count 3, lines 17, 18 and 19, local 45,44 / 48,47 / 61,38, bounds from the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turael-while-guthix-sleeps"
+claim_hash = "dc3be0ac65"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (working tree; could not confirm commit e235f58, Bash unavailable). Line 4: turael_while_guthix_sleeps x=3442 y=5101 -> local 50,45. Line 5: turael_while_guthix_sleeps x=3453 y=5093 -> local 61,37. Two turael rows, so Void 2 matches. Rows have no level field, so no level prefix. Numbers checked: 50, 45, 61, 37 (local), 3442, 5101, 3453, 5093 (Void), 3392, 5056 (square origin), lines 4 and 5, count 2. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-troll-luciens-camp-3"
+claim_hash = "4769e6ed27"
+result = "ok"
+detail = "void data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (working tree; could not confirm commit e235f58, Bash unavailable). Line 24: undead_troll_luciens_camp_3 x=3426 y=5089 -> local 34,33. One row, so Void 1 matches. Row has no level field, so no level prefix. Numbers checked: 34, 33 (local), 3426, 5089 (Void), 3392, 5056 (square origin), line 24, count 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-pray-none"
+claim_hash = "739d28123b"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 20-23 are elite_black_knight_luciens_camp at x,y 3427,5102 / 3428,5099 / 3428,5102 / 3430,5099, i.e. local 35,46 36,43 36,46 38,43 (origin 3392,5056). No row has an id containing 'luc2' and no row has a level field. Read from the ~/src/void working tree; commit e235f58 was not checked out, since the shell was unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-cyrisus"
+claim_hash = "aa5fb29559"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 6-9 are cyrisus_while_guthix_sleeps at x,y 3434,5098 / 3436,5098 / 3437,5102 / 3452,5093, i.e. local 42,42 44,42 45,46 60,37 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-duradel"
+claim_hash = "e37d69f31e"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 14-16 are duradel_while_guthix_sleeps at x,y 3435,5100 / 3438,5103 / 3453,5091, i.e. local 43,44 46,47 61,35 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-ghommal"
+claim_hash = "193b2a0eda"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 10-11 are ghommal_while_guthix_sleeps at x,y 3441,5102 / 3453,5092, i.e. local 49,46 61,36 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-harrallak"
+claim_hash = "1a20f1ffd9"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 2-3 are harrallak_menarous_while_guthix_sleeps at x,y 3436,5103 / 3452,5091, i.e. local 44,47 60,35 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-hazelmere"
+claim_hash = "f65ae7761f"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 26-27 are hazelmere_while_guthix_sleeps at x,y 3439,5103 / 3452,5092, i.e. local 47,47 60,36 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-mazchna"
+claim_hash = "ed2bd5139d"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 12-13 are mazchna_while_guthix_sleeps at x,y 3435,5103 / 3453,5090, i.e. local 43,47 61,34 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-sloane"
+claim_hash = "ba21e40afc"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 17-19 are sloane_while_guthix_sleeps at x,y 3437,5100 / 3440,5103 / 3453,5094, i.e. local 45,44 48,47 61,38 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-heroes-tureal"
+claim_hash = "5f99519540"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml lines 4-5 are turael_while_guthix_sleeps at x,y 3442,5101 / 3453,5093, i.e. local 50,45 61,37 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-undead-troll-03"
+claim_hash = "5ca27228ac"
+result = "ok"
+detail = "Void while_guthix_sleeps.npc-spawns.toml line 24 is undead_troll_luciens_camp_3 at x,y 3426,5089, i.e. local 34,33 (origin 3392,5056). No 'luc2' string in the file. Working tree read; e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lucien-8443"
+claim_hash = "cab8b3d835"
+result = "ok"
+detail = "Void file data/quest/members/while_guthix_sleeps/while_guthix_sleeps.npc-spawns.toml (read from the working tree; git show at e235f58 was unavailable, so the commit itself was not checked). Line 25: { id = \"lucien_while_guthix_sleeps\", x = 3434, y = 5095 } with no level field. Local conversion from the square origin (3392, 5056): 3434-3392 = 42, 5095-5056 = 39, giving [42,39]. Grep for lucien_8443 across ~/src/void returns no matches, so no row has that name. Numbers in the claim: 3392, 3455, 5056, 5119 (square bounds, supplied by the task, not in the source), 42, 39, line 25 (matches the source). The source's own values are 3434, 5095, and 25 (line). No Void row in the square is named lucien_8443. Void is later code, so it is judged only on content."
+checked = "2026-12-08"
+by = "haiku-5.5"

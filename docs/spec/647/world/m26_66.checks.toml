@@ -1,0 +1,136 @@
+[[checks]]
+fact = "npc-renegade-knight-keep-le-faye"
+claim_hash = "93fbce3090"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58 lines 9-16 contain 8 renegade_knight_keep_le_faye rows inside the square (x 1664-1727, z 4224-4287). Local coords (x-1664, z-4224) match the claim: line 9 28,28; line 10 29,30; line 11 35,30; line 12 1:28,37; line 13 1:29,31; line 14 1:32,27; line 15 1:33,33; line 16 1:36,36. Level prefix 1: appears only on rows 12-16, which are the rows with level = 1. Numbers checked: 1664, 1727, 4224, 4287, 8, 9-16, and the eight local coordinate pairs above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-bedivere-keep-le-faye"
+claim_hash = "059cd5c27f"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml@e235f58 line 4 is sir_bedivere_keep_le_faye at x 1692, y 4256, which is inside the square and has local coords 28,32. The row has no level field, so no level prefix, matching the claim. It is the only such row. Numbers checked: 1664, 1727, 4224, 4287, 1, 28, 32, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-gawain-keep-le-faye"
+claim_hash = "6889ba6abe"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 7: { id = \"sir_gawain_keep_le_faye\", x = 1698, y = 4257, members = true }. Local = (1698-1664, 4257-4224) = (34,33). No level field, so no level prefix, as the claim has. Only one gawain row in the file, so Void 1. Other rows in the file are in bounds (x 1692-1700, z 4251-4261). Numbers checked: count 1, local 34,33, line 7, bounds 1664-1727 / 4224-4287 (mapsquare 26,66 x 64). Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-kay-keep-le-faye"
+claim_hash = "f0e3f796a5"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 8: { id = \"sir_kay_keep_le_faye\", x = 1695, y = 4257, members = true }. Local = (31,33). No level field, so no prefix, as the claim has. One row, so Void 1. Numbers checked: count 1, local 31,33, line 8, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lancelot-keep-le-faye"
+claim_hash = "db6f3bd7ac"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 3: { id = \"sir_lancelot_keep_le_faye\", x = 1694, y = 4257, level = 1, members = true }. Local = (30,33). level = 1 gives the 1: prefix, as the claim has. One row, so Void 1. Numbers checked: count 1, level 1, local 30,33, line 3, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lucan-keep-le-faye"
+claim_hash = "f730587937"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 2: { id = \"sir_lucan_keep_le_faye\", x = 1698, y = 4256, level = 1, members = true }. Local = (34,32). level = 1 gives the 1: prefix. One row, so Void 1. Numbers checked: count 1, level 1, local 34,32, line 2, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-mordred"
+claim_hash = "894d489c83"
+result = "ok"
+detail = "void data/area/kandarin/catherby/catherby.npc-spawns.toml line 13: { id = \"sir_mordred\", x = 1695, y = 4258, level = 2, members = true }. Local = (31,34). level = 2 gives the 2: prefix. This is the only sir_mordred row in bounds; line 14 (x 2769, y 3403) is outside this square. Void 1. Numbers checked: count 1, level 2, local 31,34, line 13, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-pelleas-keep-le-faye"
+claim_hash = "667856ab1a"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 6: { id = \"sir_pelleas_keep_le_faye\", x = 1692, y = 4258, level = 1, members = true }. Local = (28,34). level = 1 gives the 1: prefix. One row, so Void 1. Numbers checked: count 1, level 1, local 28,34, line 6, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tristram-keep-le-faye"
+claim_hash = "4e9200c07e"
+result = "ok"
+detail = "void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml line 5: { id = \"sir_tristram_keep_le_faye\", x = 1694, y = 4251, level = 1, members = true }. Local = (30,27). level = 1 gives the 1: prefix. One row, so Void 1. Numbers checked: count 1, level 1, local 30,27, line 5, bounds 1664-1727 / 4224-4287. Working tree matches e235f58 (refs/heads/main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kr-cam-bedivere"
+claim_hash = "49d217da74"
+result = "ok"
+detail = "Void data/area/kandarin/keep_le_faye/keep_le_faye.npc-spawns.toml (working-tree copy; not checked against @e235f58, no git access): no row named kr_cam_bedivere. Line 4 is sir_bedivere_keep_le_faye, x=1692 y=4256, no level field, so local (28,32) with no prefix. Numbers: 28, 32, line 4 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; all 15 rows lie inside them (x 1692-1699, z 4251-4261), and 26*64=1664, +63=1727; 66*64=4224, +63=4287. Void is later code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-gawain"
+claim_hash = "6e38580042"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_gawain row. Line 7 is sir_gawain_keep_le_faye x=1698 y=4257, no level field, so local (34,33) with no prefix. Numbers 34, 33, line 7 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic (see npc-kr-cam-bedivere)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-kay"
+claim_hash = "351102ee75"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_kay row. Line 8 is sir_kay_keep_le_faye x=1695 y=4257, no level field, so local (31,33) with no prefix. Numbers 31, 33, line 8 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-lancelot"
+claim_hash = "c3b2766e79"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_lancelot row. Line 3 is sir_lancelot_keep_le_faye x=1694 y=4257 level=1, so local (30,33) with prefix 1:. Numbers 1, 30, 33, line 3 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-lucan"
+claim_hash = "766d344953"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_lucan row. Line 2 is sir_lucan_keep_le_faye x=1698 y=4256 level=1, so local (34,32) with prefix 1:. Numbers 1, 34, 32, line 2 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-pelleas"
+claim_hash = "467ec752a0"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_pelleas row. Line 6 is sir_pelleas_keep_le_faye x=1692 y=4258 level=1, so local (28,34) with prefix 1:. Numbers 1, 28, 34, line 6 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-tristram"
+claim_hash = "6b24b5ef68"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_cam_tristram row. Line 5 is sir_tristram_keep_le_faye x=1694 y=4251 level=1, so local (30,27) with prefix 1:. Numbers 1, 30, 27, line 5 match. Bounds 1664-1727 / 4224-4287 are not in the Void file; rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-keep-knight"
+claim_hash = "6b7cc5cf59"
+result = "ok"
+detail = "Void keep_le_faye.npc-spawns.toml (working-tree copy): no kr_keep_knight row; there are 8 renegade_knight_keep_le_faye rows at lines 9-16. Line 9 x1692 y4252 -> (28,28); line 10 x1693 y4254 -> (29,30); line 11 x1699 y4254 -> (35,30); line 12 x1692 y4261 level=1 -> 1:(28,37); line 13 x1693 y4255 level=1 -> 1:(29,31); line 14 x1696 y4251 level=1 -> 1:(32,27); line 15 x1697 y4257 level=1 -> 1:(33,33); line 16 x1700 y4260 level=1 -> 1:(36,36). All 8 claimed tiles, prefixes, and line numbers match. Bounds 1664-1727 / 4224-4287 are not in the Void file; all rows lie inside them and match the square arithmetic."
+checked = "2026-12-08"
+by = "haiku-5.5"

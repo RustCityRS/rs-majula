@@ -50,7 +50,42 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-eagle"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eagle-winged"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-nickolaus-campsite"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ferret"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-ferret"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-piscatoris"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nickolaus-2"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-eagles-peak"
 kind = "void"
 ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
 
@@ -101,75 +136,83 @@ impl = "content/647/maps/l36_54.jm2:1"
 [[facts]]
 id = "npc-eagle"
 section = "spawns"
-claim = "Spawns of eagle: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:15,21 0:19,29 0:30,29 0:30,39]"
-sources = ["void-npc"]
+claim = "Spawns of eagle inside this mapsquare (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,21 (line 13) 19,29 (line 14) 30,29 (line 15) 30,39 (line 16)]"
+sources = ["void-npc-eagle"]
 status = "gap"
 see = "npcs/eagle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-eagle-winged"
 section = "spawns"
-claim = "Spawns of eagle_winged: 647 file 4. Tiles (level:x,z): 647 [0:15,21 0:19,29 0:30,29 0:30,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares) have no row named eagle_winged; it has rows named eagle (not eagle_winged) at Void local x,z (level: prefix only where the Void row has a level field) [15,21 (line 13) 19,29 (line 14) 30,29 (line 15) 30,39 (line 16)]"
+sources = ["void-npc-eagle-winged"]
+status = "gap"
 see = "npcs/eagle_winged"
 impl = "content/647/maps/n36_54.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:15,21 0:19,29 0:30,29 0:30,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-nickolaus-campsite"
 section = "spawns"
-claim = "Spawns of eaglepeak_nickolaus_campsite: 647 file 1. Tiles (level:x,z): 647 [0:14,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares) have no row named eaglepeak_nickolaus_campsite; it has rows named nickolaus_2 (not eaglepeak_nickolaus_campsite) at Void local x,z (level: prefix only where the Void row has a level field) [14,47 (line 18)]"
+sources = ["void-npc-eaglepeak-nickolaus-campsite"]
+status = "gap"
 see = "npcs/eaglepeak_nickolaus_campsite"
 impl = "content/647/maps/n36_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ferret"
 section = "spawns"
-claim = "Spawns of ferret: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:1,60 0:5,59 0:7,50 0:7,63 0:9,54 0:12,44 +3]"
-sources = ["void-npc"]
+claim = "Spawns of ferret inside this mapsquare (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,60 (line 4) 5,59 (line 5) 7,50 (line 6) 7,63 (line 7) 9,54 (line 8) 12,44 (line 9) 12,55 (line 10) 13,49 (line 11) 15,62 (line 12)]"
+sources = ["void-npc-ferret"]
 status = "gap"
 see = "npcs/ferret"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-ferret"
 section = "spawns"
-claim = "Spawns of hunting_ferret: 647 file 9. Tiles (level:x,z): 647 [0:1,60 0:5,59 0:7,50 0:7,63 0:9,54 0:12,44 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares) have no row named hunting_ferret; it has rows named ferret (not hunting_ferret) at Void local x,z (level: prefix only where the Void row has a level field) [1,60 (line 4) 5,59 (line 5) 7,50 (line 6) 7,63 (line 7) 9,54 (line 8) 12,44 (line 9) 12,55 (line 10) 13,49 (line 11) 15,62 (line 12)]"
+sources = ["void-npc-hunting-ferret"]
+status = "gap"
 see = "npcs/hunting_ferret"
 impl = "content/647/maps/n36_54.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:1,60 0:5,59 0:7,50 0:7,63 0:9,54 0:12,44 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-musician-piscatoris"
 section = "spawns"
-claim = "Spawns of musician_piscatoris: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:59,36]"
-sources = ["void-npc"]
+claim = "Spawns of musician_piscatoris inside this mapsquare (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,36 (line 3)]"
+sources = ["void-npc-musician-piscatoris"]
 status = "gap"
 see = "npcs/musician_piscatoris"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nickolaus-2"
 section = "spawns"
-claim = "Spawns of nickolaus_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:14,47]"
-sources = ["void-npc"]
+claim = "Spawns of nickolaus_2 inside this mapsquare (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,47 (line 18)]"
+sources = ["void-npc-nickolaus-2"]
 status = "gap"
 see = "npcs/nickolaus_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-eagles-peak"
 section = "spawns"
-claim = "Spawns of rest_musician_eagles_peak: 647 file 1. Tiles (level:x,z): 647 [0:59,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 3456-3519; Void rows outside these bounds belong to other squares) have no row named rest_musician_eagles_peak; it has rows named musician_piscatoris (not rest_musician_eagles_peak) at Void local x,z (level: prefix only where the Void row has a level field) [59,36 (line 3)]"
+sources = ["void-npc-rest-musician-eagles-peak"]
+status = "gap"
 see = "npcs/rest_musician_eagles_peak"
 impl = "content/647/maps/n36_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:59,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

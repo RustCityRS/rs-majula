@@ -170,6 +170,8 @@ def strip_wiki(s):
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", s)
+    s = re.sub(r"(?i)<br\s*/?>", " ", s)  # a wiki line break sits between two sentences
+    s = re.sub(r"(?i)<br\s*/?>", " ", s)  # a wiki line break sits between two sentences
     s = re.sub(r"'''?|<[^>]+>", "", s)
     return re.sub(r"\s+", " ", s).strip()
 

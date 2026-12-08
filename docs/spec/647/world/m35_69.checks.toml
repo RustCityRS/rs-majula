@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-fairy-fairy-hq"
+claim_hash = "cecbed0866"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml (working tree, not checked against e235f58; no git access here). In-bounds fairy_fairy_hq rows are lines 9, 10, 11 = 3, matching 'Void 3'. Absolute to local (minus 2240, 4416): line 9 (2259,4450) to 19,34; line 10 (2271,4432) to 31,16; line 11 (2273,4444) to 33,28. All match. Lines 6-8 are outside the bounds. Numbers checked: 3, 19, 34, 31, 16, 33, 28, 9, 10, 11. Void code, so no source-late rule applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-2"
+claim_hash = "ca89c23f03"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_fairy_hq_2 rows are lines 14, 15 = 2, matching 'Void 2'. Line 14 (2266,4453) to 26,37; line 15 (2283,4451) to 43,35. Lines 12-13 are outside the bounds. Numbers checked: 2, 26, 37, 43, 35, 14, 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-3"
+claim_hash = "1bea489e26"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_fairy_hq_3 rows are lines 18, 19 = 2, matching 'Void 2'. Line 18 (2272,4450) to 32,34; line 19 (2280,4439) to 40,23. Lines 16-17 are outside the bounds. Numbers checked: 2, 32, 34, 40, 23, 18, 19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-4"
+claim_hash = "48efc4b18f"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_fairy_hq_4 rows are lines 22, 23 = 2, matching 'Void 2'. Line 22 (2259,4457) to 19,41; line 23 (2283,4437) to 43,21. Lines 20-21 are outside the bounds. Numbers checked: 2, 19, 41, 43, 21, 22, 23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-5"
+claim_hash = "b2e7f009bc"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_fairy_hq_5 rows are lines 26, 27 = 2, matching 'Void 2'. Line 26 (2260,4452) to 20,36; line 27 (2269,4442) to 29,26. Lines 24-25 are outside the bounds. Numbers checked: 2, 20, 36, 29, 26, 26, 27."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-nuff-fairy-hq-2"
+claim_hash = "61af718055"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_nuff_fairy_hq_2 rows: line 28 only = 1, matching 'Void 1'. Line 28 (2281,4456) to 41,40. Numbers checked: 1, 41, 40, 28."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-fairy-hq-2"
+claim_hash = "6be3cc0a4a"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_queen_fairy_hq_2 rows: line 32 only = 1, matching 'Void 1'. Line 32 (2278,4457) to 38,41. Line 31 is outside the bounds. Numbers checked: 1, 38, 41, 32."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-fairy-hq-3"
+claim_hash = "14a61d314e"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_queen_fairy_hq_3 rows: line 34 only = 1, matching 'Void 1'. Line 34 (2274,4433) to 34,17. Numbers checked: 1, 34, 17, 34."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-very-wise-fairy-hq-2"
+claim_hash = "0929e4f060"
+result = "ok"
+detail = "Void fairy_hq.npc-spawns.toml (working tree, not checked against e235f58). In-bounds fairy_very_wise_fairy_hq_2 rows: line 30 only = 1, matching 'Void 1'. Line 30 (2279,4446) to 39,30. Line 29 is outside the bounds. Numbers checked: 1, 39, 30, 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-very-wise-fairy-hq-3"
+claim_hash = "d39651e8a9"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml line 33: { id = \"fairy_very_wise_fairy_hq_3\", x = 2275, y = 4435 }. Only row for this id in the file, so Void 1. Local x,z = 2275-2240 = 35, 4435-4416 = 19, matching [35,19 (line 33)]. Row has no level field, so no prefix. Numbers checked: 1, 35, 19, 33, 2275, 4435; the bounds 2240/2303/4416/4479 are the mapsquare extent (35*64, 69*64, +63), not stated in the source. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fairy-nuff-multi2"
+claim_hash = "14739f0863"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairy_nuff_multi2 (grep empty). Line 28 is fairy_nuff_fairy_hq_2 at x=2281,y=4456, which is local 41,40. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-multi2"
+claim_hash = "309048c094"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairy_queen_multi2 (grep empty). Line 32 is fairy_queen_fairy_hq_2 at x=2278,y=4457, which is local 38,41. Line 31 (x=1584,y=4265) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyliquid-multi"
+claim_hash = "10da8b8870"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyliquid_multi (grep empty). Line 30 is fairy_very_wise_fairy_hq_2 at x=2279,y=4446, which is local 39,30. Line 29 (x=1585,y=4254) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyliquid-multi2"
+claim_hash = "fa08ccfe11"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyliquid_multi2 (grep empty). Line 33 is fairy_very_wise_fairy_hq_3 at x=2275,y=4435, which is local 35,19."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyqueen-multi3"
+claim_hash = "a31f9ab872"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyqueen_multi3 (grep empty). Line 34 is fairy_queen_fairy_hq_3 at x=2274,y=4433, which is local 34,17."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi"
+claim_hash = "beb2a89a6a"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyresistance_multi (grep empty). Lines 9, 10, 11 are fairy_fairy_hq at (2259,4450)=local 19,34; (2271,4432)=local 31,16; (2273,4444)=local 33,28. Lines 6–8 are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi2"
+claim_hash = "0f6f4af713"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyresistance_multi2 (grep empty). Lines 14, 15 are fairy_fairy_hq_2 at (2266,4453)=local 26,37 and (2283,4451)=local 43,35. Lines 12–13 are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi3"
+claim_hash = "60c42ec15e"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyresistance_multi3 (grep empty). Lines 18, 19 are fairy_fairy_hq_3 at (2272,4450)=local 32,34 and (2280,4439)=local 40,23. Lines 16–17 are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi4"
+claim_hash = "3ce38092af"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyresistance_multi4 (grep empty). Lines 22, 23 are fairy_fairy_hq_4 at (2259,4457)=local 19,41 and (2283,4437)=local 43,21. Lines 20–21 are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi5"
+claim_hash = "4eed93965b"
+result = "ok"
+detail = "Working-tree fairy_hq.npc-spawns.toml (read in place of e235f58; commit not confirmed): no row named fairyresistance_multi5 (grep empty). Lines 26, 27 are fairy_fairy_hq_5 at (2260,4452)=local 20,36 and (2269,4442)=local 29,26. Lines 24–25 are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"

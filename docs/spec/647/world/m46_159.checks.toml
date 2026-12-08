@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-dwarven-miner"
+claim_hash = "621644ecd2"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 (main ref = e235f58), line 186: { id = \"dwarven_miner\", x = 2945, y = 10182, members = true }. It is the only dwarven_miner row in the file, and it has no level field, so no level prefix applies. Square origin is x 2944 (46*64), z 10176 (159*64), so local = (2945-2944, 10182-10176) = (1,6). Numbers in claim: count 1 (matches one row); local 1,6 (matches); line 186 (matches); bounds 2944-3007 and 10176-10239 (consistent with 46*64, 159*64 and +63)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-sack-in-cart-full2"
+claim_hash = "866ef59302"
+result = "ok"
+detail = "Void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 186: { id = \"dwarven_miner\", x = 2945, y = 10182, members = true } -> local (1,6) for square x 2944-3007, z 10176-10239 (2945-2944=1, 10182-10176=6); no level field. No row named dwarf_city_dwarf_sack_in_cart_full2 anywhere in the file. Caveat: read from the working tree at HEAD main, not verified at commit e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

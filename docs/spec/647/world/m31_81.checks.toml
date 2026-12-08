@@ -1,0 +1,256 @@
+[[checks]]
+fact = "npc-flesh-crawler"
+claim_hash = "e2ec309722"
+result = "ok"
+detail = "Void stronghold_of_security.npc-spawns.toml (working-tree copy; git unavailable, so e235f58 not pinned): 5 flesh_crawler rows, absolute to local (minus 1984,5184): (2013,5237)->29,53 line 194; (2021,5237)->37,53 line 195; (2032,5231)->48,47 line 196; (2040,5231)->56,47 line 200; (2045,5233)->61,49 line 206. Count 5 matches; no level field, so no prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flesh-crawler-2"
+claim_hash = "921077d9ae"
+result = "ok"
+detail = "Void npc-spawns (working-tree copy): 8 flesh_crawler_2 rows, local: (2037,5193)->53,9 line 197; (2038,5187)->54,3 line 198; (2040,5186)->56,2 line 199; (2041,5190)->57,6 line 201; (2042,5192)->58,8 line 202; (2043,5186)->59,2 line 203; (2044,5189)->60,5 line 204; (2045,5193)->61,9 line 205. Count 8 matches; no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flesh-crawler-3"
+claim_hash = "fa30f444c5"
+result = "ok"
+detail = "Void npc-spawns (working-tree copy): 13 flesh_crawler_3 rows, local: 4,51 line 181; 5,55 line 182; 7,58 line 183; 8,51 line 184; 10,55 line 185; 10,57 line 186; 19,18 line 187; 19,21 line 188; 21,15 line 189; 22,18 line 190; 22,21 line 191; 24,17 line 192; 24,20 line 193. Count 13 matches; no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-giant-rat"
+claim_hash = "964bb5608b"
+result = "ok"
+detail = "Read from the void working tree, not the e235f58 commit (Bash is disabled, so I could not check the commit). data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml has exactly 4 rows with id stronghold_giant_rat: line 173 (x=1990, y=5190 -> local 6,6), line 174 (x=1992, y=5188 -> local 8,4), line 177 (x=2019, y=5235 -> local 35,51), line 180 (x=2040, y=5215 -> local 56,31). All four fall in x 1984-2047, z 5184-5247. Rows with _2 and _3 suffixes are other ids and were not counted. Count 4 matches 'Void 4'. The rows have no level field, so no level prefix. Numbers checked: 4, 6,6, 8,4, 35,51, 56,31, 1984-2047, 5184-5247, lines 173/174/177/180."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-giant-rat-2"
+claim_hash = "4e0a332139"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree, not checked against e235f58): stronghold_giant_rat_2 rows at line 175 (1995,5190) and line 178 (2019,5238). In bounds, so Void 2 matches. Local tiles 11,6 (line 175) and 35,54 (line 178) match. No level field. Void code only, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-giant-rat-3"
+claim_hash = "b89dc1e965"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree, not checked against e235f58): stronghold_giant_rat_3 rows at lines 171 (1988,5189), 172 (1989,5192), 176 (2015,5236), 179 (2037,5211). Count 4 matches Void 4. Local tiles 4,5 (171), 5,8 (172), 31,52 (176), 53,27 (179) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stronghold-rat-2"
+claim_hash = "bb2c816780"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_security/stronghold_of_security.npc-spawns.toml (working tree, not checked against e235f58): stronghold_rat_2 rows are lines 111-170, which is 60 rows, all inside x 1984-2047 and y 5184-5247. Count 60 matches Void 60. The 20 listed tiles match lines 111-130 (3,18 through 16,3). The remaining 40 are the claim's '+40 more' and their count matches. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-blue-shorts-sword"
+claim_hash = "c01c31364a"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_blue_shorts_sword rows at lines 106 (1989,5187), 110 (1993,5192), 111 (1995,5189), 120 (2009,5205). Count 4 matches Void 4. Local tiles 5,3 (106), 9,8 (110), 11,5 (111), 25,21 (120) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-blue-skirt"
+claim_hash = "4980a898cc"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): exact id zombie_stronghold_of_security_blue_skirt at lines 139 (2026,5236), 140 (2028,5234), 141 (2029,5231), 146 (2033,5233). Count 4 matches Void 4. Local tiles 42,52 (139), 44,50 (140), 45,47 (141), 49,49 (146) match. The blue_skirt_axe rows are a different id and are excluded. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-blue-skirt-axe"
+claim_hash = "b66bbd74ca"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_blue_skirt_axe rows at lines 104 (1988,5188), 108 (1992,5192), 112 (1995,5192), 114 (2004,5200), 116 (2005,5206), 119 (2009,5200). Count 6 matches Void 6. Local tiles 4,4 (104), 8,8 (108), 11,8 (112), 20,16 (114), 21,22 (116), 25,16 (119) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-female"
+claim_hash = "b6dde4a16e"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_female rows at lines 121 (2012,5189), 123 (2016,5193), 125 (2022,5186), 130 (2031,5194), 134 (1990,5236), 136 (1994,5235), 137 (1995,5240). Count 7 matches Void 7. Local tiles 6,52 (134), 10,51 (136), 11,56 (137), 28,5 (121), 32,9 (123), 38,2 (125), 47,10 (130) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-green-shorts"
+claim_hash = "fca0df54f6"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_green_shorts rows at lines 142 (2029,5236), 143 (2031,5230), 145 (2031,5235). Count 3 matches Void 3. Local tiles 45,52 (142), 47,46 (143), 47,51 (145) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-grey"
+claim_hash = "fed3415f3a"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_grey rows at lines 138 (2026,5234) and 144 (2031,5233). Count 2 matches Void 2. Local tiles 42,50 (138) and 47,49 (144) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-male"
+claim_hash = "db42884fd5"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree, not checked against e235f58): zombie_stronghold_of_security_male rows at lines 124 (2018,5186), 128 (2027,5186), 129 (2029,5191), 131 (1988,5237). Count 4 matches Void 4. Local tiles 4,53 (131), 34,2 (124), 43,2 (128), 45,7 (129) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-red"
+claim_hash = "eaa6bc697b"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 (lines 118-135): 7 rows for zombie_stronghold_of_security_red, all inside mapsquare bounds. World to local (minus 1984,5184): line 118 (2008,5190)=24,6; line 122 (2014,5187)=30,3; line 126 (2023,5193)=39,9; line 127 (2025,5189)=41,5; line 132 (1988,5242)=4,58; line 133 (1990,5234)=6,50; line 135 (1992,5238)=8,54. All match the claim. Count 7 matches the claim. No level field on these rows, so no level prefix. Void is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-stronghold-of-security-trousers"
+claim_hash = "1501be2d6d"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 (lines 105, 107, 109, 113, 115, 117, 147-155): 15 rows for zombie_stronghold_of_security_trousers, all inside mapsquare bounds. World to local (minus 1984,5184): line 105 (1988,5192)=4,8; line 107 (1990,5188)=6,4; line 109 (1993,5190)=9,6; line 113 (2003,5200)=19,16; line 115 (2005,5201)=21,17; line 117 (2007,5209)=23,25; line 147 (2039,5212)=55,28; line 148 (2039,5215)=55,31; line 149 (2039,5218)=55,34; line 150 (2040,5213)=56,29; line 151 (2041,5218)=57,34; line 152 (2042,5213)=58,29; line 153 (2042,5215)=58,31; line 154 (2043,5215)=59,31; line 155 (2043,5217)=59,33. All match the claim. Count 15 matches the claim. No level field on these rows, so no level prefix. Void is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sos-fam-fleshcrawler"
+claim_hash = "c754bbda1c"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 194,195,196,200,206 are flesh_crawler at 2013,5237 / 2021,5237 / 2032,5231 / 2040,5231 / 2045,5233 = local 29,53 / 37,53 / 48,47 / 56,47 / 61,49. Those are the only flesh_crawler rows in the square; no sos_fam_fleshcrawler row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-fleshcrawler2"
+claim_hash = "dd646eb36c"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 197-205 except 200 are flesh_crawler_2 (8 rows), e.g. line 197 2037,5193 = 53,9; line 198 2038,5187 = 54,3; line 199 2040,5186 = 56,2; line 201 2041,5190 = 57,6; line 202 2042,5192 = 58,8; line 203 2043,5186 = 59,2; line 204 2044,5189 = 60,5; line 205 2045,5193 = 61,9. No sos_fam_fleshcrawler2 row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-fleshcrawler3"
+claim_hash = "a4631a16ad"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 181-193 are flesh_crawler_3 (13 rows), e.g. line 181 1988,5235 = 4,51; line 182 1989,5239 = 5,55; line 183 1991,5242 = 7,58; line 187 2003,5202 = 19,18; line 193 2008,5204 = 24,20. All 13 match the claim. No sos_fam_fleshcrawler3 row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-giantrat"
+claim_hash = "eae4f4a42e"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 171,172,176,179 are stronghold_giant_rat_3: line 171 1988,5189 = 4,5; line 172 1989,5192 = 5,8; line 176 2015,5236 = 31,52; line 179 2037,5211 = 53,27. No sos_fam_giantrat row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-giantrat2"
+claim_hash = "1102a45ac2"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 173,174,177,180 are stronghold_giant_rat: line 173 1990,5190 = 6,6; line 174 1992,5188 = 8,4; line 177 2019,5235 = 35,51; line 180 2040,5215 = 56,31. No sos_fam_giantrat2 row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-giantrat3"
+claim_hash = "87ff33f7fe"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 175 and 178 are stronghold_giant_rat_2: line 175 1995,5190 = 11,6; line 178 2019,5238 = 35,54. No sos_fam_giantrat3 row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-rat"
+claim_hash = "482b5f9b6c"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 111-170 are stronghold_rat_2 (60 rows, all in the square). The 20 listed coords match: line 111 1987,5202 = 3,18; line 112 1988,5200 = 4,16; ... line 130 2000,5187 = 16,3. 20 + the claimed +40 = 60. No sos_fam_rat row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie2"
+claim_hash = "5675e000b7"
+result = "ok"
+detail = "zombie.npc-spawns.toml lines 105,107,109,113,115,117 and 147-155 are zombie_stronghold_of_security_trousers (15 rows): line 105 1988,5192 = 4,8; line 107 1990,5188 = 6,4; line 109 1993,5190 = 9,6; line 113 2003,5200 = 19,16; line 115 2005,5201 = 21,17; line 117 2007,5209 = 23,25; line 147 2039,5212 = 55,28; line 155 2043,5217 = 59,33. No sos_fam_zombie2 row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie2-b"
+claim_hash = "9aaa68baa0"
+result = "ok"
+detail = "zombie.npc-spawns.toml lines 104,108,112,114,116,119 are zombie_stronghold_of_security_blue_skirt_axe: line 104 1988,5188 = 4,4; line 108 1992,5192 = 8,8; line 112 1995,5192 = 11,8; line 114 2004,5200 = 20,16; line 116 2005,5206 = 21,22; line 119 2009,5200 = 25,16. No sos_fam_zombie2_b row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie2-c"
+claim_hash = "385690596c"
+result = "ok"
+detail = "zombie.npc-spawns.toml lines 106,110,111,120 are zombie_stronghold_of_security_blue_shorts_sword: line 106 1989,5187 = 5,3; line 110 1993,5192 = 9,8; line 111 1995,5189 = 11,5; line 120 2009,5205 = 25,21. No sos_fam_zombie2_c row exists in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-armed"
+claim_hash = "76c56acc77"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml (working tree; commit e235f58 not checked, no shell). Grep of ~/src/void finds no sos_fam_zombie row. In-square rows (lines 104-155, x 1984-2047, z 5184-5247) named zombie_stronghold_of_security_red are at lines 118,122,126,127,132,133,135, local x,z 24,6 / 30,3 / 39,9 / 41,5 / 4,58 / 6,50 / 8,54 (7 rows). Numbers checked: 7 line numbers, 7 coordinate pairs, square bounds all match. No level fields on these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-armed2"
+claim_hash = "e032786b5f"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; commit e235f58 not checked). Grep finds no sos_fam_zombie row. In-square rows named zombie_stronghold_of_security_female are at lines 121,123,125,130,134,136,137, local x,z 28,5 / 32,9 / 38,2 / 47,10 / 6,52 / 10,51 / 11,56 (7 rows). Numbers checked: all match. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-armed3"
+claim_hash = "aae93f597b"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; commit e235f58 not checked). Grep finds no sos_fam_zombie row. In-square rows named zombie_stronghold_of_security_male are at lines 124,128,129,131, local x,z 34,2 / 43,2 / 45,7 / 4,53 (4 rows). Numbers checked: all match. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-unarmed"
+claim_hash = "98b843c81b"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; commit e235f58 not checked). Grep finds no sos_fam_zombie row. In-square rows named zombie_stronghold_of_security_blue_skirt are at lines 139,140,141,146, local x,z 42,52 / 44,50 / 45,47 / 49,49 (4 rows). Numbers checked: all match. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-unarmed2"
+claim_hash = "27a624a2e1"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; commit e235f58 not checked). Grep finds no sos_fam_zombie row. In-square rows named zombie_stronghold_of_security_green_shorts are at lines 142,143,145, local x,z 45,52 / 47,46 / 47,51 (3 rows). Numbers checked: all match. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-fam-zombie-unarmed3"
+claim_hash = "49608aa027"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml (working tree; commit e235f58 not checked). Grep finds no sos_fam_zombie row. In-square rows named zombie_stronghold_of_security_grey are at lines 138,144, local x,z 42,50 / 47,49 (2 rows). Numbers checked: all match. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -55,7 +55,12 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sum2-ghost-wraith-prisoner"
+kind = "void"
+ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tormented-wraith-spirit-realm"
 kind = "void"
 ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
 
@@ -97,18 +102,20 @@ impl = "content/647/maps/l44_68.jm2:1"
 [[facts]]
 id = "npc-sum2-ghost-wraith-prisoner"
 section = "spawns"
-claim = "Spawns of sum2_ghost_wraith_prisoner: 647 file 1. Tiles (level:x,z): 647 [0:31,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named sum2_ghost_wraith_prisoner; it has rows named tormented_wraith_spirit_realm (not sum2_ghost_wraith_prisoner) at Void local x,z (level: prefix only where the Void row has a level field) [31,31 (line 22)]"
+sources = ["void-npc-sum2-ghost-wraith-prisoner"]
+status = "gap"
 see = "npcs/sum2_ghost_wraith_prisoner"
 impl = "content/647/maps/n44_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tormented-wraith-spirit-realm"
 section = "spawns"
-claim = "Spawns of tormented_wraith_spirit_realm: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,31]"
-sources = ["void-npc"]
+claim = "Spawns of tormented_wraith_spirit_realm inside this mapsquare (world x 2816-2879, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,31 (line 22)]"
+sources = ["void-npc-tormented-wraith-spirit-realm"]
 status = "gap"
 see = "npcs/tormented_wraith_spirit_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -45,7 +45,52 @@ kind = "289"
 ref = "content/289/maps/n30_75.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fin1"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fin2"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull1"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull2"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-fishing-trawler"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-fishing-trawler-2"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-murphy-fishing-trawler-3"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-murphy-sunk"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-fishing-trawler"
+kind = "void"
+ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-fishing-trawler-2"
 kind = "void"
 ref = "data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml@e235f58"
 
@@ -87,94 +132,104 @@ impl = "content/647/maps/l30_75.jm2:1"
 [[facts]]
 id = "npc-fin1"
 section = "spawns"
-claim = "Spawns of fin1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:35,33]; 289 [0:35,33]"
-sources = ["s289-n"]
+claim = "Spawns of fin1 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:35,33]"
+sources = ["s289-n", "void-npc-fin1"]
 status = "gap"
 see = "npcs/fin1"
 impl = "content/647/maps/n30_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fin2"
 section = "spawns"
-claim = "Spawns of fin2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:30,19]; 289 [0:30,19]"
-sources = ["s289-n"]
+claim = "Spawns of fin2 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:30,19]"
+sources = ["s289-n", "void-npc-fin2"]
 status = "gap"
 see = "npcs/fin2"
 impl = "content/647/maps/n30_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull1"
 section = "spawns"
-claim = "Spawns of gull1: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:20,31 0:24,14]; 289 [0:20,31 0:24,14]"
-sources = ["s289-n"]
+claim = "Spawns of gull1 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:20,31 0:24,14]"
+sources = ["s289-n", "void-npc-gull1"]
 status = "gap"
 see = "npcs/gull1"
 impl = "content/647/maps/n30_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:20,31 0:24,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull2"
 section = "spawns"
-claim = "Spawns of gull2: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:28,33 0:45,16]; 289 [0:28,33 0:45,16]"
-sources = ["s289-n"]
+claim = "Spawns of gull2 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:28,33 0:45,16]"
+sources = ["s289-n", "void-npc-gull2"]
 status = "gap"
 see = "npcs/gull2"
 impl = "content/647/maps/n30_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:28,33 0:45,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-fishing-trawler"
 section = "spawns"
-claim = "Spawns of gull_fishing_trawler: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:20,31 0:24,14]"
-sources = ["void-npc"]
+claim = "Spawns of gull_fishing_trawler inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,31 (line 5) 24,14 (line 6)]. The 289 map file for this square has no spawn named gull_fishing_trawler; it has rows named gull1 (not gull_fishing_trawler) at level:x,z [0:20,31 0:24,14] (2 rows in the file)"
+sources = ["s289-n", "void-npc-gull-fishing-trawler"]
 status = "gap"
 see = "npcs/gull_fishing_trawler"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-fishing-trawler-2"
 section = "spawns"
-claim = "Spawns of gull_fishing_trawler_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:28,33 0:45,16]"
-sources = ["void-npc"]
+claim = "Spawns of gull_fishing_trawler_2 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,33 (line 14) 45,16 (line 15)]. The 289 map file for this square has no spawn named gull_fishing_trawler_2; it has rows named gull2 (not gull_fishing_trawler_2) at level:x,z [0:28,33 0:45,16] (2 rows in the file)"
+sources = ["s289-n", "void-npc-gull-fishing-trawler-2"]
 status = "gap"
 see = "npcs/gull_fishing_trawler_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-murphy-fishing-trawler-3"
 section = "spawns"
-claim = "Spawns of murphy_fishing_trawler_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,27]"
-sources = ["void-npc"]
+claim = "Spawns of murphy_fishing_trawler_3 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,27 (line 23)]. The 289 map file for this square has no spawn named murphy_fishing_trawler_3; it has rows named murphy_sunk (not murphy_fishing_trawler_3) at level:x,z [0:27,27] (1 rows in the file)"
+sources = ["s289-n", "void-npc-murphy-fishing-trawler-3"]
 status = "gap"
 see = "npcs/murphy_fishing_trawler_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-murphy-sunk"
 section = "spawns"
-claim = "Spawns of murphy_sunk: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:27,27]; 289 [0:27,27]"
-sources = ["s289-n"]
+claim = "Spawns of murphy_sunk inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,27]"
+sources = ["s289-n", "void-npc-murphy-sunk"]
 status = "gap"
 see = "npcs/murphy_sunk"
 impl = "content/647/maps/n30_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-fishing-trawler"
 section = "spawns"
-claim = "Spawns of shark_fishing_trawler: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,33]"
-sources = ["void-npc"]
+claim = "Spawns of shark_fishing_trawler inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,33 (line 24)]. The 289 map file for this square has no spawn named shark_fishing_trawler; it has rows named fin1 (not shark_fishing_trawler) at level:x,z [0:35,33] (1 rows in the file)"
+sources = ["s289-n", "void-npc-shark-fishing-trawler"]
 status = "gap"
 see = "npcs/shark_fishing_trawler"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-fishing-trawler-2"
 section = "spawns"
-claim = "Spawns of shark_fishing_trawler_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,19]"
-sources = ["void-npc"]
+claim = "Spawns of shark_fishing_trawler_2 inside this mapsquare (world x 1920-1983, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,19 (line 25)]. The 289 map file for this square has no spawn named shark_fishing_trawler_2; it has rows named fin2 (not shark_fishing_trawler_2) at level:x,z [0:30,19] (1 rows in the file)"
+sources = ["s289-n", "void-npc-shark-fishing-trawler-2"]
 status = "gap"
 see = "npcs/shark_fishing_trawler_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

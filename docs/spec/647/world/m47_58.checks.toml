@@ -1,0 +1,18 @@
+[[checks]]
+fact = "npc-dwarf-chaos"
+claim_hash = "817585835a"
+result = "ok"
+detail = "289 content/289/maps/n47_58.jm2 lines 1-4 are '0 11 48', '0 11 54', '0 13 43', '0 17 51', each dwarf_chaos. That is 4 spawns at level 0 with x,z 11,48 / 11,54 / 13,43 / 17,51, matching the claim's 289 count and tile list. The file holds no other chaos entries. This is later code, not a 2011 source, so this confirms the code only; the gap stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-chaos-dwarf"
+claim_hash = "8623d89ea1"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml lines 180-183 (working tree, not confirmed at e235f58) have four chaos_dwarf rows inside the square, at x,y 3019,3760 / 3019,3766 / 3021,3755 / 3025,3763. Subtracting origin 3008,3712 gives local 11,48 / 11,54 / 13,43 / 17,51, matching the claim. Rows at 3241/3250 (lines 184-186) lie outside the bounds and are correctly excluded. Count 4 matches. The Void rows have no level field, so no level prefix, as claimed. 289 content/289/maps/n47_58.jm2 lines 1-4 are '0 11 48: dwarf_chaos', '0 11 54: dwarf_chaos', '0 13 43: dwarf_chaos', '0 17 51: dwarf_chaos', matching the claimed tiles and the name dwarf_chaos. No 289 row is named chaos_dwarf. Numbers checked: 4, 11,48, 11,54, 13,43, 17,51, lines 180-183, 0 (level), bounds 3008-3071 / 3712-3775, 3241/3250 (outside)."
+checked = "2026-12-08"
+by = "haiku-5.5"

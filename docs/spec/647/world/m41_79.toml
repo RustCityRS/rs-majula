@@ -30,7 +30,22 @@ kind = "cache"
 ref = "loc:corpse"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-giant-skeleton-shadow-dungeon"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-skeleton-shadow-dungeon-2"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sword-skeleton-3"
+kind = "void"
+ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sword-skeleton-3b"
 kind = "void"
 ref = "data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml@e235f58"
 
@@ -72,37 +87,41 @@ impl = "content/647/maps/l41_79.jm2:1"
 [[facts]]
 id = "npc-giant-skeleton-shadow-dungeon"
 section = "spawns"
-claim = "Spawns of giant_skeleton_shadow_dungeon: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:2,9 0:13,43 0:14,2 0:20,34 0:34,26 0:42,41 +1]"
-sources = ["void-npc"]
+claim = "Spawns of giant_skeleton_shadow_dungeon inside this mapsquare (world x 2624-2687, z 5056-5119; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,9 (line 17) 13,43 (line 18) 14,2 (line 19) 20,34 (line 20) 34,26 (line 21) 42,41 (line 22) 56,18 (line 23)]"
+sources = ["void-npc-giant-skeleton-shadow-dungeon"]
 status = "gap"
 see = "npcs/giant_skeleton_shadow_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-skeleton-shadow-dungeon-2"
 section = "spawns"
-claim = "Spawns of giant_skeleton_shadow_dungeon_2: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:3,37 0:5,5 0:14,34 0:27,49 0:30,23 0:39,60 +2]"
-sources = ["void-npc"]
+claim = "Spawns of giant_skeleton_shadow_dungeon_2 inside this mapsquare (world x 2624-2687, z 5056-5119; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,37 (line 49) 5,5 (line 50) 14,34 (line 51) 27,49 (line 52) 30,23 (line 53) 39,60 (line 54) 59,3 (line 55) 61,55 (line 56)]"
+sources = ["void-npc-giant-skeleton-shadow-dungeon-2"]
 status = "gap"
 see = "npcs/giant_skeleton_shadow_dungeon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sword-skeleton-3"
 section = "spawns"
-claim = "Spawns of sword_skeleton_3: 647 file 7. Tiles (level:x,z): 647 [0:2,9 0:13,43 0:14,2 0:20,34 0:34,26 0:42,41 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named sword_skeleton_3; it has rows named giant_skeleton_shadow_dungeon (not sword_skeleton_3) at Void local x,z (level: prefix only where the Void row has a level field) [2,9 (line 17) 13,43 (line 18) 14,2 (line 19) 20,34 (line 20) 34,26 (line 21) 42,41 (line 22) 56,18 (line 23)]"
+sources = ["void-npc-sword-skeleton-3"]
+status = "gap"
 see = "npcs/sword_skeleton_3"
 impl = "content/647/maps/n41_79.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:2,9 0:13,43 0:14,2 0:20,34 0:34,26 0:42,41 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sword-skeleton-3b"
 section = "spawns"
-claim = "Spawns of sword_skeleton_3b: 647 file 8. Tiles (level:x,z): 647 [0:3,37 0:5,5 0:14,34 0:27,49 0:30,23 0:39,60 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named sword_skeleton_3b; it has rows named giant_skeleton_shadow_dungeon_2 (not sword_skeleton_3b) at Void local x,z (level: prefix only where the Void row has a level field) [3,37 (line 49) 5,5 (line 50) 14,34 (line 51) 27,49 (line 52) 30,23 (line 53) 39,60 (line 54) 59,3 (line 55) 61,55 (line 56)]"
+sources = ["void-npc-sword-skeleton-3b"]
+status = "gap"
 see = "npcs/sword_skeleton_3b"
 impl = "content/647/maps/n41_79.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:3,37 0:5,5 0:14,34 0:27,49 0:30,23 0:39,60 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

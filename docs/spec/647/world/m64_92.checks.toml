@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-junior-cadet-mina"
+claim_hash = "79b1a9daf9"
+result = "ok"
+detail = "void data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml line 23: { id = \"junior_cadet_mina\", x = 4128, y = 5917, direction = \"NORTH\" } (working tree; commit e235f58 not directly checked). Numbers: local x 32 = 4128-4096 (ok), local z 29 = 5917-5888 (ok), count 1 (ok; the other three junior_cadet_mina rows at x 3744, 3872, 4000 fall outside x 4096-4159), line 23 (ok). Row has no level field, matching the claim's no-level-prefix rule."
+checked = "2026-12-07"
+by = "haiku-5.5"

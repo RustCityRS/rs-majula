@@ -1,0 +1,128 @@
+[[checks]]
+fact = "take-leather-boots"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (20100124163844), page text: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) only covers the take action (ground-item default action, line 18), not the backpack. Both dated before build 2011-05-23. The respawn and full-inventory parts are noted as having no source and are not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-logs"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (20100124163844), page text: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The KB text is generic to all items. Wiki Game controls revid 533770 (2011-04-29) covers only the take action, line 18. Both dated before build 2011-05-23. The respawn and full-inventory parts have no source and are not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-armourmaking-wizard"
+claim_hash = "674d674f44"
+result = "ok"
+detail = "289 content/289/maps/n48_49.jm2 line 6: '1 36 25: armourmaking_wizard' (level 1, local x 36, z 25). Only 289 code; not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "0c52419aa6"
+result = "ok"
+detail = "289 line 10 '2 38 21: lesser_demon' gives 1 spawn at 2:38,21. Void line 4 is lesser_demon at x=3110 y=3157 level=2, i.e. local 38,21 level 2, the only lesser_demon row. Numbers checked: 1, 1, 2, 38, 21, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-wizards-tower"
+claim_hash = "022ef59e58"
+result = "ok"
+detail = "Void line 10 is mysterious_ghost_wizards_tower at x=3112 y=3158 (members=true, no level field), i.e. local 40,22. The only Void row with this name. 289 has no spawn with this name. Numbers checked: 1, 40, 22, line 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-professor-onglewip"
+claim_hash = "8beacae2be"
+result = "ok"
+detail = "Void line 11 is professor_onglewip at x=3110 y=3157 with no level field, i.e. local 38,21. 289 has no spawn with this name. Numbers checked: 1, 38, 21, line 11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-traiborn"
+claim_hash = "3a095bb9a8"
+result = "ok"
+detail = "289 line 8 '1 40 26: traiborn' gives 1 spawn at 1:40,26. Void line 3 is traiborn at x=3112 y=3162 level=1, i.e. local 40,26 level 1. Numbers checked: 1, 1, 40, 26, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard"
+claim_hash = "df4a01acd4"
+result = "ok"
+detail = "289 has 6 wizard lines in the square: 0:35,22 (line 1), 0:38,22 (line 2), 0:39,30 (line 3), 0:39,32 (line 4), 1:35,21 (line 5), 1:40,21 (line 7). Void has 7 wizard rows; line 13 (z=9558) is outside the square and excluded. Lines 14-19 in the square give local 35,22 / 38,22 / 39,30 / 39,32 / 1:35,21 / 1:40,21, and lines 18-19 carry level 1, matching the claim's prefixes. Numbers checked: 6, 6, all coordinates, levels 0/1, lines 14-19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-grayzag"
+claim_hash = "42f1e8216b"
+result = "ok"
+detail = "289 line 11 is 2:38,25 wizard_grayzag, 1 spawn. Void line 6 is wizard_grayzag at x=3110 y=3161 level=2, i.e. local 38,25 level 2. Numbers checked: 1, 1, 2, 38, 25, line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-mizgog"
+claim_hash = "dc69621e80"
+result = "ok"
+detail = "289 line 9 is 2:31,27 wizard_mizgog, 1 spawn. Void line 5 is wizard_mizgog at x=3103 y=3163 level=2, i.e. local 31,27 level 2. Numbers checked: 1, 1, 2, 31, 27, line 5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-boots"
+claim_hash = "e61d719563"
+result = "ok"
+detail = "289 content/289/maps/o48_49.jm2 line 4 '0 39 23: leather_boots 1' and line 5 '1 40 19: leather_boots 1' (2 spawns, level 0 at 39,23 and level 1 at 40,19). Void data/area/misthalin/wizards_tower/wizards_tower.item-spawns.toml, read from the working tree (not confirmed at commit e235f58, since Bash is unavailable here): line 3 leather_boots x=3111 y=3159 delay=100 (no level field, so level 0), local 39,23; line 4 leather_boots x=3112 y=3155 level=1 delay=100, local 40,19. Mapsquare origin 3072,3136 gives local = world - origin, so both Void spawns fall inside bounds 3072-3135 / 3136-3199. Numbers checked: count 2 (289) = 2 ✓; count 2 (Void) = 2 ✓; 39,23 ✓; 40,19 ✓; level 0 and 1 ✓; delay = 100 ✓; bounds 3072, 3135, 3136, 3199 ✓; Void line refs 3 and 4 ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-logs"
+claim_hash = "3358f6f066"
+result = "ok"
+detail = "289 content/289/maps/o48_49.jm2 lines 1-3: '0 33 23: logs 1', '0 34 23: logs 1', '0 34 24: logs 1' (3 spawns at 33,23 / 34,23 / 34,24, all level 0). Void data/area/misthalin/wizards_tower/wizards_tower.item-spawns.toml, read from the working tree (not confirmed at commit e235f58, since Bash is unavailable here): line 5 logs x=3105 y=3159 delay=100, local 33,23; line 6 logs x=3106 y=3159 delay=100, local 34,23; line 7 logs x=3106 y=3160 delay=100, local 34,24. All inside bounds 3072-3135 / 3136-3199. Numbers checked: count 3 (289) = 3 ✓; count 3 (Void) = 3 ✓; 33,23 ✓; 34,23 ✓; 34,24 ✓; delay = 100 ✓; bounds 3072, 3135, 3136, 3199 ✓; Void line refs 5, 6 and 7 ✓."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "9d9474496b"
+result = "ok"
+detail = "wiki-561782 (Wizards' Tower, revid 561782, 2011-05-01), line 52: 'There is also a leather boot spawn on the table in the library. At the staircases there are three log spawns.' This is the claimed quote. The wiki names no mapsquare; the tie to (48,49) comes from the o-file header, not from the source. wiki-540446 (Leather boots, revid 540446, 2011-04-17) line 24 says 'In the Wizards Tower - 3 spawns' and does not contradict the claim. Numbers: 'three' in the claim matches 'three' in line 52."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-mage"
+claim_hash = "6ce937a775"
+result = "ok"
+detail = "289 content/289/maps/n48_49.jm2: no row named aluft_gnome_mage (grep for aluft over the whole file finds nothing). Void data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58: no row named aluft_gnome_mage (no match in the whole void repo). Line 11 is { id = \"professor_onglewip\", x = 3110, y = 3157 } with no level field, which is local 38,21 (3110-3072, 3157-3136). Numbers checked: 38, 21, line 11, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-secret-ghost5"
+claim_hash = "4ec1675660"
+result = "ok"
+detail = "289 content/289/maps/n48_49.jm2: no row named secret_ghost5 (no match in the file). Void data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58: no row named secret_ghost5 (no match in the whole void repo). Line 10 is { id = \"mysterious_ghost_wizards_tower\", x = 3112, y = 3158, members = true }, with no level field, which is local 40,22 (3112-3072, 3158-3136). Numbers checked: 40, 22, line 10, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-grayzag-npc"
+claim_hash = "e424a135d3"
+result = "ok"
+detail = "289 content/289/maps/n48_49.jm2: no row named wizard_grayzag_npc. Line 11 is '2 38 25: wizard_grayzag', which is the only wizard_grayzag row in the file (count 1, matching the claim). Void data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml@e235f58: no row named wizard_grayzag_npc (no match in the whole void repo). Line 6 is { id = \"wizard_grayzag\", x = 3110, y = 3161, level = 2 }, which is local 2:38,25 (3110-3072, 3161-3136). Numbers checked: 2, 38, 25, 6, 1, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

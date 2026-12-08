@@ -1,0 +1,72 @@
+[[checks]]
+fact = "npc-balloon-animal-cat"
+claim_hash = "b729ac6d57"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working tree; e235f58 not confirmed): 6 balloon_animal_cat rows, lines 9-14. Local tiles (world minus 2048,4416): 34,56 (l9) 35,46 (l10) 35,47 (l11) 40,48 (l12) 32,48 (l13) 36,52 (l14). Count 6 and all six tiles match. Square bounds 2048-2111 / 4416-4479 follow from mapsquare 32,69 (x64). No 289 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-dog"
+claim_hash = "0b8b3accf9"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working tree; e235f58 not confirmed): 5 balloon_animal_dog rows, lines 4-8. Local tiles: 30,46 (l4) 42,48 (l5) 43,45 (l6) 34,50 (l7) 39,54 (l8). Count 5 and all five tiles match. Square bounds follow from mapsquare 32,69. No 289 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-goat"
+claim_hash = "ddf1633878"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working tree; e235f58 not confirmed): 5 balloon_animal_goat rows, lines 20-24. Local tiles: 39,46 (l20) 41,50 (l21) 36,49 (l22) 36,54 (l23) 32,51 (l24). Count 5 and all five tiles match. Square bounds follow from mapsquare 32,69. No 289 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-sheep"
+claim_hash = "7b7915e9b2"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working tree; e235f58 not confirmed): 5 balloon_animal_sheep rows, lines 15-19. Local tiles: 30,50 (l15) 32,54 (l16) 37,47 (l17) 38,51 (l18) 43,54 (l19). Count 5 and all five tiles match. Square bounds follow from mapsquare 32,69. No 289 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-prison-pete"
+claim_hash = "da968bf586"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working tree; e235f58 not confirmed): 1 prison_pete row, line 3, x=2084 y=4460, local 36,44. Count 1 and tile match. Square bounds follow from mapsquare 32,69. No 289 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-balloon-animal"
+claim_hash = "5042ae1b83"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (searched the ~/src/void working-tree copy; Bash was unavailable, so the e235f58 blob was not read directly). No row has id balloon_animal; a search for id = \"balloon_animal\" with no suffix finds nothing. Rows with id balloon_animal_dog are at file lines 4-8: line 4 2078,4462 -> local 30,46; line 5 2090,4464 -> 42,48; line 6 2091,4461 -> 43,45; line 7 2082,4466 -> 34,50; line 8 2087,4470 -> 39,54. All 5 are within the square bounds. No level field on these rows. Numbers in the claim: 2048, 2111, 4416, 4479 (square bounds, not stated in the source; the source rows lie inside them), 30, 46, 34, 50, 39, 54, 42, 48, 43, 45 (all match), line 4, 7, 8, 5, 6 (all match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-11233"
+claim_hash = "516e74938c"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working-tree copy; e235f58 blob not read directly). No row has id balloon_animal_11233. Rows with id balloon_animal_cat are at file lines 9-14: line 9 2082,4472 -> 34,56; line 10 2083,4462 -> 35,46; line 11 2083,4463 -> 35,47; line 12 2088,4464 -> 40,48; line 13 2080,4464 -> 32,48; line 14 2084,4468 -> 36,52. All 6 are within the square bounds. No level field. Numbers in the claim: 2048, 2111, 4416, 4479 (square bounds, not stated in the source), 32, 48, 34, 56, 35, 46, 35, 47, 36, 52, 40, 48 (all match), lines 13, 9, 10, 11, 14, 12 (all match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-11234"
+claim_hash = "00c65cf436"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working-tree copy; e235f58 blob not read directly). No row has id balloon_animal_11234. Rows with id balloon_animal_sheep are at file lines 15-19: line 15 2078,4466 -> 30,50; line 16 2080,4470 -> 32,54; line 17 2085,4463 -> 37,47; line 18 2086,4467 -> 38,51; line 19 2091,4470 -> 43,54. All 5 are within the square bounds. No level field. Numbers in the claim: 2048, 2111, 4416, 4479 (square bounds, not stated in the source), 30, 50, 32, 54, 37, 47, 38, 51, 43, 54 (all match), lines 15, 16, 17, 18, 19 (all match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-balloon-animal-11235"
+claim_hash = "35f50d255a"
+result = "ok"
+detail = "Void random_event.npc-spawns.toml (working-tree copy; e235f58 blob not read directly). No row has id balloon_animal_11235. Rows with id balloon_animal_goat are at file lines 20-24: line 20 2087,4462 -> 39,46; line 21 2089,4466 -> 41,50; line 22 2084,4465 -> 36,49; line 23 2084,4470 -> 36,54; line 24 2080,4467 -> 32,51. All 5 are within the square bounds. No level field. Numbers in the claim: 2048, 2111, 4416, 4479 (square bounds, not stated in the source), 32, 51, 36, 49, 36, 54, 39, 46, 41, 50 (all match), lines 24, 22, 23, 20, 21 (all match)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-giant-skeleton-shadow-dungeon"
+claim_hash = "687833dc35"
+result = "ok"
+detail = "Source: void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml (read from the working tree; Bash is disabled, so I could not confirm it matches commit e235f58). Lines 17-23 are giant_skeleton_shadow_dungeon rows inside x 2624-2687, z 5056-5119, and they map to local tiles: line 17 2626,5065 -> 2,9; line 18 2637,5099 -> 13,43; line 19 2638,5058 -> 14,2; line 20 2644,5090 -> 20,34; line 21 2658,5082 -> 34,26; line 22 2666,5097 -> 42,41; line 23 2680,5074 -> 56,18. Count: 7 (the 8 later rows at x 2693+ fall outside the square). Numbers checked: 7 spawns; tiles 2,9 13,43 14,2 20,34 34,26 42,41 56,18; base 2624,5056. All match. The row has no level field, so no level prefix. Void code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-skeleton-shadow-dungeon-2"
+claim_hash = "057f1a9ba4"
+result = "ok"
+detail = "Source: void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml (working tree; commit e235f58 not confirmed, Bash disabled). Lines 49-56 are giant_skeleton_shadow_dungeon_2 rows inside the square, mapping to local tiles: line 49 2627,5093 -> 3,37; line 50 2629,5061 -> 5,5; line 51 2638,5090 -> 14,34; line 52 2651,5105 -> 27,49; line 53 2654,5079 -> 30,23; line 54 2663,5116 -> 39,60; line 55 2683,5059 -> 59,3; line 56 2685,5111 -> 61,55. Count: 8 (lines 57-69 at x 2693+ fall outside). Numbers checked: 8 spawns; all 16 coordinates match. No level field. Void code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sword-skeleton-3"
+claim_hash = "8cfee5bf4c"
+result = "wrong"
+detail = "Void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml (checked in the working tree, not at commit e235f58, which Bash could not run here) has no row named sword_skeleton_3, and no 'sword_skeleton' string appears anywhere in ~/src/void. Lines 17-23 hold giant_skeleton_shadow_dungeon rows at the same 7 tiles the claim lists: (2626,5065) (2637,5099) (2638,5058) (2644,5090) (2658,5082) (2666,5097) (2680,5074), i.e. local (2,9) (13,43) (14,2) (20,34) (34,26) (42,41) (56,18). The count of 7 and the positions match. The name does not: the source says giant_skeleton_shadow_dungeon, not sword_skeleton_3. Rows have no level field. The 7 in-square rows also match the note's count."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-skeleton-3b"
+claim_hash = "f92e66ae7a"
+result = "wrong"
+detail = "Void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked) has no row named sword_skeleton_3b, and no 'sword_skeleton' string appears anywhere in ~/src/void. Lines 49-56 hold giant_skeleton_shadow_dungeon_2 rows at the same 8 tiles the claim lists: (2627,5093) (2629,5061) (2638,5090) (2651,5105) (2654,5079) (2663,5116) (2683,5059) (2685,5111), i.e. local (3,37) (5,5) (14,34) (27,49) (30,23) (39,60) (59,3) (61,55). The count of 8 and the positions match. The name does not: the source says giant_skeleton_shadow_dungeon_2, not sword_skeleton_3b. Rows have no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

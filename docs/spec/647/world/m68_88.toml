@@ -65,7 +65,82 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-black-knight-doorkeeper"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-knight-guardian-kinshra-workshop"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-knight-guardian-kinshra-workshop-2"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-korasi-kinshra-workshop"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-indentured-worker-kinshra-workshop"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-indentured-worker-kinshra-workshop-2"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-indentured-worker-kinshra-workshop-3"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jessika-kinshra-workshop"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-doorkeeper"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-jessika-antechamber"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-kinshra-guardian"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-kinshra-guardian-auto"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-korasi-antechamber"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-workshopworker"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-workshopworker2"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-workshopworker3"
 kind = "void"
 ref = "data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml@e235f58"
 
@@ -116,151 +191,167 @@ impl = "content/647/maps/l68_88.jm2:1"
 [[facts]]
 id = "npc-black-knight-doorkeeper"
 section = "spawns"
-claim = "Spawns of black_knight_doorkeeper: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,22]"
-sources = ["void-npc"]
+claim = "Spawns of black_knight_doorkeeper inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,22 (line 4)]"
+sources = ["void-npc-black-knight-doorkeeper"]
 status = "gap"
 see = "npcs/black_knight_doorkeeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-knight-guardian-kinshra-workshop"
 section = "spawns"
-claim = "Spawns of black_knight_guardian_kinshra_workshop: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,43]"
-sources = ["void-npc"]
+claim = "Spawns of black_knight_guardian_kinshra_workshop inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,43 (line 9)]"
+sources = ["void-npc-black-knight-guardian-kinshra-workshop"]
 status = "gap"
 see = "npcs/black_knight_guardian_kinshra_workshop"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-knight-guardian-kinshra-workshop-2"
 section = "spawns"
-claim = "Spawns of black_knight_guardian_kinshra_workshop_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,43]"
-sources = ["void-npc"]
+claim = "Spawns of black_knight_guardian_kinshra_workshop_2 inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,43 (line 10)]"
+sources = ["void-npc-black-knight-guardian-kinshra-workshop-2"]
 status = "gap"
 see = "npcs/black_knight_guardian_kinshra_workshop_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-korasi-kinshra-workshop"
 section = "spawns"
-claim = "Spawns of captain_korasi_kinshra_workshop: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,12]"
-sources = ["void-npc"]
+claim = "Spawns of captain_korasi_kinshra_workshop inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,12 (line 2)]"
+sources = ["void-npc-captain-korasi-kinshra-workshop"]
 status = "gap"
 see = "npcs/captain_korasi_kinshra_workshop"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-indentured-worker-kinshra-workshop"
 section = "spawns"
-claim = "Spawns of indentured_worker_kinshra_workshop: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,34]"
-sources = ["void-npc"]
+claim = "Spawns of indentured_worker_kinshra_workshop inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,34 (line 5)]"
+sources = ["void-npc-indentured-worker-kinshra-workshop"]
 status = "gap"
 see = "npcs/indentured_worker_kinshra_workshop"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-indentured-worker-kinshra-workshop-2"
 section = "spawns"
-claim = "Spawns of indentured_worker_kinshra_workshop_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,32]"
-sources = ["void-npc"]
+claim = "Spawns of indentured_worker_kinshra_workshop_2 inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,32 (line 6)]"
+sources = ["void-npc-indentured-worker-kinshra-workshop-2"]
 status = "gap"
 see = "npcs/indentured_worker_kinshra_workshop_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-indentured-worker-kinshra-workshop-3"
 section = "spawns"
-claim = "Spawns of indentured_worker_kinshra_workshop_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:33,32 0:33,34]"
-sources = ["void-npc"]
+claim = "Spawns of indentured_worker_kinshra_workshop_3 inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,32 (line 7) 33,34 (line 8)]"
+sources = ["void-npc-indentured-worker-kinshra-workshop-3"]
 status = "gap"
 see = "npcs/indentured_worker_kinshra_workshop_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jessika-kinshra-workshop"
 section = "spawns"
-claim = "Spawns of jessika_kinshra_workshop: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,12]"
-sources = ["void-npc"]
+claim = "Spawns of jessika_kinshra_workshop inside this mapsquare (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,12 (line 3)]"
+sources = ["void-npc-jessika-kinshra-workshop"]
 status = "gap"
 see = "npcs/jessika_kinshra_workshop"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq2-doorkeeper"
 section = "spawns"
-claim = "Spawns of vkq2_doorkeeper: 647 file 1. Tiles (level:x,z): 647 [0:28,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_doorkeeper; it has rows named black_knight_doorkeeper (not vkq2_doorkeeper) at Void local x,z (level: prefix only where the Void row has a level field) [28,22 (line 4)]"
+sources = ["void-npc-vkq2-doorkeeper"]
+status = "gap"
 see = "npcs/vkq2_doorkeeper"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-jessika-antechamber"
 section = "spawns"
-claim = "Spawns of vkq2_jessika_antechamber: 647 file 1. Tiles (level:x,z): 647 [0:31,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_jessika_antechamber; it has rows named jessika_kinshra_workshop (not vkq2_jessika_antechamber) at Void local x,z (level: prefix only where the Void row has a level field) [31,12 (line 3)]"
+sources = ["void-npc-vkq2-jessika-antechamber"]
+status = "gap"
 see = "npcs/vkq2_jessika_antechamber"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-kinshra-guardian"
 section = "spawns"
-claim = "Spawns of vkq2_kinshra_guardian: 647 file 1. Tiles (level:x,z): 647 [0:27,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_kinshra_guardian; it has rows named black_knight_guardian_kinshra_workshop (not vkq2_kinshra_guardian) at Void local x,z (level: prefix only where the Void row has a level field) [27,43 (line 9)]"
+sources = ["void-npc-vkq2-kinshra-guardian"]
+status = "gap"
 see = "npcs/vkq2_kinshra_guardian"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-kinshra-guardian-auto"
 section = "spawns"
-claim = "Spawns of vkq2_kinshra_guardian_auto: 647 file 1. Tiles (level:x,z): 647 [0:30,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_kinshra_guardian_auto; it has rows named black_knight_guardian_kinshra_workshop_2 (not vkq2_kinshra_guardian_auto) at Void local x,z (level: prefix only where the Void row has a level field) [30,43 (line 10)]"
+sources = ["void-npc-vkq2-kinshra-guardian-auto"]
+status = "gap"
 see = "npcs/vkq2_kinshra_guardian_auto"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-korasi-antechamber"
 section = "spawns"
-claim = "Spawns of vkq2_korasi_antechamber: 647 file 1. Tiles (level:x,z): 647 [0:32,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_korasi_antechamber; it has rows named captain_korasi_kinshra_workshop (not vkq2_korasi_antechamber) at Void local x,z (level: prefix only where the Void row has a level field) [32,12 (line 2)]"
+sources = ["void-npc-vkq2-korasi-antechamber"]
+status = "gap"
 see = "npcs/vkq2_korasi_antechamber"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-workshopworker"
 section = "spawns"
-claim = "Spawns of vkq2_workshopworker: 647 file 1. Tiles (level:x,z): 647 [0:24,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_workshopworker; it has rows named indentured_worker_kinshra_workshop (not vkq2_workshopworker) at Void local x,z (level: prefix only where the Void row has a level field) [24,34 (line 5)]"
+sources = ["void-npc-vkq2-workshopworker"]
+status = "gap"
 see = "npcs/vkq2_workshopworker"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-workshopworker2"
 section = "spawns"
-claim = "Spawns of vkq2_workshopworker2: 647 file 1. Tiles (level:x,z): 647 [0:24,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_workshopworker2; it has rows named indentured_worker_kinshra_workshop_2 (not vkq2_workshopworker2) at Void local x,z (level: prefix only where the Void row has a level field) [24,32 (line 6)]"
+sources = ["void-npc-vkq2-workshopworker2"]
+status = "gap"
 see = "npcs/vkq2_workshopworker2"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-workshopworker3"
 section = "spawns"
-claim = "Spawns of vkq2_workshopworker3: 647 file 2. Tiles (level:x,z): 647 [0:33,32 0:33,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5632-5695; Void rows outside these bounds belong to other squares) have no row named vkq2_workshopworker3; it has rows named indentured_worker_kinshra_workshop_3 (not vkq2_workshopworker3) at Void local x,z (level: prefix only where the Void row has a level field) [33,32 (line 7) 33,34 (line 8)]"
+sources = ["void-npc-vkq2-workshopworker3"]
+status = "gap"
 see = "npcs/vkq2_workshopworker3"
 impl = "content/647/maps/n68_88.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:33,32 0:33,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

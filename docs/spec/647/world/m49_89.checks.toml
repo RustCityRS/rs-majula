@@ -1,0 +1,89 @@
+[[checks]]
+fact = "npc-azzanadra"
+claim_hash = "f0423aa373"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml (commit e235f58) line 13: { id = \"azzanadra\", x = 3182, y = 5713 }. Local x = 3182-3136 = 46, local z = 5713-5696 = 17. Only one azzanadra row in this file. Numbers checked: 1 spawn (one row), 46, 17, line 13 all match. No other Void azzanadra spawn falls in this square (senntisten_dig row at x 3309 is outside x 3136-3199)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doug-deeping"
+claim_hash = "1da771a8a0"
+result = "ok"
+detail = "Void senntisten_temple.npc-spawns.toml (commit e235f58) line 9: { id = \"doug_deeping\", x = 3158, y = 5725 }. Local x = 3158-3136 = 22, local z = 5725-5696 = 29. Numbers checked: 1 spawn, 22, 29, line 9 all match. Other doug_deeping spawns (senntisten_dig x 3286; dig_site_caves) are outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "f27e6f1d7f"
+result = "ok"
+detail = "Void senntisten_temple.npc-spawns.toml (commit e235f58): line 2 { skeleton_helmet, 3142, 5708 } -> local 6,12; line 3 { 3151, 5711 } -> 15,15; line 4 { 3156, 5703 } -> 20,7. Numbers checked: 3 spawns, and each local pair and line number (2, 3, 4) match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "d5e3694d8f"
+result = "ok"
+detail = "Void senntisten_temple.npc-spawns.toml (commit e235f58): line 7 { skeleton_shield, 3150, 5701 } -> local 14,5; line 8 { skeleton_shield, 3150, 5709 } -> 14,13. Numbers checked: 2 spawns, local pairs, line 7 and line 8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "e23c919ac7"
+result = "ok"
+detail = "Void senntisten_temple.npc-spawns.toml (commit e235f58): line 10 { skeleton_shield_helmet, 3145, 5705 } -> local 9,9; line 11 { 3151, 5704 } -> 15,8; line 12 { 3154, 5708 } -> 18,12. Numbers checked: 3 spawns, local pairs, lines 10, 11, 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "912e9c7a55"
+result = "ok"
+detail = "Void senntisten_temple.npc-spawns.toml (commit e235f58): line 5 { skeleton_unarmed, 3149, 5707 } -> local 13,11; line 6 { 3153, 5710 } -> 17,14. Numbers checked: 2 spawns, local pairs, lines 5 and 6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-azzanadra-9047"
+claim_hash = "f8e3973ec8"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml@e235f58 (read from working tree; commit not verified): no row named azzanadra_9047; line 13 is { id = \"azzanadra\", x = 3182, y = 5713 } -> local 3182-3136=46, 5713-5696=17. No level field, so no prefix. Numbers checked: 46, 17, line 13, bounds 3136/3199/5696/5759 (all rows inside bounds)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digworkman2"
+claim_hash = "6ee1593b75"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml@e235f58 (read from working tree; commit not verified): no row named digworkman2; line 9 is { id = \"doug_deeping\", x = 3158, y = 5725 } -> local 3158-3136=22, 5725-5696=29. No level field. Numbers checked: 22, 29, line 9, bounds (all rows inside bounds)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "fee29c5ed6"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml@e235f58 (read from working tree; commit not verified): no row named skeleton_unagressive2; lines 2-4 are skeleton_helmet at (3142,5708), (3151,5711), (3156,5703) -> local (6,12) line 2, (15,15) line 3, (20,7) line 4. No level field. Numbers checked: 6,12 / 15,15 / 20,7, lines 2/3/4, bounds (all rows inside bounds)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "1c3933b1a5"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml@e235f58 (read from working tree; commit not verified): no row named skeleton_unarmed3; lines 5-6 are skeleton_unarmed at (3149,5707), (3153,5710) -> local (13,11) line 5, (17,14) line 6. No level field. Numbers checked: 13,11 / 17,14, lines 5/6, bounds (all rows inside bounds)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "a67530b25b"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_temple/senntisten_temple.npc-spawns.toml@e235f58 (read from working tree; commit not verified): no row named skeleton_unarmed4; lines 7-8 are skeleton_shield at (3150,5701), (3150,5709) -> local (14,5) line 7, (14,13) line 8. No level field. Numbers checked: 14,5 / 14,13, lines 7/8, bounds (all rows inside bounds)."
+checked = "2026-12-08"
+by = "haiku-5.5"

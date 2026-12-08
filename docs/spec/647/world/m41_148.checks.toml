@@ -1,0 +1,219 @@
+[[checks]]
+fact = "npc-dog-wild"
+claim_hash = "bbc142b065"
+result = "ok"
+detail = "289 content/289/maps/n41_148.jm2 (lines 1-42): exactly 15 rows named dog_wild (lines 9,10,12,16,17,18,20,21,23,25,26,27,28,35,36), matching the claimed count of 15. First six claimed tiles match (0 25,57 / 0 29,31 / 0 33,43 / 0 38,43 / 0 38,45 / 0 38,50). Void not claimed for this name; Void rows use wild_dog, not dog_wild."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-wild-2"
+claim_hash = "baa52a7db7"
+result = "ok"
+detail = "289 content/289/maps/n41_148.jm2 (lines 1-42): exactly 9 rows named dog_wild_2 (lines 2,5,15,24,32,33,37,39,42), matching the claimed count of 9. Claimed tiles 0 17,16 / 0 20,44 / 0 35,21 / 0 46,9 / 2 10,40 / 2 11,1 are present (lines 2,5,15,24,32,33)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "7dc525165c"
+result = "ok"
+detail = "289 content/289/maps/n41_148.jm2 (lines 1-42): exactly 5 rows named firegiant (lines 11,13,14,19,22) at local 0 31,8 / 34,29 / 35,9 / 40,10 / 43,24, matching the claimed count of 5 and the tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "68d26bf237"
+result = "ok"
+detail = "289 content/289/maps/n41_148.jm2 has 6 mossgiant lines at level 0: 1 '0 12 56', 3 '0 18 20', 4 '0 18 46', 6 '0 21 60', 7 '0 22 12', 8 '0 23 15'. Matches '289 6' and the tile list exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "e5a75276a3"
+result = "ok"
+detail = "289 n41_148.jm2 greater_demon rows at level 2: (6,10) line 29, (7,33) line 30, (9,19) line 31, (11,5) line 34, (14,29) line 38, (18,34) line 40, (22,4) line 41 = 7 total, matching '289 7' and the 6 listed plus '+1'. Void exact name greater_demon: only line 33, world (2631,9505) = local (7,33) level 2. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "c45a2ea3ec"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml line 3 is fire_giant_club_small at x=2664,y=9482, which is local 40,10 (2664-2624, 9482-9472). It is the only in-bounds row (lines 39, 42, 44, 46 are at z>=9543). 289 n41_148.jm2 has no fire_giant_club_small; it has 5 firegiant rows at 0:31,8 0:34,29 0:35,9 0:40,10 0:43,24. Numbers checked: 1, 40,10, line 3, 5 rows, all match. Void file read from working tree, not commit e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "292cf2f7ec"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml line 4 (2659,9481 -> 35,9) and line 7 (2658,9501 -> 34,29) are the only in-bounds fire_giant_spikes rows (line 41 and 43 are at z>=9557). Numbers checked: 2, 34,29 (line 7), 35,9 (line 4), all match. 289 n41_148.jm2 has no fire_giant_spikes and 5 firegiant rows. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-sword-small"
+claim_hash = "f6e1107143"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml line 5 (2655,9480 -> 31,8) and line 6 (2667,9496 -> 43,24) are the only in-bounds fire_giant_sword_small rows (lines 40 and 45 are at z>=9551). Numbers checked: 2, 31,8 (line 5), 43,24 (line 6), all match. 289 n41_148.jm2 has no fire_giant_sword_small and 5 firegiant rows. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "889c49222d"
+result = "ok"
+detail = "289 n41_148.jm2 has no firegiant2 (grep finds only firegiant and greater_demon rows). Void brimhaven_dungeon.npc-spawns.toml and dog.npc-spawns.toml have no firegiant2. Void's in-bounds row is fire_giant_club_small at line 3, local 40,10. Numbers checked: 40,10, line 3, match. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant3"
+claim_hash = "ad5e32403e"
+result = "ok"
+detail = "289 n41_148.jm2 has no firegiant3. Void has no firegiant3 row. Void's in-bounds rows are fire_giant_sword_small at line 5 (31,8) and line 6 (43,24). Numbers checked: 31,8, 43,24, line 5, line 6, match. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-2"
+claim_hash = "59dafda89e"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml in-bounds greater_demon_2 rows, all level=2: line 32 (2631,9482 -> 7,10), line 36 (2638,9501 -> 14,29), line 151 (2630,9482 -> 6,10). Line 38 is greater_demon_5 and is not counted. Numbers checked: 3, 2:6,10 (line 151), 2:7,10 (line 32), 2:14,29 (line 36), match. 289 n41_148.jm2 has no greater_demon_2 and 7 greater_demon rows at 2:6,10 2:7,33 2:9,19 2:11,5 2:14,29 2:18,34 2:22,4. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-3"
+claim_hash = "ae1c011a34"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml line 37 is greater_demon_3 at (2642,9506), level 2, local 2:18,34; it is the only in-bounds greater_demon_3. Numbers checked: 1, 2:18,34, line 37, match. 289 n41_148.jm2 has no greater_demon_3 and 7 greater_demon rows. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "d84c757079"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml in-bounds greater_demon_4 rows, level 2: line 34 (2633,9491 -> 9,19) and line 35 (2635,9477 -> 11,5). Numbers checked: 2, 2:9,19 (line 34), 2:11,5 (line 35), match. 289 n41_148.jm2 has no greater_demon_4 and 7 greater_demon rows. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4698"
+claim_hash = "571ec3e350"
+result = "ok"
+detail = "289 n41_148.jm2 has no greater_demon_4698 and has 7 greater_demon rows at 2:6,10 2:7,33 2:9,19 2:11,5 2:14,29 2:18,34 2:22,4. Void brimhaven_dungeon.npc-spawns.toml has no greater_demon_4698; it has greater_demon_2 at line 151 (2:6,10), line 32 (2:7,10) and line 36 (2:14,29). Numbers checked: 7 rows, line 151, line 32, line 36, match. Void file read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4699"
+claim_hash = "f29e03f98f"
+result = "ok"
+detail = "289 n41_148.jm2 has no greater_demon_4699 and has 7 greater_demon rows. Void brimhaven_dungeon.npc-spawns.toml has no greater_demon_4699; greater_demon_3 is at line 37 (2:18,34). wild_dog_1 rows are at the listed tiles: brimhaven lines 130-136 and dog.npc-spawns.toml lines 116-129 match the claimed local coordinates (e.g. 17,16 line 130; 22,58 dog 116; 2:6,43 dog 127; 2:13,38 brimhaven 136). The claim's 20 listed tiles plus '+4 more' total 24 in-bounds wild_dog_1 rows, matching the count of 24 in-bounds rows across both files. Numbers checked: 1 greater_demon_3 row, 2:18,34, 24 rows total, all match. Void files read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "3c33e91b16"
+result = "ok"
+detail = "289 n41_148.jm2 lines 29-42: no greater_demon_4700; greater_demon rows at 2:6,10 2:7,33 2:9,19 2:11,5 2:14,29 2:18,34 2:22,4 (7 rows). Void brimhaven_dungeon.npc-spawns.toml (working tree, not verified at e235f58): no greater_demon_4700; greater_demon_4 at 2:9,19 (line 34) and 2:11,5 (line 35), the only two in-bounds greater_demon_4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4701"
+claim_hash = "d8b7397ee9"
+result = "ok"
+detail = "289 n41_148.jm2 lines 29-42: no greater_demon_4701; greater_demon rows at 2:6,10 2:7,33 2:9,19 2:11,5 2:14,29 2:18,34 2:22,4 (7 rows). Void brimhaven_dungeon.npc-spawns.toml (working tree): no greater_demon_4701; greater_demon_5 at 2:22,4 (line 38), the only in-bounds greater_demon_5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-5"
+claim_hash = "8d77896628"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working tree): greater_demon_5 appears only at line 38, x=2646 y=9476 level 2, local 2:22,4; count 1. 289 n41_148.jm2 lines 29-42: no greater_demon_5; greater_demon rows at 2:6,10 2:7,33 2:9,19 2:11,5 2:14,29 2:18,34 2:22,4 (7 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "8cebb055c0"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working tree): moss_giant in bounds at line 11 (2642,9492 -> 18,20) and line 12 (2645,9532 -> 21,60); count 2. The other moss_giant rows (lines 18-22) have z >= 9544, outside the square. 289 n41_148.jm2 lines 1-8: no moss_giant; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-2"
+claim_hash = "132bc6b114"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working tree): moss_giant_2 in bounds at line 13 (2636,9528 -> 12,56) and line 14 (2647,9487 -> 23,15); count 2. Other moss_giant_2 rows (lines 23-26) have z >= 9544. 289 n41_148.jm2 lines 1-8: no moss_giant_2; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-3"
+claim_hash = "cdb75a0344"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working tree): moss_giant_3 in bounds at line 15 (2646,9484 -> 22,12); count 1. Other moss_giant_3 rows (lines 27-30) are out of the square; line 30 is at z 9537, past 9535. 289 n41_148.jm2 lines 1-8: no moss_giant_3; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-4"
+claim_hash = "530fdb3fef"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working tree): moss_giant_4 in bounds at line 16 (2642,9518 -> 18,46); count 1. Other moss_giant_4 row (line 31, z 9548) is out of the square. 289 n41_148.jm2 lines 1-8: no moss_giant_4; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant2"
+claim_hash = "2761e46330"
+result = "ok"
+detail = "289 n41_148.jm2 lines 1-8: no mossgiant2; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows). Void brimhaven_dungeon.npc-spawns.toml (working tree): no mossgiant2; moss_giant_2 at 12,56 (line 13) and 23,15 (line 14)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant3"
+claim_hash = "387b085909"
+result = "ok"
+detail = "289 n41_148.jm2 lines 1-8: no mossgiant3; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows). Void brimhaven_dungeon.npc-spawns.toml (working tree): no mossgiant3; moss_giant_3 at 22,12 (line 15)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant4"
+claim_hash = "cdf858abf6"
+result = "ok"
+detail = "289 n41_148.jm2 lines 1-8: no mossgiant4; mossgiant rows at 0:12,56 0:18,20 0:18,46 0:21,60 0:22,12 0:23,15 (6 rows). Void brimhaven_dungeon.npc-spawns.toml (working tree): no mossgiant4; moss_giant_4 at 18,46 (line 16)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wild-dog"
+claim_hash = "ac2986abb4"
+result = "ok"
+detail = "Void e235f58 brimhaven_dungeon.npc-spawns.toml lines 95-106 (wild_dog, 12 in-bounds tiles) and 107-108 (wild_dog level 2, 2 tiles); dog.npc-spawns.toml lines 93-101 (wild_dog, 9 in-bounds tiles; 98, 99, 101 are level 2). Total 23 in bounds 2624-2687 / 9472-9535, matching 'Void 23'. All 23 local tiles and cited line numbers match (e.g. brimhaven:95 = 2649,9529 -> 25,57; dog:98 = 2626,9535 L2 -> 2:2,63). Void rows outside the bounds (e.g. 2679,9588; 2702,9525) excluded. 289 s289-n: rows named dog_wild (no wild_dog substring anywhere in n41_148.jm2); 15 dog_wild rows at level:x,z as claimed (lines 9-28, 35-36). 289 is later code, used only for the no-wild_dog / dog_wild row claims; 289 rows do not all coincide with the Void tiles, but the claim does not assert they do."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wild-dog-1"
+claim_hash = "d300996e2b"
+result = "ok"
+detail = "Void e235f58 brimhaven_dungeon.npc-spawns.toml lines 130-138 (wild_dog_1, 9 in-bounds tiles, 134-138 level 2) and dog.npc-spawns.toml lines 116-130 (wild_dog_1, 15 in-bounds tiles, 127-130 level 2). Total 24, matching 'Void 24'. All 24 local tiles and cited line numbers match (e.g. brimhaven:130 = 2641,9488 -> 17,16; dog:130 = 2648,9476 L2 -> 2:24,4). Out-of-bounds wild_dog_1 rows (e.g. dog:131-148, brimhaven:139-149) excluded. 289 s289-n: no wild_dog_1 substring in n41_148.jm2; dog_wild_2 rows at the 9 listed level:x,z (lines 2, 5, 15, 24, 32, 33, 37, 39, 42); greater_demon rows at the 7 listed level:x,z (lines 29, 30, 31, 34, 38, 40, 41). 289 is later code, used only for the no-wild_dog_1 / dog_wild_2 row claims."
+checked = "2026-12-08"
+by = "haiku-5.5"

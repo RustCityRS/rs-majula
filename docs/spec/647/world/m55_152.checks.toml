@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-bloodveld"
+claim_hash = "78a15f959c"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml lines 44-47 (working tree; commit e235f58 not confirmed because Bash is unavailable): bloodveld at x3563 y9739, x3566 y9736, x3570 y9741, x3576 y9738. Subtracting the square origin (3520, 9728) gives local 43,11 / 46,8 / 50,13 / 56,10, all inside the square. A grep of all Void data finds no other id bloodveld inside the square (slayer_tower rows at x3417-3426 are outside). The Void rows have no level field, so no level prefix. This is later code, so it supports the tile list only, not a 2011 spawn. Numbers: count 4, the four local coordinate pairs and lines 44-47 all match. The bounds 3520, 3583, 9728 and 9791 come from the square header and do not appear in the source; they are the scope, not a disputed value."
+checked = "2026-12-07"
+by = "haiku-5.5"

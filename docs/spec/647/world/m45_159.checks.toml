@@ -1,0 +1,1377 @@
+[[checks]]
+fact = "npc-barmaid-keldagrim"
+claim_hash = "f4334f66f7"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 127: barmaid_keldagrim x=2916 y=10195, no level field. Local = (2916-2880, 10195-10176) = 36,19. Only row for this id in the square. Checked the working-tree copy, whose line numbers match the claim; commit e235f58 not re-checked (no shell access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bentamir-keldagrim"
+claim_hash = "734ea8653f"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 140: bentamir_keldagrim x=2933 y=10219, no level field. Local = 53,43. Only row for this id in the square. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-berserker-keldagrim-4"
+claim_hash = "571bbc99ec"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 153: x=2890 y=10224, local 10,48; line 154: x=2890 y=10226, local 10,50. Neither has a level field. Count 2 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-keldagrim-market"
+claim_hash = "762bf7d161"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 92: black_guard_keldagrim_market x=2889 y=10207, no level field. Local 9,31. Only row with this exact id. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-keldagrim-market-2"
+claim_hash = "10be6b915c"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 94: black_guard_keldagrim_market_2 x=2891 y=10192, no level field. Local 11,16. Line 93 (same id, x=2822 y=10212, local -58,36) is outside the square and excluded. Count 1 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-guard-keldagrim-market-3"
+claim_hash = "c0377eb868"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 96: black_guard_keldagrim_market_3 x=2891 y=10199, no level field. Local 11,23. Line 95 (same id, x=2828 y=10210) is outside the square and excluded. Count 1 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blandebir-keldagrim"
+claim_hash = "30405f9c00"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 155: blandebir_keldagrim x=2915 y=10194, level = 1, local 1:35,18. Count 1 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blasidar-the-sculptor-keldagrim"
+claim_hash = "c40b5b50c7"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 102: blasidar_the_sculptor_keldagrim x=2906 y=10205, no level field. Local 26,29. Count 1 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brown-engine-director"
+claim_hash = "a93d72b143"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 73: brown_engine_director x=2892 y=10190, level = 1, local 1:12,14. Count 1 matches. Working-tree copy; e235f58 not re-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brown-engine-secretary"
+claim_hash = "928be5b954"
+result = "ok"
+detail = "Void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 66: { id = \"brown_engine_secretary\", x = 2890, y = 10192, level = 1 }. Local x = 2890-2880 = 10, local z = 10192-10176 = 16, level 1, so 1:10,16 matches. It is the only brown_engine_secretary row in the file, so count 1 matches. Numbers checked: 1 (count), 10, 16, 1 (level), 66 (line). Void working tree at HEAD main; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim"
+claim_hash = "0b789bd750"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 129: { id = \"cart_conductor_keldagrim\", x = 2919, y = 10180 }. Local x = 2919-2880 = 39, local z = 10180-10176 = 4, so 39,4 matches. No level field, so no prefix. It is the only row with this exact id, so count 1 matches. Numbers checked: 1, 39, 4, 129. Void HEAD main; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-2"
+claim_hash = "8d46440f23"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 130: { id = \"cart_conductor_keldagrim_2\", x = 2925, y = 10176 }. Local x = 2925-2880 = 45, local z = 10176-10176 = 0, so 45,0 matches. Only row with this id, so count 1 matches. Numbers checked: 1, 45, 0, 130. Void HEAD main; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-3"
+claim_hash = "eb3a33f962"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 131: { id = \"cart_conductor_keldagrim_3\", x = 2936, y = 10181 }. Local x = 2936-2880 = 56, local z = 10181-10176 = 5, so 56,5 matches. Only row with this id, so count 1 matches. Numbers checked: 1, 56, 5, 131. Void HEAD main; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-4"
+claim_hash = "12a5cfb835"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml has two rows with id cart_conductor_keldagrim_4: line 132 at x 2906, y 10171 (z below 10176, outside this square) and line 133 at x 2925, y 10180. Line 133 gives local 45,4, which matches. Only the in-square row counts, so count 1 matches. Numbers checked: 1, 45, 4, 133. Void HEAD main; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-5"
+claim_hash = "5ff1aedaa3"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 134: { id = \"cart_conductor_keldagrim_5\", x = 2908, y = 10188 }. Local x = 2908-2880 = 28, local z = 10188-10176 = 12, so 28,12 matches. Only row with this id, so count 1 matches. Numbers checked: 1, 28, 12, 134. Void HEAD main; e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunken-dwarf-keldagrim"
+claim_hash = "325a900e9a"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 150 (working tree; commit e235f58 not checked, no shell): { id = \"drunken_dwarf_keldagrim\", x = 2912, y = 10222, members = true }. Local x = 2912-2880 = 32, local z = 10222-10176 = 46, so [32,46] matches. No other drunken_dwarf_keldagrim row in this file. The row has no level field, so no level prefix. Numbers checked: count 1, 32, 46, line 150. Void code is exempt from the source-late test."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarven-boatman-keldagrim-3"
+claim_hash = "ee900e174d"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 152 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = dwarven_boatman_keldagrim_3, x = 2888, y = 10227, members = true }. No level field, so no prefix. Local = (2888-2880, 10227-10176) = 8,51, which matches [8,51]. Only row with this exact id, so Void 1 matches. Numbers in claim: 1, 8, 51, 152 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-factory-manager-keldagrim"
+claim_hash = "79c346368d"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 121 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = factory_manager_keldagrim, x = 2931, y = 10184, members = true }. No level field. Local = (2931-2880, 10184-10176) = 51,8, which matches [51,8]. Only row with this id, so Void 1 matches. Numbers in claim: 1, 51, 8, 121 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-factory-worker-keldagrim"
+claim_hash = "527b70c081"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 122 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = factory_worker_keldagrim, x = 2929, y = 10191, members = true }. No level field. Local = (2929-2880, 10191-10176) = 49,15, which matches [49,15]. Only row with this exact id (lines 123-125 are the _2/_3/_4 suffixes), so Void 1 matches. Numbers in claim: 1, 49, 15, 122 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-factory-worker-keldagrim-2"
+claim_hash = "a6e07dae68"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 123 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = factory_worker_keldagrim_2, x = 2931, y = 10191, members = true }. No level field. Local = (2931-2880, 10191-10176) = 51,15, which matches [51,15]. Only row with this id, so Void 1 matches. Numbers in claim: 1, 2, 51, 15, 123 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-factory-worker-keldagrim-3"
+claim_hash = "37a2b52088"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 124 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = factory_worker_keldagrim_3, x = 2930, y = 10188, members = true }. No level field. Local = (2930-2880, 10188-10176) = 50,12, which matches [50,12]. Only row with this id, so Void 1 matches. Numbers in claim: 1, 3, 50, 12, 124 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-factory-worker-keldagrim-4"
+claim_hash = "2669225887"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 125 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = factory_worker_keldagrim_4, x = 2931, y = 10187, members = true }. No level field. Local = (2931-2880, 10187-10176) = 51,11, which matches [51,11]. Only row with this id, so Void 1 matches. Numbers in claim: 1, 4, 51, 11, 125 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-gemstone-director"
+claim_hash = "6542af74bb"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 70 (working-tree copy; commit e235f58 not confirmed, no shell access): { id = green_gemstone_director, x = 2891, y = 10210, level = 1, members = true }. Local = (2891-2880, 10210-10176) = 11,34 on plane 1, which matches [1:11,34]. Only row with this exact id (line 63 is green_gemstone_secretary), so Void 1 matches. Numbers in claim: 1, 11, 34, 70 - all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-gemstone-secretary"
+claim_hash = "a58cbdba67"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 63: { id = \"green_gemstone_secretary\", x = 2889, y = 10211, level = 1 }. Local 2889-2880=9, 10211-10176=35, level 1 -> 1:9,35. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gulldamar"
+claim_hash = "1411a5f281"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 111: { id = \"gulldamar\", x = 2885, y = 10197 }. Local 5,21, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hervi"
+claim_hash = "92ba3a00d1"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 109: { id = \"hervi\", x = 2888, y = 10212 }. Local 8,36, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hirko"
+claim_hash = "d3e1eace88"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 166: { id = \"hirko\", x = 2885, y = 10202 }. Local 5,26, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hreidmar-keldagrim"
+claim_hash = "3d03e8e81d"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 7: { id = \"hreidmar_keldagrim\", x = 2899, y = 10194 }. Local 19,18, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karl-keldagrim"
+claim_hash = "ad94fe82ee"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 143: { id = \"karl_keldagrim\", x = 2900, y = 10227 }. Local 20,51, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kjut-keldagrim"
+claim_hash = "a2e3bc4834"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 146: { id = \"kjut_keldagrim\", x = 2906, y = 10216 }. Local 26,40, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-keldagrim-2"
+claim_hash = "83f4e8c95b"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 44: { id = \"lava_flow_miner_keldagrim_2\", x = 2914, y = 10202 }. Local 34,26, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-keldagrim-3"
+claim_hash = "9831aef20c"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 45: { id = \"lava_flow_miner_keldagrim_3\", x = 2924, y = 10192 }. Local 44,16, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-keldagrim-4"
+claim_hash = "90121b4522"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 46: { id = \"lava_flow_miner_keldagrim_4\", x = 2892, y = 10232 }. Local 12,56, no level field. Count 1 (single row). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-flow-miner-sven-keldagrim"
+claim_hash = "a87ac82218"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 42: { id = \"lava_flow_miner_sven_keldagrim\", x = 2939, y = 10200 }. Local = (2939-2880, 10200-10176) = (59,24). One row for this id, no level field. Read from the working tree because Bash is unavailable, so git show e235f58 was not run; the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meike-keldagrim-3"
+claim_hash = "06c7db41a6"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 51: { id = \"meike_keldagrim_3\", x = 2904, y = 10194, members = true }. Local = (2904-2880, 10194-10176) = (24,18). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nolar"
+claim_hash = "3b761ccf5f"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 110: { id = \"nolar\", x = 2885, y = 10207, members = true }. Local = (2885-2880, 10207-10176) = (5,31). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim"
+claim_hash = "f5201f6b11"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 13: { id = \"protester_keldagrim\", x = 2937, y = 10200, members = true }. Local = (2937-2880, 10200-10176) = (57,24). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-10"
+claim_hash = "f1121d1192"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 22: { id = \"protester_keldagrim_10\", x = 2902, y = 10193, members = true }. Local = (2902-2880, 10193-10176) = (22,17). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-11"
+claim_hash = "3052ee47c6"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 23: { id = \"protester_keldagrim_11\", x = 2902, y = 10192, members = true }. Local = (2902-2880, 10192-10176) = (22,16). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-12"
+claim_hash = "c3b5fad77a"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 24: { id = \"protester_keldagrim_12\", x = 2903, y = 10191, members = true }. Local = (2903-2880, 10191-10176) = (23,15). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-13"
+claim_hash = "d4b200337e"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 25: { id = \"protester_keldagrim_13\", x = 2902, y = 10195, members = true }. Local = (2902-2880, 10195-10176) = (22,19). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-14"
+claim_hash = "047e36c655"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 26: { id = \"protester_keldagrim_14\", x = 2903, y = 10196, members = true }. Local = (2903-2880, 10196-10176) = (23,20). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-15"
+claim_hash = "760c99bf29"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 27: { id = \"protester_keldagrim_15\", x = 2902, y = 10191, members = true }. Local = (2902-2880, 10191-10176) = (22,15). One row, no level field. Read from the working tree (git show e235f58 not run; Bash unavailable); the line number matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-16"
+claim_hash = "ce42910b12"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 28-30 (commit e235f58): protester_keldagrim_16 at (2904,10196), (2905,10191), (2905,10193). Mapsquare origin is (2880,10176), so local x,z are 24,20 / 25,15 / 25,17, matching the claim. 3 rows, claim says 3. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-17"
+claim_hash = "1a60a43adc"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 31-32 (commit e235f58): protester_keldagrim_17 at (2902,10197), (2904,10192). Local x,z are 22,21 / 24,16, matching the claim. 2 rows, claim says 2. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-18"
+claim_hash = "168043dced"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 33-34 (commit e235f58): protester_keldagrim_18 at (2903,10197), (2904,10191). Local x,z are 23,21 / 24,15, matching the claim. 2 rows, claim says 2. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-19"
+claim_hash = "bb235e713a"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 35-36 (commit e235f58): protester_keldagrim_19 at (2904,10197), (2905,10196). Local x,z are 24,21 / 25,20, matching the claim. 2 rows, claim says 2. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-2"
+claim_hash = "13166f539f"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 14 (commit e235f58): protester_keldagrim_2 at (2937,10201). Local x,z are 57,25, matching the claim. 1 row, claim says 1. Within the bounds x 2880-2943, z 10176-10239. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-20"
+claim_hash = "f1aff9e49d"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 37-39 (commit e235f58): protester_keldagrim_20 at (2902,10196), (2905,10195), (2905,10197). Local x,z are 22,20 / 25,19 / 25,21, matching the claim. 3 rows, claim says 3. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-21"
+claim_hash = "bf49d2ff68"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml lines 40-41 (commit e235f58): protester_keldagrim_21 at (2905,10192), (2905,10194). Local x,z are 25,16 / 25,18, matching the claim. 2 rows, claim says 2. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-3"
+claim_hash = "71753d7f61"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 15 (commit e235f58): protester_keldagrim_3 at (2936,10201). Local x,z are 56,25, matching the claim. 1 row, claim says 1. Within the bounds. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-4"
+claim_hash = "faf3148132"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 16 (commit e235f58): protester_keldagrim_4 at (2937,10202). Local x,z are 57,26, matching the claim. 1 row, claim says 1. Within the bounds. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-5"
+claim_hash = "fb675c1c76"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 17 (commit e235f58): protester_keldagrim_5 at (2903,10195). Local x,z are 23,19, matching the claim. 1 row, claim says 1. Read the working-tree copy; Bash was unavailable so the e235f58 blob was not re-hashed. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-6"
+claim_hash = "6594eae44a"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 18: { id = 'protester_keldagrim_6', x = 2902, y = 10194 }. Only row for this id in the file and in ~/src/void. Local = 2902-2880, 10194-10176 = 22,18. Matches claim. Line 18 matches. Count 1 matches. Row has no level field. Void is later code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-7"
+claim_hash = "e7ec786513"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 19: { id = 'protester_keldagrim_7', x = 2903, y = 10193 }. Only row for this id in the file and in ~/src/void. Local = 2903-2880, 10193-10176 = 23,17. Matches claim. Line 19 matches. Count 1 matches. No level field. Void is later code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-8"
+claim_hash = "9ba9dcab48"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 20: { id = 'protester_keldagrim_8', x = 2903, y = 10192 }. Only row for this id in the file and in ~/src/void. Local = 2903-2880, 10192-10176 = 23,16. Matches claim. Line 20 matches. Count 1 matches. No level field. Void is later code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-keldagrim-9"
+claim_hash = "79d29403a6"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58 line 21: { id = 'protester_keldagrim_9', x = 2903, y = 10194 }. Only row for this id in the file and in ~/src/void. Local = 2903-2880, 10194-10176 = 23,18. Matches claim. Line 21 matches. Count 1 matches. No level field. Void is later code, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-randivor"
+claim_hash = "3f6d223c5a"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml@e235f58 (working-tree copy checked): line 108 is { id = \"randivor\", x = 2892, y = 10212 }, the only randivor row. Local x = 2892-2880 = 12, local z = 10212-10176 = 36, giving [12,36 (line 108)]. Count 1. No level field, so no level prefix. Numbers: 1, 12, 36, 108 found. Bounds 2880, 2943, 10176, 10239 are the mapsquare origin and extent from the square definition, not figures in the Void file; the row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-reinald-keldagrim"
+claim_hash = "c333712220"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml@e235f58 (working-tree copy checked): line 142 is { id = \"reinald_keldagrim\", x = 2926, y = 10225 }, the only row. Local x = 2926-2880 = 46, local z = 10225-10176 = 49, giving [46,49 (line 142)]. Count 1. No level field. Numbers: 1, 46, 49, 142 found. Bounds 2880, 2943, 10176, 10239 are from the square definition; the row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-riki-the-sculptors-model"
+claim_hash = "13759bd652"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml@e235f58 (working-tree copy checked): line 103 is { id = \"riki_the_sculptors_model\", x = 2904, y = 10207 }, the only spawn row for that id. Local x = 2904-2880 = 24, local z = 10207-10176 = 31, giving [24,31 (line 103)]. Count 1. No level field. Numbers: 1, 24, 31, 103 found. Bounds 2880, 2943, 10176, 10239 are from the square definition; the row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rowdy-dwarf-keldagrim"
+claim_hash = "e3aae2a58b"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml@e235f58 (working-tree copy checked): line 135 is { id = \"rowdy_dwarf_keldagrim\", x = 2906, y = 10198 }, the only row. Local x = 2906-2880 = 26, local z = 10198-10176 = 22, giving [26,22 (line 135)]. Count 1. No level field. Numbers: 1, 26, 22, 135 found. Bounds 2880, 2943, 10176, 10239 are from the square definition; the row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-runvastr-keldagrim"
+claim_hash = "4b1838ce4d"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml@e235f58 (working-tree copy checked): line 138 is { id = \"runvastr_keldagrim\", x = 2923, y = 10203 }, the only row. Local x = 2923-2880 = 43, local z = 10203-10176 = 27, giving [43,27 (line 138)]. Count 1. No level field. Numbers: 1, 43, 27, 138 found. Bounds 2880, 2943, 10176, 10239 are from the square definition; the row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silver-cog-director"
+claim_hash = "39b2d1ec83"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 72: silver_cog_director x=2893 y=10196 level=1 -> local 1:13,20 (count 1, inside 2880-2943 x 10176-10239). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silver-cog-secretary"
+claim_hash = "58d1a82830"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 65: silver_cog_secretary x=2891 y=10196 level=1 -> local 1:11,20 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smokin-joe-keldagrim"
+claim_hash = "7af6452d36"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 164: smokin_joe_keldagrim x=2930 y=10213, no level field -> local 50,37 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sune"
+claim_hash = "176a5263ac"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 139: sune x=2924 y=10213, no level field -> local 44,37 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tati"
+claim_hash = "0097a5eb58"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 112: tati x=2925 y=10210, no level field -> local 45,34 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-beast-keldagrim"
+claim_hash = "d1b99e12c4"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 163: the_beast_keldagrim x=2913 y=10189, no level field -> local 33,13 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trade-floor-guard-keldagrim"
+claim_hash = "42728d9e11"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml lines 180-183 are inside the square: line 180 x=2882 y=10193 -> 1:2,17; line 181 x=2882 y=10204 -> 1:2,28; line 182 x=2885 y=10196 -> 1:5,20; line 183 x=2885 y=10201 -> 1:5,25 (count 4). Lines 176-179 (x=2874/2877) fall outside the square and are excluded. Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trade-referee"
+claim_hash = "db334075fb"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 90: trade_referee x=2880 y=10199 level=1 -> local 1:0,23 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-10"
+claim_hash = "6d49583d70"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 83: trader_keldagrim_10 x=2885 y=10199 level=1 -> local 1:5,23 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-11"
+claim_hash = "a32d19010f"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 84: trader_keldagrim_11 x=2882 y=10196 level=1 -> local 1:2,20 (count 1). Source is Void code at e235f58 (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-12"
+claim_hash = "590adc2358"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 85: trader_keldagrim_12 x=2884, y=10195, level=1. Local to mapsquare origin (2880,10176) = 4,19; level 1 gives the 1: prefix. Matches '1:4,19 (line 85)', count 1. Checked the working tree, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-13"
+claim_hash = "1597d4b866"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 86: trader_keldagrim_13 x=2880, y=10195, level=1. Local = 0,19; matches '1:0,19 (line 86)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-14"
+claim_hash = "b062efc9e1"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 87: trader_keldagrim_14 x=2880, y=10194, level=1. Local = 0,18; matches '1:0,18 (line 87)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-5"
+claim_hash = "3d0897e120"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 78: trader_keldagrim_5 x=2881, y=10201, level=1. Local = 1,25; matches '1:1,25 (line 78)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-7"
+claim_hash = "da6fe75efb"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 80: trader_keldagrim_7 x=2882, y=10201, level=1. Local = 2,25; matches '1:2,25 (line 80)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-8"
+claim_hash = "44635b4597"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 81: trader_keldagrim_8 x=2884, y=10203, level=1. Local = 4,27; matches '1:4,27 (line 81)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-keldagrim-9"
+claim_hash = "4a35bebc80"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 82: trader_keldagrim_9 x=2882, y=10199, level=1. Local = 2,23; matches '1:2,23 (line 82)', count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ulifed-keldagrim"
+claim_hash = "0198bd5459"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 141: ulifed_keldagrim x=2899, y=10218, no level field. Local = 19,42; matches '19,42 (line 141)' with no level prefix, count 1. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veldaban-keldagrim"
+claim_hash = "102e9ad1d2"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml line 8: { id = 'veldaban_keldagrim', x = 2936, y = 10202 }. Local 56 = 2936-2880, local 26 = 10202-10176, so it is inside the square. It is the only row with this id in the file. Numbers checked: 56, 26, line 8, count 1 all match. The bounds 2880-2943 and 10176-10239 come from the claim header, and 2936 and 10202 fall inside them. Caveat: Bash is disabled, so I could not confirm the working tree is at commit e235f58; I read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veldaban-keldagrim-3"
+claim_hash = "d5b2d8b186"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 10: { id = 'veldaban_keldagrim_3', x = 2904, y = 10195 }. Local 24 = 2904-2880, local 19 = 10195-10176. Only row with this id in the file. Numbers checked: 24, 19, line 10, count 1 all match. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veldaban-keldagrim-4"
+claim_hash = "f172c84138"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 174: { id = 'veldaban_keldagrim_4', x = 2910, y = 10195 }. Local 30 = 2910-2880, local 19 = 10195-10176. Only row with this id in the spawn file. Numbers checked: 30, 19, line 174, count 1 all match. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vermundi"
+claim_hash = "6ec38247da"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 114: { id = 'vermundi', x = 2887, y = 10189 }. Local 7 = 2887-2880, local 13 = 10189-10176. Only row with this id in the spawn file. Numbers checked: 7, 13, line 114, count 1 all match. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-chisel-director"
+claim_hash = "25a6c456d8"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 71: { id = 'white_chisel_director', x = 2890, y = 10205, level = 1 }. Local 10 = 2890-2880, local 29 = 10205-10176, level 1 matches the '1:' prefix. Only row with this id in the spawn file. Numbers checked: 1, 10, 29, line 71, count 1 all match. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-chisel-secretary"
+claim_hash = "e3dcfad9ab"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml line 64: { id = 'white_chisel_secretary', x = 2890, y = 10207, level = 1 }. Local 10 = 2890-2880, local 31 = 10207-10176, level 1 matches the '1:' prefix. Only row with this id in the spawn file. Numbers checked: 1, 10, 31, line 64, count 1 all match. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-broken-glass"
+claim_hash = "71aa65f6bd"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.item-spawns.toml lines 5-12 are the 8 broken_glass rows, each with delay = 100. Local conversion (x-2880, y-10176): line 5 (2916,10222)=36,46; line 6 (2913,10222)=33,46; line 7 (2913,10225)=33,49; line 8 (2912,10221)=32,45; line 9 (2911,10223)=31,47; line 10 (2915,10220)=35,44; line 11 (2915,10224)=35,48; line 12 (2914,10225)=34,49. All 8 match the claim tiles and line numbers. Count 8 and delay 100 match. Line 3 is 'rake' and is not counted. Numbers checked: 8, 100, all 16 coordinates, lines 5-12. Caveat: commit e235f58 not confirmed, since Bash is disabled; read the working-tree file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-blandebir"
+claim_hash = "6cb4e2bbcb"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 155: { id = 'blandebir_keldagrim', x = 2915, y = 10194, level = 1 } = local 35,18 with level prefix 1. No row id 'blandebir' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor"
+claim_hash = "3afbfb4e14"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 129: { id = 'cart_conductor_keldagrim', x = 2919, y = 10180, members = true } = local 39,4, no level prefix. No row id 'cart_conductor' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-2181"
+claim_hash = "f242e0ba3b"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 130: { id = 'cart_conductor_keldagrim_2', x = 2925, y = 10176, members = true } = local 45,0. No row id 'cart_conductor_2181' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-2182"
+claim_hash = "827d7e020c"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 131: { id = 'cart_conductor_keldagrim_3', x = 2936, y = 10181, members = true } = local 56,5. No row id 'cart_conductor_2182' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-2183"
+claim_hash = "22069b942f"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 133: { id = 'cart_conductor_keldagrim_4', x = 2925, y = 10180, members = true } = local 45,4. No row id 'cart_conductor_2183' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-2184"
+claim_hash = "2e7b555269"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 134: { id = 'cart_conductor_keldagrim_5', x = 2908, y = 10188, members = true } = local 28,12. No row id 'cart_conductor_2184' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-barmaid-poor"
+claim_hash = "f8cc3677e7"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 127: { id = 'barmaid_keldagrim', x = 2916, y = 10195, members = true } = local 36,19. No row id 'dwarf_city_barmaid_poor' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-berserker-cutscene-multi"
+claim_hash = "eeff8d564c"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 153: { id = 'black_guard_berserker_keldagrim_4', x = 2890, y = 10224, members = true } = local 10,48; line 154: same id, x = 2890, y = 10226 = local 10,50. No row id 'dwarf_city_berserker_cutscene_multi' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-black-guard1"
+claim_hash = "b7fef0f721"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 92: { id = 'black_guard_keldagrim_market', x = 2889, y = 10207, members = true } = local 9,31. No row id 'dwarf_city_black_guard1' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-black-guard2"
+claim_hash = "fc0c7a7400"
+result = "ok"
+detail = "void e235f58 keldagrim.npc-spawns.toml line 94: { id = 'black_guard_keldagrim_market_2', x = 2891, y = 10192, members = true } = local 11,16. No row id 'dwarf_city_black_guard2' in the file. Read from the working tree; commit e235f58 not confirmed (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-black-guard3"
+claim_hash = "eb7b4b87c1"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 96: { id = black_guard_keldagrim_market_3, x = 2891, y = 10199 }. Local (2891-2880, 10199-10176) = (11,23), no level field, so no prefix. No row named dwarf_city_black_guard3 in the file. Line 95 (black_guard_keldagrim_market_3 at 2828,10210) is outside x 2880-2943, so it is not this square. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-boatman-city"
+claim_hash = "86624a9647"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 152: { id = dwarven_boatman_keldagrim_3, x = 2888, y = 10227 }. Local (8,51), no level field. No row named dwarf_city_boatman_city in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-brown-trader1"
+claim_hash = "6eda19c18b"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 86: { id = trader_keldagrim_13, x = 2880, y = 10195, level = 1 }. Local (0,19), level 1 gives prefix 1:. No row named dwarf_city_brown_trader1 in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-brown-trader2"
+claim_hash = "758b51a19d"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 87: { id = trader_keldagrim_14, x = 2880, y = 10194, level = 1 }. Local (0,18), level 1 gives prefix 1:. No row named dwarf_city_brown_trader2 in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-director-brown-engine"
+claim_hash = "c460e29aed"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 73: { id = brown_engine_director, x = 2892, y = 10190, level = 1 }. Local (12,14), level 1 gives prefix 1:. No row named dwarf_city_director_brown_engine in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-director-green-gemstone"
+claim_hash = "37b06bff44"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 70: { id = green_gemstone_director, x = 2891, y = 10210, level = 1 }. Local (11,34), level 1 gives prefix 1:. No row named dwarf_city_director_green_gemstone in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-director-silver-cog"
+claim_hash = "289b311d46"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 72: { id = silver_cog_director, x = 2893, y = 10196, level = 1 }. Local (13,20), level 1 gives prefix 1:. No row named dwarf_city_director_silver_cog in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-director-white-chisel"
+claim_hash = "9349423efe"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 71: { id = white_chisel_director, x = 2890, y = 10205, level = 1 }. Local (10,29), level 1 gives prefix 1:. No row named dwarf_city_director_white_chisel in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-drunken-dwarf-multi"
+claim_hash = "af1fba6894"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 150: { id = drunken_dwarf_keldagrim, x = 2912, y = 10222 }. Local (32,46), no level field. No row named dwarf_city_drunken_dwarf_multi in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-man1"
+claim_hash = "873e882486"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 139: { id = sune, x = 2924, y = 10213 }. Local (44,37), no level field. No row named dwarf_city_dwarf_man1 in the file. Read from the working tree, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-man2"
+claim_hash = "a8d44bea2b"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 140: { id = \"bentamir_keldagrim\", x = 2933, y = 10219 } → local [53,43] (2933-2880, 10219-10176). No row named dwarf_city_dwarf_man2 anywhere in the void repo. No level field, so no prefix. Checked working-tree copy, not @e235f58 (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-man3"
+claim_hash = "20bd5e808a"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 141: { id = \"ulifed_keldagrim\", x = 2899, y = 10218 } → local [19,42]. No row named dwarf_city_dwarf_man3 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-man5"
+claim_hash = "5bb7a92324"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 143: { id = \"karl_keldagrim\", x = 2900, y = 10227 } → local [20,51]. No row named dwarf_city_dwarf_man5 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-dwarf-man8"
+claim_hash = "a508d78999"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 146: { id = \"kjut_keldagrim\", x = 2906, y = 10216 } → local [26,40]. No row named dwarf_city_dwarf_man8 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-factory-guard"
+claim_hash = "2511b25f82"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 121: { id = \"factory_manager_keldagrim\", x = 2931, y = 10184 } → local [51,8]. No row named dwarf_city_factory_guard in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-factory-worker1"
+claim_hash = "e10a45c2ac"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 122: { id = \"factory_worker_keldagrim\", x = 2929, y = 10191 } → local [49,15]. No row named dwarf_city_factory_worker1 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-factory-worker2"
+claim_hash = "2a49dc1ec2"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 123: { id = \"factory_worker_keldagrim_2\", x = 2931, y = 10191 } → local [51,15]. No row named dwarf_city_factory_worker2 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-factory-worker3"
+claim_hash = "3cb1e7bbdc"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 124: { id = \"factory_worker_keldagrim_3\", x = 2930, y = 10188 } → local [50,12]. No row named dwarf_city_factory_worker3 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-factory-worker4"
+claim_hash = "9b3ae589d0"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 125: { id = \"factory_worker_keldagrim_4\", x = 2931, y = 10187 } → local [51,11]. No row named dwarf_city_factory_worker4 in the void repo. No level field. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-green-trader1"
+claim_hash = "7b3bb5fa6c"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 80: { id = \"trader_keldagrim_7\", x = 2882, y = 10201, level = 1 } → local [2,25] with level prefix 1:. No row named dwarf_city_green_trader1 in the void repo. Working-tree copy, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-green-trader2"
+claim_hash = "e168a406f6"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 81: { id = 'trader_keldagrim_8', x = 2884, y = 10203, level = 1 } gives local 4,27 with level prefix 1 (claim: [1:4,27], line 81). Grep of void data/ finds no 'dwarf_city_green_trader2'. Numbers: line 81, level 1, local 4,27 all match. Square bounds 2880-2943 / 10176-10239 come from the spec name (45*64, 159*64), not the Void file; the row is inside them. Working copy HEAD is e235f589 (refs/heads/main); git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-old-dwarf3"
+claim_hash = "cacf208686"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 138: { id = 'runvastr_keldagrim', x = 2923, y = 10203 } (no level field) gives local 43,27 (claim: [43,27], line 138). Grep of void data/ finds no 'dwarf_city_old_dwarf3'. Numbers: line 138, local 43,27 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-rowdy-dwarf"
+claim_hash = "c967fca61c"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 135: { id = 'rowdy_dwarf_keldagrim', x = 2906, y = 10198 } (no level field) gives local 26,22 (claim: [26,22], line 135). Grep of void data/ finds no 'dwarf_city_rowdy_dwarf'. Numbers: line 135, local 26,22 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-secretary-brown-engine"
+claim_hash = "0011db1375"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 66: { id = 'brown_engine_secretary', x = 2890, y = 10192, level = 1 } gives local 10,16 with level prefix 1 (claim: [1:10,16], line 66). Grep of void data/ finds no 'dwarf_city_secretary_brown_engine'. Numbers: line 66, level 1, local 10,16 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-secretary-green-gemstone"
+claim_hash = "d7b70c568c"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 63: { id = 'green_gemstone_secretary', x = 2889, y = 10211, level = 1 } gives local 9,35 with level prefix 1 (claim: [1:9,35], line 63). Grep of void data/ finds no 'dwarf_city_secretary_green_gemstone'. Numbers: line 63, level 1, local 9,35 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-secretary-silver-cog"
+claim_hash = "fb49a08601"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 65: { id = 'silver_cog_secretary', x = 2891, y = 10196, level = 1 } gives local 11,20 with level prefix 1 (claim: [1:11,20], line 65). Grep of void data/ finds no 'dwarf_city_secretary_silver_cog'. Numbers: line 65, level 1, local 11,20 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-secretary-white-chisel"
+claim_hash = "07045e1e1c"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 64: { id = 'white_chisel_secretary', x = 2890, y = 10207, level = 1 } gives local 10,31 with level prefix 1 (claim: [1:10,31], line 64). Grep of void data/ finds no 'dwarf_city_secretary_white_chisel'. Numbers: line 64, level 1, local 10,31 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-bakery"
+claim_hash = "9024ce564d"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 108: { id = 'randivor', x = 2892, y = 10212 } (no level field) gives local 12,36 (claim: [12,36], line 108). Grep of void data/ finds no 'dwarf_city_shop_bakery'. Numbers: line 108, local 12,36 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-cloth-poor"
+claim_hash = "87cfac684e"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 114: { id = 'vermundi', x = 2887, y = 10189 } (no level field) gives local 7,13 (claim: [7,13], line 114). Grep of void data/ finds no 'dwarf_city_shop_cloth_poor'. Numbers: line 114, local 7,13 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-gems"
+claim_hash = "23c935c13b"
+result = "ok"
+detail = "void keldagrim.npc-spawns.toml@e235f58 line 109: { id = 'hervi', x = 2888, y = 10212 } (no level field) gives local 8,36 (claim: [8,36], line 109). Grep of void data/ finds no 'dwarf_city_shop_gems'. Numbers: line 109, local 8,36 match; bounds are from the spec name, row inside them. Working copy HEAD is e235f589; git show not run."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-pickaxe"
+claim_hash = "988cce978c"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 112: { id = "tati", x = 2925, y = 10210 } (no level) -> local [45,34]. No dwarf_city_shop_pickaxe row in file. Numbers: 2880/2943/10176/10239 are square bounds (not in source), 45, 34, 112 all match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-sculpture"
+claim_hash = "e1ef607ce8"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 102: { id = "blasidar_the_sculptor_keldagrim", x = 2906, y = 10205 } (no level) -> local [26,29]. No dwarf_city_shop_sculpture row in file. Numbers: 26, 29, 102 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-sculpture-model-multi"
+claim_hash = "7f028e2509"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 103: { id = "riki_the_sculptors_model", x = 2904, y = 10207 } (no level) -> local [24,31]. No dwarf_city_shop_sculpture_model_multi row in file. Numbers: 24, 31, 103 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-shop-silver"
+claim_hash = "0f1ae93d87"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 111: { id = "gulldamar", x = 2885, y = 10197 } (no level) -> local [5,21]. No dwarf_city_shop_silver row in file. Numbers: 5, 21, 111 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-silver-trader1"
+claim_hash = "214ed5add2"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 84: { id = "trader_keldagrim_11", x = 2882, y = 10196, level = 1 } -> local [1:2,20]. No dwarf_city_silver_trader1 row in file. Numbers: 1, 2, 20, 84 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-silver-trader2"
+claim_hash = "04566e8b7b"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 85: { id = "trader_keldagrim_12", x = 2884, y = 10195, level = 1 } -> local [1:4,19]. No dwarf_city_silver_trader2 row in file. Numbers: 1, 4, 19, 85 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-trader-referee"
+claim_hash = "2b7f695a1e"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 90: { id = "trade_referee", x = 2880, y = 10199, level = 1 } -> local [1:0,23]. No dwarf_city_trader_referee row in file. Numbers: 1, 0, 23, 90 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-white-trader1"
+claim_hash = "7e86579f01"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 82: { id = "trader_keldagrim_9", x = 2882, y = 10199, level = 1 } -> local [1:2,23]. No dwarf_city_white_trader1 row in file. Numbers: 1, 2, 23, 82 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-white-trader2"
+claim_hash = "59e9004461"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 83: { id = "trader_keldagrim_10", x = 2885, y = 10199, level = 1 } -> local [1:5,23]. No dwarf_city_white_trader2 row in file. Numbers: 1, 5, 23, 83 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-yellow-trader1"
+claim_hash = "a521ef6a60"
+result = "ok"
+detail = 'Void keldagrim.npc-spawns.toml line 78: { id = "trader_keldagrim_5", x = 2881, y = 10201, level = 1 } -> local [1:1,25]. No dwarf_city_yellow_trader1 row in file. Numbers: 1, 1, 25, 78 match.'
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra3-veldaban-blank-npc"
+claim_hash = "fe7e673fbb"
+result = "ok"
+detail = "Grep of keldagrim.npc-spawns.toml (working-tree copy; Bash disabled so e235f58 not checked out) finds no row named ra3_veldaban_blank_npc. Line 174 is { id = 'veldaban_keldagrim_4', x = 2910, y = 10195 }, which is local [30,19]. Numbers: 2880/2943/10176/10239 are the mapsquare bounds, not in the Void file (45<<6, 159<<6 arithmetic); 30 and 19 match 2910-2880 and 10195-10176; line 174 matches. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-mine-1"
+claim_hash = "e46476bc25"
+result = "ok"
+detail = "No row named ra4_crowd_multi_mine_1 in the file. Line 13 is { id = 'protester_keldagrim', x = 2937, y = 10200 }, local [57,24]. Numbers: bounds 2880/2943/10176/10239 (mapsquare arithmetic, not in file); 57 and 24 match; line 13 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-mine-2"
+claim_hash = "19f1571097"
+result = "ok"
+detail = "No row named ra4_crowd_multi_mine_2 in the file. Line 14 is { id = 'protester_keldagrim_2', x = 2937, y = 10201 }, local [57,25]. Numbers: bounds (mapsquare arithmetic); 57 and 25 match; line 14 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-mine-3"
+claim_hash = "4ff7d6989d"
+result = "ok"
+detail = "No row named ra4_crowd_multi_mine_3 in the file. Line 15 is { id = 'protester_keldagrim_3', x = 2936, y = 10201 }, local [56,25]. Numbers: bounds (mapsquare arithmetic); 56 and 25 match; line 15 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-mine-4"
+claim_hash = "ba8cfbcdad"
+result = "ok"
+detail = "No row named ra4_crowd_multi_mine_4 in the file. Line 16 is { id = 'protester_keldagrim_4', x = 2937, y = 10202 }, local [57,26]. Numbers: bounds (mapsquare arithmetic); 57 and 26 match; line 16 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-mine-veldaban"
+claim_hash = "608cbc8586"
+result = "ok"
+detail = "No row named ra4_crowd_multi_mine_veldaban in the file. Line 8 is { id = 'veldaban_keldagrim', x = 2936, y = 10202 }, local [56,26]. Numbers: bounds (mapsquare arithmetic); 56 and 26 match; line 8 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-1"
+claim_hash = "a36aea84bc"
+result = "ok"
+detail = "No row named ra4_crowd_multi_palace_1 in the file. Line 17 is { id = 'protester_keldagrim_5', x = 2903, y = 10195 }, local [23,19]. Numbers: bounds (mapsquare arithmetic); 23 and 19 match; line 17 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-1a"
+claim_hash = "b037f154cf"
+result = "ok"
+detail = "No row named ra4_crowd_multi_palace_1a in the file. Line 23 is { id = 'protester_keldagrim_11', x = 2902, y = 10192 }, local [22,16]. Numbers: bounds (mapsquare arithmetic); 22 and 16 match; line 23 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-1b"
+claim_hash = "222e324b2b"
+result = "ok"
+detail = "No row named ra4_crowd_multi_palace_1b in the file. Lines 28, 29, 30 are protester_keldagrim_16 at (2904,10196), (2905,10191), (2905,10193), local [24,20], [25,15], [25,17]. Numbers: bounds (mapsquare arithmetic); all three coordinate pairs and line numbers 28, 29, 30 match. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-2"
+claim_hash = "ebc256b484"
+result = "ok"
+detail = "No row named ra4_crowd_multi_palace_2 in the file. Line 18 is { id = 'protester_keldagrim_6', x = 2902, y = 10194 }, local [22,18]. Numbers: bounds (mapsquare arithmetic); 22 and 18 match; line 18 matches. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-2a"
+claim_hash = "83b22b26d1"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58 (refs/heads/main = e235f58): no row named ra4_crowd_multi_palace_2a; grep for 'ra4_crowd_multi_palace' finds no match in the file. Line 24: protester_keldagrim_12 x=2903 y=10191 (absolute). Claim's bounds 2880/2943/10176/10239 and local 23,15 are not in the file (23,15 = 2903-2880, 10191-10176 by subtraction). Row name and line 24 match; local coords and bounds unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-2b"
+claim_hash = "fefcbac0f5"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_2b (no 'ra4_crowd_multi_palace' match). Line 31: protester_keldagrim_17 x=2902 y=10197 (local 22,21 by subtraction); line 32: protester_keldagrim_17 x=2904 y=10192 (local 24,16). Row names and lines match; bounds 2880/2943/10176/10239 are not in the file, so local coords are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-3"
+claim_hash = "2bd1340302"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_3. Line 19: protester_keldagrim_7 x=2903 y=10193 (local 23,17 by subtraction). Row name and line match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-3a"
+claim_hash = "301fd19d51"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_3a. Line 25: protester_keldagrim_13 x=2902 y=10195 (local 22,19 by subtraction). Row name and line match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-3b"
+claim_hash = "662a2a5953"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_3b. Line 33: protester_keldagrim_18 x=2903 y=10197 (local 23,21 by subtraction); line 34: protester_keldagrim_18 x=2904 y=10191 (local 24,15). Row names and lines match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-4"
+claim_hash = "3dc03c9ac2"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_4. Line 20: protester_keldagrim_8 x=2903 y=10192 (local 23,16 by subtraction). Row name and line match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-4a"
+claim_hash = "f6c7319ab1"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_4a. Line 26: protester_keldagrim_14 x=2903 y=10196 (local 23,20 by subtraction). Row name and line match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-4b"
+claim_hash = "81d6a65e6c"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_4b. Line 35: protester_keldagrim_19 x=2904 y=10197 (local 24,21 by subtraction); line 36: protester_keldagrim_19 x=2905 y=10196 (local 25,20). Row names and lines match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-5"
+claim_hash = "2964f5ca5c"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_5. Line 21: protester_keldagrim_9 x=2903 y=10194 (local 23,18 by subtraction). Row name and line match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-5b"
+claim_hash = "98659f6ae4"
+result = "unsupported"
+detail = "void keldagrim.npc-spawns.toml@e235f58: no row named ra4_crowd_multi_palace_5b. Line 37: protester_keldagrim_20 x=2902 y=10196 (local 22,20 by subtraction); line 38: protester_keldagrim_20 x=2905 y=10195 (local 25,19); line 39: protester_keldagrim_20 x=2905 y=10197 (local 25,21). Row names and lines match; bounds 2880/2943/10176/10239 and local coords are not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-6"
+claim_hash = "4907343fc0"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 22: protester_keldagrim_10 at 2902,10193 = local 22,17, no level field. No ra4_crowd_multi_palace_6 row in that file and none anywhere under void/data. Numbers: 22,17 and line 22 match. Square bounds 2880/2943/10176/10239 are not in the Void file; the row lies inside them. Read from working tree, not e235f58 (no git access). Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-6a"
+claim_hash = "3224c1dffc"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 27: protester_keldagrim_15 at 2902,10191 = local 22,15, no level field. No ra4_crowd_multi_palace_6a row anywhere under void/data. Numbers: 22,15 and line 27 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-6b"
+claim_hash = "605ea33964"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 40: protester_keldagrim_21 at 2905,10192 = local 25,16; line 41: same id at 2905,10194 = local 25,18; no level fields. No ra4_crowd_multi_palace_6b row anywhere under void/data. Numbers 25,16 25,18 lines 40 41 match. Square bounds not in Void file; rows inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-hreidmar"
+claim_hash = "0306b7c474"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 7: hreidmar_keldagrim at 2899,10194 = local 19,18, no level field. No ra4_crowd_multi_palace_hreidmar row anywhere under void/data. Numbers 19,18 and line 7 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-crowd-multi-palace-veldaban"
+claim_hash = "b70957f452"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 10: veldaban_keldagrim_3 at 2904,10195 = local 24,19, no level field. No ra4_crowd_multi_palace_veldaban row anywhere under void/data. Numbers 24,19 and line 10 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-doorman"
+claim_hash = "b2b1a03c8e"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 42: lava_flow_miner_sven_keldagrim at 2939,10200 = local 59,24, no level field. No ra4_lfm_doorman row anywhere under void/data. Numbers 59,24 and line 42 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-2-keldagrim"
+claim_hash = "c5d8886a74"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 44: lava_flow_miner_keldagrim_2 at 2914,10202 = local 34,26, no level field. No ra4_lfm_miner_2_keldagrim row anywhere under void/data. Numbers 34,26 and line 44 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-3-keldagrim"
+claim_hash = "adce737279"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 45: lava_flow_miner_keldagrim_3 at 2924,10192 = local 44,16, no level field. No ra4_lfm_miner_3_keldagrim row anywhere under void/data. Numbers 44,16 and line 45 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-lfm-miner-4-keldagrim"
+claim_hash = "8bc7e2f3df"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 46: lava_flow_miner_keldagrim_4 at 2892,10232 = local 12,56, no level field. No ra4_lfm_miner_4_keldagrim row anywhere under void/data. Numbers 12,56 and line 46 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ra4-meike-multi-crowd"
+claim_hash = "af5ac9f9d6"
+result = "ok"
+detail = "Void keldagrim.npc-spawns.toml line 51: meike_keldagrim_3 at 2904,10194 = local 24,18, no level field. No ra4_meike_multi_crowd row anywhere under void/data. Numbers 24,18 and line 51 match. Square bounds not in Void file; row inside them. Working tree read, not e235f58. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-reinald"
+claim_hash = "0f97adb373"
+result = "ok"
+detail = "keldagrim.npc-spawns.toml line 142: { id = reinald_keldagrim, x = 2926, y = 10225, members = true }, no level field. Local 2926-2880=46, 10225-10176=49. Grep finds no row named reinald anywhere in the file. Read from the working tree, not the e235f58 blob (Bash unavailable). Square bounds 2880-2943 / 10176-10239 come from the task, not the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trade-floor-guard"
+claim_hash = "f634650a91"
+result = "ok"
+detail = "keldagrim.npc-spawns.toml lines 180-183: trade_floor_guard_keldagrim, level = 1, at (2882,10193) = local 2,17; (2882,10204) = 2,28; (2885,10196) = 5,20; (2885,10201) = 5,25. Lines 176-179 (x=2874/2877) fall outside the square. Grep finds no row named trade_floor_guard. Read from the working tree, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-smokin-joe"
+claim_hash = "1c58eb71c2"
+result = "ok"
+detail = "keldagrim.npc-spawns.toml line 164: { id = smokin_joe_keldagrim, x = 2930, y = 10213, members = true }, no level field. Local 2930-2880=50, 10213-10176=37. Grep finds no row named vc_smokin_joe. Read from the working tree, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-the-beast"
+claim_hash = "be127700d6"
+result = "ok"
+detail = "keldagrim.npc-spawns.toml line 163: { id = the_beast_keldagrim, x = 2913, y = 10189, members = true }, no level field. Local 2913-2880=33, 10189-10176=13. Grep finds no row named vc_the_beast. Read from the working tree, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xbows-sales-dwarf-keldegrim"
+claim_hash = "6558747d6d"
+result = "ok"
+detail = "keldagrim.npc-spawns.toml line 166: { id = hirko, x = 2885, y = 10202, members = true }, no level field. Local 2885-2880=5, 10202-10176=26. Grep finds no row named xbows_sales_dwarf_keldegrim, and hirko is the only hirko row. Read from the working tree, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

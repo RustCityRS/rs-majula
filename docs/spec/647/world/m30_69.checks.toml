@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-guardian-mummy"
+claim_hash = "5964114939"
+result = "ok"
+detail = "Void data/minigame/pyramid_plunder/pyramid_plunder.npc-spawns.toml line 3: { id = \"guardian_mummy\", x = 1934, y = 4427, level = 3 }. Local x = 1934-1920 = 14, local z = 4427-4416 = 11, level 3, so 3:14,11 (line 3). Only one guardian_mummy row in the file, matching 'Void 1'. Numbers checked: 1, 3, 14, 11, 1920, 4416, 1934, 4427. Read from the working tree, not commit e235f58 (git unavailable here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ntk-mummy-guardian"
+claim_hash = "36ac495542"
+result = "ok"
+detail = "Void data/minigame/pyramid_plunder/pyramid_plunder.npc-spawns.toml line 3: { id = \"guardian_mummy\", x = 1934, y = 4427, level = 3, direction = \"SOUTH\" }. Numbers: 1934-1920 = local x 14; 4427-4416 = local z 11; level 3, so [3:14,11] matches. No line in the file or anywhere in the working tree of ~/src/void contains \"ntk_mummy\", so no ntk_mummy_guardian row exists. Only one spawn row is in the file, so no other rows fall outside the square. Caveat: Bash is disabled in this session, so I could not check out e235f58 or confirm the working tree matches that commit. The Void code is later than the build date and is judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

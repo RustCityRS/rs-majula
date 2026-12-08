@@ -30,9 +30,54 @@ kind = "289"
 ref = "content/289/maps/n50_48.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-goat-white1"
 kind = "void"
-ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-goat-white2"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf3"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf-brown"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goat"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goat-2"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-oldman"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ugthanki"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-weird-old-man"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-arabian3"
@@ -72,98 +117,105 @@ impl = "content/647/maps/l50_48.jm2:1"
 [[facts]]
 id = "npc-desert-goat-white1"
 section = "spawns"
-claim = "Spawns of desert_goat_white1: 647 file 3. Tiles (level:x,z): 647 [0:5,37 0:6,36 0:7,35]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named desert_goat_white1. Void's spawn rows for this square have no row named desert_goat_white1; it has rows named goat (not desert_goat_white1) at Void local x,z (level: prefix only where the Void row has a level field) [5,37 (line 45) 6,36 (line 46) 7,35 (line 47)]"
+sources = ["s289-n", "void-npc-desert-goat-white1"]
 status = "gap"
 see = "npcs/desert_goat_white1"
 impl = "content/647/maps/n50_48.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:5,37 0:6,36 0:7,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-goat-white2"
 section = "spawns"
-claim = "Spawns of desert_goat_white2: 647 file 3. Tiles (level:x,z): 647 [0:6,38 0:7,37 0:8,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named desert_goat_white2. Void's spawn rows for this square have no row named desert_goat_white2; it has rows named goat_2 (not desert_goat_white2) at Void local x,z (level: prefix only where the Void row has a level field) [6,38 (line 48) 7,37 (line 49) 8,36 (line 50)]"
+sources = ["s289-n", "void-npc-desert-goat-white2"]
 status = "gap"
 see = "npcs/desert_goat_white2"
 impl = "content/647/maps/n50_48.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:6,38 0:7,37 0:8,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf"
 section = "spawns"
-claim = "Spawns of desert_wolf: 647 file 4, 289 10, Void 4. Tiles (level:x,z): 647 [0:23,20 0:35,2 0:52,53 0:58,6]; 289 [0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:35,2 +4]; Void [0:23,20 0:35,2 0:52,53 0:58,6]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of desert_wolf inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): 289 10, Void 4. Tiles: 289 level:x,z [0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:35,2 +4]; Void local x,z (level: prefix only where the Void row has a level field) [23,20 (line 119) 35,2 (line 120) 52,53 (line 121) 58,6 (line 122)]"
+sources = ["s289-n", "void-npc-desert-wolf"]
 status = "gap"
 see = "npcs/desert_wolf"
 impl = "content/647/maps/n50_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:50,54 +1; 647 spawns not in 289: 0:23,20"
+note = "ours (647 spawn file, impl): 4 at [0:23,20 0:35,2 0:52,53 0:58,6]; IMPL GAP: 289 spawns not in 647: 0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:50,54 +1; 647 spawns not in 289: 0:23,20"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf3"
 section = "spawns"
-claim = "Spawns of desert_wolf3: 647 file 6. Tiles (level:x,z): 647 [0:21,20 0:33,3 0:34,45 0:36,46 0:50,54 0:60,5]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named desert_wolf3; it has rows named desert_wolf (not desert_wolf3) at level:x,z [0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:35,2 0:50,54 0:52,53 0:58,6 0:60,5] (10 rows in the file). Void's spawn rows for this square have no row named desert_wolf3; it has rows named desert_wolf_brown (not desert_wolf3) at Void local x,z (level: prefix only where the Void row has a level field) [21,20 (line 153) 33,3 (line 138) 34,45 (line 154) 36,46 (line 139) 50,54 (line 140) 60,5 (line 155)]"
+sources = ["s289-n", "void-npc-desert-wolf3"]
 status = "gap"
 see = "npcs/desert_wolf3"
 impl = "content/647/maps/n50_48.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:21,20 0:33,3 0:34,45 0:36,46 0:50,54 0:60,5]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf-brown"
 section = "spawns"
-claim = "Spawns of desert_wolf_brown: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:21,20 0:33,3 0:34,45 0:36,46 0:50,54 0:60,5]"
-sources = ["void-npc"]
+claim = "Spawns of desert_wolf_brown inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,20 (line 153) 33,3 (line 138) 34,45 (line 154) 36,46 (line 139) 50,54 (line 140) 60,5 (line 155)]. The 289 map file for this square has no spawn named desert_wolf_brown; it has rows named desert_wolf (not desert_wolf_brown) at level:x,z [0:15,20 0:17,20 0:17,52 0:19,53 0:33,3 0:35,2 0:50,54 0:52,53 0:58,6 0:60,5] (10 rows in the file)"
+sources = ["s289-n", "void-npc-desert-wolf-brown"]
 status = "gap"
 see = "npcs/desert_wolf_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goat"
 section = "spawns"
-claim = "Spawns of goat: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:5,37 0:6,36 0:7,35]"
-sources = ["void-npc"]
+claim = "Spawns of goat inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,37 (line 45) 6,36 (line 46) 7,35 (line 47)]. The 289 map file for this square has no spawn named goat"
+sources = ["s289-n", "void-npc-goat"]
 status = "gap"
 see = "npcs/goat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goat-2"
 section = "spawns"
-claim = "Spawns of goat_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:6,38 0:7,37 0:8,36]"
-sources = ["void-npc"]
+claim = "Spawns of goat_2 inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,38 (line 48) 7,37 (line 49) 8,36 (line 50)]. The 289 map file for this square has no spawn named goat_2"
+sources = ["s289-n", "void-npc-goat-2"]
 status = "gap"
 see = "npcs/goat_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-oldman"
 section = "spawns"
-claim = "Spawns of kalphite_oldman: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:32,36]; 289 [0:27,34]"
-sources = ["s289-n"]
+claim = "Spawns of kalphite_oldman inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,34]"
+sources = ["s289-n", "void-npc-kalphite-oldman"]
 status = "gap"
 see = "npcs/kalphite_oldman"
 impl = "content/647/maps/n50_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,34; 647 spawns not in 289: 0:32,36"
+note = "ours (647 spawn file, impl): 1 at [0:32,36]; IMPL GAP: 289 spawns not in 647: 0:27,34; 647 spawns not in 289: 0:32,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ugthanki"
 section = "spawns"
-claim = "Spawns of ugthanki: 647 file 6, 289 6, Void 6. Tiles (level:x,z): 647 [0:22,33 0:26,11 0:38,29 0:44,8 0:53,44 0:55,23]; 289 [0:17,39 0:22,14 0:38,29 0:44,8 0:53,44 0:55,23]; Void [0:22,33 0:26,11 0:38,29 0:44,8 0:53,44 0:55,23]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ugthanki inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): 289 6, Void 6. Tiles: 289 level:x,z [0:17,39 0:22,14 0:38,29 0:44,8 0:53,44 0:55,23]; Void local x,z (level: prefix only where the Void row has a level field) [22,33 (line 51) 26,11 (line 52) 38,29 (line 53) 44,8 (line 54) 53,44 (line 55) 55,23 (line 56)]"
+sources = ["s289-n", "void-npc-ugthanki"]
 status = "gap"
 see = "npcs/ugthanki"
 impl = "content/647/maps/n50_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,39 0:22,14; 647 spawns not in 289: 0:22,33 0:26,11"
+note = "ours (647 spawn file, impl): 6 at [0:22,33 0:26,11 0:38,29 0:44,8 0:53,44 0:55,23]; IMPL GAP: 289 spawns not in 647: 0:17,39 0:22,14; 647 spawns not in 289: 0:22,33 0:26,11"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-weird-old-man"
 section = "spawns"
-claim = "Spawns of weird_old_man: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,36]"
-sources = ["void-npc"]
+claim = "Spawns of weird_old_man inside this mapsquare (world x 3200-3263, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,36 (line 44)]. The 289 map file for this square has no spawn named weird_old_man"
+sources = ["s289-n", "void-npc-weird-old-man"]
 status = "gap"
 see = "npcs/weird_old_man"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

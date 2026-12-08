@@ -45,16 +45,54 @@ kind = "289"
 ref = "content/289/maps/n43_60.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-aluft-gnome-explorer-mountain"
 kind = "void"
-ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "wiki-559200"
-kind = "wiki"
-ref = "Trollweiss Mountain, revid 559200"
-date = "2011-04-17"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=559200"
+id = "void-npc-brambickle-trollweiss"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-trollweiss"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-trollweiss-2"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-goat-trollweiss"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-goat-trollweiss-2"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-goat-trollweiss-3"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-mountain-goat"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-mountain-goat2"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-mountain-goat-smaller"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -62,7 +100,7 @@ kind = "289"
 ref = "content/289/maps/o43_60.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-big-bones"
 kind = "void"
 ref = "data/area/troll_country/trollweiss/trollweiss.item-spawns.toml@e235f58"
 
@@ -79,6 +117,16 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-chaos-rune"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-uncut-sapphire"
+kind = "void"
+ref = "data/area/troll_country/trollweiss/trollweiss.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-romancing-the-crone"
@@ -127,166 +175,168 @@ impl = "content/647/maps/l43_60.jm2:1"
 [[facts]]
 id = "npc-aluft-gnome-explorer-mountain"
 section = "spawns"
-claim = "Spawns of aluft_gnome_explorer_mountain: 647 file 1. Tiles (level:x,z): 647 [0:34,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named aluft_gnome_explorer_mountain. Void's spawn rows for this square have no row named aluft_gnome_explorer_mountain; it has rows named brambickle_trollweiss (not aluft_gnome_explorer_mountain) at Void local x,z (level: prefix only where the Void row has a level field) [34,22 (line 5)]"
+sources = ["s289-n", "void-npc-aluft-gnome-explorer-mountain"]
 status = "gap"
 see = "npcs/aluft_gnome_explorer_mountain"
 impl = "content/647/maps/n43_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brambickle-trollweiss"
 section = "spawns"
-claim = "Spawns of brambickle_trollweiss: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,22]"
-sources = ["void-npc"]
+claim = "Spawns of brambickle_trollweiss inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,22 (line 5)]. The 289 map file for this square has no spawn named brambickle_trollweiss"
+sources = ["s289-n", "void-npc-brambickle-trollweiss"]
 status = "gap"
 see = "npcs/brambickle_trollweiss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-trollweiss"
 section = "spawns"
-claim = "Spawns of ice_wolf_trollweiss: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:9,23 0:17,14 0:38,12]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_trollweiss inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,23 (line 3) 17,14 (line 5) 38,12 (line 7)]. The 289 map file for this square has no spawn named ice_wolf_trollweiss; it has rows named trollromance_ice_wolf_1 (not ice_wolf_trollweiss) at level:x,z [0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8] (6 rows in the file)"
+sources = ["s289-n", "void-npc-ice-wolf-trollweiss"]
 status = "gap"
 see = "npcs/ice_wolf_trollweiss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-trollweiss-2"
 section = "spawns"
-claim = "Spawns of ice_wolf_trollweiss_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:12,18 0:17,21 0:41,7 0:49,8]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_trollweiss_2 inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,18 (line 4) 17,21 (line 6) 41,7 (line 8) 49,8 (line 9)]. The 289 map file for this square has no spawn named ice_wolf_trollweiss_2; it has rows named trollromance_ice_wolf_1 (not ice_wolf_trollweiss_2) at level:x,z [0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8] (6 rows in the file); rows named trollromance_ice_wolf_2 (not ice_wolf_trollweiss_2) at level:x,z [0:12,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-ice-wolf-trollweiss-2"]
 status = "gap"
 see = "npcs/ice_wolf_trollweiss_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-goat-trollweiss"
 section = "spawns"
-claim = "Spawns of mountain_goat_trollweiss: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:50,1 0:55,3]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_goat_trollweiss inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,1 (line 2) 55,3 (line 3)]. The 289 map file for this square has no spawn named mountain_goat_trollweiss; it has rows named troll_mountain_goat (not mountain_goat_trollweiss) at level:x,z [0:46,2 0:50,1 0:55,3] (3 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-goat-trollweiss"]
 status = "gap"
 see = "npcs/mountain_goat_trollweiss"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-goat-trollweiss-2"
 section = "spawns"
-claim = "Spawns of mountain_goat_trollweiss_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,3]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_goat_trollweiss_2 inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,3 (line 4)]. The 289 map file for this square has no spawn named mountain_goat_trollweiss_2; it has rows named troll_mountain_goat_smaller (not mountain_goat_trollweiss_2) at level:x,z [0:52,3] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-goat-trollweiss-2"]
 status = "gap"
 see = "npcs/mountain_goat_trollweiss_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-goat-trollweiss-3"
 section = "spawns"
-claim = "Spawns of mountain_goat_trollweiss_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,2]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_goat_trollweiss_3 inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,2 (line 6)]. The 289 map file for this square has no spawn named mountain_goat_trollweiss_3; it has rows named troll_mountain_goat (not mountain_goat_trollweiss_3) at level:x,z [0:46,2 0:50,1 0:55,3] (3 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-goat-trollweiss-3"]
 status = "gap"
 see = "npcs/mountain_goat_trollweiss_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-mountain-goat"
 section = "spawns"
-claim = "Spawns of troll_mountain_goat: 647 file 2, 289 3. Tiles (level:x,z): 647 [0:50,1 0:55,3]; 289 [0:46,2 0:50,1 0:55,3]"
-sources = ["s289-n"]
+claim = "Spawns of troll_mountain_goat inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:46,2 0:50,1 0:55,3]"
+sources = ["s289-n", "void-npc-troll-mountain-goat"]
 status = "gap"
 see = "npcs/troll_mountain_goat"
 impl = "content/647/maps/n43_60.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:46,2"
+note = "ours (647 spawn file, impl): 2 at [0:50,1 0:55,3]; IMPL GAP: 289 spawns not in 647: 0:46,2"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-mountain-goat2"
 section = "spawns"
-claim = "Spawns of troll_mountain_goat2: 647 file 1. Tiles (level:x,z): 647 [0:46,2]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named troll_mountain_goat2; it has rows named troll_mountain_goat (not troll_mountain_goat2) at level:x,z [0:46,2 0:50,1 0:55,3] (3 rows in the file). Void's spawn rows for this square have no row named troll_mountain_goat2; it has rows named mountain_goat_trollweiss_3 (not troll_mountain_goat2) at Void local x,z (level: prefix only where the Void row has a level field) [46,2 (line 6)]"
+sources = ["s289-n", "void-npc-troll-mountain-goat2"]
 status = "gap"
 see = "npcs/troll_mountain_goat2"
 impl = "content/647/maps/n43_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-mountain-goat-smaller"
 section = "spawns"
-claim = "Spawns of troll_mountain_goat_smaller: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:52,3]; 289 [0:52,3]"
-sources = ["s289-n"]
+claim = "Spawns of troll_mountain_goat_smaller inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:52,3]"
+sources = ["s289-n", "void-npc-troll-mountain-goat-smaller"]
 status = "gap"
 see = "npcs/troll_mountain_goat_smaller"
 impl = "content/647/maps/n43_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trollromance-ice-wolf-1"
 section = "spawns"
-claim = "Spawns of trollromance_ice_wolf_1: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8]"
+claim = "Spawns of trollromance_ice_wolf_1 inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/trollromance_ice_wolf_1"
-note = "IMPL GAP: 289 spawns not in 647: 0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:9,23 0:17,14 0:17,21 0:38,12 0:41,7 0:49,8"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trollromance-ice-wolf-2"
 section = "spawns"
-claim = "Spawns of trollromance_ice_wolf_2: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:12,18]"
+claim = "Spawns of trollromance_ice_wolf_2 inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:12,18]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/trollromance_ice_wolf_2"
-note = "IMPL GAP: 289 spawns not in 647: 0:12,18; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:12,18; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (43,60), the Fremennik Province and Troll Country, at 2011 (rev 647). Trollweiss Mountain: a chaos rune and an uncut sapphire (2011 wiki, Trollweiss Mountain, rev 559200), and big bones. 289's tiles."
-sources = ["wiki-559200", "s289-o"]
-status = "single"
-impl = "content/647/maps/o43_60.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-big-bones"
 section = "spawns"
-claim = "Ground spawns of big_bones: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:15,15]; 289 [0:15,15]; Void [0:14,15] respawn delay 50 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of big_bones inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:15,15]; Void local x,z (level: prefix only where the Void row has a level field) [14,15 (line 5)]; Void rows give delay = 50"
+sources = ["s289-o", "void-item-big-bones"]
 status = "gap"
 see = "items/big_bones"
 impl = "content/647/maps/o43_60.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:14,15"
+note = "ours (647 o-file, impl): 1 at [0:15,15]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:14,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-chaos-rune"
 section = "spawns"
-claim = "Ground spawns of chaos_rune: 647 0, Void 1. 647 has none; Void [0:9,5] respawn delay 200 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of chaos_rune inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,5 (line 4)]; Void rows give delay = 200"
+sources = ["void-item-chaos-rune"]
 status = "gap"
 see = "items/chaos_rune"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:9,5; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:9,5; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-chaosrune"
 section = "spawns"
-claim = "Ground spawns of chaosrune: 647 1, 289 1. Tiles (level:x,z): 647 [0:9,5]; 289 [0:9,5]"
+claim = "Ground spawns of chaosrune inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,5]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/chaosrune"
 impl = "content/647/maps/o43_60.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:9,5]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-uncut-sapphire"
 section = "spawns"
-claim = "Ground spawns of uncut_sapphire: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:36,30]; 289 [0:36,30]; Void [0:36,30] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of uncut_sapphire inside this mapsquare (world x 2752-2815, z 3840-3903; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:36,30]; Void local x,z (level: prefix only where the Void row has a level field) [36,30 (line 3)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-uncut-sapphire"]
 status = "gap"
 see = "items/uncut_sapphire"
 impl = "content/647/maps/o43_60.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:36,30]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

@@ -55,7 +55,22 @@ kind = "cache"
 ref = "loc:di2_rocks_ice"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-motwl-stone"
+kind = "void"
+ref = "data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-motwl-yeti"
+kind = "void"
+ref = "data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-stone-block-land-of-snow"
+kind = "void"
+ref = "data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-yeti-land-of-snow"
 kind = "void"
 ref = "data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml@e235f58"
 
@@ -115,37 +130,41 @@ impl = "content/647/maps/l31_89.jm2:1"
 [[facts]]
 id = "npc-motwl-stone"
 section = "spawns"
-claim = "Spawns of motwl_stone: 647 file 2. Tiles (level:x,z): 647 [0:21,21 0:24,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 5696-5759; Void rows outside these bounds belong to other squares) have no row named motwl_stone; it has rows named stone_block_land_of_snow (not motwl_stone) at Void local x,z (level: prefix only where the Void row has a level field) [21,21 (line 2) 24,18 (line 3)]"
+sources = ["void-npc-motwl-stone"]
+status = "gap"
 see = "npcs/motwl_stone"
 impl = "content/647/maps/n31_89.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:21,21 0:24,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-motwl-yeti"
 section = "spawns"
-claim = "Spawns of motwl_yeti: 647 file 2. Tiles (level:x,z): 647 [0:39,22 0:55,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 5696-5759; Void rows outside these bounds belong to other squares) have no row named motwl_yeti; it has rows named yeti_land_of_snow (not motwl_yeti) at Void local x,z (level: prefix only where the Void row has a level field) [39,22 (line 4) 55,22 (line 5)]"
+sources = ["void-npc-motwl-yeti"]
+status = "gap"
 see = "npcs/motwl_yeti"
 impl = "content/647/maps/n31_89.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:39,22 0:55,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-stone-block-land-of-snow"
 section = "spawns"
-claim = "Spawns of stone_block_land_of_snow: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:21,21 0:24,18]"
-sources = ["void-npc"]
+claim = "Spawns of stone_block_land_of_snow inside this mapsquare (world x 1984-2047, z 5696-5759; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,21 (line 2) 24,18 (line 3)]"
+sources = ["void-npc-stone-block-land-of-snow"]
 status = "gap"
 see = "npcs/stone_block_land_of_snow"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-yeti-land-of-snow"
 section = "spawns"
-claim = "Spawns of yeti_land_of_snow: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,22 0:55,22]"
-sources = ["void-npc"]
+claim = "Spawns of yeti_land_of_snow inside this mapsquare (world x 1984-2047, z 5696-5759; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,22 (line 4) 55,22 (line 5)]"
+sources = ["void-npc-yeti-land-of-snow"]
 status = "gap"
 see = "npcs/yeti_land_of_snow"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

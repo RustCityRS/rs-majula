@@ -1,0 +1,83 @@
+[[checks]]
+fact = "npc-mm-jungle-bird-blue"
+claim_hash = "ab15d366e0"
+result = "ok"
+detail = "289 n45_42.jm2 lines 1,6,8,10,16: mm_jungle_bird_blue at 0 11 35, 0 20 51, 0 22 13, 0 26 21, 0 59 30; 5 total of 16 lines in file. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-scorpion"
+claim_hash = "f1717178ee"
+result = "ok"
+detail = "289 n45_42.jm2 lines 3,5,7,9: mm_jungle_scorpion at 0 14 27, 0 19 46, 0 21 33, 0 22 39; 4 total. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-snake"
+claim_hash = "23733385b6"
+result = "ok"
+detail = "289 n45_42.jm2 lines 11-15: mm_jungle_snake at 0 31 30, 0 33 38, 0 41 25, 0 41 39, 0 47 31; 5 total. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-lumdo"
+claim_hash = "fdbfe1dfa0"
+result = "ok"
+detail = "289 n45_42.jm2 line 2: mm_lumdo at 0 11 36; 1 total. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-waydar"
+claim_hash = "eeb37c0158"
+result = "ok"
+detail = "289 n45_42.jm2 line 4: mm_waydar at 0 17 39; 1 total. Later 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-bird-green"
+claim_hash = "7d51bc80fe"
+result = "unresolved"
+detail = "Void data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58 lines 2-6 say bird_green at world (2891,2723), (2900,2739), (2902,2701), (2906,2709), (2939,2718), which local to the square are (11,35), (20,51), (22,13), (26,21), (59,30). Count 5 and tiles match. 289 content/289/maps/n45_42.jm2 rows 1,6,8,10,16 put mm_jungle_bird_blue on those same five tiles, not bird_green. The two sources disagree on the NPC id at each tile and no third source settles it. Square bounds 2880-2943 / 2688-2751 are not in the lines shown (they follow from square 45,42 as 45*64 and 42*64)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-daero"
+claim_hash = "aa0a45dd6f"
+result = "unresolved"
+detail = "Void crash_island.npc-spawns.toml@e235f58 line 13 says daero at world (2897,2727), which is local (17,39). Count 1 matches. 289 n45_42.jm2 row 4 puts mm_waydar on the same tile (17,39). The sources disagree on the NPC id and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion-ape-atoll"
+claim_hash = "f2f958d2db"
+result = "unresolved"
+detail = "Void data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58 lines 24-27 say scorpion_ape_atoll at world (2894,2715), (2899,2734), (2901,2721), (2902,2727), which local are (14,27), (19,46), (21,33), (22,39). Count 4 and tiles match. 289 n45_42.jm2 rows 3,5,7,9 put mm_jungle_scorpion on the same tiles. The NPC id differs and nothing settles it. Square bounds are not in the lines shown."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-ape-atoll"
+claim_hash = "d0da88deeb"
+result = "unresolved"
+detail = "Void crash_island.npc-spawns.toml@e235f58 lines 7-11 say snake_ape_atoll at world (2911,2718), (2913,2726), (2921,2713), (2921,2727), (2927,2719), which local are (31,30), (33,38), (41,25), (41,39), (47,31). Count 5 and tiles match. 289 n45_42.jm2 rows 11-15 put mm_jungle_snake on the same tiles. The NPC id differs and nothing settles it. Square bounds are not in the lines shown."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waydar"
+claim_hash = "40acc960b0"
+result = "unresolved"
+detail = "Void crash_island.npc-spawns.toml@e235f58 line 12 says waydar at world (2891,2724), which is local (11,36). Count 1 matches. 289 n45_42.jm2 row 2 puts mm_lumdo on the same tile (11,36). The sources disagree on the NPC id and nothing settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"

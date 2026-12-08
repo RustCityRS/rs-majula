@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-viking-guard2"
+claim_hash = "0d760a9c1c"
+result = "ok"
+detail = "289 content/289/maps/n40_57.jm2 lines 1-2: '0 59 23: viking_guard2' and '0 62 6: viking_guard2'. Exactly two entries, both on level 0, matching level:x,z [0:59,23 0:62,6]. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-jarvald-rellekka"
+claim_hash = "10f63a48d6"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 line 154: { id = 'jarvald_rellekka', x = 2621, y = 3683, members = true }, the only jarvald_rellekka row, so Void 1 in bounds, local [61,35] (2621-2560, 3683-3648). 289 content/289/maps/n40_57.jm2 has only 'viking_guard2' lines (0 59 23, 0 62 6), so no jarvald_rellekka. Numbers: 1, 61, 35, 154 found; 2560/2623/3648/3711 are the mapsquare bounds (40x64, 57x64), not in either source. Void/289 are later code; this confirms the tiles in code only, not a May 2011 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lokar-searunner"
+claim_hash = "8cac89c005"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml@e235f58 line 194: { id = 'lokar_searunner', x = 2621, y = 3688 }, the only lokar_searunner row, so Void 1 in bounds, local [61,40] (2621-2560, 3688-3648). 289 n40_57.jm2 has no lokar_searunner (only viking_guard2 lines). Numbers: 1, 61, 40, 194 found; 2560/2623/3648/3711 are mapsquare bounds, not in sources. Later code only; does not establish a May 2011 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-npc-2435"
+claim_hash = "ccdf28388d"
+result = "ok"
+detail = "289 content/289/maps/n40_57.jm2 lines 1-2 hold only viking_guard2 rows (0 59 23, 0 62 6); no npc_2435. Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml has no npc_2435 row (Grep); line 154 is jarvald_rellekka x=2621 y=3683, which is local 61,35 (2621-2560, 3683-3648) and in the square. Void was read from the working tree (HEAD is main); e235f58 itself could not be confirmed without git, but the cited line numbers match. No revid or upload date; 289/Void judged for content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-413"
+claim_hash = "b2a5af1f1f"
+result = "ok"
+detail = "289 content/289/maps/n40_57.jm2 lines 1-2 hold only viking_guard2 rows; no npc_413. Void rellekka.npc-spawns.toml has no npc_413 row (Grep); line 194 is lokar_searunner x=2621 y=3688, which is local 61,40 (2621-2560, 3688-3648) and in the square. Void read from the working tree; e235f58 not confirmed (git unavailable), cited line numbers match. No revid or upload date; judged for content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warrior-rellekka"
+claim_hash = "20bc948a1c"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml: warrior_rellekka rows at line 71 (x=2619 y=3671 = local 59,23) and line 72 (x=2622 y=3654 = local 62,6) fall in the square (x 2560-2623, z 3648-3711); the other warrior_rellekka rows (lines 73-84) have x >= 2625 and are outside, so Void 2 is correct. 289 content/289/maps/n40_57.jm2 lines 1-2: viking_guard2 at 0 59 23 and 0 62 6, 2 rows, no warrior_rellekka. Void read from the working tree; e235f58 not confirmed (git unavailable), cited line numbers match. No revid or upload date; judged for content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

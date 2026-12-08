@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-man"
+claim_hash = "694e90ed98"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree, not checked at e235f58): 21 rows id='man' with world x 6208-6271 and z 6208-6271 (lines 2-22). Numbers checked: count 21; local tiles 8,50 / 14,56 / 15,40 / 21,42 / 24,49 / 26,36 / 26,57 / 29,28 / 31,21 / 37,32 / 38,59 / 40,49 / 41,41 / 48,23 / 48,38 / 51,14 / 53,45 / 56,29 / 57,51 / 61,21 all match lines 2-21 after subtracting 6208. The elided '+1 more' is line 22 (6269,6269, level=1), local 61,61. No level prefix on lines 2-21, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "3e021c80e5"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree, not checked at e235f58) lines 66-76, 11 rows id='man_2' inside world x/z 6208-6271. Numbers checked: count 11; local tiles 6,58 / 16,48 / 20,30 / 21,59 / 30,62 / 34,51 / 53,24 / 54,39 / 57,47 / 60,14 / 62,63 all match after subtracting 6208. Line 76 (6270,6271) has level=1, so '1:62,63' is correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "ac23f1d95b"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree, not checked at e235f58) lines 109-116, 8 rows id='man_3' inside world x/z 6208-6271. Numbers checked: count 8; local tiles 6,46 / 11,59 / 24,60 / 26,49 / 37,15 / 39,37 / 41,28 / 50,19 all match after subtracting 6208. No level fields on these rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-lumbridge"
+claim_hash = "9b36e47ff0"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree, not checked at e235f58) line 108: { id = 'musician_lumbridge', x = 6263, y = 6266 }. Numbers checked: count 1; local tile 55,58 matches after subtracting 6208. It is the only musician_lumbridge row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "dee8c4448a"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree at ~/src/void; git show of e235f58 could not be run, Bash unavailable). No row with id \"man2\" exists in the file. Rows id \"man_2\" in bounds (absolute x 6208-6271, y 6208-6271) are lines 66-76: 6214,6266 (6,58); 6224,6256 (16,48); 6228,6238 (20,30); 6229,6267 (21,59); 6238,6270 (30,62); 6242,6259 (34,51); 6261,6232 (53,24); 6262,6247 (54,39); 6265,6255 (57,47); 6268,6222 (60,14); 6270,6271 level=1 (1:62,63). Lines 77-107 fall outside the z or x bounds. Local = absolute - 6208 is arithmetic on the square bounds. Numbers: 6208, 6271, 11 rows, lines 66-76, and the 11 local coordinates all match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "39cec2bfba"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree; e235f58 not verified, Bash unavailable). No row with id \"man3\" exists. Rows id \"man_3\" in bounds are lines 109-116: 6214,6254 (6,46); 6219,6267 (11,59); 6232,6268 (24,60); 6234,6257 (26,49); 6245,6223 (37,15); 6247,6245 (39,37); 6249,6236 (41,28); 6258,6227 (50,19). Lines 117-149 are outside the x or y bounds (e.g. 6221,6274 at line 120 has y 6274 > 6271). Numbers: 6208, 6271, 8 rows, lines 109-116 and all 8 local coordinates match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-lumbridge-castle"
+claim_hash = "d89bf5bf4f"
+result = "ok"
+detail = "Void data/activity/harvest_hollow.npc-spawns.toml (working tree; e235f58 not verified, Bash unavailable). No row with id \"rest_musician_lumbridge_castle\" exists. The only row named musician_lumbridge is line 108: 6263,6266, which is local 55,58 (6263-6208, 6266-6208) and in bounds. Numbers: 6208, 6271, 1 row, line 108, and local 55,58 all match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

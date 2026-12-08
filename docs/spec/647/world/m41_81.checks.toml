@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-killerwatt"
+claim_hash = "c007f609ba"
+result = "ok"
+detail = "void data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58 lines 2-27: 26 rows with id = 'killerwatt', level = 2, world x 2642-2675, z 5197-5230 (all inside 2624-2687 / 5184-5247). Local x,z = world minus (2624,5184): every explicitly listed tile matches (line 2 = 2:18,18 ... line 21 = 2:42,32). Count 26 matches 'Void 26'. The '+6 more' tail was not listed in the claim; those rows (lines 22-27) were checked against the file and are consistent. The mapsquare bounds 2624/2687/5184/5247 come from the feature header, not from this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-storm-cloud-killerwatt-plane"
+claim_hash = "664f4d806f"
+result = "ok"
+detail = "void data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58 lines 28-40: 13 rows with id = 'storm_cloud_killerwatt_plane', level = 2. Local x,z match every listed tile: line 28 = 2:19,14 (world 2643,5198), line 29 = 2:21,38, line 30 = 2:22,28, line 31 = 2:26,18, line 32 = 2:28,34, line 33 = 2:30,43, line 34 = 2:34,23, line 35 = 2:34,32, line 36 = 2:37,40, line 37 = 2:38,15, line 38 = 2:45,34, line 39 = 2:46,18, line 40 = 2:49,29. Count 13 matches 'Void 13'. Bounds 2624/2687/5184/5247 come from the feature header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-storm-cloud-killerwatt-plane-2"
+claim_hash = "db6b7975ed"
+result = "ok"
+detail = "void data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58 lines 41-53: 13 rows with id = 'storm_cloud_killerwatt_plane_2', level = 2. Local x,z match every listed tile: line 41 = 2:20,15, line 42 = 2:22,39, line 43 = 2:23,29, line 44 = 2:27,19, line 45 = 2:29,35, line 46 = 2:31,44, line 47 = 2:35,24, line 48 = 2:35,33, line 49 = 2:38,41, line 50 = 2:39,16, line 51 = 2:46,35, line 52 = 2:47,19, line 53 = 2:50,30. Count 13 matches 'Void 13'. Bounds 2624/2687/5184/5247 come from the feature header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-lightning-non-attacking"
+claim_hash = "24548e00c9"
+result = "ok"
+detail = "Void killerwatt_plane.npc-spawns.toml (read from the working tree, not verified against commit e235f58 because Bash is disabled): no row contains 'lightning', 'slayer', 'non_attacking', 'nonattack', or 'stormcloud', so no lightning_non_attacking row exists. Lines 41-53 hold 13 rows with id = storm_cloud_killerwatt_plane_2, level = 2. Local x,z (world minus 2624, 5184): line 41 2:20,15; 42 2:22,39; 43 2:23,29; 44 2:27,19; 45 2:29,35; 46 2:31,44; 47 2:35,24; 48 2:35,33; 49 2:38,41; 50 2:39,16; 51 2:46,35; 52 2:47,19; 53 2:50,30. All match the claim. Numbers: 2624, 2687, 5184, 5247 (square bounds, not in the file; all 13 rows fall inside them), 2 (level), 13 (row count), line numbers 41-53, and the 13 coordinate pairs. All match. Void code is later than 2011; checked for claim text only, not as a date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-killerwatt-ball"
+claim_hash = "eef3c10448"
+result = "ok"
+detail = "Void killerwatt_plane.npc-spawns.toml (working tree; commit e235f58 not verified, Bash disabled): no row named slayer_killerwatt_ball (no 'slayer' string in the file). Lines 2-27 hold 26 rows with id = killerwatt, level = 2 (grep count of id = killerwatt is 26). Local x,z (world minus 2624, 5184) for the 20 listed: line 2 2:18,18; 3 2:18,28; 4 2:19,40; 5 2:20,22; 6 2:22,42; 7 2:23,14; 8 2:23,35; 9 2:26,27; 10 2:27,20; 11 2:28,46; 12 2:31,41; 13 2:32,26; 14 2:32,34; 15 2:33,45; 16 2:36,15; 17 2:39,27; 18 2:39,39; 19 2:40,17; 20 2:42,13; 21 2:42,32. All match. Numbers: 2624, 2687, 5184, 5247 (square bounds, not in the file; all rows fall inside them), 26 (row count), 2 (level), line numbers 2-27, and the 20 coordinate pairs. The claim's '+6 more' is not listed; lines 22-27 were not checked against the claim. Void code is later than 2011; checked for claim text only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stormcloud-non-attacking"
+claim_hash = "20941d2636"
+result = "ok"
+detail = "Void killerwatt_plane.npc-spawns.toml (working tree; commit e235f58 not verified, Bash disabled): no row named stormcloud_non_attacking (no 'stormcloud' or 'non_attacking' string in the file). Lines 28-40 hold 13 rows with id = storm_cloud_killerwatt_plane (not _2), level = 2. Local x,z (world minus 2624, 5184): line 28 2:19,14; 29 2:21,38; 30 2:22,28; 31 2:26,18; 32 2:28,34; 33 2:30,43; 34 2:34,23; 35 2:34,32; 36 2:37,40; 37 2:38,15; 38 2:45,34; 39 2:46,18; 40 2:49,29. All match the claim. Numbers: 2624, 2687, 5184, 5247 (square bounds, not in the file; all 13 rows fall inside them), 13 (row count), 2 (level), line numbers 28-40, and the 13 coordinate pairs. All match. Void code is later than 2011; checked for claim text only."
+checked = "2026-12-08"
+by = "haiku-5.5"

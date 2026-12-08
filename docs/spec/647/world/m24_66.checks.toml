@@ -1,0 +1,176 @@
+[[checks]]
+fact = "npc-fairy-fairy-hq"
+claim_hash = "b796b92da6"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml, lines 6,7,8 (fairy_fairy_hq at x,y 1565,4258 / 1577,4240 / 1579,4252) fall inside 1536-1599 x 4224-4287 and convert to local 29,34 / 41,16 / 43,28. Lines 9-11 are at x 2259-2273 (outside). Count 3 matches. No level field, so no prefix. Bounds 1536/1599/4224/4287 are the mapsquare 24,66 definition, not in the file (24*64=1536, 66*64=4224). Commit e235f58 not checked (Bash disabled); working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-2"
+claim_hash = "9b3ee0a2b5"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, lines 12,13 (fairy_fairy_hq_2 at 1572,4261 / 1589,4259) convert to local 36,37 / 53,35. Lines 14-15 are at x 2266-2283 (outside). Count 2 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-3"
+claim_hash = "e34a9474e6"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, lines 16,17 (fairy_fairy_hq_3 at 1578,4258 / 1586,4247) convert to local 42,34 / 50,23. Lines 18-19 are at x 2272-2280 (outside). Count 2 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-4"
+claim_hash = "b6896c50e7"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, lines 20,21 (fairy_fairy_hq_4 at 1565,4265 / 1589,4245) convert to local 29,41 / 53,21. Lines 22-23 are at x 2259-2283 (outside). Count 2 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-fairy-hq-5"
+claim_hash = "bb61320f36"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, lines 24,25 (fairy_fairy_hq_5 at 1566,4260 / 1575,4250) convert to local 30,36 / 39,26. Lines 26-27 are at x 2260-2269 (outside). Count 2 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-nuff-fairy-hq"
+claim_hash = "a545403811"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, line 5 (fairy_nuff_fairy_hq at 1587,4264) converts to local 51,40. Line 28 (fairy_nuff_fairy_hq_2) is a different id at x 2281 (outside). Count 1 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-fairy-hq"
+claim_hash = "31f8217fe6"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, line 4 (fairy_queen_fairy_hq at 1580,4241) converts to local 44,17. Line 31 is fairy_queen_fairy_hq_2, a different id. Count 1 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-fairy-hq-2"
+claim_hash = "c4c3d8ed9e"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, line 31 (fairy_queen_fairy_hq_2 at 1584,4265) converts to local 48,41. Line 32 is at x 2278 (outside). Count 1 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-very-wise-fairy-hq"
+claim_hash = "457bc36e21"
+result = "ok"
+detail = "void fairy_hq.npc-spawns.toml, line 3 (fairy_very_wise_fairy_hq at 1581,4243) converts to local 45,19. Line 29 is fairy_very_wise_fairy_hq_2 and line 30 is at x 2279 (outside). Count 1 matches. Bounds are the mapsquare 24,66 definition (not in file). Commit e235f58 not checked; working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-very-wise-fairy-hq-2"
+claim_hash = "631d3d381b"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 29: { id = 'fairy_very_wise_fairy_hq_2', x = 1585, y = 4254 }. Only in-bounds row for this id (line 30, x = 2279, y = 4446, is outside the square). Local coords: 1585-1536 = 49, 4254-4224 = 30. Row has no level field, so no level prefix. Count 1 and line 29 match. The square bounds 1536-1599 / 4224-4287 are the mapsquare (24,66) origin, not a value in the Void file. Void is later code; no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tooth-fairy-fairy-hq"
+claim_hash = "d01ec3a851"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 2: { id = \"tooth_fairy_fairy_hq\", x = 1585, y = 4243, members = true }. Only one such row in the file, so 'Void 1' matches. Local tile = (1585-1536, 4243-4224) = [49,19], matching the claim. The row has no level field, so no level prefix is needed. The square bounds 1536/1599/4224/4287 are not in the Void file; they come from the mapsquare (24,66) definition, and 1585/4243 fall inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fairy-queen-multi2"
+claim_hash = "98b8dd2dd1"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 31: id fairy_queen_fairy_hq_2, x=1584 y=4265 -> local (48,41). Square origin 24*64=1536, 66*64=4224. Grep of ~/src/void finds no fairy_queen_multi2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyliquid-multi"
+claim_hash = "605051f618"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 29: id fairy_very_wise_fairy_hq_2, x=1585 y=4254 -> local (49,30). Grep of ~/src/void finds no fairyliquid_multi row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi"
+claim_hash = "7befc2b1e2"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 6: fairy_fairy_hq x=1565 y=4258 -> (29,34); line 7: x=1577 y=4240 -> (41,16); line 8: x=1579 y=4252 -> (43,28). Grep of ~/src/void finds no fairyresistance_multi row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi2"
+claim_hash = "77f6ef3ddc"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 12: fairy_fairy_hq_2 x=1572 y=4261 -> (36,37); line 13: x=1589 y=4259 -> (53,35). Grep of ~/src/void finds no fairyresistance_multi2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi3"
+claim_hash = "966ac387a7"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 16: fairy_fairy_hq_3 x=1578 y=4258 -> (42,34); line 17: x=1586 y=4247 -> (50,23). Grep of ~/src/void finds no fairyresistance_multi3 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi4"
+claim_hash = "065d35a7ca"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 20: fairy_fairy_hq_4 x=1565 y=4265 -> (29,41); line 21: x=1589 y=4245 -> (53,21). Grep of ~/src/void finds no fairyresistance_multi4 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairyresistance-multi5"
+claim_hash = "84c18f5a3d"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 24: fairy_fairy_hq_5 x=1566 y=4260 -> (30,36); line 25: x=1575 y=4250 -> (39,26). Grep of ~/src/void finds no fairyresistance_multi5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-fairy-nuff-multi"
+claim_hash = "99d96691d8"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 5: fairy_nuff_fairy_hq x=1587 y=4264 -> (51,40). Grep of ~/src/void finds no ft3_fairy_nuff_multi row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-fairy-very-wise"
+claim_hash = "3a73420c11"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 3: fairy_very_wise_fairy_hq x=1581 y=4243 -> (45,19). Grep of ~/src/void finds no ft3_fairy_very_wise row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-fairyqueen-multi"
+claim_hash = "61a02f22fd"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml@e235f58 line 4: fairy_queen_fairy_hq x=1580 y=4241 -> (44,17). Grep of ~/src/void finds no ft3_fairyqueen_multi row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-tooth-fairy-multi-hq"
+claim_hash = "e95baea74b"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_ii/fairy_hq/fairy_hq.npc-spawns.toml line 2: { id = \"tooth_fairy_fairy_hq\", x = 1585, y = 4243, members = true }. Local coords: 1585-1536 = 49, 4243-4224 = 19, so [49,19] matches. The file has no level field, so no level prefix. A repo-wide Grep of ~/src/void for ft3_tooth_fairy_multi_hq returned no files. Caveat: I checked the Void working tree, not commit e235f58 (Bash was unavailable, so I could not run git show). The square bounds 1536-1599 and 4224-4287 are not in the source file; they come from the square definition."
+checked = "2026-12-08"
+by = "haiku-5.5"

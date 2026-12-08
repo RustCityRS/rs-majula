@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:swampbubbles"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-templetrek-zombie"
+kind = "void"
+ref = "data/minigame/temple_trekking/temple_trekking.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-temple-trekking"
 kind = "void"
 ref = "data/minigame/temple_trekking/temple_trekking.npc-spawns.toml@e235f58"
 
@@ -110,18 +115,20 @@ impl = "content/647/maps/l40_78.jm2:1"
 [[facts]]
 id = "npc-templetrek-zombie"
 section = "spawns"
-claim = "Spawns of templetrek_zombie: 647 file 1. Tiles (level:x,z): 647 [0:39,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 4992-5055; Void rows outside these bounds belong to other squares) have no row named templetrek_zombie; it has rows named zombie_temple_trekking (not templetrek_zombie) at Void local x,z (level: prefix only where the Void row has a level field) [39,53 (line 2)]"
+sources = ["void-npc-templetrek-zombie"]
+status = "gap"
 see = "npcs/templetrek_zombie"
 impl = "content/647/maps/n40_78.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zombie-temple-trekking"
 section = "spawns"
-claim = "Spawns of zombie_temple_trekking: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,53]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_temple_trekking inside this mapsquare (world x 2560-2623, z 4992-5055; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,53 (line 2)]"
+sources = ["void-npc-zombie-temple-trekking"]
 status = "gap"
 see = "npcs/zombie_temple_trekking"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

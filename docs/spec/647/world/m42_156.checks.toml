@@ -1,0 +1,184 @@
+[[checks]]
+fact = "npc-basilisk"
+claim_hash = "d2ad327f37"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml lines 7-14 list 8 basilisk rows, all inside x 2688-2751, z 9984-10047. Local x,z: line 7 (2738,10008)=50,24; line 8 (2740,10003)=52,19; line 9 (2740,10014)=52,30; line 10 (2742,10008)=54,24; line 11 (2743,10018)=55,34; line 12 (2745,10002)=57,18; line 13 (2745,10006)=57,22; line 14 (2746,10015)=58,31. Rows have no level field. Numbers checked: 8 count, all 8 coordinate pairs. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly"
+claim_hash = "9da0ed2be9"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 57 (jelly, 2699,10029) = local 11,45. Only jelly row in square. Numbers checked: count 1, 11,45. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-blue"
+claim_hash = "1f0f9c0477"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 60 (jelly_blue, 2706,10029) = local 18,45. Only jelly_blue row in square. Numbers checked: count 1, 18,45. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-green"
+claim_hash = "aa347bec14"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 58 (jelly_green, 2701,10023) = local 13,39; line 59 (jelly_green, 2703,10031) = local 15,47. Numbers checked: count 2, 13,39, 15,47. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-grey"
+claim_hash = "32ff8a43d3"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 61 (jelly_grey, 2708,10027) = local 20,43; line 62 (jelly_grey, 2711,10029) = local 23,45. Numbers checked: count 2, 20,43, 23,45. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-small-green"
+claim_hash = "63e46508e1"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 65 (jelly_small_green, 2703,10025) = local 15,41; line 66 (jelly_small_green, 2704,10028) = local 16,44. Numbers checked: count 2, 15,41, 16,44. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-small-olive"
+claim_hash = "86f08819e4"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml line 63 (jelly_small_olive, 2701,10027) = local 13,43; line 64 (jelly_small_olive, 2708,10024) = local 20,40. Numbers checked: count 2, 13,43, 20,40. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kurask"
+claim_hash = "4fac04d2ca"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml lines 2-5 (working-tree copy; I could not check the e235f58 blob because Bash is disabled): kurask at x=2694,y=9995; 2698,9992; 2699,10001; 2701,9996. Local (x-2688, y-9984) gives 6,11; 10,8; 11,17; 13,12, all matching the claim. Count 4 matches. Lines 2-5 match. Rows have no level field, so no level prefix, as claimed. The mapsquare bounds 2688-2751 / 9984-10047 are not in the file; they are 42*64 and 156*64, and all four rows fall inside them. Void is gap-filler code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kurask-2"
+claim_hash = "4c77739af3"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml line 6 (working-tree copy): kurask_2 at x=2694,y=9999 (members=true, not in the claim). Local (2694-2688, 9999-9984) = 6,15, matching the claim. Count 1 matches, and line 6 matches. The only kurask_2 row in the file is this one. Bounds 2688-2751 / 9984-10047 are not in the file; they are 42*64 and 156*64, and the row falls inside them. Void is gap-filler code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth"
+claim_hash = "e07696b9dd"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml line 22 (working-tree copy): turoth at x=2718,y=10006. Local (2718-2688, 10006-9984) = 30,22, matching the claim. Count 1 matches; the only plain 'turoth' row is this one (the other rows are turoth_level_83/85/87). Bounds 2688-2751 / 9984-10047 are not in the file; they are 42*64 and 156*64, and the row falls inside them. Void is gap-filler code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-83"
+claim_hash = "ced150267e"
+result = "ok"
+detail = "Void file data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml (refs/heads/main = e235f58; read from the working tree, blob not checked by git show). 9 turoth_level_83 rows at lines 35-43, all inside 2688-2751 / 9984-10047. Local x,z = absolute minus (2688, 9984): line 35 (2719,10011)->31,27; line 36 (2724,10013)->36,29; line 37 (2725,10012)->37,28; line 38 (2726,10010)->38,26; line 39 (2726,10013)->38,29; line 40 (2727,9995)->39,11; line 41 (2727,10011)->39,27; line 42 (2728,9996)->40,12; line 43 (2728,9997)->40,13. All 9 tiles match the claim. No level field, so no prefix. Count 9 matches. Numbers checked: 9, 2688, 2751, 9984, 10047, and all 18 local coordinates. Void code is later code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-85"
+claim_hash = "d58d317c37"
+result = "ok"
+detail = "Void file data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml (refs/heads/main = e235f58; read from the working tree, blob not checked by git show). 9 turoth_level_85 rows at lines 26-34, all inside the mapsquare bounds. Local x,z = absolute minus (2688, 9984): line 26 (2717,10007)->29,23; line 27 (2718,10008)->30,24; line 28 (2720,10003)->32,19; line 29 (2721,10009)->33,25; line 30 (2721,10014)->33,30; line 31 (2723,10002)->35,18; line 32 (2723,10010)->35,26; line 33 (2724,9996)->36,12; line 34 (2725,9995)->37,11. All 9 tiles match the claim. No level field. Count 9 matches. Numbers checked: 9, 2688, 2751, 9984, 10047, and all 18 local coordinates. Void code is later code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-87"
+claim_hash = "2c5b6037f4"
+result = "ok"
+detail = "Void file data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml (refs/heads/main = e235f58; read from the working tree, blob not checked by git show). 3 turoth_level_87 rows at lines 23-25, all inside the mapsquare bounds. Local x,z = absolute minus (2688, 9984): line 23 (2721,10003)->33,19; line 24 (2722,10008)->34,24; line 25 (2723,9994)->35,10. All 3 tiles match the claim. No level field. Count 3 matches. Numbers checked: 3, 2688, 2751, 9984, 10047, and all 6 local coordinates. Void code is later code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-jelly-1638"
+claim_hash = "7c3adea226"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named jelly_1638 in this square; jelly_green at line 58 (x2701 y10023 -> local 13,39) and line 59 (x2703 y10031 -> local 15,47)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-1639"
+claim_hash = "034a61f3de"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named jelly_1639 in this square; jelly_blue at line 60 (x2706 y10029 -> local 18,45)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-1640"
+claim_hash = "e5bc9a1e41"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named jelly_1640 in this square; jelly_grey at line 61 (x2708 y10027 -> local 20,43) and line 62 (x2711 y10029 -> local 23,45)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kurask-1609"
+claim_hash = "6febd77ff6"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named kurask_1609 in this square; kurask_2 at line 6 (x2694 y9999 -> local 6,15, members=true)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-jelly-5"
+claim_hash = "ddefc45746"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_jelly_5 in this square; jelly_small_olive at line 63 (x2701 y10027 -> local 13,43) and line 64 (x2708 y10024 -> local 20,40)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-jelly-6"
+claim_hash = "ce2887511e"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_jelly_6 in this square; jelly_small_green at line 65 (x2703 y10025 -> local 15,41) and line 66 (x2704 y10028 -> local 16,44)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-baby"
+claim_hash = "440bdd1f3c"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_turoth_baby in this square; turoth_level_83 at lines 35-43 (9 rows) map to local 31,27 / 36,29 / 37,28 / 38,26 / 38,29 / 39,11 / 39,27 / 40,12 / 40,13, all matching the claim"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-child"
+claim_hash = "e0178f21b3"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_turoth_child in this square; turoth_level_85 at lines 26-34 (9 rows) map to local 29,23 / 30,24 / 32,19 / 33,25 / 33,30 / 35,18 / 35,26 / 36,12 / 37,11, all matching the claim"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-dad"
+claim_hash = "05e8f8bf42"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_turoth_dad in this square; turoth at line 22 (x2718 y10006 -> local 30,22)"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-mum"
+claim_hash = "22c3141796"
+result = "ok"
+detail = "void fremennik_dungeon.npc-spawns.toml: no row named slayer_turoth_mum in this square; turoth_level_87 at line 23 (x2721 y10003 -> local 33,19), line 24 (x2722 y10008 -> local 34,24), line 25 (x2723 y9994 -> local 35,10)"
+checked = "2026-12-08"
+by = "haiku-5.5"

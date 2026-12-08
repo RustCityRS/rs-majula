@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-pondskater-dungeoneering"
+claim_hash = "e6cd3307fd"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (clone at e235f58; read from working tree). Rows in mapsquare bounds (x 448-511, y 4544-4607): lines 208 (x=471,y=4552 -> local 23,8), 209 (x=471,y=4568 -> local 23,24), 210 (x=471,y=4584 -> local 23,40). Adjacent rows 207 (y=4536) and 211 (y=4616) are outside. Rows have no level field, so no level prefix. Numbers: count 3 = 3 in-bounds rows; local x 23 (471-448); local z 8, 24, 40 (4552/4568/4584-4544); line numbers 208/209/210 all match. Void is a code source, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-2"
+claim_hash = "070a3e96c3"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (clone at e235f58; read from working tree). In-bounds rows: line 244 (x=472,y=4552 -> local 24,8), 245 (x=472,y=4568 -> local 24,24), 246 (x=472,y=4584 -> local 24,40). Adjacent rows 243 (y=4536) and 247 (y=4616) are outside. No level field. Numbers: count 3 = 3 rows; local x 24 (472-448); local z 8, 24, 40; line numbers 244/245/246 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-3"
+claim_hash = "cca1cba1cb"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (clone at e235f58; read from working tree). In-bounds rows: line 280 (x=471,y=4551 -> local 23,7), 281 (x=471,y=4567 -> local 23,23), 282 (x=471,y=4583 -> local 23,39). Adjacent rows 279 (y=4535) and 283 (y=4615) are outside. Rows carry members = true but no level field. Numbers: count 3 = 3 rows; local x 23 (471-448); local z 7, 23, 39 (4551/4567/4583-4544); line numbers 280/281/282 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-4"
+claim_hash = "3fa14f5c82"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (clone at e235f58; read from working tree). In-bounds rows: line 316 (x=472,y=4551 -> local 24,7), 317 (x=472,y=4567 -> local 24,23), 318 (x=472,y=4583 -> local 24,39). Adjacent rows 315 (y=4535) and 319 (y=4615) are outside. Rows carry members = true but no level field. Numbers: count 3 = 3 rows; local x 24 (472-448); local z 7, 23, 39; line numbers 316/317/318 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-1"
+claim_hash = "286bc9684d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from working tree, not verified at e235f58): no rand_fishing_keys_pondskater* name anywhere in ~/src/void (Grep, no matches). Rows named pondskater_dungeoneering (no level field, so no prefix) at line 208 {x=471,y=4552} = local 23,8; line 209 {x=471,y=4568} = local 23,24; line 210 {x=471,y=4584} = local 23,40. Square base 448/4544 checked: 471-448=23, 4552-4544=8, 4568-4544=24, 4584-4544=40. Numbers 448, 511, 4544, 4607, 23, 8, 24, 40, 208, 209, 210 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-2"
+claim_hash = "8cb384b805"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not verified at e235f58): no rand_fishing_keys_pondskater* name in ~/src/void. Rows named pondskater_dungeoneering_2 (no level field) at line 244 {x=472,y=4552} = local 24,8; line 245 {x=472,y=4568} = local 24,24; line 246 {x=472,y=4584} = local 24,40. Checked 472-448=24, 4552-4544=8, 4568-4544=24, 4584-4544=40. Numbers 448, 511, 4544, 4607, 24, 8, 24, 40, 244, 245, 246 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-3"
+claim_hash = "3e8f5334ea"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not verified at e235f58): no rand_fishing_keys_pondskater* name in ~/src/void. Rows named pondskater_dungeoneering_3 (members = true, no level field) at line 280 {x=471,y=4551} = local 23,7; line 281 {x=471,y=4567} = local 23,23; line 282 {x=471,y=4583} = local 23,39. Checked 471-448=23, 4551-4544=7, 4567-4544=23, 4583-4544=39. Numbers 448, 511, 4544, 4607, 23, 7, 23, 39, 280, 281, 282 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-4"
+claim_hash = "3c43ab3c50"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not verified at e235f58): no rand_fishing_keys_pondskater* name in ~/src/void. Rows named pondskater_dungeoneering_4 (members = true, no level field) at line 316 {x=472,y=4551} = local 24,7; line 317 {x=472,y=4567} = local 24,23; line 318 {x=472,y=4583} = local 24,39. Checked 472-448=24, 4551-4544=7, 4567-4544=23, 4583-4544=39. Numbers 448, 511, 4544, 4607, 24, 7, 23, 39, 316, 317, 318 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

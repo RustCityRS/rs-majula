@@ -1,0 +1,99 @@
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "a551856818"
+result = "ok"
+detail = "289 content/289/maps/n42_151.jm2 lines 1-4: '0 6 23', '0 8 25', '0 9 29', '0 11 24' all hobgoblin_armed (4 spawns, matching the claimed tiles). Later 289 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre"
+claim_hash = "b51b1a18ed"
+result = "ok"
+detail = "289 content/289/maps/n42_151.jm2 lines 5-10: '0 31 4', '0 31 51', '0 32 38', '0 34 5', '0 35 43', '0 36 49', all ogre (6 spawns, matching the claimed tiles exactly). Later 289 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hellhound"
+claim_hash = "641ad5eaef"
+result = "ok"
+detail = "289 n42_151.jm2 lines 11-12 have 0 46 24 and 0 46 29 hellhound (2 in square). Void witchaven_dungeon.npc-spawns.toml lines 2-3 are hellhound at 2734,9688 and 2734,9693, local 46,24 and 46,29 (2 in square). Numbers checked: 2, 2, 0, 46, 24, 46, 29, lines 2, 3, bounds 2688-2751 / 9664-9727. Void read from working tree, not at commit e235f58 (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hobgoblin-2688"
+claim_hash = "2dd0db0e1c"
+result = "unsupported"
+detail = "Tiles and count match both sources, but the name hobgoblin_2688 is in neither. 289 n42_151.jm2 lines 1-4 are hobgoblin_armed at 0 6 23, 0 8 25, 0 9 29, 0 11 24 (4 rows). Void witchaven_dungeon.npc-spawns.toml@e235f58 lines 10-13 are rimmington_hobgoblin_armed at local 6,23 / 8,25 / 9,29 / 11,24 (4 rows). The 289 'no hobgoblin_2688' and Void 'no hobgoblin_2688' statements are true."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre2"
+claim_hash = "d26b576948"
+result = "unsupported"
+detail = "Tiles and count match, but the name ogre2 is in neither source. 289 n42_151.jm2 lines 8 and 10 are ogre at 0 34 5 and 0 36 49. Void@e235f58 lines 4-5 are ogre_feldip_hills at local 34,5 and 36,49 (2 rows). The 289 'no ogre2' and Void 'no ogre2' statements are true."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre3"
+claim_hash = "be822d275a"
+result = "unsupported"
+detail = "Tile matches, but the name ogre3 is in neither source. 289 n42_151.jm2 line 7 is ogre at 0 32 38. Void@e235f58 line 16 is ogre_feldip_hills_2 at local 32,38 (1 row). The 289 'no ogre3' and Void 'no ogre3' statements are true."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre4"
+claim_hash = "2705ec8181"
+result = "unsupported"
+detail = "Tile matches, but the name ogre4 is in neither source. 289 n42_151.jm2 line 6 is ogre at 0 31 51. Void@e235f58 line 25 is ogre_underground_pass_2 at local 31,51 (1 row). The 289 'no ogre4' and Void 'no ogre4' statements are true."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills"
+claim_hash = "4f33958da2"
+result = "ok"
+detail = "Void@e235f58 witchaven_dungeon.npc-spawns.toml lines 4-5: ogre_feldip_hills at x2722,y9669 and x2724,y9713, which are local 34,5 and 36,49 for the 2688/9664 square. Count is 2. 289 n42_151.jm2 has no ogre_feldip_hills; it has 6 ogre rows, including 0 34 5 and 0 36 49, as stated. Numbers 2, 34, 5, 36, 49, lines 4 and 5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills-2"
+claim_hash = "83fd5f905d"
+result = "ok"
+detail = "Void@e235f58 line 16: ogre_feldip_hills_2 at x2720,y9702, which is local 32,38. Count is 1. 289 n42_151.jm2 has no ogre_feldip_hills_2; it has ogre at 0 32 38 (line 7), as stated. Numbers 1, 32, 38, line 16 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass"
+claim_hash = "77c1ed8073"
+result = "ok"
+detail = "Void@e235f58 lines 14-15: ogre_underground_pass at x2719,y9668 and x2723,y9707, which are local 31,4 and 35,43. Count is 2. 289 n42_151.jm2 has no ogre_underground_pass; it has ogre at 0 31 4 (line 5) and 0 35 43 (line 9), as stated. Numbers 2, 31, 4, 35, 43, lines 14 and 15 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass-2"
+claim_hash = "3d6e41eeec"
+result = "ok"
+detail = "Void@e235f58 line 25: ogre_underground_pass_2 at x2719,y9715, which is local 31,51. Count is 1. 289 n42_151.jm2 has no ogre_underground_pass_2; it has ogre at 0 31 51 (line 6), as stated. Numbers 1, 31, 51, line 25 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-armed"
+claim_hash = "b100f01bef"
+result = "ok"
+detail = "Void@e235f58 lines 10-13: rimmington_hobgoblin_armed at x2694,y9687 / x2696,y9689 / x2697,y9693 / x2699,y9688, which are local 6,23 / 8,25 / 9,29 / 11,24. Count is 4. 289 n42_151.jm2 has no rimmington_hobgoblin_armed; it has hobgoblin_armed at 0 6 23, 0 8 25, 0 9 29, 0 11 24 (lines 1-4), as stated. Numbers 4, 6, 23, 8, 25, 9, 29, 11, 24, lines 10-13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

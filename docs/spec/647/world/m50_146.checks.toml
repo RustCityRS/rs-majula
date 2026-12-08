@@ -1,0 +1,104 @@
+[[checks]]
+fact = "npc-dust-devil"
+claim_hash = "c26009ad44"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml lines 34-52: 19 dust_devil rows inside x 3200-3263, z 9344-9407. Local x,z match the claim in order: 13,17 (l34) 15,11 (l35) 17,56 (l36) 18,21 (l37) 18,29 (l38) 20,3 (l39) 21,39 (l40) 24,52 (l41) 26,8 (l42) 33,54 (l43) 34,20 (l44) 36,58 (l45) 37,33 (l46) 43,39 (l47) 45,5 (l48) 45,56 (l49) 50,5 (l50) 59,28 (l51) 61,55 (l52). Count 19 matches 'Void 19'. Rows have no level field, so no prefix. No row is outside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-elemental"
+claim_hash = "50c9def703"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml lines 2-14: 13 fire_elemental rows inside the square. Local x,z match in order: 5,4 (l2) 6,17 (l3) 6,52 (l4) 9,32 (l5) 9,50 (l6) 12,6 (l7) 12,35 (l8) 30,11 (l9) 30,29 (l10) 31,14 (l11) 50,58 (l12) 57,5 (l13) 59,46 (l14). Count 13 matches 'Void 13'. Rows at 3270+ fall outside the bounds and are excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "629739d903"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml line 31: fire_giant_club_small x=3252 y=9359 gives local 52,15, matching '52,15 (line 31)'. Count 1 matches 'Void 1'. The other row (line 32, 3306,9400) is outside the bounds and is excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "76079d8071"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml lines 28-29: fire_giant_spikes at 3244,9356 (local 44,12, line 28) and 3252,9370 (local 52,26, line 29). Count 2 matches 'Void 2'. The row at line 30 (3294,9375) is outside the bounds and is excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-sword-small"
+claim_hash = "46b512f2a0"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml line 33: fire_giant_sword_small at 3244,9369 gives local 44,25, matching '44,25 (line 33)'. Count 1 matches 'Void 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-large"
+claim_hash = "f338f10187"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (e235f58) lines 53-58: 6 pyrefiend_large rows, 3 inside x 3200-3263, z 9344-9407 (bounds are the square's definition: 50x64=3200, 146x64=9344, +63). In-bounds rows: 3248,9374 (local 48,30, line 53); 3249,9355 (local 49,11, line 54); 3253,9363 (local 53,19, line 55). Count 3 matches 'Void 3'. Rows at 3266,9399 / 3270,9380 / 3271,9387 (lines 56-58) are outside the bounds and excluded. No level field on these rows, so no prefix. Numbers in claim: 3200, 3263, 9344, 9407, 3, 48, 30, 53, 49, 11, 54, 53, 19, 55 — all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-medium"
+claim_hash = "5de4bf4c1b"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (e235f58) lines 59-65: 7 pyrefiend_medium rows, 1 inside x 3200-3263, z 9344-9407 (bounds are the square's definition: 50x64=3200, 146x64=9344, +63). In-bounds row: 3263,9398 (local 63,54, line 59). Count 1 matches 'Void 1'. The other six rows (x 3274-3288) are outside the bounds and excluded. No level field, so no prefix. Numbers in claim: 3200, 3263, 9344, 9407, 1, 63, 54, 59 — all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-elemental-fire"
+claim_hash = "7d3e9475a8"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; read from the working-tree copy, since git is unavailable here). Grep for elemental_fire: 0 matches. Rows id fire_elemental at lines 2-14 convert to local x,z (x-3200, z-9344): 5,4 6,17 6,52 9,32 9,50 12,6 12,35 30,11 30,29 31,14 50,58 57,5 59,46, matching the claim's 13 tiles. Lines 15-27 have x>=3270, outside the square. No level fields in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "4ea2bfc354"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; working-tree copy). Grep for firegiant: 0 matches. Rows id fire_giant_spikes at line 28 (3244,9356 -> 44,12) and line 29 (3252,9370 -> 52,26) match the claim's tiles; line 30 (x=3294) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "a6db4544f7"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; working-tree copy). Grep for firegiant2: 0 matches. Row id fire_giant_club_small at line 31 (3252,9359 -> 52,15) matches the claim; line 32 (x=3306) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant3"
+claim_hash = "2c951af776"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; working-tree copy). Grep for firegiant3: 0 matches. Row id fire_giant_sword_small at line 33 (3244,9369 -> 44,25) matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend"
+claim_hash = "4bafc5dc46"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; working-tree copy). Grep for id = \"pyrefiend\" (bare name): 0 matches. Rows id pyrefiend_large at lines 53 (3248,9374 -> 48,30), 54 (3249,9355 -> 49,11) and 55 (3253,9363 -> 53,19) match the claim; lines 56-58 have x>=3266, outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1634"
+claim_hash = "6b20fbee0b"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml (ref e235f58; working-tree copy). Grep for pyrefiend_1634: 0 matches. Row id pyrefiend_medium at line 59 (3263,9398 -> 63,54) matches the claim; lines 60-65 have x>=3274, outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"

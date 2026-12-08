@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "3dfae49fcc"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, lines 169-172 (read from working tree; @e235f58 not independently confirmed): poltergeist_dungeoneering at x=423 y=4486 (L169), 423,4502 (L170), 423,4518 (L171), 423,4534 (L172), no level field. These are the only 4 rows inside x 384-447, z 4480-4543; L168 y=4454 and L173 y=4550 fall outside. Local = x-384, y-4480 gives 39,6 / 39,22 / 39,38 / 39,54, matching the claim. Count 4 = 'Void 4'. The bounds 384/447/4480/4543 are 64-tile arithmetic from mapsquare (6,70), not stated in the Void file. Void is later code, judged on claim content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "f7f2fa37d1"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, working-tree copy (could not run git to confirm the e235f58 pin). Lines 169-172 are poltergeist_dungeoneering rows at (423,4486), (423,4502), (423,4518), (423,4534). Local coords are 39,6 / 39,22 / 39,38 / 39,54 with world x 384 and z 4480. No rand_ghost_with_key_ghost row exists anywhere in ~/src/void (Grep over the whole repo). Rows have no level field, so no prefix applies. Numbers checked: 39, 6, 22, 38, 54 (local); 384, 4480 (square origin); 423, 4486, 4502, 4518, 4534 (world); lines 169, 170, 171, 172; count 4. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

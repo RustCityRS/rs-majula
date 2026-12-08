@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-catolax-pollninveach-dungeon"
+claim_hash = "586b0a9f2e"
+result = "ok"
+detail = "void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58 line 64: catolax_pollninveach_dungeon at x=3358, y=9356 (inside 3328-3391 / 9344-9407). Count 1 matches. Local = (3358-3328, 9356-9344) = 30,12, matches. File has no level field, so no level prefix. Void code, not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mighty-banshee"
+claim_hash = "1148179292"
+result = "ok"
+detail = "void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58 lines 65-78 are mighty_banshee rows inside the square (z 9374-9406); lines 79-84 (z 9412-9424) are outside and excluded. Count 14 matches. Local coords (absolute minus 3328, 9344): line 65 20,44; 66 22,49; 67 22,56; 68 22,62; 69 23,36; 70 24,30; 71 26,43; 72 30,34; 73 30,52; 74 30,62; 75 37,37; 76 37,43; 77 37,58; 78 41,46. All match the claim. No level field. Void code, not dated; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-smki-catolax-multi"
+claim_hash = "7905c6afd0"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working tree, read via Grep; git commit e235f58 not verified because Bash is disabled): no row named smki_catolax_multi anywhere in the file or in ~/src/void. The only catolax row is line 64: { id = \"catolax_pollninveach_dungeon\", x = 3358, y = 9356, members = true }. Local coords 3358-3328=30, 9356-9344=12, giving 30,12. The row has no level field, so no level prefix. Numbers checked: line 64, 30, 12, bounds 3328/3391/9344/9407 (row inside bounds). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-new-banshee"
+claim_hash = "9a6380645d"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working tree, read via Grep; git commit e235f58 not verified because Bash is disabled): no row named smki_new_banshee anywhere in ~/src/void. Rows named mighty_banshee at lines 65-78 are inside the square bounds (x 3328-3391, z 9344-9407) and have no level field. Local coords (x-3328, y-9344) per line: 65→20,44; 66→22,49; 67→22,56; 68→22,62; 69→23,36; 70→24,30; 71→26,43; 72→30,34; 73→30,52; 74→30,62; 75→37,37; 76→37,43; 77→37,58; 78→41,46. Each matches the claim. Lines 79-84 are outside the bounds (z 9412+), consistent with the claim. Numbers checked: line numbers 65-78, all 14 coordinate pairs, bounds 3328/3391/9344/9407. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

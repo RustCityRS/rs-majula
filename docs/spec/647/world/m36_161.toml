@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:greatrunestone_top_glow"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dream-cyrisus-unconscious"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/mine/lunar_isle_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fallen-man-mine"
 kind = "void"
 ref = "data/area/fremennik_province/lunar_isle/mine/lunar_isle_mine.npc-spawns.toml@e235f58"
 
@@ -101,18 +106,20 @@ impl = "content/647/maps/l36_161.jm2:1"
 [[facts]]
 id = "npc-dream-cyrisus-unconscious"
 section = "spawns"
-claim = "Spawns of dream_cyrisus_unconscious: 647 file 1. Tiles (level:x,z): 647 [2:44,58]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 10304-10367; Void rows outside these bounds belong to other squares) have no row named dream_cyrisus_unconscious; it has rows named fallen_man_mine (not dream_cyrisus_unconscious) at Void local x,z (level: prefix only where the Void row has a level field) [2:44,58 (line 2)]"
+sources = ["void-npc-dream-cyrisus-unconscious"]
+status = "gap"
 see = "npcs/dream_cyrisus_unconscious"
 impl = "content/647/maps/n36_161.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:44,58]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fallen-man-mine"
 section = "spawns"
-claim = "Spawns of fallen_man_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:44,58]"
-sources = ["void-npc"]
+claim = "Spawns of fallen_man_mine inside this mapsquare (world x 2304-2367, z 10304-10367; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:44,58 (line 2)]"
+sources = ["void-npc-fallen-man-mine"]
 status = "gap"
 see = "npcs/fallen_man_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -30,18 +30,14 @@ kind = "cache"
 ref = "loc:altar_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-corporeal-beast"
 kind = "void"
 ref = "data/area/realm/corporeal_beasts_lair/corporeal_beasts_lair.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 105-112 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-sum2-spirit-beast-corporeal"
+kind = "void"
+ref = "data/area/realm/corporeal_beasts_lair/corporeal_beasts_lair.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-altars"
@@ -72,18 +68,20 @@ impl = "content/647/maps/l46_68.jm2:1"
 [[facts]]
 id = "npc-corporeal-beast"
 section = "spawns"
-claim = "Spawns of corporeal_beast: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:49,30]"
-sources = ["void-npc"]
+claim = "Spawns of corporeal_beast inside this mapsquare (world x 2944-3007, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:49,30 (line 2)]"
+sources = ["void-npc-corporeal-beast"]
 status = "gap"
 see = "npcs/corporeal_beast"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sum2-spirit-beast-corporeal"
 section = "spawns"
-claim = "Spawns of sum2_spirit_beast_corporeal: 647 file 1. Tiles (level:x,z): 647 [2:49,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2944-3007, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named sum2_spirit_beast_corporeal; it has rows named corporeal_beast (not sum2_spirit_beast_corporeal) at Void local x,z (level: prefix only where the Void row has a level field) [2:49,30 (line 2)]"
+sources = ["void-npc-sum2-spirit-beast-corporeal"]
+status = "gap"
 see = "npcs/sum2_spirit_beast_corporeal"
 impl = "content/647/maps/n46_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:49,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -30,7 +30,52 @@ kind = "cache"
 ref = "loc:mushroom2_large"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bird-black"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bird-green"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-karamja-2"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-bird-blue"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-bird-green"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-isafdar"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-isafdar-2"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-bunny1"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-bunny2"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-seabird1"
 kind = "void"
 ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
 
@@ -81,94 +126,104 @@ impl = "content/647/maps/l37_75.jm2:1"
 [[facts]]
 id = "npc-bird-black"
 section = "spawns"
-claim = "Spawns of bird_black: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:12,39 0:24,56 0:41,53]"
-sources = ["void-npc"]
+claim = "Spawns of bird_black inside this mapsquare (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,39 (line 14) 24,56 (line 15) 41,53 (line 16)]"
+sources = ["void-npc-bird-black"]
 status = "gap"
 see = "npcs/bird_black"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bird-green"
 section = "spawns"
-claim = "Spawns of bird_green: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:28,58 0:39,27]"
-sources = ["void-npc"]
+claim = "Spawns of bird_green inside this mapsquare (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,58 (line 17) 39,27 (line 18)]"
+sources = ["void-npc-bird-green"]
 status = "gap"
 see = "npcs/bird_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-karamja-2"
 section = "spawns"
-claim = "Spawns of gull_karamja_2: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:13,43 0:14,58 0:37,60 0:40,59 0:48,58 0:49,32 +1]"
-sources = ["void-npc"]
+claim = "Spawns of gull_karamja_2 inside this mapsquare (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,43 (line 7) 14,58 (line 8) 37,60 (line 9) 40,59 (line 10) 48,58 (line 11) 49,32 (line 12) 53,42 (line 13)]"
+sources = ["void-npc-gull-karamja-2"]
 status = "gap"
 see = "npcs/gull_karamja_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-bird-blue"
 section = "spawns"
-claim = "Spawns of mm_jungle_bird_blue: 647 file 2. Tiles (level:x,z): 647 [0:28,58 0:39,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named mm_jungle_bird_blue; it has rows named bird_green (not mm_jungle_bird_blue) at Void local x,z (level: prefix only where the Void row has a level field) [28,58 (line 17) 39,27 (line 18)]"
+sources = ["void-npc-mm-jungle-bird-blue"]
+status = "gap"
 see = "npcs/mm_jungle_bird_blue"
 impl = "content/647/maps/n37_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:28,58 0:39,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mm-jungle-bird-green"
 section = "spawns"
-claim = "Spawns of mm_jungle_bird_green: 647 file 3. Tiles (level:x,z): 647 [0:12,39 0:24,56 0:41,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named mm_jungle_bird_green; it has rows named bird_black (not mm_jungle_bird_green) at Void local x,z (level: prefix only where the Void row has a level field) [12,39 (line 14) 24,56 (line 15) 41,53 (line 16)]"
+sources = ["void-npc-mm-jungle-bird-green"]
+status = "gap"
 see = "npcs/mm_jungle_bird_green"
 impl = "content/647/maps/n37_75.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:12,39 0:24,56 0:41,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-isafdar"
 section = "spawns"
-claim = "Spawns of rabbit_isafdar: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:17,38 0:45,36]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_isafdar inside this mapsquare (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,38 (line 2) 45,36 (line 3)]"
+sources = ["void-npc-rabbit-isafdar"]
 status = "gap"
 see = "npcs/rabbit_isafdar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-isafdar-2"
 section = "spawns"
-claim = "Spawns of rabbit_isafdar_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:19,46 0:23,29 0:31,56]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_isafdar_2 inside this mapsquare (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,46 (line 4) 23,29 (line 5) 31,56 (line 6)]"
+sources = ["void-npc-rabbit-isafdar-2"]
 status = "gap"
 see = "npcs/rabbit_isafdar_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-bunny1"
 section = "spawns"
-claim = "Spawns of regicide_bunny1: 647 file 2. Tiles (level:x,z): 647 [0:17,38 0:45,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named regicide_bunny1; it has rows named rabbit_isafdar (not regicide_bunny1) at Void local x,z (level: prefix only where the Void row has a level field) [17,38 (line 2) 45,36 (line 3)]"
+sources = ["void-npc-regicide-bunny1"]
+status = "gap"
 see = "npcs/regicide_bunny1"
 impl = "content/647/maps/n37_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:17,38 0:45,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-regicide-bunny2"
 section = "spawns"
-claim = "Spawns of regicide_bunny2: 647 file 3. Tiles (level:x,z): 647 [0:19,46 0:23,29 0:31,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named regicide_bunny2; it has rows named rabbit_isafdar_2 (not regicide_bunny2) at Void local x,z (level: prefix only where the Void row has a level field) [19,46 (line 4) 23,29 (line 5) 31,56 (line 6)]"
+sources = ["void-npc-regicide-bunny2"]
+status = "gap"
 see = "npcs/regicide_bunny2"
 impl = "content/647/maps/n37_75.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:19,46 0:23,29 0:31,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-seabird1"
 section = "spawns"
-claim = "Spawns of seabird1: 647 file 7. Tiles (level:x,z): 647 [0:13,43 0:14,58 0:37,60 0:40,59 0:48,58 0:49,32 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named seabird1; it has rows named gull_karamja_2 (not seabird1) at Void local x,z (level: prefix only where the Void row has a level field) [13,43 (line 7) 14,58 (line 8) 37,60 (line 9) 40,59 (line 10) 48,58 (line 11) 49,32 (line 12) 53,42 (line 13)]"
+sources = ["void-npc-seabird1"]
+status = "gap"
 see = "npcs/seabird1"
 impl = "content/647/maps/n37_75.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:13,43 0:14,58 0:37,60 0:40,59 0:48,58 0:49,32 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

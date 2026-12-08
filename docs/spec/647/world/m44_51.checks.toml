@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-kingscorpion"
+claim_hash = "65a7bc5ee3"
+result = "ok"
+detail = "s289-n content/289/maps/n44_51.jm2 lines 8-13: kingscorpion at 0 26 34, 0 28 27, 0 35 34, 0 39 39, 0 43 19, 0 45 31 (6 rows)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "72931ce0b0"
+result = "ok"
+detail = "s289-n content/289/maps/n44_51.jm2 lines 5 and 7: lesser_demon at 0 16 14 and 0 21 16 (2 rows)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "2db74e93e6"
+result = "ok"
+detail = "s289-n content/289/maps/n44_51.jm2 line 6: skeleton_armed at 0 18 41 (1 row)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "030a77fb94"
+result = "ok"
+detail = "289 content/289/maps/n44_51.jm2 has exactly 4 hobgoblin_unarmed rows (lines 1-4: 0 2 27, 0 6 18, 0 6 24, 0 8 34). Void data/area/karamja/crandor/crandor.npc-spawns.toml@e235f58 has exactly 5 hobgoblin_unarmed rows (lines 5-9), at local 18,41 / 8,34 / 2,27 / 6,24 / 6,18 (world 2834,3305 / 2824,3298 / 2818,3291 / 2822,3288 / 2822,3282), all inside x 2816-2879, z 3264-3327. Numbers checked: 4, 5, 2,27, 6,18, 6,24, 8,34, 0 level, 2816-2879, 3264-3327. Source is later code (not source-late)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "1ecd40dbf0"
+result = "unresolved"
+detail = "Claim is 5 hobgoblin spawns at 0:2,27 0:6,18 0:6,24 0:8,34 0:18,41. Four tiles agree across both sources: 289 content/289/maps/n44_51.jm2 lines 1-4 and Void crandor.npc-spawns.toml lines 5-9 (read from working tree; e235f58 not re-checked) both have hobgoblin_unarmed at 2,27 6,18 6,24 8,34. The 18,41 tile conflicts: 289 line 6 has skeleton_armed at 0 18 41, while Void line 5 has hobgoblin_unarmed at 2834,3305 (local 18,41). No third source settles it. Naming also differs: both sources use hobgoblin_unarmed, not hobgoblin. Count: 289 has 4 hobgoblin_unarmed rows plus 1 skeleton_armed; Void has 5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-scorpion"
+claim_hash = "090962f318"
+result = "ok"
+detail = "Void scorpion.npc-spawns.toml lines 103-108 (working tree; e235f58 not re-checked): six king_scorpion rows at local 26,34 28,27 35,34 39,39 43,19 45,31, all inside the square. 289 content/289/maps/n44_51.jm2 lines 8-13 match the same six tiles, named kingscorpion. Count 6 confirmed in both. The id differs only in the underscore, which the claim already notes."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "9ed383b030"
+result = "ok"
+detail = "Void crandor.npc-spawns.toml line 11 (working tree; e235f58 not re-checked): lesser_demon_3 at 2837,3280, which is local 21,16. Count 1 confirmed. 289 content/289/maps/n44_51.jm2 line 7 has lesser_demon at 0 21 16, which agrees on the tile and type but does not name the _3 suffix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "8c63e92aff"
+result = "wrong"
+detail = "Claim is a lesser_demon_4695 spawn at 0:21,16. Void crandor.npc-spawns.toml line 11 (working tree; e235f58 not re-checked) has lesser_demon_3 at 2837,3280 (local 21,16). The id 4695 does not appear in this square's Void rows; a grep of the Void data shows it only as y-coordinates in other areas. 289 content/289/maps/n44_51.jm2 line 7 has lesser_demon at 0 21 16 with no id, so the tile is confirmed but the id is not."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "3692a5a098"
+result = "wrong"
+detail = "Claim is a lesser_demon_4697 spawn at 0:16,14. Void crandor.npc-spawns.toml line 12 (working tree; e235f58 not re-checked) has lesser_demon_5 at 2832,3278 (local 16,14). The id 4697 does not appear in this square's Void rows. 289 content/289/maps/n44_51.jm2 line 5 has lesser_demon at 0 16 14 with no id, so the tile is confirmed but the id is not."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "ea6edf5316"
+result = "ok"
+detail = "Void crandor.npc-spawns.toml line 12 (working tree; e235f58 not re-checked): lesser_demon_5 at 2832,3278, which is local 16,14. Count 1 confirmed. 289 content/289/maps/n44_51.jm2 line 5 has lesser_demon at 0 16 14, which agrees on the tile and type."
+checked = "2026-12-08"
+by = "haiku-5.5"

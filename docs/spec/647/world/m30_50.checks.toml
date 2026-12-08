@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-avatar-of-destruction-soul-wars"
+claim_hash = "c2ff9add87"
+result = "ok"
+detail = "void data/minigame/soul_wars/soul_wars.npc-spawns.toml (working tree; the @e235f58 commit could not be read in this session): line 15 is { id = \"avatar_of_destruction_soul_wars\", x = 1965, y = 3249 }. Local x,z = 1965-1920 = 45, 3249-3200 = 49. Count of 1 matches. The only avatar row in the file. Numbers checked: 1, 45, 49, line 15 all match. The square bounds 1920/1983/3200/3263 are not in the source; the row's coordinates fall inside them. No level field, so no level prefix. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-soul-wars"
+claim_hash = "316c400a13"
+result = "ok"
+detail = "void data/minigame/soul_wars/soul_wars.npc-spawns.toml (working tree; @e235f58 not read): lines 23-28 are pyrefiend_soul_wars rows at (1921,3210), (1923,3205), (1925,3214), (1927,3210), (1928,3207), (1931,3213). Local x,z = 1,10 / 3,5 / 5,14 / 7,10 / 8,7 / 11,13, matching lines 23-28 in the claim. Count 6 matches. Lines 17-22 (x 1841-1852) are outside the square and correctly excluded. No level field. Numbers checked: 6, 1, 10, 3, 5, 5, 14, 7, 8, 11, 13, lines 23-28 all match; bounds not in source, row coordinates fall inside them. Void code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-pyrefiend-8598"
+claim_hash = "f233b45783"
+result = "ok"
+detail = "Void data/minigame/soul_wars/soul_wars.npc-spawns.toml (read from the working tree; git show of e235f58 was not available in this session, so the commit match is unconfirmed). No row named pyrefiend_8598 exists (grep of data/minigame/soul_wars: no matches). Rows named pyrefiend_soul_wars at lines 23-28 map to local x,z: line 23 (1921,3210)=1,10; line 24 (1923,3205)=3,5; line 25 (1925,3214)=5,14; line 26 (1927,3210)=7,10; line 27 (1928,3207)=8,7; line 28 (1931,3213)=11,13. All six fall inside x 1920-1983, z 3200-3263. Numbers checked: lines 23,24,25,26,27,28; local tiles 1,10 3,5 5,14 7,10 8,7 11,13; square origin 1920/3200 (+63 range to 1983/3263). Void is later code, so this verifies only the claim text, not that the spawn existed in May 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snp-red-boss"
+claim_hash = "d5e952ba6f"
+result = "ok"
+detail = "Void data/minigame/soul_wars/soul_wars.npc-spawns.toml (read from the working tree; git show of e235f58 was not available in this session, so the commit match is unconfirmed). No row named snp_red_boss exists (grep: no matches). Line 15 is { id = \"avatar_of_destruction_soul_wars\", x = 1965, y = 3249 }, which maps to local x,z 45,49 (1965-1920=45, 3249-3200=49), inside x 1920-1983, z 3200-3263. Numbers checked: line 15, local 45,49, square origin 1920/3200. Void is later code, so this verifies only the claim text, not that the spawn existed in May 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"

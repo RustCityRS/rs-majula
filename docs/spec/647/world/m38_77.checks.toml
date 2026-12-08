@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-lady-table"
+claim_hash = "bacc3b984f"
+result = "ok"
+detail = "void temple_knight_testing_room.npc-spawns.toml line 3: { id = \"lady_table\", x = 2458, y = 4981 }. Local to square: 2458-2432=26, 4981-4928=53. Count 1 (one lady_table row). Matches [26,53 (line 3)]. Read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-miss-cheevers"
+claim_hash = "829d2ead08"
+result = "ok"
+detail = "void temple_knight_testing_room.npc-spawns.toml line 7: { id = \"miss_cheevers\", x = 2469, y = 4941 }. Local: 2469-2432=37, 4941-4928=13. Count 1. Matches [37,13 (line 7)]. Read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ms-hynn-terprett"
+claim_hash = "c4649d20ef"
+result = "ok"
+detail = "void temple_knight_testing_room.npc-spawns.toml line 8: { id = \"ms_hynn_terprett\", x = 2451, y = 4939 }. Local: 2451-2432=19, 4939-4928=11. Count 1. Matches [19,11 (line 8)]. Read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-kuam-ferentse"
+claim_hash = "9bd9ecfa5c"
+result = "ok"
+detail = "void temple_knight_testing_room.npc-spawns.toml line 4: { id = \"sir_kuam_ferentse\", x = 2457, y = 4966 }. Local: 2457-2432=25, 4966-4928=38. Count 1. Matches [25,38 (line 4)]. Read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-ren-itchood"
+claim_hash = "d40d354ee3"
+result = "ok"
+detail = "void temple_knight_testing_room.npc-spawns.toml line 6: { id = \"sir_ren_itchood\", x = 2443, y = 4956 }. Local: 2443-2432=11, 4956-4928=28. Count 1. Matches [11,28 (line 6)]. Read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-spishyus"
+claim_hash = "29e47e3d35"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml (commit e235f58; read from working tree, not pinned commit) line 2: { id = \"sir_spishyus\", x = 2488, y = 4973 }. Only one sir_spishyus row. Local = (2488-2432, 4973-4928) = (56, 45), inside the square bounds. Numbers checked: count 1, local 56, 45, line 2; all match. Row has no level field, so no level prefix. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tinley"
+claim_hash = "0472ff1aa3"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml (commit e235f58; read from working tree, not pinned commit) line 5: { id = \"sir_tinley\", x = 2476, y = 4958 }. Only one sir_tinley row. Local = (2476-2432, 4958-4928) = (44, 30), inside the square bounds. Numbers checked: count 1, local 44, 30, line 5; all match. Row has no level field, so no level prefix. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rd-observer-room-1"
+claim_hash = "9ae940d368"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml (working tree, not checked at e235f58): Grep finds no 'rd_observer' rows in the directory. Line 2 is { id = 'sir_spishyus', x = 2488, y = 4973 }, so local 2488-2432=56, 4973-4928=45. Square bounds 2432/4928 = (38,77)*64. All 7 rows fall within x 2443-2488, z 4939-4981. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rd-observer-room-3"
+claim_hash = "afb9981642"
+result = "ok"
+detail = "Void temple_knight_testing_room.npc-spawns.toml (working tree, not checked at e235f58): no 'rd_observer' rows. Line 4 is { id = 'sir_kuam_ferentse', x = 2457, y = 4966 }, so local 25,38 (2457-2432=25, 4966-4928=38). Square bounds 2432/4928 = (38,77)*64. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rd-observer-room-4"
+claim_hash = "b402b423c8"
+result = "ok"
+detail = "Void temple_knight_testing_room.npc-spawns.toml (working tree, not checked at e235f58): no 'rd_observer' rows. Line 5 is { id = 'sir_tinley', x = 2476, y = 4958 }, so local 44,30 (2476-2432=44, 4958-4928=30). Square bounds 2432/4928 = (38,77)*64. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rd-observer-room-5"
+claim_hash = "bc1b76a969"
+result = "ok"
+detail = "Void temple_knight_testing_room.npc-spawns.toml (working tree, not checked at e235f58): no 'rd_observer' rows. Line 6 is { id = 'sir_ren_itchood', x = 2443, y = 4956 }, so local 11,28 (2443-2432=11, 4956-4928=28). Square bounds 2432/4928 = (38,77)*64. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rd-observer-room-7"
+claim_hash = "465b6ab7eb"
+result = "ok"
+detail = "Void temple_knight_testing_room.npc-spawns.toml (working tree, not checked at e235f58): no 'rd_observer' rows. Line 8 is { id = 'ms_hynn_terprett', x = 2451, y = 4939 }, so local 19,11 (2451-2432=19, 4939-4928=11). Square bounds 2432/4928 = (38,77)*64. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"

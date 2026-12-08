@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:full_twig"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rabbit-air-rune-temple"
+kind = "void"
+ref = "data/area/misthalin/varrock/air_rune_temple/air_rune_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-regicide-rabbit"
 kind = "void"
 ref = "data/area/misthalin/varrock/air_rune_temple/air_rune_temple.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l44_75.jm2:1"
 [[facts]]
 id = "npc-rabbit-air-rune-temple"
 section = "spawns"
-claim = "Spawns of rabbit_air_rune_temple: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:7,27 0:31,14 0:31,49 0:42,31]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_air_rune_temple inside this mapsquare (world x 2816-2879, z 4800-4863; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,27 (line 2) 31,14 (line 3) 31,49 (line 4) 42,31 (line 5)]"
+sources = ["void-npc-rabbit-air-rune-temple"]
 status = "gap"
 see = "npcs/rabbit_air_rune_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-regicide-rabbit"
 section = "spawns"
-claim = "Spawns of regicide_rabbit: 647 file 4. Tiles (level:x,z): 647 [0:7,27 0:31,14 0:31,49 0:42,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named regicide_rabbit; it has rows named rabbit_air_rune_temple (not regicide_rabbit) at Void local x,z (level: prefix only where the Void row has a level field) [7,27 (line 2) 31,14 (line 3) 31,49 (line 4) 42,31 (line 5)]"
+sources = ["void-npc-regicide-rabbit"]
+status = "gap"
 see = "npcs/regicide_rabbit"
 impl = "content/647/maps/n44_75.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:7,27 0:31,14 0:31,49 0:42,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

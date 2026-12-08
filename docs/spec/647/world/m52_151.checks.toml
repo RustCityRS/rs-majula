@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-charmed-warrior"
+claim_hash = "a199f75c9b"
+result = "ok"
+detail = "void e235f58 data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml (read from the working-tree copy; Bash was unavailable so the commit was not re-checked): in-bounds charmed_warrior rows are line 24 (3349,9701; no level) -> local 21,37; line 25 (3343,9688; level 2) -> 2:15,24; line 26 (3367,9713; level 2) -> 2:39,49. Count 3. Rows at lines 7, 22, 23 fall outside the square. Numbers: 3 (count), 21, 37, 15, 24, 39, 49, 2 (level), lines 24/25/26 all match. Bounds 3328/3391/9664/9727 are 52x64 and 151x64 square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-2"
+claim_hash = "369b4cf55f"
+result = "ok"
+detail = "void e235f58 mage_training_arena.npc-spawns.toml (working-tree copy): in-bounds charmed_warrior_2 rows are line 28 (3365,9669; no level) -> local 37,5; line 29 (3339,9675; level 1) -> 1:11,11. Count 2. Line 8 (z 3311) and line 27 (z 9655) fall outside. Numbers: 2 (count), 37, 5, 11, 11, 1 (level), lines 28/29 match. Bounds are square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-3"
+claim_hash = "4c8116cc45"
+result = "ok"
+detail = "void e235f58 mage_training_arena.npc-spawns.toml (working-tree copy): in-bounds charmed_warrior_3 rows are line 32 (3383,9669; no level) -> local 55,5; line 33 (3387,9722; level 1) -> 1:59,58; line 34 (3363,9683; level 2) -> 2:35,19. Count 3. Rows at lines 9, 30, 31 fall outside. Numbers: 3 (count), 55, 5, 59, 58, 35, 19, 1 and 2 (levels), lines 32/33/34 match. Bounds are square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-4"
+claim_hash = "f3d390573f"
+result = "ok"
+detail = "void e235f58 mage_training_arena.npc-spawns.toml (working-tree copy): in-bounds charmed_warrior_4 rows are line 36 (3362,9709; members) -> local 34,45; line 37 (3374,9699; level 1) -> 1:46,35. Count 2. Lines 10 and 35 fall outside. Numbers: 2 (count), 34, 45, 46, 35, 1 (level), lines 36/37 match. Bounds are square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book"
+claim_hash = "dfb9bbcb6f"
+result = "ok"
+detail = "void e235f58 mage_training_arena.npc-spawns.toml (working-tree copy): in-bounds flying_book rows are line 13 (3335,9678; no level) -> local 7,14; line 14 (3351,9720; no level) -> local 23,56; line 15 (3337,9720; level 1) -> 1:9,56. Count 3. Lines 2 and 12 fall outside. Numbers: 3 (count), 7, 14, 23, 56, 9, 56, 1 (level), lines 13/14/15 match. Bounds are square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book-2"
+claim_hash = "8daf84bcdf"
+result = "ok"
+detail = "void e235f58 mage_training_arena.npc-spawns.toml (working-tree copy): in-bounds flying_book_2 rows are line 17 (3339,9692; level 1) -> local 1:11,28; line 18 (3349,9721; level 2) -> local 2:21,57. Count 2. Lines 3, 4 and 16 fall outside. Numbers: 2 (count), 11, 28, 21, 57, 1 and 2 (levels), lines 17/18 match. Bounds are square arithmetic, not source values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-magictraining-flying-book"
+claim_hash = "7025eff544"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree because Bash is unavailable, so the e235f58 blob was not checked directly. No row named magictraining_flying_book exists. In-bounds flying_book rows: line 13 x=3335 y=9678 (local 7,14, no level); line 14 x=3351 y=9720 (local 23,56, no level); line 15 x=3337 y=9720 level=1 (local 1:9,56). Line 12 (3375,9640) is outside z 9664-9727, so it is excluded. Numbers checked: 3328, 3391, 9664, 9727, 7, 14, 23, 56, 9, 56, 13, 14, 15, 1 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-flying-book2"
+claim_hash = "4b505598b8"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree (e235f58 blob not checked directly). No row named magictraining_flying_book2 exists. In-bounds flying_book_2 rows: line 17 x=3339 y=9692 level=1 (local 1:11,28); line 18 x=3349 y=9721 level=2 (local 2:21,57). Line 16 (y=9636) and lines 3-4 (y 3308/3318) are outside the bounds. Numbers checked: 3328, 3391, 9664, 9727, 1, 11, 28, 2, 21, 57, 17, 18 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes"
+claim_hash = "c767d7ceb4"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree (e235f58 blob not checked directly). No row named magictraining_ghost_shoes exists. In-bounds charmed_warrior rows: line 24 x=3349 y=9701 no level (local 21,37); line 25 x=3343 y=9688 level=2 (local 2:15,24); line 26 x=3367 y=9713 level=2 (local 2:39,49). Line 22 (y=9631), line 23 (y=9650) and line 7 (y=3304) are outside the bounds. Numbers checked: 3328, 3391, 9664, 9727, 21, 37, 2, 15, 24, 39, 49, 24, 25, 26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes2"
+claim_hash = "f3635896ed"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree (e235f58 blob not checked directly). No row named magictraining_ghost_shoes2 exists. In-bounds charmed_warrior_2 rows: line 28 x=3365 y=9669 no level (local 37,5); line 29 x=3339 y=9675 level=1 (local 1:11,11). Line 27 (y=9655) is outside the bounds. Numbers checked: 3328, 3391, 9664, 9727, 37, 5, 1, 11, 11, 28, 29 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes3"
+claim_hash = "e10f9e20e0"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree (e235f58 blob not checked directly). No row named magictraining_ghost_shoes3 exists. In-bounds charmed_warrior_3 rows: line 32 x=3383 y=9669 no level (local 55,5); line 33 x=3387 y=9722 level=1 (local 1:59,58); line 34 x=3363 y=9683 level=2 (local 2:35,19). Lines 30 (y=9652) and 31 (y=9650) are outside the bounds. Numbers checked: 3328, 3391, 9664, 9727, 55, 5, 1, 59, 58, 2, 35, 19, 32, 33, 34 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes4"
+claim_hash = "9bdd9dea21"
+result = "ok"
+detail = "Source: void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml, read from the working tree (e235f58 blob not checked directly). No row named magictraining_ghost_shoes4 exists. In-bounds charmed_warrior_4 rows: line 36 x=3362 y=9709 no level (local 34,45); line 37 x=3374 y=9699 level=1 (local 1:46,35). Line 35 (y=9623) is outside the bounds. Numbers checked: 3328, 3391, 9664, 9727, 34, 45, 1, 46, 35, 36, 37 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

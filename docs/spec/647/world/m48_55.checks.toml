@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "47c30874ef"
+result = "ok"
+detail = "289 n48_55.jm2 lines 3,5,6,7,9,10 are skeleton_armed at level 0 tiles (9,31) (30,49) (31,47) (32,46) (34,47) (34,50): 6 spawns, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mage-of-zamorak-wilderness"
+claim_hash = "790e249891"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 line 61: mage_of_zamorak_wilderness at x=3107, y=3555 = local 35,35 (square origin 3072,3520). It is the only mage row in the square's bounds. 289 content/289/maps/n48_55.jm2 has no mage_of_zamorak_wilderness line (grep: no match). Numbers checked: 1 (count), 35, 35 (local), 61 (line). All match. Void and 289 are code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "d31dacdd2c"
+result = "ok"
+detail = 'Count: 289 n48_55.jm2 has 8 skeleton_unarmed lines (1, 2, 4, 8, 11, 12, 13, 14), matching 289 8. Void npc-spawns.toml has 2 in bounds: line 69 (3106,3548 = local 34,28) and line 74 (3116,3524 = local 44,4), matching Void 2. Tiles: 289 0 0 11, 0 2 12, 0 24 39, 0 34 28, 0 35 8, 0 40 18 are lines 1, 2, 4, 8, 11, 12, all as claimed; the +2 are 0 44 4 (line 13) and 0 45 12 (line 14). Void working tree, not byte-checked against e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "1c77db8c19"
+result = "ok"
+detail = 'Count: 289 o48_55.jm2 has 6 coins lines (1-6) matching 289 6; Void item-spawns.toml has 6 in bounds, lines 57-62, matching Void 6. Tiles: 289 0 25 58, 0 26 44, 0 27 37, 0 27 52, 0 31 28, 0 36 14 are lines 1-6. Void lines 57 (3108,3534 = local 36,14), 58 (3103,3548 = 31,28), 59 (3099,3557 = 27,37), 60 (3098,3564 = 26,44), 61 (3099,3572 = 27,52), 62 (3097,3578 = 25,58) match the claimed local tiles. delay = 100 on all six Void rows, as claimed. Void working tree, not byte-checked against e235f58.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "7ba7fe515e"
+result = "wrong"
+detail = "289 content/289/maps/n48_55.jm2 line 5 '0 30 49: skeleton_armed': no skeleton_armed2 row; the tile 30,49 holds skeleton_armed. Void data/area/wilderness/wilderness.npc-spawns.toml line 66 (3102,3569 -> local 30,49) names skeleton_axe_shield. Neither source contains skeleton_armed2. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "5075dc3030"
+result = "wrong"
+detail = "289 content/289/maps/n48_55.jm2 line 6 '0 31 47: skeleton_armed': no skeleton_armed3 row; the tile 31,47 holds skeleton_armed. Void data/area/wilderness/wilderness.npc-spawns.toml line 67 (3103,3567 -> local 31,47) names skeleton_sword_shield. Neither source contains skeleton_armed3. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "96204975f6"
+result = "wrong"
+detail = "289 content/289/maps/n48_55.jm2 line 7 '0 32 46: skeleton_armed': no skeleton_armed4 row; the tile 32,46 holds skeleton_armed. Void data/area/wilderness/wilderness.npc-spawns.toml line 68 (3104,3566 -> local 32,46) names skeleton_longsword. Neither source contains skeleton_armed4. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "485df7383a"
+result = "wrong"
+detail = "289 content/289/maps/n48_55.jm2 line 9 '0 34 47: skeleton_armed': no skeleton_armed5 row; the tile 34,47 holds skeleton_armed. Void data/area/wilderness/wilderness.npc-spawns.toml line 70 (3106,3567 -> local 34,47) names skeleton_flail. Neither source contains skeleton_armed5. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "4b9b0fa275"
+result = "unresolved"
+detail = "Count 1 and tile 30,49 match Void data/area/wilderness/wilderness.npc-spawns.toml line 66 (3102,3569 -> local 30,49; only skeleton_axe_shield row in the square). 289 content/289/maps/n48_55.jm2 line 5 '0 30 49: skeleton_armed' disagrees on the name at the same tile. Only two sources exist and they disagree, so no third source settles it. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "fbc30e1578"
+result = "unresolved"
+detail = "Count 1 and tile 34,47 match Void data/area/wilderness/wilderness.npc-spawns.toml line 70 (3106,3567 -> local 34,47). 289 content/289/maps/n48_55.jm2 line 9 '0 34 47: skeleton_armed' disagrees on the name at the same tile. Only two sources exist and they disagree, so no third source settles it. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "1e5926bd45"
+result = "unresolved"
+detail = "Count 2 and tiles 24,39 and 45,12 match Void data/area/wilderness/wilderness.npc-spawns.toml lines 65 (3096,3559) and 75 (3117,3532). 289 content/289/maps/n48_55.jm2 lines 4 ('0 24 39: skeleton_unarmed') and 14 ('0 45 12: skeleton_unarmed') disagree on the name at both tiles. No third source. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "fd4ff7c009"
+result = "unresolved"
+detail = "Count 1 and tile 32,46 match Void data/area/wilderness/wilderness.npc-spawns.toml line 68 (3104,3566 -> local 32,46). 289 content/289/maps/n48_55.jm2 line 7 '0 32 46: skeleton_armed' disagrees on the name at the same tile. No third source. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "abd889dd45"
+result = "unresolved"
+detail = "Count 2 and tiles 9,31 and 34,50 match Void data/area/wilderness/wilderness.npc-spawns.toml lines 64 (3081,3551) and 71 (3106,3570). 289 content/289/maps/n48_55.jm2 lines 3 ('0 9 31: skeleton_armed') and 10 ('0 34 50: skeleton_armed') disagree on the name at both tiles. No third source. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "aa10f80812"
+result = "unresolved"
+detail = "Count 2 and tiles 2,12 and 35,8 match Void data/area/wilderness/wilderness.npc-spawns.toml lines 63 (3074,3532) and 72 (3107,3528). 289 content/289/maps/n48_55.jm2 lines 2 ('0 2 12: skeleton_unarmed') and 11 ('0 35 8: skeleton_unarmed') disagree on the name at both tiles. No third source. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "d2f508653f"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (working tree, pinned @e235f58 not checked): line 62 skeleton_shield_helmet x=3072 y=3531 -> local 0,11; line 73 skeleton_shield_helmet x=3112 y=3538 -> local 40,18. Only these two rows exist, so Void 2 matches. 289 content/289/maps/n48_55.jm2 has no skeleton_shield_helmet row; it has 8 skeleton_unarmed rows (0:0,11 0:2,12 0:24,39 0:34,28 0:35,8 0:40,18 0:44,4 0:45,12). Numbers 2, 0, 11, 40, 18, 62, 73, 8 all found. Mapsquare bounds 3072/3135/3520/3583 are scope, not source facts; 3135 and 3583 do not appear in the sources, but every spawn lies inside them. Void is later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "41255c213f"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 67 skeleton_sword_shield x=3103 y=3567 -> local 31,47; only row, so Void 1 matches. 289 n48_55.jm2 has no skeleton_sword_shield row; it has 6 skeleton_armed rows (0:9,31 0:30,49 0:31,47 0:32,46 0:34,47 0:34,50, file lines 3,5,6,7,9,10). Numbers 1, 31, 47, 67, 6 all found. Bounds as above. Void/289 code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "97d2245379"
+result = "ok"
+detail = "289 n48_55.jm2 has no skeleton_unagressive2 row; it has 8 skeleton_unarmed rows (0:0,11 0:2,12 0:24,39 0:34,28 0:35,8 0:40,18 0:44,4 0:45,12). Void wilderness.npc-spawns.toml has no skeleton_unagressive2 row; it has skeleton_helmet at line 65 x=3096 y=3559 -> local 24,39 and line 75 x=3117 y=3532 -> local 45,12. Numbers 8, 24, 39, 45, 12, 65, 75 all found. Bounds as above. Not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "9abe681405"
+result = "ok"
+detail = "289 n48_55.jm2 has no skeleton_unarmed3 row; it has 8 skeleton_unarmed rows as above. Void wilderness.npc-spawns.toml has no skeleton_unarmed3 row; it has skeleton_unarmed at line 69 x=3106 y=3548 -> local 34,28 and line 74 x=3116 y=3524 -> local 44,4. Numbers 8, 34, 28, 44, 4, 69, 74 all found. Bounds as above. Not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "f6f3a9b79c"
+result = "ok"
+detail = "289 n48_55.jm2 has no skeleton_unarmed4 row; it has 8 skeleton_unarmed rows as above. Void wilderness.npc-spawns.toml has no skeleton_unarmed4 row; it has skeleton_shield at line 63 x=3074 y=3532 -> local 2,12 and line 72 x=3107 y=3528 -> local 35,8. Numbers 8, 2, 12, 35, 8, 63, 72 all found. Bounds as above. Not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

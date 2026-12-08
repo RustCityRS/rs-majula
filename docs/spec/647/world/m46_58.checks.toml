@@ -1,0 +1,74 @@
+[[checks]]
+fact = "npc-man"
+claim_hash = "70bfe89c63"
+result = "ok"
+detail = "289 n46_58.jm2 line 4: '0 30 30: man' (one man in the file). Matches 289 1 at 0:30,30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "c1cf4a63b0"
+result = "ok"
+detail = "289 n46_58.jm2 line 5: '0 33 41: skeleton_armed'; line 6: '0 36 51: skeleton_armed'. Matches 289 2 at 0:33,41 and 0:36,51."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-drunken-musician"
+claim_hash = "f4fd30967f"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 19: drunken_musician x=3003 y=3739, which is local 59,27 (3003-2944, 3739-3712). It is the only drunken_musician row in the square; a repo-wide search for in-square rows found no others. The 289 map content/289/maps/n46_58.jm2 has no drunken_musician (full file read, 9 spawns). Numbers checked: count 1, local 59,27, line 19. Void was read from the working tree at ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "6c96910e92"
+result = "ok"
+detail = "289 content/289/maps/n46_58.jm2 lines 1,2,3,7,8,9 are ghost at level 0: 18,43; 24,37; 24,49; 41,37; 41,49; 46,43. That is 6 ghosts, and the file has no other ghost rows. Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml lines 45-50 are ghost at local 18,43; 24,37; 24,49; 41,37; 41,49; 46,43 (world 2962,3755 etc.). That is 6 rows. The repo-wide search for in-square ghost rows found only these 6. Numbers checked: 289 count 6, Void count 6, levels 0, lines 45-50 and 1,2,3,7,8,9. Void was read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ian"
+claim_hash = "fa8dbac358"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 246: ian x=2967 y=3765, which is local 23,53 (2967-2944, 3765-3712). It is the only ian row in the square (repo-wide in-square search). The 289 map content/289/maps/n46_58.jm2 has no ian (full file read). Numbers checked: count 1, local 23,53, line 246. Void was read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "fed343382e"
+result = "ok"
+detail = "289 content/289/maps/o46_58.jm2 (full file): line 1 '0 34 51: bones 1' and line 2 '0 36 52: bones 1', so 2 ground bones. Void data/area/wilderness/wilderness.item-spawns.toml line 46: bones x=2978 y=3763 (local 34,51, delay 100). Line 45: bones x=2980 y=3764 (local 36,52, delay 100). Those are the only bones rows in the square; line 38 (2969,3689) is outside it. Numbers checked: count 2, local 34,51 and 36,52, delay 100 on both, lines 45 and 46. Void was read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rest-musician-wilderness-west"
+claim_hash = "e68c4d7be5"
+result = "ok"
+detail = "289 content/289/maps/n46_58.jm2 has 9 spawn lines (lines 1-9), none named rest_musician_wilderness_west or any rest_musician name. Void data/area/wilderness/wilderness.npc-spawns.toml (working tree, e235f58 not checked out) has no row named rest_musician_wilderness_west; line 19 is drunken_musician at x=3003, y=3739, which is local 59,27 in square 46,58 (3003-2944=59, 3739-3712=27), no level field. Numbers: 59, 27, line 19 all match; 0 level only in 289 lines."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "ed4729a850"
+result = "ok"
+detail = "Void working-tree wilderness.npc-spawns.toml has exactly 2 skeleton_mace_shield rows inside square 46,58: line 20 at x=2977, y=3753 (local 33,41) and line 21 at x=2980, y=3763 (local 36,51). Other skeleton_mace_shield rows in that file (x=3081+, x=3143+) are outside x 2944-3007. The 289 file has no skeleton_mace_shield; lines 5 and 6 are '0 33 41: skeleton_armed' and '0 36 51: skeleton_armed', and there are no other spawn lines at those tiles. Numbers: 2 rows, 33,41, 36,51, lines 20, 21, 5, 6, level 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilderness-capeseller-2"
+claim_hash = "2856c42288"
+result = "ok"
+detail = "289 content/289/maps/n46_58.jm2 has no spawn named wilderness_capeseller_2. Void wilderness.npc-spawns.toml (working tree) has no row named wilderness_capeseller_2; a Grep of all of void/data finds no rest_musician or capeseller rows. Line 246 is ian at x=2967, y=3765, which is local 23,53 (2967-2944=23, 3765-3712=53), no level field. Numbers: 23, 53, line 246 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

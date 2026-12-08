@@ -1,0 +1,241 @@
+[[checks]]
+fact = "npc-animated-spade"
+claim_hash = "ab0e7a8129"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml line 342: animated_spade x=3308 y=5565, which is local (44,61) in bounds 3264-3327 / 5504-5567. Only in-bounds row, so count 1 matches. Other animated_spade rows (lines 335-341) are at x 3176-3187, outside the square. No level field. Numbers checked: 1, 44, 61, 342. Bounds are the mapsquare definition, not in the source. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-black-dragon"
+claim_hash = "674682cc90"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 269-274 are the six in-bounds rows, giving local (35,35) (36,47) (37,44) (37,60) (47,57) (49,51). Lines 265-268 are at z 5448-5461, outside. Numbers checked: 6, 35, 35, 269, 36, 47, 270, 37, 44, 271, 37, 60, 272, 47, 57, 273, 49, 51, 274. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-big-wolf"
+claim_hash = "ae8ae8ad04"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 21-24 are the four in-bounds rows: (3288,5529)->(24,25), (3297,5518)->(33,14), (3304,5509)->(40,5), (3322,5517)->(58,13). Count 4. Numbers checked: 4, 24, 25, 21, 33, 14, 22, 40, 5, 23, 58, 13, 24. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-big-wolf-2"
+claim_hash = "403bd38be2"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 25-27 are the three in-bounds rows: (3285,5512)->(21,8), (3312,5509)->(48,5), (3324,5513)->(60,9). Count 3. Numbers checked: 3, 21, 8, 25, 48, 5, 26, 60, 9, 27. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug"
+claim_hash = "eb097215da"
+result = "ok"
+detail = "Void entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml: cave_bug rows in bounds are lines 3,5,6,7,10,11,13,15,16,17,19,20,22,24,25, giving (4,49) (6,46) (7,42) (8,51) (13,42) (14,54) (16,52) (19,40) (19,54) (20,50) (21,47) (23,34) (24,41) (25,43) (26,36). Count 15. Lines 4,8,9,12,14,18,21,23 are cave_bug_green. Dorgesh-Kaan and Lumbridge rows are outside the square. Numbers checked: 15, plus each local pair and line number. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug-green"
+claim_hash = "687144af0f"
+result = "ok"
+detail = "Void entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml cave_bug_green rows in bounds are lines 4,8,9,12,14,18,21,23, giving (5,49) (9,42) (9,54) (16,42) (18,52) (21,39) (24,34) (25,40). Count 8. Numbers checked: 8 and each local pair and line number. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dire-wolf"
+claim_hash = "6bb6f68a7d"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 51-57 are the seven in-bounds dire_wolf rows: (3300,5529)->(36,25), (3309,5537)->(45,33), (3310,5524)->(46,20), (3310,5546)->(46,42), (3311,5518)->(47,14), (3320,5550)->(56,46), (3321,5539)->(57,35). Count 7. Numbers checked: 7, each local pair, and lines 51-57. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-crypt-spider"
+claim_hash = "42ab16937e"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 262-264 are the three in-bounds giant_crypt_spider rows: (3271,5516)->(7,12), (3271,5532)->(7,28), (3276,5516)->(12,12). Count 3. Numbers checked: 3, 7, 12, 28, 262, 263, 264. Bounds are the mapsquare definition. Read from working tree; blob at e235f58 not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon"
+claim_hash = "fa94712380"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml line 477 { id = green_dragon, x = 3314, y = 5558 } gives local 50,54 (3314-3264, 5558-5504). Lines 475 (z 5461) and 476 (z 5455) are outside the square. Count 1. Rows have no level field. Numbers checked: 3264/3327/5504/5567 (square bounds from 51,86), count 1, tile 50,54, line 477 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-3"
+claim_hash = "8e2c1638f0"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml line 277 { id = green_dragon_3, x = 3296, y = 5560 } gives local 32,56 (3296-3264, 5560-5504). It is the only green_dragon_3 row in this file in the square. Numbers checked: 3264/3327/5504/5567 (square bounds), count 1, tile 32,56, line 277 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-4"
+claim_hash = "172e0bdf3b"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml line 278 { id = green_dragon_4, x = 3298, y = 5543 } gives local 34,39 (3298-3264, 5543-5504). It is the only green_dragon_4 row in this file in the square. Numbers checked: 3264/3327/5504/5567 (square bounds), count 1, tile 34,39, line 278 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly"
+claim_hash = "6657281f73"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 135-139 give local tiles: 135 (3269,5529) = 5,25; 136 (3270,5536) = 6,32; 137 (3272,5511) = 8,7; 138 (3278,5518) = 14,14; 139 (3278,5536) = 14,32. Lines 132-134 are outside the square (z 5454, 5444, 5449). Numbers checked: 3264/3327/5504/5567, count 5, all ten tile coordinates, lines 135-139 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-blue"
+claim_hash = "8e25cc2952"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml line 151 (3275,5520) = local 11,16 and line 152 (3280,5528) = local 16,24. Lines 146-150 are outside the square (z 5447, 5444, 5456, 5454, 5458). Line 153 is jelly_grey and is not counted. Numbers checked: 3264/3327/5504/5567, count 2, tiles 11,16 and 16,24, lines 151 and 152 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-green"
+claim_hash = "e939d3498c"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 142-145 give local tiles: 142 (3273,5528) = 9,24; 143 (3275,5514) = 11,10; 144 (3278,5523) = 14,19; 145 (3279,5533) = 15,29. Lines 140-141 are outside the square (z 5453, 5461). Numbers checked: 3264/3327/5504/5567, count 4, all eight tile coordinates, lines 142-145 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "f28cfd7f50"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 85-88 give local tiles: 85 (3274,5517) = 10,13; 86 (3275,5537) = 11,33; 87 (3279,5526) = 15,22; 88 (3281,5532) = 17,28. Lines 75-84 are outside the square (z 5450 to 5474 range). Numbers checked: 3264/3327/5504/5567, count 4, all eight tile coordinates, lines 85-88 all match. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-hound"
+claim_hash = "d8ba87072f"
+result = "ok"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58 (checked in the working tree, not the pinned commit): 40 shadow_hound rows at lines 205-244, all inside x 3264-3327 / z 5504-5567 (x 3283-3324, z 5508-5548). Claim tiles match: line 205 (3283,5510) -> 19,6; line 206 -> 22,23; line 207 -> 23,9; line 208 -> 23,20; line 209 -> 24,7; line 210 -> 25,10; line 211 -> 26,26; line 212 -> 28,26; line 213 -> 29,19; line 214 -> 31,13; line 215 -> 33,17; line 216 -> 34,13; line 217 -> 36,5; line 218 -> 36,13; line 219 -> 38,6; line 220 -> 38,22; line 221 -> 39,30; line 222 -> 41,4; line 223 -> 44,21; line 224 -> 44,40. Rows have no level field. Numbers: 40 rows, 20 listed tiles plus 20 more, base 3264/5504; all verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-barrows-giantspider"
+claim_hash = "0ecefe65cb"
+result = "ok"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml lines 262-264: giant_crypt_spider at (3271,5516) = local 7,12; (3271,5532) = local 7,28; (3276,5516) = local 12,12. Grep of the whole Void repo finds no barrows_giantspider. Numbers: line 262/263/264 and local 7,12 / 7,28 / 12,12 match (local = world minus 3264/5504). No level fields in these rows. The square bounds 3264-3327 and 5504-5567 are not in the source; they follow from square 51,86 (51*64, 86*64). Read from the working tree at ~/src/void, not confirmed against commit e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chickenquest-baby-black-dragon"
+claim_hash = "589a9a9cb7"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 269-274: baby_black_dragon at (3299,5539)=35,35; (3300,5551)=36,47; (3301,5548)=37,44; (3301,5564)=37,60; (3311,5561)=47,57; (3313,5555)=49,51. Lines 265-268 are outside the square (y<5504). Grep finds no chickenquest_baby_black_dragon in Void. All numbers match (local = world minus 3264/5504). Square bounds are derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-direwolf"
+claim_hash = "a696c3ea64"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 51-57: dire_wolf at (3300,5529)=36,25; (3309,5537)=45,33; (3310,5524)=46,20; (3310,5546)=46,42; (3311,5518)=47,14; (3320,5550)=56,46; (3321,5539)=57,35. All 7 rows and their line numbers match. Grep finds no direwolf in Void. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon4"
+claim_hash = "e376430cf5"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml line 277: green_dragon_3 at (3296,5560)=32,56. It is the only green_dragon_3 row in the file. Grep finds no green_dragon4 in Void. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon5"
+claim_hash = "ecdad9aa8c"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml line 278: green_dragon_4 at (3298,5543)=34,39. It is the only green_dragon_4 row in the file. Grep finds no green_dragon5 in Void. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-1638"
+claim_hash = "3fecca8f06"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 142-145: jelly_green at (3273,5528)=9,24; (3275,5514)=11,10; (3278,5523)=14,19; (3279,5533)=15,29. Lines 140-141 are outside the square (y<5504). Grep finds no jelly_1638. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-1639"
+claim_hash = "41c2c320aa"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 151-152: jelly_blue at (3275,5520)=11,16; (3280,5528)=16,24. Lines 146-150 are outside the square (y<5504). Grep finds no jelly_1639. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-possessed-spade"
+claim_hash = "d68f6c56da"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml line 342: animated_spade at (3308,5565)=44,61. The other animated_spade rows (lines 335-341) are outside the square (y<5504). Grep finds no lotr_possessed_spade. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-molanisk-giant-cave-bug"
+claim_hash = "810c5eb1c0"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml lines 4, 8, 9, 12, 14, 18, 21, 23 are cave_bug_green at (3269,5553)=5,49; (3273,5546)=9,42; (3273,5558)=9,54; (3280,5546)=16,42; (3282,5556)=18,52; (3285,5543)=21,39; (3288,5538)=24,34; (3289,5544)=25,40. These are the only in-square cave_bug_green rows, and all 8 match the claim's line numbers and coordinates. Grep finds no molanisk_giant_cave_bug. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "b4d7e2cc00"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 85-88: poison_spider at (3274,5517)=10,13; (3275,5537)=11,33; (3279,5526)=15,22; (3281,5532)=17,28. Lines 75-84 are outside the square (y<5504). Grep finds no poisonspider. Numbers match. Square bounds derived, not in source. Working tree read, not confirmed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-dog-wild"
+claim_hash = "90c9a56b57"
+result = "wrong"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58: no row named shadow_dog_wild. Lines 205-244 are 40 rows with id shadow_hound at local-matching tiles (3283,5510 = 19,6 ... 3324,5516 = 60,12), so the same 40 positions are listed under a different id. Claim count 40 vs source 40 rows. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-cave-bug"
+claim_hash = "eddf5dd941"
+result = "wrong"
+detail = "void data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml@e235f58, section '# Chaos Tunnels' lines 3-25: the 15 matching tiles are id cave_bug (e.g. line 3 cave_bug 3268,5553 = 4,49; line 5 = 6,46; line 6 = 7,42), not swamp_cave_bug. Claim count 15 vs source 15 cave_bug rows. The only swamp_cave_bug hit in void/data is an icon item key in data/entity/player/modal/icon.items.toml:513, not a spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolfpack-leader"
+claim_hash = "b9b43a5757"
+result = "wrong"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58: no row named wolfpack_leader. Lines 21-24 are 4 rows with id big_wolf at 3288,5529 (24,25); 3297,5518 (33,14); 3304,5509 (40,5); 3322,5517 (58,13). Claim count 4 vs source 4 rows; positions match, id differs. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolfpack-leader-whiter"
+claim_hash = "bbe3c829c9"
+result = "wrong"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58: no row named wolfpack_leader_whiter. Lines 25-27 are 3 rows with id big_wolf_2 at 3285,5512 (21,8); 3312,5509 (48,5); 3324,5513 (60,9). Claim count 3 vs source 3 rows; positions match, id differs. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"

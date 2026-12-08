@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-junior-cadet-mina"
+claim_hash = "2318c25973"
+result = "ok"
+detail = "Void data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml line 21 (working-tree copy; I could not run git to confirm the e235f58 blob directly): { id = \"junior_cadet_mina\", x = 3872, y = 5917 }. Local = (3872-3840, 5917-5888) = (32, 29), inside world x 3840-3903, z 5888-5951. Other junior_cadet_mina rows are at x 3744, 4000, 4128 (outside this square). Row has no level field, so no level prefix. Numbers checked: count 1 (one row in square), local 32,29, line 21, world bounds 3840/3903/5888/5951 (matches mapsquare 60,92 = 60*64, 92*64). Void is later code, so no source-late judgement applied."
+checked = "2026-12-07"
+by = "haiku-5.5"

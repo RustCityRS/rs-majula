@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-head-wizard"
+claim_hash = "b318a3849a"
+result = "ok"
+detail = "s289-n content/289/maps/n48_149.jm2 line 1: '0 31 35: head_wizard' (one head_wizard, level 0, local 31,35). The Void wizards_tower.npc-spawns.toml has no head_wizard row. Later 289 code, not a May 2011 source; the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ghostskull"
+claim_hash = "4af5ecfac4"
+result = "ok"
+detail = "s289-o content/289/maps/o48_149.jm2 line 1: '0 48 31: ghostskull 1' (one ground spawn, level 0, local 48,31). Later 289 code, not a May 2011 dated source; the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "5bfff1c981"
+result = "ok"
+detail = "289 content/289/maps/n48_149.jm2 line 3: '0 37 33: chicken' (1 chicken, level 0, local 37,33). Void data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml (working tree, not e235f58) line 9: chicken x=3109 y=9569, no level field; local 3109-3072=37, 9569-9536=33. Only chicken row in the square. Numbers: 289 1, Void 1, 0, 37, 33, line 9 all match. Bounds 3072-3135 / 9536-9599 are the square's definition (48*64, 149*64), not literal in the sources; the 289 file name n48_149 confirms the square. Both sources are later code, judged only for content, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard"
+claim_hash = "2431c95beb"
+result = "ok"
+detail = "289 n48_149.jm2 line 2: '0 37 22: wizard' (1 wizard, local 37,22). Void working-tree file (not e235f58) line 13: wizard x=3109 y=9558, no level field; local 37, 9558-9536=22. Other Void wizard rows (lines 14-19) have y=3157-3168, outside the square. Numbers: 289 1, Void 1, 0, 37, 22, line 13 all match. Bounds are the square definition, as above. Later code, judged for content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sedridor"
+claim_hash = "f3cf320d80"
+result = "unresolved"
+detail = "void data/area/misthalin/wizards_tower/wizards_tower.npc-spawns.toml (working-tree copy, not checked at e235f58): line 8 is { id = \"sedridor\", x = 3103, y = 9571 } with no level field. Local x = 3103-3072 = 31, local z = 9571-9536 = 35, so one spawn at [31,35] matches the claim (count 1, line 8, tile 31,35). s289-n content/289/maps/n48_149.jm2 line 1 is '0 31 35: head_wizard', i.e. the same tile holds head_wizard and the file has no sedridor row, so the two sources disagree on who stands there. No third source settles whether head_wizard and sedridor are the same spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"

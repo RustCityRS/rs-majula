@@ -55,7 +55,12 @@ kind = "289"
 ref = "content/289/maps/n39_72.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-horror-lighthousekeeeper-injured"
+kind = "void"
+ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jossik-dungeon"
 kind = "void"
 ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
 
@@ -105,18 +110,20 @@ impl = "content/647/maps/l39_72.jm2:1"
 [[facts]]
 id = "npc-horror-lighthousekeeeper-injured"
 section = "spawns"
-claim = "Spawns of horror_lighthousekeeeper_injured: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:22,25]; 289 [0:22,25]"
-sources = ["s289-n"]
+claim = "Spawns of horror_lighthousekeeeper_injured inside this mapsquare (world x 2496-2559, z 4608-4671; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:22,25]"
+sources = ["s289-n", "void-npc-horror-lighthousekeeeper-injured"]
 status = "gap"
 see = "npcs/horror_lighthousekeeeper_injured"
 impl = "content/647/maps/n39_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jossik-dungeon"
 section = "spawns"
-claim = "Spawns of jossik_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,25]"
-sources = ["void-npc"]
+claim = "Spawns of jossik_dungeon inside this mapsquare (world x 2496-2559, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,25 (line 4)]. The 289 map file for this square has no spawn named jossik_dungeon; it has rows named horror_lighthousekeeeper_injured (not jossik_dungeon) at level:x,z [0:22,25] (1 rows in the file)"
+sources = ["s289-n", "void-npc-jossik-dungeon"]
 status = "gap"
 see = "npcs/jossik_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

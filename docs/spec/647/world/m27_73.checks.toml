@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-ghost-goblin-cave"
+claim_hash = "f54b2e1388"
+result = "ok"
+detail = "void data/area/kandarin/fishing_guild/goblin_cave/goblin_cave.npc-spawns.toml@e235f58 line 2: { id = \"ghost_goblin_cave\", x = 1761, y = 4708, members = true }. Only one row for this id in the file. Local x = 1761-1728 = 33, local z = 4708-4672 = 36, so [33,36]. No level field on the row, so no level prefix. Mapsquare bounds 1728-1791 / 4672-4735 match 27*64 and 73*64. Numbers checked: 1728, 1791, 4672, 4735, 1, 33, 36, 1761, 4708, line 2; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-shadow-maj-ghost"
+claim_hash = "36638daab2"
+result = "ok"
+detail = "void data/area/kandarin/fishing_guild/goblin_cave/goblin_cave.npc-spawns.toml (working-tree copy; Bash is disabled, so I could not run git show on e235f58): spawns = [ { id = \"ghost_goblin_cave\", x = 1761, y = 4708, members = true } ], line 2, the only row in the file. Local coords vs square origin (1728, 4672): 1761-1728 = 33, 4708-4672 = 36, so [33,36 (line 2)] matches. The row has no level field, so no level: prefix. A repo-wide search of ~/src/void finds no shadow_maj_ghost anywhere. ghost_goblin_cave also appears in goblin_cave.npcs.toml line 1 ([ghost_goblin_cave]). Numbers checked: 33, 36, line 2, 1761, 4708 (1728/4672 are the square origin from the spec header). Caveat: the pinned commit e235f58 was not checked directly."
+checked = "2026-12-08"
+by = "haiku-5.5"

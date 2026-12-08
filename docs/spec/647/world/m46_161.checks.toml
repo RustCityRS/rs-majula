@@ -1,0 +1,97 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (Wayback snapshot 2010-01-24, 'Controls - Inventory', Backpack Inventory section): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Generic for picked-up items, applied here to bones. wiki-game-controls-533770 (revid 533770, 2011-04-29) gives the ground-item primary action as 'Take' and does not mention the backpack. Respawn time and full-inventory message are not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "d3289d9ee6"
+result = "ok"
+detail = "289 content/289/maps/n46_161.jm2 lines 1-8 are all skeleton_armed at level 0: 50,42; 54,38; 54,46; 58,52; 59,43; 60,58; 62,48; 62,53. That is 8 spawns, and the claimed first six tiles plus the two in the +2 tail match. This is 289 code, not a 2011 source, so it confirms the 289 spawn list only; the 2011 gap stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "0e269aa22d"
+result = "ok"
+detail = "289 content/289/maps/o46_161.jm2 lines 1-4 are bones 1 at level 0: 55,36; 58,39; 59,36; 61,39 (count 4). This matches the claimed count and tiles. The Void item-spawns bones are all at z 3920-3924, outside this square. 289 code, not a 2011 dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "4c28b68a0e"
+result = "ok"
+detail = "Void data/area/wilderness/agility_course/wilderness_agility_course.npc-spawns.toml@e235f58: skeleton_flail appears at line 21 (3005,10352 -> local 61,48) inside the square. Line 11 (y=3947) is outside. Count 1 matches. 289 content/289/maps/n46_161.jm2 has no skeleton_flail, as the claim says."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "ce34c1e5bb"
+result = "ok"
+detail = "289 content/289/maps/n46_161.jm2 lines 1-8 are all skeleton_armed (level 0 at 50,42 54,38 54,46 58,52 59,43 60,58 62,48 62,53); no skeleton_armed2. Void data/area/wilderness/agility_course/wilderness_agility_course.npc-spawns.toml has no skeleton_armed* row; skeleton_axe_shield is at lines 15 (2994,10346 = local 50,42) and 22 (3006,10357 = local 62,53). Bounds 2944-3007 / 10304-10367 follow from n46_161 (46*64, 161*64). Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "aa84e09cb5"
+result = "ok"
+detail = "289 content/289/maps/n46_161.jm2 lines 1-8 are all skeleton_armed (8 rows, as listed); no skeleton_armed3. Void wilderness_agility_course.npc-spawns.toml has no skeleton_armed3; skeleton_sword_shield is at lines 19 (3003,10347 = local 59,43) and 20 (3004,10362 = local 60,58). Bounds follow from n46_161. Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "7d4e4fea28"
+result = "ok"
+detail = "289 content/289/maps/n46_161.jm2 lines 1-8 are all skeleton_armed (8 rows, as listed); no skeleton_armed4. Void wilderness_agility_course.npc-spawns.toml has no skeleton_armed4; skeleton_longsword is at line 17 (2998,10350 = local 54,46). Bounds follow from n46_161. Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "58a388f009"
+result = "ok"
+detail = "289 content/289/maps/n46_161.jm2 lines 1-8 are all skeleton_armed; no skeleton_armed5. Void wilderness_agility_course.npc-spawns.toml has no skeleton_armed5; skeleton_flail is at line 21 (3005,10352 = local 61,48). Bounds follow from n46_161. Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "824c0579c2"
+result = "ok"
+detail = "Void wilderness_agility_course.npc-spawns.toml: skeleton_axe_shield appears exactly twice, at lines 15 (2994,10346 = local 50,42) and 22 (3006,10357 = local 62,53), both inside the 2944-3007 / 10304-10367 bounds. 289 content/289/maps/n46_161.jm2 has no skeleton_axe_shield (rows 1-8 are skeleton_armed). Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "17679eacfa"
+result = "ok"
+detail = "Void wilderness_agility_course.npc-spawns.toml: skeleton_longsword appears once, at line 17 (2998,10350 = local 54,46), inside the bounds. 289 content/289/maps/n46_161.jm2 has no skeleton_longsword (rows 1-8 are skeleton_armed). Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "aba1751ec4"
+result = "ok"
+detail = "Void wilderness_agility_course.npc-spawns.toml: skeleton_mace_shield appears at lines 13, 16, 18; lines 16 (2998,10342 = local 54,38) and 18 (3002,10356 = local 58,52) are inside the bounds, and line 13 (y 3942) is outside them. 289 content/289/maps/n46_161.jm2 has no skeleton_mace_shield (rows 1-8 are skeleton_armed). Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "de7d4ab258"
+result = "ok"
+detail = "Void wilderness_agility_course.npc-spawns.toml: skeleton_sword_shield appears at lines 12, 19, 20; lines 19 (3003,10347 = local 59,43) and 20 (3004,10362 = local 60,58) are inside the bounds, and line 12 (y 3944) is outside them. 289 content/289/maps/n46_161.jm2 has no skeleton_sword_shield (rows 1-8 are skeleton_armed). Void read from the working tree, not checked against e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

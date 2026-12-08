@@ -30,7 +30,12 @@ kind = "cache"
 ref = "loc:dugupsoil1_soot"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-wilderness-capeseller-1"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-william"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -80,18 +85,20 @@ impl = "content/647/maps/l50_60.jm2:1"
 [[facts]]
 id = "npc-wilderness-capeseller-1"
 section = "spawns"
-claim = "Spawns of wilderness_capeseller_1: 647 file 1. Tiles (level:x,z): 647 [0:18,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named wilderness_capeseller_1; it has rows named william (not wilderness_capeseller_1) at Void local x,z (level: prefix only where the Void row has a level field) [18,39 (line 245)]"
+sources = ["void-npc-wilderness-capeseller-1"]
+status = "gap"
 see = "npcs/wilderness_capeseller_1"
 impl = "content/647/maps/n50_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-william"
 section = "spawns"
-claim = "Spawns of william: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,39]"
-sources = ["void-npc"]
+claim = "Spawns of william inside this mapsquare (world x 3200-3263, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,39 (line 245)]"
+sources = ["void-npc-william"]
 status = "gap"
 see = "npcs/william"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

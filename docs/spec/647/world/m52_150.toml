@@ -85,7 +85,102 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-alchemy-guardian"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-charmed-warrior"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-charmed-warrior-2"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-charmed-warrior-3"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-charmed-warrior-4"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enchantment-guardian"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-flying-book"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-flying-book-2"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-graveyard-guardian"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-flying-book"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-flying-book2"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-ghost-shoes"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-ghost-shoes2"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-ghost-shoes3"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-ghost-shoes4"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-guard-alchem"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-guard-encha"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-guard-grave"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magictraining-stone-sweeper"
+kind = "void"
+ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sweeper"
 kind = "void"
 ref = "data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58"
 
@@ -172,189 +267,209 @@ impl = "content/647/maps/l52_150.jm2:1"
 [[facts]]
 id = "npc-alchemy-guardian"
 section = "spawns"
-claim = "Spawns of alchemy_guardian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:36,26]"
-sources = ["void-npc"]
+claim = "Spawns of alchemy_guardian inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:36,26 (line 19)]"
+sources = ["void-npc-alchemy-guardian"]
 status = "gap"
 see = "npcs/alchemy_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-charmed-warrior"
 section = "spawns"
-claim = "Spawns of charmed_warrior: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:54,31 2:34,50]"
-sources = ["void-npc"]
+claim = "Spawns of charmed_warrior inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,31 (line 22) 2:34,50 (line 23)]"
+sources = ["void-npc-charmed-warrior"]
 status = "gap"
 see = "npcs/charmed_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-charmed-warrior-2"
 section = "spawns"
-claim = "Spawns of charmed_warrior_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,55]"
-sources = ["void-npc"]
+claim = "Spawns of charmed_warrior_2 inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,55 (line 27)]"
+sources = ["void-npc-charmed-warrior-2"]
 status = "gap"
 see = "npcs/charmed_warrior_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-charmed-warrior-3"
 section = "spawns"
-claim = "Spawns of charmed_warrior_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:22,52 2:39,50]"
-sources = ["void-npc"]
+claim = "Spawns of charmed_warrior_3 inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,52 (line 30) 2:39,50 (line 31)]"
+sources = ["void-npc-charmed-warrior-3"]
 status = "gap"
 see = "npcs/charmed_warrior_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-charmed-warrior-4"
 section = "spawns"
-claim = "Spawns of charmed_warrior_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,23]"
-sources = ["void-npc"]
+claim = "Spawns of charmed_warrior_4 inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,23 (line 35)]"
+sources = ["void-npc-charmed-warrior-4"]
 status = "gap"
 see = "npcs/charmed_warrior_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-enchantment-guardian"
 section = "spawns"
-claim = "Spawns of enchantment_guardian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,47]"
-sources = ["void-npc"]
+claim = "Spawns of enchantment_guardian inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,47 (line 20)]"
+sources = ["void-npc-enchantment-guardian"]
 status = "gap"
 see = "npcs/enchantment_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-flying-book"
 section = "spawns"
-claim = "Spawns of flying_book: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:47,40]"
-sources = ["void-npc"]
+claim = "Spawns of flying_book inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:47,40 (line 12)]"
+sources = ["void-npc-flying-book"]
 status = "gap"
 see = "npcs/flying_book"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-flying-book-2"
 section = "spawns"
-claim = "Spawns of flying_book_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:26,36]"
-sources = ["void-npc"]
+claim = "Spawns of flying_book_2 inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:26,36 (line 16)]"
+sources = ["void-npc-flying-book-2"]
 status = "gap"
 see = "npcs/flying_book_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-graveyard-guardian"
 section = "spawns"
-claim = "Spawns of graveyard_guardian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:34,44]"
-sources = ["void-npc"]
+claim = "Spawns of graveyard_guardian inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:34,44 (line 21)]"
+sources = ["void-npc-graveyard-guardian"]
 status = "gap"
 see = "npcs/graveyard_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magictraining-flying-book"
 section = "spawns"
-claim = "Spawns of magictraining_flying_book: 647 file 1. Tiles (level:x,z): 647 [2:47,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_flying_book; it has rows named flying_book (not magictraining_flying_book) at Void local x,z (level: prefix only where the Void row has a level field) [2:47,40 (line 12)]"
+sources = ["void-npc-magictraining-flying-book"]
+status = "gap"
 see = "npcs/magictraining_flying_book"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:47,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-flying-book2"
 section = "spawns"
-claim = "Spawns of magictraining_flying_book2: 647 file 1. Tiles (level:x,z): 647 [2:26,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_flying_book2; it has rows named flying_book_2 (not magictraining_flying_book2) at Void local x,z (level: prefix only where the Void row has a level field) [2:26,36 (line 16)]"
+sources = ["void-npc-magictraining-flying-book2"]
+status = "gap"
 see = "npcs/magictraining_flying_book2"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:26,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-ghost-shoes"
 section = "spawns"
-claim = "Spawns of magictraining_ghost_shoes: 647 file 2. Tiles (level:x,z): 647 [0:54,31 2:34,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_ghost_shoes; it has rows named charmed_warrior (not magictraining_ghost_shoes) at Void local x,z (level: prefix only where the Void row has a level field) [54,31 (line 22) 2:34,50 (line 23)]"
+sources = ["void-npc-magictraining-ghost-shoes"]
+status = "gap"
 see = "npcs/magictraining_ghost_shoes"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:54,31 2:34,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-ghost-shoes2"
 section = "spawns"
-claim = "Spawns of magictraining_ghost_shoes2: 647 file 1. Tiles (level:x,z): 647 [0:54,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_ghost_shoes2; it has rows named charmed_warrior_2 (not magictraining_ghost_shoes2) at Void local x,z (level: prefix only where the Void row has a level field) [54,55 (line 27)]"
+sources = ["void-npc-magictraining-ghost-shoes2"]
+status = "gap"
 see = "npcs/magictraining_ghost_shoes2"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-ghost-shoes3"
 section = "spawns"
-claim = "Spawns of magictraining_ghost_shoes3: 647 file 2. Tiles (level:x,z): 647 [0:22,52 2:39,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_ghost_shoes3; it has rows named charmed_warrior_3 (not magictraining_ghost_shoes3) at Void local x,z (level: prefix only where the Void row has a level field) [22,52 (line 30) 2:39,50 (line 31)]"
+sources = ["void-npc-magictraining-ghost-shoes3"]
+status = "gap"
 see = "npcs/magictraining_ghost_shoes3"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:22,52 2:39,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-ghost-shoes4"
 section = "spawns"
-claim = "Spawns of magictraining_ghost_shoes4: 647 file 1. Tiles (level:x,z): 647 [0:19,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_ghost_shoes4; it has rows named charmed_warrior_4 (not magictraining_ghost_shoes4) at Void local x,z (level: prefix only where the Void row has a level field) [19,23 (line 35)]"
+sources = ["void-npc-magictraining-ghost-shoes4"]
+status = "gap"
 see = "npcs/magictraining_ghost_shoes4"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-guard-alchem"
 section = "spawns"
-claim = "Spawns of magictraining_guard_alchem: 647 file 1. Tiles (level:x,z): 647 [2:36,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_guard_alchem; it has rows named alchemy_guardian (not magictraining_guard_alchem) at Void local x,z (level: prefix only where the Void row has a level field) [2:36,26 (line 19)]"
+sources = ["void-npc-magictraining-guard-alchem"]
+status = "gap"
 see = "npcs/magictraining_guard_alchem"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:36,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-guard-encha"
 section = "spawns"
-claim = "Spawns of magictraining_guard_encha: 647 file 1. Tiles (level:x,z): 647 [0:36,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_guard_encha; it has rows named enchantment_guardian (not magictraining_guard_encha) at Void local x,z (level: prefix only where the Void row has a level field) [36,47 (line 20)]"
+sources = ["void-npc-magictraining-guard-encha"]
+status = "gap"
 see = "npcs/magictraining_guard_encha"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-guard-grave"
 section = "spawns"
-claim = "Spawns of magictraining_guard_grave: 647 file 1. Tiles (level:x,z): 647 [1:34,44]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_guard_grave; it has rows named graveyard_guardian (not magictraining_guard_grave) at Void local x,z (level: prefix only where the Void row has a level field) [1:34,44 (line 21)]"
+sources = ["void-npc-magictraining-guard-grave"]
+status = "gap"
 see = "npcs/magictraining_guard_grave"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:34,44]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magictraining-stone-sweeper"
 section = "spawns"
-claim = "Spawns of magictraining_stone_sweeper: 647 file 1. Tiles (level:x,z): 647 [2:36,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named magictraining_stone_sweeper; it has rows named sweeper (not magictraining_stone_sweeper) at Void local x,z (level: prefix only where the Void row has a level field) [2:36,38 (line 38)]"
+sources = ["void-npc-magictraining-stone-sweeper"]
+status = "gap"
 see = "npcs/magictraining_stone_sweeper"
 impl = "content/647/maps/n52_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:36,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sweeper"
 section = "spawns"
-claim = "Spawns of sweeper: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:36,38]"
-sources = ["void-npc"]
+claim = "Spawns of sweeper inside this mapsquare (world x 3328-3391, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:36,38 (line 38)]"
+sources = ["void-npc-sweeper"]
 status = "gap"
 see = "npcs/sweeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

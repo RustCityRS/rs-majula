@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-chuck-desert-island"
+claim_hash = "f1e194293b"
+result = "ok"
+detail = "Void data/quest/members/hunt_for_red_raktuber/desert_island/desert_island.npc-spawns.toml line 2: { id = \"chuck_desert_island\", x = 2865, y = 2582 }. Local tile = (2865-2816, 2582-2560) = 49,22, inside this square (x 2816-2879, z 2560-2623). Line 3 (x = 3633, y = 5718) is outside this square, so the count here is 1. Matches 'Void 1' and '[49,22 (line 2)]'. Numbers checked: 1, 49, 22, 2 found; bounds 2816/2879/2560/2623 are the square definition, not source values, and 2865/2582 map to them by subtraction. Read from the working tree; the pinned ref e235f58 was not checked against the working tree (no shell available). Void is later code, so judged on content only, not on date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-peng-rak-polar-bear-palm-tree"
+claim_hash = "c71977015e"
+result = "ok"
+detail = "Grep of ~/src/void for peng_rak_polar_bear_palm_tree finds no match. desert_island.npc-spawns.toml line 2 is { id = \"chuck_desert_island\", x = 2865, y = 2582 }, which is local [49,22] for square (44,40) (2865-2816=49, 2582-2560=22). Line 3 is chuck_desert_island at x=3633, y=5718, outside this square. The Void row has no level field, so no level prefix applies. Numbers: 49 and 22 match the source; 'line 2' matches file line 2. The square bounds 2816, 2879, 2560, 2623 are not in the Void file; they follow from mapsquare (44,40) = 44*64 and 40*64 with 63 added, and the row x=2865 and y=2582 fall inside them. Source was the working-tree file, not verified at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -50,7 +50,82 @@ kind = "cache"
 ref = "loc:minigame_start_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-farmer-blinkin-minesweeper"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farmer-minesweeper"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farmer-minesweeper-2"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farmer-minesweeper-3"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mrs-winkin-minesweeper"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-7125"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-7126"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-7127"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-blinkin"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-minesweeper"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-minesweeper-2"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-minesweeper-3"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-mrs-winkin"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-npc-farmer01"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-npc-farmer02"
+kind = "void"
+ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rabbit-npc-farmer03"
 kind = "void"
 ref = "data/minigame/vinesweeper/vinesweeper.npc-spawns.toml@e235f58"
 
@@ -101,161 +176,178 @@ impl = "content/647/maps/l25_73.jm2:1"
 [[facts]]
 id = "npc-farmer-blinkin-minesweeper"
 section = "spawns"
-claim = "Spawns of farmer_blinkin_minesweeper: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,29]"
-sources = ["void-npc"]
+claim = "Spawns of farmer_blinkin_minesweeper inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,29 (line 34)]"
+sources = ["void-npc-farmer-blinkin-minesweeper"]
 status = "gap"
 see = "npcs/farmer_blinkin_minesweeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farmer-minesweeper"
 section = "spawns"
-claim = "Spawns of farmer_minesweeper: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:8,23 0:8,45 0:11,34 0:22,12 0:22,56 0:41,23 +4]"
-sources = ["void-npc"]
+claim = "Spawns of farmer_minesweeper inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,23 (line 10) 8,45 (line 11) 11,34 (line 12) 22,12 (line 13) 22,56 (line 14) 41,23 (line 15) 41,45 (line 16) 54,56 (line 17) 55,12 (line 18) 55,34 (line 19)]"
+sources = ["void-npc-farmer-minesweeper"]
 status = "gap"
 see = "npcs/farmer_minesweeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farmer-minesweeper-2"
 section = "spawns"
-claim = "Spawns of farmer_minesweeper_2: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:11,12 0:19,23 0:19,45 0:44,12 0:44,34 0:44,56 +2]"
-sources = ["void-npc"]
+claim = "Spawns of farmer_minesweeper_2 inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,12 (line 20) 19,23 (line 21) 19,45 (line 22) 44,12 (line 23) 44,34 (line 24) 44,56 (line 25) 52,23 (line 26) 52,45 (line 27)]"
+sources = ["void-npc-farmer-minesweeper-2"]
 status = "gap"
 see = "npcs/farmer_minesweeper_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farmer-minesweeper-3"
 section = "spawns"
-claim = "Spawns of farmer_minesweeper_3: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:11,56 0:21,34 0:30,23 0:30,45 0:33,12 0:33,56]"
-sources = ["void-npc"]
+claim = "Spawns of farmer_minesweeper_3 inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,56 (line 28) 21,34 (line 29) 30,23 (line 30) 30,45 (line 31) 33,12 (line 32) 33,56 (line 33)]"
+sources = ["void-npc-farmer-minesweeper-3"]
 status = "gap"
 see = "npcs/farmer_minesweeper_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mrs-winkin-minesweeper"
 section = "spawns"
-claim = "Spawns of mrs_winkin_minesweeper: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,34]"
-sources = ["void-npc"]
+claim = "Spawns of mrs_winkin_minesweeper inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 35)]"
+sources = ["void-npc-mrs-winkin-minesweeper"]
 status = "gap"
 see = "npcs/mrs_winkin_minesweeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-7125"
 section = "spawns"
-claim = "Spawns of rabbit_7125: 647 file 3. Tiles (level:x,z): 647 [0:15,6 0:31,58 0:58,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_7125; it has rows named rabbit_minesweeper (not rabbit_7125) at Void local x,z (level: prefix only where the Void row has a level field) [15,6 (line 2) 31,58 (line 3) 58,33 (line 4)]"
+sources = ["void-npc-rabbit-7125"]
+status = "gap"
 see = "npcs/rabbit_7125"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:15,6 0:31,58 0:58,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-7126"
 section = "spawns"
-claim = "Spawns of rabbit_7126: 647 file 3. Tiles (level:x,z): 647 [0:6,30 0:33,6 0:49,58]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_7126; it has rows named rabbit_minesweeper_2 (not rabbit_7126) at Void local x,z (level: prefix only where the Void row has a level field) [6,30 (line 5) 33,6 (line 6) 49,58 (line 7)]"
+sources = ["void-npc-rabbit-7126"]
+status = "gap"
 see = "npcs/rabbit_7126"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:6,30 0:33,6 0:49,58]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-7127"
 section = "spawns"
-claim = "Spawns of rabbit_7127: 647 file 2. Tiles (level:x,z): 647 [0:5,48 0:58,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_7127; it has rows named rabbit_minesweeper_3 (not rabbit_7127) at Void local x,z (level: prefix only where the Void row has a level field) [5,48 (line 8) 58,15 (line 9)]"
+sources = ["void-npc-rabbit-7127"]
+status = "gap"
 see = "npcs/rabbit_7127"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:5,48 0:58,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-blinkin"
 section = "spawns"
-claim = "Spawns of rabbit_blinkin: 647 file 1. Tiles (level:x,z): 647 [0:31,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_blinkin; it has rows named farmer_blinkin_minesweeper (not rabbit_blinkin) at Void local x,z (level: prefix only where the Void row has a level field) [31,29 (line 34)]"
+sources = ["void-npc-rabbit-blinkin"]
+status = "gap"
 see = "npcs/rabbit_blinkin"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-minesweeper"
 section = "spawns"
-claim = "Spawns of rabbit_minesweeper: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:15,6 0:31,58 0:58,33]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_minesweeper inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,6 (line 2) 31,58 (line 3) 58,33 (line 4)]"
+sources = ["void-npc-rabbit-minesweeper"]
 status = "gap"
 see = "npcs/rabbit_minesweeper"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-minesweeper-2"
 section = "spawns"
-claim = "Spawns of rabbit_minesweeper_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:6,30 0:33,6 0:49,58]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_minesweeper_2 inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,30 (line 5) 33,6 (line 6) 49,58 (line 7)]"
+sources = ["void-npc-rabbit-minesweeper-2"]
 status = "gap"
 see = "npcs/rabbit_minesweeper_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-minesweeper-3"
 section = "spawns"
-claim = "Spawns of rabbit_minesweeper_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:5,48 0:58,15]"
-sources = ["void-npc"]
+claim = "Spawns of rabbit_minesweeper_3 inside this mapsquare (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,48 (line 8) 58,15 (line 9)]"
+sources = ["void-npc-rabbit-minesweeper-3"]
 status = "gap"
 see = "npcs/rabbit_minesweeper_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rabbit-mrs-winkin"
 section = "spawns"
-claim = "Spawns of rabbit_mrs_winkin: 647 file 1. Tiles (level:x,z): 647 [0:31,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_mrs_winkin; it has rows named mrs_winkin_minesweeper (not rabbit_mrs_winkin) at Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 35)]"
+sources = ["void-npc-rabbit-mrs-winkin"]
+status = "gap"
 see = "npcs/rabbit_mrs_winkin"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-npc-farmer01"
 section = "spawns"
-claim = "Spawns of rabbit_npc_farmer01: 647 file 10. Tiles (level:x,z): 647 [0:8,23 0:8,45 0:11,34 0:22,12 0:22,56 0:41,23 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_npc_farmer01; it has rows named farmer_minesweeper (not rabbit_npc_farmer01) at Void local x,z (level: prefix only where the Void row has a level field) [8,23 (line 10) 8,45 (line 11) 11,34 (line 12) 22,12 (line 13) 22,56 (line 14) 41,23 (line 15) 41,45 (line 16) 54,56 (line 17) 55,12 (line 18) 55,34 (line 19)]"
+sources = ["void-npc-rabbit-npc-farmer01"]
+status = "gap"
 see = "npcs/rabbit_npc_farmer01"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:8,23 0:8,45 0:11,34 0:22,12 0:22,56 0:41,23 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-npc-farmer02"
 section = "spawns"
-claim = "Spawns of rabbit_npc_farmer02: 647 file 8. Tiles (level:x,z): 647 [0:11,12 0:19,23 0:19,45 0:44,12 0:44,34 0:44,56 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_npc_farmer02; it has rows named farmer_minesweeper_2 (not rabbit_npc_farmer02) at Void local x,z (level: prefix only where the Void row has a level field) [11,12 (line 20) 19,23 (line 21) 19,45 (line 22) 44,12 (line 23) 44,34 (line 24) 44,56 (line 25) 52,23 (line 26) 52,45 (line 27)]"
+sources = ["void-npc-rabbit-npc-farmer02"]
+status = "gap"
 see = "npcs/rabbit_npc_farmer02"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:11,12 0:19,23 0:19,45 0:44,12 0:44,34 0:44,56 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-npc-farmer03"
 section = "spawns"
-claim = "Spawns of rabbit_npc_farmer03: 647 file 6. Tiles (level:x,z): 647 [0:11,56 0:21,34 0:30,23 0:30,45 0:33,12 0:33,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4672-4735; Void rows outside these bounds belong to other squares) have no row named rabbit_npc_farmer03; it has rows named farmer_minesweeper_3 (not rabbit_npc_farmer03) at Void local x,z (level: prefix only where the Void row has a level field) [11,56 (line 28) 21,34 (line 29) 30,23 (line 30) 30,45 (line 31) 33,12 (line 32) 33,56 (line 33)]"
+sources = ["void-npc-rabbit-npc-farmer03"]
+status = "gap"
 see = "npcs/rabbit_npc_farmer03"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:11,56 0:21,34 0:30,23 0:30,45 0:33,12 0:33,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rabbit-seed"
 section = "spawns"
-claim = "Spawns of rabbit_seed: 647 file 326. Tiles (level:x,z): 647 [1:6,11 1:6,17 1:6,45 1:6,51 1:7,7 1:7,15 +320]"
+claim = "Spawns of rabbit_seed: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/rabbit_seed"
 impl = "content/647/maps/n25_73.jm2:1"
+note = "ours (647 spawn file, impl): 326 at [1:6,11 1:6,17 1:6,45 1:6,51 1:7,7 1:7,15 +320]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []

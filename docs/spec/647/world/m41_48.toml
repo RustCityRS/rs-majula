@@ -80,9 +80,39 @@ kind = "289"
 ref = "content/289/maps/n41_48.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-grandtree-hazelmere-multi"
 kind = "void"
-ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hazelmere-hazelmeres-island"
+kind = "void"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider"
+kind = "void"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider-hazelmeres-island"
+kind = "void"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-larry-hazelmeres-island"
+kind = "void"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-rak-multi-larry-yan"
+kind = "void"
+ref = "data/area/kandarin/hazelmeres_island/hazelmeres_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-long-ago"
@@ -158,77 +188,83 @@ impl = "content/647/maps/l41_48.jm2:1"
 [[facts]]
 id = "npc-grandtree-hazelmere"
 section = "spawns"
-claim = "Spawns of grandtree_hazelmere: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [1:54,14]"
+claim = "Spawns of grandtree_hazelmere inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:54,14]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/grandtree_hazelmere"
-note = "IMPL GAP: 289 spawns not in 647: 1:54,14"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 1:54,14"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grandtree-hazelmere-multi"
 section = "spawns"
-claim = "Spawns of grandtree_hazelmere_multi: 647 file 1. Tiles (level:x,z): 647 [1:54,14]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named grandtree_hazelmere_multi; it has rows named grandtree_hazelmere (not grandtree_hazelmere_multi) at level:x,z [1:54,14] (1 rows in the file). Void's spawn rows for this square have no row named grandtree_hazelmere_multi; it has rows named hazelmere_hazelmeres_island (not grandtree_hazelmere_multi) at Void local x,z (level: prefix only where the Void row has a level field) [1:54,14 (line 22)]"
+sources = ["s289-n", "void-npc-grandtree-hazelmere-multi"]
 status = "gap"
 see = "npcs/grandtree_hazelmere_multi"
 impl = "content/647/maps/n41_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:54,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hazelmere-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of hazelmere_hazelmeres_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:54,14]"
-sources = ["void-npc"]
+claim = "Spawns of hazelmere_hazelmeres_island inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:54,14 (line 22)]. The 289 map file for this square has no spawn named hazelmere_hazelmeres_island; it has rows named grandtree_hazelmere (not hazelmere_hazelmeres_island) at level:x,z [1:54,14] (1 rows in the file)"
+sources = ["s289-n", "void-npc-hazelmere-hazelmeres-island"]
 status = "gap"
 see = "npcs/hazelmere_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider"
 section = "spawns"
-claim = "Spawns of jungle_spider: 647 file 19, 289 21. Tiles (level:x,z): 647 [0:41,17 0:46,16 0:46,17 0:46,20 0:48,13 0:48,16 +13]; 289 [0:43,18 0:45,19 0:46,15 0:46,17 0:48,21 0:49,13 +15]"
-sources = ["s289-n"]
+claim = "Spawns of jungle_spider inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): 289 21. Tiles: 289 level:x,z [0:43,18 0:45,19 0:46,15 0:46,17 0:48,21 0:49,13 +15]"
+sources = ["s289-n", "void-npc-jungle-spider"]
 status = "gap"
 see = "npcs/jungle_spider"
 impl = "content/647/maps/n41_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:43,18 0:45,19 0:46,15 0:48,21 0:49,13 0:49,16 +12; 647 spawns not in 289: 0:41,17 0:46,16 0:46,20 0:48,13 0:48,16 0:49,19 +10"
+note = "ours (647 spawn file, impl): 19 at [0:41,17 0:46,16 0:46,17 0:46,20 0:48,13 0:48,16 +13]; IMPL GAP: 289 spawns not in 647: 0:43,18 0:45,19 0:46,15 0:48,21 0:49,13 0:49,16 +12; 647 spawns not in 289: 0:41,17 0:46,16 0:46,20 0:48,13 0:48,16 0:49,19 +10"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of jungle_spider_hazelmeres_island: 647 file 0, Void 19. Tiles (level:x,z): 647 none; Void [0:41,17 0:46,16 0:46,17 0:46,20 0:48,13 0:48,16 +13]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_spider_hazelmeres_island inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): Void 19. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,17 (line 2) 46,16 (line 3) 46,17 (line 4) 46,20 (line 5) 48,13 (line 6) 48,16 (line 7) 49,19 (line 8) 49,39 (line 9) 51,9 (line 10) 54,20 (line 11) 54,22 (line 12) 54,25 (line 13) 56,9 (line 14) 56,38 (line 15) 58,20 (line 16) 58,41 (line 17) 59,17 (line 18) 60,11 (line 19) 61,16 (line 20)]. The 289 map file for this square has no spawn named jungle_spider_hazelmeres_island; it has rows named jungle_spider (not jungle_spider_hazelmeres_island) at level:x,z [0:43,18 0:45,19 0:46,15 0:46,17 0:48,21 0:49,13 0:49,16 0:49,20 0:50,24 0:50,39 0:53,25 0:54,12 0:54,19 0:56,9 0:56,18 0:56,22 0:56,38 0:57,14 0:57,22 0:57,42 0:59,16] (21 rows in the file)"
+sources = ["s289-n", "void-npc-jungle-spider-hazelmeres-island"]
 status = "gap"
 see = "npcs/jungle_spider_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-larry-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of larry_hazelmeres_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,4]"
-sources = ["void-npc"]
+claim = "Spawns of larry_hazelmeres_island inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,4 (line 21)]. The 289 map file for this square has no spawn named larry_hazelmeres_island"
+sources = ["s289-n", "void-npc-larry-hazelmeres-island"]
 status = "gap"
 see = "npcs/larry_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-rak-multi-larry-yan"
 section = "spawns"
-claim = "Spawns of peng_rak_multi_larry_yan: 647 file 1. Tiles (level:x,z): 647 [0:7,4]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named peng_rak_multi_larry_yan. Void's spawn rows for this square have no row named peng_rak_multi_larry_yan; it has rows named larry_hazelmeres_island (not peng_rak_multi_larry_yan) at Void local x,z (level: prefix only where the Void row has a level field) [7,4 (line 21)]"
+sources = ["s289-n", "void-npc-peng-rak-multi-larry-yan"]
 status = "gap"
 see = "npcs/peng_rak_multi_larry_yan"
 impl = "content/647/maps/n41_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider"
 section = "spawns"
-claim = "Spawns of spider: 647 file 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:47,35 0:48,37]; 289 [0:47,35 0:48,37]; Void [0:47,35 0:48,37]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of spider inside this mapsquare (world x 2624-2687, z 3072-3135; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:47,35 0:48,37]; Void local x,z (level: prefix only where the Void row has a level field) [47,35 (line 226) 48,37 (line 227)]"
+sources = ["s289-n", "void-npc-spider"]
 status = "gap"
 see = "npcs/spider"
 impl = "content/647/maps/n41_48.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:47,35 0:48,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

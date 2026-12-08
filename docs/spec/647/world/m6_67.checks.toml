@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "f6a09412da"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, not the e235f58 blob; Bash disabled so not checked against that commit). poltergeist_dungeoneering rows are lines 155-189 (35 total). Rows inside world x 384-447, z 4288-4351: line 159 (x=423, y=4294), line 160 (x=423, y=4310), line 161 (x=423, y=4326) = 3 spawns. Local x = 423-384 = 39; local z = 4294-4288 = 6, 4310-4288 = 22, 4326-4288 = 38. Rows have no level field, so no level prefix. Numbers checked: 3, 384, 447, 4288, 4351, 39, 6, 22, 38, 423, 4294, 4310, 4326, lines 159/160/161; all match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "32539039ea"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, working tree (not commit e235f58; Bash was unavailable, so git show could not be run): rows at lines 159, 160, 161 are { id = \"poltergeist_dungeoneering\", x = 423, y = 4294 / 4310 / 4326 }. Local coords in square x 384-447, z 4288-4351 are 39,6 / 39,22 / 39,38, matching the claim. Rows at y 4230-4262, 4278 (lines 155-158) and y 4358+ fall outside the square. The rows have no level field, so no level prefix applies. Grep of the whole ~/src/void tree for rand_ghost_with_key_ghost returns no matches, so the claimed absence holds."
+checked = "2026-12-08"
+by = "haiku-5.5"

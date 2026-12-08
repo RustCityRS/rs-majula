@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-runecraft-cosmic-npc"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shooting-star-2"
 kind = "void"
 ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l33_75.jm2:1"
 [[facts]]
 id = "npc-runecraft-cosmic-npc"
 section = "spawns"
-claim = "Spawns of runecraft_cosmic_npc: 647 file 1. Tiles (level:x,z): 647 [3:23,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2112-2175, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named runecraft_cosmic_npc; it has rows named shooting_star_2 (not runecraft_cosmic_npc) at Void local x,z (level: prefix only where the Void row has a level field) [3:23,42 (line 21)]"
+sources = ["void-npc-runecraft-cosmic-npc"]
+status = "gap"
 see = "npcs/runecraft_cosmic_npc"
 impl = "content/647/maps/n33_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:23,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-shooting-star-2"
 section = "spawns"
-claim = "Spawns of shooting_star_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:23,42]"
-sources = ["void-npc"]
+claim = "Spawns of shooting_star_2 inside this mapsquare (world x 2112-2175, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:23,42 (line 21)]"
+sources = ["void-npc-shooting-star-2"]
 status = "gap"
 see = "npcs/shooting_star_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

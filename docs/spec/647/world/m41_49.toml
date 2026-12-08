@@ -155,12 +155,67 @@ kind = "289"
 ref = "content/289/maps/n41_49.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-khazard-shopkeeper"
 kind = "void"
 ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-murphy"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-murphy-port-khazard"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-port-khazard"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-khazard-fight-arena"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-man2"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman1"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shopkeeper-port-khazard"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tindel-marchant"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tindel-marchant-port-khazard"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-grey"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-pink"
+kind = "void"
+ref = "data/area/kandarin/port_khazard/port_khazard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-plank"
 kind = "void"
 ref = "data/area/kandarin/port_khazard/port_khazard.item-spawns.toml@e235f58"
 
@@ -301,124 +356,135 @@ impl = "content/647/maps/l41_49.jm2:1"
 [[facts]]
 id = "npc-khazard-shopkeeper"
 section = "spawns"
-claim = "Spawns of khazard_shopkeeper: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:16,35 0:31,16]; 289 [0:17,35 0:31,16]"
-sources = ["s289-n"]
+claim = "Spawns of khazard_shopkeeper inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:17,35 0:31,16]"
+sources = ["s289-n", "void-npc-khazard-shopkeeper"]
 status = "gap"
 see = "npcs/khazard_shopkeeper"
 impl = "content/647/maps/n41_49.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,35; 647 spawns not in 289: 0:16,35"
+note = "ours (647 spawn file, impl): 2 at [0:16,35 0:31,16]; IMPL GAP: 289 spawns not in 647: 0:17,35; 647 spawns not in 289: 0:16,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-murphy"
 section = "spawns"
-claim = "Spawns of murphy: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:44,26]; 289 [0:44,26]"
-sources = ["s289-n"]
+claim = "Spawns of murphy inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:44,26]"
+sources = ["s289-n", "void-npc-murphy"]
 status = "gap"
 see = "npcs/murphy"
 impl = "content/647/maps/n41_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-murphy-port-khazard"
 section = "spawns"
-claim = "Spawns of murphy_port_khazard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,26]"
-sources = ["void-npc"]
+claim = "Spawns of murphy_port_khazard inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,26 (line 7)]. The 289 map file for this square has no spawn named murphy_port_khazard; it has rows named murphy (not murphy_port_khazard) at level:x,z [0:44,26] (1 rows in the file)"
+sources = ["s289-n", "void-npc-murphy-port-khazard"]
 status = "gap"
 see = "npcs/murphy_port_khazard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-musician-port-khazard"
 section = "spawns"
-claim = "Spawns of musician_port_khazard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,60]"
-sources = ["void-npc"]
+claim = "Spawns of musician_port_khazard inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,60 (line 3)]. The 289 map file for this square has no spawn named musician_port_khazard"
+sources = ["s289-n", "void-npc-musician-port-khazard"]
 status = "gap"
 see = "npcs/musician_port_khazard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-khazard-fight-arena"
 section = "spawns"
-claim = "Spawns of rest_musician_khazard_fight_arena: 647 file 1. Tiles (level:x,z): 647 [0:6,60]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rest_musician_khazard_fight_arena. Void's spawn rows for this square have no row named rest_musician_khazard_fight_arena; it has rows named musician_port_khazard (not rest_musician_khazard_fight_arena) at Void local x,z (level: prefix only where the Void row has a level field) [6,60 (line 3)]"
+sources = ["s289-n", "void-npc-rest-musician-khazard-fight-arena"]
 status = "gap"
 see = "npcs/rest_musician_khazard_fight_arena"
 impl = "content/647/maps/n41_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,60]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man2"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man2: 647 file 1. Tiles (level:x,z): 647 [0:49,8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_man2. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_man2; it has rows named trader_crewmember_grey (not sailing_transport_trader_stan_crew_man2) at Void local x,z (level: prefix only where the Void row has a level field) [49,8 (line 4)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-man2"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man2"
 impl = "content/647/maps/n41_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman1"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman1: 647 file 1. Tiles (level:x,z): 647 [0:51,8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_woman1. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_woman1; it has rows named trader_crewmember_pink (not sailing_transport_trader_stan_crew_woman1) at Void local x,z (level: prefix only where the Void row has a level field) [51,8 (line 5)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-woman1"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman1"
 impl = "content/647/maps/n41_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shopkeeper-port-khazard"
 section = "spawns"
-claim = "Spawns of shopkeeper_port_khazard: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:16,35 0:31,16]"
-sources = ["void-npc"]
+claim = "Spawns of shopkeeper_port_khazard inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,35 (line 8) 31,16 (line 9)]. The 289 map file for this square has no spawn named shopkeeper_port_khazard; it has rows named khazard_shopkeeper (not shopkeeper_port_khazard) at level:x,z [0:17,35 0:31,16] (2 rows in the file)"
+sources = ["s289-n", "void-npc-shopkeeper-port-khazard"]
 status = "gap"
 see = "npcs/shopkeeper_port_khazard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tindel-marchant"
 section = "spawns"
-claim = "Spawns of tindel_marchant: 647 file 1. Tiles (level:x,z): 647 [0:54,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tindel_marchant. Void's spawn rows for this square have no row named tindel_marchant; it has rows named tindel_marchant_port_khazard (not tindel_marchant) at Void local x,z (level: prefix only where the Void row has a level field) [54,17 (line 6)]"
+sources = ["s289-n", "void-npc-tindel-marchant"]
 status = "gap"
 see = "npcs/tindel_marchant"
 impl = "content/647/maps/n41_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tindel-marchant-port-khazard"
 section = "spawns"
-claim = "Spawns of tindel_marchant_port_khazard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,17]"
-sources = ["void-npc"]
+claim = "Spawns of tindel_marchant_port_khazard inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,17 (line 6)]. The 289 map file for this square has no spawn named tindel_marchant_port_khazard"
+sources = ["s289-n", "void-npc-tindel-marchant-port-khazard"]
 status = "gap"
 see = "npcs/tindel_marchant_port_khazard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-grey"
 section = "spawns"
-claim = "Spawns of trader_crewmember_grey: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,8]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_grey inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,8 (line 4)]. The 289 map file for this square has no spawn named trader_crewmember_grey"
+sources = ["s289-n", "void-npc-trader-crewmember-grey"]
 status = "gap"
 see = "npcs/trader_crewmember_grey"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-pink"
 section = "spawns"
-claim = "Spawns of trader_crewmember_pink: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,8]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_pink inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,8 (line 5)]. The 289 map file for this square has no spawn named trader_crewmember_pink"
+sources = ["s289-n", "void-npc-trader-crewmember-pink"]
 status = "gap"
 see = "npcs/trader_crewmember_pink"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-plank"
 section = "spawns"
-claim = "Ground spawns of plank: 647 0, Void 2. 647 has none; Void [0:24,20 0:27,19] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of plank inside this mapsquare (world x 2624-2687, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,20 (line 3) 27,19 (line 4)]; Void rows give delay = 100"
+sources = ["void-item-plank"]
 status = "gap"
 see = "items/plank"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:24,20 0:27,19; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:24,20 0:27,19; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

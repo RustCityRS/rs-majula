@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "baa436ef80"
+result = "ok"
+detail = "289 content/289/maps/n52_54.jm2 lines 1-13, all small_bat at level 0, local x,z: (13,22) (15,28) (17,28) (22,37) (25,38) (33,28) (36,33) (42,41) (51,22) (51,28) (59,27) (60,38) (61,27). That is 13 spawns, matching the claimed count and the tile list [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]. The file has no other spawn lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-odd-old-man-silvarea"
+claim_hash = "0bfe7e8b06"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml (working-tree copy, not checked against e235f58) line 3: odd_old_man_silvarea at x 3361, y 3505, which is local 33,49 (3361-3328, 3505-3456). Inside the square bounds x 3328-3391, z 3456-3519. Only one such spawn, so count 1 matches. 289 content/289/maps/n52_54.jm2 has no odd_old_man_silvarea line. Numbers checked: 1 (count), 33,49 (tile), line 3, 3328/3391/3456/3519 (bounds)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squire-fyre-silvarea"
+claim_hash = "fec2ce733f"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml (working-tree copy, not checked against e235f58) line 2: squire_fyre_silvarea at x 3346, y 3513, which is local 18,57 (3346-3328, 3513-3456). Inside the square bounds. Only one such spawn, so count 1 matches. 289 content/289/maps/n52_54.jm2 has no squire_fyre_silvarea line. Numbers checked: 1 (count), 18,57 (tile), line 2, 3328/3391/3456/3519 (bounds)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "efa84ac93c"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 25-37 are 13 rows with id bat inside x 3328-3391, z 3456-3519, at x,z 3341,3478 / 3343,3484 / 3345,3484 / 3350,3493 / 3353,3494 / 3361,3484 / 3364,3489 / 3370,3497 / 3379,3478 / 3379,3484 / 3387,3483 / 3388,3494 / 3389,3483. Local coords 13,22 15,28 17,28 22,37 25,38 33,28 36,33 42,41 51,22 51,28 59,27 60,38 61,27 match the claim. All other bat rows lie outside the bounds. Read from the ~/src/void working tree; e235f58 not re-verified. 289 content/289/maps/n52_54.jm2 lines 1-13 have 13 small_bat rows at the same local coords and no row named bat. Numbers checked: 13 (count), 3328, 3391, 3456, 3519, 25-37, 13 pairs of local coords, 289 row count 13. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firedup-tender2"
+claim_hash = "a533659cf9"
+result = "ok"
+detail = "289 content/289/maps/n52_54.jm2: no row named firedup_tender2 (grep for firedup returns nothing). Void data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml line 2: squire_fyre_silvarea at x 3346, y 3513, which is local 18,57 (3346-3328, 3513-3456). No firedup_tender2 row in that file. Read from the ~/src/void working tree; e235f58 not re-verified. Numbers checked: 18, 57, line 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rag2-odd-old-man-multi"
+claim_hash = "3925205e00"
+result = "ok"
+detail = "289 content/289/maps/n52_54.jm2: no row named rag2_odd_old_man_multi (grep for rag2 and odd_old_man returns nothing). Void data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml line 3: odd_old_man_silvarea at x 3361, y 3505, which is local 33,49 (3361-3328, 3505-3456). No rag2_odd_old_man_multi row in that file. Read from the ~/src/void working tree; e235f58 not re-verified. Numbers checked: 33, 49, line 3. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,43 @@
+[[checks]]
+fact = "npc-jungle-savage"
+claim_hash = "e38461a2e9"
+result = "ok"
+detail = "289 content/289/maps/n43_45.jm2 (later code, not 2011): jungle_savage at lines 5 (0 24 25), 8 (0 31 40), 9 (0 32 28), 19 (0 50 23), 20 (0 50 33), 23 (0 57 32) = 6 spawns, matching the claim's count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-wolf"
+claim_hash = "eebd314a7f"
+result = "ok"
+detail = "289 content/289/maps/n43_45.jm2 (later code, not 2011): jungle_wolf at lines 4 (0 23 33), 13 (0 37 52), 18 (0 49 19), 24 (0 61 37) = 4 spawns, matching the claim's count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird"
+claim_hash = "c9fe8242e7"
+result = "ok"
+detail = "289 content/289/maps/n43_45.jm2 (later code, not 2011): oomlie_bird at lines 1, 2, 3, 6, 7, 10, 11, 12, 14, 15, 16, 17, 21, 22, 25 = 15 spawns. The first six tiles (0 16 32, 0 19 27, 0 21 48, 0 24 54, 0 26 20, 0 33 45) and the remaining nine match the claim's '+9'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-jungle-wolf-kharazi-jungle"
+claim_hash = "e341ac17f0"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml (working-tree copy, read directly; the cited @e235f58 commit was not checked) lines 60-63 are jungle_wolf_kharazi_jungle at (2775,2913), (2789,2932), (2801,2899), (2813,2917). All four fall in x 2752-2815, z 2880-2943, giving local (23,33), (37,52), (49,19), (61,37). Line 64 (x 2824) is outside the square and excluded. Count 4 matches. The Void rows have no level field, so no level prefix applies. The 289 map n43_45.jm2 lines 4, 13, 18, 24 show jungle_wolf at 0 23 33, 0 37 52, 0 49 19, 0 61 37, which agree on tiles and count but use the name jungle_wolf, not jungle_wolf_kharazi_jungle. Numbers checked: 4, 23, 33, 37, 52, 49, 19, 61, 37, 2752, 2815, 2880, 2943."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird-kharazi-jungle"
+claim_hash = "5b2716ab96"
+result = "ok"
+detail = "void data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml lines 82-96 hold 15 rows with id oomlie_bird_kharazi_jungle and world x,y inside x 2752-2815, z 2880-2943. Subtracting 2752 and 2880 gives local tiles 16,32 (l82) 19,27 (l83) 21,48 (l84) 24,54 (l85) 26,20 (l86) 33,45 (l87) 33,55 (l88) 37,35 (l89) 39,51 (l90) 42,26 (l91) 46,21 (l92) 47,53 (l93) 50,41 (l94) 55,28 (l95) 63,28 (l96), matching the claim exactly. Count 15 matches 'Void 15'. Lines 97-113 have x >= 2819, outside the square. No row before line 82 uses this id. Void rows have no level field, so no level prefix, as claimed. Void is later code, so no source-late check applies. The 289 file names these rows oomlie_bird, which does not change the Void-based result."
+checked = "2026-12-08"
+by = "haiku-5.5"

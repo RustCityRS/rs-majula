@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "5830f0974f"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree (git blob e235f58 not checked, Bash unavailable): magic_construct_dungeoneering rows at x=379 with y=4227, 4243, 4259, 4275 (file lines 3-6) fall inside x 320-383 / z 4224-4287. Local coords 59,3 / 59,19 / 59,35 / 59,51. Remaining rows (y=4291 and up) are outside the square. Rows have no level field, so no level prefix. Numbers checked: count 4 (source 4), x 379 -> local 59 (source 379, bounds 320-383), z 4227/4243/4259/4275 -> local 3/19/35/51 (source 4227/4243/4259/4275, bounds 4224-4287), line numbers 3-6 (source lines 3-6). All match. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "d187154fea"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree in ~/src/void; Bash was unavailable, so I could not confirm the blob at e235f58 matches). Grep over ~/src/void finds no 'rand_bc_golem_active' anywhere. Rows inside world x 320-383, z 4224-4287 (x=379, y in 4224-4287): lines 3, 4, 5, 6 are id magic_construct_dungeoneering at (379,4227), (379,4243), (379,4259), (379,4275), i.e. local (59,3), (59,19), (59,35), (59,51). These four rows have no level field, so no level prefix. Other rows in the file (guardian_sphere x=247, poltergeist/ferret/pondskater x=423-637) fall outside the square. Numbers checked: 320, 383, 4224, 4287 (square bounds, consistent with mapsquare 5,66 = 5*64, 66*64); 59,3 / 59,19 / 59,35 / 59,51; lines 3-6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

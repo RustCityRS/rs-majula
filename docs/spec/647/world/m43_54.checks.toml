@@ -1,0 +1,241 @@
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "22be51e88a"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 lines 8-9: '0 52 51: icegiant' and '0 59 50: icegiant'. These are the only icegiant lines, so the count is 2 and the tiles are [0:52,51 0:59,50]. The file has 13 lines in total. The claim is 289 only, so the 647 mismatch in the note (2:57,50) is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-arthur"
+claim_hash = "1b55e7f54b"
+result = "ok"
+detail = "289 n43_54.jm2 line 5: '0 12 59: king_arthur'. This is the only king_arthur line in the file, so the count is 1 at [0:12,59]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-bedivere"
+claim_hash = "8ac619d208"
+result = "ok"
+detail = "289 n43_54.jm2 line 13: '1 14 55: sir_bedivere'. This is the only sir_bedivere line, so the count is 1 at [1:14,55]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-gawain"
+claim_hash = "400c8f7a12"
+result = "ok"
+detail = "289 n43_54.jm2 line 4: '0 11 50: sir_gawain'. This is the only sir_gawain line, so the count is 1 at [0:11,50]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-kay"
+claim_hash = "4555b11da7"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 3: '0 9 41: sir_kay' is the only sir_kay line in the file. That is level 0, x 9, z 41, one spawn, matching [0:9,41]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lancelot"
+claim_hash = "f42eeb941b"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 11: '1 7 59: sir_lancelot' is the only sir_lancelot line. That is level 1, x 7, z 59, matching [1:7,59]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lucan"
+claim_hash = "258dcecbbc"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 2: '0 2 59: sir_lucan' is the only sir_lucan line. That is level 0, x 2, z 59, matching [0:2,59]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-palomedes"
+claim_hash = "22268bb129"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 1: '0 2 53: sir_palomedes' is the only sir_palomedes line. That is level 0, x 2, z 53, matching [0:2,53]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-pelleas"
+claim_hash = "002d955b5b"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 12: '1 9 47: sir_pelleas' is the only sir_pelleas line. That is level 1, x 9, z 47, matching [1:9,47]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tristram"
+claim_hash = "5a6974a0ea"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 line 10: '1 3 56: sir_tristram' is the only sir_tristram row, i.e. level 1 at (3,56), as claimed. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-firerune"
+claim_hash = "f2971ef721"
+result = "ok"
+detail = "289 content/289/maps/o43_54.jm2 line 1: '1 16 44: firerune 2', i.e. level 1 at (16,44), count 1, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dantaera"
+claim_hash = "16b06cdedd"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 52: dantaera x=2808 y=3464 -> local 56,8, no level field; the only dantaera in bounds. 289 content/289/maps/n43_54.jm2 lines 1-13 have no dantaera. Numbers: 1, 56, 8, line 52 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-merlin-camelot-castle"
+claim_hash = "be8e9d2b84"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml line 4: merlin_camelot_castle x=2767 y=3499 level=1 -> 1:15,43. Count 1, the only merlin row. No merlin spawn in 289 n43_54.jm2. Numbers: 1, 15, 43, line 4 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun"
+claim_hash = "36d7831945"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml@e235f58 line 50: tool_leprechaun x=2815 y=3467 -> local 63,11, no level field. Line 31 is also tool_leprechaun (x=2859 y=3431 -> local 107,-25), outside the square, so excluded; Void count 1 in bounds. 289 n43_54.jm2 (all 13 lines read): no tool_leprechaun. Bounds 2752/3456 are 43*64 and 54*64, used for the conversion; not stated in the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "936956e290"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 15: unicorn x=2785 y=3461 -> local 33,5; line 16: unicorn x=2791 y=3462 -> local 39,6. Void count 2, both in bounds, no level field. 289 n43_54.jm2 line 6: '0 31 10: unicorn' and line 7: '0 39 4: unicorn' (level 0), so 289 count 2. Bounds 2752/3456 are 43*64 and 54*64, used for the conversion; not stated in the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fire-rune"
+claim_hash = "7d88d417a5"
+result = "ok"
+detail = "Void camelot_castle.item-spawns.toml@e235f58 line 3: fire_rune amount=2 x=2767 y=3504 level=1 delay=100 -> local 15,48, level prefix 1. Only row in the file, so Void 1; delay = 100 matches. Bounds 2752/3456 are 43*64 and 54*64, used for the conversion; not stated in the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun"
+claim_hash = "d08c758775"
+result = "ok"
+detail = "289 content/289/maps/n43_54.jm2 (rows 1-13) has no farming_tools_leprechaun. Void data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58 line 50 is tool_leprechaun at 2815,3467 (no level field), which is local 63,11 (2815-2752=63, 3467-3456=11). No farming_tools_leprechaun row in that file. Numbers 63, 11, line 50 all match. The other tool_leprechaun (line 31, x 2859) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "865cea06cb"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml@e235f58 line 26: ice_giant at 2804,3507 = local 52,51. Void camelot_castle.npc-spawns.toml@e235f58 line 3: ice_giant level 2 at 2809,3506 = local 2:57,50. These are the only two ice_giant rows, so count 2 matches. 289 n43_54.jm2 has no ice_giant; it has icegiant at 0 52 51 (row 8) and 0 59 50 (row 9), 2 rows. Numbers 2, 52, 51, 57, 50, 59, level 2, level 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "440fe975ee"
+result = "ok"
+detail = "Void white_wolf_mountain.npc-spawns.toml@e235f58 line 25: ice_giant_light_hair at 2811,3506 = local 59,50. Line 24 (2817,3512 = local 65,56) is outside x 2752-2815, so excluded. Void camelot_castle.npc-spawns.toml@e235f58 line 14: ice_giant_light_hair level 2 at 2805,3514 = local 2:53,58. Count 2 matches. 289 n43_54.jm2 has no ice_giant_light_hair; it has icegiant at 0 52 51 and 0 59 50 (2 rows). Numbers 2, 59, 50, 2, 53, 58 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "ad22f1b183"
+result = "ok"
+detail = "289 n43_54.jm2 has no icegiant3; it has icegiant at 0 52 51 and 0 59 50 (2 rows). Void rows for this square have no icegiant3; they have ice_giant_light_hair at white_wolf_mountain line 25 (local 59,50) and camelot_castle line 14 (level 2, local 53,58). Numbers 2, 52, 51, 59, 50, 53, 58 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-arthur-camelot-castle"
+claim_hash = "32e6f05e4e"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 12: king_arthur_camelot_castle at 2764,3515 = local 12,59 (no level field). Count 1 matches. 289 n43_54.jm2 has no king_arthur_camelot_castle; it has king_arthur at 0 12 59 (row 5), 1 row. Numbers 1, 12, 59 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-merlin2"
+claim_hash = "2d5b920a9c"
+result = "ok"
+detail = "289 n43_54.jm2 has no merlin2. Void camelot_castle.npc-spawns.toml@e235f58 has no merlin2; it has merlin_camelot_castle at line 4, 2767,3499, level 1 = local 1:15,43. Numbers 1, 15, 43, line 4 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-bedivere-camelot-castle"
+claim_hash = "17d1ae4948"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 8: sir_bedivere_camelot_castle level 1 at 2766,3511 = local 1:14,55. Count 1 matches. 289 n43_54.jm2 has no sir_bedivere_camelot_castle; it has sir_bedivere at 1 14 55 (row 13), 1 row. Numbers 1, 14, 55, line 8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-gawain-camelot-castle"
+claim_hash = "1f125e0053"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 6: sir_gawain_camelot_castle at 2763,3506 = local 11,50 (no level field). Count 1 matches. 289 n43_54.jm2 has no sir_gawain_camelot_castle; it has sir_gawain at 0 11 50 (row 4), 1 row. Numbers 1, 11, 50, line 6 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-kay-camelot-castle"
+claim_hash = "3aa0033727"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 7: sir_kay_camelot_castle at 2761,3497 = local 9,41 (no level field). Count 1 matches. 289 n43_54.jm2 has no sir_kay_camelot_castle; it has sir_kay at 0 9 41 (row 3), 1 row. Numbers 1, 9, 41, line 7 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lancelot-camelot-castle"
+claim_hash = "e8f9feb096"
+result = "ok"
+detail = "Void camelot_castle.npc-spawns.toml@e235f58 line 5: sir_lancelot_camelot_castle level 1 at 2759,3515 = local 1:7,59. Count 1 matches. 289 n43_54.jm2 has no sir_lancelot_camelot_castle; it has sir_lancelot at 1 7 59 (row 11), 1 row. Numbers 1, 7, 59, line 5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-lucan-camelot-castle"
+claim_hash = "03ec17af3e"
+result = "ok"
+detail = "void data/area/kandarin/camelot/castle/camelot_castle.npc-spawns.toml@e235f58 line 11: { id = \"sir_lucan_camelot_castle\", x = 2754, y = 3515 } with no level field. Local = (2754-2752, 3515-3456) = (2,59). One row in the file. Claim says Void 1, [2,59 (line 11)]: matches. 289 n43_54.jm2 line 2 '0 2 59: sir_lucan' is the only sir_lucan row; no sir_lucan_camelot_castle row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-palomedes-camelot-castle"
+claim_hash = "326cbd3ea3"
+result = "ok"
+detail = "void data/area/kandarin/camelot/castle/camelot_castle.npc-spawns.toml@e235f58 line 13: { id = \"sir_palomedes_camelot_castle\", x = 2754, y = 3509, members = true } with no level field. Local = (2754-2752, 3509-3456) = (2,53). One row in the file. Claim says Void 1, [2,53 (line 13)]: matches. 289 n43_54.jm2 line 1 '0 2 53: sir_palomedes' is the only sir_palomedes row; no sir_palomedes_camelot_castle row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-pelleas-camelot-castle"
+claim_hash = "db64684287"
+result = "ok"
+detail = "void data/area/kandarin/camelot/castle/camelot_castle.npc-spawns.toml@e235f58 line 10: { id = \"sir_pelleas_camelot_castle\", x = 2761, y = 3503, level = 1 }. Local = (2761-2752, 3503-3456) = (9,47), level 1. One row in the file. Claim says Void 1, [1:9,47 (line 10)]: matches. 289 n43_54.jm2 line 12 '1 9 47: sir_pelleas' is the only sir_pelleas row; no sir_pelleas_camelot_castle row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tristram-camelot-castle"
+claim_hash = "9ad65ebad4"
+result = "ok"
+detail = "void data/area/kandarin/camelot/castle/camelot_castle.npc-spawns.toml@e235f58 line 9: { id = \"sir_tristram_camelot_castle\", x = 2755, y = 3512, level = 1 }. Local = (2755-2752, 3512-3456) = (3,56), level 1. One row in the file. Claim says Void 1, [1:3,56 (line 9)]: matches. 289 n43_54.jm2 line 10 '1 3 56: sir_tristram' is the only sir_tristram row; no sir_tristram_camelot_castle row in the 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"

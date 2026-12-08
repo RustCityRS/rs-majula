@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "b420c1e7ac"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree at ~/src/void; Bash was unavailable, so commit e235f58 itself was not checked). Rows with id smuggler_dungeoneering and x 64-127, y 5056-5119: line 69 (73,5061), line 70 (87,5061), line 71 (103,5061), line 72 (119,5061), so 4 spawns. Local x = world x - 64 gives 9, 23, 39, 55; local z = 5061 - 5056 = 5. Matches [9,5] [23,5] [39,5] [55,5] at lines 69-72. Rows at y 4997-5045 (lines 53-68) and y >= 5125 (lines 73+) fall outside the bounds and are excluded. Rows have no level field, so no level prefix. Numbers checked: 4 spawns, 64-127, 5056-5119, lines 69-72, local tiles 9/23/39/55 and 5, all found. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "0f73b08435"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, lines 69-72): 73,5061 / 87,5061 / 103,5061 / 119,5061, all id = smuggler_dungeoneering, none with a level field. These are the only rows in the square (x 64-127, y 5056-5119); lines 53-68 (y 4997-5045) and 73+ (y 5125+) are outside it. Grep for rand_smuggler under data/skill/dungeoneering: 0 matches. Local coords match (x-64: 9, 23, 39, 55; y-5056: 5). Numbers checked: 64, 127, 5056, 5119, 9, 5, 23, 39, 55, 69, 70, 71, 72. Caveat: the claim cites commit e235f58, but Bash is disabled in this session, so I read the working-tree copy at ~/src/void and could not confirm it matches e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-ebenezer-scourge-xmas-2009"
+claim_hash = "cf9bef493f"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2009/xmas_2009.npc-spawns.toml line 2: { id = \"ebenezer_scourge_xmas_2009\", x = 2584, y = 5594 }. In this mapsquare (x 2560-2623, z 5568-5631) that gives local x = 2584-2560 = 24, local z = 5594-5568 = 26, matching [24,26]. It is the only row inside the bounds; every other row has x >= 2646. The Void row has no level field, so no level prefix. Numbers checked: count 1 (one row in bounds), 24, 26, line 2 all match. Caveat: I read the working-tree copy of the file; I could not confirm the e235f58 blob because Bash is disabled in this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-xmas09-scourge-downstairs"
+claim_hash = "7e3da93fa0"
+result = "ok"
+detail = "Void file data/activity/event/christmas/xmas_2009/xmas_2009.npc-spawns.toml (read from the working tree; git was unavailable, so the e235f58 commit itself was not confirmed). Grep for 'xmas09_scourge_downstairs' across ~/src/void: no matches. The only spawn row inside world x 2560-2623, z 5568-5631 is line 2: { id = \"ebenezer_scourge_xmas_2009\", x = 2584, y = 5594 }. Local offsets: 2584-2560 = 24, 5594-5568 = 26, so [24,26] at line 2. Other rows (e.g. ebenezer_scourge_2_xmas_2009 at 2646,5664) fall outside the bounds. Numbers checked: 2560, 2623, 5568, 5631 (square bounds), 24, 26 (local x,z), line 2. All match. Void is later code, so it is judged on content only, not on date."
+checked = "2026-12-08"
+by = "haiku-5.5"

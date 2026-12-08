@@ -1,0 +1,106 @@
+[[checks]]
+fact = "npc-boulder-legends"
+claim_hash = "ddc98a5ed4"
+result = "ok"
+detail = "content/289/maps/n37_73.jm2 lines 1, 3, 4: boulder_legends at 0 5 20, 0 18 17, 0 24 6. Full file checked: 3 boulder_legends, no others. Matches the claim (289 3; tiles 0:5,20 0:18,17 0:24,6)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irvig-senay"
+claim_hash = "8621824de8"
+result = "ok"
+detail = "content/289/maps/n37_73.jm2 lines 8, 9, 12, 14: irvig_senay at 0 33 33, 0 37 40, 0 44 51, 0 46 59. Full file checked: 4 irvig_senay, no others. Matches the claim (289 4; tiles 0:33,33 0:37,40 0:44,51 0:46,59)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-san-tojalon"
+claim_hash = "9c5e89ee2e"
+result = "ok"
+detail = "content/289/maps/n37_73.jm2 lines 2, 5, 6, 7: san_tojalon at 0 16 34, 0 25 41, 0 26 59, 0 27 49. Full file checked: 4 san_tojalon, no others. Matches the claim (289 4; tiles 0:16,34 0:25,41 0:26,59 0:27,49)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-viyeldihat"
+claim_hash = "052584cc4c"
+result = "ok"
+detail = "289 code content/289/maps/o37_73.jm2 line 1 is '0 11 40: viyeldihat 1' (level 0, x 11, z 40, one viyeldihat spawn). Matches the claimed ground spawn at 0:11,40. Later-code source, judged on content only, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "780084240b"
+result = "ok"
+detail = "289 n37_73.jm2 lines 11, 13, 15: lesser_demon at 0 44 5, 0 45 9, 0 48 12 (3 spawns). Void viyeldi_cave.npc-spawns.toml line 3 (working tree): lesser_demon at (2416,4684) gives local (48,12), 1 spawn with that id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ranalph-devere"
+claim_hash = "0bd0ea33d3"
+result = "ok"
+detail = "289 n37_73.jm2 lines 10, 16, 17, 18: ranalph_devere at 0 40 26, 0 49 27, 0 56 29, 0 60 24 (4 spawns). Void kharazi_caves.npc-spawns.toml line 51 (working tree): ranalph_devere at (2424,4701) gives local (56,29), 1 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-boulder-kharazi-caves"
+claim_hash = "7b9d46f80d"
+result = "ok"
+detail = "Void content/data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml lines 52-54 (boulder_kharazi_caves at world 2373,4692 / 2386,4689 / 2392,4678) give local 5,20 / 18,17 / 24,6 from origin 2368,4672: 3 rows, all in the square. 289 content/289/maps/n37_73.jm2 lines 1,3,4 are boulder_legends at 5 20 / 18 17 / 24 6 (3 rows), no boulder_kharazi_caves. Numbers checked: 3, 5,20, 18,17, 24,6, lines 52,53,54 all match. Square bounds 2368-2431 / 4672-4735 are not written in either source; they follow from square (37,73) at 64 tiles and the local values match them. Void read from the working tree, not a separate check of commit e235f58 (git disabled this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irvig-senay-kharazi-caves"
+claim_hash = "8bbb277637"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 50 irvig_senay_kharazi_caves at world 2405,4712 gives local 37,40: 1 row in the square. 289 n37_73.jm2 lines 8,9,12,14 are irvig_senay at 33 33 / 37 40 / 44 51 / 46 59 (4 rows), no irvig_senay_kharazi_caves. Numbers checked: 1, 37,40, 33,33, 44,51, 46,59 all match. Bounds derived as in the boulder fact. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "881a88ed0a"
+result = "ok"
+detail = "Void viyeldi_cave.npc-spawns.toml line 4 lesser_demon_2 at world 2413,4681 gives local 45,9: 1 row in the square. 289 n37_73.jm2 lines 11,13,15 are lesser_demon at 44 5 / 45 9 / 48 12 (3 rows), no lesser_demon_2. Numbers checked: 1, 45,9, 3, 44,5, 48,12 all match. Bounds derived as in the boulder fact. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "c43d7785ed"
+result = "ok"
+detail = "Void viyeldi_cave.npc-spawns.toml line 5 lesser_demon_3 at world 2412,4677 gives local 44,5: 1 row in the square. 289 n37_73.jm2 lines 11,13,15 are lesser_demon at 44 5 / 45 9 / 48 12 (3 rows), no lesser_demon_3. Numbers checked: 1, 44,5, 3 all match. Bounds derived as in the boulder fact. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "ec352056fe"
+result = "ok"
+detail = "289 n37_73.jm2 has no lesser_demon_4694; its rows are lesser_demon at 44 5 / 45 9 / 48 12 (lines 11,13,15, 3 rows). Void viyeldi_cave.npc-spawns.toml has no lesser_demon_4694; its rows are lesser_demon (line 3, 2416,4684), lesser_demon_2 (line 4, 45,9 local) and lesser_demon_3 (line 5, 44,5 local). Claim's listed row lesser_demon_2 at 45,9 (line 4) matches. Numbers checked: 3, 45,9, line 4, 44,5, 48,12 all match. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "c6c1b5ad88"
+result = "ok"
+detail = "289 n37_73.jm2 has no lesser_demon_4695; its rows are lesser_demon at 44 5 / 45 9 / 48 12 (lines 11,13,15, 3 rows). Void viyeldi_cave.npc-spawns.toml has no lesser_demon_4695; lesser_demon_3 is at line 5, local 44,5. Numbers checked: 3, 44,5, line 5, 45,9, 48,12 all match. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-san-tojalon-kharazi-caves"
+claim_hash = "a106cdb2b0"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 49 san_tojalon_kharazi_caves at world 2395,4721 gives local 27,49: 1 row in the square. 289 n37_73.jm2 lines 2,5,6,7 are san_tojalon at 16 34 / 25 41 / 26 59 / 27 49 (4 rows), no san_tojalon_kharazi_caves. Numbers checked: 1, 27,49, 4, 16,34, 25,41, 26,59 all match. Bounds derived as in the boulder fact. Void read from working tree, not commit e235f58 directly."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,7 +25,32 @@ kind = "cache"
 ref = "loc:ogre_wall_coffin"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-skogre-jiggig-3"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-jiggig"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-jiggig-2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-jiggig-dungeon"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-jiggig-dungeon-2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-jiggig-dungeon-3"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml@e235f58"
 
@@ -58,59 +83,59 @@ impl = "content/647/maps/l38_146.jm2:1"
 [[facts]]
 id = "npc-skogre-jiggig-3"
 section = "spawns"
-claim = "Spawns of skogre_jiggig_3: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [2:21,49 2:29,59 2:32,36]"
-sources = ["void-npc"]
+claim = "Spawns of skogre_jiggig_3 inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:21,49 (line 29) 2:29,59 (line 30) 2:32,36 (line 31)]"
+sources = ["void-npc-skogre-jiggig-3"]
 status = "gap"
 see = "npcs/skogre_jiggig_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:21,49 2:29,59 2:32,36"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:21,49 2:29,59 2:32,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-jiggig"
 section = "spawns"
-claim = "Spawns of zogre_jiggig: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:52,48]"
-sources = ["void-npc"]
+claim = "Spawns of zogre_jiggig inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:52,48 (line 2)]"
+sources = ["void-npc-zogre-jiggig"]
 status = "gap"
 see = "npcs/zogre_jiggig"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:52,48"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:52,48"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-jiggig-2"
 section = "spawns"
-claim = "Spawns of zogre_jiggig_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:27,50]"
-sources = ["void-npc"]
+claim = "Spawns of zogre_jiggig_2 inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:27,50 (line 6)]"
+sources = ["void-npc-zogre-jiggig-2"]
 status = "gap"
 see = "npcs/zogre_jiggig_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:27,50"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:27,50"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-jiggig-dungeon"
 section = "spawns"
-claim = "Spawns of zogre_jiggig_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:34,45]"
-sources = ["void-npc"]
+claim = "Spawns of zogre_jiggig_dungeon inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:34,45 (line 10)]"
+sources = ["void-npc-zogre-jiggig-dungeon"]
 status = "gap"
 see = "npcs/zogre_jiggig_dungeon"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:34,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:34,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-jiggig-dungeon-2"
 section = "spawns"
-claim = "Spawns of zogre_jiggig_dungeon_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:45,40]"
-sources = ["void-npc"]
+claim = "Spawns of zogre_jiggig_dungeon_2 inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:45,40 (line 18)]"
+sources = ["void-npc-zogre-jiggig-dungeon-2"]
 status = "gap"
 see = "npcs/zogre_jiggig_dungeon_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:45,40"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:45,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-jiggig-dungeon-3"
 section = "spawns"
-claim = "Spawns of zogre_jiggig_dungeon_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:53,54]"
-sources = ["void-npc"]
+claim = "Spawns of zogre_jiggig_dungeon_3 inside this mapsquare (world x 2432-2495, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:53,54 (line 23)]"
+sources = ["void-npc-zogre-jiggig-dungeon-3"]
 status = "gap"
 see = "npcs/zogre_jiggig_dungeon_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:53,54"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 2:53,54"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

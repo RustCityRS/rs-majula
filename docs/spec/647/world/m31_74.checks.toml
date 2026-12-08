@@ -1,0 +1,67 @@
+[[checks]]
+fact = "npc-macro-mime"
+claim_hash = "8b57cc98c0"
+result = "ok"
+detail = "content/289/maps/n31_74.jm2 line 2 '0 27 26: macro_mime' (one spawn, level 0, local x27 z26 = world 2011,4762). Only 289 source for this fact; judged as code, not as 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-macro-theatre-guthix"
+claim_hash = "5cbec64e5d"
+result = "ok"
+detail = "content/289/maps/n31_74.jm2 line 3 '0 28 18: macro_theatre_guthix' (one spawn, level 0, local x28 z18). Judged as code, not as 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-macro-theatre-saradomin"
+claim_hash = "1536b6f794"
+result = "ok"
+detail = "content/289/maps/n31_74.jm2 line 4 '0 31 20: macro_theatre_saradomin' (one spawn, level 0, local x31 z20). Judged as code, not as 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-macro-theatre-zamorak"
+claim_hash = "a97ba2b85b"
+result = "ok"
+detail = "content/289/maps/n31_74.jm2 line 1 '0 22 19: macro_theatre_zamorak' (one spawn, level 0, local x22 z19). Judged as code, not as 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-mime"
+claim_hash = "dad1306749"
+result = "ok"
+detail = "Void data/activity/event/random/mime_theatre/mime_theatre.npc-spawns.toml line 2: { id = \"mime\", x = 2011, y = 4762 }. Local tile = (2011-1984, 4762-4736) = [27,26]. The row has no level field, so no level prefix; it is the only mime row (Void 1). 289 content/289/maps/n31_74.jm2 line 2: \"0 27 26: macro_mime\" (1 row at [0:27,26]; no row named mime). Mapsquare bounds 1984-2047 / 4736-4799 = 31*64 / 74*64, and the point is inside. Numbers checked: 1984, 2047, 4736, 4799, 2011, 4762, 27, 26, 1, 0, line 2, 1 row. All match. Code only (void and 289 are later code, not 2011 evidence). Checked the working-tree copy of the Void file; the e235f58 commit itself was not re-read because Bash is disabled in this session."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strange-watcher"
+claim_hash = "cb03c3fbb2"
+result = "ok"
+detail = "Void mime_theatre.npc-spawns.toml line 3: { id = \"strange_watcher\", x = 2015, y = 4756 }. Local tile = (2015-1984, 4756-4736) = [31,20]. Only row with this id (Void 1); no level field. 289 n31_74.jm2 line 4: \"0 31 20: macro_theatre_saradomin\" (1 row at [0:31,20]; no row named strange_watcher). Numbers checked: 1984, 2047, 4736, 4799, 2015, 4756, 31, 20, line 3, 1 row, 0. All match. Code only, not 2011 evidence. Working-tree copy read; e235f58 commit not re-read (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strange-watcher-2"
+claim_hash = "d88c38265b"
+result = "ok"
+detail = "Void mime_theatre.npc-spawns.toml line 4: { id = \"strange_watcher_2\", x = 2012, y = 4754 }. Local tile = (2012-1984, 4754-4736) = [28,18]. Only row with this id (Void 1); no level field. 289 n31_74.jm2 line 3: \"0 28 18: macro_theatre_guthix\" (1 row at [0:28,18]; no row named strange_watcher_2). Numbers checked: 1984, 2047, 4736, 4799, 2012, 4754, 28, 18, line 4, 1 row, 0. All match. Code only, not 2011 evidence. Working-tree copy read; e235f58 commit not re-read (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strange-watcher-3"
+claim_hash = "6e0ecf6eb8"
+result = "ok"
+detail = "Void mime_theatre.npc-spawns.toml line 5: { id = \"strange_watcher_3\", x = 2006, y = 4755 }. Local tile = (2006-1984, 4755-4736) = [22,19]. Only row with this id (Void 1); no level field. 289 n31_74.jm2 line 1: \"0 22 19: macro_theatre_zamorak\" (1 row at [0:22,19]; no row named strange_watcher_3). Numbers checked: 1984, 2047, 4736, 4799, 2006, 4755, 22, 19, line 5, 1 row, 0. All match. Code only, not 2011 evidence. Working-tree copy read; e235f58 commit not re-read (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

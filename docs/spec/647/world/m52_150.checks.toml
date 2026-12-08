@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-alchemy-guardian"
+claim_hash = "475a12e3ad"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 19: alchemy_guardian x=3364 y=9626 level=2 -> local 36,26 with level prefix 2:. Only in-square row (lines 22-26 and others are outside z 9600-9663). Count 1 and 2:36,26 match. Void code, no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior"
+claim_hash = "568fec22af"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml: line 22 charmed_warrior x=3382 y=9631 no level -> 54,31; line 23 x=3362 y=9650 level=2 -> 2:34,50. Other charmed_warrior rows (lines 24-26) have z 9688-9713, outside the square. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-2"
+claim_hash = "fe85563392"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 27: charmed_warrior_2 x=3382 y=9655 no level -> 54,55. Lines 28-29 have z 9669 and 9675, outside the square. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-3"
+claim_hash = "11b4701ca5"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 30: charmed_warrior_3 x=3350 y=9652 no level -> 22,52; line 31 x=3367 y=9650 level=2 -> 2:39,50. Lines 32-34 have z 9669, 9722, 9683, outside the square. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-4"
+claim_hash = "a6acb057a8"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 35: charmed_warrior_4 x=3347 y=9623 members -> 19,23 (no level prefix). Lines 36-37 have z 9709 and 9699, outside the square. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enchantment-guardian"
+claim_hash = "66816333aa"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 20: enchantment_guardian x=3364 y=9647 -> 36,47 (no level). Only in-square row. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book"
+claim_hash = "e73b2bbce6"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 12: flying_book x=3375 y=9640 level=2 -> 2:47,40. Lines 13-15 have z 9678, 9720, 9720, outside the square. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book-2"
+claim_hash = "e15a7ab6e4"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 16: flying_book_2 x=3354 y=9636 level=2 -> 2:26,36. Lines 17-18 have z 9692 and 9721, outside the square. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-graveyard-guardian"
+claim_hash = "8dd1b71ea3"
+result = "ok"
+detail = "void mage_training_arena.npc-spawns.toml line 21: graveyard_guardian x=3362 y=9644 level=1 -> 1:34,44. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sweeper"
+claim_hash = "1fb0d4f1d8"
+result = "ok"
+detail = "void npc-spawns.toml line 38: { id = \"sweeper\", x = 3364, y = 9638, level = 2 }. Numbers: count 1, level 2, local 36,38 (3364-3328, 9638-9600), line 38, bounds 3328-3391 / 9600-9663. Read from the working tree; not checked at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-magictraining-flying-book"
+claim_hash = "435eda35bd"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (read from working tree; the git lookup of e235f58 was unavailable). No row is named magictraining_flying_book. Rows named flying_book in the square (x 3328-3391, z 9600-9663): only line 12 (x=3375, y=9640, level=2), which is local 2:47,40 (3375-3328=47, 9640-9600=40). Lines 1, 13, 14, 15 are outside the z range. Claim numbers: level 2, local 47, 40, line 12. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-flying-book2"
+claim_hash = "ffe88c9e18"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_flying_book2. Rows named flying_book_2 in the square: line 16 (x=3354, y=9636, level=2), local 2:26,36 (3354-3328=26, 9636-9600=36). Lines 3, 4, 17 and 18 are outside the z range or are in the other part of the map. Claim numbers: level 2, local 26, 36, line 16. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes"
+claim_hash = "dbb9206ab7"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_ghost_shoes. Rows named charmed_warrior in the square: line 22 (x=3382, y=9631, no level) = local 54,31 (no prefix); line 23 (x=3362, y=9650, level=2) = local 2:34,50. Line 7 (z 3304) and lines 24-26 (z 9688-9713) are outside the square. Claim numbers: 54, 31, line 22, level 2, 34, 50, line 23. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes2"
+claim_hash = "c5988f16f6"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_ghost_shoes2. Rows named charmed_warrior_2 in the square: line 27 (x=3382, y=9655, no level) = local 54,55 (3382-3328=54, 9655-9600=55, no prefix). Lines 8, 28 and 29 are outside the square. Claim numbers: 54, 55, line 27. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes3"
+claim_hash = "651ceaa9ab"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_ghost_shoes3. Rows named charmed_warrior_3 in the square: line 30 (x=3350, y=9652, no level) = local 22,52 (no prefix); line 31 (x=3367, y=9650, level=2) = local 2:39,50. Lines 9, 32, 33 and 34 are outside the square or the z range. Claim numbers: 22, 52, line 30, level 2, 39, 50, line 31. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes4"
+claim_hash = "571a620f67"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_ghost_shoes4. Rows named charmed_warrior_4 in the square: line 35 (x=3347, y=9623, no level) = local 19,23 (no prefix). Lines 10, 36 and 37 are outside the square. Claim numbers: 19, 23, line 35. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-guard-alchem"
+claim_hash = "e07ad0a0b4"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_guard_alchem. Row named alchemy_guardian in the square: line 19 (x=3364, y=9626, level=2) = local 2:36,26. Claim numbers: level 2, 36, 26, line 19. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-guard-encha"
+claim_hash = "9390c3f6ac"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_guard_encha. Row named enchantment_guardian in the square: line 20 (x=3364, y=9647, no level) = local 36,47 (no prefix). Claim numbers: 36, 47, line 20. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-guard-grave"
+claim_hash = "82e12b91a6"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_guard_grave. Row named graveyard_guardian in the square: line 21 (x=3362, y=9644, level=1) = local 1:34,44. Claim numbers: level 1, 34, 44, line 21. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-stone-sweeper"
+claim_hash = "5a6d97ed29"
+result = "ok"
+detail = "void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml@e235f58 (working tree; e235f58 lookup unavailable). No row is named magictraining_stone_sweeper. Row named sweeper in the square: line 38 (x=3364, y=9638, level=2) = local 2:36,38. Claim numbers: level 2, 36, 38, line 38. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

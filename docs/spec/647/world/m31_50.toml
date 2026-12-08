@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:snp_map_edge_forest_1_red"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-butterfly"
+kind = "void"
+ref = "data/area/tirannwn/iorwerth_camp/iorwerth_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-1"
 kind = "void"
 ref = "data/area/tirannwn/iorwerth_camp/iorwerth_camp.npc-spawns.toml@e235f58"
 
@@ -30,18 +35,20 @@ impl = "content/647/maps/l31_50.jm2:1"
 [[facts]]
 id = "npc-butterfly"
 section = "spawns"
-claim = "Spawns of butterfly: 647 file 1. Tiles (level:x,z): 647 [0:32,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 3200-3263; Void rows outside these bounds belong to other squares) have no row named butterfly; it has rows named butterfly_1 (not butterfly) at Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 20)]"
+sources = ["void-npc-butterfly"]
+status = "gap"
 see = "npcs/butterfly"
 impl = "content/647/maps/n31_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-butterfly-1"
 section = "spawns"
-claim = "Spawns of butterfly_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,42]"
-sources = ["void-npc"]
+claim = "Spawns of butterfly_1 inside this mapsquare (world x 1984-2047, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 20)]"
+sources = ["void-npc-butterfly-1"]
 status = "gap"
 see = "npcs/butterfly_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -25,7 +25,17 @@ kind = "cache"
 ref = "loc:kalphite_hive_wall_update"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-kalphite-guardian"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-lord"
+kind = "void"
+ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kalphite-soldier"
 kind = "void"
 ref = "data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml@e235f58"
 
@@ -49,28 +59,31 @@ impl = "content/647/maps/l55_148.jm2:1"
 [[facts]]
 id = "npc-kalphite-guardian"
 section = "spawns"
-claim = "Spawns of kalphite_guardian: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:25,35 0:36,31]"
-sources = ["void-npc"]
+claim = "Spawns of kalphite_guardian inside this mapsquare (world x 3520-3583, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,35 (line 28) 36,31 (line 29)]"
+sources = ["void-npc-kalphite-guardian"]
 status = "gap"
 see = "npcs/kalphite_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kalphite-lord"
 section = "spawns"
-claim = "Spawns of kalphite_lord: 647 file 2. Tiles (level:x,z): 647 [0:25,35 0:36,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 9472-9535; Void rows outside these bounds belong to other squares) have no row named kalphite_lord; it has rows named kalphite_guardian (not kalphite_lord) at Void local x,z (level: prefix only where the Void row has a level field) [25,35 (line 28) 36,31 (line 29)]"
+sources = ["void-npc-kalphite-lord"]
+status = "gap"
 see = "npcs/kalphite_lord"
 impl = "content/647/maps/n55_148.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:25,35 0:36,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kalphite-soldier"
 section = "spawns"
-claim = "Spawns of kalphite_soldier: 647 file 6, Void 6. Tiles (level:x,z): 647 [0:25,23 0:26,31 0:31,25 0:34,37 0:37,22 0:37,27]; Void [0:25,23 0:26,31 0:31,25 0:34,37 0:37,22 0:37,27]"
-sources = ["void-npc"]
+claim = "Spawns of kalphite_soldier inside this mapsquare (world x 3520-3583, z 9472-9535; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,23 (line 30) 26,31 (line 31) 31,25 (line 32) 34,37 (line 33) 37,22 (line 34) 37,27 (line 35)]"
+sources = ["void-npc-kalphite-soldier"]
 status = "gap"
 see = "npcs/kalphite_soldier"
 impl = "content/647/maps/n55_148.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:25,23 0:26,31 0:31,25 0:34,37 0:37,22 0:37,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

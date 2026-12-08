@@ -85,7 +85,62 @@ kind = "cache"
 ref = "loc:barrows_mountain_cavewall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-lady-table"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-miss-cheevers"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ms-hynn-terprett"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rd-observer-room-1"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rd-observer-room-3"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rd-observer-room-4"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rd-observer-room-5"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rd-observer-room-7"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-kuam-ferentse"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-ren-itchood"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-spishyus"
+kind = "void"
+ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-tinley"
 kind = "void"
 ref = "data/area/asgarnia/falador/temple_knight_testing_room/temple_knight_testing_room.npc-spawns.toml@e235f58"
 
@@ -154,114 +209,126 @@ impl = "content/647/maps/l38_77.jm2:1"
 [[facts]]
 id = "npc-lady-table"
 section = "spawns"
-claim = "Spawns of lady_table: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:26,53]; Void [0:26,53]"
-sources = ["void-npc"]
+claim = "Spawns of lady_table inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,53 (line 3)]"
+sources = ["void-npc-lady-table"]
 status = "gap"
 see = "npcs/lady_table"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-miss-cheevers"
 section = "spawns"
-claim = "Spawns of miss_cheevers: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:37,13]; Void [0:37,13]"
-sources = ["void-npc"]
+claim = "Spawns of miss_cheevers inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,13 (line 7)]"
+sources = ["void-npc-miss-cheevers"]
 status = "gap"
 see = "npcs/miss_cheevers"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,13]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ms-hynn-terprett"
 section = "spawns"
-claim = "Spawns of ms_hynn_terprett: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,11]"
-sources = ["void-npc"]
+claim = "Spawns of ms_hynn_terprett inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,11 (line 8)]"
+sources = ["void-npc-ms-hynn-terprett"]
 status = "gap"
 see = "npcs/ms_hynn_terprett"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rd-observer-room-1"
 section = "spawns"
-claim = "Spawns of rd_observer_room_1: 647 file 1. Tiles (level:x,z): 647 [0:56,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named rd_observer_room_1; it has rows named sir_spishyus (not rd_observer_room_1) at Void local x,z (level: prefix only where the Void row has a level field) [56,45 (line 2)]"
+sources = ["void-npc-rd-observer-room-1"]
+status = "gap"
 see = "npcs/rd_observer_room_1"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rd-observer-room-3"
 section = "spawns"
-claim = "Spawns of rd_observer_room_3: 647 file 1. Tiles (level:x,z): 647 [0:25,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named rd_observer_room_3; it has rows named sir_kuam_ferentse (not rd_observer_room_3) at Void local x,z (level: prefix only where the Void row has a level field) [25,38 (line 4)]"
+sources = ["void-npc-rd-observer-room-3"]
+status = "gap"
 see = "npcs/rd_observer_room_3"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:25,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rd-observer-room-4"
 section = "spawns"
-claim = "Spawns of rd_observer_room_4: 647 file 1. Tiles (level:x,z): 647 [0:44,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named rd_observer_room_4; it has rows named sir_tinley (not rd_observer_room_4) at Void local x,z (level: prefix only where the Void row has a level field) [44,30 (line 5)]"
+sources = ["void-npc-rd-observer-room-4"]
+status = "gap"
 see = "npcs/rd_observer_room_4"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rd-observer-room-5"
 section = "spawns"
-claim = "Spawns of rd_observer_room_5: 647 file 1. Tiles (level:x,z): 647 [0:11,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named rd_observer_room_5; it has rows named sir_ren_itchood (not rd_observer_room_5) at Void local x,z (level: prefix only where the Void row has a level field) [11,28 (line 6)]"
+sources = ["void-npc-rd-observer-room-5"]
+status = "gap"
 see = "npcs/rd_observer_room_5"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rd-observer-room-7"
 section = "spawns"
-claim = "Spawns of rd_observer_room_7: 647 file 1. Tiles (level:x,z): 647 [0:19,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named rd_observer_room_7; it has rows named ms_hynn_terprett (not rd_observer_room_7) at Void local x,z (level: prefix only where the Void row has a level field) [19,11 (line 8)]"
+sources = ["void-npc-rd-observer-room-7"]
+status = "gap"
 see = "npcs/rd_observer_room_7"
 impl = "content/647/maps/n38_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sir-kuam-ferentse"
 section = "spawns"
-claim = "Spawns of sir_kuam_ferentse: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:25,38]"
-sources = ["void-npc"]
+claim = "Spawns of sir_kuam_ferentse inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,38 (line 4)]"
+sources = ["void-npc-sir-kuam-ferentse"]
 status = "gap"
 see = "npcs/sir_kuam_ferentse"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-ren-itchood"
 section = "spawns"
-claim = "Spawns of sir_ren_itchood: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,28]"
-sources = ["void-npc"]
+claim = "Spawns of sir_ren_itchood inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,28 (line 6)]"
+sources = ["void-npc-sir-ren-itchood"]
 status = "gap"
 see = "npcs/sir_ren_itchood"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-spishyus"
 section = "spawns"
-claim = "Spawns of sir_spishyus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,45]"
-sources = ["void-npc"]
+claim = "Spawns of sir_spishyus inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,45 (line 2)]"
+sources = ["void-npc-sir-spishyus"]
 status = "gap"
 see = "npcs/sir_spishyus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-tinley"
 section = "spawns"
-claim = "Spawns of sir_tinley: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,30]"
-sources = ["void-npc"]
+claim = "Spawns of sir_tinley inside this mapsquare (world x 2432-2495, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,30 (line 5)]"
+sources = ["void-npc-sir-tinley"]
 status = "gap"
 see = "npcs/sir_tinley"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

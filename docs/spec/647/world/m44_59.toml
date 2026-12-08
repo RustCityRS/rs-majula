@@ -35,7 +35,22 @@ kind = "cache"
 ref = "loc:snow1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ice-block-father"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-block-mother"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-block-1"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-troll-block-2"
 kind = "void"
 ref = "data/area/troll_country/ice_path/ice_path.npc-spawns.toml@e235f58"
 
@@ -77,37 +92,41 @@ impl = "content/647/maps/l44_59.jm2:1"
 [[facts]]
 id = "npc-ice-block-father"
 section = "spawns"
-claim = "Spawns of ice_block_father: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:9,31]"
-sources = ["void-npc"]
+claim = "Spawns of ice_block_father inside this mapsquare (world x 2816-2879, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:9,31 (line 2)]"
+sources = ["void-npc-ice-block-father"]
 status = "gap"
 see = "npcs/ice_block_father"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-block-mother"
 section = "spawns"
-claim = "Spawns of ice_block_mother: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:9,35]"
-sources = ["void-npc"]
+claim = "Spawns of ice_block_mother inside this mapsquare (world x 2816-2879, z 3776-3839; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:9,35 (line 3)]"
+sources = ["void-npc-ice-block-mother"]
 status = "gap"
 see = "npcs/ice_block_mother"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-block-1"
 section = "spawns"
-claim = "Spawns of troll_block_1: 647 file 1. Tiles (level:x,z): 647 [2:9,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named troll_block_1; it has rows named ice_block_father (not troll_block_1) at Void local x,z (level: prefix only where the Void row has a level field) [2:9,31 (line 2)]"
+sources = ["void-npc-troll-block-1"]
+status = "gap"
 see = "npcs/troll_block_1"
 impl = "content/647/maps/n44_59.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:9,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-troll-block-2"
 section = "spawns"
-claim = "Spawns of troll_block_2: 647 file 1. Tiles (level:x,z): 647 [2:9,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 3776-3839; Void rows outside these bounds belong to other squares) have no row named troll_block_2; it has rows named ice_block_mother (not troll_block_2) at Void local x,z (level: prefix only where the Void row has a level field) [2:9,35 (line 3)]"
+sources = ["void-npc-troll-block-2"]
+status = "gap"
 see = "npcs/troll_block_2"
 impl = "content/647/maps/n44_59.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:9,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

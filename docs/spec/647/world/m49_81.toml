@@ -40,18 +40,34 @@ kind = "cache"
 ref = "loc:randomsound_cave_ambience"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dakhthoulan-aegis-tunnel-of-chaos"
 kind = "void"
 ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 209-216 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-mishkalun-dorn-tunnel-of-chaos"
+kind = "void"
+ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-silas-dahcsnu-tunnel-of-chaos"
+kind = "void"
+ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-surok-monk1"
+kind = "void"
+ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-surok-monk2"
+kind = "void"
+ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-surok-monk3"
+kind = "void"
+ref = "data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-alternative-root"
@@ -100,56 +116,62 @@ impl = "content/647/maps/l49_81.jm2:1"
 [[facts]]
 id = "npc-dakhthoulan-aegis-tunnel-of-chaos"
 section = "spawns"
-claim = "Spawns of dakhthoulan_aegis_tunnel_of_chaos: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:23,28]"
-sources = ["void-npc"]
+claim = "Spawns of dakhthoulan_aegis_tunnel_of_chaos inside this mapsquare (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,28 (line 3)]"
+sources = ["void-npc-dakhthoulan-aegis-tunnel-of-chaos"]
 status = "gap"
 see = "npcs/dakhthoulan_aegis_tunnel_of_chaos"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mishkalun-dorn-tunnel-of-chaos"
 section = "spawns"
-claim = "Spawns of mishkalun_dorn_tunnel_of_chaos: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,21]"
-sources = ["void-npc"]
+claim = "Spawns of mishkalun_dorn_tunnel_of_chaos inside this mapsquare (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,21 (line 2)]"
+sources = ["void-npc-mishkalun-dorn-tunnel-of-chaos"]
 status = "gap"
 see = "npcs/mishkalun_dorn_tunnel_of_chaos"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-silas-dahcsnu-tunnel-of-chaos"
 section = "spawns"
-claim = "Spawns of silas_dahcsnu_tunnel_of_chaos: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,33]"
-sources = ["void-npc"]
+claim = "Spawns of silas_dahcsnu_tunnel_of_chaos inside this mapsquare (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,33 (line 4)]"
+sources = ["void-npc-silas-dahcsnu-tunnel-of-chaos"]
 status = "gap"
 see = "npcs/silas_dahcsnu_tunnel_of_chaos"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-surok-monk1"
 section = "spawns"
-claim = "Spawns of surok_monk1: 647 file 1. Tiles (level:x,z): 647 [0:47,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named surok_monk1; it has rows named mishkalun_dorn_tunnel_of_chaos (not surok_monk1) at Void local x,z (level: prefix only where the Void row has a level field) [47,21 (line 2)]"
+sources = ["void-npc-surok-monk1"]
+status = "gap"
 see = "npcs/surok_monk1"
 impl = "content/647/maps/n49_81.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-surok-monk2"
 section = "spawns"
-claim = "Spawns of surok_monk2: 647 file 1. Tiles (level:x,z): 647 [0:23,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named surok_monk2; it has rows named dakhthoulan_aegis_tunnel_of_chaos (not surok_monk2) at Void local x,z (level: prefix only where the Void row has a level field) [23,28 (line 3)]"
+sources = ["void-npc-surok-monk2"]
+status = "gap"
 see = "npcs/surok_monk2"
 impl = "content/647/maps/n49_81.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:23,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-surok-monk3"
 section = "spawns"
-claim = "Spawns of surok_monk3: 647 file 1. Tiles (level:x,z): 647 [0:39,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named surok_monk3; it has rows named silas_dahcsnu_tunnel_of_chaos (not surok_monk3) at Void local x,z (level: prefix only where the Void row has a level field) [39,33 (line 4)]"
+sources = ["void-npc-surok-monk3"]
+status = "gap"
 see = "npcs/surok_monk3"
 impl = "content/647/maps/n49_81.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

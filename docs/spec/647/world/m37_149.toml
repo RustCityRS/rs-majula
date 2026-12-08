@@ -20,14 +20,19 @@ kind = "cache"
 ref = "loc:spikes_upass_1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n37_149.jm2"
+
+[[sources]]
+id = "void-npc-boulder-underground-pass"
 kind = "void"
 ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n37_149.jm2"
+id = "void-npc-boulder-upass"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-underground-pass"
@@ -58,18 +63,20 @@ impl = "content/647/maps/l37_149.jm2:1"
 [[facts]]
 id = "npc-boulder-underground-pass"
 section = "spawns"
-claim = "Spawns of boulder_underground_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,59]"
-sources = ["void-npc"]
+claim = "Spawns of boulder_underground_pass inside this mapsquare (world x 2368-2431, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,59 (line 254)]. The 289 map file for this square has no spawn named boulder_underground_pass; it has rows named boulder_upass (not boulder_underground_pass) at level:x,z [0:28,59] (1 rows in the file)"
+sources = ["s289-n", "void-npc-boulder-underground-pass"]
 status = "gap"
 see = "npcs/boulder_underground_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-boulder-upass"
 section = "spawns"
-claim = "Spawns of boulder_upass: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:28,59]; 289 [0:28,59]"
-sources = ["s289-n"]
+claim = "Spawns of boulder_upass inside this mapsquare (world x 2368-2431, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,59]"
+sources = ["s289-n", "void-npc-boulder-upass"]
 status = "gap"
 see = "npcs/boulder_upass"
 impl = "content/647/maps/n37_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

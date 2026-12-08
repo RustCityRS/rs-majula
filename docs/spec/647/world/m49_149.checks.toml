@@ -1,0 +1,273 @@
+[[checks]]
+fact = "take-chocolate-bar"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (before build date): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The wiki Game controls revid 533770 (2011-04-29) does not mention the backpack; it only gives the ground-item Take default. The KB sentence is generic, not chocolate-bar specific. Respawn time and full-inventory message are disclaimed in the claim text and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "43d4ec8885"
+result = "ok"
+detail = "289 content/289/maps/n49_149.jm2 lines 38, 42, 44, 47 are exactly ': butterfly' at 0 47 50, 0 51 11, 0 53 52, 0 58 15. Count 4, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly2"
+claim_hash = "ba9a1e8bab"
+result = "ok"
+detail = "289 content/289/maps/n49_149.jm2 lines 26, 27, 31 are ': butterfly2' at 0 26 37, 0 26 41, 0 38 31. Count 3, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy"
+claim_hash = "0ffef1d3fe"
+result = "ok"
+detail = "289 content/289/maps/n49_149.jm2 has 26 lines ending in ': fairy' (lines 1, 2, 3, 5, 8, 12, 13, 15, 18, 20, 23, 24, 25, 28, 29, 30, 32, 34, 36, 40, 41, 43, 46, 48, 49, 50). Count 26. First six tiles 0 5 31, 0 7 32, 0 8 29, 0 9 34, 0 13 43, 0 15 8 match the claim's list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-banker"
+claim_hash = "ad96f2d001"
+result = "ok"
+detail = "s289-n content/289/maps/n49_149.jm2 lines 11, 14, 16, 19 give fairy_banker at 0 14 41, 0 17 41, 0 17 43, 0 18 44. These are the four claimed tiles and no others."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalassistant8"
+claim_hash = "5ea8c77d41"
+result = "ok"
+detail = "s289-n content/289/maps/n49_149.jm2 line 4: 0 8 31: generalassistant8. Only one generalassistant8 spawn in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalshopkeeper8"
+claim_hash = "118dda88b8"
+result = "ok"
+detail = "s289-n content/289/maps/n49_149.jm2 line 6: 0 10 31: generalshopkeeper8. Only one generalshopkeeper8 spawn in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-otherworldly-being"
+claim_hash = "cf94839829"
+result = "ok"
+detail = "s289-n content/289/maps/n49_149.jm2 lines 7, 9, 10, 17, 21, 22 give otherworldly_being at 0 13 9, 0 14 5, 0 14 13, 0 18 3, 0 20 12, 0 21 6. These are the six claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "1c44348806"
+result = "ok"
+detail = "s289-n content/289/maps/n49_149.jm2 lines 33, 35, 37, 39, 45 give sheepunsheered at 0 42 40, 0 47 13, 0 47 35, 0 48 19, 0 55 16. These are the five claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "de41c683e6"
+result = "ok"
+detail = "s289-o content/289/maps/o49_149.jm2 line 2: 0 29 45: bucket_empty 1. One ground spawn at local (29,45), as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chocolate-bar"
+claim_hash = "36b2629617"
+result = "ok"
+detail = "content/289/maps/o49_149.jm2 line 1: '0 16 24: chocolate_bar 1' (level 0, local x 16, z 24, count 1). Local x 16 and z 24 in mapsquare 49_149 give world (3152, 9560), inside x 3136-3199, z 9536-9599. 289 code, judged on content only, not on date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-big-frog"
+claim_hash = "77a62f903f"
+result = "ok"
+detail = "Void lumbridge_swamp_caves.npc-spawns.toml big_frog lines 9-13 in box: 3151,9550=15,14 (line 9); 3151,9562=15,26 (line 10); 3153,9555=17,19 (line 11); 3159,9554=23,18 (line 12); 3181,9544=45,8 (line 13). Lines 14-19 have x>=3221, outside box. Count 5 matches. 289 n49_149.jm2: grep for big_frog has no match. Void read from working tree; main ref = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug"
+claim_hash = "fd563af759"
+result = "ok"
+detail = "Void data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml lines 43-58 (# Lumbridge Swamp Caves) are the 16 in-box cave_bug rows: 3148,9578=12,42; 3150,9571=14,35; 3150,9575=14,39; 3157,9558=21,22; 3164,9542=28,6; 3169,9546=33,10; 3172,9558=36,22; 3178,9558=42,22; 3181,9585=45,49; 3182,9556=46,20; 3184,9549=48,13; 3187,9561=51,25; 3187,9577=51,41; 3189,9550=53,14; 3191,9571=55,35; 3191,9582=55,46. Line 59 (x=3207) is outside. Count 16 matches. 289 n49_149.jm2: grep for cave_bug has no match. Void read from working tree; main ref = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler"
+claim_hash = "37fb37015b"
+result = "ok"
+detail = "Void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 18: cave_crawler at 3186,9582 = local 50,46 (3186-3136, 9582-9536). Lines 3-17 and 21+ are outside box. Count 1 matches. 289 n49_149.jm2: no cave_crawler match. Void read from working tree; main ref = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-blue"
+claim_hash = "b64cf900b2"
+result = "ok"
+detail = "Void cave_crawler.npc-spawns.toml line 20: cave_crawler_blue at 3189,9574 = local 53,38. It is the only in-box cave_crawler_blue row, so the count of 1 matches. 289 n49_149.jm2: no cave_crawler_blue match. Void read from working tree; main ref = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-green"
+claim_hash = "778f5f6a2b"
+result = "ok"
+detail = "Void cave_crawler.npc-spawns.toml line 19: cave_crawler_green at 3189,9566 = local 53,30. It is the only in-box cave_crawler_green row, so the count of 1 matches. 289 n49_149.jm2: no cave_crawler_green match. Void read from working tree; main ref = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-slime"
+claim_hash = "8073ced623"
+result = "ok"
+detail = "Void (commit e235f58): lumbridge_swamp_caves.npc-spawns.toml lines 20, 21, 22 and cave_slime.npc-spawns.toml lines 13-23 hold 14 cave_slime rows inside x 3136-3199, z 9536-9599. Minus 3136/9536 these are (20,11) (25,23) (32,54) from the first file and (14,19) (17,10) (21,8) (21,25) (23,55) (26,21) (28,55) (32,56) (42,12) (44,7) (45,10) from the second. Count 14 and all 14 tiles match the claim, including the cited line numbers. Void rows have no level field, so no prefix applies. The other cave_slime rows are outside the square (x 3207+ or z outside range). 289 content/289/maps/n49_149.jm2: grep for cave_slime finds no match, so 'no spawn named cave_slime' holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-lumbridge-swamp-caves"
+claim_hash = "4b36d0b4cd"
+result = "ok"
+detail = "Void (commit e235f58): lumbridge_swamp_caves.npc-spawns.toml line 68 fishing_spot_lumbridge_swamp_caves at (3154,9544) gives local (18,8). Count 1 and tile 18,8 match the claim. Line 69 fishing_spot_lumbridge_swamp_caves_2 at (3245,9570) is outside the square. 289 n49_149.jm2: grep for fishing_spot finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hole-in-the-wall"
+claim_hash = "03c5ac0b4f"
+result = "ok"
+detail = "Void (commit e235f58): lumbridge_swamp_caves.npc-spawns.toml lines 61-65 hold hole_in_the_wall at (3161,9547) (3162,9574) (3164,9556) (3198,9554) (3198,9572), giving local (25,11) (26,38) (28,20) (62,18) (62,36). Count 5 and all tiles and line numbers match. Lines 66-67 (3215,9560) and (3216,9588) are outside the square. 289 n49_149.jm2: grep for hole_in_the_wall finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sergeant-mossfists-lumbridge-swamp-caves"
+claim_hash = "4da980cb94"
+result = "ok"
+detail = "Void (commit e235f58): lumbridge_swamp_caves.npc-spawns.toml line 70 sergeant_mossfists_lumbridge_swamp_caves at (3168,9572) gives local (32,36). Count 1 and tile match. Its members=true flag is not in the claim. 289 n49_149.jm2: grep for sergeant finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sergeant-slimetoes-lumbridge-swamp-caves"
+claim_hash = "a131b38d7f"
+result = "ok"
+detail = "Void (commit e235f58): lumbridge_swamp_caves.npc-spawns.toml line 71 sergeant_slimetoes_lumbridge_swamp_caves at (3170,9572) gives local (34,36). Count 1 and tile match. 289 n49_149.jm2: grep for sergeant finds no match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-49-149-cavefish"
+claim_hash = "d4d267b331"
+result = "ok"
+detail = "289 content/289/maps/n49_149.jm2 (read in full, 50 lines) has no 0_49_149_cavefish. Its named rows are fairy (26), sheepunsheered (5), otherworldly_being, fairy_banker, butterfly, butterfly2, generalassistant8 and generalshopkeeper8. Void data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml (read in full, 72 lines; git refs show main at e235f58, but I could not run git show to check the blob itself) has no 0_49_149_cavefish. Its only in-square row with a fishing spot name is line 68, fishing_spot_lumbridge_swamp_caves at x=3154 y=9544, which is local 18,8 (3154-3136, 9544-9536). The other fishing spot (line 69, 3245,9570) is outside the square. Numbers checked: 18, 8, 68, 49, 149 (name only), all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug-larva"
+claim_hash = "3175af6c5d"
+result = "ok"
+detail = "289 n49_149.jm2 (read in full) has no cave_bug_larva. Its 26 fairy rows and 5 sheepunsheered rows match the claim's lists exactly (lines 1-50). Void lumbridge_swamp_caves.npc-spawns.toml lines 25-60 are cave_bug_larva. Lines 25-46 fall inside x 3136-3199, z 9536-9599 (22 rows). Lines 47-60 have x of 3207 or more, so they are outside. Grep of all Void npc-spawns files finds cave_bug_larva only in this file. Numbers checked: 22 rows, 26 and 5 289 rows, 22 tiles, plus line numbers 25 and 46. Every tile matches local = world - base, for example line 25 (3147,9576) gives 11,40; line 46 (3194,9570) gives 58,34; the +2 tiles are lines 44 and 45. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1602"
+claim_hash = "11c42de907"
+result = "ok"
+detail = "289 n49_149.jm2 has no cave_crawler_1602. Void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 20 is cave_crawler_blue at x=3189 y=9574, which is local 53,38 (3189-3136, 9574-9536). The claim is correct but not exhaustive: the same file also has in-square rows at line 18 (cave_crawler, 3186,9582 = 50,46) and line 19 (cave_crawler_green, 3189,9566 = 53,30). The claim lists only the blue row. No row named cave_crawler_1602 exists in the Void file. Numbers checked: 53, 38, line 20, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1603"
+claim_hash = "6b968b019c"
+result = "ok"
+detail = "289 n49_149.jm2 has no cave_crawler_1603. Void cave_crawler.npc-spawns.toml line 19 is cave_crawler_green at x=3189 y=9566, which is local 53,30 (3189-3136, 9566-9536). No row named cave_crawler_1603 exists in the Void file. Numbers checked: 53, 30, line 19, all match. Same non-exhaustive note as cave_crawler_1602: line 20 (cave_crawler_blue, 53,38) and line 18 (cave_crawler, 50,46) are also in the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-littlebug"
+claim_hash = "c6c015d776"
+result = "ok"
+detail = "289 n49_149.jm2 has no cave_littlebug. Its rows are the 26 fairy rows and 5 sheepunsheered rows listed in the claim, and I matched all 31 coordinates against the file. Void lumbridge_swamp_caves.npc-spawns.toml has no cave_littlebug row. Its cave_bug_larva rows inside the square are the 22 rows verified under npc-cave-bug-larva. The claim's first 20 local tiles and the line numbers 25-44 match. Numbers checked: 22 (Void rows in square), 26 and 5 (289 rows), 22 (ours is a note, not checked), 2 more tiles, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-medium-frog"
+claim_hash = "5238b2b914"
+result = "ok"
+detail = "289 n49_149.jm2 has no medium_frog. Void lumbridge_swamp_caves.npc-spawns.toml has no medium_frog. Its big_frog rows at lines 9-13 are in the square: line 9 (3151,9550)=15,14; line 10 (3151,9562)=15,26; line 11 (3153,9555)=17,19; line 12 (3159,9554)=23,18; line 13 (3181,9544)=45,8. Line 14 (x=3221) is outside. Numbers checked: 15,14; 15,26; 17,19; 23,18; 45,8; lines 9-13. All match. The big_frog name is not medium_frog, so the gap claim holds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-sergeant-mossfists-cave"
+claim_hash = "3edde7e591"
+result = "ok"
+detail = "289 n49_149.jm2 has no slice_sergeant_mossfists_cave. Void lumbridge_swamp_caves.npc-spawns.toml line 70 is sergeant_mossfists_lumbridge_swamp_caves at x=3168 y=9572 (members=true), which is local 32,36 (3168-3136, 9572-9536). No row named slice_sergeant_mossfists_cave exists in the Void file. Numbers checked: 32, 36, line 70, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-sergeant-slimetoes-cave"
+claim_hash = "bc1f1caf4e"
+result = "ok"
+detail = "289 n49_149.jm2 has no slice_sergeant_slimetoes_cave. Void lumbridge_swamp_caves.npc-spawns.toml line 71 is sergeant_slimetoes_lumbridge_swamp_caves at x=3170 y=9572 (members=true), which is local 34,36 (3170-3136, 9572-9536). No row named slice_sergeant_slimetoes_cave exists in the Void file. Numbers checked: 34, 36, line 71, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-cave-bug"
+claim_hash = "1823fa6938"
+result = "ok"
+detail = "289 n49_149.jm2 has no swamp_cave_bug. Void data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml lines 43-58 (the Lumbridge Swamp Caves section) are cave_bug rows inside the square. Each matches the claim's local tile list: line 43 (3148,9578)=12,42; line 44 (3150,9571)=14,35; line 45 (3150,9575)=14,39; line 46 (3157,9558)=21,22; line 47 (3164,9542)=28,6; line 48 (3169,9546)=33,10; line 49 (3172,9558)=36,22; line 50 (3178,9558)=42,22; line 51 (3181,9585)=45,49; line 52 (3182,9556)=46,20; line 53 (3184,9549)=48,13; line 54 (3187,9561)=51,25; line 55 (3187,9577)=51,41; line 56 (3189,9550)=53,14; line 57 (3191,9571)=55,35; line 58 (3191,9582)=55,46. Lines 59-63 have x of 3207 or more and are outside. Numbers checked: 16 rows, lines 43-58, all tiles, all match. No row named swamp_cave_bug exists."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-cave-slime"
+claim_hash = "b4b706baf1"
+result = "ok"
+detail = "289 n49_149.jm2 has no swamp_cave_slime. Void cave_slime.npc-spawns.toml lines 13-23 (Lumbridge Swamp Caves section) are in the square: 11 rows. Void lumbridge_swamp_caves.npc-spawns.toml lines 20-22 are cave_slime rows in the square: 3. Total 14, matching the claim. Checked tiles: cave_slime line 13 (3150,9555)=14,19; line 14 (3153,9546)=17,10; line 15 (3157,9544)=21,8; line 16 (3157,9561)=21,25; line 17 (3159,9591)=23,55; line 18 (3162,9557)=26,21; line 19 (3164,9591)=28,55; line 20 (3168,9592)=32,56; line 21 (3178,9548)=42,12; line 22 (3180,9543)=44,7; line 23 (3181,9546)=45,10. lumbridge line 20 (3156,9547)=20,11; line 21 (3161,9559)=25,23; line 22 (3168,9590)=32,54. All match. Numbers checked: 14, 11, 3, line numbers 13-23 and 20-22, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-wallbeast"
+claim_hash = "b8d2c18e56"
+result = "ok"
+detail = "content/289/maps/n49_149.jm2 (full file, worktree copy): grep for 'wallbeast' returns 0 matches, so no swamp_wallbeast spawn. Numbers in claim: 49,149 (square, not separately shown in file); no numeric value to compare. Source is 289 code, so no source-late test applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-wallbeast"
+claim_hash = "b8d2c18e56"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml (read from the working tree of ~/src/void, not checked out at e235f58): no 'swamp_wallbeast' match. Repo-wide grep in ~/src/void finds 'swamp_wallbeast' only in data/entity/player/modal/icon.items.toml, which is not a spawn row. Void code is later code, so no source-late test applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-wallbeast"
+claim_hash = "b8d2c18e56"
+result = "ok"
+detail = "Same Void file (working tree, not pinned to e235f58): lines 61-65 are hole_in_the_wall at x/y 3161,9547 (local 25,11); 3162,9574 (26,38); 3164,9556 (28,20); 3198,9554 (62,18); 3198,9572 (62,36). Local = world minus (3136,9536). All five numbers in the claim match these lines. Rows have no level field, so no level prefix. Lines 66-67 are outside this square and are not cited."
+checked = "2026-12-08"
+by = "haiku-5.5"

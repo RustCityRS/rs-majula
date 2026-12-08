@@ -1,0 +1,225 @@
+[[checks]]
+fact = "npc-birds-eye-jack-2"
+claim_hash = "9915ed94c4"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 65: { id = birds_eye_jack_2, x = 2099, y = 3921, members = true }. One row, no level field. Local 2099-2048 = 51, 3921-3904 = 17. Line number 65 matches. The square bounds 2048/2111/3904/3967 are not in the Void file; they come from mapsquare (32,61) x 64. Void is later code, so this checks content only, not date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bouquet-mac-hyacinth"
+claim_hash = "e6628b06e1"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 21: { id = bouquet_mac_hyacinth, x = 2109, y = 3920 }. One row, no level field. Local 2109-2048 = 61, 3920-3904 = 16. Line 21 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cabin-boy-2"
+claim_hash = "34f8183d08"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 49: { id = cabin_boy_2, x = 2082, y = 3926 }. One row, no level field. Local 2082-2048 = 34, 3926-3904 = 22. Line 49 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyrisus-2"
+claim_hash = "dfd63d250e"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 64: { id = cyrisus_2, x = 2074, y = 3911, members = true }. One row, no level field. Local 2074-2048 = 26, 3911-3904 = 7. Line 64 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enchanted-broom"
+claim_hash = "3262899e7a"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 16: { id = enchanted_broom, x = 2087, y = 3908 }. One row, no level field. Local 2087-2048 = 39, 3908-3904 = 4. Line 16 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enchanted-broom-2"
+claim_hash = "32517a2367"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 17: { id = enchanted_broom_2, x = 2066, y = 3914, members = true }. One row, no level field. Local 2066-2048 = 18, 3914-3904 = 10. Line 17 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-enchanted-broom-3"
+claim_hash = "d48b41f295"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 18: { id = enchanted_broom_3, x = 2075, y = 3905, level = 1, members = true }. One row, level 1 gives the 1: prefix. Local 2075-2048 = 27, 3905-3904 = 1. Line 18 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house"
+claim_hash = "910b462493"
+result = "ok"
+detail = "Void void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 8: { id = house, x = 2082, y = 3929 }. One row, no level field. Local 2082-2048 = 34, 3929-3904 = 25. Line 8 matches. Bounds are not in the Void file (mapsquare arithmetic). Void is later code, content check only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimae-sirsalis"
+claim_hash = "2cdbb24f78"
+result = "ok"
+detail = "void lunar_isle.npc-spawns.toml@e235f58 line 13: rimae_sirsalis x=2104 y=3907, which is local 56,3 (2104-2048, 3907-3904) and inside the square; count 1 matches. Numbers checked: 1, 56, 3, 13 all match. Bounds 2048, 2111, 3904, 3967 are not in the Void file; they are 32*64, 61*64 and +63 from the mapsquare index, so they are square arithmetic, not source facts."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-selene"
+claim_hash = "6ce4ee3640"
+result = "ok"
+detail = "void lunar_isle.npc-spawns.toml@e235f58 line 12: selene x=2085 y=3913, which is local 37,9 (2085-2048, 3913-3904) and inside the square; count 1 matches. Numbers checked: 1, 37, 9, 12 all match. Bounds 2048, 2111, 3904, 3967 are square arithmetic from the mapsquare index (32*64, 61*64, +63), not in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sirsal-banker"
+claim_hash = "e030a74c6e"
+result = "ok"
+detail = "void lunar_isle.npc-spawns.toml@e235f58 line 14: sirsal_banker x=2097 y=3921, local 49,17; line 15: sirsal_banker x=2098 y=3921, local 50,17. Both are inside the square; count 2 matches. Numbers checked: 2, 49, 17, 50, 14, 15 all match. Bounds 2048, 2111, 3904, 3967 are square arithmetic, not in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-2"
+claim_hash = "363551c23a"
+result = "ok"
+detail = "void lunar_isle.npc-spawns.toml@e235f58 line 32: suqah_2 x=2093 y=3942, local 45,38 (2093-2048, 3942-3904), inside the square. Lines 31 (2070,3878) and 33 (2120,3856) fall outside the square, so count 1 matches. Numbers checked: 1, 45, 38, 32 all match. Bounds 2048, 2111, 3904, 3967 are square arithmetic, not in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-melana-moonlander"
+claim_hash = "fc3c8d0df6"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 11: { id = 'melana_moonlander', x = 2095, y = 3906 }, no level field. Local = (2095-2048, 3906-3904) = 47,2. Only one melana_moonlander row, so count 1 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pauline-polaris"
+claim_hash = "d8b677327e"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58 line 9: { id = 'pauline_polaris', x = 2073, y = 3921, members = true }, no level field. Local = (2073-2048, 3921-3904) = 25,17. Only one pauline_polaris row, so count 1 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dream-birds-eye-jack-multi"
+claim_hash = "811275f545"
+result = "unsupported"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 65: { id = \"birds_eye_jack_2\", x = 2099, y = 3921 } = local 51,17. No row named dream_birds_eye_jack_multi in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dream-cyrisus-outsidebraziermulti"
+claim_hash = "2dfa2e0b5f"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 64: { id = \"cyrisus_2\", x = 2074, y = 3911 } = local 26,7. No row named dream_cyrisus_outsidebraziermulti in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-baba-yaga-house"
+claim_hash = "14019b323d"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 8: { id = \"house\", x = 2082, y = 3929 } = local 34,25. No row named lunar_baba_yaga_house in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk1"
+claim_hash = "fa98e8601d"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 9: { id = \"pauline_polaris\", x = 2073, y = 3921 } = local 25,17. No row named lunar_moonclan_monk1 in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk3"
+claim_hash = "f347bb7866"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 11: { id = \"melana_moonlander\", x = 2095, y = 3906 } = local 47,2. No row named lunar_moonclan_monk3 in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk4"
+claim_hash = "6fe4d8c845"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 12: { id = \"selene\", x = 2085, y = 3913 } = local 37,9. No row named lunar_moonclan_monk4 in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk5"
+claim_hash = "f4cb3d3d21"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 13: { id = \"rimae_sirsalis\", x = 2104, y = 3907 } = local 56,3. No row named lunar_moonclan_monk5 in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk-man"
+claim_hash = "a34b00817c"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) lines 14-15: { id = \"sirsal_banker\", x = 2097, y = 3921 } = local 49,17 and { id = \"sirsal_banker\", x = 2098, y = 3921 } = local 50,17. No row named lunar_moonclan_monk_man in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moonclan-monk-watering"
+claim_hash = "3d1192465a"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 21: { id = \"bouquet_mac_hyacinth\", x = 2109, y = 3920 } = local 61,16. No row named lunar_moonclan_monk_watering in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-pirate-cabin-boy-base-config"
+claim_hash = "768e5dd4d6"
+result = "unsupported"
+detail = "void lunar_isle.npc-spawns.toml (working tree; e235f58 not verified) line 49: { id = \"cabin_boy_2\", x = 2082, y = 3926 } = local 34,22. No row named lunar_pirate_cabin_boy_base_config in that file or anywhere in ~/src/void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka2"
+claim_hash = "99ce377631"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml, read from the working tree (git was unavailable, so e235f58 itself was not checked). No row is named lunar_suqka2 (Grep over ~/src/void finds none). Line 32 is { id = \"suqah_2\", x = 2093, y = 3942 } with no level field. Local = (2093-2048, 3942-3904) = (45,38). It is the only suqah_2 row inside x 2048-2111, z 3904-3967. Numbers checked: 45, 38, line 32, 2048, 2111, 3904, 3967 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-quest-lunar-broom-1"
+claim_hash = "ba49248d05"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml, read from the working tree (git was unavailable, so e235f58 itself was not checked). No row is named quest_lunar_broom_1 (Grep finds none). Line 16 is { id = \"enchanted_broom\", x = 2087, y = 3908 } with no level field. Local = (2087-2048, 3908-3904) = (39,4). Numbers checked: 39, 4, line 16, 2048, 2111, 3904, 3967 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-quest-lunar-broom-2"
+claim_hash = "5811127b29"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml, read from the working tree (git was unavailable, so e235f58 itself was not checked). No row is named quest_lunar_broom_2 (Grep finds none). Line 17 is { id = \"enchanted_broom_2\", x = 2066, y = 3914, members = true } with no level field. Local = (2066-2048, 3914-3904) = (18,10). Numbers checked: 18, 10, line 17, 2048, 2111, 3904, 3967 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-quest-lunar-broom-3"
+claim_hash = "4d1f7a40c3"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml, read from the working tree (git was unavailable, so e235f58 itself was not checked). No row is named quest_lunar_broom_3 (Grep finds none). Line 18 is { id = \"enchanted_broom_3\", x = 2075, y = 3905, level = 1, members = true }. Local = (2075-2048, 3905-3904) = (27,1), level prefix 1. Numbers checked: 1, 27, 1, line 18, 2048, 2111, 3904, 3967 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

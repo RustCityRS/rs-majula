@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-aquanite"
+claim_hash = "40db866b8d"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml, lines 67-75: nine `aquanite` rows, all members = true, world coords (2710,9971) (2717,9967) (2717,9974) (2724,9966) (2724,9973) (2727,9979) (2731,9971) (2735,9978) (2741,9982). All fall inside x 2688-2751, z 9920-9983. Subtracting 2688/9920 gives the claim's local tiles 22,51 / 29,47 / 29,54 / 36,46 / 36,53 / 39,59 / 43,51 / 47,58 / 53,62, matching lines 67-75 in order. Count 9 matches. No level field on these rows, so no level prefix. Numbers checked: 2688, 2751, 9920, 9983, 9, 22, 51, 29, 47, 29, 54, 36, 46, 36, 53, 39, 59, 43, 51, 47, 58, 53, 62, lines 67-75: all match. Caveat: the Void source is later code, judged on content only; I could not confirm commit e235f58 against git because Bash is unavailable, so I read the Void working tree at ~/src/void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-slayer-aquanite"
+claim_hash = "3d61db6616"
+result = "ok"
+detail = "Checked the Void working-tree file data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml, not the pinned e235f58 revision (Bash is disabled, so I could not run git show). Grep finds no slayer_aquanite row. It finds exactly 9 aquanite rows, at lines 67-75, all with members = true and no level field. Absolute coords and local offsets from the square origin (2688, 9920): 2710,9971 -> 22,51; 2717,9967 -> 29,47; 2717,9974 -> 29,54; 2724,9966 -> 36,46; 2724,9973 -> 36,53; 2727,9979 -> 39,59; 2731,9971 -> 43,51; 2735,9978 -> 47,58; 2741,9982 -> 53,62. All nine match the claim. Numbers checked: 2688, 2751, 9920, 9983 (square bounds, 42*64 and 155*64 +63), lines 67-75, and the nine local x,z pairs. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

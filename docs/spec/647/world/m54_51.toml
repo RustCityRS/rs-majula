@@ -70,14 +70,79 @@ kind = "cache"
 ref = "loc:rubble_1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n54_51.jm2"
+
+[[sources]]
+id = "void-npc-afflicted"
 kind = "void"
 ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n54_51.jm2"
+id = "void-npc-afflicted-2"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afflicted-3"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-afflicted-4"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-loar-shadow"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mort-afflicted-man"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mort-afflicted-man2"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mort-afflicted-woman"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mort-afflicted-woman2"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-razmire-keelgan"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shades-razmire-multinpc"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shades-ulsquire-multinpc"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadeshadow-level1"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ulsquire-shauncy"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -85,7 +150,12 @@ kind = "289"
 ref = "content/289/maps/o54_51.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-smashed-glass"
+kind = "void"
+ref = "data/area/morytania/mort_ton/mort_ton.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-vial"
 kind = "void"
 ref = "data/area/morytania/mort_ton/mort_ton.item-spawns.toml@e235f58"
 
@@ -163,182 +233,196 @@ impl = "content/647/maps/l54_51.jm2:1"
 [[facts]]
 id = "npc-afflicted"
 section = "spawns"
-claim = "Spawns of afflicted: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 +1]"
-sources = ["void-npc"]
+claim = "Spawns of afflicted inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,42 (line 27) 15,21 (line 28) 23,36 (line 29) 43,34 (line 30) 46,13 (line 31) 55,36 (line 32) 61,21 (line 33)]. The 289 map file for this square has no spawn named afflicted; it has rows named mort_afflicted_man (not afflicted) at level:x,z [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 0:61,21] (7 rows in the file)"
+sources = ["s289-n", "void-npc-afflicted"]
 status = "gap"
 see = "npcs/afflicted"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-afflicted-2"
 section = "spawns"
-claim = "Spawns of afflicted_2: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 +3]"
-sources = ["void-npc"]
+claim = "Spawns of afflicted_2 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,45 (line 34) 20,24 (line 35) 25,41 (line 36) 29,7 (line 37) 32,20 (line 38) 39,21 (line 39) 47,38 (line 40) 50,40 (line 41) 53,20 (line 42)]. The 289 map file for this square has no spawn named afflicted_2; it has rows named mort_afflicted_woman (not afflicted_2) at level:x,z [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 0:47,38 0:50,40 0:53,20] (9 rows in the file)"
+sources = ["s289-n", "void-npc-afflicted-2"]
 status = "gap"
 see = "npcs/afflicted_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-afflicted-3"
 section = "spawns"
-claim = "Spawns of afflicted_3: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24]"
-sources = ["void-npc"]
+claim = "Spawns of afflicted_3 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,44 (line 43) 18,29 (line 44) 35,27 (line 45) 40,7 (line 46) 47,24 (line 47)]. The 289 map file for this square has no spawn named afflicted_3; it has rows named mort_afflicted_man2 (not afflicted_3) at level:x,z [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24] (5 rows in the file)"
+sources = ["s289-n", "void-npc-afflicted-3"]
 status = "gap"
 see = "npcs/afflicted_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-afflicted-4"
 section = "spawns"
-claim = "Spawns of afflicted_4: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 +2]"
-sources = ["void-npc"]
+claim = "Spawns of afflicted_4 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,40 (line 48) 19,10 (line 49) 21,44 (line 50) 25,13 (line 51) 31,13 (line 52) 37,35 (line 53) 48,17 (line 54) 59,38 (line 55)]. The 289 map file for this square has no spawn named afflicted_4; it has rows named mort_afflicted_woman2 (not afflicted_4) at level:x,z [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 0:48,17 0:59,38] (8 rows in the file)"
+sources = ["s289-n", "void-npc-afflicted-4"]
 status = "gap"
 see = "npcs/afflicted_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-loar-shadow"
 section = "spawns"
-claim = "Spawns of loar_shadow: 647 file 0, Void 25. Tiles (level:x,z): 647 none; Void [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 +19]"
-sources = ["void-npc"]
+claim = "Spawns of loar_shadow inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 25. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,16 (line 2) 22,43 (line 3) 23,19 (line 4) 24,7 (line 5) 26,38 (line 6) 27,19 (line 7) 27,31 (line 8) 31,8 (line 9) 32,18 (line 10) 32,24 (line 11) 33,3 (line 12) 33,38 (line 13) 36,21 (line 14) 37,29 (line 15) 40,13 (line 16) 40,32 (line 17) 44,22 (line 18) 45,30 (line 19) 45,33 (line 20) 45,49 (line 21) +5 more]. The 289 map file for this square has no spawn named loar_shadow; it has rows named shadeshadow_level1 (not loar_shadow) at level:x,z [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 0:27,31 0:31,8 0:32,18 0:32,24 0:33,3 0:33,38 0:36,21 0:37,29 0:40,13 0:40,32 0:44,22 0:45,30 0:45,33 0:45,49 0:45,57 0:48,35 0:51,37 0:57,57 0:60,51] (25 rows in the file)"
+sources = ["s289-n", "void-npc-loar-shadow"]
 status = "gap"
 see = "npcs/loar_shadow"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mort-afflicted-man"
 section = "spawns"
-claim = "Spawns of mort_afflicted_man: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 +1]; 289 [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 +1]"
-sources = ["s289-n"]
+claim = "Spawns of mort_afflicted_man inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 +1]"
+sources = ["s289-n", "void-npc-mort-afflicted-man"]
 status = "gap"
 see = "npcs/mort_afflicted_man"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:10,42 0:15,21 0:23,36 0:43,34 0:46,13 0:55,36 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mort-afflicted-man2"
 section = "spawns"
-claim = "Spawns of mort_afflicted_man2: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24]; 289 [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24]"
-sources = ["s289-n"]
+claim = "Spawns of mort_afflicted_man2 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24]"
+sources = ["s289-n", "void-npc-mort-afflicted-man2"]
 status = "gap"
 see = "npcs/mort_afflicted_man2"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:13,44 0:18,29 0:35,27 0:40,7 0:47,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mort-afflicted-woman"
 section = "spawns"
-claim = "Spawns of mort_afflicted_woman: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 +3]; 289 [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 +3]"
-sources = ["s289-n"]
+claim = "Spawns of mort_afflicted_woman inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 +3]"
+sources = ["s289-n", "void-npc-mort-afflicted-woman"]
 status = "gap"
 see = "npcs/mort_afflicted_woman"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:10,45 0:20,24 0:25,41 0:29,7 0:32,20 0:39,21 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mort-afflicted-woman2"
 section = "spawns"
-claim = "Spawns of mort_afflicted_woman2: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 +2]; 289 [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 +2]"
-sources = ["s289-n"]
+claim = "Spawns of mort_afflicted_woman2 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 +2]"
+sources = ["s289-n", "void-npc-mort-afflicted-woman2"]
 status = "gap"
 see = "npcs/mort_afflicted_woman2"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:16,40 0:19,10 0:21,44 0:25,13 0:31,13 0:37,35 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-razmire-keelgan"
 section = "spawns"
-claim = "Spawns of razmire_keelgan: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,32]"
-sources = ["void-npc"]
+claim = "Spawns of razmire_keelgan inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,32 (line 57)]. The 289 map file for this square has no spawn named razmire_keelgan"
+sources = ["s289-n", "void-npc-razmire-keelgan"]
 status = "gap"
 see = "npcs/razmire_keelgan"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-razmire-keelgan-afflicted"
 section = "spawns"
-claim = "Spawns of razmire_keelgan_afflicted: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:33,32]"
+claim = "Spawns of razmire_keelgan_afflicted inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:33,32]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/razmire_keelgan_afflicted"
-note = "IMPL GAP: 289 spawns not in 647: 0:33,32"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:33,32"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shades-razmire-multinpc"
 section = "spawns"
-claim = "Spawns of shades_razmire_multinpc: 647 file 1. Tiles (level:x,z): 647 [0:32,32]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named shades_razmire_multinpc. Void's spawn rows for this square have no row named shades_razmire_multinpc; it has rows named razmire_keelgan (not shades_razmire_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [32,32 (line 57)]"
+sources = ["s289-n", "void-npc-shades-razmire-multinpc"]
 status = "gap"
 see = "npcs/shades_razmire_multinpc"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shades-ulsquire-multinpc"
 section = "spawns"
-claim = "Spawns of shades_ulsquire_multinpc: 647 file 1. Tiles (level:x,z): 647 [0:40,25]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named shades_ulsquire_multinpc; it has rows named ulsquire_shauncy_afflicted (not shades_ulsquire_multinpc) at level:x,z [0:40,25] (1 rows in the file). Void's spawn rows for this square have no row named shades_ulsquire_multinpc; it has rows named ulsquire_shauncy (not shades_ulsquire_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [40,25 (line 56)]"
+sources = ["s289-n", "void-npc-shades-ulsquire-multinpc"]
 status = "gap"
 see = "npcs/shades_ulsquire_multinpc"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadeshadow-level1"
 section = "spawns"
-claim = "Spawns of shadeshadow_level1: 647 file 25, 289 25. Tiles (level:x,z): 647 [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 +19]; 289 [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 +19]"
-sources = ["s289-n"]
+claim = "Spawns of shadeshadow_level1 inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 25. Tiles: 289 level:x,z [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 +19]"
+sources = ["s289-n", "void-npc-shadeshadow-level1"]
 status = "gap"
 see = "npcs/shadeshadow_level1"
 impl = "content/647/maps/n54_51.jm2:1"
+note = "ours (647 spawn file, impl): 25 at [0:18,16 0:22,43 0:23,19 0:24,7 0:26,38 0:27,19 +19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ulsquire-shauncy"
 section = "spawns"
-claim = "Spawns of ulsquire_shauncy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,25]"
-sources = ["void-npc"]
+claim = "Spawns of ulsquire_shauncy inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,25 (line 56)]. The 289 map file for this square has no spawn named ulsquire_shauncy; it has rows named ulsquire_shauncy_afflicted (not ulsquire_shauncy) at level:x,z [0:40,25] (1 rows in the file)"
+sources = ["s289-n", "void-npc-ulsquire-shauncy"]
 status = "gap"
 see = "npcs/ulsquire_shauncy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ulsquire-shauncy-afflicted"
 section = "spawns"
-claim = "Spawns of ulsquire_shauncy_afflicted: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:40,25]"
+claim = "Spawns of ulsquire_shauncy_afflicted inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,25]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/ulsquire_shauncy_afflicted"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,25"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:40,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-smashed-glass"
 section = "spawns"
-claim = "Ground spawns of smashed_glass: 647 0, 289 3, Void 3. 647 has none; 289 [0:25,13 0:26,12 0:26,15]; Void [0:25,13 0:26,12 0:26,15] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of smashed_glass inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:25,13 0:26,12 0:26,15]; Void local x,z (level: prefix only where the Void row has a level field) [25,13 (line 4) 26,12 (line 3) 26,15 (line 5)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-smashed-glass"]
 status = "gap"
 see = "items/smashed_glass"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,13 0:26,12 0:26,15"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,13 0:26,12 0:26,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-vial"
 section = "spawns"
-claim = "Ground spawns of vial: 647 0, Void 2. 647 has none; Void [0:25,14 0:25,15] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of vial inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,14 (line 6) 25,15 (line 7)]; Void rows give delay = 100"
+sources = ["void-item-vial"]
 status = "gap"
 see = "items/vial"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:25,14 0:25,15; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:25,14 0:25,15; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-vial-empty"
 section = "spawns"
-claim = "Ground spawns of vial_empty: 647 0, 289 2. 647 has none; 289 [0:25,14 0:25,15]"
+claim = "Ground spawns of vial_empty inside this mapsquare (world x 3456-3519, z 3264-3327; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:25,14 0:25,15]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/vial_empty"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,14 0:25,15"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:25,14 0:25,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -35,7 +35,42 @@ kind = "cache"
 ref = "loc:loc_85"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-farming-gardener-hops-4"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-tools-leprechaun-sitting-railway"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-leprechaun-update-wheelbarrow-wheel-railway"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-relekka-road"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rhonen"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wheelbarrow-rellekka"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
@@ -77,75 +112,83 @@ impl = "content/647/maps/l41_55.jm2:1"
 [[facts]]
 id = "npc-farming-gardener-hops-4"
 section = "spawns"
-claim = "Spawns of farming_gardener_hops_4: 647 file 1. Tiles (level:x,z): 647 [0:42,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named farming_gardener_hops_4; it has rows named rhonen (not farming_gardener_hops_4) at Void local x,z (level: prefix only where the Void row has a level field) [42,10 (line 153)]"
+sources = ["void-npc-farming-gardener-hops-4"]
+status = "gap"
 see = "npcs/farming_gardener_hops_4"
 impl = "content/647/maps/n41_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-farming-tools-leprechaun-sitting-railway"
 section = "spawns"
-claim = "Spawns of farming_tools_leprechaun_sitting_railway: 647 file 1. Tiles (level:x,z): 647 [0:47,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named farming_tools_leprechaun_sitting_railway; it has rows named tool_leprechaun_rellekka (not farming_tools_leprechaun_sitting_railway) at Void local x,z (level: prefix only where the Void row has a level field) [47,5 (line 184)]"
+sources = ["void-npc-farming-tools-leprechaun-sitting-railway"]
+status = "gap"
 see = "npcs/farming_tools_leprechaun_sitting_railway"
 impl = "content/647/maps/n41_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-leprechaun-update-wheelbarrow-wheel-railway"
 section = "spawns"
-claim = "Spawns of leprechaun_update_wheelbarrow_wheel_railway: 647 file 1. Tiles (level:x,z): 647 [0:47,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named leprechaun_update_wheelbarrow_wheel_railway; it has rows named wheelbarrow_rellekka (not leprechaun_update_wheelbarrow_wheel_railway) at Void local x,z (level: prefix only where the Void row has a level field) [47,6 (line 185)]"
+sources = ["void-npc-leprechaun-update-wheelbarrow-wheel-railway"]
+status = "gap"
 see = "npcs/leprechaun_update_wheelbarrow_wheel_railway"
 impl = "content/647/maps/n41_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-musician-rellekka"
 section = "spawns"
-claim = "Spawns of musician_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,50]"
-sources = ["void-npc"]
+claim = "Spawns of musician_rellekka inside this mapsquare (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,50 (line 3)]"
+sources = ["void-npc-musician-rellekka"]
 status = "gap"
 see = "npcs/musician_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-relekka-road"
 section = "spawns"
-claim = "Spawns of rest_musician_relekka_road: 647 file 1. Tiles (level:x,z): 647 [0:33,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named rest_musician_relekka_road; it has rows named musician_rellekka (not rest_musician_relekka_road) at Void local x,z (level: prefix only where the Void row has a level field) [33,50 (line 3)]"
+sources = ["void-npc-rest-musician-relekka-road"]
+status = "gap"
 see = "npcs/rest_musician_relekka_road"
 impl = "content/647/maps/n41_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rhonen"
 section = "spawns"
-claim = "Spawns of rhonen: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,10]"
-sources = ["void-npc"]
+claim = "Spawns of rhonen inside this mapsquare (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,10 (line 153)]"
+sources = ["void-npc-rhonen"]
 status = "gap"
 see = "npcs/rhonen"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-rellekka"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,5]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_rellekka inside this mapsquare (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,5 (line 184)]"
+sources = ["void-npc-tool-leprechaun-rellekka"]
 status = "gap"
 see = "npcs/tool_leprechaun_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wheelbarrow-rellekka"
 section = "spawns"
-claim = "Spawns of wheelbarrow_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,6]"
-sources = ["void-npc"]
+claim = "Spawns of wheelbarrow_rellekka inside this mapsquare (world x 2624-2687, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,6 (line 185)]"
+sources = ["void-npc-wheelbarrow-rellekka"]
 status = "gap"
 see = "npcs/wheelbarrow_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

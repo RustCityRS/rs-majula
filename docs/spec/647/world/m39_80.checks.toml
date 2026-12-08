@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-tzhaar-hur"
+claim_hash = "2af8c2254d"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 15: { id = tzhaar_hur, x = 2502, y = 5173 }, inside the square. Local: 2502-2496 = 6, 5173-5120 = 53, so [6,53] with line 15. Lines 13 (2452,5123) and 14 (2455,5139) are outside x 2496-2559, so the count is 1. No level field, so no prefix. Numbers checked: 1, 6, 53, 15 all match. The bounds 2496/2559/5120/5183 are the square origin (39x64, 80x64), not in the Void file; they were used only to filter rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-3"
+claim_hash = "df16659615"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 21: { id = tzhaar_hur_3, x = 2515, y = 5170 }. Local: 2515-2496 = 19, 5170-5120 = 50, so [19,50] with line 21. Lines 19 (2469,5146) and 20 (2472,5143) are outside the square. Count 1. No level field. Numbers checked: 1, 19, 50, 21 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-frok"
+claim_hash = "7be0c27d1f"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 76: { id = tzhaar_hur_frok, x = 2508, y = 5179 }. Local: 2508-2496 = 12, 5179-5120 = 59, so [12,59] with line 76. It is the only tzhaar_hur_frok row. Count 1. No level field. Numbers checked: 1, 12, 59, 76 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket"
+claim_hash = "1b6519ee0b"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 43: { id = tzhaar_ket, x = 2511, y = 5174 }. Local: 2511-2496 = 15, 5174-5120 = 54, so [15,54] with line 43. It is the only row with the exact id tzhaar_ket (tzhaar_ket_5 and tzhaar_ket_6 are different ids). Count 1. Numbers checked: 1, 15, 54, 43 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-grol"
+claim_hash = "98880154fd"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 77: { id = tzhaar_ket_grol, x = 2513, y = 5168 }. Local: 2513-2496 = 17, 5168-5120 = 48, so [17,48] with line 77. It is the only tzhaar_ket_grol row. Count 1. Numbers checked: 1, 17, 48, 77 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-maul"
+claim_hash = "a148a212c9"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 55: { id = tzhaar_ket_maul, x = 2527, y = 5176 }. Local: 2527-2496 = 31, 5176-5120 = 56, so [31,56] with line 55. Lines 47-54 have x 2439-2491, outside the square, so the count is 1. Numbers checked: 1, 31, 56, 55 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-rok"
+claim_hash = "cf29ba8d77"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 78: { id = tzhaar_ket_rok, x = 2528, y = 5179 }. Local: 2528-2496 = 32, 5179-5120 = 59, so [32,59] with line 78. It is the only tzhaar_ket_rok row. Count 1. Numbers checked: 1, 32, 59, 78 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-horn"
+claim_hash = "1b1bbbe82c"
+result = "ok"
+detail = "Void e235f58 (working-tree copy) line 5: { id = tzhaar_mej_horn, x = 2501, y = 5177, members = true }. Local: 2501-2496 = 5, 5177-5120 = 57, so [5,57] with line 5. Lines 3-4 are tzhaar_mej_horns and line 8 is tzhaar_mej_horn_spikes, both different ids. Count 1. Numbers checked: 1, 5, 57, 5 match. The square bounds are the origin of mapsquare 39,80, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-horns"
+claim_hash = "d86c0edfaf"
+result = "ok"
+detail = "Void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml line 4: { id = 'tzhaar_mej_horns', x = 2524, y = 5175 }. Local 2524-2496=28, 5175-5120=55. Line 3 (x=2480) is outside the square. Only in-square row, so Void 1 matches. Row has no level field. Working copy is on refs/heads/main; commit e235f58 not verified (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-malk"
+claim_hash = "a08d2ff431"
+result = "ok"
+detail = "Void npc-spawns.toml line 74: { id = 'tzhaar_mej_malk', x = 2512, y = 5179, members = true }. Local 2512-2496=16, 5179-5120=59. Only tzhaar_mej_malk row in the file, so Void 1 matches. No level field. Commit e235f58 not verified (working copy on main)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-knife"
+claim_hash = "b784b176fc"
+result = "ok"
+detail = "Void npc-spawns.toml line 36: { id = 'tzhaar_xil_knife', x = 2522, y = 5171 }. Local 2522-2496=26, 5171-5120=51. The other tzhaar_xil_knife rows (x=2451, 2455, 2460, 2479, 2490) are outside the square. Void 1 matches. No level field. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-swords"
+claim_hash = "1e9a347fba"
+result = "ok"
+detail = "Void npc-spawns.toml line 27: { id = 'tzhaar_xil_swords', x = 2509, y = 5171 }. Local 2509-2496=13, 5171-5120=51. Only tzhaar_xil_swords row in the square (the swords2 rows are x=2436-2450, outside). Void 1 matches. No level field. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-tog"
+claim_hash = "d9308602bc"
+result = "ok"
+detail = "Void npc-spawns.toml line 75: { id = 'tzhaar_xil_tog', x = 2510, y = 5179, members = true }. Local 2510-2496=14, 5179-5120=59. Only tzhaar_xil_tog row in the file, so Void 1 matches. No level field. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dillo-tzhaar-hur-frok"
+claim_hash = "62091f80f5"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row contains 'dillo' anywhere in the file. Line 76 is { id = \"tzhaar_hur_frok\", x = 2508, y = 5179, members = true }, which is local (12,59) from origin 2496,5120. No level field. Numbers: 2496/5120 origin and 12,59 derived from 2508,5179; line 76 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur5"
+claim_hash = "cfa740942a"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_hur5. Line 21 is { id = \"tzhaar_hur_3\", x = 2515, y = 5170, members = true }, which is local (19,50) from origin 2496,5120. No level field. Numbers: 19,50 derived from 2515,5170; line 21 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-ket-2615"
+claim_hash = "cad422d24e"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_ket_2615. Line 55 is { id = \"tzhaar_ket_maul\", x = 2527, y = 5176 }, which is local (31,56) from origin 2496,5120. No level field. Numbers: 31,56 derived from 2527,5176; line 55 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2592"
+claim_hash = "80df57687f"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_mej_2592. Line 4 is { id = \"tzhaar_mej_horns\", x = 2524, y = 5175 }, which is local (28,55) from origin 2496,5120. No level field. Numbers: 28,55 derived from 2524,5175; line 4 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-2594"
+claim_hash = "318368e259"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_mej_2594. Line 5 is { id = \"tzhaar_mej_horn\", x = 2501, y = 5177, members = true }, which is local (5,57) from origin 2496,5120. No level field. Numbers: 5,57 derived from 2501,5177; line 5 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil"
+claim_hash = "853c39c3d2"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_xil. Line 27 is { id = \"tzhaar_xil_swords\", x = 2509, y = 5171 }, which is local (13,51) from origin 2496,5120. No level field. Numbers: 13,51 derived from 2509,5171; line 27 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-2607"
+claim_hash = "a2263e6d74"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree, not the e235f58 blob): no row named tzhaar_xil_2607. Line 36 is { id = \"tzhaar_xil_knife\", x = 2522, y = 5171 }, which is local (26,51) from origin 2496,5120. No level field. Numbers: 26,51 derived from 2522,5171; line 36 matches. Source date: void code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

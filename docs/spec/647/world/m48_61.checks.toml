@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "be5772d8c3"
+result = "ok"
+detail = "content/289/maps/n48_61.jm2 lines 1,2,3,5,6,8,9 are bat (7 rows): 0:1,57 0:2,48 0:3,51 0:4,57 0:5,45 0:7,53 0:8,57 (the +1). Code only; 289 is not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guthix-mage"
+claim_hash = "eb0ccec9cc"
+result = "ok"
+detail = "content/289/maps/n48_61.jm2 lines 11,14,17: guthix_mage at 0:26,38, 0:30,25, 0:41,30; 3 rows. Code only; not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rogue"
+claim_hash = "88946e6c7c"
+result = "ok"
+detail = "content/289/maps/n48_61.jm2 lines 4,7: rogue at 0:4,12 and 0:7,5; 2 rows. Code only; not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-saradomin-mage"
+claim_hash = "0ce2b396a4"
+result = "ok"
+detail = "content/289/maps/n48_61.jm2 lines 10,13,16: saradomin_mage at 0:26,21, 0:28,36, 0:38,30; 3 rows. Code only; not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-mage"
+claim_hash = "b563132d47"
+result = "ok"
+detail = "content/289/maps/n48_61.jm2 lines 12,15,18: zamorak_mage at 0:28,23, 0:30,34, 0:44,30; 3 rows. Code only; not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-battle-mage-guthix"
+claim_hash = "9438164139"
+result = "ok"
+detail = "Void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml (working tree, not checked against @e235f58): battle_mage_guthix at lines 2, 3, 4 = (3098,3943), (3102,3930), (3113,3935), which give local (26,39), (30,26), (41,31) against origin 3072,3904. Count 3; no level field, so no prefix. All three fall inside the square bounds. 289 content/289/maps/n48_61.jm2 has no battle_mage_guthix name; the cited lines 17 (0 41 30 guthix_mage), 18 (0 44 30 zamorak_mage), 11 (0 26 38 guthix_mage) and 14 (0 30 25 guthix_mage) match. Numbers: 3072, 3135, 3904, 3967 are the square bounds (n48_61), consistent with the Void coordinates; 3 spawns; lines 2, 3, 4; tiles 26,39 30,26 41,31. Code source, no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-battle-mage-saradomin"
+claim_hash = "17be8fbbc8"
+result = "ok"
+detail = "Void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml (working tree, not checked against @e235f58): battle_mage_saradomin at lines 8, 9, 10 = (3098,3926), (3100,3941), (3110,3935), which give local (26,22), (28,37), (38,31) against origin 3072,3904. Count 3; no level field. All inside the square bounds. 289 content/289/maps/n48_61.jm2 has no battle_mage_saradomin name; the cited lines match the file (10 0 26 21 saradomin_mage, 11 guthix_mage, 12 zamorak_mage, 13 saradomin_mage, 14 guthix_mage, 15 zamorak_mage, 16 saradomin_mage, 17 guthix_mage, 18 zamorak_mage). Numbers: 3072, 3135, 3904, 3967 are the square bounds; 3 spawns; lines 8, 9, 10; tiles 26,22 28,37 38,31 all match. Code source, no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-battle-mage-zamorak"
+claim_hash = "f5cec97f47"
+result = "ok"
+detail = "Void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml (working tree, not checked against @e235f58): battle_mage_zamorak at lines 5, 6, 7 = (3100,3928), (3102,3939), (3116,3935), which give local (28,24), (30,35), (44,31) against origin 3072,3904. Count 3; no level field. All inside the square bounds. 289 content/289/maps/n48_61.jm2 has no battle_mage_zamorak name; the cited lines match the file (12 0 28 23 zamorak_mage, 15 0 30 34 zamorak_mage, 18 0 44 30 zamorak_mage). Numbers: 3072, 3135, 3904, 3967 are the square bounds; 3 spawns; lines 5, 6, 7; tiles 28,24 30,35 44,31 all match. Code source, no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "ca7b7fc6c3"
+result = "unresolved"
+detail = "Tiles and count agree. Void data/entity/npc/animal/bat/bat.npc-spawns.toml (working tree, not verified at e235f58) lines 74-80 list 7 spawns with id giant_bat under '12349 West of Mage Arena' at (3073,3961) (3074,3952) (3075,3955) (3076,3961) (3077,3949) (3079,3957) (3080,3961). Local x,z = (1,57) (2,48) (3,51) (4,57) (5,45) (7,53) (8,57), all inside world x 3072-3135, z 3904-3967; count 7 matches the claim. 289 content/289/maps/n48_61.jm2 has the same 7 tiles at level 0 (lines 1,2,3,5,6,8,9 of the file) but names them 'bat', not 'giant_bat'. The name conflicts between the two sources and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rogue-castle"
+claim_hash = "6d9238ef1e"
+result = "unresolved"
+detail = "Tiles and count agree. Void data/area/wilderness/rogues_castle/rogues_castle.npc-spawns.toml (working tree, not verified at e235f58) lines 35-36 list 2 spawns with id rogue_castle at (3076,3916) and (3079,3909). Local x,z = (4,12) and (7,5), inside world x 3072-3135, z 3904-3967; count 2 matches the claim. 289 content/289/maps/n48_61.jm2 has 'rogue' at level 0 (4,12) and (7,5), 2 rows, which matches the claim's 289 rows. The name conflicts between the two sources ('rogue' vs 'rogue_castle') and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"

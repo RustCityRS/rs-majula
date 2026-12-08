@@ -1,0 +1,201 @@
+[[checks]]
+fact = "npc-boot-the-dwarf"
+claim_hash = "de0fd4bc22"
+result = "ok"
+detail = "289 content/289/maps/n46_153.jm2 line 2: \"0 21 19: boot_the_dwarf\". One boot_the_dwarf at level 0, local [21,19]. No other boot_the_dwarf line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "bd3a39dff9"
+result = "ok"
+detail = "289 content/289/maps/n46_153.jm2 (full file, 16 lines) has 12 lines with dwarf_normal: 0 40 15; 0 48 52; 0 50 34; 0 51 13; 0 54 49; 0 55 25; 0 56 17; 0 56 34; 0 57 4; 0 57 52; 0 58 37; 0 61 7. Tiles match the claim's list (+6 covers 56,17 56,34 57,4 57,52 58,37 61,7)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarven-shopkeeper"
+claim_hash = "321be6a7a1"
+result = "ok"
+detail = "289 content/289/maps/n46_153.jm2 line 5: \"0 49 36: dwarven_shopkeeper\". One dwarven_shopkeeper at level 0, local [49,36]. No other dwarven_shopkeeper line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magicaxe"
+claim_hash = "b9639af066"
+result = "ok"
+detail = "289 content/289/maps/n46_153.jm2 line 1: '0 11 3: magicaxe'. One 289 spawn at level 0, tile [11,3]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-piedish"
+claim_hash = "7c37f9cab2"
+result = "ok"
+detail = "289 content/289/maps/o46_153.jm2 line 2: '0 49 55: piedish 1', one spawn at [0:49,55]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-boot-dwarven-mine"
+claim_hash = "8e00f3fc7d"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 17: { id = 'boot_dwarven_mine', x = 2985, y = 9812 } = local 41,20 (2985-2944, 9812-9792). Only spawn of that id in Void (grep over ~/src/void; the npcs.toml/Boot.kt hits are definitions, not spawns). 289 n46_153.jm2 has no boot_dwarven_mine (16 lines read in full; it has boot_the_dwarf at 0 21 19, a different name). Numbers checked: 1, 41, 20, 17, 0 (level prefix not used, Void row has no level field)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor"
+claim_hash = "4a07ac6b49"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 11: { id = 'cart_conductor', x = 2995, y = 9837 } = local 51,45 (2995-2944, 9837-9792). Only exact cart_conductor spawn in Void (cart_conductor_dwarf_coloney and cart_conductor_keldagrim_N are different ids). 289 n46_153.jm2 has no cart_conductor (lines 1-16 read in full). Numbers checked: 1, 51, 45, 11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-gang-member"
+claim_hash = "8450aa6499"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 8: { id = 'dwarf_gang_member', x = 2966, y = 9813 } = local 22,21 (2966-2944, 9813-9792). Only spawn of that id in Void. 289 n46_153.jm2 has no dwarf_gang_member. Numbers checked: 1, 22, 21, 8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-gang-member-2"
+claim_hash = "7bbd3f802e"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 9: { id = 'dwarf_gang_member_2', x = 2967, y = 9813 } = local 23,21. Only spawn of that id in Void. 289 n46_153.jm2 has no dwarf_gang_member_2. Numbers checked: 1, 23, 21, 9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-gang-member-3"
+claim_hash = "51c6c207c3"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 10: { id = 'dwarf_gang_member_3', x = 2968, y = 9813 } = local 24,21. Only spawn of that id in Void. 289 n46_153.jm2 has no dwarf_gang_member_3. Numbers checked: 1, 24, 21, 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hura"
+claim_hash = "148c16bd86"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml line 13: hura at x=3003,y=9800 = local 59,8 (count 1, the only hura row). 289 n46_153.jm2 has no hura entry. Read from the void working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nurmof"
+claim_hash = "dad7391851"
+result = "ok"
+detail = "289 n46_153.jm2 line 9: '0 54 52: nurmof' (count 1). Void dwarven_mine.npc-spawns.toml line 16: nurmof at x=2996,y=9844 = local 52,52 (count 1). Read from the void working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-chainbody"
+claim_hash = "ad15b7b71c"
+result = "ok"
+detail = "289 o46_153.jm2 line 1: '0 41 25: bronze_chainbody 1' (count 1). Void dwarven_mine.item-spawns.toml line 4: bronze_chainbody at x=2985,y=9817 = local 41,25, delay 250 (count 1). Read from the void working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "48b749a5c5"
+result = "ok"
+detail = "289 o46_153.jm2 lines 3-4: '0 57 6: coins 1' and '0 59 9: coins 1' (count 2). Void dwarven_mine.item-spawns.toml lines 5-6: coins at x=3001,y=9798 = local 57,6 and x=3003,y=9801 = local 59,9, both delay 100 (count 2). Read from the void working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-pie-dish"
+claim_hash = "5e3be0ea0e"
+result = "ok"
+detail = "Void dwarven_mine.item-spawns.toml line 3: pie_dish at x=2993,y=9847 = local 49,55, delay 100 (count 1, the only pie_dish row). 289 o46_153.jm2 line 2 has piedish at 0 49 55, but the claim cites only Void. Read from the void working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-cart-conductor-2186"
+claim_hash = "95a6a83903"
+result = "ok"
+detail = "289 content/289/maps/n46_153.jm2 has 16 rows, none named cart_conductor_2186 (names: magicaxe, boot_the_dwarf, dwarf_normal, dwarven_shopkeeper, nurmof). Void data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58 line 11: cart_conductor x=2995 y=9837 = local 51,45 (2995-2944, 9837-9792); no row named cart_conductor_2186. Numbers 2186, 51, 45, line 11 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "daa00bf791"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58 lines 6-17 are the 12 dwarf rows inside x 2944-3007, z 9792-9855: 2984,9807=40,15; 2992,9844=48,52; 2994,9826=50,34; 2995,9805=51,13; 2998,9841=54,49; 2999,9817=55,25; 3000,9809=56,17; 3000,9826=56,34; 3001,9796=57,4; 3001,9844=57,52; 3002,9829=58,37; 3005,9799=61,7; no level fields. Count 12 and all local coords match. 289 content/289/maps/n46_153.jm2 lines 3-16 hold 12 dwarf_normal rows at level 0 with the same coords, and no row named dwarf."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mine"
+claim_hash = "37b955ffad"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml@e235f58 line 15: dwarf_dwarven_mine x=2993 y=9828 = local 49,36; the only such row in the file. 289 content/289/maps/n46_153.jm2 line 5: 0 49 36 dwarven_shopkeeper, no row named dwarf_dwarven_mine. Numbers 1, 49, 36, line 15 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-gangster-dwarf"
+claim_hash = "779a3c253b"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 8: dwarf_gang_member x=2966 y=9813 = local 22,21; no row named favour_gangster_dwarf. 289 n46_153.jm2 has no row with that name. Numbers 22, 21, line 8 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-gangster-dwarf-2"
+claim_hash = "0f7595f8d7"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 9: dwarf_gang_member_2 x=2967 y=9813 = local 23,21; no row named favour_gangster_dwarf_2. 289 n46_153.jm2 has no row with that name. Numbers 23, 21, line 9 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-gangster-dwarf-3"
+claim_hash = "dd113bbec5"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 10: dwarf_gang_member_3 x=2968 y=9813 = local 24,21; no row named favour_gangster_dwarf_3. 289 n46_153.jm2 has no row with that name. Numbers 24, 21, line 10 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-hammerspike-stoutbeard"
+claim_hash = "0a1c486ec1"
+result = "ok"
+detail = "289 n46_153.jm2 line 2: 0 21 19 boot_the_dwarf, the only row at that tile, no row named favour_hammerspike_stoutbeard. Void dwarven_mine.npc-spawns.toml@e235f58 line 7: hammerspike_stoutbeard x=2965 y=9811 = local 21,19; no row named favour_hammerspike_stoutbeard. Numbers 21, 19, line 7 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hammerspike-stoutbeard"
+claim_hash = "38649bef31"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 7: hammerspike_stoutbeard x=2965 y=9811 = local 21,19; the only such row in the square. 289 n46_153.jm2 line 2: 0 21 19 boot_the_dwarf, 1 row, no row named hammerspike_stoutbeard. Numbers 1, 21, 19, line 7 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-axe"
+claim_hash = "991d5e5e3d"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58 line 79: magic_axe x=2955 y=9795 = local 11,3. Lines 73-78 are magic_axe rows with y below 9792 (outside the square), so this is the only one inside. 289 n46_153.jm2 line 1: 0 11 3 magicaxe, 1 row, no row named magic_axe. Numbers 1, 11, 3, line 79 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xbows-sales-dwarf-mine"
+claim_hash = "c4858bbd78"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml@e235f58 line 13: hura x=3003 y=9800 = local 59,8; no row named xbows_sales_dwarf_mine. 289 n46_153.jm2 has no row with that name. Numbers 59, 8, line 13 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

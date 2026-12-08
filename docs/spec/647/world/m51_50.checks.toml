@@ -1,0 +1,249 @@
+[[checks]]
+fact = "npc-al-kharid-man"
+claim_hash = "e0a97d1768"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 lines 9 and 11 are '0 29 5: al_kharid_man' and '0 34 6: al_kharid_man'. Two entries, both level 0, matching the claim's 289 count of 2 and tiles [0:29,5 0:34,6]. Both fall inside the square (world 3293,3205 and 3298,3206)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-borderguard1"
+claim_hash = "39ab93282f"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 lines 1 and 2 are '0 3 26: borderguard1' and '0 3 29: borderguard1'. Count 2, level 0, matching tiles [0:3,26 0:3,29]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-borderguard2"
+claim_hash = "7b89d31efc"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 lines 3 and 4 are '0 4 26: borderguard2' and '0 4 29: borderguard2'. Count 2, level 0, matching tiles [0:4,26 0:4,29]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-camel"
+claim_hash = "d4b7849e28"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 lines 6, 8, 10 and 13 are '0 21 1: camel', '0 26 9: camel', '0 32 27: camel' and '0 47 8: camel'. Count 4, level 0, matching tiles [0:21,1 0:26,9 0:32,27 0:47,8]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-mubariz"
+claim_hash = "43f205794c"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 line 14: `0 50 40: duel_mubariz`, a single spawn, so 289 1 at level 0 local (50,40). The claim's 289 tile list matches. 289 is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnomepilot"
+claim_hash = "02dc1fe329"
+result = "ok"
+detail = "289 n51_50.jm2 line 5: `0 20 12: gnomepilot`, one spawn (289 1 at level 0 (20,12)). The claim's tile matches. 289 is later code."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ali-morrisane"
+claim_hash = "b0a58f9325"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml@e235f58 line 34: { id = 'ali_morrisane', x = 3304, y = 3211 }. Local (3304-3264, 3211-3200) = (40,11). It is the only ali_morrisane row, so Void count 1, no level field. Inside the square. 289 content/289/maps/n51_50.jm2 has no ali_morrisane entry (all 15 lines read). Void and 289 are later code: judged on content only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-alice-the-camel"
+claim_hash = "248c46fdd5"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml@e235f58 line 43: { id = 'alice_the_camel', x = 3285, y = 3200 }. Local (21,0). Only alice_the_camel row, count 1, no level field. 289 n51_50.jm2 has no alice_the_camel entry. The 289 camel at 0:21,1 (line 6) is a different name and tile. Later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-faruq"
+claim_hash = "de98bf944d"
+result = "ok"
+detail = "289 n51_50.jm2 (15 lines) has no faruq. Void al_kharid.npc-spawns.toml line 36: faruq x=3301 y=3208, which is local [37,8] in the square (3301-3264, 3208-3200). Only one faruq row is inside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gem-trader"
+claim_hash = "d44954af3e"
+result = "ok"
+detail = "289 n51_50.jm2 line 7 is '0 24 12: gem_trader' (one gem_trader in the square). Void al_kharid.npc-spawns.toml line 37: gem_trader x=3288 y=3212, local [24,12]. Count 1 for 289 and 1 for Void match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-al-kharid"
+claim_hash = "822df99e67"
+result = "ok"
+detail = "289 n51_50.jm2 has no musician_al_kharid. Void al_kharid.npc-spawns.toml line 31: musician_al_kharid x=3292 y=3212, local [28,12]. One row inside the square, so Void 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ollie-the-camel"
+claim_hash = "79136e0e2a"
+result = "ok"
+detail = "289 n51_50.jm2 has no ollie_the_camel. Void al_kharid.npc-spawns.toml line 45: ollie_the_camel x=3291 y=3209, local [27,9]. One row inside the square, so Void 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "759b0d76c4"
+result = "ok"
+detail = "289 n51_50.jm2 line 15 '0 55 50: rat' is the only rat line (count 1). Void al_kharid.npc-spawns.toml line 33 { id = rat, x = 3319, y = 3250 } gives local 55,50 (3319-3264, 3250-3200), the only rat spawn (count 1), in bounds. Numbers 1, 1, 0, 55, 50, 33 match. The bounds 3264-3327 / 3200-3263 are from the task header (51x64, 50x64), not from a source. Void commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silk-trader"
+claim_hash = "8a0d6164fa"
+result = "ok"
+detail = "289 n51_50.jm2 line 12 '0 35 4: silk_trader' is the only silk_trader line (count 1). Void al_kharid.npc-spawns.toml line 38 { id = silk_trader, x = 3299, y = 3204 } gives local 35,4 (3299-3264, 3204-3200), the only silk_trader spawn (count 1), in bounds. Numbers 1, 1, 0, 35, 4, 38 all match. Void commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-al-kharid"
+claim_hash = "324dcabba4"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml line 40 { id = tool_leprechaun_al_kharid, x = 3318, y = 3203, members = true } gives local 54,3 (3318-3264, 3203-3200), no level field, the only spawn of that id (count 1), in bounds. 289 n51_50.jm2 has no tool_leprechaun_al_kharid line (15-line file read). Numbers 1, 54, 3, 40 all match. Void commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-alice-the-camel-multinpc"
+claim_hash = "b04347cf2e"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 has no alice_the_camel_multinpc line (15 lines read). Its camel rows are lines 6, 8, 10 and 13: '0 21 1', '0 26 9', '0 32 27', '0 47 8', level 0, so count 4 and tiles [0:21,1 0:26,9 0:32,27 0:47,8] match the claim. 289 is later code, cited to fill a gap, so no source-late judgement. Void data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml (main = e235f58 per .git/refs) has alice_the_camel at line 43, not alice_the_camel_multinpc, so the note's Void statement holds. Void working tree read directly; file not diffed against the commit (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-border-guard-al-kharid"
+claim_hash = "839876ffc6"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 27 { id = border_guard_al_kharid, x = 3266, y = 3229 } gives local [2,29]; line 28 { id = border_guard_al_kharid, x = 3267, y = 3226 } gives local [3,26]. Both in bounds (x 3264-3327, y 3200-3263), count 2, matching 'Void 2' and tiles [2,29 (line 27) 3,26 (line 28)]. 289 n51_50.jm2 has no border_guard_al_kharid; its borderguard1 rows are lines 1-2 at 0:3,26 and 0:3,29 (2 rows), matching the claim. Numbers 2, 2, 3, 26, 27, 28, 29 all match. 289 and Void are later code, no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-border-guard-al-kharid-2"
+claim_hash = "ef2ad79e75"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 29 { id = border_guard_al_kharid_2, x = 3269, y = 3229 } gives local [5,29]; line 30 { id = border_guard_al_kharid_2, x = 3268, y = 3226 } gives local [4,26]. Both in bounds, count 2, matching 'Void 2' and tiles [4,26 (line 30) 5,29 (line 29)]. 289 n51_50.jm2 has no border_guard_al_kharid_2; its borderguard2 rows are lines 3-4 at 0:4,26 and 0:4,29 (2 rows), matching the claim. Numbers 2, 2, 4, 5, 26, 29, 29, 30 all match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cam-the-camel"
+claim_hash = "7e0dd0a961"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 44 { id = cam_the_camel, x = 3297, y = 3228 } gives local [33,28]; the only cam_the_camel row, in bounds, count 1, matching 'Void 1' and tiles [33,28 (line 44)]. 289 n51_50.jm2 has no cam_the_camel; its camel rows are lines 6, 8, 10, 13 at 0:21,1 0:26,9 0:32,27 0:47,8 (4 rows), matching the claim. Numbers 1, 33, 28, 44, 4 all match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-dalbur"
+claim_hash = "61b92e35c8"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 35 { id = captain_dalbur, x = 3284, y = 3212 } gives local [20,12]; the only captain_dalbur row, in bounds, count 1, matching 'Void 1' and tiles [20,12 (line 35)]. 289 n51_50.jm2 has no captain_dalbur; its gnomepilot row is line 5 '0 20 12: gnomepilot' (1 row at [0:20,12]), matching the claim. Numbers 1, 20, 12, 35, 5, 1 all match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elly-the-camel"
+claim_hash = "88db7b862d"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 46 { id = elly_the_camel, x = 3311, y = 3208 } gives local [47,8]; the only elly_the_camel row, in bounds, count 1, matching 'Void 1' and tiles [47,8 (line 46)]. 289 n51_50.jm2 has no elly_the_camel; its camel rows are lines 6, 8, 10, 13 at 0:21,1 0:26,9 0:32,27 0:47,8 (4 rows), matching the claim. Numbers 1, 47, 8, 46, 4 all match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-emrg-faruq"
+claim_hash = "bec62f4fb8"
+result = "ok"
+detail = "289 n51_50.jm2 (15 lines) has no emrg_faruq and no faruq. Void al_kharid.npc-spawns.toml (e235f58) has no emrg_faruq row; its only faruq row is line 36 { id = faruq, x = 3301, y = 3208 }, local [37,8] (3301-3264, 3208-3200), in bounds, matching 'rows named faruq at [37,8 (line 36)]'. Numbers 37, 8, 36 match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-desert"
+claim_hash = "c3a9807e32"
+result = "ok"
+detail = "289 n51_50.jm2 (15 lines) has no farming_tools_leprechaun_desert. Void al_kharid.npc-spawns.toml (e235f58) has no such row; its tool_leprechaun_al_kharid row is line 40 { id = tool_leprechaun_al_kharid, x = 3318, y = 3203, members = true }, local [54,3] (3318-3264, 3203-3200), in bounds, no level field, matching the claim. Numbers 54, 3, 40 match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-feud-ali-m"
+claim_hash = "d8d1403336"
+result = "ok"
+detail = "289 n51_50.jm2 (15 lines) has no feud_ali_m. Void al_kharid.npc-spawns.toml (e235f58) has no feud_ali_m row; its ali_morrisane row is line 34 { id = ali_morrisane, x = 3304, y = 3211 }, local [40,11] (3304-3264, 3211-3200), in bounds, matching 'rows named ali_morrisane at [40,11 (line 34)]'. Numbers 40, 11, 34 match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "554cb5952c"
+result = "ok"
+detail = "289 n51_50.jm2 has no man3. Its al_kharid_man rows are line 9 '0 29 5' and line 11 '0 34 6', level 0 (2 rows at [0:29,5 0:34,6]), matching the claim. Void al_kharid.npc-spawns.toml (e235f58) has no man3; its man_3 row inside the square is line 32 { id = man_3, x = 3298, y = 3206 }, local [34,6] (3298-3264, 3206-3200), matching 'man_3 at [34,6 (line 32)]'. Line 19 man_3 (3303,3199) is y 3199, outside the square, and is correctly excluded. Numbers 2, 29, 5, 34, 6, 32 match. No source-late judgement (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "ddc8c5bce5"
+result = "ok"
+detail = "Void data/area/kharidian_desert/al_kharid/al_kharid.npc-spawns.toml (e235f58) line 32: man_3 at x=3298 y=3206 = local 34,6 (base 3264,3200); count 1 in square. Line 19 man_3 at 3303,3199 is outside (z 3199). 289 content/289/maps/n51_50.jm2 has no man_3 row; rows 9 (0 29 5) and 11 (0 34 6) are al_kharid_man, level 0. Numbers checked: 34,6; line 32; 1; 2 rows; 29,5; 34,6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-al-kharid"
+claim_hash = "6a02f3e682"
+result = "ok"
+detail = "Void al_kharid.npc-spawns.toml (e235f58) line 56: man_al_kharid at x=3293 y=3205 = local 29,5; count 1 in square. Line 23 man_al_kharid at 3277,3187 is outside (z 3187). 289 n51_50.jm2 has no man_al_kharid row; rows 9 (0 29 5) and 11 (0 34 6) are al_kharid_man. Numbers checked: 1; 29,5; line 56; 2 rows; 34,6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mubariz"
+claim_hash = "ca94f86a6d"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml (e235f58) line 11: mubariz at x=3314 y=3240 = local 50,40; count 1 in square. 289 n51_50.jm2 has no mubariz row; row 14 (0 50 40) is duel_mubariz, the only row on that tile. Numbers checked: 1; 1 row; 50,40; line 11. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-2818"
+claim_hash = "2b4e24d975"
+result = "ok"
+detail = "289 content/289/maps/n51_50.jm2 has 15 rows (lines 1-15), none named npc_2818. Void data/ grep for npc_2818 returns no files, so no Void row exists anywhere. The claim is only about the 289 file, which is fully read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pilot-al-kharid"
+claim_hash = "968d1da578"
+result = "ok"
+detail = "289 n51_50.jm2 has no pilot_al_kharid row; row 5 (0 20 12) is gnomepilot, the only row at [0:20,12]. Void data/ grep for pilot_al_kharid returns no files. Void al_kharid.npc-spawns.toml (e235f58) line 35: captain_dalbur at x=3284 y=3212 = local 20,12; count 1 in square. Numbers checked: 1 row; [0:20,12]; line 35; 20,12. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-al-kharid"
+claim_hash = "07aca7cb9c"
+result = "ok"
+detail = "289 n51_50.jm2 has no rest_musician_al_kharid row. Void data/ grep for rest_musician_al_kharid returns no files. Void al_kharid.npc-spawns.toml (e235f58) line 31: musician_al_kharid at x=3292 y=3212 = local 28,12 (base 3264,3200); count 1 in square. Numbers checked: line 31; 28,12. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

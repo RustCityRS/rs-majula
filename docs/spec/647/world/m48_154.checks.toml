@@ -1,0 +1,416 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no explicit pickup-to-backpack line; its related lines are 18 ('Take the most expensive item from the pile') and 58 ('F1: Backpack inventory'). The KB line supports the claim. Respawn time and full-inventory message are not judged (the claim says no source yet)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-brass-necklace"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no explicit pickup-to-backpack line. The KB line supports the claim. Respawn time and full-inventory message are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-bronze-arrow"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no explicit pickup-to-backpack line. The KB line supports the claim. Respawn time and full-inventory message are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-coins"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Also: 'Small items such as money can all be stored in just one slot.' Wiki Game controls revid 533770 (2011-04-29) has no explicit pickup-to-backpack line. The KB line supports the claim. Respawn time and full-inventory message are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-edgevilledungeonkey"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) has no explicit pickup-to-backpack line. The KB line supports the claim. Respawn time and full-inventory message are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "fcdb5fda8e"
+result = "ok"
+detail = "289 content/289/maps/n48_154.jm2 (full file read): line 2 '0 19 41: giantrat', line 11 '0 30 24: giantrat', line 17 '0 49 37: giantrat'; count 3, matching the claim's tiles and level 0. No other giantrat lines in the file. 289 code, not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "60b48bc706"
+result = "ok"
+detail = "289 n48_154.jm2 (full file read): line 1 '0 17 39: giantrat1', line 14 '0 45 33: giantrat1', line 20 '0 50 33: giantrat1'; count 3, matching the claim's tiles and level 0. No other giantrat1 lines. 289 code, not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "c393aa847f"
+result = "ok"
+detail = "289 n48_154.jm2 (full file read): line 6 '0 24 22: giantspider1', line 8 '0 25 22: giantspider1'; count 2, matching the claim's tiles and level 0. No other giantspider1 lines. 289 code, not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "7b4fa3226f"
+result = "ok"
+detail = "289 content/289/maps/n48_154.jm2 lines 18 ('0 49 52: skeleton_armed') and 32 ('0 62 55: skeleton_armed'): 2 spawns at the claimed tiles. The Void skeleton.npc-spawns.toml has no skeleton_armed entry, consistent with the claim listing 289 only. Code, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive"
+claim_hash = "da2a218673"
+result = "ok"
+detail = "289 content/289/maps/n48_154.jm2 has 6 skeleton_unagressive lines: 3 ('0 22 33'), 4 ('0 23 43'), 5 ('0 23 53'), 7 ('0 24 37'), 9 ('0 26 50'), 10 ('0 27 56'). This matches the claimed count of 6 and the listed tiles. Code, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "e379a0c244"
+result = "ok"
+detail = "289 content/289/maps/n48_154.jm2 has zombie_armed at 0 47 6 (line 16), 0 52 5 (line 22), 0 54 9 (line 24), 0 58 4 (line 28): 4 spawns with the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-edgevilledungeonkey"
+claim_hash = "24b8793d2b"
+result = "ok"
+detail = "s289-o content/289/maps/o48_154.jm2 line 15: '0 59 6: edgevilledungeonkey 1' (1 spawn at local 59,6). The claim cites only the 289 source; the Void spawn file has no edgevilledungeonkey row, so there is no Void conflict to resolve."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evil-dave-edgeville-dungeon"
+claim_hash = "13c3bfde0b"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml (read from the working tree; commit e235f58 not checked via git) line 67: evil_dave_edgeville_dungeon at x=3080,y=9890 = local 8,34 (3080-3072, 9890-9856); the only such row, so count 1. 289 n48_154.jm2 (32 lines) has no evil_dave_edgeville_dungeon. Numbers checked: count 1, tile 8,34, line 67, bounds 3072/3135/9856/9919 (arithmetic from mapsquare 48,154; the tile lies inside)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hellrat"
+claim_hash = "ebf19c1846"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml lines 68-85: 18 hellrat rows, all inside the square. Local tiles match every claimed (line): 6,40(68) 8,40(69) 7,38(70) 8,38(71) 7,34(72) 5,31(73) 10,31(74) 8,30(75) 6,28(76) 7,28(77) 6,27(78) 7,27(79) 11,28(80) 10,27(81) 11,27(82) 4,25(83) 7,25(84) 9,24(85). Count 18 matches. 289 n48_154.jm2 has no hellrat. Numbers checked: count 18, lines 68-85, all 18 tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "d93459342b"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml lines 28-30: hobgoblin_armed at 3118,9871 / 3123,9879 / 3128,9876 = local 46,15 / 51,23 / 56,20; count 3. 289 n48_154.jm2 lines 15, 21, 26: hobgoblin_armed at 0 46 15 / 0 51 23 / 0 56 20; count 3. Numbers checked: counts 3 and 3, lines 28/29/30, tiles, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "a28f4b2c87"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml lines 26-27: hobgoblin_unarmed at 3122,9874 / 3126,9875 = local 50,18 / 54,19; count 2. 289 n48_154.jm2 lines 19 and 25: hobgoblin_unarmed at 0 50 18 / 0 54 19; count 2. Numbers checked: counts 2 and 2, lines 26/27 and 19/25, tiles, level 0. The IMPL GAP note (647 lacks these spawns) is not a claim about the sources and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "0cd50f7616"
+result = "ok"
+detail = "289 content/289/maps/n48_154.jm2: exactly two rat spawns, line 12 (0 40 28) and line 23 (0 52 26). Void edgeville_dungeon.npc-spawns.toml@e235f58: exactly two rat rows in this square, line 16 (3112,9884 gives 40,28) and line 17 (3124,9882 gives 52,26). Numbers: counts 2 and 2, tiles 40,28 and 52,26 all match. Void and 289 are later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "6556695baf"
+result = "ok"
+detail = "289 n48_154.jm2 has skeleton_unarmed at 0 42 54 (line 13), 0 56 53 (line 27), 0 60 48 (line 29), 0 60 52 (line 30), 0 60 58 (line 31): 5 total, matching '289 5' and the five listed tiles. Void skeleton.npc-spawns.toml @e235f58: skeleton_unarmed in the square is only x3128,y9909 (line 65) = local 56,53; the other Void skeleton_unarmed (line 86, x2886,y9816) is outside the square. Numbers checked: 5, 1, line 65, and all tile coordinates match. Caveat: the bounds 3072-3135 and 9856-9919 are not stated in any cited source; they are the square origin (48x64, 154x64) and were not checked against a source. The spawn facts themselves are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "1efc6877d8"
+result = "ok"
+detail = "289 content/289/maps/o48_154.jm2 lines 4-11 and 13 list bones 1 at 0 21 23, 0 21 28, 0 22 50, 0 25 45, 0 26 30, 0 44 35, 0 47 38, 0 48 38, 0 50 35 (9 rows). Void varrock_sewer.item-spawns.toml lines 3-11 list bones delay=100 at x,y that map to local 44,35 / 47,38 / 48,38 / 50,35 / 21,23 / 21,28 / 26,30 / 25,45 / 22,50 (all in bounds), matching the claim's line numbers. Count 9 in 289 and 9 in Void. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-brass-key"
+claim_hash = "026b43513b"
+result = "unresolved"
+detail = "Void varrock_sewer.item-spawns.toml line 17: brass_key at x=3131 y=9862, level=0, delay=100, which is local 59,6. It is the only in-bounds Void row for brass_key. Conflict: 289 content/289/maps/o48_154.jm2 line 15 has 0 59 6: edgevilledungeonkey 1 on the same tile. No third source settles it. Read from working tree, not checked out at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-brass-necklace"
+claim_hash = "003c9c9870"
+result = "ok"
+detail = "289 o48_154.jm2 line 12: 0 50 25: brass_necklace 1 (count 1). Void varrock_sewer.item-spawns.toml line 18: brass_necklace at x=3122 y=9881, delay=100, which is local 50,25 (3122-3072, 9881-9856). Count 1 in Void. Both agree on count 1 and tile 50,25."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-arrow"
+claim_hash = "6485232918"
+result = "ok"
+detail = "289 o48_154.jm2 line 14: 0 58 47: bronze_arrow 3 and line 16: 0 63 60: bronze_arrow 1 (count 2). Void varrock_sewer.item-spawns.toml line 15: bronze_arrow amount=3 at x=3130 y=9903 (local 58,47) and line 16: bronze_arrow at x=3135 y=9916 (local 63,60), both delay=100. Count 2 in Void. Both agree on count 2 and tiles 58,47 and 63,60."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "2e408cba21"
+result = "ok"
+detail = "289 o48_154.jm2 lines 1-3: 0 16 42: coins 4, 0 16 43: coins 1, 0 19 43: coins 1 (count 3). Void varrock_sewer.item-spawns.toml line 12: coins amount=4 at x=3088 y=9898 (local 16,42), line 13: coins at x=3091 y=9899 (local 19,43), line 14: coins at x=3088 y=9899 (local 16,43), all delay=100. Count 3 in Void. Both agree on count 3 and the three tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "822d99be7a"
+result = "ok"
+detail = "wiki-530373 (Edgeville Dungeon, revid 530373, 2011-05-22, before the 2011-05-23 build date), wikitext line 54: ':12 - Giant Rats. Some coins spawn in the eastern-most room with giant rats.' The quoted sentence matches exactly. The wiki names no mapsquare; the tie to (48,154) comes from the o-file header, not from the wiki. The quote contains no numbers."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "86655d1e02"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): giant_rat rows at lines 20 (3091,9897), 21 (3102,9880), 22 (3121,9893). Local = world - (3072,9856): 19,41 / 30,24 / 49,37. All inside the square bounds x 3072-3135, z 9856-9919. Count 3 matches. No other giant_rat rows in the file. Numbers checked: 3 spawns, lines 20/21/22, local tiles 19,41 30,24 49,37, world coords 3091,9897 3102,9880 3121,9893, bounds 3072-3135 and 9856-9919. Corroborated by 289 n48_154.jm2 lines 2/11/17 (giantrat at 0 19 41, 0 30 24, 0 49 37)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4926"
+claim_hash = "078f606365"
+result = "wrong"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): the tiles the claim assigns to giant_rat_4926 are giant_rat_brimhaven in Void: line 23 (3089,9895) = local 17,39; line 24 (3122,9889) = local 50,33. No line in the file is named giant_rat_4926 (grep). Tile positions and count 2 match, but the source names them giant_rat_brimhaven. 289 n48_154.jm2 names the same tiles giantrat1 (lines 1 and 20). Numbers checked: 2 spawns, lines 23/24, local 17,39 and 50,33, world 3089,9895 and 3122,9889."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-brimhaven"
+claim_hash = "897723ecda"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): giant_rat_brimhaven at line 23 (3089,9895) = local 17,39 and line 24 (3122,9889) = local 50,33. These are the only giant_rat_brimhaven rows, so count 2 matches. Inside bounds x 3072-3135, z 9856-9919. Numbers checked: 2 spawns, lines 23/24, local 17,39 and 50,33, world 3089,9895 and 3122,9889."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "9614e7e0de"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): giant_rat_dark_injured at line 25 (3117,9889) = local 45,33. Only row with that name, so count 1 matches. Inside bounds. Numbers checked: 1 spawn, line 25, local 45,33, world 3117,9889."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "ddec843d90"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): giant_spider at line 18 (3096,9878) = local 24,22 and line 19 (3097,9878) = local 25,22. Only two giant_spider rows, count 2 matches. Inside bounds. Numbers checked: 2 spawns, lines 18/19, local 24,22 and 25,22, world 3096,9878 and 3097,9878."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "bd2f89c0a1"
+result = "wrong"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): the two rows at these tiles are hobgoblin_unarmed, not hobgoblin. Line 26 (3122,9874) = local 50,18 and line 27 (3126,9875) = local 54,19. No row is named hobgoblin (grep). Tiles and count 2 match. 289 n48_154.jm2 lines 19 and 25 also say hobgoblin_unarmed. Numbers checked: 2 spawns, lines 26/27, local 50,18 and 54,19, world 3122,9874 and 3126,9875."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-dave-hellrat"
+claim_hash = "f02439e685"
+result = "wrong"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): the 18 rows in this square are all named hellrat (members = true), not hundred_dave_hellrat. Lines 68-85 map to local tiles 6,40 / 8,40 / 7,38 / 8,38 / 7,34 / 5,31 / 10,31 / 8,30 / 6,28 / 7,28 / 6,27 / 7,27 / 11,28 / 10,27 / 11,27 / 4,25 / 7,25 / 9,24. These match the claim's 18 tiles and count. Numbers checked: 18 spawns, lines 68-85, local tiles listed above, world bounds 3072-3135 and 9856-9919 (all rows inside). 289 n48_154.jm2 has no hellrat row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-evil-dave"
+claim_hash = "2487ddaf77"
+result = "wrong"
+detail = "Void edgeville_dungeon.npc-spawns.toml (working tree): the single row at this tile is evil_dave_edgeville_dungeon at line 67 (3080,9890) = local 8,34, members = true. No row is named hundred_evil_dave (grep). Tile and count 1 match. Numbers checked: 1 spawn, line 67, local 8,34, world 3080,9890."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "4f1478b209"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml (working tree): skeleton_helmet at line 63 (3114,9910) = local 42,54 and line 67 (3132,9908) = local 60,52. The other exact skeleton_helmet rows (lines 84-85) are Taverley, outside the square. Count 2 in bounds matches. Numbers checked: 2 spawns, lines 63/67, local 42,54 and 60,52, world 3114,9910 and 3132,9908."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet-1"
+claim_hash = "4007f1ae0c"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml (working tree): skeleton_helmet_1 at line 58 (3096,9893) = local 24,37 and line 62 (3099,9912) = local 27,56. The other skeleton_helmet_1 rows (lines 74 and 77) are Varrock, outside the square. Count 2 in bounds matches. Numbers checked: 2 spawns, lines 58/62, local 24,37 and 27,56, world 3096,9893 and 3099,9912."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "a6005fa0fb"
+result = "ok"
+detail = "Void skeleton_mace_shield rows in square: (3121,9908) -> local 49,52 at file line 64; (3134,9911) -> local 62,55 at line 68. Count 2 matches. 289 n48_154.jm2 has no skeleton_mace_shield; skeleton_armed rows at 0 49 52 (line 18) and 0 62 55 (line 32), 2 rows, matches. Numbers checked: 3072, 3135, 9856, 9919, 2, 49, 52, 62, 55, 64, 68, 0, 2 rows all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "b003bed184"
+result = "ok"
+detail = "Void skeleton_shield rows in square: (3132,9914) -> local 60,58 at line 69 only; count 1 matches. 289 has no skeleton_shield; skeleton_unarmed rows at 0 42 54, 0 56 53, 0 60 48, 0 60 52, 0 60 58 (5 rows), matches. Numbers checked: 1, 60, 58, 69, 5, 3072, 9856, 9919 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "ffbe42bc1c"
+result = "ok"
+detail = "Void skeleton_shield_helmet rows in square: (3132,9904) -> local 60,48 at line 66 only; count 1 matches (skeleton_shield_helmet_1 rows are a different id). 289 has no skeleton_shield_helmet; skeleton_unarmed rows at the 5 listed tiles match. Numbers checked: 1, 60, 48, 66, 5 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet-1"
+claim_hash = "de3601e161"
+result = "ok"
+detail = "Void skeleton_shield_helmet_1 rows in square: (3095,9899) -> local 23,43 at line 59; (3095,9909) -> local 23,53 at line 61; count 2 matches. 289 has no skeleton_shield_helmet_1; skeleton_unagressive rows at 0 22 33, 0 23 43, 0 23 53, 0 24 37, 0 26 50, 0 27 56 (6 rows) match. Numbers checked: 2, 23, 43, 53, 59, 61, 6 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "ed556ab27c"
+result = "ok"
+detail = "289: no skeleton_unagressive2; skeleton_unarmed rows at 0 42 54, 0 56 53, 0 60 48, 0 60 52, 0 60 58 (5 rows) match. Void: no skeleton_unagressive2 row; skeleton_helmet rows in square at (3114,9910) -> local 42,54 line 63 and (3132,9908) -> local 60,52 line 67, matching the claim. Numbers checked: 42, 54, 60, 52, 63, 67, 5 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive3"
+claim_hash = "b1bfe81b82"
+result = "ok"
+detail = "289: no skeleton_unagressive3; skeleton_unagressive rows at 0 22 33, 0 23 43, 0 23 53, 0 24 37, 0 26 50, 0 27 56 (6 rows) match. Void: no skeleton_unagressive3 row; skeleton_unarmed_1 rows at (3094,9889) -> local 22,33 line 57 and (3098,9906) -> local 26,50 line 60, matching. Numbers checked: 22, 33, 26, 50, 57, 60, 6 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed2"
+claim_hash = "34e41c09d5"
+result = "ok"
+detail = "289: no skeleton_unarmed2; skeleton_unagressive rows at 0 22 33, 0 23 43, 0 23 53, 0 24 37, 0 26 50, 0 27 56 (6 rows) match. Void: no skeleton_unarmed2 row; skeleton_helmet_1 rows at (3096,9893) -> local 24,37 line 58 and (3099,9912) -> local 27,56 line 62, matching. Numbers checked: 24, 37, 27, 56, 58, 62, 6 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "0a1f3e6e0e"
+result = "ok"
+detail = "289: no skeleton_unarmed3; skeleton_unarmed rows at 0 42 54, 0 56 53, 0 60 48, 0 60 52, 0 60 58 (5 rows) match. Void: no skeleton_unarmed3 row; skeleton_unarmed at (3128,9909) -> local 56,53 line 65 only, count 1 matches. Numbers checked: 1, 56, 53, 65, 5 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "436e682234"
+result = "ok"
+detail = "289: no skeleton_unarmed4; skeleton_unarmed rows at 0 42 54, 0 56 53, 0 60 48, 0 60 52, 0 60 58 (5 rows) match. Void: no skeleton_unarmed4 row; skeleton_shield at (3132,9914) -> local 60,58 line 69, matching. Numbers checked: 60, 58, 69, 5 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed-1"
+claim_hash = "851e0fd3b0"
+result = "ok"
+detail = "Void skeleton_unarmed_1 rows in square: (3094,9889) -> local 22,33 line 57; (3098,9906) -> local 26,50 line 60; count 2 matches. 289: no skeleton_unarmed_1; skeleton_unagressive rows at 0 22 33, 0 23 43, 0 23 53, 0 24 37, 0 26 50, 0 27 56 (6 rows) match. Numbers checked: 2, 22, 33, 26, 50, 57, 60, 6 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer1"
+claim_hash = "649c690d23"
+result = "wrong"
+detail = "289 content/289/maps/n48_154.jm2 line 22 is '0 52 5: zombie_armed' (only 4 rows in the file, all named zombie_armed; no zombie_armed_sewer1). Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 83 is zombie_tan_trousers_axe_2 at x=3124,y=9861 = local 52,5 (no zombie_armed_sewer1). Neither source names zombie_armed_sewer1 at this tile; the two sources disagree with each other on the NPC id there. Void is later code, judged on code content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer2"
+claim_hash = "e339348a8c"
+result = "wrong"
+detail = "289 content/289/maps/n48_154.jm2 line 16 is '0 47 6: zombie_armed' (no zombie_armed_sewer2 row). Void zombie.npc-spawns.toml@e235f58 line 82 is zombie_tan_shorts_axe at x=3119,y=9862 = local 47,6 (no zombie_armed_sewer2). Neither source names zombie_armed_sewer2 at this tile; the two sources disagree on the NPC id there. Void is later code, judged on code content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer3"
+claim_hash = "50cfc42cf5"
+result = "wrong"
+detail = "289 content/289/maps/n48_154.jm2 line 24 is '0 54 9: zombie_armed' (no zombie_armed_sewer3 row). Void zombie.npc-spawns.toml@e235f58 line 84 is zombie_red_skirt_sword at x=3126,y=9865 = local 54,9 (no zombie_armed_sewer3). Neither source names zombie_armed_sewer3 at this tile; the two sources disagree on the NPC id there. Void is later code, judged on code content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer4"
+claim_hash = "c39a744059"
+result = "wrong"
+detail = "289 content/289/maps/n48_154.jm2 line 28 is '0 58 4: zombie_armed' (no zombie_armed_sewer4 row). Void zombie.npc-spawns.toml@e235f58 line 85 is zombie_blue_skirt_sword_2 at x=3130,y=9860 = local 58,4 (no zombie_armed_sewer4). Neither source names zombie_armed_sewer4 at this tile; the two sources disagree on the NPC id there. Void is later code, judged on code content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-blue-skirt-sword-2"
+claim_hash = "1ab3817b24"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 line 85: zombie_blue_skirt_sword_2 at x=3130,y=9860 = local 58,4; the only zombie_blue_skirt_sword_2 row inside the square (other rows at lines 13 and 27 are outside it). Count 1 and tile 58,4 match, line 85 matches. 289 n48_154.jm2 has no zombie_blue_skirt_sword_2 row (line 28 at 58,4 is zombie_armed). Void is later code, judged on code content only. Numbers checked: count 1, tile 58,4, line 85, bounds 3072-3135 / 9856-9919 (arithmetic from mapsquare 48,154 only; not stated by either source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-skirt-sword"
+claim_hash = "4682a938c0"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 line 84: zombie_red_skirt_sword at x=3126,y=9865 = local 54,9; the only in-square row (lines 8 and 28 are outside it). Count 1 and tile 54,9 and line 84 match. 289 n48_154.jm2 has no zombie_red_skirt_sword row (line 24 at 54,9 is zombie_armed). Void is later code, judged on code content only. Numbers checked: count 1, tile 54,9, line 84, bounds 3072-3135 / 9856-9919 (arithmetic only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-shorts-axe"
+claim_hash = "eb134383ae"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 line 82: zombie_tan_shorts_axe at x=3119,y=9862 = local 47,6; the only in-square row (lines 12 and 26 are outside it). Count 1 and tile 47,6 and line 82 match. 289 n48_154.jm2 has no zombie_tan_shorts_axe row (line 16 at 47,6 is zombie_armed). Void is later code, judged on code content only. Numbers checked: count 1, tile 47,6, line 82, bounds 3072-3135 / 9856-9919 (arithmetic only)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-trousers-axe-2"
+claim_hash = "5259b6ba24"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml@e235f58 line 83: zombie_tan_trousers_axe_2 at x=3124,y=9861 = local 52,5; the only in-square row (lines 10 and 25 are outside it). Count 1 and tile 52,5 and line 83 match. 289 n48_154.jm2 has no zombie_tan_trousers_axe_2 row (line 22 at 52,5 is zombie_armed). Void is later code, judged on code content only. Numbers checked: count 1, tile 52,5, line 83, bounds 3072-3135 / 9856-9919 (arithmetic only)."
+checked = "2026-12-08"
+by = "haiku-5.5"

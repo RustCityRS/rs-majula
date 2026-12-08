@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "87c6cbd1a7"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml (HEAD of ~/src/void is e235f58, a fresh clone; read from the working tree, git show not available). deadly_red_spider rows in the square: line 2 x=2924 y=4284 -> local 44,60; line 3 x=2926 y=4278 -> local 46,54. Other 9 deadly_red_spider rows (lines 4-12) fall outside x 2880-2943 / z 4224-4287 (y 4288, 4298, 4296, 4300 or x 2952-2961). Count 2. Spawn rows have no level field, so no level prefix. The 2880, 2943, 4224, 4287 bounds are the square definition from the task, not values in the file; the in-square rows fall inside them. Void code only, not 2011: judged on content, not source-late. Still a gap for 2011 purposes; the check says nothing about 2011 spawns."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -50,7 +50,82 @@ kind = "289"
 ref = "content/289/maps/n47_57.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-47-57-saltfish"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bandit"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bandit-bandit-camp-wilderness"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-heather"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-donny-the-lad"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fat-tony"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-wilderness-bandit-camp"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-rat-wilderness"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantrat"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-bandit"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mysterious-ghost-wilderness-bandit-camp"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-neil"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-noterazzo"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-secret-ghost3"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-speedy-keith"
 kind = "void"
 ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58"
 
@@ -60,7 +135,12 @@ kind = "289"
 ref = "content/289/maps/o47_57.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-cheese"
+kind = "void"
+ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-tomato"
 kind = "void"
 ref = "data/area/wilderness/bandit_camp/wilderness_bandit_camp.item-spawns.toml@e235f58"
 
@@ -128,205 +208,220 @@ impl = "content/647/maps/l47_57.jm2:1"
 [[facts]]
 id = "npc-0-47-57-saltfish"
 section = "spawns"
-claim = "Spawns of 0_47_57_saltfish: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:42,56]; 289 [0:42,56]"
-sources = ["s289-n"]
+claim = "Spawns of 0_47_57_saltfish inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:42,56]"
+sources = ["s289-n", "void-npc-0-47-57-saltfish"]
 status = "gap"
 see = "npcs/0_47_57_saltfish"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,56]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bandit"
 section = "spawns"
-claim = "Spawns of bandit: 647 file 6. Tiles (level:x,z): 647 [0:21,53 0:23,37 0:23,57 0:24,47 0:29,35 0:32,54]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named bandit; it has rows named brawling_bandit (not bandit) at level:x,z [0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55] (6 rows in the file). Void's spawn rows for this square have no row named bandit; it has rows named bandit_bandit_camp_wilderness (not bandit) at Void local x,z (level: prefix only where the Void row has a level field) [21,53 (line 35) 23,37 (line 36) 23,57 (line 37) 24,47 (line 38) 29,35 (line 39) 32,54 (line 40)]"
+sources = ["s289-n", "void-npc-bandit"]
 status = "gap"
 see = "npcs/bandit"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:21,53 0:23,37 0:23,57 0:24,47 0:29,35 0:32,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bandit-bandit-camp-wilderness"
 section = "spawns"
-claim = "Spawns of bandit_bandit_camp_wilderness: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:21,53 0:23,37 0:23,57 0:24,47 0:29,35 0:32,54]"
-sources = ["void-npc"]
+claim = "Spawns of bandit_bandit_camp_wilderness inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,53 (line 35) 23,37 (line 36) 23,57 (line 37) 24,47 (line 38) 29,35 (line 39) 32,54 (line 40)]. The 289 map file for this square has no spawn named bandit_bandit_camp_wilderness; it has rows named brawling_bandit (not bandit_bandit_camp_wilderness) at level:x,z [0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55] (6 rows in the file)"
+sources = ["s289-n", "void-npc-bandit-bandit-camp-wilderness"]
 status = "gap"
 see = "npcs/bandit_bandit_camp_wilderness"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-heather"
 section = "spawns"
-claim = "Spawns of black_heather: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:31,52]; 289 [0:31,52]; Void [0:31,52]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of black_heather inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:31,52]; Void local x,z (level: prefix only where the Void row has a level field) [31,52 (line 45)]"
+sources = ["s289-n", "void-npc-black-heather"]
 status = "gap"
 see = "npcs/black_heather"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brawling-bandit"
 section = "spawns"
-claim = "Spawns of brawling_bandit: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55]"
+claim = "Spawns of brawling_bandit inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/brawling_bandit"
-note = "IMPL GAP: 289 spawns not in 647: 0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-donny-the-lad"
 section = "spawns"
-claim = "Spawns of donny_the_lad: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:30,47]; 289 [0:30,47]; Void [0:30,47]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of donny_the_lad inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:30,47]; Void local x,z (level: prefix only where the Void row has a level field) [30,47 (line 46)]"
+sources = ["s289-n", "void-npc-donny-the-lad"]
 status = "gap"
 see = "npcs/donny_the_lad"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,47]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fat-tony"
 section = "spawns"
-claim = "Spawns of fat_tony: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:28,59]; 289 [0:28,59]; Void [0:28,59]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of fat_tony inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:28,59]; Void local x,z (level: prefix only where the Void row has a level field) [28,59 (line 50)]"
+sources = ["s289-n", "void-npc-fat-tony"]
 status = "gap"
 see = "npcs/fat_tony"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-wilderness-bandit-camp"
 section = "spawns"
-claim = "Spawns of fishing_spot_wilderness_bandit_camp: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,56]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_wilderness_bandit_camp inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,56 (line 49)]. The 289 map file for this square has no spawn named fishing_spot_wilderness_bandit_camp; it has rows named 0_47_57_saltfish (not fishing_spot_wilderness_bandit_camp) at level:x,z [0:42,56] (1 rows in the file)"
+sources = ["s289-n", "void-npc-fishing-spot-wilderness-bandit-camp"]
 status = "gap"
 see = "npcs/fishing_spot_wilderness_bandit_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat"
 section = "spawns"
-claim = "Spawns of giant_rat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,43]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,43 (line 16)]. The 289 map file for this square has no spawn named giant_rat; it has rows named giantrat (not giant_rat) at level:x,z [0:41,43] (1 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat"]
 status = "gap"
 see = "npcs/giant_rat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-wilderness"
 section = "spawns"
-claim = "Spawns of giant_rat_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,47]"
-sources = ["void-npc"]
+claim = "Spawns of giant_rat_wilderness inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,47 (line 17)]. The 289 map file for this square has no spawn named giant_rat_wilderness; it has rows named giantrat1 (not giant_rat_wilderness) at level:x,z [0:41,47] (1 rows in the file)"
+sources = ["s289-n", "void-npc-giant-rat-wilderness"]
 status = "gap"
 see = "npcs/giant_rat_wilderness"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat"
 section = "spawns"
-claim = "Spawns of giantrat: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:41,43]; 289 [0:41,43]"
-sources = ["s289-n"]
+claim = "Spawns of giantrat inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:41,43]"
+sources = ["s289-n", "void-npc-giantrat"]
 status = "gap"
 see = "npcs/giantrat"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,43]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantrat1"
 section = "spawns"
-claim = "Spawns of giantrat1: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:41,47]"
+claim = "Spawns of giantrat1 inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:41,47]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/giantrat1"
-note = "IMPL GAP: 289 spawns not in 647: 0:41,47"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:41,47"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-bandit"
 section = "spawns"
-claim = "Spawns of guard_bandit: 647 file 7, 289 4, Void 4. Tiles (level:x,z): 647 [0:12,41 0:29,21 0:29,24 0:30,11 0:30,14 0:41,42 +1]; 289 [0:28,24 0:29,13 0:30,22 0:31,12]; Void [0:29,21 0:29,24 0:30,11 0:30,14]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of guard_bandit inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:28,24 0:29,13 0:30,22 0:31,12]; Void local x,z (level: prefix only where the Void row has a level field) [29,21 (line 41) 29,24 (line 42) 30,11 (line 43) 30,14 (line 44)]"
+sources = ["s289-n", "void-npc-guard-bandit"]
 status = "gap"
 see = "npcs/guard_bandit"
 impl = "content/647/maps/n47_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,24 0:29,13 0:30,22 0:31,12; 647 spawns not in 289: 0:12,41 0:29,21 0:29,24 0:30,11 0:30,14 0:41,42 +1"
+note = "ours (647 spawn file, impl): 7 at [0:12,41 0:29,21 0:29,24 0:30,11 0:30,14 0:41,42 +1]; IMPL GAP: 289 spawns not in 647: 0:28,24 0:29,13 0:30,22 0:31,12; 647 spawns not in 289: 0:12,41 0:29,21 0:29,24 0:30,11 0:30,14 0:41,42 +1"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mysterious-ghost-wilderness-bandit-camp"
 section = "spawns"
-claim = "Spawns of mysterious_ghost_wilderness_bandit_camp: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,53]"
-sources = ["void-npc"]
+claim = "Spawns of mysterious_ghost_wilderness_bandit_camp inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,53 (line 48)]. The 289 map file for this square has no spawn named mysterious_ghost_wilderness_bandit_camp"
+sources = ["s289-n", "void-npc-mysterious-ghost-wilderness-bandit-camp"]
 status = "gap"
 see = "npcs/mysterious_ghost_wilderness_bandit_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-neil"
 section = "spawns"
-claim = "Spawns of neil: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,59]"
-sources = ["void-npc"]
+claim = "Spawns of neil inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,59 (line 18)]. The 289 map file for this square has no spawn named neil"
+sources = ["s289-n", "void-npc-neil"]
 status = "gap"
 see = "npcs/neil"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,59"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,59"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-noterazzo"
 section = "spawns"
-claim = "Spawns of noterazzo: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:17,53]; 289 [0:17,53]; Void [0:17,53]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of noterazzo inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:17,53]; Void local x,z (level: prefix only where the Void row has a level field) [17,53 (line 51)]"
+sources = ["s289-n", "void-npc-noterazzo"]
 status = "gap"
 see = "npcs/noterazzo"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-secret-ghost3"
 section = "spawns"
-claim = "Spawns of secret_ghost3: 647 file 1. Tiles (level:x,z): 647 [0:26,53]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named secret_ghost3. Void's spawn rows for this square have no row named secret_ghost3; it has rows named mysterious_ghost_wilderness_bandit_camp (not secret_ghost3) at Void local x,z (level: prefix only where the Void row has a level field) [26,53 (line 48)]"
+sources = ["s289-n", "void-npc-secret-ghost3"]
 status = "gap"
 see = "npcs/secret_ghost3"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-speedy-keith"
 section = "spawns"
-claim = "Spawns of speedy_keith: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:27,48]; 289 [0:27,48]; Void [0:27,48]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of speedy_keith inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:27,48]; Void local x,z (level: prefix only where the Void row has a level field) [27,48 (line 47)]"
+sources = ["s289-n", "void-npc-speedy-keith"]
 status = "gap"
 see = "npcs/speedy_keith"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wilderness-capeseller-7"
 section = "spawns"
-claim = "Spawns of wilderness_capeseller_7: 647 file 1. Tiles (level:x,z): 647 [0:8,56]"
+claim = "The 289 map file for this square has no spawn named wilderness_capeseller_7"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/wilderness_capeseller_7"
 impl = "content/647/maps/n47_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,56]; Void has no row named wilderness_capeseller_7 on this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-cheese"
 section = "spawns"
-claim = "Ground spawns of cheese: 647 0, 289 1, Void 1. 647 has none; 289 [0:31,59]; Void [0:31,59] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of cheese inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:31,59]; Void local x,z (level: prefix only where the Void row has a level field) [31,59 (line 12)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-cheese"]
 status = "gap"
 see = "items/cheese"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:31,59"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:31,59"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-tomato"
 section = "spawns"
-claim = "Ground spawns of tomato: 647 0, 289 1, Void 1. 647 has none; 289 [0:31,58]; Void [0:31,58] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of tomato inside this mapsquare (world x 3008-3071, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:31,58]; Void local x,z (level: prefix only where the Void row has a level field) [31,58 (line 11)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-tomato"]
 status = "gap"
 see = "items/tomato"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:31,58"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:31,58"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

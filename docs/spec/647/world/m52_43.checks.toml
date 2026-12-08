@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-crocodile-ullek"
+claim_hash = "ced07cedda"
+result = "ok"
+detail = "Void ullek.npc-spawns.toml lines 31-41 hold 11 crocodile_ullek rows inside x 3328-3391, z 2752-2815; the row at x 3392 (line 42) is outside. Local tiles (x-3328, z-2752): 9,10 (l31); 12,15 (l32); 17,11 (l33); 22,14 (l34); 24,9 (l35); 28,17 (l36); 30,6 (l37); 31,11 (l38); 37,17 (l39); 40,12 (l40); 47,10 (l41). Numbers checked: 11, 3328, 3391, 2752, 2815, all tiles, lines 31-41. No level fields. Read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "e966418c11"
+result = "ok"
+detail = "Void data/entity/npc/animal/dog/dog.npc-spawns.toml lines 40-47 (East of Sophanem) hold 8 jackal rows inside the square. Local tiles: 19,28 (l40); 18,30 (l41); 16,32 (l42); 12,29 (l43); 11,27 (l44); 10,31 (l45); 9,29 (l46); 20,31 (l47). All other jackal rows have x or z outside the bounds. Numbers checked: 8 and all 8 tiles with line numbers. Working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lizard"
+claim_hash = "315663a967"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml lines 3-11 hold 9 lizard rows inside the square (z 2815 is inclusive). Local tiles: 10,52 (l3); 11,63 (l4); 14,57 (l5); 16,48 (l6); 20,57 (l7); 21,62 (l8); 29,54 (l9); 29,61 (l10); 37,63 (l11). Rows from line 12 on have z >= 3013 and are outside. Numbers checked: 9 and all 9 tiles with line numbers. Working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture-agility-pyramid"
+claim_hash = "06e4e86ffa"
+result = "ok"
+detail = "Void ullek.npc-spawns.toml holds 3 vulture_agility_pyramid rows inside the square: line 2 (3336,2778) -> local 8,26; line 3 (3343,2793) -> 15,41; line 4 (3367,2791) -> 39,39. Numbers checked: 3 and all 3 tiles with line numbers. Other vulture_agility_pyramid rows in kharidian_desert.npc-spawns.toml and agility_pyramid.npc-spawns.toml have z >= 2841 and are outside. Working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-crocodile-6779"
+claim_hash = "04dc02c615"
+result = "unsupported"
+detail = "Void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 has no row named crocodile_6779. Lines 31-41 are 11 rows named crocodile_ullek, all members=true, no level field. Their local tiles (x-3328, z-2752) are 9,10; 12,15; 17,11; 22,14; 24,9; 28,17; 30,6; 31,11; 37,17; 40,12; 47,10, which match the 11 tiles in our spawn file. The claimed id crocodile_6779 is not in the source; the source names these spawns crocodile_ullek. Void code is not dated, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "133ddddb1d"
+result = "unsupported"
+detail = "Void data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58 has no row named ics_little_jackal. Lines 40-47 are 8 rows named jackal, all members=true, no level field, with local tiles 19,28; 9,29; 12,29; 18,30; 10,31; 20,31; 11,27; 16,32. These are the only jackal rows inside x 3328-3391, z 2752-2815, and they match our 8 tiles. The claimed id ics_little_jackal is not in the source; the source names these spawns jackal."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-lizard-massive"
+claim_hash = "8e11cef839"
+result = "unsupported"
+detail = "Void data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58 has no row named slayer_lizard_massive. Lines 3-11 are 9 rows named lizard, all members=true, with local tiles 10,52; 11,63; 14,57; 16,48; 20,57; 21,62; 29,54; 29,61; 37,63. These match our 9 tiles. The claimed id slayer_lizard_massive is not in the source; the source names these spawns lizard. Void code is not dated, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture"
+claim_hash = "5495d521f0"
+result = "unsupported"
+detail = "Void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 has no row named vulture. Lines 2-4 are 3 rows named vulture_agility_pyramid, all members=true, with local tiles 8,26; 15,41; 39,39. These match our 3 tiles. The claimed id vulture is not in the source; the source names these spawns vulture_agility_pyramid. Void code is not dated, so source-late does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

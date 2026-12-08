@@ -1,0 +1,337 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "06002678db"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 lines 27 (0 48 13), 32 (0 52 8), 39 (0 59 19), 40 (0 60 11): 4 bat spawns, matching the claimed tiles. Whole-file grep finds no other bat line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-chieftan"
+claim_hash = "0fbd8c4d24"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 ogre_chieftan (spelled ogre_chieftan) lines 2 (0 8 24), 4 (0 13 39), 8 (0 19 33), 11 (0 20 23), 31 (0 51 46), 36 (0 56 39). Six level-0 tiles matching the claim exactly. Line 2 is outside the excerpt in the prompt but is in the full file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman"
+claim_hash = "439d66f02d"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 ogre_shaman lines 7 (0 17 43), 12 (0 22 29), 19 (0 32 28), 20 (0 39 53), 24 (0 46 30), 25 (0 47 43). Six level-0 tiles matching the claim exactly; no other ogre_shaman rows in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "96d66c2947"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 has exactly three skeleton_unarmed lines in lines 1-40: line 5 '0 16 28', line 10 '0 19 53', line 16 '0 30 29' (level 0, x,z). Count of 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blue-dragon"
+claim_hash = "0c207cacfb"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 lines 3,9,17,18,23,29 are blue_dragon at 0 8 29, 0 19 37, 0 30 53, 0 32 23, 0 44 35, 0 49 51 (6 total). Void gu_tanoth.npc-spawns.toml lines 49-50 are blue_dragon at x2590,y9461 (local 30,53) and x2592,y9431 (local 32,23) (2 total, in bounds). Numbers checked: 6, 2, 8,29, 19,37, 30,53, 32,23, 44,35, 49,51, lines 49 and 50 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "305c25ed14"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2 has exactly five 'greater_demon' lines: 14 (0 26 50), 33 (0 52 15), 34 (0 55 15), 35 (0 55 18), 38 (0 58 16). Void gu_tanoth.npc-spawns.toml has exactly two id 'greater_demon' rows in this square: line 52 (2586,9458 = local 26,50) and line 53 (2615,9426 = local 55,18). Numbers checked: 289 count 5, Void count 2, all tiles match. Read from the working tree, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "b2b81af7f5"
+result = "ok"
+detail = "289 n40_147.jm2 spider rows: 0 5 35 (line 1), 0 16 46, 0 26 15, 0 28 23, 0 40 24, 0 44 33, 0 47 52, 0 48 28, 0 50 38, 0 57 43, which is 10 total. Void spider.npc-spawns.toml lines 119-128 are the Ogre Enclave rows at local 5,35; 16,46; 26,15; 28,23; 40,24; 44,33; 47,52; 48,28; 50,38; 57,43, which is 10. No other Void spider row falls inside x 2560-2623, z 9408-9471. Numbers checked: 289 10, Void 10, +4, and every tile and line number. Void source read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "543b499308"
+result = "ok"
+detail = "289 o40_147.jm2 bones rows: 0 53 33, 54 9, 55 7, 55 30, 55 34, 56 35, 57 8, 57 32, 57 38, 58 8, 58 9, 58 12, 59 10, 60 10, which is 14 (shaman_robe at 57 29 is excluded). Void gu_tanoth.item-spawns.toml bones rows in this square: lines 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, which map to local 55,30; 57,32; 55,34; 53,33; 56,35; 57,38; 59,10; 60,10; 58,12; 58,8; 58,9; 57,8; 55,7; 54,9. That is 14, and every line number matches the claim. All Void rows in the square have delay = 100. Numbers checked: 289 14, Void 14, delay 100, and every tile and line number. Void source read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shaman-robe"
+claim_hash = "fb34db003d"
+result = "ok"
+detail = "289 o40_147.jm2 line 8: shaman_robe at 0 57 29, count 1. Void gu_tanoth.item-spawns.toml line 44: shaman_robe at x=2617, y=9437, which is local 57,29, count 1, with delay = 100. Numbers checked: 1, 57, 29, 100, line 44. Void source read from the working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blue-dragon2"
+claim_hash = "108208d0f0"
+result = "ok"
+detail = "289 content/289/maps/n40_147.jm2: no spawn named blue_dragon2; 6 blue_dragon rows at 0 8 29 (line 3), 0 19 37 (line 9), 0 30 53 (line 17), 0 32 23 (line 18), 0 44 35 (line 23), 0 49 51 (line 29). Void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml: no blue_dragon2 row; line 34 is blue_dragon_ocean at x=2604,y=9443, which is local 44,35. Checked the working-tree copy, not the pinned commit e235f58 (git show was unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon3"
+claim_hash = "569f24e128"
+result = "ok"
+detail = "289 n40_147.jm2: no blue_dragon3; same 6 blue_dragon rows as above. Void gu_tanoth.npc-spawns.toml: no blue_dragon3 row; line 35 is blue_dragon_purple at x=2609,y=9459, which is local 49,51. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon4"
+claim_hash = "a0076bbd73"
+result = "ok"
+detail = "289 n40_147.jm2: no blue_dragon4; same 6 blue_dragon rows. Void gu_tanoth.npc-spawns.toml: no blue_dragon4 row; line 36 is blue_dragon_turquoise at x=2579,y=9445, which is local 19,37. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon5"
+claim_hash = "0008fce95f"
+result = "ok"
+detail = "289 n40_147.jm2: no blue_dragon5; same 6 blue_dragon rows. Void gu_tanoth.npc-spawns.toml: no blue_dragon5 row; line 37 is blue_dragon_sky at x=2568,y=9437, which is local 8,29. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-ocean"
+claim_hash = "1de72c843e"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 1 blue_dragon_ocean row in the square, line 34, x=2604,y=9443, local 44,35. Other Void rows in the file are blue_dragon, not ocean. 289 n40_147.jm2: no blue_dragon_ocean; 6 blue_dragon rows at 0 8 29, 0 19 37, 0 30 53, 0 32 23, 0 44 35, 0 49 51. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-purple"
+claim_hash = "34b2d20a7a"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 1 blue_dragon_purple row in the square, line 35, x=2609,y=9459, local 49,51. 289 n40_147.jm2: no blue_dragon_purple; same 6 blue_dragon rows. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-sky"
+claim_hash = "e84bd24060"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 1 blue_dragon_sky row in the square, line 37, x=2568,y=9437, local 8,29. 289 n40_147.jm2: no blue_dragon_sky; same 6 blue_dragon rows. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-turquoise"
+claim_hash = "151711cd25"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 1 blue_dragon_turquoise row in the square, line 36, x=2579,y=9445, local 19,37. 289 n40_147.jm2: no blue_dragon_turquoise; same 6 blue_dragon rows. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "72f2237d50"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml: giant_bat rows in the square at line 155 (x=2608,y=9421, local 48,13), 156 (2612,9416, local 52,8), 157 (2619,9427, local 59,19), 158 (2620,9419, local 60,11). Count 4. Line 140 (y=9478) is outside z 9408-9471 and is excluded. 289 n40_147.jm2: no giant_bat; 4 bat rows at 0 48 13 (line 27), 0 52 8 (line 32), 0 59 19 (line 39), 0 60 11 (line 40). Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-2"
+claim_hash = "6b33af9079"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 1 greater_demon_2 row in the square, line 38, x=2618,y=9424 ... no, x=2618 gives local 58; y=9424 gives local 16, so local 58,16. 289 n40_147.jm2: no greater_demon_2; 5 greater_demon rows at 0 26 50 (line 14), 0 52 15 (33), 0 55 15 (34), 0 55 18 (35), 0 58 16 (38). Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-3"
+claim_hash = "fa379acea1"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml line 39: greater_demon_3 at x=2615, y=9423, local 55,15 (in bounds). Only one greater_demon_3 row in the file. 289 content/289/maps/n40_147.jm2 has no greater_demon_3; its 5 greater_demon rows are at 0 26 50, 0 52 15, 0 55 15, 0 55 18, 0 58 16. Numbers checked: 55, 15, line 39, count 1, 289 count 5. Working-tree copy of the Void file, not confirmed at e235f58 (git unavailable). Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "9a3b14f313"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 40: greater_demon_4 at x=2612, y=9423, local 52,15 (in bounds). Only one greater_demon_4 row. 289 n40_147.jm2 has no greater_demon_4; its greater_demon rows are at 0 26 50, 0 52 15, 0 55 15, 0 55 18, 0 58 16. Numbers checked: 52, 15, line 40, count 1, 289 count 5. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4698"
+claim_hash = "2479b938ec"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: no greater_demon_4698 row; line 38 is greater_demon_2 at x=2618, y=9424, local 58,16. 289 n40_147.jm2: no greater_demon_4698; 5 greater_demon rows at 0 26 50, 0 52 15, 0 55 15, 0 55 18, 0 58 16. Numbers checked: 58, 16, line 38, 5 rows. The 4698 ID itself is not named in either source; only the row contents are checked. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4699"
+claim_hash = "6a079f5bcd"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: no greater_demon_4699 row; line 39 is greater_demon_3 at x=2615, y=9423, local 55,15. 289 n40_147.jm2: no greater_demon_4699; 5 greater_demon rows as above. Numbers checked: 55, 15, line 39, 5 rows. The 4699 ID is not named in either source. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "6d1a0e18b6"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: no greater_demon_4700 row; line 40 is greater_demon_4 at x=2612, y=9423, local 52,15. 289 n40_147.jm2: no greater_demon_4700; 5 greater_demon rows as above. Numbers checked: 52, 15, line 40, 5 rows. The 4700 ID is not named in either source. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-chieftain"
+claim_hash = "54a6b8a6ce"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml: 6 ogre_chieftain rows in bounds at lines 58 (x=2568, y=9432, local 8,24), 59 (2573, 9447, local 13,39), 60 (2579, 9441, local 19,33), 61 (2580, 9431, local 20,23), 62 (2611, 9454, local 51,46), 63 (2616, 9447, local 56,39). Lines 54-57 (y 3022-3044) are outside the square. 289 n40_147.jm2: no ogre_chieftain; 6 ogre_chieftan rows at 0 8 24 (line 2), 0 13 39 (4), 0 19 33 (8), 0 20 23 (11), 0 51 46 (31), 0 56 39 (36). Numbers checked: 6, all 6 tiles, lines 58-63, 289 count 6. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth"
+claim_hash = "584ba2f356"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 41: ogre_shaman_gu_tanoth at x=2592, y=9436, local 32,28. Only one exact-ID row. 289 n40_147.jm2: no ogre_shaman_gu_tanoth; 6 ogre_shaman rows at 0 17 43, 0 22 29, 0 32 28, 0 39 53, 0 46 30, 0 47 43. Numbers checked: 32, 28, line 41, count 1, 289 count 6. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth-2"
+claim_hash = "c962be5df3"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 42: ogre_shaman_gu_tanoth_2 at x=2582, y=9437, local 22,29. Only one exact-ID row. 289 n40_147.jm2: no ogre_shaman_gu_tanoth_2; 6 ogre_shaman rows as above. Numbers checked: 22, 29, line 42, count 1, 289 count 6. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth-3"
+claim_hash = "e99af34328"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 43: ogre_shaman_gu_tanoth_3 at x=2577, y=9451, local 17,43. Only one exact-ID row. 289 n40_147.jm2: no ogre_shaman_gu_tanoth_3; 6 ogre_shaman rows as above. Numbers checked: 17, 43, line 43, count 1, 289 count 6. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth-4"
+claim_hash = "01e7379544"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml line 44: ogre_shaman_gu_tanoth_4 at x=2599, y=9461, local 39,53. Only one exact-ID row. 289 n40_147.jm2: no ogre_shaman_gu_tanoth_4; 6 ogre_shaman rows as above. Numbers checked: 39, 53, line 44, count 1, 289 count 6. Working-tree copy, not e235f58. Void is code, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth-5"
+claim_hash = "c6ed601fdc"
+result = "ok"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 45: { id = 'ogre_shaman_gu_tanoth_5', x = 2607, y = 9451 }. Local x,z = 2607-2560=47, 9451-9408=43. Only one such row in this square. 289 content/289/maps/n40_147.jm2 has no ogre_shaman_gu_tanoth_5 and has 6 ogre_shaman rows at 0:17,43 0:22,29 0:32,28 0:39,53 0:46,30 0:47,43 (lines 7,12,19,20,24,25). Numbers checked: mapsquare 40,147; bounds 2560-2623 and 9408-9471 (64-tile squares); tile 47,43; line 45; count 1; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-shaman-gu-tanoth-6"
+claim_hash = "cb5f672d0e"
+result = "ok"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 46: { id = 'ogre_shaman_gu_tanoth_6', x = 2606, y = 9438 }. Local x,z = 2606-2560=46, 9438-9408=30. Only one such row in this square. 289 content/289/maps/n40_147.jm2 has no ogre_shaman_gu_tanoth_6 and has the same 6 ogre_shaman rows (lines 7,12,19,20,24,25). Numbers checked: mapsquare 40,147; bounds 2560-2623 and 9408-9471; tile 46,30; line 46; count 1; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-01"
+claim_hash = "c7818ca59d"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 41: { id = 'ogre_shaman_gu_tanoth', x = 2592, y = 9436 }, local 32,28. The spawn at this tile is named ogre_shaman_gu_tanoth. The id qip_watchtower_ogre_shaman_01 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows (6 rows, none at 32,28 with that name). Numbers checked: tile 32,28; line 41; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-02"
+claim_hash = "b6aa6ebac6"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 42: { id = 'ogre_shaman_gu_tanoth_2', x = 2582, y = 9437 }, local 22,29. The spawn at this tile is named ogre_shaman_gu_tanoth_2. The id qip_watchtower_ogre_shaman_02 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows. Numbers checked: tile 22,29; line 42; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-03"
+claim_hash = "f01688302b"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 43: { id = 'ogre_shaman_gu_tanoth_3', x = 2577, y = 9451 }, local 17,43. The spawn at this tile is named ogre_shaman_gu_tanoth_3. The id qip_watchtower_ogre_shaman_03 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows. Numbers checked: tile 17,43; line 43; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-04"
+claim_hash = "87775b1017"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 44: { id = 'ogre_shaman_gu_tanoth_4', x = 2599, y = 9461 }, local 39,53. The spawn at this tile is named ogre_shaman_gu_tanoth_4. The id qip_watchtower_ogre_shaman_04 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows. Numbers checked: tile 39,53; line 44; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-05"
+claim_hash = "41cd75a1d8"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 45: { id = 'ogre_shaman_gu_tanoth_5', x = 2607, y = 9451 }, local 47,43. The spawn at this tile is named ogre_shaman_gu_tanoth_5. The id qip_watchtower_ogre_shaman_05 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows. Numbers checked: tile 47,43; line 45; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-ogre-shaman-06"
+claim_hash = "6b2310768f"
+result = "wrong"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 46: { id = 'ogre_shaman_gu_tanoth_6', x = 2606, y = 9438 }, local 46,30. The spawn at this tile is named ogre_shaman_gu_tanoth_6. The id qip_watchtower_ogre_shaman_06 does not appear in that file. The only Void hit for qip_watchtower is data/entity/obj/chairs.objs.toml. 289 n40_147.jm2 has no qip_watchtower row, only ogre_shaman rows. Numbers checked: tile 46,30; line 46; 6 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "75d1c0127c"
+result = "ok"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 47: { id = 'skeleton_helmet', x = 2576, y = 9436 }, local 16,28. Only one skeleton_helmet row in the file. 289 content/289/maps/n40_147.jm2 has no skeleton_helmet (grep of content/289 finds none) and has skeleton_unarmed rows at 0:16,28 0:19,53 0:30,29 (lines 5,10,16). Numbers checked: tile 16,28; line 47; count 1; 3 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "554d5e7128"
+result = "ok"
+detail = "void data/area/kandarin/feldip_hills/gu_tanoth/gu_tanoth.npc-spawns.toml@e235f58 line 48: { id = 'skeleton_shield', x = 2590, y = 9437 }, local 30,29. Only one skeleton_shield row in the file (line 94 is skeleton_shield_helmet, a different id). 289 content/289/maps/n40_147.jm2 has no skeleton_shield (grep of content/289 finds none) and has the same 3 skeleton_unarmed rows. Numbers checked: tile 30,29; line 48; count 1; 3 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "28e1a55b72"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled): line 94 is { id = \"skeleton_shield_helmet\", x = 2579, y = 9461 }, the only skeleton_shield_helmet row. Local 2579-2560=19, 9461-9408=53, so Void count 1 at [19,53 (line 94)]. 289 content/289/maps/n40_147.jm2: skeleton rows are only lines 5 (0 16 28), 10 (0 19 53), 16 (0 30 29), all skeleton_unarmed, 3 rows; no skeleton_shield_helmet."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "c08d7a02ca"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled): no row named skeleton_unagressive2 in the file. Line 47 is { id = \"skeleton_helmet\", x = 2576, y = 9436 }, local 16,28. 289 content/289/maps/n40_147.jm2: no skeleton_unagressive2; skeleton rows are skeleton_unarmed at 0 16 28, 0 19 53, 0 30 29 (lines 5, 10, 16), 3 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "36efdf6c20"
+result = "ok"
+detail = "Void gu_tanoth.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled): no row named skeleton_unarmed4. Line 48 is { id = \"skeleton_shield\", x = 2590, y = 9437 }, local 30,29. 289 content/289/maps/n40_147.jm2: no skeleton_unarmed4; skeleton rows are skeleton_unarmed at 0 16 28, 0 19 53, 0 30 29 (lines 5, 10, 16), 3 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"

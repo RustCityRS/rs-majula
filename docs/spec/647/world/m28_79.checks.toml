@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-me-male"
+claim_hash = "60e62b2558"
+result = "ok"
+detail = "void data/area/realm/dream_world/dream_world.npc-spawns.toml (working tree; e235f58 not checked, Bash unavailable), line 10: { id = \"me_male\", x = 1823, y = 5087, level = 2 }. Only me_male row in the file, so count 1. Local x = 1823-1792 = 31, local z = 5087-5056 = 31, so 2:31,31 matches. Claim's square bounds 1792-1855 / 5056-5119 are not in the Void file; they match the square name (28*64=1792, 79*64=5056, +63) and I did not find them in any source. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-quest-lunar-mirror-of-player"
+claim_hash = "feac5c8431"
+result = "ok"
+detail = "void data/area/realm/dream_world/dream_world.npc-spawns.toml line 10: { id = \"me_male\", x = 1823, y = 5087, level = 2, members = true }. A search of the file for quest_lunar_mirror_of_player and me_male returns only line 10, so no row carries the quest_lunar_mirror_of_player name. The in-square rows are checked by coordinate: 1823-1792 = 31 and 5087-5056 = 31, so local 31,31 with level 2 gives 2:31,31. Other rows fall outside the square (line 9 x=1770, line 11 y=5149, line 12 x=2058). Caveats: read from the working tree, not at e235f58, since git was unavailable; the square bounds 1792-1855 and 5056-5119 come from the task's square definition, not the file, and the file does not contain them."
+checked = "2026-12-08"
+by = "haiku-5.5"

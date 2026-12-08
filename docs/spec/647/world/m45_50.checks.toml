@@ -1,0 +1,361 @@
+[[checks]]
+fact = "npc-artist1"
+claim_hash = "95775edda3"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 9: '0 53 19: artist1' (level 0, local 53,19). Only artist1 row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chemist"
+claim_hash = "9746c44a38"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 12: '0 54 10: chemist' (level 0, local 54,10). Only chemist row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost"
+claim_hash = "bff0f4e94e"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 21: '1 49 49: dragonslayer_ghost' (level 1, local 49,49). Only dragonslayer_ghost row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-giantrat"
+claim_hash = "71ead26324"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 6: '0 50 52: dragonslayer_giantrat' (level 0, local 50,52). Only dragonslayer_giantrat row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-skeleton"
+claim_hash = "f8617c1fa2"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 26: '2 43 51: dragonslayer_skeleton' (level 2, local 43,51). Only dragonslayer_skeleton row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunk1"
+claim_hash = "f45a3ecd60"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 7: '0 51 19: drunk1' (level 0, local 51,19). Only drunk1 row in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler1"
+claim_hash = "a0496630f3"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 line 14: '0 55 19: gambler1'. Full file (32 lines) has exactly one gambler1, so count 1 and tile 0:55,19 match. 289 is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "fcfbf609e5"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 lines 18-22: '1 45 55: ghost' (18), '1 46 54: ghost' (19), '1 47 51: ghost' (20), '1 50 53: ghost' (22). Four ghost lines, tiles 1:45,55 1:46,54 1:47,51 1:50,53 match exactly. Line 21 is dragonslayer_ghost, not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "1f0ea2ffb7"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 giantrat1 lines: 2 '0 45 56', 4 '0 48 44', 8 '0 51 49', 10 '0 53 44', 13 '0 54 54', 15 '0 55 48'. Six lines, tiles 0:45,56 0:48,44 0:51,49 0:53,44 0:54,54 0:55,48 match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "2465f2156b"
+result = "ok"
+detail = "289 n45_50.jm2 lines 28-32 = 5 skeleton_armed at 2:46,55 2:48,53 2:49,51 2:50,54 2:53,56."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-korasi-rimmington"
+claim_hash = "99405ac18c"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 24: { id = \"captain_korasi_rimmington\", x = 2939, y = 3209, members = true }. Local x,z = 2939-2880=59, 3209-3200=9. One row, no level field, so no level prefix. Inside bounds. 289 n45_50.jm2 (full file, 32 rows) has no captain_korasi_rimmington. Read from the working-tree copy, not pinned commit e235f58 (no git access); cited line numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chancy-rimmington"
+claim_hash = "c3e5d50153"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 33: { id = \"chancy_rimmington\", x = 2929, y = 3222 }. Local = 49,22. One row, no level field. 289 n45_50.jm2 (full file) has no chancy_rimmington. Read from working-tree copy, not e235f58; cited lines match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-da-vinci-rimmington"
+claim_hash = "b5ade3f97a"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 32: { id = \"da_vinci_rimmington\", x = 2927, y = 3218 }. Local = 47,18. One row, no level field. 289 n45_50.jm2 (full file) has no da_vinci_rimmington. Read from working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hops-rimmington"
+claim_hash = "a86746109b"
+result = "ok"
+detail = "Void line 34: hops_rimmington at x=2930,y=3218 (no level field) -> local 50,18. Count 1. The 289 file (32 lines, read in full) has no hops_rimmington. Numbers checked: 1, 50, 18, line 34, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "78f79b9350"
+result = "ok"
+detail = "289 n45_50.jm2 line 17: '0 61 36: imp', the only imp row (count 1). Void line 53: imp at x=2941,y=3236 -> local 61,36, no level field (level 0). Numbers checked: 289 count 1, Void count 1, 0, 61, 36, line 53, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-rimmington"
+claim_hash = "51ec2ad1dc"
+result = "ok"
+detail = "Void line 25: jessika_rimmington at x=2939,y=3208 (members=true) -> local 59,8. Count 1. The 289 file has no jessika_rimmington. Numbers checked: 1, 59, 8, line 25, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "0852ab3afb"
+result = "ok"
+detail = "289 counts 9 rat rows: lines 1 (0 43 51), 3 (0 47 51), 5 (0 50 43), 11 (0 53 50), 16 (0 59 42), 23 (1 52 42), 24 (1 54 40), 25 (2 43 45), 27 (2 44 40). Claimed list '0:43,51 0:47,51 0:50,43 0:53,50 0:59,42 1:52,42 +3' covers all nine. Void count 6: lines 3-8 at 2923,3251 (lvl 0) -> 43,51; 2939,3242 (lvl 0) -> 59,42; 2932,3242 (lvl 1) -> 52,42; 2934,3240 (lvl 1) -> 54,40; 2923,3245 (lvl 2) -> 43,45; 2924,3240 (lvl 2) -> 44,40. All match the claimed Void tiles. Numbers checked: 289 count 9, Void count 6, all coordinates and levels, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-taria"
+claim_hash = "625516063e"
+result = "ok"
+detail = "Void line 30: taria at x=2940,y=3223 (no level field) -> local 60,23. Count 1. The 289 file has no taria. Numbers checked: 1, 60, 23, line 30, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-rimmington"
+claim_hash = "35a6851c15"
+result = "ok"
+detail = "Void line 58: tool_leprechaun_rimmington at x=2939,y=3219 (members=true) -> local 59,19. Count 1. The 289 file has no tool_leprechaun_rimmington. Numbers checked: 1, 59, 19, line 58, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chemist-rimmington"
+claim_hash = "6fc5e1077c"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml line 35: chemist_rimmington at 2934,3210 (no level field, level 0), local 54,10; only chemist_rimmington row. 289 n45_50.jm2 line 12: '0 54 10: chemist'; full file has no chemist_rimmington. Numbers checked: Void count 1, tile 54,10, line 35, 289 rows 1 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost-1-key"
+claim_hash = "a8af457bb4"
+result = "ok"
+detail = "Void line 47: ghost_rimmington at 2929,3249 level 1, local 49,49; only Void row at that tile. 289 line 21: '1 49 49: dragonslayer_ghost'; full file has no dragonslayer_ghost_1_key. Numbers checked: 1 spawn, level 1, 49,49, line 47 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost-2"
+claim_hash = "ef039802dd"
+result = "ok"
+detail = "Void line 48: ghost_rimmington_2 at 2926,3254 level 1, local 46,54. 289 line 19: '1 46 54: ghost'; full file has no dragonslayer_ghost_2 (4 ghost rows at level 1 as claimed). Numbers checked: 1 spawn, level 1, 46,54, line 48 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost-3"
+claim_hash = "8d4fcde69b"
+result = "ok"
+detail = "Void line 49: ghost_rimmington_3 at 2927,3251 level 1, local 47,51. 289 line 20: '1 47 51: ghost'; full file has no dragonslayer_ghost_3. Numbers checked: 1 spawn, level 1, 47,51, line 49 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost-4"
+claim_hash = "88ff187725"
+result = "ok"
+detail = "Void line 50: ghost_rimmington_4 at 2930,3253 level 1, local 50,53. 289 line 22: '1 50 53: ghost'; full file has no dragonslayer_ghost_4. Numbers checked: 1 spawn, level 1, 50,53, line 50 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-ghost-5"
+claim_hash = "02bf358626"
+result = "ok"
+detail = "Void line 51: ghost_rimmington_5 at 2925,3255 level 1, local 45,55. 289 line 18: '1 45 55: ghost'; full file has no dragonslayer_ghost_5. Numbers checked: 1 spawn, level 1, 45,55, line 51 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-giantrat-1-key"
+claim_hash = "479376f190"
+result = "ok"
+detail = "Void line 36: zombie_rat_rimmington at 2930,3252 (no level field, level 0), local 50,52. 289 line 6: '0 50 52: dragonslayer_giantrat'; full file has no dragonslayer_giantrat_1_key. Numbers checked: 1 spawn, level 0, 50,52, line 36 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-giantrat-2"
+claim_hash = "bd5233bee4"
+result = "ok"
+detail = "Void line 37: zombie_rat_rimmington_2 at 2928,3244 (level 0), local 48,44; line 38: zombie_rat_rimmington_2 at 2934,3254 (level 0), local 54,54. 289 line 4: '0 48 44: giantrat1' and line 13: '0 54 54: giantrat1'; full file has no dragonslayer_giantrat_2. Numbers checked: 2 spawns, level 0, 48,44 and 54,54, lines 37-38 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-giantrat-3"
+claim_hash = "62d86f22df"
+result = "ok"
+detail = "Void line 39: zombie_rat_rimmington_3 at 2925,3256 (level 0), local 45,56; line 40: zombie_rat_rimmington_3 at 2931,3249 (level 0), local 51,49. 289 line 2: '0 45 56: giantrat1' and line 8: '0 51 49: giantrat1'; full file has no dragonslayer_giantrat_3. Numbers checked: 2 spawns, level 0, 45,56 and 51,49, lines 39-40 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-skeleton-1-key"
+claim_hash = "7b92cc43ad"
+result = "ok"
+detail = "Void line 41: skeleton_rimmington at 2923,3251 level 2 (members = true), local 43,51. 289 line 26: '2 43 51: dragonslayer_skeleton'; full file has no dragonslayer_skeleton_1_key. Numbers checked: 1 spawn, level 2, 43,51, line 41 - all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-skeleton-2"
+claim_hash = "764c029bed"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 rows 28-32: skeleton_armed at 2:46,55 2:48,53 2:49,51 2:50,54 2:53,56 (5 rows); no dragonslayer_skeleton_2 row. Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml@e235f58 lines 42-44: skeleton_rimmington_2 at 2:46,55 2:49,51 2:50,54; no dragonslayer_skeleton_2 row. Claim numbers (5 rows, 2:46,55 2:48,53 2:49,51 2:50,54 2:53,56, lines 42/43/44, 2:46,55 2:49,51 2:50,54) all match. Both sources are non-2011 code; checked for content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-skeleton-3"
+claim_hash = "7e29850c4e"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2 rows 28-32: skeleton_armed at 2:46,55 2:48,53 2:49,51 2:50,54 2:53,56 (5 rows); no dragonslayer_skeleton_3 row. Void rimmington.npc-spawns.toml@e235f58 lines 45-46: skeleton_rimmington_3 at 2:48,53 and 2:53,56; no dragonslayer_skeleton_3 row. Claim numbers (5 rows, tiles, lines 45 and 46) all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-rainbow"
+claim_hash = "6d475208bf"
+result = "ok"
+detail = "289 content/289/maps/n45_50.jm2: no farming_tools_leprechaun_rainbow row. Void rimmington.npc-spawns.toml@e235f58 line 58: tool_leprechaun_rimmington at x=2939 y=3219 with no level field, i.e. local 59,19; no farming_tools_leprechaun_rainbow row. Claim numbers (59,19, line 58) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-rimmington"
+claim_hash = "f34366ba73"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 47: ghost_rimmington at x=2929 y=3249 level=1, local 1:49,49; the only ghost_rimmington row, so Void count 1 matches. 289 content/289/maps/n45_50.jm2 row 21: 1 49 49 dragonslayer_ghost, the only row at that tile; no ghost_rimmington row. Claim numbers (1, 1:49,49, line 47, 1 row) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-rimmington-2"
+claim_hash = "60ae50194f"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 48: ghost_rimmington_2 at x=2926 y=3254 level=1, local 1:46,54; count 1 matches. 289 content/289/maps/n45_50.jm2 rows 18,19,20,22: ghost at 1:45,55 1:46,54 1:47,51 1:50,53 (4 rows); no ghost_rimmington_2 row. Claim numbers (1, 1:46,54, line 48, 4 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-rimmington-3"
+claim_hash = "17f109af59"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 49: ghost_rimmington_3 at x=2927 y=3251 level=1, local 1:47,51; count 1 matches. 289 content/289/maps/n45_50.jm2 rows 18,19,20,22: ghost at 1:45,55 1:46,54 1:47,51 1:50,53 (4 rows); no ghost_rimmington_3 row. Claim numbers (1, 1:47,51, line 49, 4 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-rimmington-4"
+claim_hash = "df58cb1a59"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 50: ghost_rimmington_4 at x=2930 y=3253 level=1, local 1:50,53; count 1 matches. 289 content/289/maps/n45_50.jm2 rows 18,19,20,22: ghost at 1:45,55 1:46,54 1:47,51 1:50,53 (4 rows); no ghost_rimmington_4 row. Claim numbers (1, 1:50,53, line 50, 4 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-rimmington-5"
+claim_hash = "4ef4b15622"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 51: ghost_rimmington_5 at x=2925 y=3255 level=1, local 1:45,55; count 1 matches. 289 content/289/maps/n45_50.jm2 rows 18,19,20,22: ghost at 1:45,55 1:46,54 1:47,51 1:50,53 (4 rows); no ghost_rimmington_5 row. Claim numbers (1, 1:45,55, line 51, 4 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-rimmington"
+claim_hash = "d715f588a1"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 41: skeleton_rimmington at x=2923 y=3251 level=2, local 2:43,51; count 1 matches. 289 content/289/maps/n45_50.jm2 row 26: 2 43 51 dragonslayer_skeleton, the only row at that tile (1 row); no skeleton_rimmington row. Claim numbers (1, 2:43,51, line 41, 1 row) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-rimmington-2"
+claim_hash = "8fe6dce965"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 lines 42-44: skeleton_rimmington_2 at 2:46,55 2:49,51 2:50,54 (3 rows); count 3 matches. 289 content/289/maps/n45_50.jm2 rows 28-32: skeleton_armed at 2:46,55 2:48,53 2:49,51 2:50,54 2:53,56 (5 rows); no skeleton_rimmington_2 row. Claim numbers (3, tiles, lines 42/43/44, 5 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-rimmington-3"
+claim_hash = "aca8008fda"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/rimmington.npc-spawns.toml@e235f58 (HEAD of main is e235f58) lines 45-46: skeleton_rimmington_3 at (2928,3253) and (2933,3256), level 2, i.e. local 48,53 and 53,56 in this square; exactly 2 rows. 289 content/289/maps/n45_50.jm2 lines 28-32: five skeleton_armed rows at 2 46 55, 2 48 53, 2 49 51, 2 50 54, 2 53 56; no skeleton_rimmington_3 name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-jessika-rimmington"
+claim_hash = "d9afe9d482"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 25: jessika_rimmington at (2939,3208), no level field, local 59,8; no vkq2_jessika_rimmington row in the file. 289 n45_50.jm2 lines 1-32: no vkq2_jessika_rimmington name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-korasi-rimmington"
+claim_hash = "517702c9f9"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 24: captain_korasi_rimmington at (2939,3209), members=true, local 59,9; no vkq2_korasi_rimmington row in the file. 289 n45_50.jm2 lines 1-32: no vkq2_korasi_rimmington name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-rat-rimmington"
+claim_hash = "c30c309af5"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 line 36: zombie_rat_rimmington at (2930,3252), local 50,52; 1 row in the square. 289 n45_50.jm2 line 6: 0 50 52 dragonslayer_giantrat (1 row); no zombie_rat_rimmington name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-rat-rimmington-2"
+claim_hash = "97dbe83dcd"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 lines 37-38: zombie_rat_rimmington_2 at (2928,3244) and (2934,3254), local 48,44 and 54,54; 2 rows. 289 n45_50.jm2 giantrat1 rows at 0 45 56, 0 48 44, 0 51 49, 0 53 44, 0 54 54, 0 55 48 (6 rows, lines 2,4,8,10,13,15); no zombie_rat_rimmington_2 name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-rat-rimmington-3"
+claim_hash = "796070d2b4"
+result = "ok"
+detail = "Void rimmington.npc-spawns.toml@e235f58 lines 39-40: zombie_rat_rimmington_3 at (2925,3256) and (2931,3249), local 45,56 and 51,49; 2 rows. 289 n45_50.jm2 giantrat1 rows at 0 45 56, 0 48 44, 0 51 49, 0 53 44, 0 54 54, 0 55 48 (6 rows, lines 2,4,8,10,13,15); no zombie_rat_rimmington_3 name."
+checked = "2026-12-08"
+by = "haiku-5.5"

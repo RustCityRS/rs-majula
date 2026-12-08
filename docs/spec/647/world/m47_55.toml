@@ -50,14 +50,19 @@ kind = "cache"
 ref = "loc:dugupsoil1_upass"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n47_55.jm2"
+
+[[sources]]
+id = "void-npc-commander-colby-wilderness"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scorpion"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml)"
 
 [[facts]]
 id = "area-wilderness"
@@ -115,20 +120,20 @@ impl = "content/647/maps/l47_55.jm2:1"
 [[facts]]
 id = "npc-commander-colby-wilderness"
 section = "spawns"
-claim = "Spawns of commander_colby_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,25]"
-sources = ["void-npc"]
+claim = "Spawns of commander_colby_wilderness inside this mapsquare (world x 3008-3071, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,25 (line 187)]. The 289 map file for this square has no spawn named commander_colby_wilderness"
+sources = ["s289-n", "void-npc-commander-colby-wilderness"]
 status = "gap"
 see = "npcs/commander_colby_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,25"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scorpion"
 section = "spawns"
-claim = "Spawns of scorpion: 647 file 12, 289 10, Void 12. Tiles (level:x,z): 647 [0:17,48 0:20,57 0:24,50 0:32,61 0:33,52 0:36,51 +6]; 289 [0:17,48 0:20,57 0:24,50 0:32,61 0:33,52 0:39,47 +4]; Void [0:17,48 0:20,57 0:24,50 0:32,61 0:33,52 0:36,51 +6]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of scorpion inside this mapsquare (world x 3008-3071, z 3520-3583; Void rows outside these bounds belong to other squares): 289 10, Void 12. Tiles: 289 level:x,z [0:17,48 0:20,57 0:24,50 0:32,61 0:33,52 0:39,47 +4]; Void local x,z (level: prefix only where the Void row has a level field) [17,48 (scorpion.npc-spawns.toml:86) 20,57 (scorpion.npc-spawns.toml:87) 24,50 (scorpion.npc-spawns.toml:88) 32,61 (scorpion.npc-spawns.toml:89) 33,52 (scorpion.npc-spawns.toml:90) 36,51 (wilderness.npc-spawns.toml:178) 36,61 (wilderness.npc-spawns.toml:179) 39,47 (scorpion.npc-spawns.toml:91) 47,54 (scorpion.npc-spawns.toml:92) 48,46 (scorpion.npc-spawns.toml:93) 54,35 (scorpion.npc-spawns.toml:94) 54,50 (scorpion.npc-spawns.toml:95)]"
+sources = ["s289-n", "void-npc-scorpion"]
 status = "gap"
 see = "npcs/scorpion"
 impl = "content/647/maps/n47_55.jm2:1"
-note = "647 spawns not in 289: 0:36,51 0:36,61"
+note = "ours (647 spawn file, impl): 12 at [0:17,48 0:20,57 0:24,50 0:32,61 0:33,52 0:36,51 +6]; 647 spawns not in 289: 0:36,51 0:36,61"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

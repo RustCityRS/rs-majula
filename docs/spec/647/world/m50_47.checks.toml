@@ -1,0 +1,31 @@
+[[checks]]
+fact = "npc-desert-wolf"
+claim_hash = "b881b28379"
+result = "unresolved"
+detail = "289 content/289/maps/n50_47.jm2 lists desert_wolf at 9 tiles, all matching the claim: 0:23,3 0:23,27 0:24,5 0:25,3 0:25,26 0:26,52 0:28,52 0:50,49 0:51,51. Void kharidian_desert.npc-spawns.toml lists desert_wolf at 4 tiles inside the square, lines 115-118 (local 24,5 25,26 26,52 50,49), matching the claim. The sources disagree on the set: 289 has 5 tiles (23,3 23,27 25,3 28,52 51,51) that Void names desert_wolf_brown, not desert_wolf. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ugthanki"
+claim_hash = "996a5c927c"
+result = "ok"
+detail = "289 n50_47.jm2 lists 4 ugthanki at level 0: 8,24 (line 1), 17,56 (line 2), 38,7 (line 10), 58,55 (line 13). Void kharidian_desert.npc-spawns.toml lists 4 ugthanki inside the square: lines 105-108 at world 3208,3032 / 3217,3064 / 3238,3015 / 3258,3063, i.e. local 8,24 17,56 38,7 58,55 (base 3200,3008). Counts 4 and 4, all coordinates, and the square bounds (50*64=3200..3263, 47*64=3008..3071) match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf3"
+claim_hash = "82f4111253"
+result = "wrong"
+detail = "Neither source names desert_wolf3. s289-n: content/289/maps/n50_47.jm2 has 9 desert_wolf rows (lines 3-12 of the file), and the five claimed tiles 0:23,3 0:23,27 0:25,3 0:28,52 0:51,51 are all present under the name desert_wolf. void-npc-desert-wolf3: void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 names those same five local tiles desert_wolf_brown (lines 135, 151, 152, 136, 137), not desert_wolf3. Numbers: 5 tiles in the claim; 5 matching rows in Void and 5 matching rows in 289, so the count agrees but the name does not. No revid or upload date applies (289 and Void are later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf-brown"
+claim_hash = "106a9d0ef8"
+result = "unresolved"
+detail = "Conflict on the name for the same tiles. void-npc-desert-wolf-brown: void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 has 5 desert_wolf_brown rows inside the square bounds (x 3200-3263, z 3008-3071), at lines 135 (3223,3011), 151 (3223,3035), 152 (3225,3011), 136 (3228,3060) and 137 (3251,3059). Local tiles 23,3 23,27 25,3 28,52 51,51, matching the claim. s289-n: content/289/maps/n50_47.jm2 has desert_wolf (not desert_wolf_brown) at all five of those tiles (file lines 4, 3, 6, 9, 12 for 23,27 / 23,3 / 25,3 / 28,52 / 51,51). No third source settles which name is correct, and no 2011 source (wiki revision or recording) is cited. Numbers: claim count 5 matches the 5 Void rows; tiles match Void. No revid or upload date applies (289 and Void are later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"

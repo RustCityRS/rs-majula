@@ -80,7 +80,12 @@ kind = "cache"
 ref = "loc:vkq1_cutscene_escape_matrix"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-torcher-korasis-dream"
+kind = "void"
+ref = "data/area/realm/dream_world/korasis_dream/korasis_dream.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq1-bridge-pest-torcher"
 kind = "void"
 ref = "data/area/realm/dream_world/korasis_dream/korasis_dream.npc-spawns.toml@e235f58"
 
@@ -194,18 +199,20 @@ impl = "content/647/maps/l66_86.jm2:1"
 [[facts]]
 id = "npc-torcher-korasis-dream"
 section = "spawns"
-claim = "Spawns of torcher_korasis_dream: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,25]"
-sources = ["void-npc"]
+claim = "Spawns of torcher_korasis_dream inside this mapsquare (world x 4224-4287, z 5504-5567; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,25 (line 12)]"
+sources = ["void-npc-torcher-korasis-dream"]
 status = "gap"
 see = "npcs/torcher_korasis_dream"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq1-bridge-pest-torcher"
 section = "spawns"
-claim = "Spawns of vkq1_bridge_pest_torcher: 647 file 1. Tiles (level:x,z): 647 [0:34,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4224-4287, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named vkq1_bridge_pest_torcher; it has rows named torcher_korasis_dream (not vkq1_bridge_pest_torcher) at Void local x,z (level: prefix only where the Void row has a level field) [34,25 (line 12)]"
+sources = ["void-npc-vkq1-bridge-pest-torcher"]
+status = "gap"
 see = "npcs/vkq1_bridge_pest_torcher"
 impl = "content/647/maps/n66_86.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

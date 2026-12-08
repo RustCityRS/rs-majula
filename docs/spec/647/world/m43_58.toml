@@ -103,22 +103,14 @@ status = "settled"
 impl = "content/647/maps/l43_58.jm2:1"
 
 [[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (43,58), the Fremennik Province and Troll Country, at 2011 (rev 647). Troll Country: a chaos rune, 289's. No 2011 source names it."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o43_58.jm2:1"
-needs = "check each quoted wiki line against the revision"
-
-[[facts]]
 id = "item-chaosrune"
 section = "spawns"
-claim = "Ground spawns of chaosrune: 647 1, 289 1. Tiles (level:x,z): 647 [0:54,58]; 289 [0:54,58]"
+claim = "Ground spawns of chaosrune inside this mapsquare (world x 2752-2815, z 3712-3775; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:54,58]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/chaosrune"
 impl = "content/647/maps/o43_58.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:54,58]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

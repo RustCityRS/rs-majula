@@ -1,0 +1,49 @@
+[[checks]]
+fact = "take-steel-arrowheads"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "wayback RuneScape KB Controls - Inventory 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) is also before the build date but only lists 'Take' as the ground-item action and 'F1: Backpack inventory'. The respawn and full-inventory parts are not in the claim, so they are not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earthwarrior"
+claim_hash = "540a98cf75"
+result = "ok"
+detail = "289 content/289/maps/n48_156.jm2 lines 1-7: '0 44 8', '0 46 5', '0 49 8', '0 50 12', '0 51 4', '0 53 10', '0 54 8' each named earthwarrior. That is 7 spawns at level 0; the claim's six listed tiles plus '+1' (0:54,8) match exactly. Void and the 647 spawn file are not cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-arrowheads"
+claim_hash = "12ed6d652b"
+result = "ok"
+detail = "289 content/289/maps/o48_156.jm2 line 1 is the only line in the file: '0 53 13: steel_arrowheads 1'. That is one ground spawn at level 0, local (53,13)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-steel-arrowtips"
+claim_hash = "87f3358bac"
+result = "ok"
+detail = "Void edgeville_dungeon.item-spawns.toml@e235f58 line 26: steel_arrowtips at x=3125, y=9997, level=0, delay=100. Local tile is 3125-3072=53, 9997-9984=13, so 53,13 matches. It is the only steel_arrowtips row in the file, so Void count 1 matches. Both coordinates fall inside the square bounds. Note check: content/647/scripts/_unpack/all.obj has no steel_arrowtips entry (grep found only chest_steel_arrowtips in all.loc), which matches the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "d76cb9572e"
+result = "ok"
+detail = "wiki-530373 (Edgeville Dungeon, revid 530373, 2011-05-22, before build date 2011-05-23). Wikitext line 61: ':19 - [[Earth warrior]]s. [[Steel arrowtips]] spawn at the northern-most point of the warriors' area.' The quoted sentence matches the source exactly. Numbers in claim: 530373 (matches the revid in the source header). No other numbers in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-earth-warrior"
+claim_hash = "6e6f76caa7"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58: lines 59-65 are id = earth_warrior at (x,y) (3116,9992) (3118,9989) (3121,9992) (3122,9996) (3123,9988) (3124,9994) (3126,9992). With square origin (3072,9984) these are local 44,8 46,5 49,8 50,12 51,4 52,10 54,8, so 7 rows in bounds. Lines 55-58 (y 9974) fall outside the square and are excluded, as the claim says. 289 content/289/maps/n48_156.jm2 rows 1-7 are level 0 at 44,8 46,5 49,8 50,12 51,4 53,10 54,8, all named earthwarrior (7 rows). Numbers checked: 3072, 3135, 9984, 10047, 7, 44, 8, 46, 5, 49, 8, 50, 12, 51, 4, 52, 10, 53, 10, 54, 8, 0, lines 59-65, 7 rows. All match. Both sources are code (Void and 289), not 2011 sources, so this only confirms the code says the claim; the fact's 2011 gap is not closed."
+checked = "2026-12-08"
+by = "haiku-5.5"

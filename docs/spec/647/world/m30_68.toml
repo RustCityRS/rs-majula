@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:floor_depth2_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dagannoth-rock-lobster-2x2-loc"
+kind = "void"
+ref = "data/entity/npc/monster/rock/rock_lobster/rock_lobster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock-hidden-lobster"
 kind = "void"
 ref = "data/entity/npc/monster/rock/rock_lobster/rock_lobster.npc-spawns.toml@e235f58"
 
@@ -77,18 +82,20 @@ impl = "content/647/maps/l30_68.jm2:1"
 [[facts]]
 id = "npc-dagannoth-rock-lobster-2x2-loc"
 section = "spawns"
-claim = "Spawns of dagannoth_rock_lobster_2x2_loc: 647 file 14. Tiles (level:x,z): 647 [0:24,4 0:37,16 1:19,24 1:28,24 2:9,35 2:10,31 +8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named dagannoth_rock_lobster_2x2_loc; it has rows named rock_hidden_lobster (not dagannoth_rock_lobster_2x2_loc) at Void local x,z (level: prefix only where the Void row has a level field) [24,4 (line 13) 37,16 (line 14) 1:19,24 (line 16) 1:28,24 (line 15) 2:9,35 (line 18) 2:10,31 (line 17) 2:11,40 (line 19) 2:19,39 (line 20) 2:24,42 (line 21) 2:31,39 (line 22) 2:37,41 (line 23) 3:48,45 (line 24) 3:52,48 (line 25) 3:52,52 (line 26)]"
+sources = ["void-npc-dagannoth-rock-lobster-2x2-loc"]
+status = "gap"
 see = "npcs/dagannoth_rock_lobster_2x2_loc"
 impl = "content/647/maps/n30_68.jm2:1"
+note = "ours (647 spawn file, impl): 14 at [0:24,4 0:37,16 1:19,24 1:28,24 2:9,35 2:10,31 +8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rock-hidden-lobster"
 section = "spawns"
-claim = "Spawns of rock_hidden_lobster: 647 file 0, Void 14. Tiles (level:x,z): 647 none; Void [0:24,4 0:37,16 1:19,24 1:28,24 2:9,35 2:10,31 +8]"
-sources = ["void-npc"]
+claim = "Spawns of rock_hidden_lobster inside this mapsquare (world x 1920-1983, z 4352-4415; Void rows outside these bounds belong to other squares): Void 14. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,4 (line 13) 37,16 (line 14) 1:19,24 (line 16) 1:28,24 (line 15) 2:9,35 (line 18) 2:10,31 (line 17) 2:11,40 (line 19) 2:19,39 (line 20) 2:24,42 (line 21) 2:31,39 (line 22) 2:37,41 (line 23) 3:48,45 (line 24) 3:52,48 (line 25) 3:52,52 (line 26)]"
+sources = ["void-npc-rock-hidden-lobster"]
 status = "gap"
 see = "npcs/rock_hidden_lobster"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

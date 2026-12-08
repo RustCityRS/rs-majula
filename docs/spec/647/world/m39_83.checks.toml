@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-beny-easter-2009"
+claim_hash = "20c2324a7b"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 8: { id = beny_easter_2009, x = 2515, y = 5337 }. Local = 2515-2496 = 19, 5337-5312 = 25, so [19,25] at line 8 matches. Exactly one row for this id, so Void 1 matches. Bounds 2496-2559 / 5312-5375 are the mapsquare (39,83) bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-big-ben-easter-2010"
+claim_hash = "6932e5d9d3"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 4: { id = big_ben_easter_2010, x = 2513, y = 5334 }. Local = 2513-2496 = 17, 5334-5312 = 22, so [17,22] at line 4 matches. One row, Void 1 matches. Bounds are the mapsquare bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bubbles-easter-2009"
+claim_hash = "7b344aec11"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 9: { id = bubbles_easter_2009, x = 2515, y = 5336 }. Local = 19, 24, so [19,24] at line 9 matches. One row, Void 1 matches. Bounds are the mapsquare bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easta-buni-spawn-easter-2010"
+claim_hash = "bf98d1dd79"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 3: { id = easta_buni_spawn_easter_2010, x = 2526, y = 5353, direction = NORTH_EAST }. Local = 2526-2496 = 30, 5353-5312 = 41, so [30,41] at line 3 matches. One row, Void 1 matches. Bounds are the mapsquare bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bird-easter-2010"
+claim_hash = "eabcb726ac"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 5: { id = easter_bird_easter_2010, x = 2524, y = 5331 }. Local = 2524-2496 = 28, 5331-5312 = 19, so [28,19] at line 5 matches. Exactly one row for this id, so Void 1 matches. Bounds 2496-2559 / 5312-5375 are the mapsquare (39,83) bounds (39*64=2496, 83*64=5312, +63), taken from the prompt and not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-easter-2010"
+claim_hash = "aa729239dd"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 2: { id = easter_bunny_easter_2010, x = 2528, y = 5355 }. Local = 2528-2496 = 32, 5355-5312 = 43, so [32,43] at line 2 matches. Exactly one row, Void 1 matches. Bounds are the mapsquare (39,83) bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fluffy-easter-2009"
+claim_hash = "b54a20ecc9"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 7: { id = fluffy_easter_2009, x = 2515, y = 5338 }. Local = 2515-2496 = 19, 5338-5312 = 26, so [19,26] at line 7 matches. Exactly one row, Void 1 matches. Bounds are the mapsquare (39,83) bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-manager-2-easter-2010"
+claim_hash = "46000b11c9"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml@e235f58 line 6: { id = impling_manager_2_easter_2010, x = 2520, y = 5340 }. Local = 2520-2496 = 24, 5340-5312 = 28, so [24,28] at line 6 matches. Exactly one row, Void 1 matches. Bounds are the mapsquare (39,83) bounds from the prompt, not in the source; the coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-easter09-squirrel-beny"
+claim_hash = "29d4d3b9d5"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter09_squirrel_beny row anywhere in ~/src/void. beny_easter_2009 is on line 8 at x=2515 y=5337, which is local 19,25 (2515-2496, 5337-5312). The file has no level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-bubbles"
+claim_hash = "2baa0fe5e7"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter09_squirrel_bubbles row anywhere in ~/src/void. bubbles_easter_2009 is on line 9 at x=2515 y=5336, which is local 19,24. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-fluffy"
+claim_hash = "f9dbcbf22d"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter09_squirrel_fluffy row anywhere in ~/src/void. fluffy_easter_2009 is on line 7 at x=2515 y=5338, which is local 19,26. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter10-bird-awake"
+claim_hash = "ee5860eeba"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter10_bird_awake row anywhere in ~/src/void. easter_bird_easter_2010 is on line 5 at x=2524 y=5331, which is local 28,19. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter10-ebjr-client1"
+claim_hash = "066dc0f54f"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter10_ebjr_client1 row anywhere in ~/src/void. easta_buni_spawn_easter_2010 is on line 3 at x=2526 y=5353, which is local 30,41. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter10-ebjr-suited"
+claim_hash = "7bf228856c"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter10_ebjr_suited row anywhere in ~/src/void. easter_bunny_easter_2010 is on line 2 at x=2528 y=5355, which is local 32,43. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter10-impling-floor-manager-incubator"
+claim_hash = "e78e98663f"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter10_impling_floor_manager_incubator row anywhere in ~/src/void. impling_manager_2_easter_2010 is on line 6 at x=2520 y=5340, which is local 24,28. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter10-squirrel-boss"
+claim_hash = "ba265f1d16"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2010/easter_2010.npc-spawns.toml (working-tree copy; pinned blob e235f58 not checked): no easter10_squirrel_boss row anywhere in ~/src/void. big_ben_easter_2010 is on line 4 at x=2513 y=5334, which is local 17,22. No level fields. Void code, so no source-late test."
+checked = "2026-12-08"
+by = "haiku-5.5"

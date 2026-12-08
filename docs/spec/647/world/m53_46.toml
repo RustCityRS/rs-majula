@@ -15,9 +15,24 @@ kind = "cache"
 ref = "loc:dugupsoil1_desert"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-snake"
 kind = "void"
-ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-feud-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ics-little-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-desert-heat"
@@ -39,37 +54,41 @@ impl = "content/647/maps/l53_46.jm2:1"
 [[facts]]
 id = "npc-desert-snake"
 section = "spawns"
-claim = "Spawns of desert_snake: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:11,19 0:37,32]"
-sources = ["void-npc"]
+claim = "Spawns of desert_snake inside this mapsquare (world x 3392-3455, z 2944-3007; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,19 (line 27) 37,32 (line 28)]"
+sources = ["void-npc-desert-snake"]
 status = "gap"
 see = "npcs/desert_snake"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-feud-desert-snake"
 section = "spawns"
-claim = "Spawns of feud_desert_snake: 647 file 2. Tiles (level:x,z): 647 [0:11,19 0:37,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named feud_desert_snake; it has rows named desert_snake (not feud_desert_snake) at Void local x,z (level: prefix only where the Void row has a level field) [11,19 (line 27) 37,32 (line 28)]"
+sources = ["void-npc-feud-desert-snake"]
+status = "gap"
 see = "npcs/feud_desert_snake"
 impl = "content/647/maps/n53_46.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:11,19 0:37,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ics-little-jackal"
 section = "spawns"
-claim = "Spawns of ics_little_jackal: 647 file 7. Tiles (level:x,z): 647 [0:8,53 0:10,55 0:11,53 0:53,49 0:54,48 0:56,47 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named ics_little_jackal; it has rows named jackal (not ics_little_jackal) at Void local x,z (level: prefix only where the Void row has a level field) [8,53 (line 57) 10,55 (line 58) 11,53 (line 59) 53,49 (line 49) 54,48 (line 50) 56,47 (line 51) 56,50 (line 52)]"
+sources = ["void-npc-ics-little-jackal"]
+status = "gap"
 see = "npcs/ics_little_jackal"
 impl = "content/647/maps/n53_46.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:8,53 0:10,55 0:11,53 0:53,49 0:54,48 0:56,47 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jackal"
 section = "spawns"
-claim = "Spawns of jackal: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:8,53 0:10,55 0:11,53 0:53,49 0:54,48 0:56,47 +1]"
-sources = ["void-npc"]
+claim = "Spawns of jackal inside this mapsquare (world x 3392-3455, z 2944-3007; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,53 (line 57) 10,55 (line 58) 11,53 (line 59) 53,49 (line 49) 54,48 (line 50) 56,47 (line 51) 56,50 (line 52)]"
+sources = ["void-npc-jackal"]
 status = "gap"
 see = "npcs/jackal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -60,18 +60,14 @@ kind = "cache"
 ref = "loc:tree2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hist-traveller-01"
 kind = "void"
 ref = "data/quest/members/meeting_history/meeting_history.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 209-216 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-max-the-traveller-meeting-history"
+kind = "void"
+ref = "data/quest/members/meeting_history/meeting_history.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-doors"
@@ -138,18 +134,20 @@ impl = "content/647/maps/l52_81.jm2:1"
 [[facts]]
 id = "npc-hist-traveller-01"
 section = "spawns"
-claim = "Spawns of hist_traveller_01: 647 file 1. Tiles (level:x,z): 647 [0:42,18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named hist_traveller_01; it has rows named max_the_traveller_meeting_history (not hist_traveller_01) at Void local x,z (level: prefix only where the Void row has a level field) [42,18 (line 3)]"
+sources = ["void-npc-hist-traveller-01"]
+status = "gap"
 see = "npcs/hist_traveller_01"
 impl = "content/647/maps/n52_81.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-max-the-traveller-meeting-history"
 section = "spawns"
-claim = "Spawns of max_the_traveller_meeting_history: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,18]"
-sources = ["void-npc"]
+claim = "Spawns of max_the_traveller_meeting_history inside this mapsquare (world x 3328-3391, z 5184-5247; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,18 (line 3)]"
+sources = ["void-npc-max-the-traveller-meeting-history"]
 status = "gap"
 see = "npcs/max_the_traveller_meeting_history"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

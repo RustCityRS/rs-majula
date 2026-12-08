@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-bearded-dark-wizard"
+claim_hash = "f646bfbff3"
+result = "ok"
+detail = "289 n45_52.jm2 lines 1,3,5,6,7,8,11,12,14 are bearded_dark_wizard = 9 spawns. Level:x,z = 0:25,7 (l1), 0:27,9 (l3), 0:29,3 (l5), 0:29,6 (l6), 0:30,9 (l7), 1:26,5 (l8), plus 1:29,8 (l11), 2:26,8 (l12), 2:29,6 (l14). The claim's tile list and count of 9 match. The 'IMPL GAP' in the note is a 647-side gap, not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-young-dark-wizard"
+claim_hash = "bf3497b451"
+result = "ok"
+detail = "289 n45_52.jm2 lines 2,4,9,10,13,15 are young_dark_wizard = 6 spawns. Level:x,z = 0:26,6 (l2), 0:28,5 (l4), 1:26,8 (l9), 1:29,5 (l10), 2:28,4 (l13), 2:30,8 (l15). Matches the claim's tile list and count of 6. The 'IMPL GAP' in the note is a 647-side gap, not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-raccoon-brown"
+claim_hash = "3963ecc7a0"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, not e235f58): line 222 baby_raccoon_brown x=2911,y=3372 -> local 31,44; line 223 x=2914,y=3380 -> local 34,52; 2 rows, both in bounds. 289 n45_52.jm2 (15 lines, all wizards) has no baby_raccoon_brown. Numbers: 2 rows, lines 222/223, 31,44, 34,52 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-grey"
+claim_hash = "20e1b2d9da"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, not e235f58): line 215 x=2928,y=3381 -> local 48,53; line 216 x=2931,y=3379 -> local 51,51; 2 rows, in bounds. 289 n45_52.jm2 has no baby_raccoon_grey. Numbers: 2 rows, lines 215/216, 48,53, 51,51 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-red"
+claim_hash = "5883e52e03"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, not e235f58): line 224 x=2909,y=3380 -> local 29,52; 1 row, in bounds. 289 n45_52.jm2 has no baby_raccoon_red. Numbers: 1 row, line 224, 29,52 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sylas-falador"
+claim_hash = "b041ca332d"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2: no sylas_falador. Void falador.npc-spawns.toml: sylas_falador appears once, line 202 (2912,3379, members) = local 32,51. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zandar-horfyre-falador"
+claim_hash = "ba68b58815"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2: no zandar_horfyre_falador. Void falador.npc-spawns.toml: one row, line 186 (2905,3334, level=2) = local 25,6. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dark-wizard-3242"
+claim_hash = "cb4ce20eea"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_3242; 9 bearded_dark_wizard rows at 0:25,7 0:27,9 0:29,3 0:29,6 0:30,9 1:26,5 1:29,8 2:26,8 2:29,6 (lines 1,3,5,6,7,8,11,12,14). Void data/area/asgarnia/falador/falador.npc-spawns.toml lines 157-161: no dark_wizard_3242; dark_wizard_falador rows at local 25,7 (157), 29,3 (158), 30,9 (159), 1:26,5 (160), 2:26,8 (161). Numbers checked: 9 rows, 5 Void rows, lines 157-161, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-3243"
+claim_hash = "b9c608c3fc"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_3243; same 9 bearded_dark_wizard rows as 3242. Void falador.npc-spawns.toml lines 162-165: no dark_wizard_3243; dark_wizard_falador_2 rows at local 27,9 (162), 29,6 (163), 1:29,8 (164), 2:29,6 (165). Numbers checked: 9 rows, 4 Void rows, lines 162-165, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-3244"
+claim_hash = "2d60c3649e"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_3244; 6 young_dark_wizard rows at 0:26,6 0:28,5 1:26,8 1:29,5 2:28,4 2:30,8 (lines 2,4,9,10,13,15). Void falador.npc-spawns.toml lines 166-168: no dark_wizard_3244; dark_wizard_falador_3 rows at local 26,6 (166), 1:26,8 (167), 2:28,4 (168). Numbers checked: 6 rows, 3 Void rows, lines 166-168, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-3245"
+claim_hash = "e5604b353a"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_3245; same 6 young_dark_wizard rows as 3244. Void falador.npc-spawns.toml lines 169-171: no dark_wizard_3245; dark_wizard_falador_4 rows at local 28,5 (169), 1:29,5 (170), 2:30,8 (171). Numbers checked: 6 rows, 3 Void rows, lines 169-171, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-falador"
+claim_hash = "a57298aefc"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_falador; 9 bearded_dark_wizard rows as listed in the claim. Void falador.npc-spawns.toml lines 157-161: 5 dark_wizard_falador rows at local 25,7 (157), 29,3 (158), 30,9 (159), 1:26,5 (160), 2:26,8 (161). No other in-square row with this name. Numbers checked: 5 Void rows, 9 bearded rows, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-falador-2"
+claim_hash = "603501d525"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_falador_2; 9 bearded_dark_wizard rows as listed in the claim. Void falador.npc-spawns.toml lines 162-165: 4 dark_wizard_falador_2 rows at local 27,9 (162), 29,6 (163), 1:29,8 (164), 2:29,6 (165). Numbers checked: 4 Void rows, 9 bearded rows, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-falador-3"
+claim_hash = "bfe4dbc884"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_falador_3; 6 young_dark_wizard rows as listed in the claim. Void falador.npc-spawns.toml lines 166-168: 3 dark_wizard_falador_3 rows at local 26,6 (166), 1:26,8 (167), 2:28,4 (168). Numbers checked: 3 Void rows, 6 young rows, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-falador-4"
+claim_hash = "2faf1786ee"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named dark_wizard_falador_4; 6 young_dark_wizard rows as listed in the claim. Void falador.npc-spawns.toml lines 169-171: 3 dark_wizard_falador_4 rows at local 28,5 (169), 1:29,5 (170), 2:30,8 (171). Numbers checked: 3 Void rows, 6 young rows, all tiles and levels match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grim-sylas"
+claim_hash = "6580727fa8"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named grim_sylas (file contains only wizard rows). Void falador.npc-spawns.toml: no grim_sylas; in-square row sylas_falador at local 32,51 (line 202, world 2912,3379). Numbers checked: 32,51 and line 202 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-1"
+claim_hash = "37d6da5f40"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lines 1-15: no row named hunting_baby_raccoon_1. Void falador.npc-spawns.toml: no hunting_baby_raccoon_1; baby_raccoon_grey rows at local 48,53 (line 215, world 2928,3381) and 51,51 (line 216, world 2931,3379). Numbers checked: 48,53, 51,51, lines 215-216 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-2"
+claim_hash = "845decc510"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 lists only bearded_dark_wizard and young_dark_wizard spawns (lines 1-15), so no hunting_baby_raccoon_2. Void data/area/asgarnia/falador/falador.npc-spawns.toml has no hunting_* row; it has baby_raccoon_brown at x=2911,y=3372 (line 222) and x=2914,y=3380 (line 223), which are local 31,44 and 34,52 for square 45,52 (base 2880,3328). No level field, so no prefix. Read from the working tree, not pinned commit e235f58 (Bash unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-3"
+claim_hash = "cab7a44a3b"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 has no hunting_baby_raccoon_3 (only dark wizard spawns, lines 1-15). Void falador.npc-spawns.toml has no hunting_* row; it has baby_raccoon_red at x=2909,y=3380 (line 224), which is local 29,52 for square 45,52. No level field, so no prefix. Read from the working tree, not pinned commit e235f58 (Bash unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zandar-horfyre"
+claim_hash = "fb7e9de404"
+result = "ok"
+detail = "289 content/289/maps/n45_52.jm2 has no zandar_horfyre spawn (only dark wizard spawns, lines 1-15). Void falador.npc-spawns.toml has no zandar_horfyre row; it has zandar_horfyre_falador at x=2905,y=3334, level=2 (line 186), which is local 25,6 with level prefix 2 for square 45,52. Read from the working tree, not pinned commit e235f58 (Bash unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"

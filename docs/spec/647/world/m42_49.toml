@@ -40,9 +40,29 @@ kind = "289"
 ref = "content/289/maps/n42_49.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-monkey"
 kind = "void"
-ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-brown"
+kind = "void"
+ref = "data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-saniboch"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tribesman"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-landlubber"
@@ -91,58 +111,63 @@ impl = "content/647/maps/l42_49.jm2:1"
 [[facts]]
 id = "npc-monkey"
 section = "spawns"
-claim = "Spawns of monkey: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:44,40 0:54,23]; 289 [0:44,40 0:54,23]"
-sources = ["s289-n"]
+claim = "Spawns of monkey inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:44,40 0:54,23]"
+sources = ["s289-n", "void-npc-monkey"]
 status = "gap"
 see = "npcs/monkey"
 impl = "content/647/maps/n42_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:44,40 0:54,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-brown"
 section = "spawns"
-claim = "Spawns of monkey_brown: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:44,40 0:54,23]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_brown inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,40 (line 31) 54,23 (line 30)]. The 289 map file for this square has no spawn named monkey_brown; it has rows named monkey (not monkey_brown) at level:x,z [0:44,40 0:54,23] (2 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-brown"]
 status = "gap"
 see = "npcs/monkey_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-saniboch"
 section = "spawns"
-claim = "Spawns of saniboch: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,16]"
-sources = ["void-npc"]
+claim = "Spawns of saniboch inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,16 (line 16)]. The 289 map file for this square has no spawn named saniboch"
+sources = ["s289-n", "void-npc-saniboch"]
 status = "gap"
 see = "npcs/saniboch"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:56,16"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:56,16"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake"
 section = "spawns"
-claim = "Spawns of snake: 647 file 5, 289 5, Void 5. Tiles (level:x,z): 647 [0:45,29 0:46,11 0:51,33 0:61,15 0:63,30]; 289 [0:45,29 0:46,11 0:51,33 0:61,15 0:63,30]; Void [0:45,29 0:46,11 0:51,33 0:61,15 0:63,30]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of snake inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:45,29 0:46,11 0:51,33 0:61,15 0:63,30]; Void local x,z (level: prefix only where the Void row has a level field) [45,29 (line 18) 46,11 (line 20) 51,33 (line 17) 61,15 (line 21) 63,30 (line 19)]"
+sources = ["s289-n", "void-npc-snake"]
 status = "gap"
 see = "npcs/snake"
 impl = "content/647/maps/n42_49.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:45,29 0:46,11 0:51,33 0:61,15 0:63,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tribesman"
 section = "spawns"
-claim = "Spawns of tribesman: 647 file 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:35,23 0:36,22 0:36,25 0:37,27 0:40,22 0:41,22 +3]; 289 [0:35,23 0:36,22 0:36,25 0:37,27 0:40,22 0:41,22 +3]; Void [0:35,23 0:36,22 0:36,25 0:37,27 0:40,22 0:41,22 +3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of tribesman inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:35,23 0:36,22 0:36,25 0:37,27 0:40,22 0:41,22 +3]; Void local x,z (level: prefix only where the Void row has a level field) [35,23 (line 277) 36,22 (line 278) 36,25 (line 279) 37,27 (line 280) 40,22 (line 281) 41,22 (line 282) 41,28 (line 283) 42,26 (line 284) 43,25 (line 285)]"
+sources = ["s289-n", "void-npc-tribesman"]
 status = "gap"
 see = "npcs/tribesman"
 impl = "content/647/maps/n42_49.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:35,23 0:36,22 0:36,25 0:37,27 0:40,22 0:41,22 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tribesman-doorman"
 section = "spawns"
-claim = "Spawns of tribesman_doorman: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:57,16]; 289 [0:57,16]"
+claim = "Spawns of tribesman_doorman inside this mapsquare (world x 2688-2751, z 3136-3199; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:57,16]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/tribesman_doorman"
 impl = "content/647/maps/n42_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

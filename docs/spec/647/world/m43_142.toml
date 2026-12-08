@@ -20,14 +20,59 @@ kind = "cache"
 ref = "loc:mm_bamboo_ladder_dungeon_exit"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n43_142.jm2"
+
+[[sources]]
+id = "void-npc-bunkwicket"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-bunkwicket"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-warehouse-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-waymottin"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-zombie-monkey-large"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-zooknock"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-zombie-medium"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-ape-atoll"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waymottin"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zooknock"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/tunnels/ape_atoll_tunnels.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -66,94 +111,104 @@ impl = "content/647/maps/l43_142.jm2:1"
 [[facts]]
 id = "npc-bunkwicket"
 section = "spawns"
-claim = "Spawns of bunkwicket: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,60]"
-sources = ["void-npc"]
+claim = "Spawns of bunkwicket inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,60 (line 2)]. The 289 map file for this square has no spawn named bunkwicket; it has rows named mm_bunkwicket (not bunkwicket) at level:x,z [0:51,60] (1 rows in the file)"
+sources = ["s289-n", "void-npc-bunkwicket"]
 status = "gap"
 see = "npcs/bunkwicket"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-bunkwicket"
 section = "spawns"
-claim = "Spawns of mm_bunkwicket: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:51,60]; 289 [0:51,60]"
-sources = ["s289-n"]
+claim = "Spawns of mm_bunkwicket inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:51,60]"
+sources = ["s289-n", "void-npc-mm-bunkwicket"]
 status = "gap"
 see = "npcs/mm_bunkwicket"
 impl = "content/647/maps/n43_142.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,60]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-warehouse-spider"
 section = "spawns"
-claim = "Spawns of mm_warehouse_spider: 647 file 15, 289 15. Tiles (level:x,z): 647 [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 +9]; 289 [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 +9]"
-sources = ["s289-n"]
+claim = "Spawns of mm_warehouse_spider inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): 289 15. Tiles: 289 level:x,z [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 +9]"
+sources = ["s289-n", "void-npc-mm-warehouse-spider"]
 status = "gap"
 see = "npcs/mm_warehouse_spider"
 impl = "content/647/maps/n43_142.jm2:1"
+note = "ours (647 spawn file, impl): 15 at [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 +9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-waymottin"
 section = "spawns"
-claim = "Spawns of mm_waymottin: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:53,59]; 289 [0:53,59]"
-sources = ["s289-n"]
+claim = "Spawns of mm_waymottin inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:53,59]"
+sources = ["s289-n", "void-npc-mm-waymottin"]
 status = "gap"
 see = "npcs/mm_waymottin"
 impl = "content/647/maps/n43_142.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-zombie-monkey-large"
 section = "spawns"
-claim = "Spawns of mm_zombie_monkey_large: 647 file 20, 289 20. Tiles (level:x,z): 647 [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 +14]; 289 [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 +14]"
-sources = ["s289-n"]
+claim = "Spawns of mm_zombie_monkey_large inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): 289 20. Tiles: 289 level:x,z [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 +14]"
+sources = ["s289-n", "void-npc-mm-zombie-monkey-large"]
 status = "gap"
 see = "npcs/mm_zombie_monkey_large"
 impl = "content/647/maps/n43_142.jm2:1"
+note = "ours (647 spawn file, impl): 20 at [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 +14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-zooknock"
 section = "spawns"
-claim = "Spawns of mm_zooknock: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:52,57]; 289 [0:52,57]"
-sources = ["s289-n"]
+claim = "Spawns of mm_zooknock inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:52,57]"
+sources = ["s289-n", "void-npc-mm-zooknock"]
 status = "gap"
 see = "npcs/mm_zooknock"
 impl = "content/647/maps/n43_142.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-zombie-medium"
 section = "spawns"
-claim = "Spawns of monkey_zombie_medium: 647 file 0, Void 20. Tiles (level:x,z): 647 none; Void [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 +14]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_zombie_medium inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): Void 20. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,56 (line 15) 11,30 (line 16) 12,45 (line 17) 13,25 (line 18) 17,6 (line 19) 20,22 (line 20) 22,5 (line 21) 25,56 (line 22) 27,31 (line 23) 27,41 (line 24) 29,4 (line 25) 36,15 (line 26) 41,41 (line 27) 42,29 (line 28) 47,24 (line 29) 49,9 (line 30) 55,43 (line 31) 57,16 (line 32) 58,23 (line 33) 58,35 (line 34)]. The 289 map file for this square has no spawn named monkey_zombie_medium; it has rows named mm_zombie_monkey_large (not monkey_zombie_medium) at level:x,z [0:0,56 0:11,30 0:12,45 0:13,25 0:17,6 0:20,22 0:22,5 0:25,56 0:27,31 0:27,41 0:29,4 0:36,15 0:41,41 0:42,29 0:47,24 0:49,9 0:55,43 0:57,16 0:58,23 0:58,35] (20 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-zombie-medium"]
 status = "gap"
 see = "npcs/monkey_zombie_medium"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-ape-atoll"
 section = "spawns"
-claim = "Spawns of spider_ape_atoll: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 +9]"
-sources = ["void-npc"]
+claim = "Spawns of spider_ape_atoll inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,6 (line 21) 9,32 (line 22) 9,56 (line 23) 12,15 (line 24) 14,45 (line 25) 16,23 (line 26) 29,52 (line 27) 32,5 (line 28) 36,14 (line 29) 41,29 (line 30) 41,42 (line 31) 46,50 (line 32) 47,11 (line 33) 58,16 (line 34) 58,36 (line 35)]. The 289 map file for this square has no spawn named spider_ape_atoll; it has rows named mm_warehouse_spider (not spider_ape_atoll) at level:x,z [0:9,6 0:9,32 0:9,56 0:12,15 0:14,45 0:16,23 0:29,52 0:32,5 0:36,14 0:41,29 0:41,42 0:46,50 0:47,11 0:58,16 0:58,36] (15 rows in the file)"
+sources = ["s289-n", "void-npc-spider-ape-atoll"]
 status = "gap"
 see = "npcs/spider_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waymottin"
 section = "spawns"
-claim = "Spawns of waymottin: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,59]"
-sources = ["void-npc"]
+claim = "Spawns of waymottin inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,59 (line 3)]. The 289 map file for this square has no spawn named waymottin; it has rows named mm_waymottin (not waymottin) at level:x,z [0:53,59] (1 rows in the file)"
+sources = ["s289-n", "void-npc-waymottin"]
 status = "gap"
 see = "npcs/waymottin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zooknock"
 section = "spawns"
-claim = "Spawns of zooknock: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,57]"
-sources = ["void-npc"]
+claim = "Spawns of zooknock inside this mapsquare (world x 2752-2815, z 9088-9151; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,57 (line 4)]. The 289 map file for this square has no spawn named zooknock; it has rows named mm_zooknock (not zooknock) at level:x,z [0:52,57] (1 rows in the file)"
+sources = ["s289-n", "void-npc-zooknock"]
 status = "gap"
 see = "npcs/zooknock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

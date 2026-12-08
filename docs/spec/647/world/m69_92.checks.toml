@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-gull-fremennik-fleet"
+claim_hash = "a321697d07"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/fremennik_fleet/fremennik_fleet.npc-spawns.toml@e235f58 lines 2-3: gull_fremennik_fleet x=4454,y=5927,level=1 and x=4464,y=5917,level=1. Both fall inside mapsquare (69,92) (x 4416-4479, z 5888-5951), local 1:38,39 and 1:48,29. Numbers checked: count 2; local 38,39,48,29; level 1; 4416+38=4454, 5888+39=5927, 4416+48=4464, 5888+29=5917."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-evq-fleet-seagull"
+claim_hash = "da0c4d1e90"
+result = "ok"
+detail = "Void data/area/fremennik_province/fremennik_isles/fremennik_fleet/fremennik_fleet.npc-spawns.toml, lines 2-3: { id = \"gull_fremennik_fleet\", x = 4454, y = 5927, level = 1 } and { id = \"gull_fremennik_fleet\", x = 4464, y = 5917, level = 1 }. Local coords: 4454-4416=38, 5927-5888=39 (1:38,39); 4464-4416=48, 5917-5888=29 (1:48,29). Grep of ~/src/void finds no 'evq_fleet_seagull' anywhere. Caveat: read from the working tree (HEAD refs/heads/main), not checked out at commit e235f58; no git command was available to pin it."
+checked = "2026-12-08"
+by = "haiku-5.5"

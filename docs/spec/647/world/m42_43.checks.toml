@@ -1,0 +1,162 @@
+[[checks]]
+fact = "npc-mm-jungle-bird-blue"
+claim_hash = "559bfafdfa"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_jungle_bird_blue on lines 1 (0 6 9), 2 (0 10 36), 18 (0 35 53). Full file has 3 such rows, so the claim's count and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-snake"
+claim_hash = "fae30002e5"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_jungle_snake on lines 4 (0 13 10), 5 (0 14 28), 6 (0 15 17), 16 (0 27 30), 19 (0 36 35), 22 (0 39 39). Full file has 6 such rows, all level 0. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-spider"
+claim_hash = "9166733609"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_jungle_spider on lines 3 (0 12 24), 7 (0 16 17), 8 (0 17 33), 14 (0 26 29), 17 (0 34 38). Full file has 5 such rows, all level 0. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-kruk"
+claim_hash = "24ee260ee1"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_kruk on line 20 (0 38 13). Full file has 1 such row. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-monkey-child"
+claim_hash = "3da7b8e5e0"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_monkey_child on line 29 (0 55 43). Full file has 1 such row. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-monkeys-aunt"
+claim_hash = "9d40b2323d"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_monkeys_aunt on line 28 (0 50 42). Full file has 1 such row. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-monkeys-uncle"
+claim_hash = "c5f43145cf"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2: mm_monkeys_uncle on line 31 (1 49 41). Full file has 1 such row, at level 1. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-ravine-archer"
+claim_hash = "c96f081fbf"
+result = "ok"
+detail = "content/289/maps/n42_43.jm2 lines 9-13, 15, 21, 23-27: 12 mm_ravine_archer spawns (0 25 1, 0 25 3, 0 25 5, 0 25 7, 0 25 9, 0 27 11, 0 39 11, 0 41 1, 0 41 3, 0 41 5, 0 41 7, 0 41 9), all level 0. Count and tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-warehouse-spider"
+claim_hash = "7cf0b97837"
+result = "ok"
+detail = "content/289/maps/n42_43.jm2 line 30: 1 46 40 mm_warehouse_spider; line 32: 2 61 16 mm_warehouse_spider. Count 2 matches; no other mm_warehouse_spider rows in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-monkey-knife-fighter-ape-atoll"
+claim_hash = "b66a326124"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml lines 11-16 are the monkey_knife_fighter_ape_atoll rows in the square (line 19-22 at x 2752 are outside it). Local 61,44 (line 11) 61,47 (line 12) 63,49 (line 13) 1:61,46 (line 14) 1:62,49 (line 15) 2:60,47 (line 16), count 6 as claimed. No monkey_knife name in the 289 file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-apmeken-monkey-target-multi"
+claim_hash = "b9506775e3"
+result = "ok"
+detail = "289 content/289/maps/n42_43.jm2 has 32 rows, all named mm_* (none apmeken_monkey_target_multi). Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58 has no apmeken row. monkey_knife_fighter_ape_atoll rows at lines 11-16 are world 2749,2796 / 2749,2799 / 2751,2801 / 2749,2798 lvl1 / 2750,2801 lvl1 / 2748,2799 lvl2, which is local 61,44 / 61,47 / 63,49 / 1:61,46 / 1:62,49 / 2:60,47. Count 6 matches. Void was read from the working tree; the e235f58 blob was not compared (Bash disabled). Code only, not a 2011 source, so the gap stays open."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bird-green"
+claim_hash = "5a2a32d252"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 bird_green rows inside x 2688-2751, z 2752-2815: lines 162 (2694,2761), 163 (2698,2788), 164 (2723,2805), i.e. local 6,9 / 10,36 / 35,53. Count 3 matches. 289 n42_43.jm2 has no bird_green; its mm_jungle_bird_blue rows are 0 6 9, 0 10 36, 0 35 53 (3 rows). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-ape-atoll"
+claim_hash = "e84316ae71"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 jungle_spider_ape_atoll rows in bounds: lines 189 (2700,2776), 190 (2704,2769), 191 (2705,2785), 192 (2714,2781), 193 (2722,2790), i.e. local 12,24 / 16,17 / 17,33 / 26,29 / 34,38. Count 5 matches. 289 n42_43.jm2 has 5 mm_jungle_spider rows at 0 12 24, 0 16 17, 0 17 33, 0 26 29, 0 34 38. All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kruk"
+claim_hash = "d3e0033139"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 line 45: kruk at 2726,2765 = local 38,13 (only kruk row in file). Count 1 matches. 289 n42_43.jm2 line 20: 0 38 13 mm_kruk (1 row). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-archer-ape-atoll-2"
+claim_hash = "2a266791ed"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 lines 59-70 are monkey_archer_ape_atoll_2 rows in bounds: local 25,1 / 25,3 / 25,5 / 25,7 / 25,9 / 27,11 / 39,11 / 41,1 / 41,3 / 41,5 / 41,7 / 41,9. Count 12 matches. 289 n42_43.jm2 has 12 mm_ravine_archer rows at the same level 0 coordinates (lines 9-13, 15, 21, 23-27). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-child-ape-atoll"
+claim_hash = "1454bf09d3"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 line 50: monkey_child_ape_atoll at 2743,2795 = local 55,43 (only row). Count 1 matches. 289 n42_43.jm2 line 29: 0 55 43 mm_monkey_child (1 row). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-ape-atoll"
+claim_hash = "5529a78aa4"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 lines 205-210 are snake_ape_atoll rows in bounds: local 13,10 / 14,28 / 15,17 / 27,30 / 36,35 / 39,39. Count 6 matches. 289 n42_43.jm2 has 6 mm_jungle_snake rows at those level 0 coordinates (lines 4, 5, 6, 16, 19, 22). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-ape-atoll"
+claim_hash = "15b2082848"
+result = "ok"
+detail = "Void spider.npc-spawns.toml lines 81 (2734,2792) and 82 (2749,2768) = local 46,40 and 61,16 (no level field). Void ape_atoll.npc-spawns.toml lines 145 (2734,2792 lvl1) and 146 (2749,2768 lvl2) = 1:46,40 and 2:61,16. Count 4 matches (2 per file). No other in-bounds spider_ape_atoll rows in either file or in crash_island/runecrafting. 289 n42_43.jm2 has mm_warehouse_spider at 1 46 40 and 2 61 16 (2 rows). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-monkeys-aunt-ape-atoll"
+claim_hash = "df311a2a41"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 line 52: the_monkeys_aunt_ape_atoll at 2738,2794 = local 50,42 (only row). Count 1 matches. 289 n42_43.jm2 line 28: 0 50 42 mm_monkeys_aunt (1 row). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-monkeys-uncle-ape-atoll"
+claim_hash = "8240043443"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml@e235f58 line 51: the_monkeys_uncle_ape_atoll at 2737,2793 lvl1 = 1:49,41 (only row). Count 1 matches. 289 n42_43.jm2 line 31: 1 49 41 mm_monkeys_uncle (1 row). All numbers match. Void read from working tree (e235f58 blob not compared). Code only, not 2011."
+checked = "2026-12-08"
+by = "haiku-5.5"

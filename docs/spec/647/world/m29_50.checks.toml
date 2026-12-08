@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-soul-wars-jelly"
+claim_hash = "e29c9bc1cd"
+result = "ok"
+detail = "void-npc-soul-wars-jelly: soul_wars.npc-spawns.toml:2-13 has 12 soul_wars_jelly rows, all inside x 1856-1919, z 3200-3263. Local tiles (x-1856, y-3200) on lines 2-13 are 19,7; 22,10; 24,6; 26,8; 30,7; 35,8; 35,51; 36,54; 40,50; 41,53; 47,50; 47,54, as claimed. The rows have no level field, so no level prefix. Numbers checked: 12 (row count), 1856/1919/3200/3263 (square bounds; these are 29x64, 50x64 and +63, not source values), line numbers 2 and 13, and the 12 tile pairs. Checked the working-tree file; the pinned commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-jelly-8599"
+claim_hash = "d0a64da96c"
+result = "ok"
+detail = "Read ~/src/void/data/minigame/soul_wars/soul_wars.npc-spawns.toml; void main HEAD is e235f58 (refs/heads/main), so this is the cited revision. Rows inside 1856-1919 x 3200-3263 are lines 2-13, all id soul_wars_jelly, no level field, so no level prefix. Converted to local (x-1856, y-3200): line 2 19,7; line 3 22,10; line 4 24,6; line 5 26,8; line 6 30,7; line 7 35,8; line 8 35,51; line 9 36,54; line 10 40,50; line 11 41,53; line 12 47,50; line 13 47,54. All 12 match the claim. Lines 14-29 are outside the bounds (for example nomad_soul_wars at 1892,3177 has z 3177, below 3200). Grep for jelly_8599 across ~/src/void returned no files, so no row has that name. Numbers checked: bounds 1856/1919/3200/3263 are the square's stated bounds, not source values. Row coordinates and the 12 local pairs all match; row count 12 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"

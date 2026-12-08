@@ -1,0 +1,232 @@
+[[checks]]
+fact = "npc-ahoy-akharanu-multi"
+claim_hash = "17e4823679"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 13: { id = 'ahoy_akharanu_multi', x = 3689, y = 3495, members = true } (no level field). Local: 3689-3648=41, 3495-3456=39. Only one ahoy_akharanu_multi row, so count 1. Numbers in claim: 41, 39, 13 (line), 1 (count), 3648/3711/3456/3519 (square bounds; 3689 and 3495 fall inside them). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-disciple"
+claim_hash = "3c206bbf9a"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 lines 10-12: line 10 { id = 'ahoy_disciple', x = 3655, y = 3516 } -> 7,60; line 11 { x = 3662, y = 3516 } -> 14,60; line 12 { x = 3653, y = 3518, level = 1 } -> 1:5,62. Count 3. Numbers in claim: 7, 60, 10, 14, 11, 1, 5, 62, 12, 3, and square bounds 3648/3711/3456/3519. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-captain-1"
+claim_hash = "90b62863ff"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 49: { id = 'ahoy_ghost_captain_1', x = 3703, y = 3487 } (no level). Local 55,31. Count 1 (only row). Numbers in claim: 55, 31, 49 (line), 1 (count), square bounds 3648/3711/3456/3519 (3703 and 3487 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-captain-2"
+claim_hash = "a52b170348"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 50: { id = 'ahoy_ghost_captain_2', x = 3691, y = 3513 } (no level). Local 43,57. Count 1. Numbers in claim: 43, 57, 50 (line), 1 (count), square bounds (3691 and 3513 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-innkeeper"
+claim_hash = "8ffbd2a7b8"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 36: { id = 'ahoy_ghost_innkeeper', x = 3681, y = 3496 } (no level). Local 33,40. Count 1. Numbers in claim: 33, 40, 36 (line), 1 (count), square bounds (3681 and 3496 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-villager"
+claim_hash = "dabf27c10f"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 lines 15-26, all ahoy_ghost_villager with no level field: 15 (3658,3465)->10,9; 16 (3661,3494)->13,38; 17 (3661,3497)->13,41; 18 (3662,3463)->14,7; 19 (3662,3502)->14,46; 20 (3665,3493)->17,37; 21 (3668,3474)->20,18; 22 (3672,3503)->24,47; 23 (3673,3479)->25,23; 24 (3675,3496)->27,40; 25 (3679,3474)->31,18; 26 (3684,3485)->36,29. Count 12 (lines 15-26). Numbers in claim: 10,9,13,38,13,41,14,7,14,46,17,37,20,18,24,47,25,23,27,40,31,18,36,29, 12 (count), lines 15-26, square bounds. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-necrovarus"
+claim_hash = "60240a3b97"
+result = "ok"
+detail = "Void spawn file line 9: { id = ahoy_necrovarus, x = 3660, y = 3516 }. Local 3660-3648 = 12, 3516-3456 = 60. Only ahoy_necrovarus row in the file, so Void 1 holds. No level field, so no prefix. Numbers checked: 1 (count), line 9, 12, 60 all match. Bounds 3648/3711/3456/3519 are the mapsquare header values, not in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-robin"
+claim_hash = "7bdc0eb8c8"
+result = "ok"
+detail = "Void spawn file line 14: { id = ahoy_robin, x = 3672, y = 3491 }. Local 3672-3648 = 24, 3491-3456 = 35. Only ahoy_robin row, so Void 1 holds. No level field. Numbers checked: 1, line 14, 24, 35 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-velorina"
+claim_hash = "c218482711"
+result = "ok"
+detail = "Void spawn file line 8: { id = ahoy_velorina, x = 3678, y = 3510 }. Local 3678-3648 = 30, 3510-3456 = 54. Only ahoy_velorina row, so Void 1 holds. No level field. Numbers checked: 1, line 8, 30, 54 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-droalak-port-phasmatys"
+claim_hash = "c0db56983a"
+result = "ok"
+detail = "Void spawn file line 57: { id = droalak_port_phasmatys, x = 3657, y = 3469 }. Local 3657-3648 = 9, 3469-3456 = 13. Only droalak_port_phasmatys row on this square, so Void 1 holds. Numbers checked: 1, line 57, 9, 13 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-banker-port-phasmatys"
+claim_hash = "afc4f526e3"
+result = "ok"
+detail = "Void spawn file lines 37-40: ghost_banker_port_phasmatys at x 3687/3688/3690/3691, y 3464. Local (39,8), (40,8), (42,8), (43,8), matching the claim. Count 4 matches. No level fields. Numbers checked: 4, lines 37/38/39/40, 39, 40, 42, 43, 8 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-guard-port-phasmatys"
+claim_hash = "f94a7e946c"
+result = "ok"
+detail = "Void spawn file lines 51-54: ghost_guard_port_phasmatys at (3652,3484) local (4,28); (3652,3487) local (4,31); (3658,3508) local (10,52); (3661,3508) local (13,52). Count 4 matches. Numbers checked: 4, lines 51/52/53/54, 4, 28, 31, 10, 52, 13 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-sailor-port-phasmatys"
+claim_hash = "921ba2ddae"
+result = "ok"
+detail = "Void spawn file lines 41-48 (8 rows) ghost_sailor_port_phasmatys: line 41 (3686,3503) local (38,47); line 42 (3689,3508) local (41,52); line 43 (3690,3514) local (42,58); line 44 (3691,3512) local (43,56); line 45 (3694,3518) level=1 local 1:(46,62); line 46 (3698,3497) local (50,41); line 47 (3698,3514) level=1 local 1:(50,58); line 48 (3704,3496) local (56,40). Count 8 matches. The level=1 prefix appears only on lines 45 and 47, as the claim says. Numbers checked: 8, all line numbers, all coordinates, level 1 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-shopkeeper-port-phasmatys"
+claim_hash = "5164ac97c1"
+result = "ok"
+detail = "Void spawn file line 35: { id = ghost_shopkeeper_port_phasmatys, x = 3658, y = 3477 }. Local 3658-3648 = 10, 3477-3456 = 21. Only row, so Void 1 holds. No level field. Numbers checked: 1, line 35, 10, 21 all match. Bounds are from the mapsquare header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-melina-port-phasmatys"
+claim_hash = "a9a7aad309"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 56: { id = 'melina_port_phasmatys', x = 3674, y = 3484, members = true } (no level field). Local 3674-3648 = 26, 3484-3456 = 28. Only melina_port_phasmatys row, so Void 1 holds. Numbers in claim: 1 (count), 26, 28, 56 (line), square bounds 3648/3711/3456/3519 (3674 and 3484 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-ghostspeak-multi"
+claim_hash = "e628b65ce4"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 59: { id = 'protester_ghostspeak_multi', x = 3660, y = 3499, members = true } (no level field). Local 3660-3648 = 12, 3499-3456 = 43. Only row, so Void 1 holds. Numbers in claim: 1 (count), 12, 43, 59 (line), square bounds (3660 and 3499 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-protester-standardspeak-multi"
+claim_hash = "557e460ac0"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 60: { id = 'protester_standardspeak_multi', x = 3660, y = 3499, members = true } (no level field). Local 12, 43. Only row, so Void 1 holds. Numbers in claim: 1 (count), 12, 43, 60 (line), square bounds (3660 and 3499 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tortured-soul"
+claim_hash = "2636f5ad4a"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 27: { id = 'tortured_soul', x = 3648, y = 3472 } -> local 0,16. Line 28: { id = 'tortured_soul', x = 3649, y = 3503 } -> local 1,47. Other tortured_soul rows (lines 29-34) have z 3528-3537, outside the square's z 3456-3519, so the count inside the square is 2. Numbers in claim: 2 (count), 0, 16, 1, 47, 27, 28 (lines), square bounds. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-grey"
+claim_hash = "de1ea210e5"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 7: { id = 'trader_crewmember_grey', x = 3701, y = 3503, members = true } (no level field). Local 3701-3648 = 53, 3503-3456 = 47. Only row, so Void 1 holds. Numbers in claim: 1 (count), 53, 47, 7 (line), square bounds (3701 and 3503 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-purple"
+claim_hash = "b07685254a"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml@e235f58 line 6: { id = 'trader_crewmember_purple', x = 3701, y = 3502, members = true } (no level field). Local 3701-3648 = 53, 3502-3456 = 46. Only row, so Void 1 holds. Numbers in claim: 1 (count), 53, 46, 6 (line), square bounds (3701 and 3502 inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ahoy-ghost-banker"
+claim_hash = "5deefa64a5"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml lines 37-40 (working tree): ghost_banker_port_phasmatys at (3687,3464), (3688,3464), (3690,3464), (3691,3464) = local 39,8 / 40,8 / 42,8 / 43,8, no level field. No row named ahoy_ghost_banker in the port_phasmatys directory. Numbers checked: 39,8 40,8 42,8 43,8; lines 37,38,39,40; base 3648/3456. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-guard"
+claim_hash = "8d498d5659"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml lines 51-54 (working tree): ghost_guard_port_phasmatys at (3652,3484), (3652,3487), (3658,3508), (3661,3508) = local 4,28 / 4,31 / 10,52 / 13,52, no level field. No row named ahoy_ghost_guard in the directory. Numbers checked: 4,28 4,31 10,52 13,52; lines 51,52,53,54. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-sailor"
+claim_hash = "6a30ec9efb"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml lines 41-48 (working tree): ghost_sailor_port_phasmatys at (3686,3503)=38,47 line 41; (3689,3508)=41,52 line 42; (3690,3514)=42,58 line 43; (3691,3512)=43,56 line 44; (3694,3518,level=1)=1:46,62 line 45; (3698,3497)=50,41 line 46; (3698,3514,level=1)=1:50,58 line 47; (3704,3496)=56,40 line 48. No row named ahoy_ghost_sailor in the directory. Numbers checked: all 8 coordinate pairs, lines 41-48, level 1 on lines 45 and 47. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-ghost-shopkeeper"
+claim_hash = "c3ad4ed12e"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml line 35 (working tree): ghost_shopkeeper_port_phasmatys at (3658,3477) = local 10,21, no level field. No row named ahoy_ghost_shopkeeper in the directory. Numbers checked: 10,21; line 35. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-tortured-soul"
+claim_hash = "da183f5881"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml lines 27-28 (working tree): tortured_soul at (3648,3472)=local 0,16 line 27; (3649,3503)=local 1,47 line 28; no level field. No row named ahoy_tortured_soul in the directory. Numbers checked: 0,16 1,47; lines 27,28. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makinghistory-droalak-multi"
+claim_hash = "c4c2d0f27e"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml line 57 (working tree): droalak_port_phasmatys at (3657,3469) = local 9,13, no level field. No row named makinghistory_droalak_multi in the directory. Numbers checked: 9,13; line 57. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makinghistory-melina-multi"
+claim_hash = "5dae2cefea"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml line 56 (working tree): melina_port_phasmatys at (3674,3484) = local 26,28, no level field. No row named makinghistory_melina_multi in the directory. Numbers checked: 26,28; line 56. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man2"
+claim_hash = "cc914a0122"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml line 7 (working tree): trader_crewmember_grey at (3701,3503) = local 53,47, no level field. No row named sailing_transport_trader_stan_crew_man2 in the directory. Numbers checked: 53,47; line 7. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman2"
+claim_hash = "b522a6921d"
+result = "ok"
+detail = "void port_phasmatys.npc-spawns.toml line 6 (working tree): trader_crewmember_purple at (3701,3502) = local 53,46, no level field. No row named sailing_transport_trader_stan_crew_woman2 in the directory. Numbers checked: 53,46; line 6. Commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

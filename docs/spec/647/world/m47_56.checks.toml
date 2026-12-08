@@ -1,0 +1,193 @@
+[[checks]]
+fact = "item-airrune"
+claim_hash = "e198c0dd83"
+result = "ok"
+detail = "289 content/289/maps/o47_56.jm2 line 6: '0 22 53: airrune 5' = level 0, local (22,53). Only airrune line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bodyrune"
+claim_hash = "68a29fda77"
+result = "ok"
+detail = "289 content/289/maps/o47_56.jm2 line 1: '0 13 53: bodyrune 5' = level 0, local (13,53). Only bodyrune line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaosrune"
+claim_hash = "d5c27d1f23"
+result = "ok"
+detail = "content/289/maps/o47_56.jm2 line 2: '0 13 56: chaosrune 5' (level 0, x 13, z 56). Only chaosrune line in the file, so 289 1. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-earthrune"
+claim_hash = "48a53972e6"
+result = "ok"
+detail = "content/289/maps/o47_56.jm2 line 7: '0 24 53: earthrune 5'. Only earthrune line, so 289 1. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-firerune"
+claim_hash = "ad00258f62"
+result = "ok"
+detail = "content/289/maps/o47_56.jm2 line 4: '0 18 53: firerune 5'. Only firerune line, so 289 1. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mindrune"
+claim_hash = "f9fa505698"
+result = "ok"
+detail = "content/289/maps/o47_56.jm2 line 3: '0 15 56: mindrune 5'. Only mindrune line, so 289 1. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-waterrune"
+claim_hash = "7b97313d67"
+result = "ok"
+detail = "content/289/maps/o47_56.jm2 line 5: '0 20 53: waterrune 5'. Only waterrune line, so 289 1. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dark-warrior"
+claim_hash = "b38114bba2"
+result = "ok"
+detail = "289 content/289/maps/n47_56.jm2 lines 12-13, 16-20 (level 0) and 21-28 (level 1) give 15 dark_warrior; 289 tiles match the claim (6 listed + 9 more = 15). Void wilderness_bandit_camp.npc-spawns.toml (working-tree copy, not checked against e235f58) lines 20-26 (level 0: 14,40 14,55 21,54 22,42 27,48 28,40 28,55) and 27-34 (level 1: 14,40 14,55 15,48 20,42 21,53 27,47 28,40 28,55) give 15. Numbers checked: 289 count 15, Void count 15, level-1 rows 27-34, tile coordinates after origin 3008,3584."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sam"
+claim_hash = "cffd5bde8d"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working-tree copy, not checked against e235f58) line 19: sam at x 3046, y 3628 = local 38,44; count 1. 289 content/289/maps/n47_56.jm2 (lines 1-28) has no sam row. Numbers checked: count 1, line 19, local 38,44."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "8fea8d447f"
+result = "ok"
+detail = "289 content/289/maps/n47_56.jm2 skeleton_unarmed rows: lines 1-11 and 14-15 = 13; first six (0,11 3,6 4,13 5,2 5,18 8,12) and remaining seven (10,0 10,8 10,15 14,2 14,11 17,6 17,13) match. Void wilderness_bandit_camp.npc-spawns.toml (working-tree copy, not checked against e235f58) skeleton_unarmed at line 4 (2,13) and line 8 (5,18) = 2. Numbers checked: 289 count 13, Void count 2, coordinates, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-air-rune"
+claim_hash = "f7f0d95829"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 8: air_rune amount 5 at x=3030,y=3637 delay=100 -> local 22,53; one air_rune row; no level field. Claim: Void 1, [22,53 (line 8)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead. Mapsquare bounds are context, not a source number."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-body-rune"
+claim_hash = "3bbadf3940"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 5: body_rune amount 5 at x=3021,y=3637 delay=100 -> local 13,53; one body_rune row; no level field. Claim: Void 1, [13,53 (line 5)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaos-rune"
+claim_hash = "0430ac1ea1"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 3: chaos_rune amount 5 at x=3021,y=3640 delay=200 -> local 13,56; one chaos_rune row; no level field. Claim: Void 1, [13,56 (line 3)], delay 200. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-earth-rune"
+claim_hash = "89a5ca4a0c"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 9: earth_rune amount 5 at x=3032,y=3637 delay=100 -> local 24,53; one earth_rune row; no level field. Claim: Void 1, [24,53 (line 9)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fire-rune"
+claim_hash = "994fd2d40e"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 6: fire_rune amount 5 at x=3026,y=3637 delay=100 -> local 18,53; one fire_rune row; no level field. Claim: Void 1, [18,53 (line 6)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mind-rune"
+claim_hash = "0178db7374"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 4: mind_rune amount 5 at x=3023,y=3640 delay=100 -> local 15,56; one mind_rune row; no level field. Claim: Void 1, [15,56 (line 4)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-water-rune"
+claim_hash = "1a0585f8a4"
+result = "ok"
+detail = "void wilderness_bandit_camp.item-spawns.toml line 7: water_rune amount 5 at x=3028,y=3637 delay=100 -> local 20,53; one water_rune row; no level field. Claim: Void 1, [20,53 (line 7)], delay 100. Numbers matched. Commit e235f58 not checked (Bash disabled); working-tree file read instead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "650d412354"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (read from working tree, not checked out at e235f58): skeleton_helmet rows at lines 3 (3008,3595 = local 0,11), 9 (3016,3589 = 8,5), 13 (3019,3590 = 11,6); count 3; no level field. 289 n47_56.jm2: no skeleton_helmet; 13 skeleton_unarmed rows (lines 1-11, 14, 15). Numbers: Void count 3 and 13 rows match; coordinates match after subtracting 3008/3584. Bounds 3071/3647 do not appear in any source line; 3008/3584 are the square base implied by file name n47_56 (47*64, 56*64)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "8b5b3e2df0"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): skeleton_shield rows at lines 6 (3012,3592 = 4,8), 7 (3012,3597 = 4,13), 11 (3018,3592 = 10,8), 12 (3018,3599 = 10,15); count 4. 289 n47_56.jm2: no skeleton_shield; 13 skeleton_unarmed rows. Numbers: 4, 13 rows, coordinates all match. Bounds 3071/3647 not in source text (see helmet)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "631c725794"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): skeleton_shield_helmet rows at lines 5 (3011,3590 = 3,6), 10 (3016,3596 = 8,12), 14 (3021,3593 = 13,9); count 3. 289 n47_56.jm2: no skeleton_shield_helmet; 13 skeleton_unarmed rows. Numbers: 3, 13 rows, coordinates all match. Bounds 3071/3647 not in source text (see helmet)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "602696e125"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): no skeleton_unagressive2 row; skeleton_helmet rows at lines 3 (0,11), 9 (8,5), 13 (11,6) as claimed. 289 n47_56.jm2: no skeleton_unagressive2; 13 skeleton_unarmed rows at the listed level:x,z (0:0,11 through 0:17,13). Numbers: all match. Bounds 3071/3647 not in source text (see helmet)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "bae24d2dbd"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): no skeleton_unarmed3 row; skeleton_unarmed rows at lines 4 (3010,3597 = 2,13) and 8 (3013,3602 = 5,18) as claimed. 289 n47_56.jm2: no skeleton_unarmed3; 13 skeleton_unarmed rows at the listed level:x,z. Numbers: all match. Bounds 3071/3647 not in source text (see helmet)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "3a15159bec"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): no skeleton_unarmed4 row; skeleton_shield rows at lines 6 (4,8), 7 (4,13), 11 (10,8), 12 (10,15) as claimed. 289 n47_56.jm2: no skeleton_unarmed4; 13 skeleton_unarmed rows at the listed level:x,z. Numbers: all match. Bounds 3071/3647 not in source text (see helmet)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilderness-capeseller-10"
+claim_hash = "11eaeace74"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml (working tree, not verified at e235f58): no wilderness_capeseller_10 row; one sam row at line 19 (3046,3628 = 38,44) as claimed. 289 n47_56.jm2: no wilderness_capeseller_10 and no sam row (grep for capeseller and sam returned nothing). Numbers: 38,44 and line 19 match; the -10 is in the fact id, not a count. Bounds not stated in this claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

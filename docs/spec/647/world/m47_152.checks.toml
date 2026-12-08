@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-guilddwarf"
+claim_hash = "e7e5a48b58"
+result = "ok"
+detail = "s289-n content/289/maps/n47_152.jm2: line 6 '0 37 30: guilddwarf' and line 9 '0 39 30: guilddwarf'. These are the only guilddwarf lines in the file, so the count of 2 and the tiles 0:37,30 0:39,30 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kingscorpion"
+claim_hash = "d40dab863c"
+result = "ok"
+detail = "s289-n content/289/maps/n47_152.jm2: line 3 '0 32 47: kingscorpion' and line 11 '0 40 42: kingscorpion'. These are the only kingscorpion lines, so the count of 2 and the tiles 0:32,47 0:40,42 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "8b72870552"
+result = "ok"
+detail = "Void scorpion.npc-spawns.toml (e235f58) lines 43-52 are the 10 in-square scorpions: (3038,9771) 30,43; (3039,9790) 31,62; (3041,9781) 33,53; (3044,9787) 36,59; (3045,9777) 37,49; (3046,9767) 38,39; (3047,9784) 39,56; (3049,9777) 41,49; (3054,9773) 46,45; (3056,9778) 48,50. Lines 53-55 (z 9793-9802) are outside the square. Count 10. 289 n47_152.jm2 has 10 'scorpion' rows: lines 1, 2, 4, 5, 7, 8, 10, 12, 13, 14, which are 30,43 31,62 33,53 36,59 37,49 38,39 39,56 41,49 46,45 48,50, matching the Void set. Grep of all Void data found no other in-square scorpion spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dwarf-falador-2"
+claim_hash = "34fef2921f"
+result = "ok"
+detail = "Void dwarven_mine.npc-spawns.toml line 12: { id = 'dwarf_falador_2', x = 3045, y = 9758 } -> local 37,30 (3045-3008, 9758-9728); the only dwarf_falador_2 row inside the square (the falador.npc-spawns.toml:189 row at 3018,3340 is outside). 289 n47_152.jm2 lines 6 and 9: '0 37 30: guilddwarf' and '0 39 30: guilddwarf'; no dwarf_falador_2 row in the file. Numbers checked: Void 1, 37, 30, line 12, 289 level 0, 37,30, 39,30, 2 rows; all match. Not verified: the square bounds 3008-3071 / 9728-9791 are not in these sources; the Void commit e235f58 was not checked against the working copy (Bash unavailable), so the lines were read from the working tree."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-scorpion"
+claim_hash = "0db36fbae4"
+result = "ok"
+detail = "Void scorpion.npc-spawns.toml line 110: { id = 'king_scorpion', x = 3040, y = 9775 } -> local 32,47; line 111: { id = 'king_scorpion', x = 3048, y = 9770 } -> local 40,42. Both inside the square; the other king_scorpion rows (lines 103-108 Crandor, wilderness.npc-spawns.toml 231-234) are outside. 289 n47_152.jm2 line 3: '0 32 47: kingscorpion'; line 11: '0 40 42: kingscorpion'; no king_scorpion row in the file; 2 rows. Numbers checked: Void 2, line 110, line 111, 32,47, 40,42, 289 level 0, 2 rows; all match. Not verified: the square bounds 3008-3071 / 9728-9791 are not in these sources; the Void commit e235f58 was not checked against the working copy (Bash unavailable), so the lines were read from the working tree."
+checked = "2026-12-08"
+by = "haiku-5.5"

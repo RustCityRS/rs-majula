@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-ice-demon-ghorrock-fortress-dungeon"
+claim_hash = "6af88e378d"
+result = "ok"
+detail = "void data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58 line 2: { id = \"ice_demon_ghorrock_fortress_dungeon\", x = 2896, y = 10319, level = 1 }. Only one row with this id in the file, and a repo-wide grep of ~/src/void finds no other spawn row. Local = world minus square origin (2880, 10304): x 2896-2880 = 16, z 10319-10304 = 15, so [1:16,15] at line 2. Numbers in claim: 1 (count), 1 (level), 16, 15, line 2 all match. Bounds 2880-2943 and 10304-10367 are the square definition from the feature header, not in the source; the source row falls inside them. Void is not 2011 and is not checked for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mah4-ice-demon"
+claim_hash = "6518b44e15"
+result = "ok"
+detail = "Void working-tree file data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml line 2: { id = \"ice_demon_ghorrock_fortress_dungeon\", x = 2896, y = 10319, level = 1 }. This is the only ice_demon spawn row in that file. A Grep of ~/src/void for \"ice_demon\" finds no row named mah4_ice_demon anywhere. Local coords: 2896-2880 = 16, 10319-10304 = 15, so [1:16,15] matches, with the level prefix because the row has level = 1. Numbers checked: 1 (level), 16 and 15 (local x,z, derived from the square origin 2880/10304 in the claim header), 2 (line). Not verified: the pinned commit e235f58. Bash is disabled in this session, so I read the working tree, not that commit."
+checked = "2026-12-08"
+by = "haiku-5.5"

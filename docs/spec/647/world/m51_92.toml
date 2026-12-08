@@ -40,18 +40,24 @@ kind = "cache"
 ref = "loc:dng_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-knight-nomads-temple"
 kind = "void"
 ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 297-304 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-nom-injured-warning-guy-multi"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nom-spectral-worshipper"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectral-worshipper-nomads-temple"
+kind = "void"
+ref = "data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-desolate-ruins"
@@ -91,37 +97,41 @@ impl = "content/647/maps/l51_92.jm2:1"
 [[facts]]
 id = "npc-knight-nomads-temple"
 section = "spawns"
-claim = "Spawns of knight_nomads_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:59,32]"
-sources = ["void-npc"]
+claim = "Spawns of knight_nomads_temple inside this mapsquare (world x 3264-3327, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,32 (line 13)]"
+sources = ["void-npc-knight-nomads-temple"]
 status = "gap"
 see = "npcs/knight_nomads_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nom-injured-warning-guy-multi"
 section = "spawns"
-claim = "Spawns of nom_injured_warning_guy_multi: 647 file 1. Tiles (level:x,z): 647 [0:59,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named nom_injured_warning_guy_multi; it has rows named knight_nomads_temple (not nom_injured_warning_guy_multi) at Void local x,z (level: prefix only where the Void row has a level field) [59,32 (line 13)]"
+sources = ["void-npc-nom-injured-warning-guy-multi"]
+status = "gap"
 see = "npcs/nom_injured_warning_guy_multi"
 impl = "content/647/maps/n51_92.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:59,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-nom-spectral-worshipper"
 section = "spawns"
-claim = "Spawns of nom_spectral_worshipper: 647 file 16. Tiles (level:x,z): 647 [0:6,50 0:9,22 0:9,31 0:11,41 0:14,14 0:19,2 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named nom_spectral_worshipper; it has rows named spectral_worshipper_nomads_temple (not nom_spectral_worshipper) at Void local x,z (level: prefix only where the Void row has a level field) [6,50 (line 14) 9,22 (line 15) 9,31 (line 16) 11,41 (line 17) 14,14 (line 18) 19,2 (line 19) 22,52 (line 20) 31,13 (line 21) 31,56 (line 22) 41,52 (line 23) 43,2 (line 24) 48,14 (line 25) 51,41 (line 26) 53,23 (line 27) 53,31 (line 28) 57,49 (line 29)]"
+sources = ["void-npc-nom-spectral-worshipper"]
+status = "gap"
 see = "npcs/nom_spectral_worshipper"
 impl = "content/647/maps/n51_92.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:6,50 0:9,22 0:9,31 0:11,41 0:14,14 0:19,2 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-spectral-worshipper-nomads-temple"
 section = "spawns"
-claim = "Spawns of spectral_worshipper_nomads_temple: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:6,50 0:9,22 0:9,31 0:11,41 0:14,14 0:19,2 +10]"
-sources = ["void-npc"]
+claim = "Spawns of spectral_worshipper_nomads_temple inside this mapsquare (world x 3264-3327, z 5888-5951; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,50 (line 14) 9,22 (line 15) 9,31 (line 16) 11,41 (line 17) 14,14 (line 18) 19,2 (line 19) 22,52 (line 20) 31,13 (line 21) 31,56 (line 22) 41,52 (line 23) 43,2 (line 24) 48,14 (line 25) 51,41 (line 26) 53,23 (line 27) 53,31 (line 28) 57,49 (line 29)]"
+sources = ["void-npc-spectral-worshipper-nomads-temple"]
 status = "gap"
 see = "npcs/spectral_worshipper_nomads_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

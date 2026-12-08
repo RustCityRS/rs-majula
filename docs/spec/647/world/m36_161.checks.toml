@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-fallen-man-mine"
+claim_hash = "abf1b25036"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/mine/lunar_isle_mine.npc-spawns.toml@e235f58 line 2: { id = 'fallen_man_mine', x = 2348, y = 10362, level = 2, members = true }. Count: 1 (the only fallen_man_mine spawn in Void spawn files). Local tile: 2348-2304=44, 10362-10304=58, level 2, giving 2:44,58 (line 2), which matches the claim. Square bounds 2304-2367 and 10304-10367 come from the scope header, not the source; 2348 and 10362 fall inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dream-cyrisus-unconscious"
+claim_hash = "70e233efd3"
+result = "ok"
+detail = "Grep of ~/src/void (working tree, not pinned to e235f58; Bash was unavailable so the commit could not be checked) finds no row or id named dream_cyrisus. The only spawn row for this area is data/area/fremennik_province/lunar_isle/mine/lunar_isle_mine.npc-spawns.toml line 2: { id = \"fallen_man_mine\", x = 2348, y = 10362, level = 2, members = true }. Local conversion: 2348-2304 = 44, 10362-10304 = 58, so [2:44,58] matches with the level 2 prefix. Numbers checked: 2304, 2367, 10304, 10367 (square bounds, supplied by the task, not stated in the Void file), 44, 58, 2. All match the source rows or the derivation."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -60,7 +60,22 @@ kind = "289"
 ref = "content/289/maps/n49_56.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-goblin-musician"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mystic-2"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rewards-mystic"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -146,39 +161,41 @@ impl = "content/647/maps/l49_56.jm2:1"
 [[facts]]
 id = "npc-goblin-musician"
 section = "spawns"
-claim = "Spawns of goblin_musician: 647 file 2, Void 1. Tiles (level:x,z): 647 [0:4,58 0:7,58]; Void [0:7,58]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of goblin_musician inside this mapsquare (world x 3136-3199, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,58 (line 90)]. The 289 map file for this square has no spawn named goblin_musician"
+sources = ["s289-n", "void-npc-goblin-musician"]
 status = "gap"
 see = "npcs/goblin_musician"
 impl = "content/647/maps/n49_56.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:4,58 0:7,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mystic-2"
 section = "spawns"
-claim = "Spawns of mystic_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:1,42]"
-sources = ["void-npc"]
+claim = "Spawns of mystic_2 inside this mapsquare (world x 3136-3199, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,42 (line 79)]. The 289 map file for this square has no spawn named mystic_2"
+sources = ["s289-n", "void-npc-mystic-2"]
 status = "gap"
 see = "npcs/mystic_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:1,42"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:1,42"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:20,50 0:23,51 0:24,55]; 289 [0:20,50 0:23,51 0:24,55]; Void [0:20,50 0:23,51 0:24,55]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3136-3199, z 3584-3647; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:20,50 0:23,51 0:24,55]; Void local x,z (level: prefix only where the Void row has a level field) [20,50 (line 92) 23,51 (line 93) 24,55 (line 91)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n49_56.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:20,50 0:23,51 0:24,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rewards-mystic"
 section = "spawns"
-claim = "Spawns of rewards_mystic: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,52]"
-sources = ["void-npc"]
+claim = "Spawns of rewards_mystic inside this mapsquare (world x 3136-3199, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,52 (line 94)]. The 289 map file for this square has no spawn named rewards_mystic"
+sources = ["s289-n", "void-npc-rewards-mystic"]
 status = "gap"
 see = "npcs/rewards_mystic"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,52"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,52"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

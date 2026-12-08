@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-priestperilguarddog"
+claim_hash = "41fd553c30"
+result = "ok"
+detail = "289 n53_154.jm2 line 1: '0 13 46: priestperilguarddog' (count 1). Void priest_in_peril.npc-spawns.toml line 2: {id='priestperilguarddog', x=3405, y=9902, level=0} gives local 13,46 with level 0 (count 1). Claim bounds 3392-3455 and 9856-9919 are not literal in the sources; they are square n53_154 (53*64, 154*64), and the Void world coords 3405,9902 fall inside them. Read from working tree, not e235f58 (Bash unavailable). Claim numbers 3392, 3455, 9856, 9919, 1, 1, 0, 13, 46, 2 checked; all but the bounds are literal in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperiltrappedmonk2"
+claim_hash = "2f97e97bc5"
+result = "ok"
+detail = "289 n53_154.jm2 line 2: '0 48 39: priestperiltrappedmonk2' (count 1). Void priest_in_peril.npc-spawns.toml line 3: {id='priestperiltrappedmonk2', x=3440, y=9895}, no level field, local 48,39 (count 1; line 14 is priestperiltrappedmonk_vis, a different id). Claim bounds 3392-3455 and 9856-9919 are not literal in the sources; they come from square n53_154, and Void world coords 3440,9895 fall inside them. Read from working tree, not e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-drezel"
+claim_hash = "0e048bbce8"
+result = "ok"
+detail = "289 content/289/maps/n53_154.jm2 line 2: '0 48 39: priestperiltrappedmonk2'. The file has no drezel spawn (its only other row is line 1, priestperilguarddog at 0 13 46). Numbers checked: level 0, x 48, z 39, 1 monk row all match. Void data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml line 3: { id = \"priestperiltrappedmonk2\", x = 3440, y = 9895, members = true }, no level field. Local x = 3440-3392 = 48, z = 9895-9856 = 39, matching [48,39]. No drezel row in the spawns file; drezel appears only in drops/varps. Void was read from the working tree, not at commit e235f58, which I could not check because Bash is disabled in this session. The claim's '(1 rows in the file)' is read as the monk-row count: the 289 file has 2 rows in total."
+checked = "2026-12-08"
+by = "haiku-5.5"

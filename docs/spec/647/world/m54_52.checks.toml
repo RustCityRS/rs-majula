@@ -1,0 +1,122 @@
+[[checks]]
+fact = "npc-ghast-invis"
+claim_hash = "d96b62f36b"
+result = "ok"
+detail = "289 content/289/maps/n54_52.jm2 has 59 ghast_invis lines (grep count). Lines 1-6 are 0 0 15, 0 0 38, 0 0 62, 0 1 23, 0 1 28, 0 1 42, matching the claimed tiles. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-blue"
+claim_hash = "717ff476c2"
+result = "ok"
+detail = "289 n54_52.jm2 line 29: 0 17 18: mmsnailpoint_blue. Only mmsnailpoint_blue line in the file, so count 1 at level 0, [17,18]. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-red-black"
+claim_hash = "2860cdc7de"
+result = "ok"
+detail = "289 n54_52.jm2 line 27: 0 15 18: mmsnailpoint_red+black. Only such line, so count 1 at level 0, [15,18]. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-yellow"
+claim_hash = "98871d1ce7"
+result = "ok"
+detail = "289 n54_52.jm2 lines 15, 30, 37: 0 7 29, 0 17 20, 0 21 39 are the only mmsnailpoint_yellow lines. Count 3. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-blue"
+claim_hash = "8df787bf08"
+result = "ok"
+detail = "289 n54_52.jm2 line 32: 0 18 19: mmsnailround_blue. Only such line, so count 1 at level 0, [18,19]. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-swamp"
+claim_hash = "c127ce728f"
+result = "ok"
+detail = "289 n54_52.jm2 mmsnailround_swamp lines 9, 13, 20, 21, 40, 47, 58, 62, 64, 70, 72 are 0 2 19, 0 7 18, 0 10 36, 0 11 17, 0 22 43, 0 31 50, 0 38 52, 0 42 54, 0 45 54, 0 47 52, 0 50 54. Count 11. The first six match the claimed tiles. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-yellow"
+claim_hash = "5bf3578188"
+result = "ok"
+detail = "s289-n content/289/maps/n54_52.jm2 lines 38 '0 21 40', 41 '0 24 35', 59 '0 38 61', 60 '0 40 58' all read mmsnailround_yellow. A full-file search finds exactly these 4 mmsnailround_yellow lines, all inside the square. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-swamp-tar"
+claim_hash = "b60777779e"
+result = "ok"
+detail = "Void data/area/morytania/mort_myre_swamp/mort_myre_swamp.item-spawns.toml lines 43-50 are the in-bounds swamp_tar rows: 8 rows, all delay = 100, local 15,15 (l43) 13,33 (l44) 4,26 (l45) 6,22 (l46) 2,39 (l47) 11,48 (l48) 3,46 (l49) 20,36 (l50), matching the claim. Rows 3-12, 14-41 and 52-70 are outside the bounds. 289 content/289/maps/o54_52.jm2 lines 1-8 are 8 swamp_tar rows (0 2 39, 0 3 46, 0 4 26, 0 6 22, 0 11 48, 0 13 33, 0 15 15, 0 20 36), matching the claim's 6 listed tiles plus +2. Numbers checked: 289 8, Void 8, delay 100, lines 43-50 all match. Void read from the working tree; e235f58 not checked. Later code, not dated 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blood-blamish-snail-2"
+claim_hash = "7bc8b6e6fc"
+result = "ok"
+detail = "Void e235f58 data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml line 290: blood_blamish_snail_2 at x3471,y3346 -> local (3471-3456=15, 3346-3328=18). Lines 291-292 (y3442, y3444) are outside the square, so count = 1. 289 content/289/maps/n54_52.jm2 line 27 '0 15 18: mmsnailpoint_red+black' (grep: 1 row, no blood_blamish_snail_2 row). The 289 file names a different NPC on that tile; the claim does not assert a 289 spawn name for it. Numbers checked: 1, 15, 18, 290, level 0, bounds 3456/3519/3328/3391."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bruise-blamish-snail"
+claim_hash = "ebffa2a796"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml line 253: bruise_blamish_snail at x3474,y3347 -> local (18,19). Lines 254 (y3440), 255 (y3437) and 340 (x3520) are outside, so count = 1. 289 n54_52.jm2 line 32 '0 18 19: mmsnailround_blue' (grep: 1 row). Numbers checked: 1, 18, 19, 253, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bruise-blamish-snail-2"
+claim_hash = "d2e08249b1"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml line 307: bruise_blamish_snail_2 at x3473,y3346 -> local (17,18). Line 308 (y3441) is outside, so count = 1. 289 n54_52.jm2 line 29 '0 17 18: mmsnailpoint_blue' (grep: 1 row). Numbers checked: 1, 17, 18, 307, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghast"
+claim_hash = "29188f25b2"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml lines 74-132 are the 59 ghast rows inside x3456-3519, y3328-3391; the others are at x<3456 (lines 4-73), y>3391 (lines 133-177) or x>3519 (lines 327-331). Local tiles match the claim, e.g. line 74 (3456,3343)->0,15; line 75 ->0,38; line 76 ->0,62; line 132 (3517,3336)->61,8. 289 n54_52.jm2 has 59 'ghast_invis' rows (grep count 59), lines 1-80, and the listed tiles match (e.g. line 1 '0 0 15', line 80 '0 61 8'). The 289 name is ghast_invis, not ghast. Numbers checked: 59, 59 rows, tile coordinates, line numbers 74-76, 132, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myre-blamish-snail"
+claim_hash = "17b244d466"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml lines 198-208: myre_blamish_snail at local (2,19),(7,18),(10,36),(11,17),(22,43),(31,50),(38,52),(42,54),(45,54),(47,52),(50,54), which is 11 rows inside the square. All other myre_blamish_snail rows are outside the bounds. 289 n54_52.jm2 has 11 mmsnailround_swamp rows at the same tiles (grep: lines 9,13,20,21,40,47,58,62,64,70,72). Numbers checked: 11, 2,19,7,18,10,36,11,17,22,43,31,50,38,52,42,54,45,54,47,52,50,54, line numbers 198-208, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail"
+claim_hash = "0220740ccc"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml lines 241, 242, 243, 244: ochre_blamish_snail at x3477,y3368 -> (21,40); x3480,y3363 -> (24,35); x3494,y3389 -> (38,61); x3496,y3386 -> (40,58). That is 4 rows inside the square. 289 n54_52.jm2 has 4 mmsnailround_yellow rows at lines 38, 41, 59, 60 (grep). Numbers checked: 4, 21,40, 24,35, 38,61, 40,58, line numbers 241-244, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail-2"
+claim_hash = "674d16aa60"
+result = "ok"
+detail = "Void e235f58 mort_myre_swamp.npc-spawns.toml lines 300, 301, 302: ochre_blamish_snail_2 at x3463,y3357 -> (7,29); x3473,y3348 -> (17,20); x3477,y3367 -> (21,39). That is 3 rows inside the square. 289 n54_52.jm2 has 3 mmsnailpoint_yellow rows at lines 15, 30, 37 (grep: 0 7 29, 0 17 20, 0 21 39). Numbers checked: 3, 7,29, 17,20, 21,39, line numbers 300-302, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"

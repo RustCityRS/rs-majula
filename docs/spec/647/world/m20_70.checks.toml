@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-frost-dragon"
+claim_hash = "aad3f5037e"
+result = "ok"
+detail = "Void npc-spawns.toml lines 2,3,4 are frost_dragon at world (1287,4488), (1320,4489), (1330,4528). Local (base 1280,4480) = (7,8), (40,9), (50,48). Count 3 matches. Every row lies inside the square's bounds. The 1280-1343 / 4480-4543 bounds come from the square definition, not from the file. No level field, so no prefix. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frost-dragon-2"
+claim_hash = "a17afaad98"
+result = "ok"
+detail = "Void npc-spawns.toml lines 5,6,7 are frost_dragon_2 at world (1298,4531), (1299,4486), (1332,4519). Local = (18,51), (19,6), (52,39). Count 3 matches. Bounds are from the square definition, as above. No level field. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frost-dragon-3"
+claim_hash = "272a90f065"
+result = "ok"
+detail = "Void npc-spawns.toml lines 8,9,10 are frost_dragon_3 at world (1304,4494), (1305,4523), (1322,4520). Local = (24,14), (25,43), (42,40). Count 3 matches. Bounds are from the square definition, as above. No level field. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frost-dragon-4"
+claim_hash = "118375fd1a"
+result = "ok"
+detail = "Void npc-spawns.toml lines 11,12,13 are frost_dragon_4 at world (1309,4486), (1312,4517), (1312,4532). Local = (29,6), (32,37), (32,52). Count 3 matches. Bounds are from the square definition, as above. No level field. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frost-dragon-5"
+claim_hash = "dcb52296a5"
+result = "ok"
+detail = "Void npc-spawns.toml lines 14,15,16 are frost_dragon_5 at world (1292,4496), (1318,4497), (1321,4533). Local = (12,16), (38,17), (41,53). Count 3 matches. Bounds are from the square definition, as above. No level field. Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-frost-dragon-1"
+claim_hash = "5d0fcbe1a8"
+result = "ok"
+detail = "Source: void data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml (read from the working tree; git access was unavailable, so I could not confirm it matches e235f58). frost_dragon_5 rows at lines 14, 15, 16: { id = \"frost_dragon_5\", x = 1292, y = 4496 }, { x = 1318, y = 4497 }, { x = 1321, y = 4533 }. Subtracting the square origin (1280, 4480) gives local 12,16 / 38,17 / 41,53, matching the claim. The file has no frost_dragon_1 row. Its other rows are frost_dragon (lines 2-4), frost_dragon_2 (5-7), frost_dragon_3 (8-10) and frost_dragon_4 (11-13), all within 1280-1343 / 4480-4543. The rows have no level field, so no level prefix applies. A grep of void data for frost_dragon_1 matches only skill/dungeoneering/monster/dungeon_monster.npcs.toml, which is unrelated. Numbers checked: 1280, 1343, 4480, 4543, 12, 16, 38, 17, 41, 53, lines 14, 15, 16, frost_dragon_1, frost_dragon_5. All match the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

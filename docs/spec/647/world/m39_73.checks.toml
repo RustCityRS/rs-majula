@@ -1,0 +1,66 @@
+[[checks]]
+fact = "npc-arenamage1"
+claim_hash = "63e63baef0"
+result = "ok"
+detail = "289 content/289/maps/n39_73.jm2 line 4 reads '0 45 43: arenamage1' (level 0, local 45,43), which is the single 289 spawn of arenamage1 in this square. The 289 file is later code, so it is judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magearena-banker"
+claim_hash = "5342221dfc"
+result = "ok"
+detail = "289 content/289/maps/n39_73.jm2 line 2: '0 38 42: magearena_banker' (level 0, local 38,42). This is the single 289 spawn of magearena_banker in this square and matches the claimed tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magearena-guardian"
+claim_hash = "0994fbf120"
+result = "ok"
+detail = "289 content/289/maps/n39_73.jm2 line 1: '0 12 24: magearena_guardian' (level 0, local 12,24). This is the single 289 spawn of magearena_guardian in this square and matches the claimed tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magearena-runeshop"
+claim_hash = "4ee6aa61c5"
+result = "ok"
+detail = "289 content/289/maps/n39_73.jm2 line 3: '0 38 47: magearena_runeshop' (level 0, local 38,47). This is the single 289 spawn of magearena_runeshop in this square and matches the claimed tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-chamber-guardian"
+claim_hash = "eec6452afd"
+result = "ok"
+detail = "void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml line 14: { id = 'chamber_guardian', x = 2508, y = 4696, members = true }. Only one chamber_guardian row, inside the square (x 2496-2559, z 4672-4735). Local = 2508-2496 = 12, 4696-4672 = 24. The row has no level field, so no level prefix. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 content/289/maps/n39_73.jm2 line 1 '0 12 24: magearena_guardian' has the same local tile but a different name; used only as a gap-fill, not as the name source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gundai"
+claim_hash = "dea6dacb55"
+result = "ok"
+detail = "void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml line 12: { id = 'gundai', x = 2534, y = 4714 }. Local = 2534-2496 = 38, 4714-4672 = 42. One gundai row, inside the square, no level field. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n39_73.jm2 line 2 '0 38 42: magearena_banker' has the same tile under a different name; gap-fill only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kolodion"
+claim_hash = "e7898153b9"
+result = "ok"
+detail = "void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml line 15: { id = 'kolodion', x = 2541, y = 4715, members = true }. Local = 2541-2496 = 45, 4715-4672 = 43. One kolodion row, inside the square, no level field. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n39_73.jm2 line 4 '0 45 43: arenamage1' has the same tile under a different name; gap-fill only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lundail"
+claim_hash = "965f9040ae"
+result = "ok"
+detail = "void data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml line 13: { id = 'lundail', x = 2534, y = 4719 }. Local = 2534-2496 = 38, 4719-4672 = 47. One lundail row, inside the square, no level field. Read from the working tree, not pinned commit e235f58 (Bash disabled). 289 n39_73.jm2 line 3 '0 38 47: magearena_runeshop' has the same tile under a different name; gap-fill only."
+checked = "2026-12-08"
+by = "haiku-5.5"

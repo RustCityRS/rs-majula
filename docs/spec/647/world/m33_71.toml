@@ -60,7 +60,62 @@ kind = "289"
 ref = "content/289/maps/n33_71.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cavewitch"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cavewitchcat"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-doomion"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-doomion-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-holthion"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-holthion-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kardia-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-non-combat-bat"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-othainian"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-othainian-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-witchs-cat-ibans-lair"
 kind = "void"
 ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
@@ -129,113 +184,125 @@ impl = "content/647/maps/l33_71.jm2:1"
 [[facts]]
 id = "npc-cavewitch"
 section = "spawns"
-claim = "Spawns of cavewitch: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:43,22]; 289 [1:43,22]"
-sources = ["s289-n"]
+claim = "Spawns of cavewitch inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:43,22]"
+sources = ["s289-n", "void-npc-cavewitch"]
 status = "gap"
 see = "npcs/cavewitch"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:43,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cavewitchcat"
 section = "spawns"
-claim = "Spawns of cavewitchcat: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:19,58]; 289 [1:19,58]"
-sources = ["s289-n"]
+claim = "Spawns of cavewitchcat inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:19,58]"
+sources = ["s289-n", "void-npc-cavewitchcat"]
 status = "gap"
 see = "npcs/cavewitchcat"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:19,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-doomion"
 section = "spawns"
-claim = "Spawns of doomion: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:22,21]; 289 [1:22,21]"
-sources = ["s289-n"]
+claim = "Spawns of doomion inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:22,21]"
+sources = ["s289-n", "void-npc-doomion"]
 status = "gap"
 see = "npcs/doomion"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:22,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-doomion-ibans-lair"
 section = "spawns"
-claim = "Spawns of doomion_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:22,21]"
-sources = ["void-npc"]
+claim = "Spawns of doomion_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:22,21 (line 65)]. The 289 map file for this square has no spawn named doomion_ibans_lair; it has rows named doomion (not doomion_ibans_lair) at level:x,z [1:22,21] (1 rows in the file)"
+sources = ["s289-n", "void-npc-doomion-ibans-lair"]
 status = "gap"
 see = "npcs/doomion_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-bat-ibans-lair"
 section = "spawns"
-claim = "Spawns of giant_bat_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:38,47]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:38,47 (line 30)]. The 289 map file for this square has no spawn named giant_bat_ibans_lair; it has rows named non_combat_bat (not giant_bat_ibans_lair) at level:x,z [1:38,47] (1 rows in the file)"
+sources = ["s289-n", "void-npc-giant-bat-ibans-lair"]
 status = "gap"
 see = "npcs/giant_bat_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-holthion"
 section = "spawns"
-claim = "Spawns of holthion: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:20,10]; 289 [1:20,10]"
-sources = ["s289-n"]
+claim = "Spawns of holthion inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:20,10]"
+sources = ["s289-n", "void-npc-holthion"]
 status = "gap"
 see = "npcs/holthion"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:20,10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-holthion-ibans-lair"
 section = "spawns"
-claim = "Spawns of holthion_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:20,10]"
-sources = ["void-npc"]
+claim = "Spawns of holthion_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:20,10 (line 2)]. The 289 map file for this square has no spawn named holthion_ibans_lair; it has rows named holthion (not holthion_ibans_lair) at level:x,z [1:20,10] (1 rows in the file)"
+sources = ["s289-n", "void-npc-holthion-ibans-lair"]
 status = "gap"
 see = "npcs/holthion_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kardia-ibans-lair"
 section = "spawns"
-claim = "Spawns of kardia_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:43,22]"
-sources = ["void-npc"]
+claim = "Spawns of kardia_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:43,22 (line 62)]. The 289 map file for this square has no spawn named kardia_ibans_lair; it has rows named cavewitch (not kardia_ibans_lair) at level:x,z [1:43,22] (1 rows in the file)"
+sources = ["s289-n", "void-npc-kardia-ibans-lair"]
 status = "gap"
 see = "npcs/kardia_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-non-combat-bat"
 section = "spawns"
-claim = "Spawns of non_combat_bat: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:38,47]; 289 [1:38,47]"
-sources = ["s289-n"]
+claim = "Spawns of non_combat_bat inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:38,47]"
+sources = ["s289-n", "void-npc-non-combat-bat"]
 status = "gap"
 see = "npcs/non_combat_bat"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:38,47]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-othainian"
 section = "spawns"
-claim = "Spawns of othainian: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:10,18]; 289 [1:10,18]"
-sources = ["s289-n"]
+claim = "Spawns of othainian inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:10,18]"
+sources = ["s289-n", "void-npc-othainian"]
 status = "gap"
 see = "npcs/othainian"
 impl = "content/647/maps/n33_71.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:10,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-othainian-ibans-lair"
 section = "spawns"
-claim = "Spawns of othainian_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:10,18]"
-sources = ["void-npc"]
+claim = "Spawns of othainian_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:10,18 (line 64)]. The 289 map file for this square has no spawn named othainian_ibans_lair; it has rows named othainian (not othainian_ibans_lair) at level:x,z [1:10,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-othainian-ibans-lair"]
 status = "gap"
 see = "npcs/othainian_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-witchs-cat-ibans-lair"
 section = "spawns"
-claim = "Spawns of witchs_cat_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:19,58]"
-sources = ["void-npc"]
+claim = "Spawns of witchs_cat_ibans_lair inside this mapsquare (world x 2112-2175, z 4544-4607; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:19,58 (line 63)]. The 289 map file for this square has no spawn named witchs_cat_ibans_lair; it has rows named cavewitchcat (not witchs_cat_ibans_lair) at level:x,z [1:19,58] (1 rows in the file)"
+sources = ["s289-n", "void-npc-witchs-cat-ibans-lair"]
 status = "gap"
 see = "npcs/witchs_cat_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

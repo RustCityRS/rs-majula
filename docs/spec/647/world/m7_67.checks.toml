@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-pondskater-dungeoneering"
+claim_hash = "929e4b56e6"
+result = "ok"
+detail = "Void dungeoneering.npc-spawns.toml, working tree (commit e235f58 not verified; no git access): lines 194-196 are pondskater_dungeoneering at (471,4296), (471,4312), (471,4328) = local (23,8), (23,24), (23,40); 3 rows in the 448-511 / 4288-4351 bounds (lines 190-193 at y 4232-4280 and line 197 at y 4360 fall outside). No level field, so no level prefix. Numbers: 3 spawns, 23/8, 23/24, 23/40, lines 194/195/196, bounds 448/511/4288/4351 (bounds come from the feature header; the source rows fall within them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-2"
+claim_hash = "c82e1267ef"
+result = "ok"
+detail = "Void working tree (e235f58 not verified): lines 230-232 are pondskater_dungeoneering_2 at (472,4296), (472,4312), (472,4328) = local (24,8), (24,24), (24,40); 3 rows in bounds (lines 226-229 and 233 fall outside). No level field. Numbers: 3 spawns, 24/8, 24/24, 24/40, lines 230/231/232, bounds 448/511/4288/4351 (feature header; rows fall within them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-3"
+claim_hash = "7f5e10def4"
+result = "ok"
+detail = "Void working tree (e235f58 not verified): lines 266-268 are pondskater_dungeoneering_3 at (471,4295), (471,4311), (471,4327) = local (23,7), (23,23), (23,39); members=true on these rows; 3 rows in bounds (lines 262-265 and 269 fall outside). No level field. Numbers: 3 spawns, 23/7, 23/23, 23/39, lines 266/267/268, bounds 448/511/4288/4351 (feature header; rows fall within them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-4"
+claim_hash = "5d308cb483"
+result = "ok"
+detail = "Void working tree (e235f58 not verified): lines 302-304 are pondskater_dungeoneering_4 at (472,4295), (472,4311), (472,4327) = local (24,7), (24,23), (24,39); members=true on these rows; 3 rows in bounds (lines 298-301 and 305 fall outside). No level field. Numbers: 3 spawns, 24/7, 24/23, 24/39, lines 302/303/304, bounds 448/511/4288/4351 (feature header; rows fall within them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-1"
+claim_hash = "10a3b5c11e"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 not re-checked, Bash disabled). Lines 194-196 are pondskater_dungeoneering at x=471, y=4296/4312/4328, i.e. local 23,8 / 23,24 / 23,40 (471-448=23; 4296-4288=8, 4312->24, 4328->40). Grep for rand_fishing_keys_pondskater finds no row anywhere in ~/src/void. Numbers checked: lines 194, 195, 196, local 23, 8, 24, 40 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-2"
+claim_hash = "305a67c6f2"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 not re-checked, Bash disabled). Lines 230-232 are pondskater_dungeoneering_2 at x=472, y=4296/4312/4328, i.e. local 24,8 / 24,24 / 24,40. Grep finds no rand_fishing_keys_pondskater row in ~/src/void. Numbers checked: lines 230, 231, 232, local 24, 8, 24, 40 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-3"
+claim_hash = "044784124c"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 not re-checked, Bash disabled). Lines 266-268 are pondskater_dungeoneering_3 at x=471, y=4295/4311/4327, i.e. local 23,7 / 23,23 / 23,39. Grep finds no rand_fishing_keys_pondskater row in ~/src/void. Numbers checked: lines 266, 267, 268, local 23, 7, 23, 39 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-4"
+claim_hash = "0b78ab9f51"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 not re-checked, Bash disabled). Lines 302-304 are pondskater_dungeoneering_4 at x=472, y=4295/4311/4327, i.e. local 24,7 / 24,23 / 24,39. Grep finds no rand_fishing_keys_pondskater row in ~/src/void. Numbers checked: lines 302, 303, 304, local 24, 7, 24, 23, 39 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

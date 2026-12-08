@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-gnome-brimstail"
+claim_hash = "1bc3d90c9e"
+result = "ok"
+detail = "s289-n content/289/maps/n37_153.jm2 line 1: '0 22 18: gnome_brimstail' = level 0, x 22, z 18, one spawn. Matches the claim's count and tiles. Code-only source (289), not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-premade-choc-saturday"
+claim_hash = "91062ee83d"
+result = "ok"
+detail = "s289-o content/289/maps/o37_153.jm2 line 1: '0 19 18: premade_choc_saturday 1' = level 0, x 19, z 18, quantity 1. Matches the claim. Code-only source (289), not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-brimstail"
+claim_hash = "24f97276db"
+result = "ok"
+detail = "Void data/area/kandarin/tree_gnome_stronghold/brimstails_home/brimstails_home.npc-spawns.toml@e235f58 line 3: one row, id brimstail, x 2409, y 9817, no level field. Local x,z = 2409-2368 = 41, 9817-9792 = 25, matching [41,25 (line 3)]. Count 1 matches. Void is later code, judged on content only. The 289 n37_153.jm2 line 1 has gnome_brimstail (0 22 18), a different id, so it does not contradict the Void claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-premade-chocolate-saturday"
+claim_hash = "6389e8fd33"
+result = "ok"
+detail = "Void data/area/kandarin/tree_gnome_stronghold/brimstails_home/brimstails_home.item-spawns.toml@e235f58 line 3: one row, id premade_chocolate_saturday, x 2411, y 9818, delay = 100, no level field. Local x,z = 2411-2368 = 43, 9818-9792 = 26, matching [43,26 (line 3)]. Count 1 and delay 100 match. Void is later code, judged on content only. The item name is not checked against all.obj here, since that cache file was not opened."
+checked = "2026-12-07"
+by = "haiku-5.5"

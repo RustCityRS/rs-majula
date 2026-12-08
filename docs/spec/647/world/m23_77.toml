@@ -90,7 +90,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-golem-guard-uzer-mastaba"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-golems-remains-uzer-mastaba"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mom2-golem-head"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mom2-stone-golem"
 kind = "void"
 ref = "data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml@e235f58"
 
@@ -177,37 +192,41 @@ impl = "content/647/maps/l23_77.jm2:1"
 [[facts]]
 id = "npc-golem-guard-uzer-mastaba"
 section = "spawns"
-claim = "Spawns of golem_guard_uzer_mastaba: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,22]"
-sources = ["void-npc"]
+claim = "Spawns of golem_guard_uzer_mastaba inside this mapsquare (world x 1472-1535, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,22 (line 2)]"
+sources = ["void-npc-golem-guard-uzer-mastaba"]
 status = "gap"
 see = "npcs/golem_guard_uzer_mastaba"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golems-remains-uzer-mastaba"
 section = "spawns"
-claim = "Spawns of golems_remains_uzer_mastaba: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,29]"
-sources = ["void-npc"]
+claim = "Spawns of golems_remains_uzer_mastaba inside this mapsquare (world x 1472-1535, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,29 (line 3)]"
+sources = ["void-npc-golems-remains-uzer-mastaba"]
 status = "gap"
 see = "npcs/golems_remains_uzer_mastaba"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mom2-golem-head"
 section = "spawns"
-claim = "Spawns of mom2_golem_head: 647 file 1. Tiles (level:x,z): 647 [0:51,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1472-1535, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named mom2_golem_head; it has rows named golems_remains_uzer_mastaba (not mom2_golem_head) at Void local x,z (level: prefix only where the Void row has a level field) [51,29 (line 3)]"
+sources = ["void-npc-mom2-golem-head"]
+status = "gap"
 see = "npcs/mom2_golem_head"
 impl = "content/647/maps/n23_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mom2-stone-golem"
 section = "spawns"
-claim = "Spawns of mom2_stone_golem: 647 file 1. Tiles (level:x,z): 647 [0:11,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1472-1535, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named mom2_stone_golem; it has rows named golem_guard_uzer_mastaba (not mom2_stone_golem) at Void local x,z (level: prefix only where the Void row has a level field) [11,22 (line 2)]"
+sources = ["void-npc-mom2-stone-golem"]
+status = "gap"
 see = "npcs/mom2_stone_golem"
 impl = "content/647/maps/n23_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

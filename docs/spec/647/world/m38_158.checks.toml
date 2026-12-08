@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-dagannoth-egg"
+claim_hash = "dd49959523"
+result = "ok"
+detail = "Void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58: 31 dagannoth_egg rows fall inside world x 2432-2495, z 10112-10175 (lines 9-39; lines 7-8 at x 2546 are outside). Count 31 matches. Listed tiles match the rows once converted to local (x-2432, z-10112), e.g. line 9 (2444,10137) -> 12,25; line 35 (2447,10164) -> 15,52; line 39 (2467,10141) -> 35,29; line 19 (2469,10125) -> 37,13. No level field on these rows, matching the claim. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90"
+claim_hash = "0e84633e74"
+result = "ok"
+detail = "Void data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58: 54 dagannoth_waterbirth_melee_90 rows in lines 43-96 (Waterbirth Island Dungeon Entrance Hall), all within x 2432-2495, z 10112-10175. No other melee_90 rows in bounds (the lines 138-153 and 153 rows are at x about 1813-1864, outside). Count 54 matches. Listed tiles match once converted to local: line 43 (2443,10150) -> 11,38; line 44 (2444,10141) -> 12,29; line 62 (2464,10161) -> 32,49. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock"
+claim_hash = "0daf1f4383"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58: 7 'rock' rows (lines 8, 11, 13, 15, 16, 18, 19) fall inside x 2432-2495, z 10112-10175. Count 7 matches. Listed tiles match once converted to local: line 8 (2442,10159) -> 10,47; line 11 (2449,10160) -> 17,48; line 13 (2451,10165) -> 19,53; line 19 (2460,10153) -> 28,41. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-1"
+claim_hash = "0c4a9b005b"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58: 11 'rock_1' rows (lines 9, 10, 12, 14, 17, 20, 21, 22, 23, 24, 25) fall inside x 2432-2495, z 10112-10175. Count 11 matches. Listed tiles match once converted to local: line 9 (2443,10158) -> 11,46; line 10 (2443,10159) -> 11,47; line 25 (2472,10162) -> 40,50. Void is later code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-egg1"
+claim_hash = "b288a922ab"
+result = "ok"
+detail = "No row named dungeon_dagganoth_egg1 exists anywhere in ~/src/void (grep found no match). data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml has dagannoth_egg rows at absolute x,y; local = x-2432, y-10112. In-bounds rows are file lines 9-39 (31 rows), and all 20 listed match: line 9 2444,10137 -> 12,25; line 35 2447,10164 -> 15,52; line 34 2448,10166 -> 16,54; line 33 2449,10167 -> 17,55; line 11 2451,10134 -> 19,22; line 12 2452,10133 -> 20,21; line 10 2452,10136 -> 20,24; line 15 2454,10126 -> 22,14; line 14 2454,10129 -> 22,17; line 13 2454,10132 -> 22,20; line 37 2458,10147 -> 26,35; line 36 2458,10148 -> 26,36; line 16 2459,10127 -> 27,15; line 32 2459,10169 -> 27,57; line 31 2460,10169 -> 28,57; line 17 2462,10128 -> 30,16; line 18 2465,10125 -> 33,13; line 38 2466,10141 -> 34,29; line 39 2467,10141 -> 35,29; line 19 2469,10125 -> 37,13. Rows have no level field. Count 31 = 20 listed + 11 more. Read from the working tree, not checked out at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-mainroom"
+claim_hash = "bccb3bc26a"
+result = "ok"
+detail = "No row named dungeon_dagganoth_mainroom exists in ~/src/void. data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml has dagannoth_waterbirth_melee_90 rows under '#Waterbirth Island Dungeon (Entrance Hall)', file lines 43-96, all inside the square (local x 11-56, z 14-52). Checked: line 43 2443,10150 -> 11,38; line 44 2444,10141 -> 12,29; line 45 2445,10154 -> 13,42; line 46 2447,10140 -> 15,28; line 47 2451,10146 -> 19,34; line 48 2451,10161 -> 19,49; line 49 2454,10145 -> 22,33; line 50 2454,10149 -> 22,37; line 51 2455,10155 -> 23,43; line 52 2456,10136 -> 24,24; line 53 2457,10141 -> 25,29; line 54 2458,10156 -> 26,44; line 55 2459,10136 -> 27,24; line 56 2460,10131 -> 28,19; line 57 2461,10138 -> 29,26; line 58 2461,10163 -> 29,51; line 59 2463,10134 -> 31,22; line 60 2463,10158 -> 31,46; line 61 2464,10131 -> 32,19; line 62 2464,10161 -> 32,49. The 20 listed match and the total is 54 = 20 + 34 more. No level field on these rows. Read from the working tree, not checked out at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-inactive"
+claim_hash = "22effdb814"
+result = "ok"
+detail = "No row named horror_rockcrab_inactive exists in ~/src/void. data/entity/npc/animal/crab/crab.npc-spawns.toml has rows named 'rock' under '# Waterbirth Island Dungeon', file lines 8-19, which are the only in-bounds 'rock' rows. Checked: line 8 2442,10159 -> 10,47; line 11 2449,10160 -> 17,48; line 13 2451,10165 -> 19,53; line 15 2455,10164 -> 23,52; line 16 2456,10161 -> 24,49; line 18 2459,10166 -> 27,54; line 19 2460,10153 -> 28,41. All 7 listed match, no level field. Read from the working tree, not checked out at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-small-inactive"
+claim_hash = "785061de19"
+result = "ok"
+detail = "No row named horror_rockcrab_small_inactive exists in ~/src/void. data/entity/npc/animal/crab/crab.npc-spawns.toml has rows named 'rock_1' under '# Waterbirth Island Dungeon', file lines 9-25 (the in-bounds ones). Checked: line 9 2443,10158 -> 11,46; line 10 2443,10159 -> 11,47; line 12 2449,10164 -> 17,52; line 14 2454,10159 -> 22,47; line 17 2458,10160 -> 26,48; line 20 2460,10155 -> 28,43; line 21 2461,10154 -> 29,42; line 22 2464,10165 -> 32,53; line 23 2464,10167 -> 32,55; line 24 2470,10164 -> 38,52; line 25 2472,10162 -> 40,50. All 11 listed match, no level field. Read from the working tree, not checked out at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"

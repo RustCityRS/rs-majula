@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:dugupsoil2_soot"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-goblin-cook-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goblin-cook-recipe-for-disaster-2"
 kind = "void"
 ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
 
@@ -58,19 +63,19 @@ impl = "content/647/maps/l46_154.jm2:1"
 [[facts]]
 id = "npc-goblin-cook-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of goblin_cook_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,53]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_cook_recipe_for_disaster inside this mapsquare (world x 2944-3007, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,53 (line 13)]"
+sources = ["void-npc-goblin-cook-recipe-for-disaster"]
 status = "gap"
 see = "npcs/goblin_cook_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:38,53"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:38,53"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goblin-cook-recipe-for-disaster-2"
 section = "spawns"
-claim = "Spawns of goblin_cook_recipe_for_disaster_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,15]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_cook_recipe_for_disaster_2 inside this mapsquare (world x 2944-3007, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,15 (line 14)]"
+sources = ["void-npc-goblin-cook-recipe-for-disaster-2"]
 status = "gap"
 see = "npcs/goblin_cook_recipe_for_disaster_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,15"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

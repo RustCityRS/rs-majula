@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "59854e2f1c"
+result = "ok"
+detail = "Void data/area/tirannwn/iorwerth_camp/iorwerth_camp.npc-spawns.toml@e235f58 (read from working tree; git show unavailable): line 20 `{ id = \"butterfly_1\", x = 2016, y = 3242, members = true }`. Local x = 2016-1984 = 32, local z = 3242-3200 = 42, both inside the bounds 1984-2047 / 3200-3263. Count of in-bounds butterfly_1 rows = 1. The other butterfly_1 rows (lines 21-32, 75-76) have x >= 2176 and are outside this square. No level field, so no level prefix. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "6b2665f9b2"
+result = "ok"
+detail = "Void source void-npc-butterfly (iorwerth_camp.npc-spawns.toml, read from working tree, not commit e235f58 because git was unavailable). Scanning all 87 lines: no row has id exactly 'butterfly'. Rows with x 1984-2047 and y 3200-3263: only line 20, { id = 'butterfly_1', x = 2016, y = 3242, members = true }, which gives local [32,42] (2016-1984=32, 3242-3200=42). Lines 75 (x=2180, y=3203) and 76 (x=2216, y=3242) are outside the x range. Row has no level field, so no level prefix. Numbers: 1984, 2047, 3200, 3263 are the mapsquare bounds (31*64, 50*64, +63); they are not literal in the Void file, and the x=2016 and y=3242 row sits inside them. 32 and 42 are not literal in the file; they are derived local coordinates from line 20. 20 is the literal line number. Void is later code, so no source-late judgement applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

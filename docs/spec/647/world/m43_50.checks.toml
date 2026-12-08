@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-brimhavencartdriver"
+claim_hash = "102fe99f83"
+result = "ok"
+detail = "289 content/289/maps/n43_50.jm2 line 7: '0 27 11: brimhavencartdriver'. It is the only brimhavencartdriver row in the file, so the claim of 1 spawn at level 0 (27,11) matches. 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-customs-officer"
+claim_hash = "6e2ad1750c"
+result = "ok"
+detail = "289 content/289/maps/n43_50.jm2 lines 4-6: '0 20 25: customs_officer', '0 20 31: customs_officer', '0 21 29: customs_officer'. Three spawns at the listed tiles, matching the claim. 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "91a7b8dcf5"
+result = "ok"
+detail = "289 content/289/maps/n43_50.jm2 lines 1-2: '0 15 4: jungle_spider' and '0 16 10: jungle_spider'. Two spawns at level 0 (15,4) and (16,10), matching the claim. 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-garth-brimhaven"
+claim_hash = "5fd0b9964a"
+result = "ok"
+detail = "void brimhaven.npc-spawns.toml line 37: garth_brimhaven x=2766 y=3212, local (14,12). It is the only Void garth_brimhaven row in this square. 289 n43_50.jm2 has no garth_brimhaven spawn. Void working tree read, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-my-arm-brimhaven"
+claim_hash = "4530c33473"
+result = "ok"
+detail = "void brimhaven.npc-spawns.toml line 44: my_arm_brimhaven x=2772 y=3223, local (20,23). It is the only Void my_arm_brimhaven row in this square. 289 n43_50.jm2 has no my_arm_brimhaven spawn. Void working tree read, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-praistan-ebola"
+claim_hash = "12e9727478"
+result = "ok"
+detail = "void brimhaven.npc-spawns.toml line 43: praistan_ebola x=2799 y=3202, local (47,2). It is the only Void praistan_ebola row in this square. 289 n43_50.jm2 has no praistan_ebola spawn. Void working tree read, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "167597dce7"
+result = "ok"
+detail = "289 n43_50.jm2 line 3: '0 20 9: snake' (289 count 1, local [0:20,9]). Void brimhaven.npc-spawns.toml line 23: snake x=2772 y=3209, local (20,9); Void snakes on other lines lie outside z 3200-3263, so Void count 1. Void working tree read, not the e235f58 blob (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-brimhaven"
+claim_hash = "53c041e57d"
+result = "ok"
+detail = "Void data/area/karamja/brimhaven/brimhaven.npc-spawns.toml line 61: { id = 'tool_leprechaun_brimhaven', x = 2764, y = 3210 }. Only match in the file. Local to square base (2752, 3200): 12,10. Matches claim. 289 content/289/maps/n43_50.jm2 has 7 lines (jungle_spider, snake, customs_officer x3, brimhavencartdriver), no tool_leprechaun_brimhaven. 647 content/647 has no match for the name. Void commit e235f58 not verified (Bash unavailable); working-tree copy used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-black"
+claim_hash = "90c4a3d55a"
+result = "ok"
+detail = "Void data/area/karamja/brimhaven/brimhaven.npc-spawns.toml line 25: { id = 'trader_crewmember_black', x = 2760, y = 3239 }. Only match in the file. Local to square base (2752, 3200): 8,39. Matches claim. 289 content/289/maps/n43_50.jm2 has no trader_crewmember_black. 647 content/647 has no match. Void commit e235f58 not verified (Bash unavailable); working-tree copy used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-blue"
+claim_hash = "33f1881112"
+result = "ok"
+detail = "Void data/area/karamja/brimhaven/brimhaven.npc-spawns.toml line 24: { id = 'trader_crewmember_blue', x = 2759, y = 3239 }. Only match in the file. Local to square base (2752, 3200): 7,39. Matches claim. 289 content/289/maps/n43_50.jm2 has no trader_crewmember_blue. 647 content/647 has no match. Void commit e235f58 not verified (Bash unavailable); working-tree copy used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-customs-officer-brimhaven"
+claim_hash = "cd777fb033"
+result = "ok"
+detail = "Void brimhaven.npc-spawns.toml line 41: customs_officer_brimhaven at world 2772,3225 = local 20,25; no level field, so no prefix; no other in-bounds row has this name, so count 1. 289 n43_50.jm2 lines 4-6: customs_officer at 0 20 25, 0 20 31, 0 21 29 (3 rows); no row named customs_officer_brimhaven. Caveat: the bounds 2752-2815 / 3200-3263 appear in neither source; they follow from the square name n43_50 (43*64=2752, 50*64=3200), and the in-bounds Void row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-gardener-spirit-tree-3"
+claim_hash = "d07afa1a15"
+result = "ok"
+detail = "289 n43_50.jm2: no row named farming_gardener_spirit_tree_3. Void brimhaven.npc-spawns.toml: no row with that name; line 43 praistan_ebola at world 2799,3202 = local 47,2, the only in-bounds row at that tile. Caveat: bounds as in npc-customs-officer-brimhaven."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hajedy-brimhaven"
+claim_hash = "083c157723"
+result = "ok"
+detail = "Void line 45: hajedy_brimhaven at world 2779,3211 = local 27,11; only row with that name, count 1. 289 n43_50.jm2 line 7: 0 27 11 brimhavencartdriver; no hajedy_brimhaven row. Ambiguity: the claim's '(1 rows in the file)' is read as the count of brimhavencartdriver rows (1); the file has 7 rows in total. Caveat: bounds as in npc-customs-officer-brimhaven."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "ce2881e20a"
+result = "ok"
+detail = "Void lines 47 and 48: jungle_spider_hazelmeres_island at world 2767,3204 = local 15,4 and world 2768,3210 = local 16,10; count 2, no level fields. 289 n43_50.jm2 line 1: 0 15 4 jungle_spider; line 2: 0 16 10 jungle_spider (2 rows); no row named jungle_spider_hazelmeres_island. Caveat: bounds as in npc-customs-officer-brimhaven."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man1"
+claim_hash = "3560a058d0"
+result = "ok"
+detail = "Void line 25: trader_crewmember_black at world 2760,3239 = local 8,39; no row named sailing_transport_trader_stan_crew_man1. 289 n43_50.jm2: no row with that name. Caveat: bounds as in npc-customs-officer-brimhaven."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman3"
+claim_hash = "09bb52acb1"
+result = "ok"
+detail = "Void line 24: trader_crewmember_blue at world 2759,3239 = local 7,39; no row named sailing_transport_trader_stan_crew_woman3. 289 n43_50.jm2: no row with that name. Caveat: bounds as in npc-customs-officer-brimhaven."
+checked = "2026-12-08"
+by = "haiku-5.5"

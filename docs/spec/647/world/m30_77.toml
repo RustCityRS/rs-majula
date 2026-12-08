@@ -70,12 +70,42 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-blast-furnace-foreman"
 kind = "void"
 ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-blast-furnace-instructor"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jorzik"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ordan"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smithing-guild-buyer"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smithing-guild-ore-seller"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-bucket"
+kind = "void"
+ref = "data/minigame/blast_furnace/blast_furnace.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-spade"
 kind = "void"
 ref = "data/minigame/blast_furnace/blast_furnace.item-spawns.toml@e235f58"
 
@@ -180,76 +210,82 @@ impl = "content/647/maps/l30_77.jm2:1"
 [[facts]]
 id = "npc-blast-furnace-foreman"
 section = "spawns"
-claim = "Spawns of blast_furnace_foreman: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,30]"
-sources = ["void-npc"]
+claim = "Spawns of blast_furnace_foreman inside this mapsquare (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,30 (line 2)]"
+sources = ["void-npc-blast-furnace-foreman"]
 status = "gap"
 see = "npcs/blast_furnace_foreman"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blast-furnace-instructor"
 section = "spawns"
-claim = "Spawns of blast_furnace_instructor: 647 file 1. Tiles (level:x,z): 647 [0:24,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named blast_furnace_instructor; it has rows named blast_furnace_foreman (not blast_furnace_instructor) at Void local x,z (level: prefix only where the Void row has a level field) [24,30 (line 2)]"
+sources = ["void-npc-blast-furnace-instructor"]
+status = "gap"
 see = "npcs/blast_furnace_instructor"
 impl = "content/647/maps/n30_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jorzik"
 section = "spawns"
-claim = "Spawns of jorzik: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,40]"
-sources = ["void-npc"]
+claim = "Spawns of jorzik inside this mapsquare (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,40 (line 4)]"
+sources = ["void-npc-jorzik"]
 status = "gap"
 see = "npcs/jorzik"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ordan"
 section = "spawns"
-claim = "Spawns of ordan: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,38]"
-sources = ["void-npc"]
+claim = "Spawns of ordan inside this mapsquare (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,38 (line 3)]"
+sources = ["void-npc-ordan"]
 status = "gap"
 see = "npcs/ordan"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-smithing-guild-buyer"
 section = "spawns"
-claim = "Spawns of smithing_guild_buyer: 647 file 1. Tiles (level:x,z): 647 [0:19,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named smithing_guild_buyer; it has rows named jorzik (not smithing_guild_buyer) at Void local x,z (level: prefix only where the Void row has a level field) [19,40 (line 4)]"
+sources = ["void-npc-smithing-guild-buyer"]
+status = "gap"
 see = "npcs/smithing_guild_buyer"
 impl = "content/647/maps/n30_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-smithing-guild-ore-seller"
 section = "spawns"
-claim = "Spawns of smithing_guild_ore_seller: 647 file 1. Tiles (level:x,z): 647 [0:16,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named smithing_guild_ore_seller; it has rows named ordan (not smithing_guild_ore_seller) at Void local x,z (level: prefix only where the Void row has a level field) [16,38 (line 3)]"
+sources = ["void-npc-smithing-guild-ore-seller"]
+status = "gap"
 see = "npcs/smithing_guild_ore_seller"
 impl = "content/647/maps/n30_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "item-bucket"
 section = "spawns"
-claim = "Ground spawns of bucket: 647 0, Void 1. 647 has none; Void [0:23,28] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of bucket inside this mapsquare (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,28 (line 4)]; Void rows give delay = 100"
+sources = ["void-item-bucket"]
 status = "gap"
 see = "items/bucket"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:23,28; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:23,28; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-spade"
 section = "spawns"
-claim = "Ground spawns of spade: 647 0, Void 1. 647 has none; Void [0:31,36] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of spade inside this mapsquare (world x 1920-1983, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,36 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-spade"]
 status = "gap"
 see = "items/spade"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:31,36"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:31,36"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

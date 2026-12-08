@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-guardian-sphere-dungeoneering"
+claim_hash = "871f971e2e"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree, not the e235f58 blob; Bash is disabled so the commit could not be checked). Rows with id guardian_sphere_dungeoneering are at lines 38-52. Lines 44, 45, 46 are x=247 y=4554, 4570, 4586. Those are the only rows inside world x 192-255, z 4544-4607, so the count is 3. Local coordinates: 247-192=55; 4554-4544=10, 4570-4544=26, 4586-4544=42, giving [55,10] [55,26] [55,42]. The rows have no level field, so no level prefix. Void is not 2011 evidence, so the fact stays a gap per its status and needs field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-sphere-guardian"
+claim_hash = "1c0578f1ac"
+result = "ok"
+detail = "Void working tree (~/src/void): a repo-wide search for rand_sphere_guardian returns no matches, so no such row exists. data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 44-46 are { id = \"guardian_sphere_dungeoneering\", x = 247, y = 4554 / 4570 / 4586 }. Local coords are x-192 and y-4544 for square (3,71): x 247-192=55; y 4554-4544=10, 4570-4544=26, 4586-4544=42, giving [55,10] [55,26] [55,42]. Caveat: source pinned at e235f58 was not checked. Git is disabled in this session, so I read the working tree, which may differ from that commit. Bounds 192/255/4544/4607 come from the square definition, not the source file."
+checked = "2026-12-08"
+by = "haiku-5.5"

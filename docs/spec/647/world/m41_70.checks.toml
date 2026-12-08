@@ -1,0 +1,26 @@
+[[checks]]
+fact = "npc-mm-daero"
+claim_hash = "1d8042406b"
+result = "ok"
+detail = "289 content/289/maps/n41_70.jm2 line 1: '0 24 34: mm_daero'. That is one spawn at level 0, [0:24,34]. No 2011 date applies, since 289 is later code cited to fill the gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-waydar"
+claim_hash = "73485264ba"
+result = "ok"
+detail = "289 content/289/maps/n41_70.jm2 line 2: '0 24 39: mm_waydar'. That is one spawn at level 0, [0:24,39]. No 2011 date applies, since 289 is later code cited to fill the gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-daero"
+claim_hash = "97637fdc2b"
+result = "ok"
+detail = "Void data/quest/members/monkey_madness/gnome_glider_hangar.npc-spawns.toml@e235f58 line 12: { id = 'daero', x = 2648, y = 4519 }. 2648-2624 = 24 and 4519-4480 = 39, so local 24,39. Line 13 (daero at 2392,9895) is outside the square and is excluded. The row has no level field, so no level prefix. Count of in-square daero rows = 1. Numbers checked: 2624, 2687, 4480, 4543 (square bounds, as stated in the claim header), 24, 39, line 12, 1. Not settled by the 289 source: content/289/maps/n41_70.jm2 has no row named daero. Line 1 is '0 24 34: mm_daero' and line 2 is '0 24 39: mm_waydar', so the 289 file puts an mm_daero at 24,34 rather than 24,39. The claim's statement that the 289 file has an mm_waydar at 24,39 and no row named daero is accurate."
+checked = "2026-12-08"
+by = "haiku-5.5"

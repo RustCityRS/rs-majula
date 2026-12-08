@@ -1,0 +1,570 @@
+[[checks]]
+fact = "npc-betty"
+claim_hash = "d31e4b9d9d"
+result = "ok"
+detail = "s289-n content/289/maps/n47_50.jm2 line 2: \"0 4 59: betty\" gives level 0, local (4,59); only betty line in the file. Claim concerns 289 only, so no Void check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brian"
+claim_hash = "0979c9df3c"
+result = "ok"
+detail = "s289-n line 12: \"0 20 50: brian\" gives level 0, local (20,50); only brian line in the file. Claim concerns 289 only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-tobias"
+claim_hash = "2cc9ac2a8b"
+result = "ok"
+detail = "s289-n line 10: \"0 20 16: captain_tobias\" gives level 0, local (20,16); only captain_tobias line in the file. Claim concerns 289 only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-klarense"
+claim_hash = "9cc1660b16"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 line 16: '0 39 4: klarense' (level 0, local 39,4). It is the only klarense line in the file, so the count of 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-redbeard-frank"
+claim_hash = "271936d08f"
+result = "ok"
+detail = "289 n47_50.jm2 line 18: '0 45 50: redbeard_frank' (level 0, local 45,50). Only 289 spawn for this name in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rustyanchor-bartender"
+claim_hash = "ce2c06df3e"
+result = "ok"
+detail = "289 n47_50.jm2 line 14: '0 37 57: rustyanchor_bartender' (level 0, local 37,57). Only 289 spawn for this name in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-lorris"
+claim_hash = "06cde9e252"
+result = "ok"
+detail = "289 n47_50.jm2 line 11: '0 20 21: seaman_lorris' (level 0, local 20,21). Only 289 spawn for this name in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-thresnor"
+claim_hash = "db699268e5"
+result = "ok"
+detail = "289 n47_50.jm2 line 9: '0 18 17: seaman_thresnor' (level 0, local 18,17). Only 289 spawn for this name in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipmonk"
+claim_hash = "262f12339f"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 lines 13, 15, 17 are '0 37 36: shipmonk', '0 38 34: shipmonk', '0 41 35: shipmonk'. A full-file grep finds no other shipmonk line, so 3 spawns at [0:37,36 0:38,34 0:41,35]. Void file has no shipmonk entry; not needed for this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief1"
+claim_hash = "50174e5e62"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 lines 6 and 7: '0 6 32: thief1' and '0 8 32: thief1'. Full-file grep finds exactly these two thief1 lines -> 2 spawns at [0:6,32 0:8,32]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bolt"
+claim_hash = "4fc36474b1"
+result = "ok"
+detail = "s289-o content/289/maps/o47_50.jm2 line 2 '1 8 44: bolt 1' and line 3 '1 20 59: bolt 1' (two 289 bolt spawns at level 1, 8,44 and 20,59). No Void row for 'bolt' in this square; the Void bronze_bolts rows are a different item. 289 is later code, not dated; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ahab-port-sarim"
+claim_hash = "e63a1ee7f3"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 36: ahab_port_sarim x=3049 y=3256, no level field. Local x,z = 3049-3008=41, 3256-3200=56. Void count 1 (one row). 289 n47_50.jm2 has no ahab_port_sarim row. Numbers checked: 1, 41, 56, 36. Working-tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bellemorde-port-sarim"
+claim_hash = "86965e6d17"
+result = "ok"
+detail = "Void line 42: bellemorde_port_sarim x=3019 y=3233, no level field. Local 11,33. Void count 1. 289 has no bellemorde_port_sarim row. Numbers checked: 1, 11, 33, 42. Working-tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brian-port-sarim"
+claim_hash = "429325d9de"
+result = "ok"
+detail = "Void line 57: brian_port_sarim x=3025 y=3249, no level field. Local 17,49. Void count 1. 289 has no brian_port_sarim row (289 has 'brian' at '0 20 50', not claimed). Numbers checked: 1, 17, 49, 57. Working-tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cabin-boy-jenkins"
+claim_hash = "29c2a72980"
+result = "ok"
+detail = "289 line 19: '1 38 7: cabin_boy_jenkins' (level 1, local 38,7; 289 count 1). Void line 73: cabin_boy_jenkins x=3048 y=3208, no level field, local 40,8; Void count 1. Numbers checked: 1, 1, 38, 7, 40, 8, 73. Working-tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-port-sarim"
+claim_hash = "04f1e23a8f"
+result = "ok"
+detail = "Void line 25: captain_korasi_port_sarim x=3029 y=3205, no level field. Local 21,5. Void count 1. 289 has no captain_korasi_port_sarim row. Numbers checked: 1, 21, 5, 25. Working-tree copy, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-commander-korasi-port-sarim"
+claim_hash = "d1df621aa8"
+result = "ok"
+detail = "s289-n: no commander_korasi_port_sarim entry. void port_sarim.npc-spawns.toml line 22: commander_korasi_port_sarim x=3042,y=3203 (local 34,3), one row. Numbers: 34, 3, line 22, count 1 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunken-sailor"
+claim_hash = "d7684a8e54"
+result = "ok"
+detail = "s289-n: no drunken_sailor entry. void port_sarim.npc-spawns.toml line 27: drunken_sailor x=3054,y=3254 (local 46,54), one row. Numbers: 1, 46, 54, line 27 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunken-sailor-2"
+claim_hash = "e499b9e5a7"
+result = "ok"
+detail = "s289-n: no drunken_sailor_2 entry. void port_sarim.npc-spawns.toml line 28: drunken_sailor_2 x=3055,y=3254 (local 47,54), one row. Numbers: 1, 47, 54, line 28 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-felkrash-rat-pits"
+claim_hash = "e2b9d0e5ef"
+result = "ok"
+detail = "s289-n: no felkrash_rat_pits entry. void port_sarim.npc-spawns.toml line 44: felkrash_rat_pits x=3016,y=3234 (local 8,34), one row. Numbers: 1, 8, 34, line 44 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frizzy-skernip"
+claim_hash = "669ed0a039"
+result = "ok"
+detail = "s289-n: no frizzy_skernip entry. void port_sarim.npc-spawns.toml line 53: frizzy_skernip x=3060,y=3256 (local 52,56), one row. Numbers: 1, 52, 56, line 53 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gerrant"
+claim_hash = "aa03b76694"
+result = "ok"
+detail = "s289-n line 3: '0 5 25: gerrant' (level 0, 5,25), one entry. void port_sarim.npc-spawns.toml line 56: gerrant x=3013,y=3225 (local 5,25), one row. Numbers: 1, 0, 5, 25, line 56 match; bounds are square scope. Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grum"
+claim_hash = "e973a682d9"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 line 4 '0 5 48: grum' gives 289 1 at [0:5,48]. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 54 is the only grum row: x=3013, y=3248 gives local [5,48], no level field, Void 1. Numbers checked: 289 1, Void 1, [0:5,48], [5,48], line 54. Read from the working-tree copy, not @e235f58. Later code, so this does not establish 2011 presence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jack-seagull"
+claim_hash = "0e5fbb204f"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 has no jack_seagull row (lines 1-19 are woman, betty, gerrant, grum, wydin, thief1, thief1, man, seaman_thresnor, captain_tobias, seaman_lorris, brian, shipmonk, rustyanchor_bartender, shipmonk, klarense, shipmonk, redbeard_frank, cabin_boy_jenkins). Void npc-spawns.toml line 34 is the only jack_seagull row: x=3047, y=3256 gives local [39,56], Void 1. Numbers checked: 39, 56, line 34, Void 1. Working-tree copy, not @e235f58. Later code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-port-sarim"
+claim_hash = "007542451b"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 has no jessika_port_sarim row. Void npc-spawns.toml line 26 is the only jessika_port_sarim row: x=3029, y=3206 gives local [21,6], Void 1. Numbers checked: 21, 6, line 26, Void 1. Working-tree copy, not @e235f58. Later code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lady-table-port-sarim"
+claim_hash = "5bb531fe05"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 has no lady_table_port_sarim row. Void npc-spawns.toml line 23 is the only lady_table_port_sarim row: x=3043, y=3203 gives local [35,3], Void 1. Numbers checked: 35, 3, line 23, Void 1. Working-tree copy, not @e235f58. Later code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-longbow-ben"
+claim_hash = "e09ca8bcdc"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 has no longbow_ben row. Void npc-spawns.toml line 35 is the only longbow_ben row: x=3047, y=3255 gives local [39,55], Void 1. Numbers checked: 39, 55, line 35, Void 1. Working-tree copy, not @e235f58. Later code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "8c9a75e479"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 line 8 '0 9 38: man' gives 289 1 at [0:9,38]. Void npc-spawns.toml line 20 is the only man row (not woman): x=3017, y=3238 gives local [9,38], Void 1. Numbers checked: 289 1, Void 1, [0:9,38], [9,38], line 20. Working-tree copy, not @e235f58. Later code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger"
+claim_hash = "d8e2797ebb"
+result = "ok"
+detail = "Numbers: Void 1 (exactly one row id='mugger', void port_sarim.npc-spawns.toml line 29, x=3011 y=3255 -> local 3,55); tile 3,55 (line 29) matches; line 29 matches; bounds 3008-3071 / 3200-3263 contain 3011 / 3255. 289 n47_50.jm2 has no mugger row (grep). Void 'mugger_port_sarim' (line 39) is a different name and is not counted. Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-port-sarim"
+claim_hash = "3595d08592"
+result = "ok"
+detail = "Numbers: Void 1 (one row id='mysterious_ghost_port_sarim', void line 30, x=3044 y=3204 -> local 36,4); tile 36,4 (line 30) matches; line 30 matches. 289 n47_50.jm2 has no ghost row (grep 'ghost' empty). Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ned-port-sarim"
+claim_hash = "9b5971f90c"
+result = "ok"
+detail = "Numbers: Void 1 (one row id='ned_port_sarim', void line 59, x=3048 y=3207 level=1 -> level 1, local 40,7); claim '1:40,7 (line 59)' matches, including the level prefix. 289 n47_50.jm2 has no ned row (grep 'ned' empty). Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-redbeard-frank-port-sarim"
+claim_hash = "b1377d4000"
+result = "ok"
+detail = "Numbers: Void 1 (one row id='redbeard_frank_port_sarim', void line 46, x=3054 y=3247 -> local 46,47); claim '46,47 (line 46)' matches. 289 n47_50.jm2 has 'redbeard_frank' at line 18 (0 45 50) but no row named redbeard_frank_port_sarim, which is what the claim states. Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-port-sarim"
+claim_hash = "12d409c2f6"
+result = "ok"
+detail = "Numbers: Void 6 rows named seagull_port_sarim (void lines 60-65): l60 3027,3204 -> 19,4; l61 3028,3202 -> 20,2; l62 3028,3232 -> 20,32; l63 3028,3235 -> 20,35; l64 3030,3236 -> 22,36; l65 3031,3203 -> 23,3. All six match the claim, including the line numbers. seagull_port_sarim_2 (lines 66-68) is a different name and is not counted. 289 n47_50.jm2 has no seagull row (grep). Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seagull-port-sarim-2"
+claim_hash = "9acb6c7abd"
+result = "ok"
+detail = "Numbers: Void 3 rows named seagull_port_sarim_2 (void lines 66-68): l66 3029,3203 -> 21,3; l67 3029,3236 -> 21,36; l68 3049,3202 -> 41,2. All three match the claim. 289 n47_50.jm2 has no seagull row (grep). Void copy is the working tree, not e235f58 checked out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tiffy-port-sarim"
+claim_hash = "6f9d1f0fdb"
+result = "ok"
+detail = "Void line 24: { id = \"sir_tiffy_port_sarim\", x = 3039, y = 3202 } = local 31,2; one row. 289 n47_50.jm2 (full file read): no sir_tiffy_port_sarim spawn. Numbers: count 1, 31, 2, line 24 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squire-port-sarim"
+claim_hash = "e7a90b6cea"
+result = "ok"
+detail = "Void line 50: { id = \"squire_port_sarim\", x = 3041, y = 3202 } = local 33,2; one row. 289 n47_50.jm2 (full file read): no squire_port_sarim spawn. Numbers: count 1, 33, 2, line 50 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thaki-the-delivery-dwarf"
+claim_hash = "0d43834826"
+result = "ok"
+detail = "Void line 70: { id = \"thaki_the_delivery_dwarf\", x = 3050, y = 3259 } = local 42,59; one row. 289 n47_50.jm2 (full file read): no thaki_the_delivery_dwarf spawn. Numbers: count 1, 42, 59, line 70 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-face-port-sarim"
+claim_hash = "4f4f388b54"
+result = "ok"
+detail = "Void line 43: { id = \"the_face_port_sarim\", x = 3019, y = 3231 } = local 11,31; one row. 289 n47_50.jm2 (full file read): no the_face_port_sarim spawn. Numbers: count 1, 11, 31, line 43 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun"
+claim_hash = "d8bfa41c03"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml@e235f58 line 45: tool_leprechaun at x=3064 y=3255, which is local 56,55. It is the only such row. Grep of 289 n47_50.jm2 finds no tool_leprechaun. Numbers checked: 56, 55, 45 (line), 1 (count), 3008, 3200, 3064, 3255."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman"
+claim_hash = "bc07a489ee"
+result = "ok"
+detail = "289 n47_50.jm2 line 1: '0 3 36: woman'; grep shows it is the only woman row (count 1). Void port_sarim.npc-spawns.toml@e235f58 line 51: woman at x=3011 y=3236, which is local 3,36; only one such row. Numbers checked: 3, 36, 51 (line), 1 (count), 0 (level), 3008, 3200, 3011, 3236."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wydin"
+claim_hash = "e9f4d66214"
+result = "ok"
+detail = "289 n47_50.jm2 line 5: '0 6 4: wydin'; only wydin row (count 1). Void port_sarim.npc-spawns.toml@e235f58 line 55: wydin at x=3014 y=3204, which is local 6,4; only one such row. Numbers checked: 6, 4, 55 (line), 1 (count), 0 (level), 3008, 3200, 3014, 3204."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ahabs-beer"
+claim_hash = "2066f3f927"
+result = "ok"
+detail = "Void port_sarim.item-spawns.toml@e235f58 line 8: ahabs_beer at x=3049 y=3257, which is local 41,57; only one such row (count 1). No delay field is claimed. Numbers checked: 41, 57, 8 (line), 1 (count), 3008, 3200, 3049, 3257."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-banana"
+claim_hash = "27e2ce6de4"
+result = "ok"
+detail = "Void port_sarim.item-spawns.toml@e235f58 line 5: banana at x=3009 y=3207, which is local 1,7; only one such row (count 1). Line 5 has delay = 100. Numbers checked: 1, 7, 5 (line), 1 (count), 100 (delay), 3008, 3200, 3009, 3207."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-bolts"
+claim_hash = "c2eeecb05e"
+result = "ok"
+detail = "Void port_sarim.item-spawns.toml@e235f58: line 7 bronze_bolts at x=3016 y=3244, level 1, local 8,44, delay 100. Line 6 bronze_bolts at x=3028 y=3259, level 1, local 20,59, delay 100. Count is 2. Numbers checked: 1 (level), 8, 44, 7 (line), 20, 59, 6 (line), 2 (count), 100 (delay), 3008, 3200, 3016, 3244, 3028, 3259."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-white-apron"
+claim_hash = "a5cc9aa9f6"
+result = "ok"
+detail = "289 o47_50.jm2 line 1: '0 2 8: white_apron 1'; only white_apron row in that file (count 1). Void port_sarim.item-spawns.toml@e235f58 line 4: white_apron at x=3009 y=3204, which is local 1,4; only one such row, delay 100. Numbers checked: 0 (level), 2, 8, 1 (count), 1, 4, 4 (line), 100 (delay), 3008, 3200, 3009, 3204."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-white-apron-port-sarim"
+claim_hash = "7062cf5e2f"
+result = "ok"
+detail = "Void port_sarim.item-spawns.toml@e235f58 line 3: white_apron_port_sarim at x=3016 y=3229, which is local 8,29; only one such row, delay 100. Numbers checked: 8, 29, 3 (line), 1 (count), 100 (delay), 3008, 3200, 3016, 3229."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bartender-rusty-anchor-inn-3"
+claim_hash = "83677068b1"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 21: bartender_rusty_anchor_inn_3 at x=3045,y=3257 gives local 37,57 (3045-3008, 3257-3200); one row. 289 content/289/maps/n47_50.jm2 line 14: '0 37 57: rustyanchor_bartender', one row; no bartender_rusty_anchor_inn_3 in the 289 file. Numbers checked: 37, 57, line 21, 14, 1, 0. Void commit e235f58 not compared to working copy (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-betty-port-sarim"
+claim_hash = "db1a4069bc"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 58: betty_port_sarim at x=3012,y=3259 gives local 4,59; one row. 289 n47_50.jm2 line 2: '0 4 59: betty', one row; no betty_port_sarim in the 289 file. Numbers checked: 4, 59, line 58, 2, 1, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-tobias-1"
+claim_hash = "def59d09e3"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 47: captain_tobias_1 at x=3028,y=3216 gives local 20,16; one row. 289 n47_50.jm2 line 10: '0 20 16: captain_tobias', one row; no captain_tobias_1 in the 289 file. Numbers checked: 20, 16, line 47, 10, 1, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-tobias-11703"
+claim_hash = "3867963d2c"
+result = "ok"
+detail = "289 n47_50.jm2 line 10: '0 20 16: captain_tobias', one row; no captain_tobias_11703 in the 289 file. Void port_sarim.npc-spawns.toml line 47: captain_tobias_1 at local 20,16 (no captain_tobias_11703 row; grep confirmed). Numbers checked: 20, 16, 10, 47, 1, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-catcon-npc-delivery-dwarf"
+claim_hash = "b3c82669c3"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 70: thaki_the_delivery_dwarf at x=3050,y=3259 gives local 42,59; no catcon_npc_delivery_dwarf row (grep confirmed). 289 n47_50.jm2 has no catcon_npc_delivery_dwarf. Numbers checked: 42, 59, line 70."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-catcon-sleeping-drunken-sailor"
+claim_hash = "7001662439"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 27: drunken_sailor at x=3054,y=3254 gives local 46,54. Line 28 also has drunken_sailor_2 at local 47,54, which the claim does not mention. No catcon_sleeping_drunken_sailor in Void (grep confirmed); no drunken_sailor in the 289 file. Numbers checked: 46, 54, line 27."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-gardener-spirit-tree-1"
+claim_hash = "3a90626af8"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 53: frizzy_skernip at x=3060,y=3256 gives local 52,56. No farming_gardener_spirit_tree_1 in Void (grep confirmed); none in the 289 file. Numbers checked: 52, 56, line 53."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun"
+claim_hash = "e2ad32e4cc"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 45: tool_leprechaun at x=3064,y=3255 gives local 56,55. No farming_tools_leprechaun in Void (grep confirmed); none in the 289 file. Numbers checked: 56, 55, line 45."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gerrant-npc"
+claim_hash = "fa285ad5fe"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 56: gerrant at x=3013,y=3225 gives local 5,25; one row. 289 n47_50.jm2 line 3: '0 5 25: gerrant', one row. No gerrant_npc in either source (grep confirmed). Numbers checked: 5, 25, line 56, 3, 1, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-klarense-port-sarim"
+claim_hash = "d238fdded6"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 71: klarense_port_sarim at x=3047,y=3204 gives local 39,4; one row. 289 n47_50.jm2 line 16: '0 39 4: klarense', one row; no klarense_port_sarim in the 289 file. Numbers checked: 39, 4, line 71, 16, 1, 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-entrana-port-sarim-ginger"
+claim_hash = "f8594658f1"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 69: monk_of_entrana_port_sarim_ginger at world 3045,3236 = local 37,36 (origin 3008,3200 implied by the coords; not stated in either source). 289 n47_50.jm2 has no monk_of_entrana row (grep); it has shipmonk at 0 37 36 (line 13)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-entrana-port-sarim-grey"
+claim_hash = "b094ea2530"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 40: monk_of_entrana_port_sarim_grey at world 3046,3234 = local 38,34. 289 n47_50.jm2 has no monk_of_entrana row (grep); it has shipmonk at 0 38 34 (line 15)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-of-entrana-port-sarim-white"
+claim_hash = "b1439741d4"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 41: monk_of_entrana_port_sarim_white at world 3049,3235 = local 41,35. 289 n47_50.jm2 has no monk_of_entrana row (grep); it has shipmonk at 0 41 35 (line 17)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerwatchtower"
+claim_hash = "13a023efbd"
+result = "ok"
+detail = "289 n47_50.jm2: grep for mournerwatchtower returns no match. Void data/ grep for mournerwatchtower returns no match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sarim-pub-drinker-1"
+claim_hash = "cdf902ccb4"
+result = "ok"
+detail = "289 n47_50.jm2: grep for sarim_pub_drinker returns no match. Void port_sarim.npc-spawns.toml line 34: jack_seagull at world 3047,3256 = local 39,56; no sarim_pub_drinker row in Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sarim-pub-drinker-2"
+claim_hash = "1469724c49"
+result = "ok"
+detail = "289 n47_50.jm2: grep for sarim_pub_drinker returns no match. Void port_sarim.npc-spawns.toml line 35: longbow_ben at world 3047,3255 = local 39,55; no sarim_pub_drinker row in Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-lorris-1"
+claim_hash = "8b0ab98aeb"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 48: seaman_lorris_1 at world 3028,3221 = local 20,21. 289 n47_50.jm2 line 11 has seaman_lorris at 0 20 21 (only seaman_lorris row in the file, grep); no seaman_lorris_1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-lorris-11704"
+claim_hash = "43a92cfa6f"
+result = "ok"
+detail = "289 n47_50.jm2 line 11: seaman_lorris at 0 20 21 (only seaman_lorris row, grep); no seaman_lorris_11704 row. Void port_sarim.npc-spawns.toml line 48: seaman_lorris_1 at local 20,21; no seaman_lorris_11704 row in Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-thresnor-1"
+claim_hash = "4561ec157f"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 49: seaman_thresnor_1 at world 3026,3217 = local 18,17. 289 n47_50.jm2 line 9 has seaman_thresnor at 0 18 17 (only seaman_thresnor row, grep); no seaman_thresnor_1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaman-thresnor-11705"
+claim_hash = "8f6521af34"
+result = "ok"
+detail = "289 n47_50.jm2 line 9: seaman_thresnor at 0 18 17 (only seaman_thresnor row, grep); no seaman_thresnor_11705 row. Void port_sarim.npc-spawns.toml line 49: seaman_thresnor_1 at local 18,17; no seaman_thresnor_11705 row in Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipmonk1-b"
+claim_hash = "0cfd95dab5"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 lines 13, 15, 17: shipmonk at 0 37 36, 0 38 34, 0 41 35 (3 rows, level 0); no shipmonk1_b row. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 40: monk_of_entrana_port_sarim_grey x=3046 y=3234, local 38,34 (square origin 3008,3200); no shipmonk1_b row. Void read from working copy, not at e235f58 (git unavailable in this session); no wiki or video source is involved."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shipmonk1-c"
+claim_hash = "69d0d02725"
+result = "ok"
+detail = "289 content/289/maps/n47_50.jm2 lines 13, 15, 17: shipmonk at 0 37 36, 0 38 34, 0 41 35 (3 rows, level 0); no shipmonk1_c row. Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 41: monk_of_entrana_port_sarim_white x=3049 y=3235, local 41,35 (square origin 3008,3200); no shipmonk1_c row. Void read from working copy, not at e235f58 (git unavailable in this session); no wiki or video source is involved."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-brimhaven"
+claim_hash = "c9f0b61fef"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 74: thief_brimhaven x=3014 y=3232, local 6,32 (square origin 3008,3200); this is the only thief_brimhaven row in the file, so count 1. 289 content/289/maps/n47_50.jm2 lines 6-7: thief1 at 0 6 32 and 0 8 32 (2 rows, level 0); no thief_brimhaven row. Void read from working copy, not at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thief-port-sarim"
+claim_hash = "9cbe9827e2"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 33: thief_port_sarim x=3016 y=3232, local 8,32 (square origin 3008,3200); the only thief_port_sarim row (thief_port_sarim_2 at line 38 is a different id), so count 1. 289 content/289/maps/n47_50.jm2 lines 6-7: thief1 at 0 6 32 and 0 8 32 (2 rows, level 0); no thief_port_sarim row. Void read from working copy, not at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-felkrash-the-bard"
+claim_hash = "20a285b9f6"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 44: felkrash_rat_pits x=3016 y=3234, local 8,34 (square origin 3008,3200); no vc_felkrash_the_bard row. 289 content/289/maps/n47_50.jm2: no vc_felkrash_the_bard row; line 15 shipmonk at 0 38 34 and other rows listed in the claim are present. Void read from working copy, not at e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"

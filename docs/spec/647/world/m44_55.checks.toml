@@ -1,0 +1,369 @@
+[[checks]]
+fact = "npc-death-mountain-goat"
+claim_hash = "ed42139640"
+result = "ok"
+detail = "s289 content/289/maps/n44_55.jm2 line 1: '0 0 39: death_mountain_goat' = level 0, local 0,39; count 1 (the only death_mountain_goat line in the file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-sherpa"
+claim_hash = "7506c02831"
+result = "ok"
+detail = "s289 content/289/maps/n44_55.jm2 line 7: '0 4 36: death_sherpa' = level 0, local 4,36; count 1 (the only death_sherpa line in the file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rooster"
+claim_hash = "3f154f0f7d"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 line 2: '0 0 40: rooster' -> level 0, x 0, z 40. Only rooster row in the file (count 1). Level x z reading is consistent with Void rooster_rellekka at world 2816,3560 = local 0,40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ajjat"
+claim_hash = "f40295442d"
+result = "ok"
+detail = "Void data/minigame/warriors_guild/warriors_guild.npc-spawns.toml@e235f58 line 15: { id = ajjat, x = 2851, y = 3553 } -> local 35,33; no level field, so no prefix; the only ajjat row in Void data. Count 1, 35, 33, line 15 all match. 289 content/289/maps/n44_55.jm2 has 7 spawns (death_mountain_goat, rooster, chicken, chicken_brown, chicken, chicken_brown, death_sherpa), none named ajjat, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-anton"
+claim_hash = "580c0951c5"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58 line 10: { id = anton, x = 2857, y = 3537, level = 1 } -> 1:41,17; the only anton row in Void data. Count 1, level 1, 41, 17, line 10 all match. 289 n44_55.jm2 has no anton spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-billy"
+claim_hash = "3f2eeb8c05"
+result = "ok"
+detail = "Void data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml@e235f58 line 9: { id = billy, x = 2820, y = 3563 } -> local 4,43; line 10: { id = billy, x = 2821, y = 3558 } -> local 5,38. Count 2, 4,43, 5,38, lines 9 and 10 match. The other two billy rows (lines 8 and 11, x = 2814) are outside x 2816-2879 and are excluded, as claimed. No level field. 289 n44_55.jm2 has no billy spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "cd10b608f0"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 lines 3 (0 0 41: chicken) and 5 (0 3 41: chicken): count 2, level 0, tiles 0,41 and 3,41 match. Void data/area/asgarnia/burthorpe/burthorpe.npc-spawns.toml@e235f58 line 3: { id = chicken, x = 2816, y = 3561 } -> 0,41; line 4: { id = chicken, x = 2819, y = 3561 } -> 3,41. Count 2 and both tiles match. No other chicken row in Void npc-spawns falls inside x 2816-2879, z 3520-3583."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "5350053a74"
+result = "ok"
+detail = "289 n44_55.jm2 line 4 (0 2 39: chicken_brown) and line 6 (0 3 42: chicken_brown): count 2, tiles 0:2,39 and 0:3,42 match. Void data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml@e235f58 line 13: { id = chicken_brown, x = 2818, y = 3559 } -> 2,39; line 14: { id = chicken_brown, x = 2819, y = 3562 } -> 3,42. Count 2, lines 13 and 14 match. No other chicken_brown row in Void npc-spawns falls inside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-club"
+claim_hash = "b9ad7c1710"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 19 { x = 2851, y = 3536, level = 2 } -> 2:35,16; line 26 { x = 2868, y = 3553, level = 2 } -> 2:52,33. Count 2, both in the square. Claim numbers: Void 2 (count 2), level 2, 35,16, 52,33, lines 19 and 26 all match. Square bounds 2816-2879 / 3520-3583 are the mapsquare definition, not from the source; the tiles fall inside them. 289 content/289/maps/n44_55.jm2 has 7 spawns (death_mountain_goat, rooster, chicken x2, chicken_brown x2, death_sherpa), none named cyclopse_club, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-club-lepard"
+claim_hash = "44e4ca5249"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 18 { x = 2848, y = 3552, level = 2 } -> 2:32,32; line 25 { x = 2866, y = 3545, level = 2 } -> 2:50,25. Count 2, both in the square. Claim numbers: Void 2, level 2, 32,32, 50,25, lines 18 and 25 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named cyclopse_club_lepard, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-club-mohawk"
+claim_hash = "7c021ad297"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 20 { x = 2851, y = 3541, level = 2 } -> 2:35,21; line 24 { x = 2862, y = 3551, level = 2 } -> 2:46,31. Count 2, both in the square. Claim numbers: Void 2, level 2, 35,21, 46,31, lines 20 and 24 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named cyclopse_club_mohawk, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-hammer"
+claim_hash = "8ececad40a"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 17 { x = 2842, y = 3551, level = 2 } -> 2:26,31; line 27 { x = 2870, y = 3542, level = 2 } -> 2:54,22. Count 2, both in the square. Claim numbers: Void 2, level 2, 26,31, 54,22, lines 17 and 27 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named cyclopse_hammer, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-hammer-steel"
+claim_hash = "e263f1734d"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 22 { x = 2855, y = 3536, level = 2 } -> 2:39,16; line 23 { x = 2858, y = 3551, level = 2 } -> 2:42,31. Count 2, both in the square. Claim numbers: Void 2, level 2, 39,16, 42,31, lines 22 and 23 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named cyclopse_hammer_steel, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclopse-knife"
+claim_hash = "5fd0467503"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 21 { x = 2854, y = 3543, level = 2 } -> 2:38,23; line 28 { x = 2872, y = 3553, level = 2 } -> 2:56,33. Count 2, both in the square. Claim numbers: Void 2, level 2, 38,23, 56,33, lines 21 and 28 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named cyclopse_knife, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gamfred"
+claim_hash = "fe1231abb5"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 16 { x = 2841, y = 3541, level = 1 } -> 1:25,21. Count 1 (only gamfred row). Claim numbers: Void 1, level 1, 25,21, line 16 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named gamfred, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghommal"
+claim_hash = "0acbad0199"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 2 { x = 2879, y = 3547, direction = EAST } -> 63,27, no level field so no prefix. Count 1 (only ghommal row). Claim numbers: Void 1, 63,27, line 2 all match. Square bounds are the mapsquare definition, not from the source; 2879 is the square's east edge. 289 content/289/maps/n44_55.jm2 has no spawn named ghommal, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harrallak-menarous"
+claim_hash = "0f0b93811e"
+result = "ok"
+detail = "Void warriors_guild.npc-spawns.toml@e235f58: line 5 { x = 2866, y = 3547 } -> 50,27, no level field so no prefix. Count 1 (only harrallak_menarous row). Claim numbers: Void 1, 50,27, line 5 all match. Square bounds are the mapsquare definition, not from the source. 289 content/289/maps/n44_55.jm2 has no spawn named harrallak_menarous, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jade"
+claim_hash = "68eeae9779"
+result = "ok"
+detail = "void data/minigame/warriors_guild/warriors_guild.npc-spawns.toml@e235f58 line 9: { id = 'jade', x = 2843, y = 3543 } with no level field. Local = 2843-2816 = 27, 3543-3520 = 23, so 27,23 (line 9) matches; one jade row. Bounds 2816-2879 / 3520-3583 are from the claim header and 2843/3543 fall inside them. 289 content/289/maps/n44_55.jm2 has 7 npc lines (rooster, chicken, chicken_brown, death_sherpa, death_mountain_goat), none named jade."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jimmy"
+claim_hash = "0b6a868270"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 8: { id = 'jimmy', x = 2872, y = 3540, level = 1 }. Local = 2872-2816 = 56, 3540-3520 = 20, level 1, so 1:56,20 (line 8) matches; one jimmy row. 289 n44_55.jm2 has no jimmy line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kamfreena"
+claim_hash = "f6d5842b85"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 14: { id = 'kamfreena', x = 2844, y = 3540, level = 2 }. Local = 2844-2816 = 28, 3540-3520 = 20, level 2, so 2:28,20 (line 14) matches; one row. 289 n44_55.jm2 has no kamfreena line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-laidee-gnonock"
+claim_hash = "7ff9e13495"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 3: { id = 'laidee_gnonock', x = 2879, y = 3547 } with no level field. Local = 2879-2816 = 63, 3547-3520 = 27, so 63,27 (line 3) matches; one row. 289 n44_55.jm2 has no laidee_gnonock line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lidio"
+claim_hash = "843c1b0165"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 12: { id = 'lidio', x = 2842, y = 3551 } with no level field. Local = 2842-2816 = 26, 3551-3520 = 31, so 26,31 (line 12) matches; one row. 289 n44_55.jm2 has no lidio line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lilly"
+claim_hash = "6585cb6c37"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 11: { id = 'lilly', x = 2845, y = 3553 } with no level field. Local = 2845-2816 = 29, 3553-3520 = 33, so 29,33 (line 11) matches; one row. 289 n44_55.jm2 has no lilly line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ref"
+claim_hash = "57d26ba5f0"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 7: { id = 'ref', x = 2867, y = 3544, level = 1 } = local 1:51,24; line 6: { id = 'ref', x = 2867, y = 3556, level = 1 } = local 1:51,36. Local = 2867-2816 = 51; 3544-3520 = 24, 3556-3520 = 36. Two rows, matching 'Void 2'. 289 n44_55.jm2 has no ref line (only death_sherpa at line 7 in the 289 file, which is a different npc)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shanomi"
+claim_hash = "9826d0487e"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 13: { id = 'shanomi', x = 2857, y = 3542 } with no level field. Local = 2857-2816 = 41, 3542-3520 = 22, so 41,22 (line 13) matches; one row. 289 n44_55.jm2 has no shanomi line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sloane"
+claim_hash = "d65cb3934a"
+result = "ok"
+detail = "void warriors_guild.npc-spawns.toml@e235f58 line 4: { id = 'sloane', x = 2855, y = 3553, level = 1 }. Local = 2855-2816 = 39, 3553-3520 = 33, level 1, so 1:39,33 (line 4) matches; one row. 289 n44_55.jm2 has no sloane line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-cyclops-4291"
+claim_hash = "146227e498"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has 7 spawn rows (death_mountain_goat, rooster, chicken, chicken_brown, chicken, chicken_brown, death_sherpa) and no cyclops_4291. Void data/minigame/warriors_guild/warriors_guild.npc-spawns.toml@e235f58 has no cyclops_4291. cyclopse_club_lepard (level 2) at line 18 (2848,3552) = local 32,32 and line 25 (2866,3545) = local 50,25, origin 2816,3520. Numbers checked: 4291, 2, 32, 32, 50, 25, 18, 25 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclops-4292"
+claim_hash = "974d4ce677"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no cyclops_4292. Void warriors_guild.npc-spawns.toml@e235f58 has no cyclops_4292. cyclopse_knife (level 2) at line 21 (2854,3543) = local 38,23 and line 28 (2872,3553) = local 56,33, origin 2816,3520. Numbers checked: 4292, 2, 38, 23, 56, 33, 21, 28 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclops-6078"
+claim_hash = "85a63a1905"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no cyclops_6078. Void warriors_guild.npc-spawns.toml@e235f58 has no cyclops_6078. cyclopse_hammer_steel (level 2) at line 22 (2855,3536) = local 39,16 and line 23 (2858,3551) = local 42,31, origin 2816,3520. Numbers checked: 6078, 2, 39, 16, 42, 31, 22, 23 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclops-6079"
+claim_hash = "9dff75013e"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no cyclops_6079. Void warriors_guild.npc-spawns.toml@e235f58 has no cyclops_6079. cyclopse_club_mohawk (level 2) at line 20 (2851,3541) = local 35,21 and line 24 (2862,3551) = local 46,31, origin 2816,3520. Numbers checked: 6079, 2, 35, 21, 46, 31, 20, 24 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclops-6080"
+claim_hash = "b5d340fcf2"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no cyclops_6080. Void warriors_guild.npc-spawns.toml@e235f58 has no cyclops_6080. cyclopse_club (level 2) at line 19 (2851,3536) = local 35,16 and line 26 (2868,3553) = local 52,33, origin 2816,3520. Numbers checked: 6080, 2, 35, 16, 52, 33, 19, 26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyclops-6081"
+claim_hash = "40f7de52b4"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no cyclops_6081. Void warriors_guild.npc-spawns.toml@e235f58 has no cyclops_6081. cyclopse_hammer (level 2) at line 17 (2842,3551) = local 26,31 and line 27 (2870,3542) = local 54,22, origin 2816,3520. Numbers checked: 6081, 2, 26, 31, 54, 22, 17, 27 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rooster-rellekka"
+claim_hash = "5b69b8c07f"
+result = "ok"
+detail = "Void data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml@e235f58 line 12: rooster_rellekka (2816,3560) = local 0,40, no level field, so no prefix. It is the only rooster_rellekka row, and it is the only row inside the square bounds with that name. 289 content/289/maps/n44_55.jm2 has no rooster_rellekka; its only rooster is line 2 '0 0 40: rooster' (level 0, x 0, z 40), so 1 row in the file. Numbers checked: 1, 0, 40, 12, 2816, 2879, 3520, 3583 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-strength-referree2"
+claim_hash = "5b59fa2ef1"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no strength_referree2. Void warriors_guild.npc-spawns.toml@e235f58 has no strength_referree2; it has 'ref' (level 1) at line 7 (2867,3544) = local 51,24 and line 6 (2867,3556) = local 51,36, origin 2816,3520. Numbers checked: 1, 51, 24, 51, 36, 7, 6 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-war-strength-drunken-warrior"
+claim_hash = "4b2f8b5d71"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no war_strength_drunken_warrior. Void warriors_guild.npc-spawns.toml@e235f58 has no war_strength_drunken_warrior; it has 'jimmy' (level 1) at line 8 (2872,3540) = local 56,20, origin 2816,3520. Numbers checked: 1, 56, 20, 8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-ajjat"
+claim_hash = "94bee2737c"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 has no warguild_ajjat. Void warriors_guild.npc-spawns.toml@e235f58 has no warguild_ajjat; it has 'ajjat' at line 15 (2851,3553) = local 35,33, with no level field, so no prefix. Origin 2816,3520. Numbers checked: 35, 33, 15 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-armour-shopkeeper"
+claim_hash = "dcba80f55a"
+result = "ok"
+detail = "289 content/289/maps/n44_55.jm2 lines 1-7 name only death_mountain_goat, rooster, chicken, chicken_brown, death_sherpa; no warguild_armour_shopkeeper. Void warriors_guild.npc-spawns.toml line 10 is { id = 'anton', x = 2857, y = 3537, level = 1 } = local 41,17 (origin 2816,3520), level 1; no warguild_armour_shopkeeper row. Numbers 1, 41, 17, line 10 all match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-food-shopkeeper"
+claim_hash = "86e4b95de9"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_food_shopkeeper. Void line 12 is { id = 'lidio', x = 2842, y = 3551 } (no level field) = local 26,31; no warguild_food_shopkeeper row. Numbers 26, 31, line 12 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-gamfred"
+claim_hash = "3580b3ea2b"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_gamfred. Void line 16 is { id = 'gamfred', x = 2841, y = 3541, level = 1 } = local 25,21, level 1; no warguild_gamfred row. Numbers 1, 25, 21, line 16 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-ghommal"
+claim_hash = "03b2255736"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_ghommal. Void line 2 is { id = 'ghommal', x = 2879, y = 3547 } (no level) = local 63,27; line 3 is { id = 'laidee_gnonock', x = 2879, y = 3547 } = local 63,27. No warguild_ghommal row. Numbers 63, 27, lines 2 and 3 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-harrallak-wounded-multi"
+claim_hash = "f85425af93"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_harrallak_wounded_multi. Void line 5 is { id = 'harrallak_menarous', x = 2866, y = 3547 } (no level) = local 50,27. No warguild_harrallak_wounded_multi row. Numbers 50, 27, line 5 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-kamfreena"
+claim_hash = "e3a5c56e2e"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_kamfreena. Void line 14 is { id = 'kamfreena', x = 2844, y = 3540, level = 2 } = local 28,20, level 2. No warguild_kamfreena row. Numbers 2, 28, 20, line 14 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-laidee-multi"
+claim_hash = "1ac3bf1d77"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_laidee_multi. Void line 2 is ghommal and line 3 is { id = 'laidee_gnonock', x = 2879, y = 3547 } (no level), both local 63,27. No warguild_laidee_multi row. Numbers 63, 27, lines 2 and 3 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-potion-shopkeeper"
+claim_hash = "f8a6b8b574"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_potion_shopkeeper. Void line 11 is { id = 'lilly', x = 2845, y = 3553 } (no level) = local 29,33. No warguild_potion_shopkeeper row. Numbers 29, 33, line 11 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-shanomi"
+claim_hash = "110ab295a8"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_shanomi. Void line 13 is { id = 'shanomi', x = 2857, y = 3542 } (no level) = local 41,22. No warguild_shanomi row. Numbers 41, 22, line 13 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warguild-sloane-multi"
+claim_hash = "bce675b89c"
+result = "ok"
+detail = "289 n44_55.jm2 has no warguild_sloane_multi. Void line 4 is { id = 'sloane', x = 2855, y = 3553, level = 1 } = local 39,33, level 1. No warguild_sloane_multi row. Numbers 1, 39, 33, line 4 match. Void read from working tree, not e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"

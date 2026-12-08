@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-souless"
+claim_hash = "1cb21da361"
+result = "ok"
+detail = "289 n36_153.jm2 (full file, grep 'souless') has 23 souless lines, all level 0, at local tiles 9,61; 11,59; 14,55; 15,60; 18,54; 19,51; 19,60; 22,56; 27,60; 29,59; 30,61; 31,55; 34,52; 34,59; 36,56; 37,60; 38,48; 38,49; 39,57; 41,59; 42,62; 43,62; 44,51. This matches the claimed count of 23 and the claimed first six tiles plus +17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-upassdwarf1"
+claim_hash = "af7ff02c82"
+result = "ok"
+detail = "289 n36_153.jm2 line 2: '0 11 14: upassdwarf1'. Full-file grep finds exactly one upassdwarf1 line, at level 0, local (11,14)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-upassdwarf2"
+claim_hash = "ba2da69955"
+result = "ok"
+detail = "289 n36_153.jm2 line 7: '0 19 12: upassdwarf2'. Full-file grep finds exactly one upassdwarf2 line, at level 0, local (19,12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-upassdwarf3"
+claim_hash = "47e8caf853"
+result = "ok"
+detail = "289 n36_153.jm2 line 10: '0 21 7: upassdwarf3'. Full-file grep finds exactly one upassdwarf3 line, at level 0, local (21,7)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "054b04dafb"
+result = "ok"
+detail = "289 o36_153.jm2 line 1: '0 5 9: bucket_empty 1'. Only one line in the file, at level 0, local (5,9), count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "011546a45b"
+result = "ok"
+detail = "Void underground_pass.item-spawns.toml (working tree) line 3: { id = \"bucket\", x = 2309, y = 9801, delay = 100, members = true }. Local = (2309-2304, 9801-9792) = (5,9). Only one bucket ground spawn in the square, so count 1. delay = 100 matches. Note sub-claim 'item name not in all.obj' is not supported: content/647/scripts/_unpack/all.obj has obj blocks with 'name=Bucket' (e.g. lines 33991, 146677, 159316, 208164, 225432). Numbers checked: count 1, tile 5,9, line 3, delay 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kamen-underground-pass"
+claim_hash = "4fcc5272f3"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml line 252: { id = \"kamen_underground_pass\", x = 2325, y = 9799 }. Local to square (x-2304, z-9792) = 21,7, which matches the claim. It is the only kamen_underground_pass row in this square, so Void count 1 is correct. 289 n36_153.jm2 row 10 is `0 21 7: upassdwarf3`, the same tile under a different name; 289 has no kamen row. Void was read from the working tree at ~/src/void, not checked out at e235f58, and that commit could not be verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-klank-underground-pass"
+claim_hash = "d8bb434b1d"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml line 251: { id = \"klank_underground_pass\", x = 2323, y = 9804 }. Local (x-2304, z-9792) = 19,12, which matches the claim. Only one klank row in this square, so Void count 1 is correct. 289 n36_153.jm2 row 7 is `0 19 12: upassdwarf2`, the same tile under a different name; 289 has no klank row. Void was read from the working tree at ~/src/void, not checked out at e235f58, and that commit could not be verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-niloof-underground-pass"
+claim_hash = "9e842d3020"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml line 250: { id = \"niloof_underground_pass\", x = 2315, y = 9806 }. Local (x-2304, z-9792) = 11,14, which matches the claim. Only one niloof row in this square, so Void count 1 is correct. 289 n36_153.jm2 row 2 is `0 11 14: upassdwarf1`, the same tile under a different name; 289 has no niloof row. Void was read from the working tree at ~/src/void, not checked out at e235f58, and that commit could not be verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulless-ibans-lair"
+claim_hash = "4fa9a7eb60"
+result = "ok"
+detail = "Void underground_pass.npc-spawns.toml lines 76-98 are the 23 soulless_ibans_lair rows inside x 2304-2367, z 9792-9855. Local coords match the claim in order: line 76 9,61; 77 11,59; 78 14,55; 79 15,60; 80 18,54; 81 19,51; 82 19,60; 83 22,56; 84 27,60; 85 29,59; 86 30,61; 87 31,55; 88 34,52; 89 34,59; 90 36,56; 91 37,60; 92 38,48; 93 38,49; 94 39,57; 95 41,59; 96 42,62; 97 43,62; 98 44,51. Rows at lines 99+ (e.g. 2311,9857; 2352,9856) fall outside z 9855 and belong to other squares. Count 23 is correct. 289 n36_153.jm2 has exactly 23 `souless` rows (grep count), on the same tiles. Void was read from the working tree at ~/src/void, not checked out at e235f58, and that commit could not be verified (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"

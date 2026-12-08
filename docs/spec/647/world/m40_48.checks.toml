@@ -1,0 +1,353 @@
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "371b3447b5"
+result = "ok"
+detail = "289 n40_48.jm2 line 19: '0 55 20: banker1'; line 20: '0 55 22: banker1'. Two banker1 lines, both level 0, matching the claim's count of 2 and tiles 0:55,20 and 0:55,22. Later code, not May 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "06dc75e62a"
+result = "ok"
+detail = "289 n40_48.jm2 line 18: '0 55 19: banker2'. One banker2 line, level 0, tile 0:55,19, matching the claim. Later code, not May 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow"
+claim_hash = "f924d44f04"
+result = "ok"
+detail = "289 n40_48.jm2 lines 4, 5, 7, 14: '0 20 45: cow', '0 22 50: cow', '0 28 47: cow', '0 44 42: cow'. Four cow lines, all level 0, matching the claim's count of 4 and tiles 0:20,45 0:22,50 0:28,47 0:44,42. Later code, not May 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guild-wizard"
+claim_hash = "b228910841"
+result = "ok"
+detail = "289 content/289/maps/n40_48.jm2 line 9: '0 34 17: guild_wizard'. One row, level 0, x 34, z 17. Matches the count of 1 and tile 0:34,17. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "2250e80634"
+result = "ok"
+detail = "289 content/289/maps/n40_48.jm2 line 12: '0 36 34: man3'. One row, level 0, tile 36,34. Matches 289 1 and tile 0:36,34."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman"
+claim_hash = "63631d28ff"
+result = "ok"
+detail = "289 content/289/maps/n40_48.jm2 line 1: '0 6 12: woman' (level 0, local [6,12]). It is the only woman row in the 40-line file. Void has no woman spawn in the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yanille-soldier"
+claim_hash = "9e693dd1e0"
+result = "ok"
+detail = "289 n40_48.jm2 yanille_soldier lines 24, 25, 28, 31, 32, 33, 34, 35, 36, 37: 10 entries, all level 1, at [7,37 12,37 35,1 40,37 49,1 50,35 55,1 58,27 60,5 60,23]. Matches the claimed count and tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-water"
+claim_hash = "98b4adbc9c"
+result = "ok"
+detail = "289 content/289/maps/o40_48.jm2 line 1: \"0 8 30: jug_water 1\" (level 0, x 8, z 30, count 1). Only jug_water line in the file. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial-empty"
+claim_hash = "69f063e165"
+result = "ok"
+detail = "289 content/289/maps/o40_48.jm2 lines 2-3: \"2 27 18: vial_empty 1\" and \"2 28 18: vial_empty 1\" (level 2, x 27 / 28, z 18, count 1 each). 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aleck"
+claim_hash = "fc28a94aa4"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 74: { id = \"aleck\", x = 2568, y = 3082 }, local (2568-2560, 3082-3072) = [8,10]; no level field, so no prefix. Only aleck row in the file, so count 1 holds. In-square bounds hold. 289 n40_48.jm2: grep for aleck finds no spawn. Void read from the working tree, which is refs/heads/main = e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bulldog"
+claim_hash = "b0af352076"
+result = "ok"
+detail = "Void line 82: bulldog at (2573,3082) = local [13,10]; count 1. 289 n40_48.jm2: grep finds no bulldog spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dalmatian"
+claim_hash = "a9d25799ea"
+result = "ok"
+detail = "Void line 81: dalmatian at (2574,3082) = local [14,10]; count 1. 289 n40_48.jm2: grep finds no dalmatian spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frenita"
+claim_hash = "bbc9a574f6"
+result = "ok"
+detail = "289 n40_48.jm2 line 2: '0 6 26: frenita', count 1, [0:6,26]. Void line 79: frenita at (2566,3098) = local [6,26]; count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "d1573aa15d"
+result = "ok"
+detail = "289 n40_48.jm2 lines 10,13,15,16,17,21,22,23 are 8 imp rows, all level 0, at local 35,59 37,48 46,54 48,62 54,44 56,54 61,61 62,46. Void yanille.npc-spawns.toml lines 83-90 are 8 imp rows (no level field) at local 35,59 37,48 46,54 48,62 54,44 56,54 61,61 62,46. Numbers checked: 8 (289), 8 (Void), level 0, and all 8 x,z pairs; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leon"
+claim_hash = "2e172662fc"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 75: leon x=2567 y=3085 gives local 7,13, no level field. 289 n40_48.jm2 has no leon row. Numbers checked: 1 (count), 7,13 (tile); all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-store-owner"
+claim_hash = "95a28c2bb1"
+result = "ok"
+detail = "289 n40_48.jm2 line 29: level 1 at 35,15 magic_store_owner (count 1). Void line 73: magic_store_owner x=2595 y=3087 level 1, giving local 35,15 (count 1). Numbers checked: 1 (289 count), 1 (Void count), level 1, 35,15; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "83c0ef6236"
+result = "ok"
+detail = "289 n40_48.jm2 lines 3 (0 8 9: man) and 11 (0 36 32: man) are 2 man rows, level 0. Void line 6: man x=2596 y=3104 gives local 36,32 (count 1). Numbers checked: 289 count 2, Void count 1, 36,32, 0:8,9 (289 tile); all match the claim's figures."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pet-shop-owner-yanille"
+claim_hash = "0b4a53babf"
+result = "ok"
+detail = "Void line 80: pet_shop_owner_yanille x=2576 y=3078 gives local 16,6, no level field (count 1). 289 n40_48.jm2 has no pet_shop_owner_yanille row. Numbers checked: line 80, 16,6, count 1; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-professor-imblewyn"
+claim_hash = "44e0782589"
+result = "ok"
+detail = "Numbers checked: count 1 (Void line 72 is the only professor_imblewyn row); tile 30,20 (x2590-2560, y3092-3072) at line 72; no level field so no prefix. 289 n40_48.jm2 has no professor_imblewyn row. Void read from working tree (e235f58 blob not checked, no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-robe-store-owner-yanille"
+claim_hash = "affd1705e2"
+result = "ok"
+detail = "Numbers checked: count 1 (Void line 29 only); tile 1:35,16 (x2595-2560=35, y3088-3072=16, level=1) at line 29. 289 n40_48.jm2 has no robe_store_owner_yanille row. Void read from working tree (e235f58 blob not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-selena"
+claim_hash = "aca3dde3cf"
+result = "ok"
+detail = "Numbers checked: count 1 (Void line 31 only); tile 18,29 (x2578-2560=18, y3101-3072=29) at line 31. 289 n40_48.jm2 has no selena row. Void read from working tree (e235f58 blob not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-yanille"
+claim_hash = "3d9266c6bc"
+result = "ok"
+detail = "Numbers checked: count 1 (Void line 91 only; the varrock file also has an id of this name at x3229,y3457, outside this square); tile 13,35 (x2573-2560=13, y3107-3072=35) at line 91. 289 n40_48.jm2 has no tool_leprechaun_yanille row. Void read from working tree (e235f58 blob not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tramp-yanille"
+claim_hash = "b0f3e59e83"
+result = "ok"
+detail = "Numbers checked: count 1 (Void line 32 only); tile 46,28 (x2606-2560=46, y3100-3072=28) at line 32. 289 n40_48.jm2 has no tramp_yanille row. Void read from working tree (e235f58 blob not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard"
+claim_hash = "72089f5968"
+result = "ok"
+detail = "Numbers checked: 289 count 8 (n40_48.jm2 rows 6, 8, 26, 27, 30, 38, 39, 40: 0:28,18; 0:29,12; 1:26,17; 1:33,12; 1:35,18; 2:26,16; 2:29,13; 2:33,18; the '+2' are 2:29,13 and 2:33,18). Void count 8 (exact id wizard, lines 21-28: 28,18 L21; 29,12 L22; 1:26,17 L23; 1:33,12 L24; 1:35,18 L25; 2:26,16 L26; 2:29,13 L27; 2:33,18 L28). Void lines 21-22 have no level field, so no prefix. Void read from working tree (e235f58 blob not checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zavistic-rarve"
+claim_hash = "3f38947345"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.npc-spawns.toml:30 is { id = \"zavistic_rarve\", x = 2588, y = 3091, level = 1 }. Local x,z = 2588-2560=28, 3091-3072=19, level 1, so 1:28,19 at line 30. It is the only zavistic_rarve spawn in the Void repo, so Void count = 1 inside the square. 289 content/289/maps/n40_48.jm2 (40 lines) has no zavistic_rarve spawn. Numbers checked: 1, 28, 19, line 30. Read from the Void working tree; git show e235f58 was not run (Bash disabled), and the line number matches the working tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cup-of-tea-zogre-flesh-eaters"
+claim_hash = "f2a5eb10ed"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.item-spawns.toml:20 is { id = \"cup_of_tea_zogre_flesh_eaters\", x = 2594, y = 3103, level = 1, delay = 100 }. Local x,z = 2594-2560=34, 3103-3072=31, level 1, delay 100. It is the only ground spawn of this item in the Void repo, so count = 1 inside the square. Numbers checked: 1, 34, 31, line 20, delay 100. Read from the Void working tree; git show e235f58 was not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-of-water"
+claim_hash = "1fcff4afb5"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.item-spawns.toml:19 is { id = \"jug_of_water\", x = 2568, y = 3102, delay = 100 }, with no level field. Local x,z = 2568-2560=8, 3102-3072=30, so 8,30 with no level prefix. It is the only jug_of_water ground spawn in the Void repo whose coordinates fall in the square (the other spawn rows are at x 3302 and elsewhere). Numbers checked: 1, 8, 30, line 19, delay 100. Read from the Void working tree; git show e235f58 was not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial"
+claim_hash = "20ed6b2d69"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.item-spawns.toml:21 is { id = \"vial\", x = 2587, y = 3090, level = 2, delay = 100 } and line 22 is { id = \"vial\", x = 2588, y = 3090, level = 2, delay = 100 }. Local x,z = 2587-2560=27, 3090-3072=18 and 2588-2560=28, 3090-3072=18, so 2:27,18 and 2:28,18. No other vial ground spawns in the Void repo fall inside the square (the other vial rows are at x 2808, 3188, 3278, 3481, 3196 and so on). Numbers checked: 2, 27, 18, 28, 18, line 21, line 22, delay 100. Read from the Void working tree; git show e235f58 was not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-mage-2"
+claim_hash = "d695614791"
+result = "ok"
+detail = "289 content/289/maps/n40_48.jm2: no row named aluft_gnome_mage_2 (rows are cow, banker1/2, imp, wizard, yanille_soldier, magic_store_owner, guild_wizard, man, man3, frenita, woman). Void data/area/kandarin/yanille/yanille.npc-spawns.toml line 72: professor_imblewyn at x=2590,y=3092 = local 30,20 (no level field); no aluft_gnome_mage_2 row in the file. Numbers checked: 30,20 and line 72 match. Caveat: read the working-tree copy of the Void file, not commit e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "43c912d4c3"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 8 (banker_3 x=2615,y=3094 = 55,22) and 9 (banker_3 x=2615,y=3092 = 55,20); both no level field; 2 rows in square. 289 n40_48.jm2 lines 19 (0 55 20: banker1) and 20 (0 55 22: banker1); no banker_3 row. Numbers checked: 2, 55,20, 55,22, line 8, line 9, levels 0 all match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "aebef13cbe"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 10: banker_4 x=2615,y=3091 = 55,19, no level field; 1 row in square. 289 n40_48.jm2 line 18 (0 55 19: banker2); no banker_4 row. Numbers checked: 1, 55,19, line 10 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-default"
+claim_hash = "e8c70ea7df"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 11 (2582,3122 = 22,50), 12 (2580,3117 = 20,45), 13 (2588,3119 = 28,47), 14 (2604,3114 = 44,42); none has a level field; 4 rows in square. 289 n40_48.jm2 cow rows at lines 4 (20 45), 5 (22 50), 7 (28 47), 14 (44 42); no cow_default row. Numbers checked: 4, 20,45, 22,50, 28,47, 44,42, lines 11-14 all match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-shop-owner-yanille"
+claim_hash = "5e59572be5"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 74: aleck x=2568,y=3082 = local 8,10, no level field. No hunting_shop_owner_yanille row in the file. 289 n40_48.jm2 has no such row. Numbers checked: 8,10 and line 74 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-weapon-designer"
+claim_hash = "9272fb6bcc"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 75: leon x=2567,y=3085 = local 7,13, no level field. No hunting_weapon_designer row in the file. 289 n40_48.jm2 has no such row. Numbers checked: 7,13 and line 75 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lore-pet-dog-bulldog-puppy-pen"
+claim_hash = "9a236b5feb"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 82: bulldog x=2573,y=3082 = local 13,10, no level field. No lore_pet_dog_bulldog_puppy_pen row in the file. 289 n40_48.jm2 has no such row. Numbers checked: 13,10 and line 82 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lore-pet-dog-dalmation-puppy-pen"
+claim_hash = "c01c1feddf"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 81: dalmatian x=2574,y=3082 = local 14,10, no level field. No lore_pet_dog_dalmation_puppy_pen row in the file. 289 n40_48.jm2 has no such row. Numbers checked: 14,10 and line 81 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lore-petshop-owner-yanille"
+claim_hash = "a573e29b0e"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 80: pet_shop_owner_yanille x=2576,y=3078 = local 16,6, no level field. No lore_petshop_owner_yanille row in the file. 289 n40_48.jm2 has no such row. Numbers checked: 16,6 and line 80 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-store-owner2"
+claim_hash = "cb7aeff6e1"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 29: robe_store_owner_yanille x=2595,y=3088 level=1 = 1:35,16. No magic_store_owner2 row in the file. 289 n40_48.jm2 has magic_store_owner at line 29 (1 35 15) but no magic_store_owner2. Numbers checked: level 1, 35,16, line 29 match. Caveat: working-tree Void copy read, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "7a387551b3"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.npc-spawns.toml line 7: { id = 'man_3', x = 2596, y = 3106 }, the only man_3 row, no level field. Local x,z = 2596-2560 = 36, 3106-3072 = 34, so [36,34] in this square; count 1 matches. 289 content/289/maps/n40_48.jm2 row 12: '0 36 34: man3', the only man3 row, level 0. Numbers checked: 1 spawn, 36, 34, line 7, level 0. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pillory-tramp-thrower-yanille"
+claim_hash = "aee0eb64e2"
+result = "ok"
+detail = "289 n40_48.jm2 has no pillory_tramp_thrower_yanille row (rows 6-40 shown and full grep for pillory: none). Void yanille.npc-spawns.toml has no pillory row; line 32: { id = 'tramp_yanille', x = 2606, y = 3100 }, local 2606-2560 = 46, 3100-3072 = 28, so [46,28]. Numbers checked: line 32, 46, 28. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soldier-yanille"
+claim_hash = "5a88328e66"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml soldier_yanille rows inside x 2560-2623, z 3072-3135: lines 62-71, all level 1: line 62 (2567,3109)=1:7,37; line 63 (2572,3109)=1:12,37; line 64 (2595,3073)=1:35,1; line 65 (2600,3109)=1:40,37; line 66 (2609,3073)=1:49,1; line 67 (2610,3107)=1:50,35; line 68 (2615,3073)=1:55,1; line 69 (2618,3099)=1:58,27; line 70 (2620,3077)=1:60,5; line 71 (2620,3095)=1:60,23. Count 10. Lines 46-61 are outside x 2560-2623. 289 n40_48.jm2 rows 24-37 are yanille_soldier at the same 10 level-1 coordinates (rows 25, 28, 31-37 and 24 plus 25; full list matches), no soldier_yanille row. Numbers checked: 10, level 1, lines 62-71, all coordinates. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-7561"
+claim_hash = "faa940c607"
+result = "ok"
+detail = "289 n40_48.jm2 has no tool_leprechaun_7561 row (grep: none). Void yanille.npc-spawns.toml has no tool_leprechaun_7561 row; line 91: { id = 'tool_leprechaun_yanille', x = 2573, y = 3107 }, local 2573-2560 = 13, 3107-3072 = 35, so [13,35]. Numbers checked: line 91, 13, 35. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-distentor"
+claim_hash = "047fd58b7e"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 15: { id = 'wizard_distentor', x = 2594, y = 3089 }, the only wizard_distentor row, local 2594-2560 = 34, 3089-3072 = 17, so [34,17]; count 1 matches. 289 n40_48.jm2 row 9: '0 34 17: guild_wizard', the only guild_wizard row, level 0; no wizard_distentor row. Numbers checked: 1, 34, 17, line 15, level 0. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-human-zavistic-rarve"
+claim_hash = "be728968cb"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 30: { id = 'zavistic_rarve', x = 2588, y = 3091, level = 1 }, local 2588-2560 = 28, 3091-3072 = 19, so [1:28,19]. Line 30 matches. No zogre_human_zavistic_rarve row in the Void file. 289 n40_48.jm2 has no zogre or zavistic/rarve row (grep: none). Numbers checked: line 30, 28, 19, level 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

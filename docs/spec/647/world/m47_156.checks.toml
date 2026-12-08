@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-elite-black-knight-luciens-camp"
+claim_hash = "2215413c71"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working copy, e235f58 not verified): 11 elite_black_knight_luciens_camp rows with world y 9984-10047 at lines 78-88: (3016,10022) (3017,10039) (3027,10028) (3029,10013) (3036,10038) (3037,10006) (3041,10024) (3043,10032) (3057,10002) (3058,10021) (3065,10006), level 2. Local = world minus (3008,9984): 8,38 9,55 19,44 21,29 28,54 29,22 33,40 35,48 49,18 50,37 57,22, all match the claim. Count 11 matches. Other rows (lines 63-77, 89-91) have z outside 9984-10047. Square bounds 3008-3071 / 9984-10047 not in the Void file; taken from the feature header (47x64, 156x64). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-mage-black-knights-catacombs"
+claim_hash = "ceec9f84d8"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working copy): 9 elite_dark_mage_black_knights_catacombs rows with world z 9984-10047 at lines 51-59: line 51 (3030,9995) level 1 -> 22,11; line 52 (3016,10023) level 2 -> 8,39; line 53 (3029,10014) -> 21,30; line 54 (3029,10030) -> 21,46; line 55 (3036,10005) -> 28,21; line 56 (3042,9994) -> 34,10; line 57 (3047,10005) -> 39,21; line 58 (3049,10002) -> 41,18; line 59 (3053,9998) -> 45,14. All match the claim. Count 9 matches. Lines 42-50 and 60-62 are outside z 9984-10047. Square bounds not in the Void file (see feature header). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-ranger-black-knights-catacombs"
+claim_hash = "48b6584fb4"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working copy): 5 elite_dark_ranger_black_knights_catacombs rows in bounds at lines 34-38: line 34 (3025,9995) level 1 -> 17,11; line 35 (3027,10029) level 2 -> 19,45; line 36 (3051,10006) -> 43,22; line 37 (3052,10002) -> 44,18; line 38 (3054,10005) -> 46,21. All match the claim. Count 5 matches. Lines 23-33 have z below 9984; lines 39-41 have z above 10047. Square bounds not in the Void file (see feature header). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elite-dark-warrior-black-knights-catacombs"
+claim_hash = "db2faae89d"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working copy): 12 elite_dark_warrior_black_knights_catacombs rows in bounds at lines 8-19: line 8 (3023,9992) level 1 -> 15,8; line 9 (3016,10021) level 2 -> 8,37; line 10 (3028,10013) -> 20,29; line 11 (3029,10028) -> 21,44; line 12 (3038,10005) -> 30,21; line 13 (3044,10001) -> 36,17; line 14 (3045,9993) -> 37,9; line 15 (3045,9999) -> 37,15; line 16 (3047,10000) -> 39,16; line 17 (3052,10009) -> 44,25; line 18 (3054,10001) -> 46,17; line 19 (3056,10006) -> 48,22. All match the claim. Count 12 matches. Lines 2-7 and 20-22 are outside the square bounds. Square bounds not in the Void file (see feature header). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silif-black-knights-catacombs"
+claim_hash = "94b04d1af9"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working copy): 1 silif_black_knights_catacombs row in bounds at line 93: (3045,10039) level 2 -> local 37,55. Matches the claim. Count 1 matches. The row also has members = true, which the claim does not mention. Square bounds not in the Void file (see feature header). Void source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-luc2-elite-black-knight-pray-none"
+claim_hash = "a78af48d0f"
+result = "ok"
+detail = "Void data/quest/members/while_guthix_sleeps/black_knights_catacombs/black_knights_catacombs.npc-spawns.toml (working tree; I could not confirm it matches pin e235f58, since Bash is unavailable). No line contains luc2_*. Lines 63-74 and 75-88 hold elite_black_knight_luciens_camp, and the 11 claimed rows match in name, level prefix and local coords: line 78 (3016,10022) 2:8,38; line 79 (3017,10039) 2:9,55; line 80 (3027,10028) 2:19,44; line 81 (3029,10013) 2:21,29; line 82 (3036,10038) 2:28,54; line 83 (3037,10006) 2:29,22; line 84 (3041,10024) 2:33,40; line 85 (3043,10032) 2:35,48; line 86 (3057,10002) 2:49,18; line 87 (3058,10021) 2:50,37; line 88 (3065,10006) 2:57,22. Numbers checked: 11 rows, lines 78-88, levels 2, local coords as listed; all match. Void rows at z outside 9984-10047 (lines 89-91, 63-74 at z<10000 is inside the square and was not claimed as a separate entry) were excluded as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-mage-pray-none"
+claim_hash = "5aabe96c4c"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working tree; pin e235f58 not confirmed). No luc2_* line. Rows named elite_dark_mage_black_knights_catacombs at lines 51-59 match the claim: line 51 (3030,9995) 1:22,11; line 52 (3016,10023) 2:8,39; line 53 (3029,10014) 2:21,30; line 54 (3029,10030) 2:21,46; line 55 (3036,10005) 2:28,21; line 56 (3042,9994) 2:34,10; line 57 (3047,10005) 2:39,21; line 58 (3049,10002) 2:41,18; line 59 (3053,9998) 2:45,14. Numbers checked: 9 rows, lines 51-59, levels 1 and 2, local coords; all match. Lines 60-62 (z 10098-10102) are outside the square and are excluded, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-ranger-pray-none"
+claim_hash = "63041a1794"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working tree; pin e235f58 not confirmed). No luc2_* line. Rows named elite_dark_ranger_black_knights_catacombs at lines 34-38 match: line 34 (3025,9995) 1:17,11; line 35 (3027,10029) 2:19,45; line 36 (3051,10006) 2:43,22; line 37 (3052,10002) 2:44,18; line 38 (3054,10005) 2:46,21. Numbers checked: 5 rows, lines 34-38, levels 1 and 2, local coords; all match. Lines 39-41 (z 10097-10101) are outside the square and are excluded."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-elite-dark-warrior-pray-none"
+claim_hash = "25492832d7"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working tree; pin e235f58 not confirmed). No luc2_* line. Rows named elite_dark_warrior_black_knights_catacombs at lines 8-19 match: line 8 (3023,9992) 1:15,8; line 9 (3016,10021) 2:8,37; line 10 (3028,10013) 2:20,29; line 11 (3029,10028) 2:21,44; line 12 (3038,10005) 2:30,21; line 13 (3044,10001) 2:36,17; line 14 (3045,9993) 2:37,9; line 15 (3045,9999) 2:37,15; line 16 (3047,10000) 2:39,16; line 17 (3052,10009) 2:44,25; line 18 (3054,10001) 2:46,17; line 19 (3056,10006) 2:48,22. Numbers checked: 12 rows, lines 8-19, levels 1 and 2, local coords; all match. Lines 20-22 (z 10090-10096) are outside the square and are excluded."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-silif-darksquall-cell-multi"
+claim_hash = "bb3f8f3bef"
+result = "ok"
+detail = "Void black_knights_catacombs.npc-spawns.toml (working tree; pin e235f58 not confirmed). No luc2_* line. Line 93: silif_black_knights_catacombs at (3045,10039) level 2 members=true, which is local 2:37,55. Numbers checked: 1 row, line 93, level 2, local coords (37,55); all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

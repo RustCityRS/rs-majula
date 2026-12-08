@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "0ea41c154e"
+result = "ok"
+detail = "289 content/289/maps/n48_56.jm2 lines 1-3: '0 27 18: brownbear', '0 28 10: brownbear', '0 35 24: brownbear'. That is 3 spawns at level 0, local 27,18 28,10 35,24, matching the claim. The 289 file is later code cited on purpose, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-unicorn"
+claim_hash = "30d463eead"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml lines 211-221 (working tree, not commit e235f58) list 11 black_unicorn spawns inside x 3072-3135, z 3584-3647. Local tiles match: 0,41 (L211) 7,43 (L212) 7,53 (L213) 10,59 (L214) 11,48 (L215) 14,52 (L216) 24,57 (L217) 40,30 (L218) 43,60 (L219) 52,16 (L220) 60,13 (L221). No level field on these rows. 289 n48_56.jm2 has only brownbear rows (lines 2-3 shown, file has 3 entries), so no black_unicorn there. Numbers checked: 11, 3072-3135, 3584-3647, lines 211-221, 0,41 7,43 7,53 10,59 11,48 14,52 24,57 40,30 43,60 52,16 60,13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-unicorn-foal"
+claim_hash = "d53edcd32e"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 210: black_unicorn_foal at x=3085, y=3640, which is local 13,56 in this square. It is the only foal in bounds. 289 n48_56.jm2 has no black_unicorn_foal (only brownbear). Numbers checked: 1, 13,56, line 210."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-head-mystic"
+claim_hash = "12d2982796"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 77: head_mystic at x=3134, y=3633, local 62,49. It is the only head_mystic in bounds. 289 n48_56.jm2 has no head_mystic. Numbers checked: 1, 62,49, line 77."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystic"
+claim_hash = "ac826b81ca"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 78: mystic at x=3126, y=3635, local 54,51. It is the only mystic in bounds (mystic_2 at 3137,3626 on line 79 is outside x 3135, so excluded correctly). 289 n48_56.jm2 has no mystic. Numbers checked: 1, 54,51, line 78."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystic-3"
+claim_hash = "3ba66094c7"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 80: mystic_3 at x=3133, y=3626, local 61,42. It is the only mystic_3 in bounds. 289 n48_56.jm2 has no mystic_3. Numbers checked: 1, 61,42, line 80."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystic-4"
+claim_hash = "fef33f2298"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 81: mystic_4 at x=3121, y=3624, local 49,40. It is the only mystic_4 in bounds. 289 n48_56.jm2 has no mystic_4. Numbers checked: 1, 49,40, line 81."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-arrow"
+claim_hash = "58e89f1091"
+result = "ok"
+detail = "289 o48_56.jm2 lines 1-9 list 9 bronze_arrow ground spawns at level 0: 26,12 26,16 29,8 29,22 31,12 31,16 33,23 37,20 38,27. Void wilderness.item-spawns.toml lines 64-72 list 9 bronze_arrow rows at the same local tiles (29,8 L64; 31,12 L65; 26,12 L66; 26,16 L67; 31,16 L68; 29,22 L69; 33,23 L70; 37,20 L71; 38,27 L72), all with delay = 100. Numbers checked: 289 count 9, Void count 9, delay 100, lines 64-72, tiles as listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-grizzly-bear"
+claim_hash = "3556d8b553"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 lines 175-177 (grizzly_bear at 3099,3602 / 3100,3594 / 3107,3608) and data/entity/npc/animal/bear/bear.npc-spawns.toml lines 37-39 (grizzly_bear at 3075,3608 / 3078,3601 / 3083,3597). With square origin 3072,3584 these give local 27,18 / 28,10 / 35,24 / 3,24 / 6,17 / 11,13: 6 rows, all matching the claim, and no level field so no prefix. No other grizzly_bear row in Void falls in the square. 289 content/289/maps/n48_56.jm2 lines 1-3: '0 27 18: brownbear', '0 28 10: brownbear', '0 35 24: brownbear'; no grizzly_bear row. Numbers checked: 3072, 3135, 3584, 3647 (square bounds, taken from the fact header, not stated in these sources; the in-bounds arithmetic on the rows above is verified), 6 (Void count), 3,24, 6,17, 11,13, 27,18, 28,10, 35,24 (tiles), 37, 38, 39, 175, 176, 177 (line numbers), 3 (289 row count). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-darkbear"
+claim_hash = "a73656f6f1"
+result = "ok"
+detail = "289 content/289/maps/n48_56.jm2 lines 1-3 are the only spawn rows (brownbear at 0 27 18, 0 28 10, 0 35 24); grep finds no regicide_darkbear in the file. Void: a search of ~/src/void/data for 'regicide' finds no spawn row named regicide_darkbear (only quest, varp, anim, shop and object names). The square's Void rows are grizzly_bear at local 3,24 / 6,17 / 11,13 (bear.npc-spawns.toml:37-39) and 27,18 / 28,10 / 35,24 (wilderness.npc-spawns.toml:175-177), matching the claim. Numbers checked: 3 (289 row count), 27,18 / 28,10 / 35,24 (289 rows), 3,24 / 6,17 / 11,13 / 27,18 / 28,10 / 35,24 (Void tiles), 37, 38, 39, 175, 176, 177 (line numbers). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

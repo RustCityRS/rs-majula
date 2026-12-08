@@ -35,7 +35,32 @@ kind = "cache"
 ref = "loc:myq3_lab_wall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-apmeken-leeuni-passive-multi"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-apmeken-speak-no-passive-multi"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-iwazaru-pollninveach-dungeon"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-leeuni-pollninveach-dungeon"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mighty-banshee"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smki-new-banshee"
 kind = "void"
 ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
 
@@ -95,56 +120,62 @@ impl = "content/647/maps/l52_147.jm2:1"
 [[facts]]
 id = "npc-apmeken-leeuni-passive-multi"
 section = "spawns"
-claim = "Spawns of apmeken_leeuni_passive_multi: 647 file 1. Tiles (level:x,z): 647 [0:31,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares) have no row named apmeken_leeuni_passive_multi; it has rows named leeuni_pollninveach_dungeon (not apmeken_leeuni_passive_multi) at Void local x,z (level: prefix only where the Void row has a level field) [31,28 (line 2)]"
+sources = ["void-npc-apmeken-leeuni-passive-multi"]
+status = "gap"
 see = "npcs/apmeken_leeuni_passive_multi"
 impl = "content/647/maps/n52_147.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-apmeken-speak-no-passive-multi"
 section = "spawns"
-claim = "Spawns of apmeken_speak_no_passive_multi: 647 file 1. Tiles (level:x,z): 647 [0:33,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares) have no row named apmeken_speak_no_passive_multi; it has rows named iwazaru_pollninveach_dungeon (not apmeken_speak_no_passive_multi) at Void local x,z (level: prefix only where the Void row has a level field) [33,34 (line 3)]"
+sources = ["void-npc-apmeken-speak-no-passive-multi"]
+status = "gap"
 see = "npcs/apmeken_speak_no_passive_multi"
 impl = "content/647/maps/n52_147.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-iwazaru-pollninveach-dungeon"
 section = "spawns"
-claim = "Spawns of iwazaru_pollninveach_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,34]"
-sources = ["void-npc"]
+claim = "Spawns of iwazaru_pollninveach_dungeon inside this mapsquare (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,34 (line 3)]"
+sources = ["void-npc-iwazaru-pollninveach-dungeon"]
 status = "gap"
 see = "npcs/iwazaru_pollninveach_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-leeuni-pollninveach-dungeon"
 section = "spawns"
-claim = "Spawns of leeuni_pollninveach_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,28]"
-sources = ["void-npc"]
+claim = "Spawns of leeuni_pollninveach_dungeon inside this mapsquare (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,28 (line 2)]"
+sources = ["void-npc-leeuni-pollninveach-dungeon"]
 status = "gap"
 see = "npcs/leeuni_pollninveach_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mighty-banshee"
 section = "spawns"
-claim = "Spawns of mighty_banshee: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:22,4 0:23,12 0:28,6 0:30,13 0:36,16 0:37,8]"
-sources = ["void-npc"]
+claim = "Spawns of mighty_banshee inside this mapsquare (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,4 (line 79) 23,12 (line 80) 28,6 (line 81) 30,13 (line 82) 36,16 (line 83) 37,8 (line 84)]"
+sources = ["void-npc-mighty-banshee"]
 status = "gap"
 see = "npcs/mighty_banshee"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-smki-new-banshee"
 section = "spawns"
-claim = "Spawns of smki_new_banshee: 647 file 6. Tiles (level:x,z): 647 [0:22,4 0:23,12 0:28,6 0:30,13 0:36,16 0:37,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9408-9471; Void rows outside these bounds belong to other squares) have no row named smki_new_banshee; it has rows named mighty_banshee (not smki_new_banshee) at Void local x,z (level: prefix only where the Void row has a level field) [22,4 (line 79) 23,12 (line 80) 28,6 (line 81) 30,13 (line 82) 36,16 (line 83) 37,8 (line 84)]"
+sources = ["void-npc-smki-new-banshee"]
+status = "gap"
 see = "npcs/smki_new_banshee"
 impl = "content/647/maps/n52_147.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:22,4 0:23,12 0:28,6 0:30,13 0:36,16 0:37,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

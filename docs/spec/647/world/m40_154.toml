@@ -55,7 +55,62 @@ kind = "289"
 ref = "content/289/maps/n40_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fire-giant-club-small"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-spikes"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-sword-small"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant2"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant3"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giantskeleton"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-spider"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-mage-waterfall-dungeon"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-sword-shield-45"
+kind = "void"
+ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletonmage"
 kind = "void"
 ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
 
@@ -111,135 +166,146 @@ impl = "content/647/maps/l40_154.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:9,30]"
+claim = "Spawns of bat inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,30]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/bat"
-note = "IMPL GAP: 289 spawns not in 647: 0:9,30; members npc (skipped on a free world)"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:9,30; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-club-small"
 section = "spawns"
-claim = "Spawns of fire_giant_club_small: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:5,31 0:9,30 0:13,39 0:20,34]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_club_small inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,31 (line 18) 9,30 (line 19) 13,39 (line 20) 20,34 (line 21)]. The 289 map file for this square has no spawn named fire_giant_club_small; it has rows named bat (not fire_giant_club_small) at level:x,z [0:9,30] (1 rows in the file); rows named firegiant (not fire_giant_club_small) at level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 0:17,41 0:18,39 0:20,34 0:21,39] (10 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-club-small"]
 status = "gap"
 see = "npcs/fire_giant_club_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-spikes"
 section = "spawns"
-claim = "Spawns of fire_giant_spikes: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:8,33 0:17,34 0:17,41 0:21,39]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_spikes inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,33 (line 14) 17,34 (line 15) 17,41 (line 16) 21,39 (line 17)]. The 289 map file for this square has no spawn named fire_giant_spikes; it has rows named firegiant (not fire_giant_spikes) at level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 0:17,41 0:18,39 0:20,34 0:21,39] (10 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-spikes"]
 status = "gap"
 see = "npcs/fire_giant_spikes"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-sword-small"
 section = "spawns"
-claim = "Spawns of fire_giant_sword_small: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:2,30 0:15,35 0:18,39]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_sword_small inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,30 (line 22) 15,35 (line 23) 18,39 (line 24)]. The 289 map file for this square has no spawn named fire_giant_sword_small; it has rows named firegiant (not fire_giant_sword_small) at level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 0:17,41 0:18,39 0:20,34 0:21,39] (10 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-sword-small"]
 status = "gap"
 see = "npcs/fire_giant_sword_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant"
 section = "spawns"
-claim = "Spawns of firegiant: 647 file 4, 289 10. Tiles (level:x,z): 647 [0:8,33 0:17,34 0:17,41 0:21,39]; 289 [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 +4]"
-sources = ["s289-n"]
+claim = "Spawns of firegiant inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 10. Tiles: 289 level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 +4]"
+sources = ["s289-n", "void-npc-firegiant"]
 status = "gap"
 see = "npcs/firegiant"
 impl = "content/647/maps/n40_154.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:2,30 0:5,31 0:13,39 0:15,35 0:18,39 0:20,34"
+note = "ours (647 spawn file, impl): 4 at [0:8,33 0:17,34 0:17,41 0:21,39]; IMPL GAP: 289 spawns not in 647: 0:2,30 0:5,31 0:13,39 0:15,35 0:18,39 0:20,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant2"
 section = "spawns"
-claim = "Spawns of firegiant2: 647 file 4. Tiles (level:x,z): 647 [0:5,31 0:9,30 0:13,39 0:20,34]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firegiant2; it has rows named bat (not firegiant2) at level:x,z [0:9,30] (1 rows in the file); rows named firegiant (not firegiant2) at level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 0:17,41 0:18,39 0:20,34 0:21,39] (10 rows in the file). Void's spawn rows for this square have no row named firegiant2; it has rows named fire_giant_club_small (not firegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [5,31 (line 18) 9,30 (line 19) 13,39 (line 20) 20,34 (line 21)]"
+sources = ["s289-n", "void-npc-firegiant2"]
 status = "gap"
 see = "npcs/firegiant2"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:5,31 0:9,30 0:13,39 0:20,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant3"
 section = "spawns"
-claim = "Spawns of firegiant3: 647 file 3. Tiles (level:x,z): 647 [0:2,30 0:15,35 0:18,39]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firegiant3; it has rows named firegiant (not firegiant3) at level:x,z [0:2,30 0:5,31 0:8,33 0:13,39 0:15,35 0:17,34 0:17,41 0:18,39 0:20,34 0:21,39] (10 rows in the file). Void's spawn rows for this square have no row named firegiant3; it has rows named fire_giant_sword_small (not firegiant3) at Void local x,z (level: prefix only where the Void row has a level field) [2,30 (line 22) 15,35 (line 23) 18,39 (line 24)]"
+sources = ["s289-n", "void-npc-firegiant3"]
 status = "gap"
 see = "npcs/firegiant3"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:2,30 0:15,35 0:18,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giantskeleton"
 section = "spawns"
-claim = "Spawns of giantskeleton: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:26,28 0:28,27 0:29,30]; 289 [0:26,28 0:28,27 0:29,30]"
-sources = ["s289-n"]
+claim = "Spawns of giantskeleton inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:26,28 0:28,27 0:29,30]"
+sources = ["s289-n", "void-npc-giantskeleton"]
 status = "gap"
 see = "npcs/giantskeleton"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:26,28 0:28,27 0:29,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:6,21 0:6,35 0:8,42 0:12,9 0:14,33 0:23,19 +3]; 289 [0:6,21 0:6,35 0:8,42 0:12,9 0:14,33 0:23,19 +3]; Void [0:6,21 0:6,35 0:8,42 0:12,9 0:14,33 0:23,19 +3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:6,21 0:6,35 0:8,42 0:12,9 0:14,33 0:23,19 +3]; Void local x,z (level: prefix only where the Void row has a level field) [6,21 (line 7) 6,35 (line 6) 8,42 (line 5) 12,9 (line 10) 14,33 (line 9) 23,19 (line 11) 24,40 (line 8) 44,34 (line 13) 46,41 (line 12)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:6,21 0:6,35 0:8,42 0:12,9 0:14,33 0:23,19 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadow-spider"
 section = "spawns"
-claim = "Spawns of shadow_spider: 647 file 5, 289 5, Void 5. Tiles (level:x,z): 647 [0:12,19 0:14,20 0:16,19 0:16,21 0:20,20]; 289 [0:12,19 0:14,20 0:16,19 0:16,21 0:20,20]; Void [0:12,19 0:14,20 0:16,19 0:16,21 0:20,20]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of shadow_spider inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:12,19 0:14,20 0:16,19 0:16,21 0:20,20]; Void local x,z (level: prefix only where the Void row has a level field) [12,19 (line 25) 14,20 (line 26) 16,19 (line 27) 16,21 (line 28) 20,20 (line 29)]"
+sources = ["s289-n", "void-npc-shadow-spider"]
 status = "gap"
 see = "npcs/shadow_spider"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:12,19 0:14,20 0:16,19 0:16,21 0:20,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-mage-waterfall-dungeon"
 section = "spawns"
-claim = "Spawns of skeleton_mage_waterfall_dungeon: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:25,22 0:28,24 0:30,26 0:32,28]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_mage_waterfall_dungeon inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,22 (line 33) 28,24 (line 34) 30,26 (line 35) 32,28 (line 36)]. The 289 map file for this square has no spawn named skeleton_mage_waterfall_dungeon; it has rows named skeletonmage (not skeleton_mage_waterfall_dungeon) at level:x,z [0:25,22 0:28,24 0:30,26 0:32,28] (4 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-mage-waterfall-dungeon"]
 status = "gap"
 see = "npcs/skeleton_mage_waterfall_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-sword-shield-45"
 section = "spawns"
-claim = "Spawns of skeleton_sword_shield_45: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:26,28 0:28,27 0:29,30]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_sword_shield_45 inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,28 (line 30) 28,27 (line 31) 29,30 (line 32)]. The 289 map file for this square has no spawn named skeleton_sword_shield_45; it has rows named giantskeleton (not skeleton_sword_shield_45) at level:x,z [0:26,28 0:28,27 0:29,30] (3 rows in the file)"
+sources = ["s289-n", "void-npc-skeleton-sword-shield-45"]
 status = "gap"
 see = "npcs/skeleton_sword_shield_45"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletonmage"
 section = "spawns"
-claim = "Spawns of skeletonmage: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:25,22 0:28,24 0:30,26 0:32,28]; 289 [0:25,22 0:28,24 0:30,26 0:32,28]"
-sources = ["s289-n"]
+claim = "Spawns of skeletonmage inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:25,22 0:28,24 0:30,26 0:32,28]"
+sources = ["s289-n", "void-npc-skeletonmage"]
 status = "gap"
 see = "npcs/skeletonmage"
 impl = "content/647/maps/n40_154.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:25,22 0:28,24 0:30,26 0:32,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-baxtorian-key-waterfall-quest"
 section = "spawns"
-claim = "Ground spawns of baxtorian_key_waterfall_quest: 647 0, 289 1. 647 has none; 289 [0:9,41]"
+claim = "Ground spawns of baxtorian_key_waterfall_quest inside this mapsquare (world x 2560-2623, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,41]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/baxtorian_key_waterfall_quest"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,41"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,41"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

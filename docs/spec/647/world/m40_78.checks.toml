@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-zombie-temple-trekking"
+claim_hash = "16687d182d"
+result = "ok"
+detail = "void data/minigame/temple_trekking/temple_trekking.npc-spawns.toml@e235f58 line 2: { id = \"zombie_temple_trekking\", x = 2599, y = 5045, members = true }. This is the only zombie_temple_trekking row in the file, so the count is 1. Local tile = 2599-2560 = 39 and 5045-4992 = 53, both inside the mapsquare bounds 2560-2623 and 4992-5055, which matches [39,53 (line 2)]. The local values are derived from the absolute coordinates and the bounds in the claim; 39 and 53 do not appear literally in the source. Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-templetrek-zombie"
+claim_hash = "727bfa0e26"
+result = "ok"
+detail = "void data/minigame/temple_trekking/temple_trekking.npc-spawns.toml line 2: { id = \"zombie_temple_trekking\", x = 2599, y = 5045, members = true } -> local (39,53), no level field, so no level prefix. No other row in the file falls inside x 2560-2623 / z 4992-5055 (other rows at x 2035, 3480-3515). The string templetrek_zombie does not occur anywhere in ~/src/void. Caveat: read from the working tree, not pinned commit e235f58; not confirmed against that commit."
+checked = "2026-12-08"
+by = "haiku-5.5"

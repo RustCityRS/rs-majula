@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-man"
+claim_hash = "0abc6cd107"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml@e235f58 lines 51-64: 14 rows id 'man' with x 6277-6330 and y 6274-6323, none with a level field. Local (x-6272, y-6272) gives 5,12 / 8,51 / 10,26 / 13,4 / 14,19 / 25,12 / 25,33 / 27,51 / 28,24 / 39,6 / 42,20 / 53,32 / 54,2 / 58,16, all matching the claim in order. Other 'man' rows (lines 2-50) are outside the box. Numbers: 14 matches the row count; 6272 and 6335 are not in the file (square bounds from the spec header); no levels. Void is code-only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "9623129394"
+result = "ok"
+detail = "void harvest_hollow.npc-spawns.toml@e235f58 lines 98-107: 10 rows id 'man_2' inside the box, none with a level field. Local values 8,12 / 10,43 / 11,3 / 13,33 / 24,4 / 37,15 / 37,32 / 38,47 / 45,2 / 49,35 match the claim in order. Row count 10 matches. Bounds 6272/6335 not in file (square header). Void is code-only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "8454391058"
+result = "ok"
+detail = "void harvest_hollow.npc-spawns.toml@e235f58 lines 139-149: 11 rows id 'man_3' inside the box, none with a level field. Local values 1,23 / 2,33 / 10,12 / 14,39 / 15,7 / 23,46 / 40,39 / 44,29 / 45,10 / 54,15 / 55,44 match the claim in order. Row count 11 matches. Bounds 6272/6335 not in file (square header). Void is code-only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman"
+claim_hash = "bec5e6f5ea"
+result = "ok"
+detail = "void harvest_hollow.npc-spawns.toml@e235f58 line 150: id 'woman' at x 6274, y 6275, level 1, which is local 2,3 at level 1. Claim '1:2,3' and count 1 match. Bounds 6272/6335 not in file (square header). Void is code-only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-3"
+claim_hash = "cddf5f94b6"
+result = "ok"
+detail = "void harvest_hollow.npc-spawns.toml@e235f58 line 151: id 'woman_3' at x 6275, y 6273, level 1, which is local 3,1 at level 1. Claim '1:3,1 (line 151)' and count 1 match. Bounds 6272/6335 not in file (square header). Void is code-only, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "28f5e27d7c"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml (working-tree copy; no shell here, so I did not diff it against e235f58). No row has id man2 (grep for man2 returns no matches). Rows with id man_2 inside the square are lines 98-107, all without a level field: absolute x,y 6280,6284 / 6282,6315 / 6283,6275 / 6285,6305 / 6296,6276 / 6309,6287 / 6309,6304 / 6310,6319 / 6317,6274 / 6321,6307, which give local 8,12 / 10,43 / 11,3 / 13,33 / 24,4 / 37,15 / 37,32 / 38,47 / 45,2 / 49,35 (local = absolute - 6272, checked per row). Lines 66-97 fall outside the square. Numbers: count 10 is the row count; 6272 and 6335 are the square bounds (98*64 and 98*64+63), not literal source values."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "928be793a3"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml (working-tree copy; not diffed against e235f58). No row has id man3 (grep for man3 returns no matches). Rows with id man_3 inside the square are lines 139-149, none with a level field: absolute x,y 6273,6295 / 6274,6305 / 6282,6284 / 6286,6311 / 6287,6279 / 6295,6318 / 6312,6311 / 6316,6301 / 6317,6282 / 6326,6287 / 6327,6316, which give local 1,23 / 2,33 / 10,12 / 14,39 / 15,7 / 23,46 / 40,39 / 44,29 / 45,10 / 54,15 / 55,44 (local = absolute - 6272). Lines 109-138 fall outside the square. Numbers: count 11 is the row count; 6272 and 6335 are the square bounds (98*64 and 98*64+63), not literal source values."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman3"
+claim_hash = "95fbb15b0c"
+result = "ok"
+detail = "void data/activity/harvest_hollow.npc-spawns.toml (working-tree copy; not diffed against e235f58). No row has id woman3 (grep for woman3 returns no matches). The only woman-family row in the square is line 151: { id = \"woman_3\", x = 6275, y = 6273, level = 1 }, which gives local 3,1 with the level 1 prefix (1:3,1). Line 150 is id \"woman\", which is not part of this claim. Numbers: 3,1 and line 151 match the source; 6272 and 6335 are the square bounds, not literal source values."
+checked = "2026-12-08"
+by = "haiku-5.5"

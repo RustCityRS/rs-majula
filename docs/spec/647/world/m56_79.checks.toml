@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-fishing-spot-cavefish-shoal"
+claim_hash = "e1dde526b8"
+result = "ok"
+detail = "Void npc-spawns.toml lines 59-62 (fishing_spot_cavefish_shoal, world 3614,5111 / 3616,5118 / 3629,5083 / 3633,5081) convert to local 30,55 / 32,62 / 45,27 / 49,25. The other 9 cavefish rows (lines 63-71) fall outside x 3584-3647 / z 5056-5119. Count 4 matches. Numbers 4, 30, 55, 32, 62, 45, 27, 49, 25, lines 59-62 all found. Bounds 3584/3647/5056/5119 are not in the file; they follow from mapsquare 56,79 x 64. Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-rocktail-shoal"
+claim_hash = "8bf7654579"
+result = "ok"
+detail = "Void npc-spawns.toml lines 72-74 (fishing_spot_rocktail_shoal, world 3616,5088 / 3625,5114 / 3645,5082) convert to local 32,32 / 41,58 / 61,26. Lines 75-77 fall outside the square. Count 3 matches. Numbers 3, 32, 32, 41, 58, 61, 26, lines 72-74 all found. Bounds not in file (derived as above). Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-protector"
+claim_hash = "d185b63e1f"
+result = "ok"
+detail = "Void npc-spawns.toml lines 2-9 (living_rock_protector) convert to local 26,55 / 29,47 / 46,47 / 51,37 / 53,50 / 53,55 / 56,44 / 61,38. Lines 10-28 fall outside the square. Count 8 matches. Numbers 8, 26, 55, 29, 47, 46, 51, 37, 53, 50, 56, 44, 61, 38, lines 2-9 all found. Bounds not in file (derived as above). Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-striker"
+claim_hash = "baf85a7445"
+result = "ok"
+detail = "Void npc-spawns.toml lines 29-34 (living_rock_striker) convert to local 37,36 / 45,32 / 45,40 / 47,52 / 49,60 / 59,31. Lines 35-50 fall outside the square. Count 6 matches. Numbers 6, 37, 36, 45, 32, 40, 47, 52, 49, 60, 59, 31, lines 29-34 all found. Bounds not in file (derived as above). Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-critter"
+claim_hash = "413398fed2"
+result = "ok"
+detail = "Void npc-spawns.toml lines 51-55 (rock_critter, world 3609,5114 / 3617,5093 / 3623,5097 / 3640,5119 / 3641,5082) convert to local 25,58 / 33,37 / 39,41 / 56,63 / 57,26. Lines 56-58 fall outside the square. Count 5 matches. Numbers 5, 25, 58, 33, 37, 39, 41, 56, 63, 57, 26, lines 51-55 all found. Bounds not in file (derived as above). Commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-cavefish"
+claim_hash = "3f60796103"
+result = "ok"
+detail = "Read void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; Bash disabled, so not checked against @e235f58 by git show). No row named lrc_* in the file, and no lrc_fishing_spot/lrc_rock_creature row anywhere under void data/. In-square (world x 3584-3647, y 5056-5119) fishing_spot_cavefish_shoal rows: 3614,5111 (line 59) -> local 30,55; 3616,5118 (line 60) -> 32,62; 3629,5083 (line 61) -> 45,27; 3633,5081 (line 62) -> 49,25. Count 4. Other cavefish rows (lines 63-71) fall outside the square. Numbers checked: bounds 3584/3647/5056/5119, count 4, lines 59-62, local tiles 30,55 32,62 45,27 49,25 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-rocktail"
+claim_hash = "3f964e5efb"
+result = "ok"
+detail = "Read void living_rock_caverns.npc-spawns.toml (working tree; not checked against @e235f58 by git show). No lrc_fishing_spot_rocktail row in the file or anywhere under void data/. In-square fishing_spot_rocktail_shoal rows: 3616,5088 (line 72) -> local 32,32; 3625,5114 (line 73) -> 41,58; 3645,5082 (line 74) -> 61,26. Count 3. Row at line 75 (3631,5144) and line 76 (3683,5109) and line 77 (3653,5141) fall outside the square. Numbers checked: bounds, count 3, lines 72-74, local tiles 32,32 41,58 61,26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-critter"
+claim_hash = "dd0fb6f912"
+result = "ok"
+detail = "Read void living_rock_caverns.npc-spawns.toml (working tree; not checked against @e235f58 by git show). No lrc_rock_creature_critter row in the file or anywhere under void data/. In-square rock_critter rows: 3609,5114 (line 51) -> local 25,58; 3617,5093 (line 52) -> 33,37; 3623,5097 (line 53) -> 39,41; 3640,5119 (line 54) -> 56,63; 3641,5082 (line 55) -> 57,26. Count 5. Rows at lines 56-58 fall outside the square. Numbers checked: bounds, count 5, lines 51-55, local tiles 25,58 33,37 39,41 56,63 57,26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-melee"
+claim_hash = "1971b169b8"
+result = "ok"
+detail = "Read void living_rock_caverns.npc-spawns.toml (working tree; not checked against @e235f58 by git show). No lrc_rock_creature_melee row in the file or anywhere under void data/. In-square living_rock_protector rows: 3610,5111 (line 2) -> local 26,55; 3613,5103 (line 3) -> 29,47; 3630,5103 (line 4) -> 46,47; 3635,5093 (line 5) -> 51,37; 3637,5106 (line 6) -> 53,50; 3637,5111 (line 7) -> 53,55; 3640,5100 (line 8) -> 56,44; 3645,5094 (line 9) -> 61,38. Count 8. Rows at lines 10-28 fall outside the square. Numbers checked: bounds, count 8, lines 2-9, local tiles all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-ranged"
+claim_hash = "32e4c681a7"
+result = "ok"
+detail = "Read void living_rock_caverns.npc-spawns.toml (working tree; not checked against @e235f58 by git show). No lrc_rock_creature_ranged row in the file or anywhere under void data/. In-square living_rock_striker rows: 3621,5092 (line 29) -> local 37,36; 3629,5088 (line 30) -> 45,32; 3629,5096 (line 31) -> 45,40; 3631,5108 (line 32) -> 47,52; 3633,5116 (line 33) -> 49,60; 3643,5087 (line 34) -> 59,31. Count 6. Rows at lines 35-50 fall outside the square. Numbers checked: bounds, count 6, lines 29-34, local tiles all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-edmond-sewer"
+claim_hash = "0b5cddccfe"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml line 2 (cited at e235f58; checked the working-tree copy, since shell access is disabled and the commit could not be inspected directly): { id = \"edmond_sewer\", x = 2517, y = 9755, members = true }. This is the only edmond_sewer spawn row in Void. Local tile: 2517-2496 = 21, 9755-9728 = 27, giving [21,27], which matches the claim's line 2. The row has no level field, so no level prefix. Count: 1, matching the claim. The square bounds (2496-2559, 9728-9791) come from the spec header, not from this source; the spawn lies inside them. Void is later code, so the source-late rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-edmond-bottom"
+claim_hash = "2c2a7008e7"
+result = "ok"
+detail = "Void source west_ardougne.npc-spawns.toml (cited at e235f58; read from the working-tree copy, since git at that commit could not be run here). Line 2: { id = \"edmond_sewer\", x = 2517, y = 9755, members = true }. No level field, so no level prefix. Local coords: x 2517-2496 = 21, z 9755-9728 = 27, matching [21,27]. The file has no row named edmond_bottom (grep of the whole void data/ tree: 0 matches). Numbers checked: 21, 27, line 2, and square bounds 2496/2559/9728/9791 (39*64, 152*64, +63). Void is later code, so no source-late judgement applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

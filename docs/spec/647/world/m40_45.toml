@@ -50,7 +50,42 @@ kind = "cache"
 ref = "loc:dugupsoil1_light"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barb-tailed-kebbit"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-warlock-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-butterfly-warlock"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crimson-swift"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-bird-jungle"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-jaguar"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-barbedtail"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spined-larupia"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
 
@@ -92,75 +127,83 @@ impl = "content/647/maps/l40_45.jm2:1"
 [[facts]]
 id = "npc-barb-tailed-kebbit"
 section = "spawns"
-claim = "Spawns of barb_tailed_kebbit: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:5,23 0:7,23 0:12,49 0:12,51 0:13,16 0:13,18 +9]"
-sources = ["void-npc"]
+claim = "Spawns of barb_tailed_kebbit inside this mapsquare (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,23 (line 162) 7,23 (line 163) 12,49 (line 164) 12,51 (line 165) 13,16 (line 166) 13,18 (line 167) 14,29 (line 168) 14,31 (line 169) 15,36 (line 170) 15,46 (line 171) 17,46 (line 172) 21,4 (line 173) 21,6 (line 174) 24,32 (line 175) 24,34 (line 176)]"
+sources = ["void-npc-barb-tailed-kebbit"]
 status = "gap"
 see = "npcs/barb_tailed_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-warlock-feldip-hills"
 section = "spawns"
-claim = "Spawns of black_warlock_feldip_hills: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,40 0:6,6]"
-sources = ["void-npc"]
+claim = "Spawns of black_warlock_feldip_hills inside this mapsquare (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,40 (line 160) 6,6 (line 161)]"
+sources = ["void-npc-black-warlock-feldip-hills"]
 status = "gap"
 see = "npcs/black_warlock_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly-warlock"
 section = "spawns"
-claim = "Spawns of butterfly_warlock: 647 file 2. Tiles (level:x,z): 647 [0:3,40 0:6,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named butterfly_warlock; it has rows named black_warlock_feldip_hills (not butterfly_warlock) at Void local x,z (level: prefix only where the Void row has a level field) [3,40 (line 160) 6,6 (line 161)]"
+sources = ["void-npc-butterfly-warlock"]
+status = "gap"
 see = "npcs/butterfly_warlock"
 impl = "content/647/maps/n40_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:3,40 0:6,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crimson-swift"
 section = "spawns"
-claim = "Spawns of crimson_swift: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:25,4 0:28,6 0:31,1 0:44,36 0:45,42 0:46,13 +9]"
-sources = ["void-npc"]
+claim = "Spawns of crimson_swift inside this mapsquare (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,4 (line 110) 28,6 (line 111) 31,1 (line 112) 44,36 (line 113) 45,42 (line 114) 46,13 (line 115) 47,49 (line 116) 49,17 (line 117) 49,38 (line 118) 50,54 (line 119) 52,13 (line 120) 52,20 (line 121) 52,45 (line 122) 54,58 (line 123) 55,53 (line 124)]"
+sources = ["void-npc-crimson-swift"]
 status = "gap"
 see = "npcs/crimson_swift"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-bird-jungle"
 section = "spawns"
-claim = "Spawns of hunting_bird_jungle: 647 file 15. Tiles (level:x,z): 647 [0:25,4 0:28,6 0:31,1 0:44,36 0:45,42 0:46,13 +9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named hunting_bird_jungle; it has rows named crimson_swift (not hunting_bird_jungle) at Void local x,z (level: prefix only where the Void row has a level field) [25,4 (line 110) 28,6 (line 111) 31,1 (line 112) 44,36 (line 113) 45,42 (line 114) 46,13 (line 115) 47,49 (line 116) 49,17 (line 117) 49,38 (line 118) 50,54 (line 119) 52,13 (line 120) 52,20 (line 121) 52,45 (line 122) 54,58 (line 123) 55,53 (line 124)]"
+sources = ["void-npc-hunting-bird-jungle"]
+status = "gap"
 see = "npcs/hunting_bird_jungle"
 impl = "content/647/maps/n40_45.jm2:1"
+note = "ours (647 spawn file, impl): 15 at [0:25,4 0:28,6 0:31,1 0:44,36 0:45,42 0:46,13 +9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hunting-jaguar"
 section = "spawns"
-claim = "Spawns of hunting_jaguar: 647 file 2. Tiles (level:x,z): 647 [0:3,8 0:13,3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named hunting_jaguar; it has rows named spined_larupia (not hunting_jaguar) at Void local x,z (level: prefix only where the Void row has a level field) [3,8 (line 180) 13,3 (line 181)]"
+sources = ["void-npc-hunting-jaguar"]
+status = "gap"
 see = "npcs/hunting_jaguar"
 impl = "content/647/maps/n40_45.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:3,8 0:13,3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-barbedtail"
 section = "spawns"
-claim = "Spawns of huntingbeast_barbedtail: 647 file 15. Tiles (level:x,z): 647 [0:5,23 0:7,23 0:12,49 0:12,51 0:13,16 0:13,18 +9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named huntingbeast_barbedtail; it has rows named barb_tailed_kebbit (not huntingbeast_barbedtail) at Void local x,z (level: prefix only where the Void row has a level field) [5,23 (line 162) 7,23 (line 163) 12,49 (line 164) 12,51 (line 165) 13,16 (line 166) 13,18 (line 167) 14,29 (line 168) 14,31 (line 169) 15,36 (line 170) 15,46 (line 171) 17,46 (line 172) 21,4 (line 173) 21,6 (line 174) 24,32 (line 175) 24,34 (line 176)]"
+sources = ["void-npc-huntingbeast-barbedtail"]
+status = "gap"
 see = "npcs/huntingbeast_barbedtail"
 impl = "content/647/maps/n40_45.jm2:1"
+note = "ours (647 spawn file, impl): 15 at [0:5,23 0:7,23 0:12,49 0:12,51 0:13,16 0:13,18 +9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-spined-larupia"
 section = "spawns"
-claim = "Spawns of spined_larupia: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,8 0:13,3]"
-sources = ["void-npc"]
+claim = "Spawns of spined_larupia inside this mapsquare (world x 2560-2623, z 2880-2943; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,8 (line 180) 13,3 (line 181)]"
+sources = ["void-npc-spined-larupia"]
 status = "gap"
 see = "npcs/spined_larupia"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

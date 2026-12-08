@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "69df33b4c3"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml lines 24, 26, 27 are gull_wilderness rows inside x 3392-3455, z 3584-3647 (no level field, so no prefix). Local tiles: line 24 (3392,3603) -> 0,19; line 26 (3416,3608) -> 24,24; line 27 (3431,3624) -> 39,40. Lines 25, 28-30 fall outside the square. Count 3 matches. Numbers checked: count 3, tiles 0,19 / 24,24 / 39,40, all match. Read from the working tree; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lobster-wilderness"
+claim_hash = "768d289587"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml lines 44-46 are lobster_wilderness rows inside the square (no level field). Local tiles: line 44 (3403,3614) -> 11,30; line 45 (3411,3625) -> 19,41; line 46 (3439,3633) -> 47,49. Count 3 matches. Numbers checked: count 3, tiles 11,30 / 19,41 / 47,49, all match. Read from the working tree; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rook-temple-trekking"
+claim_hash = "ad0ff4ab91"
+result = "ok"
+detail = "void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml lines 39-41 are rook_temple_trekking rows inside the square (no level field). Local tiles: line 39 (3396,3614) -> 4,30; line 40 (3406,3631) -> 14,47; line 41 (3417,3644) -> 25,60. Lines 42-43 (z 3691, 3697) fall outside. Count 3 matches. Numbers checked: count 3, tiles 4,30 / 14,47 / 25,60, all match. Read from the working tree; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-surface-rook"
+claim_hash = "55d01883ac"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (main HEAD e235f58; read from the working tree, git show unavailable, tree status unchecked): lines 39-41 are rook_temple_trekking at x,y 3396,3614 / 3406,3631 / 3417,3644, which are local 4,30 / 14,47 / 25,60 inside x 3392-3455, z 3584-3647. Lines 42-43 (3474,3691 and 3497,3697) fall outside this square. Grep of all of ~/src/void finds no row named rand_surface_rook anywhere, only rook_temple_trekking rows. Rows have no level field, so no level prefix. Numbers checked: 3392, 3455, 3584, 3647 (bounds), local 4,30 / 14,47 / 25,60, lines 39, 40, 41 all match. Void source, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

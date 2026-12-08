@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-kchunk"
+claim_hash = "06a78a48ca"
+result = "ok"
+detail = "Void e235f58 mos_le_harmless.npc-spawns.toml line 235: { id = 'kchunk', x = 3763, y = 2922, members = true }. This is the only kchunk row in the file (grep). Local x = 3763-3712 = 51 and local z = 2922-2880 = 42, matching [51,42 (line 235)]. The row has no level field, so no level prefix, as the claim says. Count 'Void 1' matches. The mapsquare bounds 3712, 3775, 2880, 2943 do not appear literally in the source; the source tile 3763,2922 falls inside them. Void is later code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ft3-exiled-ork-kchunk-multi"
+claim_hash = "ddc1a91760"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 235: { id = \"kchunk\", x = 3763, y = 2922, members = true }. No level field, so no level prefix. Local coords: 3763-3712 = 51, 2922-2880 = 42, both inside the square bounds. A search of the file for 'kchunk' (which any ft3_exiled_ork_kchunk_multi row would match) finds only this one spawn row, so no row with that name exists. Caveat: Bash was unavailable, so I could not run 'git show e235f58' to confirm the working tree matches that commit; the check was made against the working-tree copy."
+checked = "2026-12-08"
+by = "haiku-5.5"

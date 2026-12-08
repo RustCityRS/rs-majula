@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "9749d6526e"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; commit e235f58 not separately verified). Rows with id magic_construct_dungeoneering inside the mapsquare bounds (x 379, y 4544-4607): line 21 (379,4547), line 22 (379,4563), line 23 (379,4579). That is 3 spawns. Local coords (x-320, y-4544): (59,3), (59,19), (59,35), matching the claim. Rows outside the bounds (y 4515 and 4611 and others) are correctly excluded. The file has no level field, so no level prefix is needed. Numbers checked: 3 (count) and 59,3 / 59,19 / 59,35 (local coords, from 379-320 and 4547/4563/4579-4544) match the source's absolute coords. Lines 21, 22, 23 match. The mapsquare bounds 320, 383, 4544, 4607 come from the task header, not from the Void file; the file contains only the absolute coords 379 and 4547/4563/4579, which fall inside them. The claim has no level prefix, and none is needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "66047e4740"
+result = "ok"
+detail = "Void file data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, read directly; I could not confirm it matches commit e235f58 because Bash is disabled in this session). Grep of ~/src/void finds no 'rand_bc_golem_active' anywhere, so no such row exists. Rows with x=379 and y in 4544-4607 are: line 21 y=4547 (local 59,3), line 22 y=4563 (local 59,19), line 23 y=4579 (local 59,35). These are the three magic_construct_dungeoneering rows, and no other row falls in x 320-383 / z 4544-4607. The rows carry no level field, so no level prefix applies. Numbers: 59, 3, 19, 35, lines 21, 22, 23 all match the file. Bounds 320, 383, 4544, 4607 are not in the source file; they follow from the mapsquare (5*64=320, 71*64=4544, +63), not from the file, and they do not conflict with it."
+checked = "2026-12-08"
+by = "haiku-5.5"

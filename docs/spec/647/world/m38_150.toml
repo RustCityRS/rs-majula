@@ -35,7 +35,12 @@ kind = "289"
 ref = "content/289/maps/n38_150.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-caveguide6"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-koftik-underground-pass-4"
 kind = "void"
 ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
 
@@ -82,38 +87,40 @@ impl = "content/647/maps/l38_150.jm2:1"
 [[facts]]
 id = "npc-caveguide5"
 section = "spawns"
-claim = "Spawns of caveguide5: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:11,7]"
+claim = "Spawns of caveguide5 inside this mapsquare (world x 2432-2495, z 9600-9663; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,7]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/caveguide5"
-note = "IMPL GAP: 289 spawns not in 647: 0:11,7"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:11,7"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-caveguide6"
 section = "spawns"
-claim = "Spawns of caveguide6: 647 file 1. Tiles (level:x,z): 647 [0:11,7]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named caveguide6; it has rows named caveguide5 (not caveguide6) at level:x,z [0:11,7] (1 rows in the file). Void's spawn rows for this square have no row named caveguide6; it has rows named koftik_underground_pass_4 (not caveguide6) at Void local x,z (level: prefix only where the Void row has a level field) [11,7 (line 194)]"
+sources = ["s289-n", "void-npc-caveguide6"]
 status = "gap"
 see = "npcs/caveguide6"
 impl = "content/647/maps/n38_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-koftik-underground-pass-4"
 section = "spawns"
-claim = "Spawns of koftik_underground_pass_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,7]"
-sources = ["void-npc"]
+claim = "Spawns of koftik_underground_pass_4 inside this mapsquare (world x 2432-2495, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,7 (line 194)]. The 289 map file for this square has no spawn named koftik_underground_pass_4; it has rows named caveguide5 (not koftik_underground_pass_4) at level:x,z [0:11,7] (1 rows in the file)"
+sources = ["s289-n", "void-npc-koftik-underground-pass-4"]
 status = "gap"
 see = "npcs/koftik_underground_pass_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-swamprocks1"
 section = "spawns"
-claim = "Ground spawns of swamprocks1: 647 0, 289 2. 647 has none; 289 [0:11,53 0:16,39]"
+claim = "Ground spawns of swamprocks1 inside this mapsquare (world x 2432-2495, z 9600-9663; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:11,53 0:16,39]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/swamprocks1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:11,53 0:16,39"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:11,53 0:16,39"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

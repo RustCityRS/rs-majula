@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-brian-twitcher"
+claim_hash = "fb71d0167a"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml line 28: { id = 'brian_twitcher', x = 2292, y = 3626, members = true }. Only one brian_twitcher row in the file (count 1, matches Void 1). Local = absolute minus square origin (2240, 3584): 2292-2240 = 52, 3626-3584 = 42, so [52,42] matches. Row has no level field, so no level prefix, as the claim requires. Bounds 2240/2303/3584/3647 are the mapsquare 35,56 extents (35*64, 56*64, +63). Void is later code, so no source-late judgement. Caveat: read the working-tree file, not verified at commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-phoenix-guthix-priest"
+claim_hash = "ead13b176e"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml line 28: { id = 'brian_twitcher', x = 2292, y = 3626, members = true }. Local x,z = 2292-2240=52, 3626-3584=42, matching [52,42]. The row has no level field, so no level prefix. It is the only spawn row inside the square (other rows have x>=2311 or z outside 3584-3647). grep for 'phoenix' in the file finds no spawn row (only areas.toml has phoenix_lair_teleport). Caveat: read the working-tree file; the e235f58 commit was not verified because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-vampyre-juvenile-female"
+claim_hash = "bdb75e998c"
+result = "ok"
+detail = "meiyerditch.npc-spawns.toml@e235f58: line 196 x=3527 y=3351 and line 197 x=3536 y=3349 are inside the square (x 3520-3583 = 55*64 to +63; z 3328-3391 = 52*64 to +63), giving local 7,23 and 16,21; lines 198-199 (x=3618/3639) are outside. Count 2, tiles and line numbers match. No level field, so no prefix. Numbers checked: 2, 7, 23, 16, 21, 196, 197, 3520, 3583, 3328, 3391 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer"
+claim_hash = "30bf9a8c7c"
+result = "ok"
+detail = "darkmeyer.npc-spawns.toml@e235f58: line 4 x=3526 y=3351 and line 5 x=3535 y=3349 are inside the square, giving local 6,23 and 15,21. Count 2 and tiles match; no level field, so no prefix. Numbers checked: 2, 6, 23, 15, 21, 4, 5, 3520, 3583, 3328, 3391 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-2"
+claim_hash = "a5680c97d5"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 6: { id = vyrewatch_darkmeyer_2, x = 3568, y = 3339, members = true } -> local 48,11; no level field; 1 row. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-3"
+claim_hash = "e16a4b26db"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 7: { id = vyrewatch_darkmeyer_3, x = 3570, y = 3338, members = true } -> local 50,10; no level field; 1 row. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-4"
+claim_hash = "58448e1d1a"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 8: { id = vyrewatch_darkmeyer_4, x = 3549, y = 3337, level = 1 } -> 1:29,9; line 9: { id = vyrewatch_darkmeyer_4, x = 3566, y = 3377, level = 1 } -> 1:46,49; 2 rows. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-5"
+claim_hash = "5ee7b7a388"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 10: { id = vyrewatch_darkmeyer_5, x = 3533, y = 3339, level = 1 } -> 1:13,11; 1 row. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-6"
+claim_hash = "4343397885"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 11: { id = vyrewatch_darkmeyer_6, x = 3531, y = 3372, level = 1 } -> 1:11,44; 1 row. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-7"
+claim_hash = "40926a4fb0"
+result = "ok"
+detail = "void data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml line 12: { id = vyrewatch_darkmeyer_7, x = 3569, y = 3338, level = 1 } -> 1:49,10; 1 row. Working-tree copy only; e235f58 blob not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sang-myq3-female-flying-ns-vyrewatch-4"
+claim_hash = "eba3617a7e"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) lines 8-9: vyrewatch_darkmeyer_4 x3549 y3337 level 1 -> local 29,9; x3566 y3377 level 1 -> local 46,49. No row named sang_myq3_* in darkmeyer or meiyerditch, or anywhere in ~/src/void. No in-square rows named vyrewatch in darkmeyer. Numbers checked: 1, 29, 9, 46, 49, line 8, line 9 all match. Square bounds 3520-3583 / 3328-3391 are m55_52 (55*64, 52*64), not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-female-juvenile"
+claim_hash = "cf1f9e13eb"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml (working tree) lines 196-197: vampyre_juvenile_female x3527 y3351 (no level) -> local 7,23; x3536 y3349 (no level) -> local 16,21. No row named sang_myq3_* anywhere in ~/src/void. These are the only in-square rows in that file. Numbers checked: 7, 23, 16, 21, 196, 197 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-2"
+claim_hash = "f1fffd5720"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) line 10: vyrewatch_darkmeyer_5 x3533 y3339 level 1 -> local 13,11. No row named sang_myq3_* anywhere in ~/src/void. Numbers checked: 1, 13, 11, line 10 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-3"
+claim_hash = "2bb37b3007"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) line 11: vyrewatch_darkmeyer_6 x3531 y3372 level 1 -> local 11,44. No row named sang_myq3_* anywhere in ~/src/void. Numbers checked: 1, 11, 44, line 11 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-4"
+claim_hash = "e5ed7c3986"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) line 12: vyrewatch_darkmeyer_7 x3569 y3338 level 1 -> local 49,10. No row named sang_myq3_* anywhere in ~/src/void. Numbers checked: 1, 49, 10, line 12 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch"
+claim_hash = "0d74754fbf"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) lines 4-5: vyrewatch_darkmeyer x3526 y3351 -> local 6,23 (line 4); x3535 y3349 -> local 15,21 (line 5); neither has a level field. No in-square row named exactly vyrewatch in darkmeyer or meiyerditch. Numbers checked: 6, 23, 15, 21, lines 4, 5 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-4807"
+claim_hash = "47f6abf42f"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) line 6: vyrewatch_darkmeyer_2 x3568 y3339 (no level) -> local 48,11. No in-square row named exactly vyrewatch_4807 anywhere in ~/src/void. Numbers checked: 48, 11, line 6 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-4819"
+claim_hash = "42b30890aa"
+result = "ok"
+detail = "void darkmeyer.npc-spawns.toml (working tree) line 7: vyrewatch_darkmeyer_3 x3570 y3338 (no level) -> local 50,10. No in-square row named exactly vyrewatch_4819 anywhere in ~/src/void. Numbers checked: 50, 10, line 7 all match. Square bounds are m55_52, not stated in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

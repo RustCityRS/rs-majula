@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-golden-warbler"
+claim_hash = "0f969d37dc"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed, Bash disabled). Lines 2-5 are golden_warbler at world (3402,3095), (3406,3097), (3407,3085), (3410,3085). Local (world minus base 3392,3072): 10,23 / 14,25 / 15,13 / 18,13, matching '(line 2)'-'(line 5)'. Count 4 = 'Void 4'. No level field, so no prefix. All four fall inside x 3392-3455, z 3072-3135. Numbers checked: 4, 10,23, 14,25, 15,13, 18,13, lines 2, 3, 4, 5, bounds 3392, 3455, 3072, 3135."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-orange-salamander"
+claim_hash = "3f09d75e98"
+result = "ok"
+detail = "Void uzer_hunter_area.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed, Bash disabled). Lines 6-16 are orange_salamander at world (3402,3134), (3403,3090), (3405,3101), (3405,3133), (3407,3132), (3408,3095), (3410,3088), (3412,3081), (3414,3075), (3415,3080), (3417,3073). Local: 10,62 / 11,18 / 13,29 / 13,61 / 15,60 / 16,23 / 18,16 / 20,9 / 22,3 / 23,8 / 25,1, matching lines 6-16 in order. Count 11 = 'Void 11'. No level field. All inside the square bounds. Numbers checked: 11, all 22 local coordinates, lines 6-16, bounds 3392, 3455, 3072, 3135."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hunting-bird-desert"
+claim_hash = "2185191312"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml @e235f58 (read from the working-tree copy in ~/src/void; git was unavailable this session, so the commit identity is not verified). The file has no hunting_bird_desert rows. Lines 2-5 are golden_warbler rows at (3402,3095), (3406,3097), (3407,3085), (3410,3085), which give local x,z 10,23 / 14,25 / 15,13 / 18,13 when 3392,3072 is subtracted, matching the claim. Numbers: 10, 23, 14, 25, 15, 13, 18, 13 all match; line numbers 2-5 match. The bounds 3392-3455 and 3072-3135 are the square definition from the spec header, not text in the Void file; all four rows fall inside them. Void is later code cited on purpose, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salamander-orange"
+claim_hash = "8bb4d6c46d"
+result = "ok"
+detail = "Void data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml @e235f58 (read from the working-tree copy; git unavailable this session, commit not verified). The file has no salamander_orange rows. Lines 6-16 are 11 orange_salamander rows. Subtracting 3392,3072 gives local x,z: (3402,3134)=10,62; (3403,3090)=11,18; (3405,3101)=13,29; (3405,3133)=13,61; (3407,3132)=15,60; (3408,3095)=16,23; (3410,3088)=18,16; (3412,3081)=20,9; (3414,3075)=22,3; (3415,3080)=23,8; (3417,3073)=25,1. These match the claim's 11 tiles in order. Numbers: count 11, line numbers 6-16, and all coordinates match. The bounds 3392-3455 and 3072-3135 are the square definition from the spec header, not text in the Void file; all rows fall inside them. Void is later code cited on purpose, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"

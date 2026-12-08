@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-azzanadra"
+claim_hash = "97a16ac4ec"
+result = "ok"
+detail = "void data/area/misthalin/varrock/digsite/senntisten_dig/senntisten_dig.npc-spawns.toml line 13: { id = 'azzanadra', x = 3309, y = 5714 }. Local = (3309-3264, 5714-5696) = 45,18. Count 1. Only azzanadra row in file. No level field, so no prefix. Void code, date not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-digsite-workman"
+claim_hash = "6efe28bf64"
+result = "ok"
+detail = "void senntisten_dig.npc-spawns.toml lines 15-22, all desert_digsite_workman, all inside the square. Count 8. Local coords: line 15 34,20; line 16 37,16; line 17 40,20; line 18 43,9; line 19 47,20; line 20 53,15; line 21 57,24; line 22 58,12. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doug-deeping"
+claim_hash = "8f63b5c266"
+result = "ok"
+detail = "void senntisten_dig.npc-spawns.toml line 9: { id = 'doug_deeping', x = 3286, y = 5725 }. Local = 22,29. Count 1. Only doug_deeping row in file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "6f662a9bbb"
+result = "ok"
+detail = "void senntisten_dig.npc-spawns.toml lines 2-4, all skeleton_helmet. Count 3. Line 2 6,12 (3270,5708); line 3 15,15 (3279,5711); line 4 20,7 (3284,5703). All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "efe9c2f4e2"
+result = "ok"
+detail = "void senntisten_dig.npc-spawns.toml lines 7-8, both skeleton_shield. Count 2. Line 7 14,5 (3278,5701); line 8 14,13 (3278,5709). Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "4f13193c3d"
+result = "ok"
+detail = "void senntisten_dig.npc-spawns.toml lines 10-12, all skeleton_shield_helmet. Count 3. Line 10 9,9 (3273,5705); line 11 15,8 (3279,5704); line 12 18,12 (3282,5708). All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "2cca07c0db"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/senntisten_dig/senntisten_dig.npc-spawns.toml, working tree (lines 5-6; the @e235f58 commit could not be checked, as no shell was available): exactly two skeleton_unarmed rows, at (3277,5707) on line 5 and (3281,5710) on line 6. Both fall inside x 3264-3327, z 5696-5759. Local coords: 3277-3264=13, 5707-5696=11 -> [13,11]; 3281-3264=17, 5710-5696=14 -> [17,14]. Rows have no level field, so no prefix. Other Void skeleton_unarmed rows (senntisten_temple x=3149/3153, dig_site_caves x=3376+) are in other squares. Numbers checked: count 2, tiles 13,11 / 17,14, lines 5 and 6, bounds 3264/3327/5696/5759 (64*51, 64*89 and +63), all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-azzanadra-9047"
+claim_hash = "e7279988f0"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml line 13: { id = \"azzanadra\", x = 3309, y = 5714 }. No azzanadra_9047 row in this file. Local = 3309-3264=45, 5714-5696=18, matching [45,18]. No level field. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 13, 45, 18, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digworkman2"
+claim_hash = "8f556817d7"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml line 9: { id = \"doug_deeping\", x = 3286, y = 5725 }. No digworkman2 row in this file. Local = 3286-3264=22, 5725-5696=29, matching [22,29]. No level field. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 9, 22, 29, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah4-digsite-temple-workman1"
+claim_hash = "3a380728c6"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml lines 15-22: desert_digsite_workman at (3298,5716) (3301,5712) (3304,5716) (3307,5705) (3311,5716) (3317,5711) (3321,5720) (3322,5708). Local: 34,20 / 37,16 / 40,20 / 43,9 / 47,20 / 53,15 / 57,24 / 58,12, matching all eight claimed coords. No mah4_digsite_temple_workman1 row. No level fields. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 15-22, 8 coords, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "d6a7fe3892"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml lines 2-4: skeleton_helmet at (3270,5708) (3279,5711) (3284,5703). Local: 6,12 / 15,15 / 20,7, matching the claim. No skeleton_unagressive2 row. No level fields. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 2, 3, 4, 6, 12, 15, 20, 7, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "b01f6830c1"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml lines 5-6: skeleton_unarmed at (3277,5707) (3281,5710). Local: 13,11 / 17,14, matching the claim. No skeleton_unarmed3 row. No level fields. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 5, 6, 13, 11, 17, 14, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "4de1269b2f"
+result = "ok"
+detail = "Void senntisten_dig.npc-spawns.toml lines 7-8: skeleton_shield at (3278,5701) (3278,5709). Local: 14,5 / 14,13, matching the claim. No skeleton_unarmed4 row. No level fields. Working-tree copy read; e235f58 not checked (Bash disabled). Numbers checked: 7, 8, 14, 5, 13, 3264, 5696."
+checked = "2026-12-08"
+by = "haiku-5.5"

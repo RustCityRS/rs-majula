@@ -100,7 +100,62 @@ kind = "cache"
 ref = "loc:black_wall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-100-general-bentnoze"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-100-general-wartface"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-awowogei-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-culinaromancer-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evil-dave-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-general-bentnoze-rfd"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-general-wartface-rfd"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lumbridge-sage-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-dwarf-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-pete-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-amik-varze-recipe-for-disaster"
+kind = "void"
+ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skrach-uglogwee-recipe-for-disaster"
 kind = "void"
 ref = "data/quest/members/recipe_for_disaster/recipe_for_disaster.npc-spawns.toml@e235f58"
 
@@ -232,117 +287,121 @@ impl = "content/647/maps/l29_83.jm2:1"
 [[facts]]
 id = "npc-100-general-bentnoze"
 section = "spawns"
-claim = "Spawns of 100_general_bentnoze: 647 file 1. Tiles (level:x,z): 647 [0:6,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares) have no row named 100_general_bentnoze; it has rows named general_bentnoze_rfd (not 100_general_bentnoze) at Void local x,z (level: prefix only where the Void row has a level field) [6,37 (line 4)]"
+sources = ["void-npc-100-general-bentnoze"]
+status = "gap"
 see = "npcs/100_general_bentnoze"
 impl = "content/647/maps/n29_83.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-100-general-wartface"
 section = "spawns"
-claim = "Spawns of 100_general_wartface: 647 file 1. Tiles (level:x,z): 647 [0:6,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares) have no row named 100_general_wartface; it has rows named general_wartface_rfd (not 100_general_wartface) at Void local x,z (level: prefix only where the Void row has a level field) [6,39 (line 3)]"
+sources = ["void-npc-100-general-wartface"]
+status = "gap"
 see = "npcs/100_general_wartface"
 impl = "content/647/maps/n29_83.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-awowogei-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of awowogei_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,31]"
-sources = ["void-npc"]
+claim = "Spawns of awowogei_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,31 (line 11)]"
+sources = ["void-npc-awowogei-recipe-for-disaster"]
 status = "gap"
 see = "npcs/awowogei_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,31"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-culinaromancer-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of culinaromancer_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,5]"
-sources = ["void-npc"]
+claim = "Spawns of culinaromancer_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,5 (line 5)]"
+sources = ["void-npc-culinaromancer-recipe-for-disaster"]
 status = "gap"
 see = "npcs/culinaromancer_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,5"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,5"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evil-dave-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of evil_dave_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,35]"
-sources = ["void-npc"]
+claim = "Spawns of evil_dave_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,35 (line 9)]"
+sources = ["void-npc-evil-dave-recipe-for-disaster"]
 status = "gap"
 see = "npcs/evil_dave_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,35"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-general-bentnoze-rfd"
 section = "spawns"
-claim = "Spawns of general_bentnoze_rfd: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,37]"
-sources = ["void-npc"]
+claim = "Spawns of general_bentnoze_rfd inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,37 (line 4)]"
+sources = ["void-npc-general-bentnoze-rfd"]
 status = "gap"
 see = "npcs/general_bentnoze_rfd"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-general-wartface-rfd"
 section = "spawns"
-claim = "Spawns of general_wartface_rfd: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,39]"
-sources = ["void-npc"]
+claim = "Spawns of general_wartface_rfd inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,39 (line 3)]"
+sources = ["void-npc-general-wartface-rfd"]
 status = "gap"
 see = "npcs/general_wartface_rfd"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lumbridge-sage-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of lumbridge_sage_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,37]"
-sources = ["void-npc"]
+claim = "Spawns of lumbridge_sage_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,37 (line 8)]"
+sources = ["void-npc-lumbridge-sage-recipe-for-disaster"]
 status = "gap"
 see = "npcs/lumbridge_sage_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,37"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-dwarf-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of mountain_dwarf_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,33]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_dwarf_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,33 (line 7)]"
+sources = ["void-npc-mountain-dwarf-recipe-for-disaster"]
 status = "gap"
 see = "npcs/mountain_dwarf_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,33"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,33"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pirate-pete-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of pirate_pete_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,35]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_pete_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,35 (line 6)]"
+sources = ["void-npc-pirate-pete-recipe-for-disaster"]
 status = "gap"
 see = "npcs/pirate_pete_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,35"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-amik-varze-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of sir_amik_varze_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,33]"
-sources = ["void-npc"]
+claim = "Spawns of sir_amik_varze_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,33 (line 10)]"
+sources = ["void-npc-sir-amik-varze-recipe-for-disaster"]
 status = "gap"
 see = "npcs/sir_amik_varze_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,33"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:9,33"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skrach-uglogwee-recipe-for-disaster"
 section = "spawns"
-claim = "Spawns of skrach_uglogwee_recipe_for_disaster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,40]"
-sources = ["void-npc"]
+claim = "Spawns of skrach_uglogwee_recipe_for_disaster inside this mapsquare (world x 1856-1919, z 5312-5375; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,40 (line 12)]"
+sources = ["void-npc-skrach-uglogwee-recipe-for-disaster"]
 status = "gap"
 see = "npcs/skrach_uglogwee_recipe_for_disaster"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,40"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:brut_cave_lvl2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dragon-head-ancient-cavern-cave"
+kind = "void"
+ref = "data/area/kandarin/ancient_cavern/cave/ancient_cavern_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-dragonkin-dragon"
 kind = "void"
 ref = "data/area/kandarin/ancient_cavern/cave/ancient_cavern_cave.npc-spawns.toml@e235f58"
 
@@ -44,18 +49,20 @@ impl = "content/647/maps/l28_82.jm2:1"
 [[facts]]
 id = "npc-dragon-head-ancient-cavern-cave"
 section = "spawns"
-claim = "Spawns of dragon_head_ancient_cavern_cave: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:24,30 0:30,36 0:36,30]"
-sources = ["void-npc"]
+claim = "Spawns of dragon_head_ancient_cavern_cave inside this mapsquare (world x 1792-1855, z 5248-5311; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,30 (line 2) 30,36 (line 3) 36,30 (line 4)]"
+sources = ["void-npc-dragon-head-ancient-cavern-cave"]
 status = "gap"
 see = "npcs/dragon_head_ancient_cavern_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-luc2-dragonkin-dragon"
 section = "spawns"
-claim = "Spawns of luc2_dragonkin_dragon: 647 file 3. Tiles (level:x,z): 647 [0:24,30 0:30,36 0:36,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named luc2_dragonkin_dragon; it has rows named dragon_head_ancient_cavern_cave (not luc2_dragonkin_dragon) at Void local x,z (level: prefix only where the Void row has a level field) [24,30 (line 2) 30,36 (line 3) 36,30 (line 4)]"
+sources = ["void-npc-luc2-dragonkin-dragon"]
+status = "gap"
 see = "npcs/luc2_dragonkin_dragon"
 impl = "content/647/maps/n28_82.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:24,30 0:30,36 0:36,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

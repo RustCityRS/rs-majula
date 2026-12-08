@@ -75,14 +75,94 @@ kind = "cache"
 ref = "loc:candles"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n42_53.jm2"
+
+[[sources]]
+id = "void-npc-baby-raccoon-brown"
 kind = "void"
 ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n42_53.jm2"
+id = "void-npc-baby-raccoon-red"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-baby-squirrel-grey"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-baby-squirrel-orange"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-baby-squirrel-white"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-geoffrey"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-geoffrey-sorcerers-tower"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-raccoon-2"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-raccoon-3"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-squirrel-3"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-squirrel-4"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-squirrel-5"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ignatius"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skillcapes-firemaster"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thormac"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thormac-sorcerers-tower"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-unicorn"
+kind = "void"
+ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -90,7 +170,7 @@ kind = "289"
 ref = "content/289/maps/o42_53.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-knife"
 kind = "void"
 ref = "data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.item-spawns.toml@e235f58"
 
@@ -177,171 +257,188 @@ impl = "content/647/maps/l42_53.jm2:1"
 [[facts]]
 id = "npc-baby-raccoon-brown"
 section = "spawns"
-claim = "Spawns of baby_raccoon_brown: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:31,51 0:36,48]"
-sources = ["void-npc"]
+claim = "Spawns of baby_raccoon_brown inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,51 (line 4) 36,48 (line 5)]. The 289 map file for this square has no spawn named baby_raccoon_brown"
+sources = ["s289-n", "void-npc-baby-raccoon-brown"]
 status = "gap"
 see = "npcs/baby_raccoon_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-raccoon-red"
 section = "spawns"
-claim = "Spawns of baby_raccoon_red: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,57]"
-sources = ["void-npc"]
+claim = "Spawns of baby_raccoon_red inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,57 (line 6)]. The 289 map file for this square has no spawn named baby_raccoon_red"
+sources = ["s289-n", "void-npc-baby-raccoon-red"]
 status = "gap"
 see = "npcs/baby_raccoon_red"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-squirrel-grey"
 section = "spawns"
-claim = "Spawns of baby_squirrel_grey: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:32,28 0:43,27]"
-sources = ["void-npc"]
+claim = "Spawns of baby_squirrel_grey inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,28 (line 8) 43,27 (line 9)]. The 289 map file for this square has no spawn named baby_squirrel_grey"
+sources = ["s289-n", "void-npc-baby-squirrel-grey"]
 status = "gap"
 see = "npcs/baby_squirrel_grey"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-squirrel-orange"
 section = "spawns"
-claim = "Spawns of baby_squirrel_orange: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:37,34 0:40,32]"
-sources = ["void-npc"]
+claim = "Spawns of baby_squirrel_orange inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,34 (line 10) 40,32 (line 11)]. The 289 map file for this square has no spawn named baby_squirrel_orange"
+sources = ["s289-n", "void-npc-baby-squirrel-orange"]
 status = "gap"
 see = "npcs/baby_squirrel_orange"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-squirrel-white"
 section = "spawns"
-claim = "Spawns of baby_squirrel_white: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,23]"
-sources = ["void-npc"]
+claim = "Spawns of baby_squirrel_white inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,23 (line 7)]. The 289 map file for this square has no spawn named baby_squirrel_white"
+sources = ["s289-n", "void-npc-baby-squirrel-white"]
 status = "gap"
 see = "npcs/baby_squirrel_white"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-geoffrey"
 section = "spawns"
-claim = "Spawns of geoffrey: 647 file 1. Tiles (level:x,z): 647 [0:56,51]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named geoffrey. Void's spawn rows for this square have no row named geoffrey; it has rows named geoffrey_sorcerers_tower (not geoffrey) at Void local x,z (level: prefix only where the Void row has a level field) [56,51 (line 12)]"
+sources = ["s289-n", "void-npc-geoffrey"]
 status = "gap"
 see = "npcs/geoffrey"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-geoffrey-sorcerers-tower"
 section = "spawns"
-claim = "Spawns of geoffrey_sorcerers_tower: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,51]"
-sources = ["void-npc"]
+claim = "Spawns of geoffrey_sorcerers_tower inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,51 (line 12)]. The 289 map file for this square has no spawn named geoffrey_sorcerers_tower"
+sources = ["s289-n", "void-npc-geoffrey-sorcerers-tower"]
 status = "gap"
 see = "npcs/geoffrey_sorcerers_tower"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-raccoon-2"
 section = "spawns"
-claim = "Spawns of hunting_baby_raccoon_2: 647 file 2. Tiles (level:x,z): 647 [0:31,51 0:36,48]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_raccoon_2. Void's spawn rows for this square have no row named hunting_baby_raccoon_2; it has rows named baby_raccoon_brown (not hunting_baby_raccoon_2) at Void local x,z (level: prefix only where the Void row has a level field) [31,51 (line 4) 36,48 (line 5)]"
+sources = ["s289-n", "void-npc-hunting-baby-raccoon-2"]
 status = "gap"
 see = "npcs/hunting_baby_raccoon_2"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:31,51 0:36,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-raccoon-3"
 section = "spawns"
-claim = "Spawns of hunting_baby_raccoon_3: 647 file 1. Tiles (level:x,z): 647 [0:33,57]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_raccoon_3. Void's spawn rows for this square have no row named hunting_baby_raccoon_3; it has rows named baby_raccoon_red (not hunting_baby_raccoon_3) at Void local x,z (level: prefix only where the Void row has a level field) [33,57 (line 6)]"
+sources = ["s289-n", "void-npc-hunting-baby-raccoon-3"]
 status = "gap"
 see = "npcs/hunting_baby_raccoon_3"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-squirrel-3"
 section = "spawns"
-claim = "Spawns of hunting_baby_squirrel_3: 647 file 1. Tiles (level:x,z): 647 [0:40,23]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_squirrel_3. Void's spawn rows for this square have no row named hunting_baby_squirrel_3; it has rows named baby_squirrel_white (not hunting_baby_squirrel_3) at Void local x,z (level: prefix only where the Void row has a level field) [40,23 (line 7)]"
+sources = ["s289-n", "void-npc-hunting-baby-squirrel-3"]
 status = "gap"
 see = "npcs/hunting_baby_squirrel_3"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-squirrel-4"
 section = "spawns"
-claim = "Spawns of hunting_baby_squirrel_4: 647 file 2. Tiles (level:x,z): 647 [0:32,28 0:43,27]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_squirrel_4. Void's spawn rows for this square have no row named hunting_baby_squirrel_4; it has rows named baby_squirrel_grey (not hunting_baby_squirrel_4) at Void local x,z (level: prefix only where the Void row has a level field) [32,28 (line 8) 43,27 (line 9)]"
+sources = ["s289-n", "void-npc-hunting-baby-squirrel-4"]
 status = "gap"
 see = "npcs/hunting_baby_squirrel_4"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:32,28 0:43,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-squirrel-5"
 section = "spawns"
-claim = "Spawns of hunting_baby_squirrel_5: 647 file 2. Tiles (level:x,z): 647 [0:37,34 0:40,32]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_squirrel_5. Void's spawn rows for this square have no row named hunting_baby_squirrel_5; it has rows named baby_squirrel_orange (not hunting_baby_squirrel_5) at Void local x,z (level: prefix only where the Void row has a level field) [37,34 (line 10) 40,32 (line 11)]"
+sources = ["s289-n", "void-npc-hunting-baby-squirrel-5"]
 status = "gap"
 see = "npcs/hunting_baby_squirrel_5"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:37,34 0:40,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ignatius"
 section = "spawns"
-claim = "Spawns of ignatius: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,39]"
-sources = ["void-npc"]
+claim = "Spawns of ignatius inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,39 (line 3)]. The 289 map file for this square has no spawn named ignatius"
+sources = ["s289-n", "void-npc-ignatius"]
 status = "gap"
 see = "npcs/ignatius"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skillcapes-firemaster"
 section = "spawns"
-claim = "Spawns of skillcapes_firemaster: 647 file 1. Tiles (level:x,z): 647 [0:31,39]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skillcapes_firemaster. Void's spawn rows for this square have no row named skillcapes_firemaster; it has rows named ignatius (not skillcapes_firemaster) at Void local x,z (level: prefix only where the Void row has a level field) [31,39 (line 3)]"
+sources = ["s289-n", "void-npc-skillcapes-firemaster"]
 status = "gap"
 see = "npcs/skillcapes_firemaster"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thormac"
 section = "spawns"
-claim = "Spawns of thormac: 647 file 1, 289 1. Tiles (level:x,z): 647 [3:14,13]; 289 [3:14,13]"
-sources = ["s289-n"]
+claim = "Spawns of thormac inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [3:14,13]"
+sources = ["s289-n", "void-npc-thormac"]
 status = "gap"
 see = "npcs/thormac"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:14,13]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thormac-sorcerers-tower"
 section = "spawns"
-claim = "Spawns of thormac_sorcerers_tower: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:14,13]"
-sources = ["void-npc"]
+claim = "Spawns of thormac_sorcerers_tower inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:14,13 (line 2)]. The 289 map file for this square has no spawn named thormac_sorcerers_tower; it has rows named thormac (not thormac_sorcerers_tower) at level:x,z [3:14,13] (1 rows in the file)"
+sources = ["s289-n", "void-npc-thormac-sorcerers-tower"]
 status = "gap"
 see = "npcs/thormac_sorcerers_tower"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-unicorn"
 section = "spawns"
-claim = "Spawns of unicorn: 647 file 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:12,31 0:12,50]; 289 [0:12,31 0:12,50]; Void [0:12,31 0:12,50]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of unicorn inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:12,31 0:12,50]; Void local x,z (level: prefix only where the Void row has a level field) [12,31 (line 13) 12,50 (line 14)]"
+sources = ["s289-n", "void-npc-unicorn"]
 status = "gap"
 see = "npcs/unicorn"
 impl = "content/647/maps/n42_53.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:12,31 0:12,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-knife"
 section = "spawns"
-claim = "Ground spawns of knife: 647 0, 289 1, Void 1. 647 has none; 289 [0:12,15]; Void [0:12,15] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of knife inside this mapsquare (world x 2688-2751, z 3392-3455; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:12,15]; Void local x,z (level: prefix only where the Void row has a level field) [12,15 (line 3)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-knife"]
 status = "gap"
 see = "items/knife"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:12,15"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:12,15"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

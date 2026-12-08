@@ -20,7 +20,7 @@ kind = "cache"
 ref = "loc:bgsound_stalagtite_dripping_5"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hellhound"
 kind = "void"
 ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
 
@@ -44,9 +44,10 @@ impl = "content/647/maps/l21_71.jm2:1"
 [[facts]]
 id = "npc-hellhound"
 section = "spawns"
-claim = "Spawns of hellhound: 647 file 12, Void 12. Tiles (level:x,z): 647 [0:18,26 0:20,33 0:23,24 0:23,29 0:24,19 0:26,31 +6]; Void [0:18,26 0:20,33 0:23,24 0:23,29 0:24,19 0:26,31 +6]"
-sources = ["void-npc"]
+claim = "Spawns of hellhound inside this mapsquare (world x 1344-1407, z 4544-4607; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,26 (line 96) 20,33 (line 97) 23,24 (line 98) 23,29 (line 99) 24,19 (line 100) 26,31 (line 101) 27,38 (line 102) 27,43 (line 103) 28,26 (line 104) 32,28 (line 105) 33,34 (line 106) 36,41 (line 107)]"
+sources = ["void-npc-hellhound"]
 status = "gap"
 see = "npcs/hellhound"
 impl = "content/647/maps/n21_71.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:18,26 0:20,33 0:23,24 0:23,29 0:24,19 0:26,31 +6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

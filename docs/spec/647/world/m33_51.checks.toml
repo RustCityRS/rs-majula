@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-0-33-51-memberfish"
+claim_hash = "70f09f3ee0"
+result = "ok"
+detail = "s289-n content/289/maps/n33_51.jm2 lines 1-3 match the claim: '0 53 2: 0_33_51_memberfish', '0 53 4: 0_33_51_memberfish', '0 53 22: 0_33_51_memberfish' (level 0, local x,z 53,2 / 53,4 / 53,22, all inside the square; 3 spawns). 289 is later code cited to fill the gap, so only the code's content is judged here, not its date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fishing-spot-iorwerth-camp"
+claim_hash = "3544221dc1"
+result = "ok"
+detail = "Void isafdar.npc-spawns.toml contains exactly 2 fishing_spot_iorwerth_camp rows inside the square: line 152 (x=2162, y=3274) and line 153 (x=2164, y=3280). Both fall inside x 2112-2175 and z 3264-3327. Converted to local coordinates with origin 2112,3264: 50,10 and 52,16, matching the claim. Other Void iorwerth_camp rows (iorwerth_camp.npc-spawns.toml lines 46-49, x 2210-2225) are outside the square and correctly excluded. s289 content/289/maps/n33_51.jm2 has no fishing_spot_iorwerth_camp spawn (the file lists only 0_33_51_memberfish), and no iorwerth_camp spawn appears in any 289 map file. Numbers checked: count 2, 50,10, 52,16, lines 152 and 153, bounds 2112-2175 / 3264-3327 (bounds derived from square 33,51, not stated in the sources)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-34-50-freshfish"
+claim_hash = "be0d2dad50"
+result = "ok"
+detail = "s289-n content/289/maps/n33_51.jm2: no match for 0_34_50_freshfish or any freshfish spawn; the only 'fish' hits are three lines (1, 2, 4, 22 region) naming 0_33_51_memberfish. void data/area/tirannwn/isafdar/isafdar.npc-spawns.toml: no row named 0_34_50_freshfish. Rows named fishing_spot_iorwerth_camp at line 152 (x=2162, y=3274) and line 153 (x=2164, y=3280). Local coords with square origin (2112, 3264): line 152 -> [50,10], line 153 -> [52,16]. Rows have no level field, so no level prefix. Numbers checked: 34, 50 (square/name), 152, 153 (line numbers), 50, 10, 52, 16 (local coords), 2112/3264 origin, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

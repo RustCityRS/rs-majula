@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-shark-karamja-ship-yard"
+claim_hash = "0660ad749b"
+result = "ok"
+detail = "Void data/skill/runecrafting/runecrafting.npc-spawns.toml (working-tree copy; commit e235f58 not checked, no git access): line 19 {id=shark_karamja_ship_yard, x=3484, y=4808} gives local 28,8; line 20 {id=shark_karamja_ship_yard, x=3507, y=4852} gives local 51,52. Neither row has a level field, so no level prefix. Count of shark_karamja_ship_yard rows in file = 2. Numbers: 2 (count) = 2 rows; 28,8 = 3484-3456, 4808-4800; 51,52 = 3507-3456, 4852-4800; 19 and 20 = line numbers; all match. Bounds 3456, 3519, 4800, 4863 are the mapsquare scope from the claim header, not values in the source; both rows fall inside them. Void is not dated, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-shark"
+claim_hash = "24370cdbd6"
+result = "ok"
+detail = "Void data/skill/runecrafting/runecrafting.npc-spawns.toml (read from the working tree at ~/src/void, not confirmed against commit e235f58 since git could not be run). Only two rows fall inside x 3456-3519, z 4800-4863: line 19 { id = \"shark_karamja_ship_yard\", x = 3484, y = 4808 } and line 20 { id = \"shark_karamja_ship_yard\", x = 3507, y = 4852 }. Local coords: 3484-3456=28, 4808-4800=8; 3507-3456=51, 4852-4800=52. Neither row has a level field, so no prefix. Grep for 'shark' in that file returns only lines 19-20. The other rows (x 2135-2421) are outside the square. Numbers checked: 3456, 3519, 4800, 4863, 28, 8, 51, 52, 19, 20. All match. No row named plain 'shark' exists in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

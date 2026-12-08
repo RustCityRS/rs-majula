@@ -40,12 +40,32 @@ kind = "289"
 ref = "content/289/maps/n55_51.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barrows-oldman"
 kind = "void"
 ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-cyreg-paddlehorn"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-route-cyreg-paddlehorn"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strange-old-man"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-crumbling-tome"
+kind = "void"
+ref = "data/minigame/barrows_brothers/barrows.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-spade"
 kind = "void"
 ref = "data/minigame/barrows_brothers/barrows.item-spawns.toml@e235f58"
 
@@ -105,57 +125,61 @@ impl = "content/647/maps/l55_51.jm2:1"
 [[facts]]
 id = "npc-barrows-oldman"
 section = "spawns"
-claim = "Spawns of barrows_oldman: 647 file 1. Tiles (level:x,z): 647 [0:45,24]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named barrows_oldman. Void's spawn rows for this square have no row named barrows_oldman; it has rows named strange_old_man (not barrows_oldman) at Void local x,z (level: prefix only where the Void row has a level field) [45,24 (line 3)]"
+sources = ["s289-n", "void-npc-barrows-oldman"]
 status = "gap"
 see = "npcs/barrows_oldman"
 impl = "content/647/maps/n55_51.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cyreg-paddlehorn"
 section = "spawns"
-claim = "Spawns of cyreg_paddlehorn: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:2,20]"
-sources = ["void-npc"]
+claim = "Spawns of cyreg_paddlehorn inside this mapsquare (world x 3520-3583, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,20 (line 2)]. The 289 map file for this square has no spawn named cyreg_paddlehorn; it has rows named route_cyreg_paddlehorn (not cyreg_paddlehorn) at level:x,z [0:2,20] (1 rows in the file)"
+sources = ["s289-n", "void-npc-cyreg-paddlehorn"]
 status = "gap"
 see = "npcs/cyreg_paddlehorn"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-route-cyreg-paddlehorn"
 section = "spawns"
-claim = "Spawns of route_cyreg_paddlehorn: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:2,20]; 289 [0:2,20]"
-sources = ["s289-n"]
+claim = "Spawns of route_cyreg_paddlehorn inside this mapsquare (world x 3520-3583, z 3264-3327; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:2,20]"
+sources = ["s289-n", "void-npc-route-cyreg-paddlehorn"]
 status = "gap"
 see = "npcs/route_cyreg_paddlehorn"
 impl = "content/647/maps/n55_51.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:2,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strange-old-man"
 section = "spawns"
-claim = "Spawns of strange_old_man: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,24]"
-sources = ["void-npc"]
+claim = "Spawns of strange_old_man inside this mapsquare (world x 3520-3583, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,24 (line 3)]. The 289 map file for this square has no spawn named strange_old_man"
+sources = ["s289-n", "void-npc-strange-old-man"]
 status = "gap"
 see = "npcs/strange_old_man"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-crumbling-tome"
 section = "spawns"
-claim = "Ground spawns of crumbling_tome: 647 0, Void 1. 647 has none; Void [0:51,48] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of crumbling_tome inside this mapsquare (world x 3520-3583, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,48 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-crumbling-tome"]
 status = "gap"
 see = "items/crumbling_tome"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:51,48; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:51,48; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-spade"
 section = "spawns"
-claim = "Ground spawns of spade: 647 0, Void 1. 647 has none; Void [0:52,48] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of spade inside this mapsquare (world x 3520-3583, z 3264-3327; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,48 (line 4)]; Void rows give delay = 100"
+sources = ["void-item-spade"]
 status = "gap"
 see = "items/spade"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:52,48"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:52,48"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

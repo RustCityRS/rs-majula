@@ -30,12 +30,47 @@ kind = "cache"
 ref = "loc:dungeonentrance_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-glomem-gnoeals-small-nvn"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-glomem-gnoeals-small-nvp"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-glomem-yeti-small-nvn"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-glomem-yeti-small-nvp"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gnoeals"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gnoeals-2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-yeti"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-yeti-2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-a-scrap-of-paper"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.item-spawns.toml@e235f58"
 
@@ -68,85 +103,93 @@ impl = "content/647/maps/l53_68.jm2:1"
 [[facts]]
 id = "npc-glomem-gnoeals-small-nvn"
 section = "spawns"
-claim = "Spawns of glomem_gnoeals_small_nvn: 647 file 5. Tiles (level:x,z): 647 [0:29,42 0:33,54 0:41,34 0:43,47 0:52,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named glomem_gnoeals_small_nvn; it has rows named gnoeals (not glomem_gnoeals_small_nvn) at Void local x,z (level: prefix only where the Void row has a level field) [29,42 (line 56) 33,54 (line 57) 41,34 (line 58) 43,47 (line 59) 52,28 (line 60)]"
+sources = ["void-npc-glomem-gnoeals-small-nvn"]
+status = "gap"
 see = "npcs/glomem_gnoeals_small_nvn"
 impl = "content/647/maps/n53_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:29,42 0:33,54 0:41,34 0:43,47 0:52,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-glomem-gnoeals-small-nvp"
 section = "spawns"
-claim = "Spawns of glomem_gnoeals_small_nvp: 647 file 5. Tiles (level:x,z): 647 [0:24,37 0:27,52 0:31,25 0:40,26 0:40,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named glomem_gnoeals_small_nvp; it has rows named gnoeals_2 (not glomem_gnoeals_small_nvp) at Void local x,z (level: prefix only where the Void row has a level field) [24,37 (line 61) 27,52 (line 62) 31,25 (line 63) 40,26 (line 64) 40,43 (line 65)]"
+sources = ["void-npc-glomem-gnoeals-small-nvp"]
+status = "gap"
 see = "npcs/glomem_gnoeals_small_nvp"
 impl = "content/647/maps/n53_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:24,37 0:27,52 0:31,25 0:40,26 0:40,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-glomem-yeti-small-nvn"
 section = "spawns"
-claim = "Spawns of glomem_yeti_small_nvn: 647 file 5. Tiles (level:x,z): 647 [0:27,46 0:33,30 0:40,39 0:42,50 0:49,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named glomem_yeti_small_nvn; it has rows named yeti_2 (not glomem_yeti_small_nvn) at Void local x,z (level: prefix only where the Void row has a level field) [27,46 (line 51) 33,30 (line 52) 40,39 (line 53) 42,50 (line 54) 49,35 (line 55)]"
+sources = ["void-npc-glomem-yeti-small-nvn"]
+status = "gap"
 see = "npcs/glomem_yeti_small_nvn"
 impl = "content/647/maps/n53_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:27,46 0:33,30 0:40,39 0:42,50 0:49,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-glomem-yeti-small-nvp"
 section = "spawns"
-claim = "Spawns of glomem_yeti_small_nvp: 647 file 5. Tiles (level:x,z): 647 [0:23,42 0:33,38 0:33,51 0:44,30 0:49,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named glomem_yeti_small_nvp; it has rows named yeti (not glomem_yeti_small_nvp) at Void local x,z (level: prefix only where the Void row has a level field) [23,42 (line 46) 33,38 (line 47) 33,51 (line 48) 44,30 (line 49) 49,45 (line 50)]"
+sources = ["void-npc-glomem-yeti-small-nvp"]
+status = "gap"
 see = "npcs/glomem_yeti_small_nvp"
 impl = "content/647/maps/n53_68.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:23,42 0:33,38 0:33,51 0:44,30 0:49,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gnoeals"
 section = "spawns"
-claim = "Spawns of gnoeals: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:29,42 0:33,54 0:41,34 0:43,47 0:52,28]"
-sources = ["void-npc"]
+claim = "Spawns of gnoeals inside this mapsquare (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,42 (line 56) 33,54 (line 57) 41,34 (line 58) 43,47 (line 59) 52,28 (line 60)]"
+sources = ["void-npc-gnoeals"]
 status = "gap"
 see = "npcs/gnoeals"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gnoeals-2"
 section = "spawns"
-claim = "Spawns of gnoeals_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:24,37 0:27,52 0:31,25 0:40,26 0:40,43]"
-sources = ["void-npc"]
+claim = "Spawns of gnoeals_2 inside this mapsquare (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,37 (line 61) 27,52 (line 62) 31,25 (line 63) 40,26 (line 64) 40,43 (line 65)]"
+sources = ["void-npc-gnoeals-2"]
 status = "gap"
 see = "npcs/gnoeals_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-yeti"
 section = "spawns"
-claim = "Spawns of yeti: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:23,42 0:33,38 0:33,51 0:44,30 0:49,45]"
-sources = ["void-npc"]
+claim = "Spawns of yeti inside this mapsquare (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,42 (line 46) 33,38 (line 47) 33,51 (line 48) 44,30 (line 49) 49,45 (line 50)]"
+sources = ["void-npc-yeti"]
 status = "gap"
 see = "npcs/yeti"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-yeti-2"
 section = "spawns"
-claim = "Spawns of yeti_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:27,46 0:33,30 0:40,39 0:42,50 0:49,35]"
-sources = ["void-npc"]
+claim = "Spawns of yeti_2 inside this mapsquare (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,46 (line 51) 33,30 (line 52) 40,39 (line 53) 42,50 (line 54) 49,35 (line 55)]"
+sources = ["void-npc-yeti-2"]
 status = "gap"
 see = "npcs/yeti_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-a-scrap-of-paper"
 section = "spawns"
-claim = "Ground spawns of a_scrap_of_paper: 647 0, Void 1. 647 has none; Void [0:36,51] respawn delay 10 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of a_scrap_of_paper inside this mapsquare (world x 3392-3455, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,51 (line 3)]; Void rows give delay = 10"
+sources = ["void-item-a-scrap-of-paper"]
 status = "gap"
 see = "items/a_scrap_of_paper"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:36,51; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:36,51; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

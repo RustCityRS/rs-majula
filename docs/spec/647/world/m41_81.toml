@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:cloudfloor"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-killerwatt"
+kind = "void"
+ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lightning-non-attacking"
+kind = "void"
+ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-killerwatt-ball"
+kind = "void"
+ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-storm-cloud-killerwatt-plane"
+kind = "void"
+ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-storm-cloud-killerwatt-plane-2"
+kind = "void"
+ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-stormcloud-non-attacking"
 kind = "void"
 ref = "data/area/realm/killerwatt_plane/killerwatt_plane.npc-spawns.toml@e235f58"
 
@@ -53,56 +78,62 @@ impl = "content/647/maps/l41_81.jm2:1"
 [[facts]]
 id = "npc-killerwatt"
 section = "spawns"
-claim = "Spawns of killerwatt: 647 file 0, Void 26. Tiles (level:x,z): 647 none; Void [2:18,18 2:18,28 2:19,40 2:20,22 2:22,42 2:23,14 +20]"
-sources = ["void-npc"]
+claim = "Spawns of killerwatt inside this mapsquare (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares): Void 26. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:18,18 (line 2) 2:18,28 (line 3) 2:19,40 (line 4) 2:20,22 (line 5) 2:22,42 (line 6) 2:23,14 (line 7) 2:23,35 (line 8) 2:26,27 (line 9) 2:27,20 (line 10) 2:28,46 (line 11) 2:31,41 (line 12) 2:32,26 (line 13) 2:32,34 (line 14) 2:33,45 (line 15) 2:36,15 (line 16) 2:39,27 (line 17) 2:39,39 (line 18) 2:40,17 (line 19) 2:42,13 (line 20) 2:42,32 (line 21) +6 more]"
+sources = ["void-npc-killerwatt"]
 status = "gap"
 see = "npcs/killerwatt"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lightning-non-attacking"
 section = "spawns"
-claim = "Spawns of lightning_non_attacking: 647 file 13. Tiles (level:x,z): 647 [2:20,15 2:22,39 2:23,29 2:27,19 2:29,35 2:31,44 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named lightning_non_attacking; it has rows named storm_cloud_killerwatt_plane_2 (not lightning_non_attacking) at Void local x,z (level: prefix only where the Void row has a level field) [2:20,15 (line 41) 2:22,39 (line 42) 2:23,29 (line 43) 2:27,19 (line 44) 2:29,35 (line 45) 2:31,44 (line 46) 2:35,24 (line 47) 2:35,33 (line 48) 2:38,41 (line 49) 2:39,16 (line 50) 2:46,35 (line 51) 2:47,19 (line 52) 2:50,30 (line 53)]"
+sources = ["void-npc-lightning-non-attacking"]
+status = "gap"
 see = "npcs/lightning_non_attacking"
 impl = "content/647/maps/n41_81.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [2:20,15 2:22,39 2:23,29 2:27,19 2:29,35 2:31,44 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-killerwatt-ball"
 section = "spawns"
-claim = "Spawns of slayer_killerwatt_ball: 647 file 26. Tiles (level:x,z): 647 [2:18,18 2:18,28 2:19,40 2:20,22 2:22,42 2:23,14 +20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named slayer_killerwatt_ball; it has rows named killerwatt (not slayer_killerwatt_ball) at Void local x,z (level: prefix only where the Void row has a level field) [2:18,18 (line 2) 2:18,28 (line 3) 2:19,40 (line 4) 2:20,22 (line 5) 2:22,42 (line 6) 2:23,14 (line 7) 2:23,35 (line 8) 2:26,27 (line 9) 2:27,20 (line 10) 2:28,46 (line 11) 2:31,41 (line 12) 2:32,26 (line 13) 2:32,34 (line 14) 2:33,45 (line 15) 2:36,15 (line 16) 2:39,27 (line 17) 2:39,39 (line 18) 2:40,17 (line 19) 2:42,13 (line 20) 2:42,32 (line 21) +6 more]"
+sources = ["void-npc-slayer-killerwatt-ball"]
+status = "gap"
 see = "npcs/slayer_killerwatt_ball"
 impl = "content/647/maps/n41_81.jm2:1"
+note = "ours (647 spawn file, impl): 26 at [2:18,18 2:18,28 2:19,40 2:20,22 2:22,42 2:23,14 +20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-storm-cloud-killerwatt-plane"
 section = "spawns"
-claim = "Spawns of storm_cloud_killerwatt_plane: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [2:19,14 2:21,38 2:22,28 2:26,18 2:28,34 2:30,43 +7]"
-sources = ["void-npc"]
+claim = "Spawns of storm_cloud_killerwatt_plane inside this mapsquare (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:19,14 (line 28) 2:21,38 (line 29) 2:22,28 (line 30) 2:26,18 (line 31) 2:28,34 (line 32) 2:30,43 (line 33) 2:34,23 (line 34) 2:34,32 (line 35) 2:37,40 (line 36) 2:38,15 (line 37) 2:45,34 (line 38) 2:46,18 (line 39) 2:49,29 (line 40)]"
+sources = ["void-npc-storm-cloud-killerwatt-plane"]
 status = "gap"
 see = "npcs/storm_cloud_killerwatt_plane"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-storm-cloud-killerwatt-plane-2"
 section = "spawns"
-claim = "Spawns of storm_cloud_killerwatt_plane_2: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [2:20,15 2:22,39 2:23,29 2:27,19 2:29,35 2:31,44 +7]"
-sources = ["void-npc"]
+claim = "Spawns of storm_cloud_killerwatt_plane_2 inside this mapsquare (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:20,15 (line 41) 2:22,39 (line 42) 2:23,29 (line 43) 2:27,19 (line 44) 2:29,35 (line 45) 2:31,44 (line 46) 2:35,24 (line 47) 2:35,33 (line 48) 2:38,41 (line 49) 2:39,16 (line 50) 2:46,35 (line 51) 2:47,19 (line 52) 2:50,30 (line 53)]"
+sources = ["void-npc-storm-cloud-killerwatt-plane-2"]
 status = "gap"
 see = "npcs/storm_cloud_killerwatt_plane_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-stormcloud-non-attacking"
 section = "spawns"
-claim = "Spawns of stormcloud_non_attacking: 647 file 13. Tiles (level:x,z): 647 [2:19,14 2:21,38 2:22,28 2:26,18 2:28,34 2:30,43 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2624-2687, z 5184-5247; Void rows outside these bounds belong to other squares) have no row named stormcloud_non_attacking; it has rows named storm_cloud_killerwatt_plane (not stormcloud_non_attacking) at Void local x,z (level: prefix only where the Void row has a level field) [2:19,14 (line 28) 2:21,38 (line 29) 2:22,28 (line 30) 2:26,18 (line 31) 2:28,34 (line 32) 2:30,43 (line 33) 2:34,23 (line 34) 2:34,32 (line 35) 2:37,40 (line 36) 2:38,15 (line 37) 2:45,34 (line 38) 2:46,18 (line 39) 2:49,29 (line 40)]"
+sources = ["void-npc-stormcloud-non-attacking"]
+status = "gap"
 see = "npcs/stormcloud_non_attacking"
 impl = "content/647/maps/n41_81.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [2:19,14 2:21,38 2:22,28 2:26,18 2:28,34 2:30,43 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

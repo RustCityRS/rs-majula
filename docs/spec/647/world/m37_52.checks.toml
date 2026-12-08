@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-browclothedgnome"
+claim_hash = "42776a3fac"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 line 18 '0 32 28: browclothedgnome'; only browclothedgnome line in the file, so count 1 at level 0 (32,28) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "4c4e017d3f"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 brownbear lines: 10 '0 19 48', 16 '0 30 38', 24 '0 44 50', 26 '0 51 44'. Count 4 and all four tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darkskinned-gnome"
+claim_hash = "8f8c1d8afe"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 line 19 '0 33 29: darkskinned_gnome'; only one such line, count 1 at (33,29) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elf-overpass-guard"
+claim_hash = "7a8a69794d"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 elf_overpass_guard lines: 7 '0 14 6', 11 '0 21 6'. Count 2 and both tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "6b0c95c042"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 giantspider1 lines: 1 '0 1 46', 2 '0 4 51', 4 '0 10 38', 6 '0 11 50', 9 '0 19 42', 13 '0 26 37', 20 '0 34 58', 21 '0 37 53', 23 '0 39 59', 25 '0 44 56'. Count 10; the six listed plus +4 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "fa7cd9fba8"
+result = "ok"
+detail = "s289-n content/289/maps/n37_52.jm2: goblin_armed at lines 3 (0 5 5), 8 (0 17 11), 12 (0 26 6). These are the 3 claimed spawns at the claimed tiles, and no other goblin_armed line exists. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-gnome"
+claim_hash = "18335f1088"
+result = "ok"
+detail = "289 n37_52.jm2 line 17: 0 31 28 gnome; gnome is the only gnome row in the file. Void arandar_pass.npc-spawns.toml line 21: gnome at world (2399,3356), local (31,28). Numbers checked: 1, 1, 31, 28, line 21. Working-tree read; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf"
+claim_hash = "084e4348b0"
+result = "ok"
+detail = "289 content/289/maps/n37_52.jm2 wolf lines: 5 '0 11 16', 14 '0 27 12', 15 '0 30 2', 22 '0 38 1'. Count 4 and all four tiles match. Void arandar_pass.npc-spawns.toml (working tree, e235f58 not checked) wolf rows at lines 16 (2379,3344)=local 11,16; 17 (2395,3340)=27,12; 24 (2398,3330)=30,2; 25 (2406,3329)=38,1. Count 4 and all four local tiles match. Numbers checked: 289 4, Void 4, 11,16 / 27,12 / 30,2 / 38,1, lines 16/17/24/25, origin 2368/3328, level 0. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yaktwee-swinmari-cianta-arandar-pass"
+claim_hash = "f6d1d22279"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml (working tree, e235f58 not checked) line 20: yaktwee_swinmari_cianta_arandar_pass at world (2403,3374) = local (35,46). Only one such row; count 1 matches. 289 content/289/maps/n37_52.jm2: grep for 'yaktwee' returns no lines, so the claim that the 289 file has no spawn of this name is correct. Numbers checked: 1, 35, 46, line 20. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-elf-warrior-arandar-pass"
+claim_hash = "acdce9f347"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml lines 18-19: elf_warrior_arandar_pass at (2382,3334) and (2389,3334), local (14,6) and (21,6); count 2. 289 n37_52.jm2 lines 7 and 11: elf_overpass_guard at 0 14 6 and 0 21 6, 2 rows, no elf_warrior_arandar_pass row. Numbers checked: 2, 14, 6, 21, 6, 18, 19, 2368-2431, 3328-3391, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "f7680548c4"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml lines 3-12: 10 giant_spider rows inside the square, local (34,58) L3, (39,59) L4, (44,56) L5, (37,53) L6, (4,51) L7, (11,50) L8, (1,46) L9, (19,42) L10, (10,38) L11, (26,37) L12, all matching the claim. 289 n37_52.jm2 lines 1-26: giantspider1 at 0 1 46, 0 4 51, 0 10 38, 0 11 50, 0 19 42, 0 26 37, 0 34 58, 0 37 53, 0 39 59, 0 44 56, 10 rows, no giant_spider row. Numbers checked: 10, all 20 coordinates, lines 3-12, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-2"
+claim_hash = "02ee00c460"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml line 22: gnome_2 at (2400,3356), local (32,28); count 1. 289 n37_52.jm2 line 18: browclothedgnome at 0 32 28, 1 row, no gnome_2 row. Numbers checked: 1, 32, 28, 22, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-3"
+claim_hash = "32785b9dbd"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml line 23: gnome_3 at (2401,3357), local (33,29); count 1, members = true. 289 n37_52.jm2 line 19: darkskinned_gnome at 0 33 29, 1 row, no gnome_3 row. Numbers checked: 1, 33, 29, 23, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-12361"
+claim_hash = "df0ca4a5fd"
+result = "ok"
+detail = "289 n37_52.jm2 lines 3, 8, 12: goblin_armed at 0 5 5, 0 17 11, 0 26 6, 3 rows, no goblin_12361 row. Void arandar_pass.npc-spawns.toml lines 13-15: goblin_light_grey_bald_spear at (2387,3345), (2385,3339), (2387,3337), local (19,17), (17,11), (19,9); no goblin_12361 row. Numbers checked: 3, 5, 5, 17, 11, 26, 6, 19, 9, 17, 13, 14, 15."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-bald-spear"
+claim_hash = "64016b173d"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml lines 13-15: 3 goblin_light_grey_bald_spear rows inside the square, local (19,17) L13, (17,11) L14, (19,9) L15, matching the claim. 289 n37_52.jm2 lines 3, 8, 12: goblin_armed at 0 5 5, 0 17 11, 0 26 6, 3 rows, no goblin_light_grey_bald_spear row. Numbers checked: 3, 19, 17, 17, 11, 19, 9, 13, 14, 15, 5, 5, 26, 6, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grizzly-bear"
+claim_hash = "b9d9d3e42f"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml lines 10-13: grizzly_bear at (2412,3378), (2419,3372), (2387,3376), (2398,3366), local (44,50) L10, (51,44) L11, (19,48) L12, (30,38) L13; 4 rows inside the square, the other grizzly_bear rows are outside it. 289 n37_52.jm2 lines 10, 16, 24, 26: brownbear at 0 19 48, 0 30 38, 0 44 50, 0 51 44, 4 rows, no grizzly_bear row. Numbers checked: 4, 44, 50, 51, 44, 19, 48, 30, 38, lines 10-13, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntcharm-yaktwee"
+claim_hash = "c39e21b473"
+result = "ok"
+detail = "Void arandar_pass.npc-spawns.toml line 20: yaktwee_swinmari_cianta_arandar_pass at (2403,3374), local (35,46); 1 row. 289 n37_52.jm2 has no yaktwee or huntcharm_yaktwee row. No huntcharm_yaktwee row in Void for this square. Numbers checked: 35, 46, 20, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-darkbear"
+claim_hash = "7348515a80"
+result = "ok"
+detail = "289 n37_52.jm2 lines 10, 16, 24, 26: brownbear at 0 19 48, 0 30 38, 0 44 50, 0 51 44, 4 rows, no regicide_darkbear row. Void bear.npc-spawns.toml lines 10-13: grizzly_bear at local (44,50), (51,44), (19,48), (30,38); no regicide_darkbear row. Numbers checked: 4, 19, 48, 30, 38, 44, 50, 51, 44, lines 10-13, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"

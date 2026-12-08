@@ -50,7 +50,57 @@ kind = "289"
 ref = "content/289/maps/n40_151.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-alomone"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-alomone-ardougne-sewers"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-claus-the-chef"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-claus-the-chef-ardougne-sewers"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-clivet-ardougne-sewers"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-clivet-hazeel-cultist"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-rat-4928"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-rat-ardougne-sewers"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hazeel-cultist"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hazeel-cultist-ardougne-sewers"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
 kind = "void"
 ref = "data/area/kandarin/ardougne/sewers/ardougne_sewers.npc-spawns.toml@e235f58"
 
@@ -115,155 +165,165 @@ impl = "content/647/maps/l40_151.jm2:1"
 [[facts]]
 id = "npc-alomone"
 section = "spawns"
-claim = "Spawns of alomone: 647 file 1. Tiles (level:x,z): 647 [0:49,6]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named alomone; it has rows named alomone_hazeel_cultist (not alomone) at level:x,z [0:49,6] (1 rows in the file). Void's spawn rows for this square have no row named alomone; it has rows named alomone_ardougne_sewers (not alomone) at Void local x,z (level: prefix only where the Void row has a level field) [49,6 (line 23)]"
+sources = ["s289-n", "void-npc-alomone"]
 status = "gap"
 see = "npcs/alomone"
 impl = "content/647/maps/n40_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-alomone-ardougne-sewers"
 section = "spawns"
-claim = "Spawns of alomone_ardougne_sewers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,6]"
-sources = ["void-npc"]
+claim = "Spawns of alomone_ardougne_sewers inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,6 (line 23)]. The 289 map file for this square has no spawn named alomone_ardougne_sewers; it has rows named alomone_hazeel_cultist (not alomone_ardougne_sewers) at level:x,z [0:49,6] (1 rows in the file)"
+sources = ["s289-n", "void-npc-alomone-ardougne-sewers"]
 status = "gap"
 see = "npcs/alomone_ardougne_sewers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-alomone-hazeel-cultist"
 section = "spawns"
-claim = "Spawns of alomone_hazeel_cultist: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:49,6]"
+claim = "Spawns of alomone_hazeel_cultist inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:49,6]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/alomone_hazeel_cultist"
-note = "IMPL GAP: 289 spawns not in 647: 0:49,6; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:49,6; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-claus-carnillean"
 section = "spawns"
-claim = "Spawns of claus_carnillean: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:6,6]"
+claim = "Spawns of claus_carnillean inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,6]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/claus_carnillean"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,6; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:6,6; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-claus-the-chef"
 section = "spawns"
-claim = "Spawns of claus_the_chef: 647 file 1. Tiles (level:x,z): 647 [0:6,6]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named claus_the_chef; it has rows named claus_carnillean (not claus_the_chef) at level:x,z [0:6,6] (1 rows in the file). Void's spawn rows for this square have no row named claus_the_chef; it has rows named claus_the_chef_ardougne_sewers (not claus_the_chef) at Void local x,z (level: prefix only where the Void row has a level field) [6,6 (line 22)]"
+sources = ["s289-n", "void-npc-claus-the-chef"]
 status = "gap"
 see = "npcs/claus_the_chef"
 impl = "content/647/maps/n40_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-claus-the-chef-ardougne-sewers"
 section = "spawns"
-claim = "Spawns of claus_the_chef_ardougne_sewers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,6]"
-sources = ["void-npc"]
+claim = "Spawns of claus_the_chef_ardougne_sewers inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,6 (line 22)]. The 289 map file for this square has no spawn named claus_the_chef_ardougne_sewers; it has rows named claus_carnillean (not claus_the_chef_ardougne_sewers) at level:x,z [0:6,6] (1 rows in the file)"
+sources = ["s289-n", "void-npc-claus-the-chef-ardougne-sewers"]
 status = "gap"
 see = "npcs/claus_the_chef_ardougne_sewers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-clivet-ardougne-sewers"
 section = "spawns"
-claim = "Spawns of clivet_ardougne_sewers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,19]"
-sources = ["void-npc"]
+claim = "Spawns of clivet_ardougne_sewers inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,19 (line 24)]. The 289 map file for this square has no spawn named clivet_ardougne_sewers; it has rows named clivet_hazeel_cultist (not clivet_ardougne_sewers) at level:x,z [0:6,19] (1 rows in the file)"
+sources = ["s289-n", "void-npc-clivet-ardougne-sewers"]
 status = "gap"
 see = "npcs/clivet_ardougne_sewers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-clivet-hazeel-cultist"
 section = "spawns"
-claim = "Spawns of clivet_hazeel_cultist: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:6,19]; 289 [0:6,19]"
-sources = ["s289-n"]
+claim = "Spawns of clivet_hazeel_cultist inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,19]"
+sources = ["s289-n", "void-npc-clivet-hazeel-cultist"]
 status = "gap"
 see = "npcs/clivet_hazeel_cultist"
 impl = "content/647/maps/n40_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dungeon-rat"
 section = "spawns"
-claim = "Spawns of dungeon_rat: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:17,28]"
+claim = "Spawns of dungeon_rat inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:17,28]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/dungeon_rat"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,28"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:17,28"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dungeon-rat-4928"
 section = "spawns"
-claim = "Spawns of dungeon_rat_4928: 647 file 1. Tiles (level:x,z): 647 [0:17,28]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named dungeon_rat_4928; it has rows named dungeon_rat (not dungeon_rat_4928) at level:x,z [0:17,28] (1 rows in the file). Void's spawn rows for this square have no row named dungeon_rat_4928; it has rows named dungeon_rat_ardougne_sewers (not dungeon_rat_4928) at Void local x,z (level: prefix only where the Void row has a level field) [17,28 (line 21)]"
+sources = ["s289-n", "void-npc-dungeon-rat-4928"]
 status = "gap"
 see = "npcs/dungeon_rat_4928"
 impl = "content/647/maps/n40_151.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dungeon-rat-ardougne-sewers"
 section = "spawns"
-claim = "Spawns of dungeon_rat_ardougne_sewers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:17,28]"
-sources = ["void-npc"]
+claim = "Spawns of dungeon_rat_ardougne_sewers inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,28 (line 21)]. The 289 map file for this square has no spawn named dungeon_rat_ardougne_sewers; it has rows named dungeon_rat (not dungeon_rat_ardougne_sewers) at level:x,z [0:17,28] (1 rows in the file)"
+sources = ["s289-n", "void-npc-dungeon-rat-ardougne-sewers"]
 status = "gap"
 see = "npcs/dungeon_rat_ardougne_sewers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hazeel-cultist"
 section = "spawns"
-claim = "Spawns of hazeel_cultist: 647 file 6, 289 5. Tiles (level:x,z): 647 [0:45,6 0:45,8 0:47,16 0:48,10 0:49,8 0:50,22]; 289 [0:42,16 0:45,6 0:47,16 0:48,10 0:50,22]"
-sources = ["s289-n"]
+claim = "Spawns of hazeel_cultist inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:42,16 0:45,6 0:47,16 0:48,10 0:50,22]"
+sources = ["s289-n", "void-npc-hazeel-cultist"]
 status = "gap"
 see = "npcs/hazeel_cultist"
 impl = "content/647/maps/n40_151.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:42,16; 647 spawns not in 289: 0:45,8 0:49,8"
+note = "ours (647 spawn file, impl): 6 at [0:45,6 0:45,8 0:47,16 0:48,10 0:49,8 0:50,22]; IMPL GAP: 289 spawns not in 647: 0:42,16; 647 spawns not in 289: 0:45,8 0:49,8"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hazeel-cultist-ardougne-sewers"
 section = "spawns"
-claim = "Spawns of hazeel_cultist_ardougne_sewers: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:45,6 0:45,8 0:47,16 0:48,10 0:49,8 0:50,22]"
-sources = ["void-npc"]
+claim = "Spawns of hazeel_cultist_ardougne_sewers inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,6 (line 25) 45,8 (line 26) 47,16 (line 27) 48,10 (line 28) 49,8 (line 29) 50,22 (line 30)]. The 289 map file for this square has no spawn named hazeel_cultist_ardougne_sewers; it has rows named hazeel_cultist (not hazeel_cultist_ardougne_sewers) at level:x,z [0:42,16 0:45,6 0:47,16 0:48,10 0:50,22] (5 rows in the file)"
+sources = ["s289-n", "void-npc-hazeel-cultist-ardougne-sewers"]
 status = "gap"
 see = "npcs/hazeel_cultist_ardougne_sewers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 18, 289 18, Void 18. Tiles (level:x,z): 647 [0:7,16 0:9,17 0:13,26 0:16,25 0:16,27 0:17,25 +12]; 289 [0:7,16 0:9,17 0:13,26 0:16,25 0:16,27 0:17,25 +12]; Void [0:7,16 0:9,17 0:13,26 0:16,25 0:16,27 0:17,25 +12]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 18, Void 18. Tiles: 289 level:x,z [0:7,16 0:9,17 0:13,26 0:16,25 0:16,27 0:17,25 +12]; Void local x,z (level: prefix only where the Void row has a level field) [7,16 (line 3) 9,17 (line 4) 13,26 (line 5) 16,25 (line 7) 16,27 (line 6) 17,25 (line 8) 18,24 (line 9) 40,45 (line 11) 41,47 (line 10) 42,17 (line 18) 42,45 (line 12) 45,9 (line 20) 46,24 (line 16) 47,12 (line 19) 48,19 (line 17) 57,60 (line 14) 59,60 (line 15) 59,62 (line 13)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n40_151.jm2:1"
+note = "ours (647 spawn file, impl): 18 at [0:7,16 0:9,17 0:13,26 0:16,25 0:16,27 0:17,25 +12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bread"
 section = "spawns"
-claim = "Ground spawns of bread: 647 0, 289 1. 647 has none; 289 [0:4,6]"
+claim = "Ground spawns of bread inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:4,6]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bread"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,6"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,6"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-knife"
 section = "spawns"
-claim = "Ground spawns of knife: 647 0, 289 1. 647 has none; 289 [0:4,5]"
+claim = "Ground spawns of knife inside this mapsquare (world x 2560-2623, z 9664-9727; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:4,5]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/knife"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,5"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:4,5"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

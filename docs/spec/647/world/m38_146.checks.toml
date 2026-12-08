@@ -1,0 +1,47 @@
+[[checks]]
+fact = "npc-skogre-jiggig-3"
+claim_hash = "b95de2a8cf"
+result = "ok"
+detail = "Void data/area/kandarin/feldip_hills/jiggig/dungeon/jiggig_dungeon.npc-spawns.toml lines 29-31 are skogre_jiggig_3 with level = 2 at world (2453,9393), (2461,9403), (2464,9380). Local = world minus (2432,9344): (21,49), (29,59), (32,36), matching 2:21,49 2:29,59 2:32,36. The other skogre_jiggig_3 rows (lines 32-37) fall outside z 9344-9407. Count 3 matches the three in-bounds rows. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig"
+claim_hash = "6006b374e2"
+result = "ok"
+detail = "Void jiggig_dungeon.npc-spawns.toml line 2: zogre_jiggig, level = 2, world (2484,9392), local (52,48) = 2:52,48. Other zogre_jiggig rows (lines 3-5) have z 9422 or more, outside the mapsquare. Count 1 matches. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-2"
+claim_hash = "3b7c84f133"
+result = "ok"
+detail = "Void jiggig_dungeon.npc-spawns.toml line 6: zogre_jiggig_2, level = 2, world (2459,9394), local (27,50) = 2:27,50. Other zogre_jiggig_2 rows (lines 7-9) have z 9430 or more, outside the mapsquare. Count 1 matches. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon"
+claim_hash = "957d99557f"
+result = "ok"
+detail = "Void jiggig_dungeon.npc-spawns.toml line 10: zogre_jiggig_dungeon, level = 2, world (2466,9389), local (34,45) = 2:34,45. Other zogre_jiggig_dungeon rows (lines 11-17) fall outside the mapsquare; line 17 is z 9408, just past the upper bound 9407. Count 1 matches. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon-2"
+claim_hash = "08e3389523"
+result = "ok"
+detail = "Void jiggig_dungeon.npc-spawns.toml line 18: zogre_jiggig_dungeon_2, level = 2, world (2477,9384), local (45,40) = 2:45,40. Other zogre_jiggig_dungeon_2 rows (lines 19-22) fall outside the mapsquare. Count 1 matches. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-jiggig-dungeon-3"
+claim_hash = "12fd9ea23d"
+result = "ok"
+detail = "Void jiggig_dungeon.npc-spawns.toml line 23: zogre_jiggig_dungeon_3, level = 2, world (2485,9398), local (53,54) = 2:53,54. Other zogre_jiggig_dungeon_3 rows (lines 24-27) fall outside the mapsquare. Count 1 matches. Checked the working-tree file, not blob e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"

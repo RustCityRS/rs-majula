@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-0-53-53-slimey-eel"
+claim_hash = "2d70e21d1b"
+result = "ok"
+detail = "content/289/maps/n53_53.jm2 has 6 lines naming 0_53_53_slimey_eel: lines 19 (0 32 17), 23 (0 33 15), 24 (0 33 18), 33 (0 39 23), 38 (0 42 25), 45 (0 48 18). Tiles and count match the claim. Lines 33, 38 and 45 were not in the shown lines; found by reading the full file. 289 source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghast-invis"
+claim_hash = "810ba7b742"
+result = "ok"
+detail = "content/289/maps/n53_53.jm2 has 36 ghast_invis lines (1, 3-7, 9-13, 15, 18, 22, 26-28, 31-32, 34-35, 40-41, 46-48, 50-52, 55-60, 62). First six tiles are 0 18 6, 0 21 31, 0 21 51, 0 22 26, 0 23 15, 0 23 40 (lines 1, 3, 4, 5, 6, 7). Count and the remaining tiles match the claim. 289 source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-swamp"
+claim_hash = "48ae0f257f"
+result = "ok"
+detail = "content/289/maps/n53_53.jm2 has 5 mmsnailround_swamp lines: 2 (0 21 18), 14 (0 29 16), 17 (0 31 16), 25 (0 33 32), 49 (0 50 13). Tiles and count match the claim. 289 source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-yellow"
+claim_hash = "45d0f83a61"
+result = "ok"
+detail = "content/289/maps/n53_53.jm2 has 5 mmsnailround_yellow lines: 16 (0 30 14), 20 (0 32 35), 29 (0 36 8), 43 (0 47 6), 53 (0 54 13). Tiles and count match the claim. 289 source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-willothewisp"
+claim_hash = "bc9ada4031"
+result = "ok"
+detail = "content/289/maps/n53_53.jm2 has 11 willothewisp lines: 8 (0 26 28), 21 (0 32 60), 30 (0 36 17), 36 (0 41 24), 37 (0 42 2), 39 (0 44 15), 42 (0 46 22), 44 (0 47 57), 54 (0 54 47), 61 (0 62 18), 63 (0 62 31). The six listed tiles match, and the remaining five make the claimed +5. 289 source, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-swamp-tar"
+claim_hash = "fd2b39ecf8"
+result = "ok"
+detail = "Void mort_myre_swamp.item-spawns.toml lines 27-41 are swamp_tar inside the square: 15 spawns, all delay = 100, at local 61,49 / 49,46 / 53,43 / 57,42 / 56,38 / 42,40 / 43,34 / 36,44 / 58,24 / 49,21 / 50,20 / 53,12 / 59,10 / 40,9 / 43,10. Claim's 15 Void tiles and delay = 100 match. 289 content/289/maps/o53_53.jm2 lines 1-15 are swamp_tar 1 at the same 15 tiles (36,44 40,9 42,40 43,10 43,34 49,21 49,46 50,20 53,12 53,43 56,38 57,42 58,24 59,10 61,49): 15, matching the claim. Void read from the working tree, not confirmed at e235f58. Not checked: the 'ours' 647 note, which is not a cited source. content/647/maps/o53_53.jm2 has no swamp_tar, consistent with the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fishing-spot-mort-myre-swamp-centre"
+claim_hash = "06a4070057"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml (cited @e235f58; read the working tree, and the void reflog shows HEAD cloned at e235f58 with no later entries). Lines 314-319 are fishing_spot_mort_myre_swamp_centre at (3424,3409), (3425,3407), (3425,3410), (3431,3415), (3434,3417), (3440,3410). With square origin (3392,3392) these are local (32,17), (33,15), (33,18), (39,23), (42,25), (48,18), matching the claim. Count 6, all in bounds, no level field so no prefix. 289 n53_53.jm2 rows 19,23,24,33,38,45 are 0_53_53_slimey_eel at the same six local tiles, so the claim's 289 description (6 rows, not fishing_spot_mort_myre_swamp_centre) also matches. Numbers checked: 6 spawns, 3392/3455 bounds, line numbers 314-319. Sources are code, so no date test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghast"
+claim_hash = "f179253fbb"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml (cited @e235f58; read the working tree, and the void reflog shows HEAD cloned at e235f58 with no later entries). id = \"ghast\" rows with x 3392-3455 and y 3392-3455: file lines 38-73, 36 rows. Sampled claim tiles all match with origin (3392,3392): line 38 (3410,3398)->18,6; line 39 (3413,3423)->21,31; line 40 (3413,3443)->21,51; line 44 (3419,3395)->27,3; line 57 (3432,3419)->40,27. Also checked: line 41 -> 22,26; line 42 -> 23,15; line 43 -> 23,40; line 52 -> 34,27; line 53 -> 35,39. Lines 74+ have x 3456 or more, and lines 4-37 have y below 3392, so neither set is in the square. Count 36 matches the claim. 289 n53_53.jm2 has 36 ghast_invis rows at the same local tiles. Numbers checked: 36 spawns, 3392/3455 bounds, line numbers 38-73. Sources are code, so no date test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myre-blamish-snail"
+claim_hash = "16b8c4f85c"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml (cited @e235f58; read the working tree, and the void reflog shows HEAD cloned at e235f58 with no later entries). id = \"myre_blamish_snail\" rows with x 3392-3455 and y 3392-3455: lines 193-197: (3413,3410)->21,18; (3421,3408)->29,16; (3423,3408)->31,16; (3425,3424)->33,32; (3442,3405)->50,13. All five match the claim's local tiles and line numbers. Lines 178-227 contain no other in-bounds rows: the nearby ones at y 3391 or below, or x 3456 or above, are excluded. Count 5 matches. Numbers checked: 5 spawns, 3392/3455 bounds, line numbers 193-197. Sources are code, so no date test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail"
+claim_hash = "fa95300a11"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml (cited @e235f58; read the working tree, and the void reflog shows HEAD cloned at e235f58 with no later entries). id = \"ochre_blamish_snail\" rows with x 3392-3455 and y 3392-3455: lines 236-240: (3422,3406)->30,14; (3424,3427)->32,35; (3428,3400)->36,8; (3439,3398)->47,6; (3446,3405)->54,13. All five match the claim's local tiles and line numbers. Lines 229-235 have y below 3392 and lines 241+ have x 3456 or above, so neither set is in the square. Count 5 matches. Numbers checked: 5 spawns, 3392/3455 bounds, line numbers 236-240. Sources are code, so no date test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,27 @@
+[[checks]]
+fact = "npc-penguin"
+claim_hash = "5b42ee7e8d"
+result = "ok"
+detail = "289 n40_61.jm2 lines 1-26 are all '0 x z: penguin' rows (level 0). Count 26. First six tiles 0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 match lines 1-6. Lines 4, 5 and 15 match the cited excerpts. 289 is not judged for source date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-macaroni-penguin"
+claim_hash = "6c2c97d4f6"
+result = "ok"
+detail = "Void data/area/fremennik_province/miscellania/miscellania.npc-spawns.toml line 156: { id = \"macaroni_penguin\", x = 2571, y = 3907 }. Local tile = (2571-2560, 3907-3904) = 11,3. Only one macaroni_penguin row in the file (count 1). The row has no level field. Numbers checked: 1, 11, 3, line 156. 289 content/289/maps/n40_61.jm2 has no macaroni line (0 matches). Void is later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-penguin-miscellania"
+claim_hash = "9baffaedaf"
+result = "ok"
+detail = "Void data/area/fremennik_province/miscellania/miscellania.npc-spawns.toml@e235f58 lines 130-155 are penguin_miscellania spawns with x 2579-2593, z 3907-3918, all inside the square (x 2560-2623, z 3904-3967). That is 26 in-bounds spawns, matching the claim's count. Converted to local coords (x-2560, z-3904) they match the claim's tile list exactly, including the '+6 more' rows (lines 150-155 = 30,7 30,10 30,13 31,4 33,5 33,7). Lines 6-13 (x 2499-2505) are outside the square and correctly excluded. The claim's line refs 130-149 match the file. 289 content/289/maps/n40_61.jm2 lines 1-26 contain 26 'penguin' rows at the same local tiles (0 19 4 through 0 33 7), which corroborates the positions but uses the name 'penguin', not 'penguin_miscellania'. Numbers checked: 26 spawns; local tiles (all 26 pairs); lines 130-149; 289 rows 1-26. Square bounds 2560/2623/3904/3967 are not in either source; they follow from mapsquare (40,61) as 40*64 and 61*64 and are not a source claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

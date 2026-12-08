@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-desert-snake"
+claim_hash = "9d6aff2748"
+result = "ok"
+detail = "Void genies_cave.npc-spawns.toml (working-tree copy; commit e235f58 not checked because Bash is disabled) has 14 desert_snake rows at lines 2-15, all inside world x 3328-3391, z 9280-9343. Local coordinates (world minus 3328,9280) match the claim in order: 43,21 43,23 43,25 43,27 43,29 45,21 45,23 45,26 45,28 47,21 47,23 47,25 47,27 47,29. Rows have no level field, so no level prefix. Count 14 matches. Void code is not 2011 evidence; this checks only that the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-genie-genies-cave"
+claim_hash = "cbb60362b4"
+result = "ok"
+detail = "Void genies_cave.npc-spawns.toml (working-tree copy; commit e235f58 not checked because Bash is disabled) line 16: genie_genies_cave at x 3371, y 9320. Inside world x 3328-3391, z 9280-9343. Local coordinates 43,40 match the claim. Count 1 matches. No level field, so no level prefix. Void code is not 2011 evidence; this checks only that the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-elid-genie"
+claim_hash = "b33eb6e682"
+result = "ok"
+detail = "Void genies_cave.npc-spawns.toml line 16: { id = \"genie_genies_cave\", x = 3371, y = 9320 } (no level field). Local coords 3371-3328=43, 9320-9280=40, so 43,40 matches. No row named elid_genie in that file. Read from the working tree, not the pinned commit e235f58 (git was unavailable). The 3328-3391 / 9280-9343 bounds are the square definition used to select rows, not a sourced fact; the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-feud-desert-snake"
+claim_hash = "0e34dbd9d1"
+result = "ok"
+detail = "Void genies_cave.npc-spawns.toml lines 2-15: 14 rows { id = \"desert_snake\" } with no level field. Local coords (x-3328, y-9280): line 2 43,21; line 3 43,23; line 4 43,25; line 5 43,27; line 6 43,29; line 7 45,21; line 8 45,23; line 9 45,26; line 10 45,28; line 11 47,21; line 12 47,23; line 13 47,25; line 14 47,27; line 15 47,29. All match the claim's list and line numbers. No row named feud_desert_snake. Read from the working tree, not the pinned commit e235f58 (git was unavailable). The square bounds are scoping, not a sourced fact; all rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

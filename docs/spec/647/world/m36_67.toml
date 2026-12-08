@@ -70,7 +70,112 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chosen-grubfoot-prisoner"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-guard-a"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-guard-b"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-1"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-2"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-3"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-4"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-5"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-6"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-ham-interrogator-7"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-sigmund-in-base"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grubfoot-sigmunds-base"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-brian"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-charles"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-christopher"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-daniel"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-michael"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-sam"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-agent-william"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-guard-sigmunds-base"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ham-guard-sigmunds-base-2"
+kind = "void"
+ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sigmund-sigmunds-base"
 kind = "void"
 ref = "data/area/kandarin/ardougne/sigmunds_base/sigmunds_base.npc-spawns.toml@e235f58"
 
@@ -148,208 +253,230 @@ impl = "content/647/maps/l36_67.jm2:1"
 [[facts]]
 id = "npc-chosen-grubfoot-prisoner"
 section = "spawns"
-claim = "Spawns of chosen_grubfoot_prisoner: 647 file 1. Tiles (level:x,z): 647 [0:61,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_grubfoot_prisoner; it has rows named grubfoot_sigmunds_base (not chosen_grubfoot_prisoner) at Void local x,z (level: prefix only where the Void row has a level field) [61,28 (line 12)]"
+sources = ["void-npc-chosen-grubfoot-prisoner"]
+status = "gap"
 see = "npcs/chosen_grubfoot_prisoner"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:61,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-guard-a"
 section = "spawns"
-claim = "Spawns of chosen_ham_guard_a: 647 file 1. Tiles (level:x,z): 647 [0:42,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_guard_a; it has rows named ham_guard_sigmunds_base (not chosen_ham_guard_a) at Void local x,z (level: prefix only where the Void row has a level field) [42,30 (line 3)]"
+sources = ["void-npc-chosen-ham-guard-a"]
+status = "gap"
 see = "npcs/chosen_ham_guard_a"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-guard-b"
 section = "spawns"
-claim = "Spawns of chosen_ham_guard_b: 647 file 1. Tiles (level:x,z): 647 [0:54,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_guard_b; it has rows named ham_guard_sigmunds_base_2 (not chosen_ham_guard_b) at Void local x,z (level: prefix only where the Void row has a level field) [54,29 (line 4)]"
+sources = ["void-npc-chosen-ham-guard-b"]
+status = "gap"
 see = "npcs/chosen_ham_guard_b"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-1"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_1: 647 file 1. Tiles (level:x,z): 647 [0:28,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_1; it has rows named ham_agent_brian (not chosen_ham_interrogator_1) at Void local x,z (level: prefix only where the Void row has a level field) [28,30 (line 5)]"
+sources = ["void-npc-chosen-ham-interrogator-1"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_1"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-2"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_2: 647 file 1. Tiles (level:x,z): 647 [0:29,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_2; it has rows named ham_agent_william (not chosen_ham_interrogator_2) at Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 6)]"
+sources = ["void-npc-chosen-ham-interrogator-2"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_2"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-3"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_3: 647 file 1. Tiles (level:x,z): 647 [0:30,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_3; it has rows named ham_agent_charles (not chosen_ham_interrogator_3) at Void local x,z (level: prefix only where the Void row has a level field) [30,30 (line 7)]"
+sources = ["void-npc-chosen-ham-interrogator-3"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_3"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-4"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_4: 647 file 1. Tiles (level:x,z): 647 [0:31,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_4; it has rows named ham_agent_sam (not chosen_ham_interrogator_4) at Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 8)]"
+sources = ["void-npc-chosen-ham-interrogator-4"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_4"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-5"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_5: 647 file 1. Tiles (level:x,z): 647 [0:32,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_5; it has rows named ham_agent_christopher (not chosen_ham_interrogator_5) at Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 9)]"
+sources = ["void-npc-chosen-ham-interrogator-5"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_5"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-6"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_6: 647 file 1. Tiles (level:x,z): 647 [0:33,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_6; it has rows named ham_agent_daniel (not chosen_ham_interrogator_6) at Void local x,z (level: prefix only where the Void row has a level field) [33,30 (line 10)]"
+sources = ["void-npc-chosen-ham-interrogator-6"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_6"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-ham-interrogator-7"
 section = "spawns"
-claim = "Spawns of chosen_ham_interrogator_7: 647 file 1. Tiles (level:x,z): 647 [0:34,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_ham_interrogator_7; it has rows named ham_agent_michael (not chosen_ham_interrogator_7) at Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 11)]"
+sources = ["void-npc-chosen-ham-interrogator-7"]
+status = "gap"
 see = "npcs/chosen_ham_interrogator_7"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-chosen-sigmund-in-base"
 section = "spawns"
-claim = "Spawns of chosen_sigmund_in_base: 647 file 1. Tiles (level:x,z): 647 [0:36,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named chosen_sigmund_in_base; it has rows named sigmund_sigmunds_base (not chosen_sigmund_in_base) at Void local x,z (level: prefix only where the Void row has a level field) [36,30 (line 2)]"
+sources = ["void-npc-chosen-sigmund-in-base"]
+status = "gap"
 see = "npcs/chosen_sigmund_in_base"
 impl = "content/647/maps/n36_67.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-grubfoot-sigmunds-base"
 section = "spawns"
-claim = "Spawns of grubfoot_sigmunds_base: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:61,28]"
-sources = ["void-npc"]
+claim = "Spawns of grubfoot_sigmunds_base inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,28 (line 12)]"
+sources = ["void-npc-grubfoot-sigmunds-base"]
 status = "gap"
 see = "npcs/grubfoot_sigmunds_base"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-brian"
 section = "spawns"
-claim = "Spawns of ham_agent_brian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_brian inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,30 (line 5)]"
+sources = ["void-npc-ham-agent-brian"]
 status = "gap"
 see = "npcs/ham_agent_brian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-charles"
 section = "spawns"
-claim = "Spawns of ham_agent_charles: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_charles inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,30 (line 7)]"
+sources = ["void-npc-ham-agent-charles"]
 status = "gap"
 see = "npcs/ham_agent_charles"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-christopher"
 section = "spawns"
-claim = "Spawns of ham_agent_christopher: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_christopher inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 9)]"
+sources = ["void-npc-ham-agent-christopher"]
 status = "gap"
 see = "npcs/ham_agent_christopher"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-daniel"
 section = "spawns"
-claim = "Spawns of ham_agent_daniel: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_daniel inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,30 (line 10)]"
+sources = ["void-npc-ham-agent-daniel"]
 status = "gap"
 see = "npcs/ham_agent_daniel"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-michael"
 section = "spawns"
-claim = "Spawns of ham_agent_michael: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_michael inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,30 (line 11)]"
+sources = ["void-npc-ham-agent-michael"]
 status = "gap"
 see = "npcs/ham_agent_michael"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-sam"
 section = "spawns"
-claim = "Spawns of ham_agent_sam: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_sam inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 8)]"
+sources = ["void-npc-ham-agent-sam"]
 status = "gap"
 see = "npcs/ham_agent_sam"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-agent-william"
 section = "spawns"
-claim = "Spawns of ham_agent_william: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_agent_william inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 6)]"
+sources = ["void-npc-ham-agent-william"]
 status = "gap"
 see = "npcs/ham_agent_william"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-guard-sigmunds-base"
 section = "spawns"
-claim = "Spawns of ham_guard_sigmunds_base: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,30]"
-sources = ["void-npc"]
+claim = "Spawns of ham_guard_sigmunds_base inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,30 (line 3)]"
+sources = ["void-npc-ham-guard-sigmunds-base"]
 status = "gap"
 see = "npcs/ham_guard_sigmunds_base"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ham-guard-sigmunds-base-2"
 section = "spawns"
-claim = "Spawns of ham_guard_sigmunds_base_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,29]"
-sources = ["void-npc"]
+claim = "Spawns of ham_guard_sigmunds_base_2 inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,29 (line 4)]"
+sources = ["void-npc-ham-guard-sigmunds-base-2"]
 status = "gap"
 see = "npcs/ham_guard_sigmunds_base_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sigmund-sigmunds-base"
 section = "spawns"
-claim = "Spawns of sigmund_sigmunds_base: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,30]"
-sources = ["void-npc"]
+claim = "Spawns of sigmund_sigmunds_base inside this mapsquare (world x 2304-2367, z 4288-4351; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,30 (line 2)]"
+sources = ["void-npc-sigmund-sigmunds-base"]
 status = "gap"
 see = "npcs/sigmund_sigmunds_base"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

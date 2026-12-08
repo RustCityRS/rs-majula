@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-polar-eagle-2"
+claim_hash = "73ab94c435"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58: line 23 polar_eagle_2 x=2727 y=10217 -> local 39,41; line 24 polar_eagle_2 x=2730 y=10203 -> local 42,27 (origin 2688,10176). Both inside the square. Count 2 matches. No level field, so no level prefix. Other polar_eagle_2 rows: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rope"
+claim_hash = "62bf330c46"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.item-spawns.toml@e235f58: line 7 rope x=2731 y=10202 delay=100 -> local 43,26; line 8 rope x=2728 y=10220 delay=100 -> local 40,44 (origin 2688,10176). Both inside the square. Count 2 matches. Both delay = 100. No level field, so no level prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-polar"
+claim_hash = "857452fb08"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml (working tree; could not verify the e235f58 pin because git was unavailable): line 23 `{ id = \"polar_eagle_2\", x = 2727, y = 10217, members = true }` and line 24 `{ id = \"polar_eagle_2\", x = 2730, y = 10203, members = true }`. Local coords for square (2688,10176): 2727-2688=39, 10217-10176=41; 2730-2688=42, 10203-10176=27, so [39,41] and [42,27] match. Neither row has a level field, so no level prefix, as claimed. Grep for 'eaglepeak_eagle' (case-insensitive) in the eagles_peak folder finds nothing, and the only files in ~/src/void matching polar_eagle_2 or eaglepeak_eagle_polar are eagels_peak.npc-spawns.toml and eagels_peak.npcs.toml. Numbers checked: 2688, 10176, 39, 41, 42, 27, 23, 24, 2727, 10217, 2730, 10203, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,115 @@
+[[checks]]
+fact = "npc-duel-crowdfemale1"
+claim_hash = "120c74d7de"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 1: \"0 1 33: duel_crowdfemale1\" = level 0, [1,33]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-crowdfemale2"
+claim_hash = "9ff3a0d7cd"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 6: \"0 57 4: duel_crowdfemale2\" = level 0, [57,4]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-crowdfemale3"
+claim_hash = "a046250f3b"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 5: \"0 33 42: duel_crowdfemale3\" = level 0, [33,42]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-crowdmale1"
+claim_hash = "431b527ffb"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 2: \"0 1 34: duel_crowdmale1\" = level 0, [1,34]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-crowdmale2"
+claim_hash = "4e8a85f36a"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 4: \"0 32 42: duel_crowdmale2\" = level 0, [32,42]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-crowdmale3"
+claim_hash = "7328b6a937"
+result = "ok"
+detail = "289 content/289/maps/n52_50.jm2 line 3: \"0 31 22: duel_crowdmale3\" = level 0, [31,22]; the only row with this name (count 1). Code source, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-captain-daerkin"
+claim_hash = "27f4619508"
+result = "ok"
+detail = "Void npc-spawns.toml line 9: { id = 'captain_daerkin', x = 3362, y = 3222 }; local 34,22; one row, no level field. 289 n52_50.jm2 has no captain_daerkin (6 lines, all duel_crowd*). Numbers found: Void 1, 34, 22, line 9. Bounds follow from the mapsquare id as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-aluft-pilot-daerkin"
+claim_hash = "cb6ca5bf89"
+result = "ok"
+detail = "No aluft_pilot_daerkin in the 289 file (rows are duel_crowdfemale1/2/3, duel_crowdmale1/2/3 only) or in the Void spawn file (no such id). Void line 9: { id = \"captain_daerkin\", x = 3362, y = 3222 } -> local 34,22. Void revision e235f58 not verified: read the working-tree copy, git unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dalal"
+claim_hash = "0b40784ff5"
+result = "ok"
+detail = "void duel_arena.npc-spawns.toml line 6: { id = \"dalal\", x = 3329, y = 3233 } -> local 1,33, one dalal row in the square. 289 n52_50.jm2 has no dalal; line 1 is `0 1 33: duel_crowdfemale1` (one matching row; file has 6 rows total). Void revision e235f58 not verified (working-tree copy read; git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ima"
+claim_hash = "7255b42de4"
+result = "ok"
+detail = "void duel_arena.npc-spawns.toml line 3: { id = \"ima\", x = 3329, y = 3234 } -> local 1,34, one row. 289 n52_50.jm2 has no ima; line 2 is `0 1 34: duel_crowdmale1` (one matching row; file has 6 rows total). Void revision e235f58 not verified (working-tree copy read; git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jadid"
+claim_hash = "2d3954442a"
+result = "ok"
+detail = "void duel_arena.npc-spawns.toml line 5: { id = \"jadid\", x = 3359, y = 3222 } -> local 31,22, one row. 289 n52_50.jm2 has no jadid; line 3 is `0 31 22: duel_crowdmale3` (one matching row; file has 6 rows total). Void revision e235f58 not verified (working-tree copy read; git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeed"
+claim_hash = "c3728c9edf"
+result = "ok"
+detail = "void duel_arena.npc-spawns.toml line 8: { id = \"jeed\", x = 3361, y = 3242 } -> local 33,42, one row. 289 n52_50.jm2 has no jeed; line 5 is `0 33 42: duel_crowdfemale3` (one matching row; file has 6 rows total). Void revision e235f58 not verified (working-tree copy read; git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sabeil"
+claim_hash = "3abdb55727"
+result = "ok"
+detail = "void duel_arena.npc-spawns.toml line 4: { id = \"sabeil\", x = 3360, y = 3242 } -> local 32,42, one row. 289 n52_50.jm2 has no sabeil; line 4 is `0 32 42: duel_crowdmale2` (one matching row; file has 6 rows total). Void revision e235f58 not verified (working-tree copy read; git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afrah"
+claim_hash = "7e1a87432c"
+result = "ok"
+detail = "void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 7: { id = \"afrah\", x = 3385, y = 3204 }, the only afrah row. Mapsquare bounds x 3328-3391, z 3200-3263 contain it; local x = 3385-3328 = 57, local z = 3204-3200 = 4, so [57,4]. Row has no level field, so no level prefix. Count in square = 1. Read from the working-tree copy, not verified at commit e235f58 (git unavailable). 289 s289-n content/289/maps/n52_50.jm2 line 6 '0 57 4: duel_crowdfemale2' and no afrah row, as claimed. Numbers checked: 3328, 3391, 3200, 3263, 57, 4, 1, 7, 0, 3385, 3204 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

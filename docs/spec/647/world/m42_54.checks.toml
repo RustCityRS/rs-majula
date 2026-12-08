@@ -1,0 +1,410 @@
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "696ab4bbff"
+result = "ok"
+detail = "289 n42_54.jm2 lines 16, 17, 20, 21 are banker1 at 0 34 40, 0 36 39, 0 39 40, 0 41 39. These are the only four banker1 lines in the 27-line file, so count 4 and the tile list match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "69f4767ebc"
+result = "ok"
+detail = "289 n42_54.jm2 lines 15, 18, 19, 22 are banker2 at 0 34 39, 0 38 40, 0 39 39, 0 41 40. These are the only four banker2 lines in the 27-line file, so count 4 and the tile list match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-foresters-bartender"
+claim_hash = "fb6155e4de"
+result = "ok"
+detail = "289 content/289/maps/n42_54.jm2 line 2: '0 2 37: foresters_bartender' (level 0, local 2,37), one spawn. Void's bartender_foresters_arms (line 13) is a different id and is not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "7a5d53cec4"
+result = "ok"
+detail = "289 n42_54.jm2 line 4: '0 5 33: man2' (level 0, local 5,33), one spawn. Void's man_2 (line 5) is a different id and is not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "ba87a02a93"
+result = "ok"
+detail = "289 n42_54.jm2 line 9: '0 10 35: man3' (level 0, local 10,35), one spawn. Void's man_3 (line 6) is a different id and is not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-partyroom-barmaid"
+claim_hash = "d80421f630"
+result = "ok"
+detail = "content/289/maps/n42_54.jm2 line 27: '1 50 16: partyroom_barmaid' (only partyroom_barmaid line in the file). Matches 289 1 at level 1, local [50,16]. 289 code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-partyroom-barmaid2"
+claim_hash = "b297410d4a"
+result = "ok"
+detail = "content/289/maps/n42_54.jm2 line 26: '1 49 5: partyroom_barmaid2' (only match). Matches 289 1 at level 1, local [49,5]. 289 code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-partyroom-pete"
+claim_hash = "3196ef3459"
+result = "ok"
+detail = "content/289/maps/n42_54.jm2 line 23: '0 45 16: partyroom_pete' (only match). Matches 289 1 at level 0, local [45,16]. 289 code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-salesman"
+claim_hash = "a0c17551f6"
+result = "ok"
+detail = "content/289/maps/n42_54.jm2 line 6: '0 7 39: poison_salesman' and line 24: '0 49 35: poison_salesman'. Matches 289 2 at level 0, local [7,39] and [49,35]. 289 code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seer"
+claim_hash = "1776b5b9b6"
+result = "ok"
+detail = "content/289/maps/n42_54.jm2 lines 11 '0 14 19: seer', 13 '0 26 15: seer', 14 '0 28 29: seer', 25 '1 17 17: seer'. Matches 289 4 at levels 0,0,0,1 and local [14,19] [26,15] [28,29] [17,17]. 289 code, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman2"
+claim_hash = "757cf995f3"
+result = "ok"
+detail = "289 n42_54.jm2 line 1 (0 2 33: woman2) and line 10 (0 11 38: woman2) = 2 spawns at 0:2,33 0:11,38. No other woman2 line in the file (lines 4 man2 and others are different ids)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-anna-seers-village"
+claim_hash = "c2caf64e89"
+result = "ok"
+detail = "Void e235f58 data/area/kandarin/seers_village/seers_village.npc-spawns.toml line 36: anna_seers_village at x=2737 y=3466 (local 49,10). Count 1, no level field. The 289 n42_54.jm2 has no anna spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-arresting-officer-seers-village"
+claim_hash = "d06155b203"
+result = "ok"
+detail = "Void e235f58 seers_village.npc-spawns.toml line 17: arresting_officer_seers_village at x=2739 y=3467 (local 51,11). Count 1. The 289 n42_54.jm2 has no such spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-seers-village"
+claim_hash = "7002b1616d"
+result = "ok"
+detail = "Void e235f58 seers_village.npc-spawns.toml line 15: barbarian_seers_village at x=2734 y=3466 (local 46,10). Count 1. The 289 n42_54.jm2 has no such spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-clerk-seers-village"
+claim_hash = "a697cd152f"
+result = "ok"
+detail = "Void e235f58 seers_village.npc-spawns.toml line 14: clerk_seers_village at x=2732 y=3469 (local 44,13). Count 1. The 289 n42_54.jm2 has no such spawn, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-estate-agent"
+claim_hash = "d7dbdc59fa"
+result = "ok"
+detail = "289 n42_54.jm2 has no estate_agent (grep finds none). Void spawns line 28: { id = \"estate_agent\", x = 2737, y = 3502 } = local [49,46]. Exact name appears once in the spawns file, so count 1. Within square bounds. Numbers 49, 46, 28, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-estate-agent-seers-village"
+claim_hash = "4d430c824d"
+result = "ok"
+detail = "289 n42_54.jm2 has no estate_agent_seers_village (grep finds none). Void spawns line 18: { id = \"estate_agent_seers_village\", x = 2732, y = 3467 } = local [44,11]. Exact name appears once in the spawns file, so count 1. Numbers 44, 11, 18, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-seers-village"
+claim_hash = "3f3d8c3b4a"
+result = "ok"
+detail = "289 n42_54.jm2 has no guard_seers_village (grep finds none). Void spawns line 34: { id = \"guard_seers_village\", x = 2734, y = 3470 } = local [46,14]. Exact name appears once in the spawns file, so count 1. Numbers 46, 14, 34, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-seers-village-2"
+claim_hash = "c8a93cdee6"
+result = "ok"
+detail = "289 n42_54.jm2 has no guard_seers_village_2 (grep finds none). Void spawns line 35: { id = \"guard_seers_village_2\", x = 2735, y = 3468 } = local [47,12]. Exact name appears once in the spawns file, so count 1. Numbers 47, 12, 35, 1 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-idria-seers-village"
+claim_hash = "b3da6c75e3"
+result = "ok"
+detail = "289 n42_54.jm2 has no idria_seers_village (grep finds none). Void spawns line 19: { id = \"idria_seers_village\", x = 2692, y = 3493, level = 1 } = level 1 local [4,37]. Exact name appears once in the spawns file, so count 1. Numbers 1, 4, 37, 19 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "e1a170190b"
+result = "ok"
+detail = "289 n42_54.jm2 has two man lines: line 5 '0 6 41: man' and line 12 '0 25 24: man', so 2 at level 0 with tiles 0:6,41 and 0:25,24. Void e235f58 seers_village.npc-spawns.toml has two id=\"man\" rows: line 3 (x=2694, y=3497) = local 6,41 and line 4 (x=2713, y=3480) = local 25,24; man_2 and man_3 are other ids and are not counted. Both sets are inside 2688-2751 / 3456-3519. Numbers 289 2, Void 2, 0:6,41, 0:25,24, 6,41, 25,24, lines 3 and 4 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-phantuwti-fanstuwi-farsight"
+claim_hash = "05d6166904"
+result = "ok"
+detail = "289 n42_54.jm2 has no phantuwti_fanstuwi_farsight line. Void e235f58 seers_village.npc-spawns.toml line 20: { id = \"phantuwti_fanstuwi_farsight\", x = 2705, y = 3474 } = local 17,18, the only such row. Numbers 1, 17, 18, 20 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sin-seer-seers-village"
+claim_hash = "fc7a135e96"
+result = "ok"
+detail = "Void npc-spawns.toml line 31 (working tree, e235f58 not confirmed): sin_seer_seers_village at (2700,3475), level = 1, local 1:12,19. Count 1 matches; the square bounds hold. 289 n42_54.jm2 (all 27 lines read) has no sin_seer_seers_village. Numbers checked: 1, level 1, 12, 19, line 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squire-seers-village"
+claim_hash = "e40f686a36"
+result = "ok"
+detail = "Void npc-spawns.toml line 33 (working tree, e235f58 not confirmed): squire_seers_village at (2751,3506), level = 2, local 2:63,50. 2751 and 3506 are inside the square. Count 1 matches. 289 n42_54.jm2 (all 27 lines read) has no squire_seers_village. Numbers checked: 1, level 2, 63, 50, line 33."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-crier-seers-village"
+claim_hash = "924095ca03"
+result = "ok"
+detail = "Void npc-spawns.toml line 32 (working tree, e235f58 not confirmed): town_crier_seers_village at (2739,3481), no level field, local (51,25). Count 1 matches. 289 n42_54.jm2 (all 27 lines read) has no town_crier_seers_village. Numbers checked: 1, 51, 25, line 32."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-seers-village"
+claim_hash = "8285a49a44"
+result = "ok"
+detail = "Void npc-spawns.toml line 16 (working tree, e235f58 not confirmed): wizard_seers_village at (2738,3466), local (50,10). Count 1 matches; it is the only wizard_seers_village row. 289 n42_54.jm2 (all 27 lines read) has no wizard_seers_village (only partyroom_barmaid/partyroom_pete/man3 are nearby). Numbers checked: 1, 50, 10, line 16."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman"
+claim_hash = "eaffe64f6b"
+result = "ok"
+detail = "289 n42_54.jm2: line 3 '0 3 40: woman', line 7 '0 8 41: woman', line 8 '0 9 41: woman'; total 3 matches. Void npc-spawns.toml lines 25-27 (working tree, e235f58 not confirmed): woman at (2691,3496), (2696,3497), (2697,3497), local (3,40), (8,41), (9,41); count 3 matches. Numbers checked: 3, levels 0, tile coordinates, lines 25-27."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-garlic"
+claim_hash = "06028546d6"
+result = "ok"
+detail = "Void item-spawns.toml line 4 (working tree, e235f58 not confirmed): garlic at (2714,3478), delay = 100, local (26,22); count 1 matches. The 289 o42_54.jm2 has only the knife line, so no 289 garlic spawn is claimed or shown. Numbers checked: 1, 100, 26, 22, line 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "f23ddb6e21"
+result = "ok"
+detail = "289 o42_54.jm2 line 1 '0 16 19: knife 1' gives one ground spawn at (16,19). Void item-spawns.toml line 3 (working tree, e235f58 not confirmed): knife at (2704,3475), delay = 100, local (16,19); count 1 matches. Numbers checked: 1, 16, 19, 100, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "b9ae214b51"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) lines 7-9: banker_3 at (2721,3495), (2724,3495), (2729,3495) = local (33,39), (36,39), (41,39) for base (2688,3456). 3 rows, matches. 289 n42_54.jm2 has no banker_3; it has banker1 at 0:34,40 0:36,39 0:39,40 0:41,39 (4 rows), matches. Mapsquare bounds 42*64=2688, 54*64=3456, match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "73647b2fe8"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) lines 10-12: banker_4 at (2722,3495), (2727,3495), (2728,3495) = local (34,39), (39,39), (40,39). 3 rows, matches. 289 n42_54.jm2 has no banker_4; it has banker2 at 0:34,39 0:38,40 0:39,39 0:41,40 (4 rows), matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bartender-foresters-arms"
+claim_hash = "ea9ce97170"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 13: bartender_foresters_arms at (2690,3493) = local (2,37), 1 row, matches. 289 n42_54.jm2 line 2: 0 2 37 foresters_bartender, 1 row, matches; no bartender_foresters_arms in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-csi-court-arresting-officer-near-jail"
+claim_hash = "fb37eb8375"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 17: arresting_officer_seers_village at (2739,3467) = local (51,11), matches. No csi_court_arresting_officer_near_jail row in void file. 289 n42_54.jm2 has no csi_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-csi-court-clerk"
+claim_hash = "2ab9802b16"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 14: clerk_seers_village at (2732,3469) = local (44,13), matches. No csi_court_clerk row in void file. 289 n42_54.jm2 has no csi_court_clerk (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-csi-court-extra-witness-near-jail"
+claim_hash = "48c9e37f47"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 18: estate_agent_seers_village at (2732,3467) = local (44,11), matches. No csi_court_extra_witness_near_jail row in void file. 289 n42_54.jm2 has no csi_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-csi-court-opposing-suspect-in-jail"
+claim_hash = "d79ab29d58"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 16: wizard_seers_village at (2738,3466) = local (50,10), matches. No csi_court_opposing_suspect_in_jail row in void file. 289 n42_54.jm2 has no csi_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-phantuwti-farsight"
+claim_hash = "93c75cf74e"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 20: phantuwti_fanstuwi_farsight at (2705,3474) = local (17,18), matches. No favour_phantuwti_farsight row in void file. 289 n42_54.jm2 has no favour_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-court-house-guard-01"
+claim_hash = "e3ea5dcee8"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 34: guard_seers_village at (2734,3470) = local (46,14), matches. No kr_court_house_guard_01 row in void file. 289 n42_54.jm2 has no kr_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-court-house-guard-02"
+claim_hash = "c17c5a32c2"
+result = "ok"
+detail = "void seers_village.npc-spawns.toml (working tree; e235f58 not verified) line 35: guard_seers_village_2 at (2735,3468) = local (47,12), matches. No kr_court_house_guard_02 row in void file. 289 n42_54.jm2 has no kr_ spawn (full file read)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-multi-murderer"
+claim_hash = "75ef2bda31"
+result = "ok"
+detail = "289 content/289/maps/n42_54.jm2 (all 27 rows read) has no kr_multi_murderer. Void seers_village.npc-spawns.toml@e235f58 line 36: { id = \"anna_seers_village\", x = 2737, y = 3466 } = local 49,10 (2737-2688, 3466-3456), no level field; file has no kr_multi_murderer row. Numbers checked: line 36, 49,10. Both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-squire"
+claim_hash = "22ea32a279"
+result = "ok"
+detail = "289 n42_54.jm2 has no kr_squire. Void seers_village.npc-spawns.toml@e235f58 line 33: { id = \"squire_seers_village\", x = 2751, y = 3506, level = 2 } = local 63,50 with level prefix 2. Numbers checked: line 33, 63,50, level 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-idria-multinpc"
+claim_hash = "2f856a69c9"
+result = "ok"
+detail = "289 n42_54.jm2 has no luc2_idria_multinpc. Void seers_village.npc-spawns.toml@e235f58 line 19: { id = \"idria_seers_village\", x = 2692, y = 3493, level = 1 } = local 4,37 with level prefix 1. Numbers checked: line 19, 4,37, level 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "adf1a5e873"
+result = "ok"
+detail = "Void seers_village.npc-spawns.toml@e235f58 line 5: { id = \"man_2\", x = 2693, y = 3489 } = local 5,33; only one man_2 row, so count 1 matches. 289 n42_54.jm2 line 4: \"0 5 33: man2\" is the only man2 row, and there is no man_2. Numbers checked: line 5, 5,33, count 1, level 0. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "c0a877e5d1"
+result = "ok"
+detail = "Void seers_village.npc-spawns.toml@e235f58 line 6: { id = \"man_3\", x = 2698, y = 3491 } = local 10,35; only one man_3 row, so count 1 matches. 289 n42_54.jm2 line 9: \"0 10 35: man3\" is the only man3 row, and there is no man_3. Numbers checked: line 6, 10,35, count 1, level 0. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-11466"
+claim_hash = "15f1bea9d9"
+result = "ok"
+detail = "289 n42_54.jm2 has no npc_11466. Void seers_village.npc-spawns.toml@e235f58 line 15: { id = \"barbarian_seers_village\", x = 2734, y = 3466 } = local 46,10, no level field. Numbers checked: line 15, 46,10. Both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pmod-town-crier-seers"
+claim_hash = "d7450c4614"
+result = "ok"
+detail = "289 n42_54.jm2 has no pmod_town_crier_seers. Void seers_village.npc-spawns.toml@e235f58 line 32: { id = \"town_crier_seers_village\", x = 2739, y = 3481 } = local 51,25, no level field. Numbers checked: line 32, 51,25. Both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-estate-agent"
+claim_hash = "6b2dddf9ce"
+result = "ok"
+detail = "289 n42_54.jm2 has no poh_estate_agent. Void seers_village.npc-spawns.toml@e235f58 line 28: { id = \"estate_agent\", x = 2737, y = 3502 } = local 49,46, no level field. Numbers checked: line 28, 49,46. Both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-salesman-seers-village"
+claim_hash = "cabdcb3d4c"
+result = "ok"
+detail = "Void seers_village.npc-spawns.toml@e235f58 line 37: { id = \"poison_salesman_seers_village\", x = 2695, y = 3495 } = local 7,39; only one such row, count 1 matches. 289 n42_54.jm2 lines 6 and 24: \"0 7 39: poison_salesman\" and \"0 49 35: poison_salesman\", so 2 rows at level:x,z 0:7,39 and 0:49,35, and no poison_salesman_seers_village. Numbers checked: line 37, 7,39, count 1, 2 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seer-seers-village"
+claim_hash = "8dd62b2fff"
+result = "ok"
+detail = "Void seers_village.npc-spawns.toml@e235f58 lines 21-24: seer_seers_village at (2702,3475)=14,19, (2705,3473)=17,17, (2714,3471)=26,15, (2716,3485)=28,29, no level fields, so count 4 and no prefixes. All four are inside the square bounds. 289 n42_54.jm2 has no seer_seers_village; its seer rows are line 11 \"0 14 19\", line 13 \"0 26 15\", line 14 \"0 28 29\" and line 25 \"1 17 17\", so 4 rows at 0:14,19 0:26,15 0:28,29 1:17,17. Numbers checked: lines 21-24, count 4, the four coordinates, level 1 for 17,17 on the 289 side. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-seer"
+claim_hash = "0700101c45"
+result = "ok"
+detail = "289 content/289/maps/n42_54.jm2 has no row named shadow_maj_seer (rows are seer, woman2, man, banker1/2, and others). Void data/ has no match for shadow_maj_seer anywhere. Void seers_village.npc-spawns.toml line 31 is { id = 'sin_seer_seers_village', x = 2700, y = 3475, level = 1 }, which is local x 12, z 19 on level 1 (2700-2688=12, 3475-3456=19). Numbers checked: 1, 12, 19, 31 all match. Read from the Void working tree, not pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-2"
+claim_hash = "b2577ab97c"
+result = "ok"
+detail = "Void seers_village.npc-spawns.toml line 29 is { id = 'woman_2', x = 2690, y = 3489 } (local 2,33, no level field) and line 30 is { id = 'woman_2', x = 2699, y = 3494 } (local 11,38, no level field). Count in this square is 2. Other woman_2 rows in Void data/ (catherby x=2817, varrock x=3278) lie outside world x 2688-2751. 289 n42_54.jm2 line 1 is '0 2 33: woman2' and line 10 is '0 11 38: woman2', so 2 rows named woman2 and none named woman_2. Numbers checked: 2, 33, 11, 38, 29, 30, 2 rows all match. Read from the Void working tree, not pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

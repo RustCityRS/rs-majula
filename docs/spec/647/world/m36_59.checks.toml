@@ -1,0 +1,312 @@
+[[checks]]
+fact = "npc-anne-isaakson"
+claim_hash = "cb44b52b90"
+result = "ok"
+detail = "void neitiznot.npc-spawns.toml (working-tree copy read, not the @e235f58 blob) line 10: anne_isaakson x=2320 y=3798, no level field. Local 2320-2304=16, 3798-3776=22, inside the square. Grep of the whole void repo finds no other anne_isaakson row, so count is 1. Numbers checked: 1, 16, 22, line 10, bounds 2304-2367 and 3776-3839. Void source only, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fridleif-shieldson"
+claim_hash = "59574da900"
+result = "ok"
+detail = "void neitiznot.npc-spawns.toml (working-tree copy read, not the @e235f58 blob) line 5: fridleif_shieldson x=2334 y=3800, no level field. Local 2334-2304=30, 3800-3776=24, inside the square. Grep of the whole void repo finds no other fridleif_shieldson row, so count is 1. Numbers checked: 1, 30, 24, line 5, bounds 2304-2367 and 3776-3839. Void source only, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-neitiznot"
+claim_hash = "dc2de50e96"
+result = "ok"
+detail = "Spawn file line 4: guard_neitiznot x=2364 y=3800 level=2 -> local 2:60,24. Numbers checked: Void 1 (one row), 2:60,24 (level 2), line 4 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gunnar-holdstrom"
+claim_hash = "f53c6b066c"
+result = "ok"
+detail = "Spawn file line 9: gunnar_holdstrom x=2325 y=3794 -> local 21,18. Numbers checked: Void 1, 21,18, line 9 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honour-guard"
+claim_hash = "c2e24dbeac"
+result = "ok"
+detail = "Spawn file line 12: honour_guard x=2330 y=3803 -> 26,27. Line 13: honour_guard x=2330 y=3806 -> 26,30. Numbers checked: Void 2, 26,27 (line 12), 26,30 (line 13) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honour-guard-2"
+claim_hash = "ba7b047460"
+result = "ok"
+detail = "Spawn file line 14: honour_guard_2 x=2316 y=3815 -> 12,39. Line 15: x=2325 y=3813 -> 21,37. Line 16: x=2340 y=3819 -> 36,43. Numbers checked: Void 3, 12,39 (line 14), 21,37 (line 15), 36,43 (line 16) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honour-guard-3"
+claim_hash = "b366548b5e"
+result = "ok"
+detail = "Spawn file lines 17-24: honour_guard_3 at (2316,3833)->12,57; (2318,3833)->14,57; (2320,3834)->16,58; (2345,3830)->41,54; (2353,3829)->49,53; (2354,3836)->50,60; level 1 (2330,3799)->1:26,23; level 1 (2335,3811)->1:31,35. Numbers checked: Void 8, all eight tiles with their line numbers and level prefixes match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-female-neitiznot"
+claim_hash = "2c210907c6"
+result = "ok"
+detail = "Spawn file line 34: ice_troll_female_neitiznot x=2336 y=3834 -> local 32,58. Numbers checked: Void 1, 32,58, line 34 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-male-neitiznot"
+claim_hash = "612a581a5d"
+result = "ok"
+detail = "Spawn file line 33: ice_troll_male_neitiznot x=2355 y=3830 -> local 51,54. Numbers checked: Void 1, 51,54, line 33 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-runt-neitiznot"
+claim_hash = "a77cdd4928"
+result = "ok"
+detail = "Spawn file lines 28-32: (2325,3836)->21,60; (2329,3828)->25,52; (2329,3832)->25,56; (2358,3835)->54,59; (2362,3834)->58,58. Numbers checked: Void 5, all five tiles with their line numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jofridr-mordstatter"
+claim_hash = "e759152140"
+result = "ok"
+detail = "Spawn file line 7: jofridr_mordstatter x=2335 y=3806 -> local 31,30. Numbers checked: Void 1, 31,30, line 7 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kjedelig-uppsen"
+claim_hash = "f9be321503"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 25: { id = \"kjedelig_uppsen\", x = 2338, y = 3798 } -> local (2338-2304, 3798-3776) = (34,22). Count 1. Claim numbers: 1, 34, 22, 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lisse-isaakson"
+claim_hash = "677e899b51"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 11: { id = \"lisse_isaakson\", x = 2350, y = 3802 } -> local (46,26). Count 1. Claim numbers: 1, 46, 26, 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-maria-gunnars"
+claim_hash = "b7dea12309"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 6: { id = \"maria_gunnars\", x = 2311, y = 3781 } -> local (7,5). Count 1. Claim numbers: 1, 7, 5, 6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mawnis-burowgar-neitiznot"
+claim_hash = "991604a9ac"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 41: { id = \"mawnis_burowgar_neitiznot\", x = 2335, y = 3799, members = true } -> local (31,23). Count 1. Claim numbers: 1, 31, 23, 41 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-morten-holdstrom"
+claim_hash = "5a7e107df2"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 8: { id = \"morten_holdstrom\", x = 2332, y = 3803 } -> local (28,27). Count 1. Claim numbers: 1, 28, 27, 8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug-hemligssen"
+claim_hash = "200215354a"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 27: { id = \"slug_hemligssen\", x = 2336, y = 3811 } -> local (32,35). Count 1. Claim numbers: 1, 32, 35, 27 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thakkrad-sigmundson"
+claim_hash = "55df96507f"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 3: { id = \"thakkrad_sigmundson\", x = 2334, y = 3798, members = true } -> local (30,22). Count 1. Claim numbers: 1, 30, 22, 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trogen-konungarde"
+claim_hash = "099414315a"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 line 26: { id = \"trogen_konungarde\", x = 2338, y = 3800 } -> local (34,24). Count 1. Claim numbers: 1, 34, 24, 26 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yak"
+claim_hash = "533b701be9"
+result = "ok"
+detail = "void data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml@e235f58 lines 35-40: yak at (2318,3794)->(14,18) line 35; (2321,3793)->(17,17) line 36; (2321,3797)->(17,21) line 37; (2322,3789)->(18,13) line 38; (2325,3791)->(21,15) line 39; (2325,3796)->(21,20) line 40. Count 6. Claim numbers: 6, 14, 18, 35, 17, 17, 36, 17, 21, 37, 18, 13, 38, 21, 15, 39, 21, 20, 40 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fris-baby-troll"
+claim_hash = "c880726868"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against commit e235f58): no row named fris_baby_troll (no fris_ ids in file). Rows ice_troll_runt_neitiznot at lines 28-32: (2325,3836) (2329,3828) (2329,3832) (2358,3835) (2362,3834) = local (21,60) (25,52) (25,56) (54,59) (58,58), matching the claim. No level fields, so no prefix. Numbers: local = world x-2304, z-3776; square bounds 2304-2367 / 3776-3839 are not in the file (they are 36*64 and 59*64) and all rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-burgher"
+claim_hash = "21d4f03d4d"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_r_burgher row. Line 41 mawnis_burowgar_neitiznot x=2335 y=3799 = local (31,23), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-engineer"
+claim_hash = "df5e606456"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_r_engineer row. Line 3 thakkrad_sigmundson x=2334 y=3798 = local (30,22), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-ferry-iznot"
+claim_hash = "218e8dd689"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_r_ferry_iznot row. Line 6 maria_gunnars x=2311 y=3781 = local (7,5), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-r-gaurdcaptain"
+claim_hash = "fc569ae0a1"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_r_gaurdcaptain row. Line 5 fridleif_shieldson x=2334 y=3800 = local (30,24), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-spymaster"
+claim_hash = "fd9b0c3493"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_spymaster row. Line 27 slug_hemligssen x=2336 y=3811 = local (32,35), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollf"
+claim_hash = "c9e408ee19"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_trollf row. Line 34 ice_troll_female_neitiznot x=2336 y=3834 = local (32,58), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fris-trollm"
+claim_hash = "1dffe309d3"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no fris_trollm row. Line 33 ice_troll_male_neitiznot x=2355 y=3830 = local (51,54), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-bouncer-1"
+claim_hash = "7546fe73c6"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no frisb_bouncer_1 row. Line 25 kjedelig_uppsen x=2338 y=3798 = local (34,22), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-bouncer-2"
+claim_hash = "3b46122cf6"
+result = "ok"
+detail = "Void neitiznot.npc-spawns.toml (working tree, not checked against e235f58): no frisb_bouncer_2 row. Line 26 trogen_konungarde x=2338 y=3800 = local (34,24), matching the claim. No level field. Bounds numbers as in npc-fris-baby-troll."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-brg-grd-inside"
+claim_hash = "1a6faaac68"
+result = "ok"
+detail = "Void working tree file data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_brg_grd_inside. Rows id honour_guard at line 12 (2330,3803 -> local 26,27) and line 13 (2330,3806 -> local 26,30); no level field. Grep for frisb in the neitiznot dir only hits neitiznot.objs.toml:17 [frisb_rope_bridge]. All spawn rows fall within x 2304-2367, z 3776-3839."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-brg-grd-outside"
+claim_hash = "8b67998b58"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_brg_grd_outside. Rows id honour_guard_2 at line 14 (2316,3815 -> local 12,39), line 15 (2325,3813 -> local 21,37), line 16 (2340,3819 -> local 36,43); no level field on any of them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-brg-grd-troll"
+claim_hash = "2aae6580e2"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_brg_grd_troll. Rows id honour_guard_3: line 17 (2316,3833 -> 12,57), line 18 (2318,3833 -> 14,57), line 19 (2320,3834 -> 16,58), line 20 (2345,3830 -> 41,54), line 21 (2353,3829 -> 49,53), line 22 (2354,3836 -> 50,60), line 23 (2330,3799, level 1 -> 1:26,23), line 24 (2335,3811, level 1 -> 1:31,35). That is 8 rows, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-pesant-f"
+claim_hash = "d337377afb"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_pesant_f. Row id anne_isaakson at line 10 (2320,3798 -> local 16,22); no level field. This is the only anne_isaakson row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-pesant-f2"
+claim_hash = "181a05c40e"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_pesant_f2. Row id lisse_isaakson at line 11 (2350,3802 -> local 46,26); no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-pesant-m"
+claim_hash = "f3d17203ca"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_pesant_m. Row id gunnar_holdstrom at line 9 (2325,3794 -> local 21,18); no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-pesant-m2"
+claim_hash = "673b8f1157"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_pesant_m2. Row id morten_holdstrom at line 8 (2332,3803 -> local 28,27); no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisb-n-sto"
+claim_hash = "ad804efa90"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisb_n_sto. Row id jofridr_mordstatter at line 7 (2335,3806 -> local 31,30); no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frisd-iznot-viking-shouter"
+claim_hash = "5b6fe2d68f"
+result = "ok"
+detail = "Void working tree file neitiznot.npc-spawns.toml (not checked against commit e235f58; Bash unavailable). No row has id frisd_iznot_viking_shouter. Row id guard_neitiznot at line 4 (2364,3800, level 2 -> local 2:60,24)."
+checked = "2026-12-08"
+by = "haiku-5.5"

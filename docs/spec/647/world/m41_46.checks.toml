@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-rantz"
+claim_hash = "9854167a7b"
+result = "ok"
+detail = "289 content/289/maps/n41_46.jm2 line 1: '0 6 37: rantz' (level 0, x 6, z 37). That is the only spawn line in the file, so count 1 and tile 0:6,37 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ogre-boat-feldip-hills"
+claim_hash = "1cd6ad92da"
+result = "ok"
+detail = "289 n41_46.jm2 has no ogre_boat_feldip_hills line. Void feldip_hills.npc-spawns.toml has exactly one ogre_boat_feldip_hills row, line 96, at x=2655,y=2964 (local 31,20), inside the square bounds 2624-2687 / 2944-3007. Numbers checked: 1, 31, 20, line 96."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rantz-feldip-hills"
+claim_hash = "f2e346d860"
+result = "ok"
+detail = "289 n41_46.jm2 has no rantz_feldip_hills line; its only spawn is 'rantz'. Void feldip_hills.npc-spawns.toml has exactly one rantz_feldip_hills row, line 97, at x=2651,y=2962 (local 27,18), inside the square bounds. Numbers checked: 1, 27, 18, line 97."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-equa-leaves"
+claim_hash = "19db0734c1"
+result = "ok"
+detail = "289 content/289/maps/o41_46.jm2 has three equa_leaves lines: line 1 '0 15 8', line 2 '0 24 19', line 3 '0 25 12' (count 3, level 0). Void feldip_hills.item-spawns.toml has three equa_leaves rows at lines 24-26: x=2639,y=2952 (local 15,8, delay 100), x=2648,y=2963 (local 24,19, delay 100), and x=2649,y=2956 (local 25,12, delay 100). Numbers checked: 289 count 3, Void count 3, tiles 15,8 / 24,19 / 25,12, delay 100, lines 24-26, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-100-jubbly-multi-boat-feldip"
+claim_hash = "f59ea44b1c"
+result = "ok"
+detail = "289 content/289/maps/n41_46.jm2 has one spawn line, '1: 0 6 37: rantz', so no 100_jubbly_multi_boat_feldip. Void data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml (working tree; e235f58 not confirmed) has no 100_jubbly row. Line 96 is { id = \"ogre_boat_feldip_hills\", x = 2655, y = 2964, members = true }, which is local 31,20 (2655-2624, 2964-2944). Numbers checked: 96, 31, 20, 2655, 2964, 2624, 2944 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-rantz-multi-npc"
+claim_hash = "2c87534733"
+result = "ok"
+detail = "289 content/289/maps/n41_46.jm2 line 1 '1: 0 6 37: rantz' has no 100_rantz_multi_npc. Void feldip_hills.npc-spawns.toml (working tree; e235f58 not confirmed) has no 100_rantz row. Line 97 is { id = \"rantz_feldip_hills\", x = 2651, y = 2962, members = true }, which is local 27,18 (2651-2624, 2962-2944). Numbers checked: 97, 27, 18, 2651, 2962, 2624, 2944 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rantz-feldip-hills-2"
+claim_hash = "69f5101c3a"
+result = "ok"
+detail = "289 content/289/maps/n41_46.jm2 line 1 '1: 0 6 37: rantz' has no rantz_feldip_hills_2 and has 1 row total. Void feldip_hills.npc-spawns.toml (working tree; e235f58 not confirmed) has one rantz_feldip_hills_2 row, line 218: { id = \"rantz_feldip_hills_2\", x = 2630, y = 2981, members = true }, which is local 6,37 (2630-2624, 2981-2944). A grep for 'rantz' returns only lines 97 and 218, so the count of 1 inside the square holds. Numbers checked: 1, 218, 6, 37, 2630, 2981, 2624, 2944 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thchomp-rantz-multi"
+claim_hash = "720863aebb"
+result = "ok"
+detail = "289 content/289/maps/n41_46.jm2 line 1 '1: 0 6 37: rantz' has rows named rantz (1 row) and no thchomp_rantz_multi. Void feldip_hills.npc-spawns.toml (working tree; e235f58 not confirmed) has no thchomp_rantz_multi row. Line 218 is rantz_feldip_hills_2 at local 6,37 (2630-2624, 2981-2944). Numbers checked: 218, 6, 37, 1, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

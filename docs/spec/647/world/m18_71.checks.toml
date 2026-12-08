@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-imp"
+claim_hash = "6f43d619b8"
+result = "ok"
+detail = "void data/area/karamja/volcano/resource_dungeon/karamja_volcano_resource_dungeon.npc-spawns.toml lines 2-12 hold 11 imp rows with no level field. World to local (minus 1152, 4544): L2 1165,4578=13,34; L3 1169,4575=17,31; L4 1177,4559=25,15; L5 1177,4588=25,44; L6 1178,4580=26,36; L7 1183,4594=31,50; L8 1186,4583=34,39; L9 1189,4573=37,29; L10 1193,4587=41,43; L11 1194,4583=42,39; L12 1202,4590=50,46. Count 11 matches. The 1152/4544 origin is the mapsquare (18,71) offset from the brief, not in the source. Read from the working tree; e235f58 not checked because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "266875b01b"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 3-4: lesser_demon at 1189,4584 (local 37,40, line 3) and 1181,4556 (local 29,12, line 4). Count 2 matches. No level field. The 1152/4544 origin is from the brief. Working tree read; e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "458f11305a"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 5-7: lesser_demon_2 at 1182,4592 (local 30,48, line 5), 1181,4584 (29,40, line 6), 1177,4561 (25,17, line 7). Count 3 matches. Working tree read; e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "66cc89dd1e"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 8-10: lesser_demon_3 at 1194,4589 (local 42,45, line 8), 1189,4577 (37,33, line 9), 1170,4564 (18,20, line 10). Count 3 matches. Working tree read; e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "9fb97243a2"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 11-13: lesser_demon_4 at 1201,4592 (local 49,48, line 11), 1183,4578 (31,34, line 12), 1164,4569 (12,25, line 13). Count 3 matches. Working tree read; e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "3a269ce8d8"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 14-16: lesser_demon_5 at 1196,4584 (local 44,40, line 14), 1175,4579 (23,35, line 15), 1171,4572 (19,28, line 16). Count 3 matches. Working tree read; e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "86be3f81c9"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml, working-tree copy (not checked against commit e235f58). No row with id lesser_demon_4694 exists. Rows with id lesser_demon_2 are at lines 5, 6, 7: world 1182,4592 (local 30,48), 1181,4584 (local 29,40), 1177,4561 (local 25,17). Local = world minus 1152 / 4544. No level fields in these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "be0d94a553"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml, working-tree copy (not checked against commit e235f58). No row with id lesser_demon_4695 exists. Rows with id lesser_demon_3 are at lines 8, 9, 10: world 1194,4589 (local 42,45), 1189,4577 (local 37,33), 1170,4564 (local 18,20). No level fields in these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "706391d694"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml, working-tree copy (not checked against commit e235f58). No row with id lesser_demon_4696 exists. Rows with id lesser_demon_4 are at lines 11, 12, 13: world 1201,4592 (local 49,48), 1183,4578 (local 31,34), 1164,4569 (local 12,25). No level fields in these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "2dc39a917b"
+result = "ok"
+detail = "void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml, working-tree copy (not checked against commit e235f58). No row with id lesser_demon_4697 exists. Rows with id lesser_demon_5 are at lines 14, 15, 16: world 1196,4584 (local 44,40), 1175,4579 (local 23,35), 1171,4572 (local 19,28). No level fields in these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"

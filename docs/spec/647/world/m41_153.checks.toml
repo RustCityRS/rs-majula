@@ -1,0 +1,66 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "75dea82197"
+result = "ok"
+detail = "289 content/289/maps/n41_153.jm2 lines 7, 8, 10: bat at 0 35 17, 0 39 12, 0 41 20. These are the only three bat lines in the file, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "0223d4d97f"
+result = "ok"
+detail = "289 content/289/maps/n41_153.jm2 lines 6 (0 34 28), 9 (0 40 39), 11 (0 43 32), 12 (0 46 36), 13 (0 47 30): giantskeleton at all five claimed tiles, 5 total."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "1974dd4cf0"
+result = "ok"
+detail = "289 content/289/maps/o41_153.jm2 lines 5-9: bones 1 at 0 46 29, 0 47 39, 0 48 31, 0 49 30, 0 49 37 (5 total, matching the claimed tiles)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-digsitearrow"
+claim_hash = "4edbd61318"
+result = "ok"
+detail = "289 content/289/maps/o41_153.jm2 lines 2-4: digsitearrow 1 at 0 19 61, 0 20 59, 0 25 62 (3 total, matching the claimed tiles)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ikov-lever"
+claim_hash = "1fa51e2424"
+result = "ok"
+detail = "289 content/289/maps/o41_153.jm2 line 1: ikov_lever 1 at 0 13 27 (1 total, matching the claimed tile)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "055f866f18"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58 lines 77-81: scorpion at 2637,9809 / 2639,9814 / 2641,9811 / 2641,9819 / 2644,9822. Local gives 13,17 / 15,22 / 17,19 / 17,27 / 20,30. These are the only 5 in-bounds scorpion rows, so 'Void 5' holds. 289 content/289/maps/n41_153.jm2 lines 1-5: scorpion at 0 13 17, 0 15 22, 0 17 19, 0 17 27, 0 20 30, so '289 5' holds. Numbers checked: 5, 5, all 10 tile coordinates, lines 77-81. Square frame values are as in the claim header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "0b737f6285"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 160-162 are giant_bat at world (2659,9809), (2663,9804), (2665,9812). Local x,z with origin (2624,9792) gives 35,17 / 39,12 / 41,20, all inside the mapsquare, so 3 spawns. The Void rows have no level field, so no level prefix. The 289 map n41_153.jm2 lines 7, 8, 10 are 'bat' at 0 35 17, 0 39 12, 0 41 20, which agree on tiles. Read from the working tree; local main HEAD is e235f58, so it matches the cited commit. Numbers checked: 2624, 2687, 9792, 9855 (mapsquare 41/153 arithmetic), 3, 160, 161, 162, 35, 17, 39, 12, 41, 20, all matching."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "8c40fbebe1"
+result = "ok"
+detail = "Void data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml lines 27-31 are skeleton_sword_shield_45 at world (2658,9820), (2664,9831), (2667,9824), (2670,9822), (2670,9828). Local x,z gives 34,28 / 40,39 / 43,32 / 46,30 / 46,36, all inside the mapsquare, so 5 spawns. Lines 32-36 fall outside z 9792-9855 and are excluded. The 289 map n41_153.jm2 lines 6, 9, 11, 12, 13 are giantskeleton at 0 34 28, 0 40 39, 0 43 32, 0 46 36, 0 47 30, so 5 rows, with the name differing from skeleton_sword_shield_45 as the claim says. Read from the working tree; local main HEAD is e235f58, so it matches the cited commit. Numbers checked: 2624, 2687, 9792, 9855, 5, 27-31, 34, 28, 40, 39, 43, 32, 46, 30, 46, 36, all matching."
+checked = "2026-12-08"
+by = "haiku-5.5"

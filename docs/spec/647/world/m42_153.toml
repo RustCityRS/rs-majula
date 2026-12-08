@@ -35,7 +35,7 @@ kind = "289"
 ref = "content/289/maps/n42_153.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ice-spider"
 kind = "void"
 ref = "data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml@e235f58"
 
@@ -90,49 +90,50 @@ impl = "content/647/maps/l42_153.jm2:1"
 [[facts]]
 id = "npc-ice-spider"
 section = "spawns"
-claim = "Spawns of ice_spider: 647 file 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:2,15 0:5,24 0:7,34 0:8,47 0:20,50 0:31,53 +3]; 289 [0:2,15 0:5,24 0:7,34 0:8,47 0:20,50 0:31,53 +3]; Void [0:2,15 0:5,24 0:7,34 0:8,47 0:20,50 0:31,53 +3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ice_spider inside this mapsquare (world x 2688-2751, z 9792-9855; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:2,15 0:5,24 0:7,34 0:8,47 0:20,50 0:31,53 +3]; Void local x,z (level: prefix only where the Void row has a level field) [2,15 (line 17) 5,24 (line 18) 7,34 (line 19) 8,47 (line 20) 20,50 (line 21) 31,53 (line 22) 43,53 (line 23) 56,48 (line 24) 57,37 (line 25)]"
+sources = ["s289-n", "void-npc-ice-spider"]
 status = "gap"
 see = "npcs/ice_spider"
 impl = "content/647/maps/n42_153.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:2,15 0:5,24 0:7,34 0:8,47 0:20,50 0:31,53 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-king-dragon"
 section = "spawns"
-claim = "Spawns of king_dragon: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:28,25]"
+claim = "Spawns of king_dragon inside this mapsquare (world x 2688-2751, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,25]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/king_dragon"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,25"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:28,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-coins"
 section = "spawns"
-claim = "Ground spawns of coins: 647 0, 289 9. 647 has none; 289 [0:27,27 0:28,24 0:29,29 0:30,30 0:32,23 0:33,26 +3]"
+claim = "Ground spawns of coins inside this mapsquare (world x 2688-2751, z 9792-9855; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:27,27 0:28,24 0:29,29 0:30,30 0:32,23 0:33,26 +3]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/coins"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:27,27 0:28,24 0:29,29 0:30,30 0:32,23 0:33,26 +3"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:27,27 0:28,24 0:29,29 0:30,30 0:32,23 0:33,26 +3"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-gold-ring"
 section = "spawns"
-claim = "Ground spawns of gold_ring: 647 0, 289 1. 647 has none; 289 [0:27,28]"
+claim = "Ground spawns of gold_ring inside this mapsquare (world x 2688-2751, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,28]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/gold_ring"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:27,28"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:27,28"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-uncut-sapphire"
 section = "spawns"
-claim = "Ground spawns of uncut_sapphire: 647 0, 289 1. 647 has none; 289 [0:30,24]"
+claim = "Ground spawns of uncut_sapphire inside this mapsquare (world x 2688-2751, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:30,24]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/uncut_sapphire"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:30,24"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:30,24"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

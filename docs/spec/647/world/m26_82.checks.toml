@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-abyssal-demon-dragon-forge"
+claim_hash = "3ae0098757"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml line 3: { id = \"abyssal_demon_dragon_forge\", x = 1683, y = 5288, level = 1 }. Local tile = (1683-1664, 5288-5248) = (19, 40), level 1, so [1:19,40 (line 3)]. Count inside bounds = 1 (repo-wide grep finds no other spawn row for this id). Numbers checked: 1 (count), 19, 40, 3 (line), 1664/1727/5248/5311 (bounds, = 26*64 .. +63 and 82*64 .. +63), all match. Revision caveat: read from the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kuradal"
+claim_hash = "22d447441c"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml line 2: { id = \"kuradal\", x = 1688, y = 5287, level = 1 }. Local tile = (1688-1664, 5287-5248) = (24, 39), so [1:24,39 (line 2)]. Count inside bounds = 1. ancient_cavern.npc-spawns.toml line 42 has a kuradal at 1738,5312, which is outside x 1664-1727 / z 5248-5311, so it belongs to another square and is excluded. Numbers checked: 1, 24, 39, 2, bounds: all match. Revision caveat: read from the working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-abyssal-demon-9086"
+claim_hash = "8f14c6850d"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58 (the cited commit; its commit date could not be read because Bash is disabled, so I used the clone log timestamp 1796356354 = 2026-12-02 only as a bound) line 3: { id = \"abyssal_demon_dragon_forge\", x = 1683, y = 5288, level = 1, members = true }. No row named abyssal_demon_9086 exists in the file or in a grep of ~/src/void. Local conversion: 1683-1664 = 19, 5288-5248 = 40, so [1:19,40] matches. Numbers: 19, 40, 1 (level), line 3 all match; 1664, 1727, 5248, 5311 are the square bounds from the task header and do not appear in the source, but they do not contradict it. Void is later code, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-master-6-kuradal"
+claim_hash = "344e62fce1"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58 line 2: { id = \"kuradal\", x = 1688, y = 5287, level = 1, members = true }. No row named slayer_master_6_kuradal exists in the file or in a grep of ~/src/void. Local conversion: 1688-1664 = 24, 5287-5248 = 39, so [1:24,39] matches. Numbers: 24, 39, 1 (level), line 2 all match; the square bounds 1664, 1727, 5248, 5311 come from the task header and are not in the source, but they do not contradict it. The other kuradal row (ancient_cavern.npc-spawns.toml, x = 1738, y = 5312) lies outside the square bounds, so it is not counted. Void is later code, so no source-late mark."
+checked = "2026-12-08"
+by = "haiku-5.5"

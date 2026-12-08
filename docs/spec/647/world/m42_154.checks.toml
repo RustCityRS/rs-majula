@@ -1,0 +1,83 @@
+[[checks]]
+fact = "npc-elemental-air"
+claim_hash = "8ec125aff4"
+result = "ok"
+detail = "289 content/289/maps/n42_154.jm2 lines 21-27: 7 elemental_air entries, level 0, local x,z 45,31 45,38 46,35 47,37 48,35 50,33 50,38. Matches the claim's 7 entries and first six tiles. Code-only: no May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elemental-earth"
+claim_hash = "7dc0234bbf"
+result = "ok"
+detail = "289 content/289/maps/n42_154.jm2 lines 1-5: 5 elemental_earth entries, level 0, local x,z 5,48 8,52 11,55 13,45 13,49. Matches the claim. Code-only: no May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elemental-fire"
+claim_hash = "20628b3d47"
+result = "ok"
+detail = "289 content/289/maps/n42_154.jm2 lines 6,8,10,11,14,15,17,18: 8 elemental_fire entries, level 0, local x,z 23,21 26,19 28,22 29,18 31,22 32,19 35,21 36,23. Matches the claim's 8 entries and first six tiles. Code-only: no May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elemental-water"
+claim_hash = "b1e2320d6c"
+result = "ok"
+detail = "289 content/289/maps/n42_154.jm2 lines 7,9,12,13,16,19,20: 7 elemental_water entries, level 0, local x,z 25,48 27,50 30,46 30,48 34,47 38,48 41,48. Matches the claim. Code-only: no May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-elemental-rock-elemental-workshop"
+claim_hash = "f32b477ef8"
+result = "ok"
+detail = "Void elemental_workshop.npc-spawns.toml@e235f58 lines 34-80 hold 47 elemental_rock_elemental_workshop rows. The claimed first 20 local x,z pairs match lines 34-53 (2,24 2,47 3,43 4,18 4,20 4,29 4,39 4,44 4,46 4,58 5,25 5,35 5,44 5,50 6,22 6,52 6,59 7,13 7,14 7,21), and 20 + 27 more = 47. The 289 n42_154.jm2 file has no elemental_rock_elemental_workshop name. Later code, so no source-late judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-air-elemental"
+claim_hash = "0d98bd59f4"
+result = "ok"
+detail = "void data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml lines 20-26 are 7 rows with id air_elemental at (2733,9887) (2733,9894) (2734,9891) (2735,9893) (2736,9891) (2738,9889) (2738,9894). Minus the square origin (2688,9856) these are local (45,31) (45,38) (46,35) (47,37) (48,35) (50,33) (50,38), matching the claim. 289 content/289/maps/n42_154.jm2 lines 21-27 are elemental_air at the same 7 local tiles. Numbers checked: 7 spawns, bounds 2688-2751 / 9856-9919 (= mapsquare 42,154), lines 20-26, all 14 tile coordinates. Void sources are not judged for date. Note: read from the working tree, not pinned to commit e235f58 (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earth-elemental"
+claim_hash = "fe33d08687"
+result = "ok"
+detail = "void elemental_workshop.npc-spawns.toml lines 10-19 are 10 rows with id earth_elemental at (2693,9879) (2693,9904) (2694,9872) (2695,9867) (2696,9908) (2699,9868) (2699,9911) (2700,9875) (2701,9901) (2701,9905). Local tiles are (5,23) (5,48) (6,16) (7,11) (8,52) (11,12) (11,55) (12,19) (13,45) (13,49), matching the claim. 289 n42_154.jm2 has elemental_earth at local (5,48) (8,52) (11,55) (13,45) (13,49), 5 rows, lines 1-5. Numbers checked: 10 spawns, 5 rows, lines 10-19, bounds, all 20 tile coordinates. Read from working tree, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elem1-qip-earth-elemental-rock-version-rock"
+claim_hash = "3d92c1f362"
+result = "unsupported"
+detail = "Neither cited source contains the name elem1_qip_earth_elemental_rock_version_rock. A search of n42_154.jm2 finds 0 matches, and a search of the void spawns file finds 0 matches. The void file has 47 rows named elemental_rock_elemental_workshop at lines 34-80, matching the claim's count of 47. Local tiles checked: line 34 (2690,9880) = (2,24), line 35 (2690,9903) = (2,47), line 36 (2691,9899) = (3,43), line 37 (2692,9874) = (4,18). The sources support 47 spawns at these tiles under the different name elemental_rock_elemental_workshop, not under elem1_qip_earth_elemental_rock_version_rock. Read from working tree, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-elemental"
+claim_hash = "059d97d0f0"
+result = "ok"
+detail = "void elemental_workshop.npc-spawns.toml lines 2-9 are 8 rows with id fire_elemental at (2711,9877) (2714,9875) (2716,9878) (2717,9874) (2719,9878) (2720,9875) (2723,9877) (2724,9879). Local tiles are (23,21) (26,19) (28,22) (29,18) (31,22) (32,19) (35,21) (36,23), matching the claim. 289 n42_154.jm2 has elemental_fire at the same 8 local tiles, lines 6-18 of the grep output. Numbers checked: 8 spawns, lines 2-9, all 8 tile coordinates. Read from working tree, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-water-elemental"
+claim_hash = "7629590d8b"
+result = "ok"
+detail = "void elemental_workshop.npc-spawns.toml lines 27-33 are 7 rows with id water_elemental at (2713,9904) (2715,9906) (2718,9902) (2718,9904) (2722,9903) (2726,9904) (2729,9904). Local tiles are (25,48) (27,50) (30,46) (30,48) (34,47) (38,48) (41,48), matching the claim. 289 n42_154.jm2 has elemental_water at the same 7 local tiles, lines 7-20 of the grep output. Numbers checked: 7 spawns, lines 27-33, all 7 tile coordinates. Read from working tree, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

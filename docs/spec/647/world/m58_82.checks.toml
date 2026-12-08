@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-grand-chamberlain-of-the-web-halloween-2009"
+claim_hash = "1a67201c83"
+result = "ok"
+detail = "Void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml @e235f58 (read from the working tree, not the pinned commit): line 3 is { id = \"grand_chamberlain_of_the_web_halloween_2009\", x = 3747, y = 5281 }, no level field. Local = 3747-3712 = 35, 5281-5248 = 33, so [35,33] in this square. Count 1 matches. Only one row for this id in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-keeper-of-the-royal-eggs-halloween-2009"
+claim_hash = "3efe036dcb"
+result = "ok"
+detail = "Void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml @e235f58 (working tree read): line 16 is { id = \"keeper_of_the_royal_eggs_halloween_2009\", x = 3742, y = 5284 }, no level field. Local = 3742-3712 = 30, 5284-5248 = 36, so [30,36] in this square. Count 1 matches. Only one row for this id in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-knight-of-the-eight-fold-seal-halloween-2009"
+claim_hash = "a40464a6bd"
+result = "ok"
+detail = "Void spawns.toml line 2: { id = 'knight_of_the_eight_fold_seal_halloween_2009', x = 3740, y = 5280 } -> local 28,32. Only row with this id; count 1. Numbers checked: 1, 28, 32, line 2 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-marshall-of-the-teeming-horde-halloween-2009"
+claim_hash = "779d7d75cb"
+result = "ok"
+detail = "Void spawns.toml line 4: { id = 'marshall_of_the_teeming_horde_halloween_2009', x = 3742, y = 5279 } -> local 30,31. Only row with this id; count 1. Numbers checked: 1, 30, 31, line 4 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-web-spinner-halloween-2009"
+claim_hash = "482d91ed64"
+result = "ok"
+detail = "Void spawns.toml line 5: { id = 'master_web_spinner_halloween_2009', x = 3746, y = 5284 } -> local 34,36. Only row with this id; count 1. Numbers checked: 1, 34, 36, line 5 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-royal-fly-catcher-halloween-2009"
+claim_hash = "47613faea9"
+result = "ok"
+detail = "Void spawns.toml line 15: { id = 'royal_fly_catcher_halloween_2009', x = 3746, y = 5278 } -> local 34,30. Only row with this id; count 1. Numbers checked: 1, 34, 30, line 15 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-courtier-halloween-2009"
+claim_hash = "d087bde62b"
+result = "ok"
+detail = "Void spawns.toml lines 6-14, nine rows with this id: L6 3739,5280->27,32; L7 3740,5282->28,34; L8 3742,5277->30,29; L9 3743,5285->31,37; L10 3744,5283->32,35; L11 3747,5277->35,29; L12 3747,5285->35,37; L13 3748,5279->36,31; L14 3750,5282->38,34. Count 9. Numbers checked: 9, all 18 tile coordinates, lines 6-14 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-herald-halloween-2009"
+claim_hash = "99f7b96d86"
+result = "ok"
+detail = "Void spawns.toml line 18: { id = 'spider_herald_halloween_2009', x = 3743, y = 5280 } -> local 31,32. Only row with this id; count 1. Numbers checked: 1, 31, 32, line 18 all match. Pinned commit e235f58 not verified (working-tree copy read)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hw09-herald"
+claim_hash = "8f9109e944"
+result = "ok"
+detail = "void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml line 18: { id = spider_herald_halloween_2009, x = 3743, y = 5280 } with no level field. Local = (3743-3712, 5280-5248) = 31,32. No row named hw09_herald in the file. Read from the working tree, not from commit e235f58 (Bash is disabled, so I could not check out that commit)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-01-east"
+claim_hash = "3fcfdb47d3"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 2: { id = knight_of_the_eight_fold_seal_halloween_2009, x = 3740, y = 5280 } with no level field. Local = 28,32. No row named hw09_spider_01_east in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-01-west"
+claim_hash = "9d9bb888df"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 3: { id = grand_chamberlain_of_the_web_halloween_2009, x = 3747, y = 5281 } with no level field. Local = 35,33. No row named hw09_spider_01_west in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-02-northeast"
+claim_hash = "beddce9980"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 4: { id = marshall_of_the_teeming_horde_halloween_2009, x = 3742, y = 5279 } with no level field. Local = 30,31. No row named hw09_spider_02_northeast in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-02-southwest"
+claim_hash = "a332f0e01b"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 5: { id = master_web_spinner_halloween_2009, x = 3746, y = 5284 } with no level field. Local = 34,36. No row named hw09_spider_02_southwest in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-03"
+claim_hash = "dbae07df3c"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml lines 6-14: nine rows named spider_courtier_halloween_2009 with no level field, at (3739,5280) line 6 = 27,32; (3740,5282) line 7 = 28,34; (3742,5277) line 8 = 30,29; (3743,5285) line 9 = 31,37; (3744,5283) line 10 = 32,35; (3747,5277) line 11 = 35,29; (3747,5285) line 12 = 35,37; (3748,5279) line 13 = 36,31; (3750,5282) line 14 = 38,34. All nine match the claim's local coordinates and line numbers. No row named hw09_spider_03 in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-04-northwest"
+claim_hash = "e680a06084"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 15: { id = royal_fly_catcher_halloween_2009, x = 3746, y = 5278 } with no level field. Local = 34,30. No row named hw09_spider_04_northwest in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hw09-spider-04-southeast"
+claim_hash = "63b5a36271"
+result = "ok"
+detail = "void halloween_2009.npc-spawns.toml line 16: { id = keeper_of_the_royal_eggs_halloween_2009, x = 3742, y = 5284 } with no level field. Local = 30,36. No row named hw09_spider_04_southeast in the file. Read from the working tree, not from commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

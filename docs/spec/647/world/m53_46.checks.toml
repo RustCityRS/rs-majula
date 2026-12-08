@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-desert-snake"
+claim_hash = "0a2298541f"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree, not verified at pin e235f58), lines 27 and 28: desert_snake at (3403,2963) and (3429,2976). Local = world minus (3392,2944): (11,19) and (37,32). Count 2. The other desert_snake rows (lines 17-26, 29-31) are outside x 3392-3455 / z 2944-3007. No other void spawn file in the bounds (grep over data/ for desert_snake/jackal). Bounds 3392/3455/2944/3007 are the mapsquare frame (53*64, 46*64, +63), not stated in the source. Void is later code: judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "6a2a354979"
+result = "ok"
+detail = "void data/entity/npc/animal/dog/dog.npc-spawns.toml (working tree, not verified at pin e235f58), lines 49-52: jackal at (3445,2993), (3446,2992), (3448,2991), (3448,2994) -> local (53,49), (54,48), (56,47), (56,50). Lines 57-59: (3400,2997), (3402,2999), (3403,2997) -> local (8,53), (10,55), (11,53). Count 7. Lines 53-56 are at z 3013-3016, outside the square. The kharidian_desert.npc-spawns jackal rows (lines 69-79) have x below 3392, so they are outside. Bounds 3392/3455/2944/3007 are the mapsquare frame (53*64, 46*64, +63), not stated in the source. Void is later code: judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-feud-desert-snake"
+claim_hash = "60d71bea59"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working tree, not pinned e235f58; Bash unavailable so the commit could not be checked) has no row named feud_desert_snake anywhere in ~/src/void. Rows named desert_snake whose coordinates fall in x 3392-3455, z 2944-3007: line 27 (x=3403, y=2963 -> local 11,19) and line 28 (x=3429, y=2976 -> local 37,32). Numbers checked: square bounds 3392-3455 / 2944-3007, local 11,19 and 37,32, lines 27 and 28 all match. The row at line 29 (y=3029) is outside the square. The rows have no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "84bab65b3f"
+result = "ok"
+detail = "Void data/entity/npc/animal/dog/dog.npc-spawns.toml (working tree, not pinned e235f58; Bash unavailable) has no row named ics_little_jackal anywhere in ~/src/void. Rows named jackal whose coordinates fall in x 3392-3455, z 2944-3007: line 49 (3445,2993 -> 53,49), line 50 (3446,2992 -> 54,48), line 51 (3448,2991 -> 56,47), line 52 (3448,2994 -> 56,50), line 57 (3400,2997 -> 8,53), line 58 (3402,2999 -> 10,55), line 59 (3403,2997 -> 11,53). That is 7 rows. Lines 53-56 (z 3013-3016) are outside the square. Numbers checked: all 7 local coordinates and line numbers match, and the bounds match."
+checked = "2026-12-08"
+by = "haiku-5.5"

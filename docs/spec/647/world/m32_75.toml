@@ -15,9 +15,24 @@ kind = "cache"
 ref = "loc:transportation_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cosmic-being-cosmic-entity-plane"
 kind = "void"
-ref = "data/area/realm/cosmic_entity_plane/cosmic_entity_plane.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/realm/cosmic_entity_plane/cosmic_entity_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fairytale2-cosmic-entity"
+kind = "void"
+ref = "data/area/realm/cosmic_entity_plane/cosmic_entity_plane.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shooting-star"
+kind = "void"
+ref = "data/area/realm/dream_world/dream_world.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shootingstar-cosmic-entity-npc"
+kind = "void"
+ref = "data/area/realm/dream_world/dream_world.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-we-are-the-fairies"
@@ -39,37 +54,41 @@ impl = "content/647/maps/l32_75.jm2:1"
 [[facts]]
 id = "npc-cosmic-being-cosmic-entity-plane"
 section = "spawns"
-claim = "Spawns of cosmic_being_cosmic_entity_plane: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,29]"
-sources = ["void-npc"]
+claim = "Spawns of cosmic_being_cosmic_entity_plane inside this mapsquare (world x 2048-2111, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,29 (line 2)]"
+sources = ["void-npc-cosmic-being-cosmic-entity-plane"]
 status = "gap"
 see = "npcs/cosmic_being_cosmic_entity_plane"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fairytale2-cosmic-entity"
 section = "spawns"
-claim = "Spawns of fairytale2_cosmic_entity: 647 file 1. Tiles (level:x,z): 647 [0:42,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named fairytale2_cosmic_entity; it has rows named cosmic_being_cosmic_entity_plane (not fairytale2_cosmic_entity) at Void local x,z (level: prefix only where the Void row has a level field) [42,29 (line 2)]"
+sources = ["void-npc-fairytale2-cosmic-entity"]
+status = "gap"
 see = "npcs/fairytale2_cosmic_entity"
 impl = "content/647/maps/n32_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-shooting-star"
 section = "spawns"
-claim = "Spawns of shooting_star: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:10,28]"
-sources = ["void-npc"]
+claim = "Spawns of shooting_star inside this mapsquare (world x 2048-2111, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:10,28 (line 12)]"
+sources = ["void-npc-shooting-star"]
 status = "gap"
 see = "npcs/shooting_star"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shootingstar-cosmic-entity-npc"
 section = "spawns"
-claim = "Spawns of shootingstar_cosmic_entity_npc: 647 file 1. Tiles (level:x,z): 647 [2:10,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named shootingstar_cosmic_entity_npc; it has rows named shooting_star (not shootingstar_cosmic_entity_npc) at Void local x,z (level: prefix only where the Void row has a level field) [2:10,28 (line 12)]"
+sources = ["void-npc-shootingstar-cosmic-entity-npc"]
+status = "gap"
 see = "npcs/shootingstar_cosmic_entity_npc"
 impl = "content/647/maps/n32_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:10,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

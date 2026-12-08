@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "7c5432b84b"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; e235f58 not checked, Bash disabled). Rows with id magic_construct_dungeoneering inside world x 320-383, z 4352-4415: line 10 (x=379, y=4355), line 11 (x=379, y=4371), line 12 (x=379, y=4387), line 13 (x=379, y=4403). Local conversion: x 379-320=59; z 4355-4352=3, 4371-4352=19, 4387-4352=35, 4403-4352=51. Count 4. Neighbouring rows y=4323 (line 9) and y=4419 (line 14) fall outside the square. Rows have no level field, so no level prefix. Numbers checked: 59, 3, 19, 35, 51, 4 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "6e9b0eb71c"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml at e235f58 (refs/heads/main = e235f589f9b38ca148facc3545963e042e777aab). Lines 10-13 are magic_construct_dungeoneering rows at x=379, y=4355 / 4371 / 4387 / 4403, which are the only rows inside x 320-383, z 4352-4415. Local coords (x-320, y-4352) are 59,3 / 59,19 / 59,35 / 59,51, matching lines 10, 11, 12, 13. Rows with y=4323 and y=4419 fall outside the square. The file has no level field. A whole-repo search of ~/src/void for rand_bc_golem_active returns no matches, so no row with that name exists. The only rand_bc_golem_* entries are rand_bc_golem_broken_arm/head/leg/dormant in dungeon_monster.npcs.toml, which is not a spawn file. Numbers checked: 320, 383, 4352, 4415, 59, 3, 19, 35, 51, lines 10-13, all found. Void is later code, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

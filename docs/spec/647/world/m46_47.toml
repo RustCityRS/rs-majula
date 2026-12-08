@@ -60,14 +60,99 @@ kind = "cache"
 ref = "loc:pileofrope"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n46_47.jm2"
+
+[[sources]]
+id = "void-npc-foreman-karamja-ship-yard"
 kind = "void"
 ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n46_47.jm2"
+id = "void-npc-glo-caranock-karamja-ship-yard"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grandtree-foreman"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grandtree-shipyardguard"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-karamja-2"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-caranock"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-man2"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman1"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-seabird1"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-karamja-ship-yard"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shipyard-guard"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shipyard-worker-karamja-ship-yard"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shipyard-worker-karamja-ship-yard-2"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shipyardworker1"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shipyardworker2"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-grey"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-pink"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -75,7 +160,12 @@ kind = "289"
 ref = "content/289/maps/o46_47.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-hammer"
+kind = "void"
+ref = "data/area/karamja/ship_yard/karamja_ship_yard.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-seaweed"
 kind = "void"
 ref = "data/area/karamja/ship_yard/karamja_ship_yard.item-spawns.toml@e235f58"
 
@@ -135,190 +225,208 @@ impl = "content/647/maps/l46_47.jm2:1"
 [[facts]]
 id = "npc-foreman-karamja-ship-yard"
 section = "spawns"
-claim = "Spawns of foreman_karamja_ship_yard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,35]"
-sources = ["void-npc"]
+claim = "Spawns of foreman_karamja_ship_yard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,35 (line 28)]. The 289 map file for this square has no spawn named foreman_karamja_ship_yard; it has rows named grandtree_foreman (not foreman_karamja_ship_yard) at level:x,z [0:55,35] (1 rows in the file)"
+sources = ["s289-n", "void-npc-foreman-karamja-ship-yard"]
 status = "gap"
 see = "npcs/foreman_karamja_ship_yard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-glo-caranock-karamja-ship-yard"
 section = "spawns"
-claim = "Spawns of glo_caranock_karamja_ship_yard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,17]"
-sources = ["void-npc"]
+claim = "Spawns of glo_caranock_karamja_ship_yard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,17 (line 6)]. The 289 map file for this square has no spawn named glo_caranock_karamja_ship_yard; it has rows named mm_caranock (not glo_caranock_karamja_ship_yard) at level:x,z [0:12,17] (1 rows in the file)"
+sources = ["s289-n", "void-npc-glo-caranock-karamja-ship-yard"]
 status = "gap"
 see = "npcs/glo_caranock_karamja_ship_yard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grandtree-foreman"
 section = "spawns"
-claim = "Spawns of grandtree_foreman: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:55,35]; 289 [0:55,35]"
-sources = ["s289-n"]
+claim = "Spawns of grandtree_foreman inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:55,35]"
+sources = ["s289-n", "void-npc-grandtree-foreman"]
 status = "gap"
 see = "npcs/grandtree_foreman"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-grandtree-shipyardguard"
 section = "spawns"
-claim = "Spawns of grandtree_shipyardguard: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:0,32]; 289 [0:0,32]"
-sources = ["s289-n"]
+claim = "Spawns of grandtree_shipyardguard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:0,32]"
+sources = ["s289-n", "void-npc-grandtree-shipyardguard"]
 status = "gap"
 see = "npcs/grandtree_shipyardguard"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:0,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-karamja-2"
 section = "spawns"
-claim = "Spawns of gull_karamja_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32]"
-sources = ["void-npc"]
+claim = "Spawns of gull_karamja_2 inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,60 (line 7) 33,44 (line 8) 43,26 (line 9) 46,17 (line 10) 48,32 (line 11)]. The 289 map file for this square has no spawn named gull_karamja_2; it has rows named seabird1 (not gull_karamja_2) at level:x,z [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32] (5 rows in the file)"
+sources = ["s289-n", "void-npc-gull-karamja-2"]
 status = "gap"
 see = "npcs/gull_karamja_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-caranock"
 section = "spawns"
-claim = "Spawns of mm_caranock: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:12,17]; 289 [0:12,17]"
-sources = ["s289-n"]
+claim = "Spawns of mm_caranock inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:12,17]"
+sources = ["s289-n", "void-npc-mm-caranock"]
 status = "gap"
 see = "npcs/mm_caranock"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man2"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man2: 647 file 1. Tiles (level:x,z): 647 [0:57,25]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_man2. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_man2; it has rows named trader_crewmember_grey (not sailing_transport_trader_stan_crew_man2) at Void local x,z (level: prefix only where the Void row has a level field) [57,25 (line 2)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-man2"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man2"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman1"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman1: 647 file 1. Tiles (level:x,z): 647 [0:57,26]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_woman1. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_woman1; it has rows named trader_crewmember_pink (not sailing_transport_trader_stan_crew_woman1) at Void local x,z (level: prefix only where the Void row has a level field) [57,26 (line 3)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-woman1"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman1"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-seabird1"
 section = "spawns"
-claim = "Spawns of seabird1: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32]; 289 [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32]"
-sources = ["s289-n"]
+claim = "Spawns of seabird1 inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32]"
+sources = ["s289-n", "void-npc-seabird1"]
 status = "gap"
 see = "npcs/seabird1"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:30,60 0:33,44 0:43,26 0:46,17 0:48,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark"
 section = "spawns"
-claim = "Spawns of shark: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:59,61 0:63,55]; 289 [0:59,61 0:63,55]"
-sources = ["s289-n"]
+claim = "Spawns of shark inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:59,61 0:63,55]"
+sources = ["s289-n", "void-npc-shark"]
 status = "gap"
 see = "npcs/shark"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:59,61 0:63,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-karamja-ship-yard"
 section = "spawns"
-claim = "Spawns of shark_karamja_ship_yard: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:59,61 0:63,55]"
-sources = ["void-npc"]
+claim = "Spawns of shark_karamja_ship_yard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,61 (line 26) 63,55 (line 27)]. The 289 map file for this square has no spawn named shark_karamja_ship_yard; it has rows named shark (not shark_karamja_ship_yard) at level:x,z [0:59,61 0:63,55] (2 rows in the file)"
+sources = ["s289-n", "void-npc-shark-karamja-ship-yard"]
 status = "gap"
 see = "npcs/shark_karamja_ship_yard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shipyard-guard"
 section = "spawns"
-claim = "Spawns of shipyard_guard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:0,32]"
-sources = ["void-npc"]
+claim = "Spawns of shipyard_guard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,32 (line 5)]. The 289 map file for this square has no spawn named shipyard_guard; it has rows named grandtree_shipyardguard (not shipyard_guard) at level:x,z [0:0,32] (1 rows in the file)"
+sources = ["s289-n", "void-npc-shipyard-guard"]
 status = "gap"
 see = "npcs/shipyard_guard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shipyard-worker-karamja-ship-yard"
 section = "spawns"
-claim = "Spawns of shipyard_worker_karamja_ship_yard: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41]"
-sources = ["void-npc"]
+claim = "Spawns of shipyard_worker_karamja_ship_yard inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,48 (line 12) 9,53 (line 13) 13,24 (line 14) 25,26 (line 15) 39,41 (line 16)]. The 289 map file for this square has no spawn named shipyard_worker_karamja_ship_yard; it has rows named shipyardworker1 (not shipyard_worker_karamja_ship_yard) at level:x,z [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41] (5 rows in the file)"
+sources = ["s289-n", "void-npc-shipyard-worker-karamja-ship-yard"]
 status = "gap"
 see = "npcs/shipyard_worker_karamja_ship_yard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shipyard-worker-karamja-ship-yard-2"
 section = "spawns"
-claim = "Spawns of shipyard_worker_karamja_ship_yard_2: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 +3]"
-sources = ["void-npc"]
+claim = "Spawns of shipyard_worker_karamja_ship_yard_2 inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,21 (line 17) 13,47 (line 18) 25,34 (line 19) 32,56 (line 20) 39,53 (line 21) 43,41 (line 22) 44,50 (line 23) 51,53 (line 24) 57,41 (line 25)]. The 289 map file for this square has no spawn named shipyard_worker_karamja_ship_yard_2; it has rows named shipyardworker2 (not shipyard_worker_karamja_ship_yard_2) at level:x,z [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 0:44,50 0:51,53 0:57,41] (9 rows in the file)"
+sources = ["s289-n", "void-npc-shipyard-worker-karamja-ship-yard-2"]
 status = "gap"
 see = "npcs/shipyard_worker_karamja_ship_yard_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shipyardworker1"
 section = "spawns"
-claim = "Spawns of shipyardworker1: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41]; 289 [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41]"
-sources = ["s289-n"]
+claim = "Spawns of shipyardworker1 inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41]"
+sources = ["s289-n", "void-npc-shipyardworker1"]
 status = "gap"
 see = "npcs/shipyardworker1"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:9,48 0:9,53 0:13,24 0:25,26 0:39,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shipyardworker2"
 section = "spawns"
-claim = "Spawns of shipyardworker2: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 +3]; 289 [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 +3]"
-sources = ["s289-n"]
+claim = "Spawns of shipyardworker2 inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 +3]"
+sources = ["s289-n", "void-npc-shipyardworker2"]
 status = "gap"
 see = "npcs/shipyardworker2"
 impl = "content/647/maps/n46_47.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:11,21 0:13,47 0:25,34 0:32,56 0:39,53 0:43,41 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-grey"
 section = "spawns"
-claim = "Spawns of trader_crewmember_grey: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,25]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_grey inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,25 (line 2)]. The 289 map file for this square has no spawn named trader_crewmember_grey"
+sources = ["s289-n", "void-npc-trader-crewmember-grey"]
 status = "gap"
 see = "npcs/trader_crewmember_grey"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-pink"
 section = "spawns"
-claim = "Spawns of trader_crewmember_pink: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,26]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_pink inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,26 (line 3)]. The 289 map file for this square has no spawn named trader_crewmember_pink"
+sources = ["s289-n", "void-npc-trader-crewmember-pink"]
 status = "gap"
 see = "npcs/trader_crewmember_pink"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-hammer"
 section = "spawns"
-claim = "Ground spawns of hammer: 647 0, 289 4, Void 4. 647 has none; 289 [0:10,52 0:19,50 0:42,40 0:45,53]; Void [0:10,52 0:19,50 0:42,40 0:45,53] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of hammer inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:10,52 0:19,50 0:42,40 0:45,53]; Void local x,z (level: prefix only where the Void row has a level field) [10,52 (line 4) 19,50 (line 5) 42,40 (line 7) 45,53 (line 6)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-hammer"]
 status = "gap"
 see = "items/hammer"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:10,52 0:19,50 0:42,40 0:45,53"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:10,52 0:19,50 0:42,40 0:45,53"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-seaweed"
 section = "spawns"
-claim = "Ground spawns of seaweed: 647 0, 289 3, Void 1. 647 has none; 289 [0:3,59 0:11,2 0:31,5]; Void [0:3,59] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of seaweed inside this mapsquare (world x 2944-3007, z 3008-3071; Void rows outside these bounds belong to other squares): 289 3, Void 1. Tiles: 289 level:x,z [0:3,59 0:11,2 0:31,5]; Void local x,z (level: prefix only where the Void row has a level field) [3,59 (line 3)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-seaweed"]
 status = "gap"
 see = "items/seaweed"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:3,59 0:11,2 0:31,5"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:3,59 0:11,2 0:31,5"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

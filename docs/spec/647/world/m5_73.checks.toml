@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "095d42cd1b"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy, read with Read; not confirmed at commit e235f58 because Bash is disabled). magic_construct_dungeoneering rows with x=379 and y in 4672-4735 are exactly three: line 28 (379,4675), line 29 (379,4691), line 30 (379,4707). Local coords: 379-320=59, 4675-4672=3 -> 59,3; 4691-4672=19 -> 59,19; 4707-4672=35 -> 59,35. Rows have no level field, so no level prefix. Neighbouring rows at y=4659 and y=4739 are outside the square. Numbers checked: 3 (count), 59/3, 59/19, 59/35, lines 28/29/30, x 379 (origin 320+59), y 4675/4691/4707 (origin 4672+3/19/35); all match. Void source is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "8579fdf4e1"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree at ~/src/void; the commit e235f58 could not be checked because Bash is disabled in this session). No row named rand_bc_golem_active appears in the file (Grep over the whole file). Rows with id magic_construct_dungeoneering at x=379 with y inside 4672-4735 are lines 28 (y=4675), 29 (y=4691) and 30 (y=4707). Local x,z = 379-320=59, 4675-4672=3, 4691-4672=19, 4707-4672=35, giving [59,3] [59,19] [59,35], as claimed. Rows have no level field, so no level prefix. Rows outside the bounds (line 27 y=4659, line 31 y=4739) are excluded, as the claim says. Numbers checked: 320-383 and 4672-4735 (square bounds, consistent with the coordinates above), 59, 3, 19, 35, 379, 4675, 4691, 4707, lines 28, 29, 30."
+checked = "2026-12-08"
+by = "haiku-5.5"

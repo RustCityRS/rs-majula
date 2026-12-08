@@ -40,7 +40,7 @@ kind = "cache"
 ref = "loc:water_source_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-metarialus"
 kind = "void"
 ref = "data/area/morytania/port_phasmatys/distillery/port_phasmatys_distillery.npc-spawns.toml@e235f58"
 
@@ -100,9 +100,10 @@ impl = "content/647/maps/l57_155.jm2:1"
 [[facts]]
 id = "npc-metarialus"
 section = "spawns"
-claim = "Spawns of metarialus: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:32,38]; Void [0:32,38]"
-sources = ["void-npc"]
+claim = "Spawns of metarialus inside this mapsquare (world x 3648-3711, z 9920-9983; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,38 (line 2)]"
+sources = ["void-npc-metarialus"]
 status = "gap"
 see = "npcs/metarialus"
 impl = "content/647/maps/n57_155.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

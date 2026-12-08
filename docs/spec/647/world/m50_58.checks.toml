@@ -1,0 +1,106 @@
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "3b773f74df"
+result = "ok"
+detail = "289 content/289/maps/n50_58.jm2, full file: 9 skeleton_armed lines (level 0 at 11,29; 17,26; 21,30; 27,34; 28,27; 40,29; 46,33; 52,25; 61,24). Count 9 and the first six tiles plus +3 match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-big-bones"
+claim_hash = "9373c4e058"
+result = "ok"
+detail = "289 content/289/maps/o50_58.jm2, full file: 6 big_bones lines (level 0 at 14,21; 20,34; 26,33; 43,30; 53,24; 63,23). Count 6 and all six tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-scimitar"
+claim_hash = "1813f8a45c"
+result = "ok"
+detail = "289 content/289/maps/o50_58.jm2, full file: one iron_scimitar line, level 0 at (14,18). Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "9e799de6be"
+result = "ok"
+detail = "289 content/289/maps/n50_58.jm2, full file (9 lines, all skeleton_armed): no deadly_red_spider line, matches. Void data/area/wilderness/wilderness.npc-spawns.toml (read from working tree; pinned commit e235f58 not checked, shell unavailable): lines 338-348 are the 11 rows inside the square (x 3211-3248, z 3728-3750); local x,z = 11,22 13,16 14,26 15,36 18,34 26,38 39,37 44,31 45,25 47,36 48,34, all match. Lines 324-337 lie outside the bounds (z 3871-3897). Count 11 matches. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "3d82f7829f"
+result = "ok"
+detail = "289 content/289/maps/n50_58.jm2, full file: no rat line, matches. Void wilderness.npc-spawns.toml (working tree; e235f58 not checked): in-bounds rat rows are line 136 (3247,3730 -> 47,18), line 137 (3250,3729 -> 50,17), line 138 (3248,3728 -> 48,16). Count 3 matches. Other rat rows (lines 8-11, 91-93, 129-134) are outside x 3200-3263 or z 3712-3775. All numbers (3, 47,18, 48,16, 50,17, lines 136-138) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit"
+claim_hash = "50c4c2de39"
+result = "ok"
+detail = "289 content/289/maps/n50_58.jm2, full file: no spirit line, matches. Void wilderness.npc-spawns.toml line 139 (working tree; e235f58 not checked): spirit x 3224 y 3725 -> local 24,13. It is the only spirit row in the wilderness data. Count 1 and 24,13 (line 139) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "8a5417ce26"
+result = "ok"
+detail = "289 content/289/maps/o50_58.jm2, full 31-line file: bones lines 1,4,5,7,8,9,11,12,13,15,16,18,19,21,22,23,24,25,26,29,30 = 21, all level 0. Tile order 9,28 / 16,29 / 16,36 / 18,27 / 20,26 / 20,29 matches the claim. Void wilderness.item-spawns.toml lines 133-144 (working tree; e235f58 not checked): 12 in-bounds bones rows at 49,30 (133), 48,39 (134), 57,31 (135), 56,21 (136), 47,14 (137), 42,10 (138), 49,20 (139), 36,16 (140), 36,28 (141), 26,38 (142), 36,37 (143), 55,49 (144). Count 12 and every tile match. Delay 100 on each row. Other bones rows are outside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-gold-ore"
+claim_hash = "b2ec006c46"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 150 (working tree; e235f58 not checked): gold_ore x 3230 y 3743 -> local 30,31, delay 500. Count 1 matches. Other gold_ore rows (lines 199-203) are at x 3283-3292, outside the bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-skull"
+claim_hash = "66d55b0630"
+result = "ok"
+detail = "289 content/289/maps/o50_58.jm2, full file: skull lines 6 (17,33), 17 (33,28), 28 (56,32). Count 3 matches. Void wilderness.item-spawns.toml lines 145-149 (working tree; e235f58 not checked): 58,21 (145), 56,32 (146), 47,6 (147), 40,37 (148), 53,52 (149). Count 5 matches, every tile matches, delay 100 on each row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "8a1de00239"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 152 (working tree; e235f58 not checked): spade x 3247 y 3735 -> local 47,23, delay 100. It is the only spade spawn in the wilderness data. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-platelegs"
+claim_hash = "65c05f9d6e"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 151 (working tree; e235f58 not checked): steel_platelegs x 3249 y 3739 -> local 49,27, delay 1000. Count 1 and delay 1000 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tinderbox"
+claim_hash = "ac0e644b55"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 153 (working tree; e235f58 not checked): tinderbox x 3209 y 3737 -> local 9,25, delay 100. It is the only tinderbox spawn in the wilderness data. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-peng-rak-larry-zoo-insane-gag"
+claim_hash = "aeb6ad47b7"
+result = "ok"
+detail = "content/289/maps/n50_58.jm2 (289 code, cited for the absence) has 9 spawn lines, lines 1-9, all skeleton_armed (e.g. line 1 '0 11 29: skeleton_armed'). None names peng_rak_larry_zoo_insane_gag. A grep of content/289 for 'peng_rak' or 'larry' also finds nothing. Void grep for peng_rak_larry_zoo_insane_gag in ~/src/void: no files. Claim has no numbers besides the spawn name, which has none. 289 source, judged on content only, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

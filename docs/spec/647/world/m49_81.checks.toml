@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-dakhthoulan-aegis-tunnel-of-chaos"
+claim_hash = "5f1a7dd70e"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml line 3: { id = 'dakhthoulan_aegis_tunnel_of_chaos', x = 3159, y = 5212 }. One row, inside the square bounds. Local = 3159-3136=23, 5212-5184=28. Rows have no level field, so no level prefix. Working copy only; e235f58 not read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mishkalun-dorn-tunnel-of-chaos"
+claim_hash = "c00e6e42f4"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml line 2: { id = 'mishkalun_dorn_tunnel_of_chaos', x = 3183, y = 5205 }. One row, inside the square bounds. Local = 3183-3136=47, 5205-5184=21. No level field. Working copy only; e235f58 not read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silas-dahcsnu-tunnel-of-chaos"
+claim_hash = "e45e459b73"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml line 4: { id = 'silas_dahcsnu_tunnel_of_chaos', x = 3175, y = 5217 }. One row, inside the square bounds. Local = 3175-3136=39, 5217-5184=33. No level field. Working copy only; e235f58 not read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-surok-monk1"
+claim_hash = "ee78c16778"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml (working tree; commit e235f58 could not be confirmed, Bash is unavailable). The file has 3 rows: mishkalun_dorn_tunnel_of_chaos at x=3183,y=5205 (line 2), dakhthoulan_aegis_tunnel_of_chaos at 3159,5212 (line 3), silas_dahcsnu_tunnel_of_chaos at 3175,5217 (line 4). All three fall inside x 3136-3199, z 5184-5247. No row is named surok_monk1. Grep for 'surok_monk' across ~/src/void returns nothing. Local coords: 3183-3136=47, 5205-5184=21, so [47,21] is line 2, matching the claim. Rows have no level field, so no level prefix. Void is code, not dated, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-monk2"
+claim_hash = "19c8b2680b"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml (working tree; commit e235f58 could not be confirmed, Bash is unavailable). Line 3 is dakhthoulan_aegis_tunnel_of_chaos at x=3159,y=5212. Local coords: 3159-3136=23, 5212-5184=28, so [23,28] matches the claim. No row named surok_monk2 exists (grep 'surok_monk' across void returns nothing). Rows have no level field. Void is code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-monk3"
+claim_hash = "9af5b1acb0"
+result = "ok"
+detail = "void data/area/misthalin/varrock/tunnel_of_chaos/tunnel_of_chaos.npc-spawns.toml (working tree; commit e235f58 could not be confirmed, Bash is unavailable). Line 4 is silas_dahcsnu_tunnel_of_chaos at x=3175,y=5217. Local coords: 3175-3136=39, 5217-5184=33, so [39,33] matches the claim. No row named surok_monk3 exists (grep 'surok_monk' across void returns nothing). Rows have no level field. Void is code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

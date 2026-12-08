@@ -10,25 +10,32 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-behemoth-dungeoneering"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-behemoth-stomp"
 kind = "void"
 ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "npc-behemoth-dungeoneering"
 section = "spawns"
-claim = "Spawns of behemoth_dungeoneering: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,41]"
-sources = ["void-npc"]
+claim = "Spawns of behemoth_dungeoneering inside this mapsquare (world x 2368-2431, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,41 (line 154)]"
+sources = ["void-npc-behemoth-dungeoneering"]
 status = "gap"
 see = "npcs/behemoth_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-behemoth-stomp"
 section = "spawns"
-claim = "Spawns of rand_behemoth_stomp: 647 file 1. Tiles (level:x,z): 647 [0:6,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named rand_behemoth_stomp; it has rows named behemoth_dungeoneering (not rand_behemoth_stomp) at Void local x,z (level: prefix only where the Void row has a level field) [6,41 (line 154)]"
+sources = ["void-npc-rand-behemoth-stomp"]
+status = "gap"
 see = "npcs/rand_behemoth_stomp"
 impl = "content/647/maps/n37_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -45,7 +45,12 @@ kind = "cache"
 ref = "loc:blankwall_no_blockwalk_no_blockrange_active"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-magic-construct-dungeoneering"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-bc-golem-active"
 kind = "void"
 ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
 
@@ -96,18 +101,20 @@ impl = "content/647/maps/l5_74.jm2:1"
 [[facts]]
 id = "npc-magic-construct-dungeoneering"
 section = "spawns"
-claim = "Spawns of magic_construct_dungeoneering: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:59,3 0:59,19 0:59,35 0:59,51]"
-sources = ["void-npc"]
+claim = "Spawns of magic_construct_dungeoneering inside this mapsquare (world x 320-383, z 4736-4799; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,3 (line 31) 59,19 (line 32) 59,35 (line 33) 59,51 (line 34)]"
+sources = ["void-npc-magic-construct-dungeoneering"]
 status = "gap"
 see = "npcs/magic_construct_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-bc-golem-active"
 section = "spawns"
-claim = "Spawns of rand_bc_golem_active: 647 file 4. Tiles (level:x,z): 647 [0:59,3 0:59,19 0:59,35 0:59,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 320-383, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named rand_bc_golem_active; it has rows named magic_construct_dungeoneering (not rand_bc_golem_active) at Void local x,z (level: prefix only where the Void row has a level field) [59,3 (line 31) 59,19 (line 32) 59,35 (line 33) 59,51 (line 34)]"
+sources = ["void-npc-rand-bc-golem-active"]
+status = "gap"
 see = "npcs/rand_bc_golem_active"
 impl = "content/647/maps/n5_74.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:59,3 0:59,19 0:59,35 0:59,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

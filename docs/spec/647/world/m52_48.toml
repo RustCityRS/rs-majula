@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:pier_hillskew"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-phoenix"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-golem-phoenix"
 kind = "void"
 ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
 
@@ -53,18 +58,20 @@ impl = "content/647/maps/l52_48.jm2:1"
 [[facts]]
 id = "npc-desert-phoenix"
 section = "spawns"
-claim = "Spawns of desert_phoenix: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,42]"
-sources = ["void-npc"]
+claim = "Spawns of desert_phoenix inside this mapsquare (world x 3328-3391, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,42 (line 32)]"
+sources = ["void-npc-desert-phoenix"]
 status = "gap"
 see = "npcs/desert_phoenix"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golem-phoenix"
 section = "spawns"
-claim = "Spawns of golem_phoenix: 647 file 1. Tiles (level:x,z): 647 [0:19,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named golem_phoenix; it has rows named desert_phoenix (not golem_phoenix) at Void local x,z (level: prefix only where the Void row has a level field) [19,42 (line 32)]"
+sources = ["void-npc-golem-phoenix"]
+status = "gap"
 see = "npcs/golem_phoenix"
 impl = "content/647/maps/n52_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

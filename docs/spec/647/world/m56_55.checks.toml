@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-ahoy-oldman"
+claim_hash = "86dd11cb2f"
+result = "ok"
+detail = "Void alices_farm.npc-spawns.toml (file read from working tree, not e235f58) line 12: ahoy_oldman x=3617 y=3544 level=1 members=true, which is local 33,24 at level 1. Count 1. Numbers checked: 1, 33, 24, 12, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-alice"
+claim_hash = "12643b9602"
+result = "ok"
+detail = "Void alices_farm.npc-spawns.toml line 13: alice x=3627 y=3526 members=true, no level field, which is local 43,6. Count 1. Numbers checked: 1, 43, 6, 13, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-alices-husband"
+claim_hash = "4e4ab90c79"
+result = "ok"
+detail = "Void alices_farm.npc-spawns.toml line 15: alices_husband x=3617 y=3528 members=true, which is local 33,8. Count 1. Numbers checked: 1, 33, 8, 15, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lyra"
+claim_hash = "3c46925314"
+result = "ok"
+detail = "Void alices_farm.npc-spawns.toml line 14: lyra x=3601 y=3527 members=true, which is local 17,7. Count 1. Numbers checked: 1, 17, 7, 14, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-alices-farm"
+claim_hash = "b0f2b32f04"
+result = "ok"
+detail = "Void alices_farm.npc-spawns.toml line 16: tool_leprechaun_alices_farm x=3604 y=3528 members=true, which is local 20,8. Count 1. Numbers checked: 1, 20, 8, 16, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-chicken"
+claim_hash = "9cc48e6833"
+result = "ok"
+detail = "Void source void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (read from the working-tree copy; Bash was unavailable, so the e235f58 commit itself was not confirmed). Lines 6-11 are undead_chicken at (3627,3531), (3629,3530), (3631,3529), (3631,3531), (3632,3526), (3633,3525). Minus origin 3584,3520 these give local (43,11), (45,10), (47,9), (47,11), (48,6), (49,5), matching the claim's six tiles on lines 6-11. Count 6 matches. Rows have no level field, so no level prefix, as claimed. Numbers in claim: 6, 43, 11, 45, 10, 47, 9, 47, 11, 48, 6, 49, 5, lines 6-11; all found. Bounds 3584, 3647, 3520, 3583 are not written in this file; they are the origin used for the local conversion, and every row falls inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-cow"
+claim_hash = "6a961e92cf"
+result = "ok"
+detail = "Void source void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (read from the working-tree copy; the e235f58 commit was not confirmed). Lines 2-5 are undead_cow at (3611,3527), (3616,3525), (3620,3524), (3622,3527). Minus origin 3584,3520 these give local (27,7), (32,5), (36,4), (38,7), matching the claim's four tiles on lines 2-5. Count 4 matches. Rows have no level field, so no level prefix, as claimed. Numbers in claim: 4, 27, 7, 32, 5, 36, 4, 38, 7, lines 2-5; all found. Bounds 3584, 3647, 3520, 3583 are not written in this file; they are the origin used for the local conversion, and every row falls inside them. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ahoy-undead-chicken"
+claim_hash = "1666bb3711"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (main; working tree read, git not run). No row named ahoy_undead_chicken. Lines 6-11 are undead_chicken at world 3627,3531 / 3629,3530 / 3631,3529 / 3631,3531 / 3632,3526 / 3633,3525, which give local 43,11 45,10 47,9 47,11 48,6 49,5. No level fields on these rows. Numbers: 3584/3647/3520/3583 are the square bounds (all rows inside); 6 rows; lines 6-11; local coords all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-undead-cow"
+claim_hash = "a573841434"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (main; working tree read, git not run). No row named ahoy_undead_cow. Lines 2-5 are undead_cow at world 3611,3527 / 3616,3525 / 3620,3524 / 3622,3527, which give local 27,7 32,5 36,4 38,7. No level fields on these rows. Numbers: 3584/3647/3520/3583 are the square bounds (all rows inside); 4 rows; lines 2-5; local coords all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-anma-ghost-farmer-multi"
+claim_hash = "7dec45483c"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (main; working tree read, git not run). No row named anma_ghost_farmer_multi. Line 15 is alices_husband at world 3617,3528, which gives local 33,8. No level field on this row. Numbers: 3584/3647/3520/3583 are the square bounds (row inside); line 15; local coords match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-shopkeeper-4"
+claim_hash = "508f56f23a"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (main; working tree read, git not run). No row named farming_shopkeeper_4. Line 13 is alice at world 3627,3526, which gives local 43,6. No level field on this row. Numbers: 3584/3647/3520/3583 are the square bounds (row inside); line 13; local coords match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-goth"
+claim_hash = "c83fcc7ce1"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58 (main; working tree read, git not run). No row named farming_tools_leprechaun_goth. Line 16 is tool_leprechaun_alices_farm at world 3604,3528, which gives local 20,8. No level field on this row. Numbers: 3584/3647/3520/3583 are the square bounds (row inside); line 16; local coords match."
+checked = "2026-12-08"
+by = "haiku-5.5"

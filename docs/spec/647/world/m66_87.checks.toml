@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-gull-fishing-trawler"
+claim_hash = "a708f37048"
+result = "ok"
+detail = "void_knight_ship_battle.npc-spawns.toml@e235f58 lines 2-5 are gull_fishing_trawler rows: x=4247 y=5602 (local 23,34, line 2); x=4252 y=5583 (local 28,15, line 3); x=4261 y=5600 (local 37,32, line 4); x=4264 y=5587 (local 40,19, line 5). All four fall inside x 4224-4287, z 5568-5631, and no row has a level field, so no level prefix. Numbers checked: bounds 4224/4287/5568/5631 are not in the file but are the square arithmetic for (66,87) (66x64, 87x64, +63); count 4 matches; all eight local coordinates match; line numbers 2,3,4,5 match. Void source, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-fishing-trawler-2"
+claim_hash = "cb0ebdc0ae"
+result = "ok"
+detail = "void_knight_ship_battle.npc-spawns.toml@e235f58 lines 6-7 are gull_fishing_trawler_2 rows: x=4256 y=5599 (local 32,31, line 6); x=4257 y=5586 (local 33,18, line 7). Both fall inside x 4224-4287, z 5568-5631, and no row has a level field, so no level prefix. Numbers checked: bounds 4224/4287/5568/5631 are not in the file but are the square arithmetic for (66,87); count 2 matches; all four local coordinates match; line numbers 6,7 match. Void source, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-gull1"
+claim_hash = "cc4ee05506"
+result = "ok"
+detail = "void data/quest/members/quiet_before_the_swarm/void_knight_ship_battle/void_knight_ship_battle.npc-spawns.toml (read from the working tree; the pinned commit e235f58 is the clone point of main, but git show could not be run to confirm the file is byte-identical to it). The file has no row with id gull1. It has four rows with id gull_fishing_trawler on lines 2-5: x4247 y5602, x4252 y5583, x4261 y5600, x4264 y5587. Subtracting the square origin (4224, 5568) gives local 23,34 / 28,15 / 37,32 / 40,19, matching the claim. The rows have no level field. A grep of ~/src/void for gull1 finds no match in this file or elsewhere. All four rows fall inside the square bounds. Numbers checked: 4224, 5568, 4287, 5631 (bounds), 23,34, 28,15, 37,32, 40,19 (local coords), lines 2-5. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull2"
+claim_hash = "fb497b556f"
+result = "ok"
+detail = "Same file as npc-gull1 (working-tree read; same pinned-commit caveat). The file has no row with id gull2. It has two rows with id gull_fishing_trawler_2 on lines 6-7: x4256 y5599 and x4257 y5586. Subtracting the square origin (4224, 5568) gives local 32,31 and 33,18, matching the claim. No level field. All rows fall inside the square bounds. Numbers checked: 4224, 5568, 4287, 5631 (bounds), 32,31, 33,18 (local coords), lines 6-7. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

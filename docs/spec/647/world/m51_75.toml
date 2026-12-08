@@ -35,18 +35,104 @@ kind = "cache"
 ref = "loc:runetemple_pillar_new1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cave-lizard"
 kind = "void"
 ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 161-168 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-eniola"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-lizard"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-mage"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-mage2"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-melee"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-melee2"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-ranger"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-ranger2"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-runerunner"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-runerunner2"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rc-zmi-shylock"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-crafter-end"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-crafter-start"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-mage"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-mage-fancy"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-ranger"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-ranger-coat"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-warrior-kite"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zamorak-warrior-square"
+kind = "void"
+ref = "data/area/kandarin/ourania/cave/ourania_cave.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-altar-ego"
@@ -95,189 +181,209 @@ impl = "content/647/maps/l51_75.jm2:1"
 [[facts]]
 id = "npc-cave-lizard"
 section = "spawns"
-claim = "Spawns of cave_lizard: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:2,6 0:2,36 0:5,6 0:6,4 0:6,24 0:7,4 +4]"
-sources = ["void-npc"]
+claim = "Spawns of cave_lizard inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,6 (line 13) 2,36 (line 14) 5,6 (line 15) 6,4 (line 16) 6,24 (line 22) 7,4 (line 17) 20,3 (line 18) 24,2 (line 19) 25,5 (line 20) 37,11 (line 21)]"
+sources = ["void-npc-cave-lizard"]
 status = "gap"
 see = "npcs/cave_lizard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-eniola"
 section = "spawns"
-claim = "Spawns of eniola: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,57]"
-sources = ["void-npc"]
+claim = "Spawns of eniola inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,57 (line 3)]"
+sources = ["void-npc-eniola"]
 status = "gap"
 see = "npcs/eniola"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rc-zmi-lizard"
 section = "spawns"
-claim = "Spawns of rc_zmi_lizard: 647 file 10. Tiles (level:x,z): 647 [0:2,6 0:2,36 0:5,6 0:6,4 0:6,24 0:7,4 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_lizard; it has rows named cave_lizard (not rc_zmi_lizard) at Void local x,z (level: prefix only where the Void row has a level field) [2,6 (line 13) 2,36 (line 14) 5,6 (line 15) 6,4 (line 16) 6,24 (line 22) 7,4 (line 17) 20,3 (line 18) 24,2 (line 19) 25,5 (line 20) 37,11 (line 21)]"
+sources = ["void-npc-rc-zmi-lizard"]
+status = "gap"
 see = "npcs/rc_zmi_lizard"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:2,6 0:2,36 0:5,6 0:6,4 0:6,24 0:7,4 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-mage"
 section = "spawns"
-claim = "Spawns of rc_zmi_mage: 647 file 2. Tiles (level:x,z): 647 [0:9,9 0:27,13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_mage; it has rows named zamorak_mage_fancy (not rc_zmi_mage) at Void local x,z (level: prefix only where the Void row has a level field) [9,9 (line 8) 27,13 (line 9)]"
+sources = ["void-npc-rc-zmi-mage"]
+status = "gap"
 see = "npcs/rc_zmi_mage"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:9,9 0:27,13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-mage2"
 section = "spawns"
-claim = "Spawns of rc_zmi_mage2: 647 file 1. Tiles (level:x,z): 647 [0:4,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_mage2; it has rows named zamorak_mage (not rc_zmi_mage2) at Void local x,z (level: prefix only where the Void row has a level field) [4,10 (line 7)]"
+sources = ["void-npc-rc-zmi-mage2"]
+status = "gap"
 see = "npcs/rc_zmi_mage2"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:4,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-melee"
 section = "spawns"
-claim = "Spawns of rc_zmi_melee: 647 file 2. Tiles (level:x,z): 647 [0:7,15 0:20,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_melee; it has rows named zamorak_warrior_kite (not rc_zmi_melee) at Void local x,z (level: prefix only where the Void row has a level field) [7,15 (line 4) 20,6 (line 6)]"
+sources = ["void-npc-rc-zmi-melee"]
+status = "gap"
 see = "npcs/rc_zmi_melee"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:7,15 0:20,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-melee2"
 section = "spawns"
-claim = "Spawns of rc_zmi_melee2: 647 file 1. Tiles (level:x,z): 647 [0:7,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_melee2; it has rows named zamorak_warrior_square (not rc_zmi_melee2) at Void local x,z (level: prefix only where the Void row has a level field) [7,38 (line 5)]"
+sources = ["void-npc-rc-zmi-melee2"]
+status = "gap"
 see = "npcs/rc_zmi_melee2"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-ranger"
 section = "spawns"
-claim = "Spawns of rc_zmi_ranger: 647 file 2. Tiles (level:x,z): 647 [0:3,28 0:37,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_ranger; it has rows named zamorak_ranger (not rc_zmi_ranger) at Void local x,z (level: prefix only where the Void row has a level field) [3,28 (line 10) 37,8 (line 12)]"
+sources = ["void-npc-rc-zmi-ranger"]
+status = "gap"
 see = "npcs/rc_zmi_ranger"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:3,28 0:37,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-ranger2"
 section = "spawns"
-claim = "Spawns of rc_zmi_ranger2: 647 file 1. Tiles (level:x,z): 647 [0:23,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_ranger2; it has rows named zamorak_ranger_coat (not rc_zmi_ranger2) at Void local x,z (level: prefix only where the Void row has a level field) [23,6 (line 11)]"
+sources = ["void-npc-rc-zmi-ranger2"]
+status = "gap"
 see = "npcs/rc_zmi_ranger2"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:23,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-runerunner"
 section = "spawns"
-claim = "Spawns of rc_zmi_runerunner: 647 file 1. Tiles (level:x,z): 647 [0:6,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_runerunner; it has rows named zamorak_crafter_start (not rc_zmi_runerunner) at Void local x,z (level: prefix only where the Void row has a level field) [6,56 (line 23)]"
+sources = ["void-npc-rc-zmi-runerunner"]
+status = "gap"
 see = "npcs/rc_zmi_runerunner"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-runerunner2"
 section = "spawns"
-claim = "Spawns of rc_zmi_runerunner2: 647 file 1. Tiles (level:x,z): 647 [0:50,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_runerunner2; it has rows named zamorak_crafter_end (not rc_zmi_runerunner2) at Void local x,z (level: prefix only where the Void row has a level field) [50,11 (line 24)]"
+sources = ["void-npc-rc-zmi-runerunner2"]
+status = "gap"
 see = "npcs/rc_zmi_runerunner2"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rc-zmi-shylock"
 section = "spawns"
-claim = "Spawns of rc_zmi_shylock: 647 file 1. Tiles (level:x,z): 647 [0:5,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rc_zmi_shylock; it has rows named eniola (not rc_zmi_shylock) at Void local x,z (level: prefix only where the Void row has a level field) [5,57 (line 3)]"
+sources = ["void-npc-rc-zmi-shylock"]
+status = "gap"
 see = "npcs/rc_zmi_shylock"
 impl = "content/647/maps/n51_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zamorak-crafter-end"
 section = "spawns"
-claim = "Spawns of zamorak_crafter_end: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,11]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_crafter_end inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,11 (line 24)]"
+sources = ["void-npc-zamorak-crafter-end"]
 status = "gap"
 see = "npcs/zamorak_crafter_end"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-crafter-start"
 section = "spawns"
-claim = "Spawns of zamorak_crafter_start: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,56]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_crafter_start inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,56 (line 23)]"
+sources = ["void-npc-zamorak-crafter-start"]
 status = "gap"
 see = "npcs/zamorak_crafter_start"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-mage"
 section = "spawns"
-claim = "Spawns of zamorak_mage: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:4,10]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_mage inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,10 (line 7)]"
+sources = ["void-npc-zamorak-mage"]
 status = "gap"
 see = "npcs/zamorak_mage"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-mage-fancy"
 section = "spawns"
-claim = "Spawns of zamorak_mage_fancy: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:9,9 0:27,13]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_mage_fancy inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,9 (line 8) 27,13 (line 9)]"
+sources = ["void-npc-zamorak-mage-fancy"]
 status = "gap"
 see = "npcs/zamorak_mage_fancy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-ranger"
 section = "spawns"
-claim = "Spawns of zamorak_ranger: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:3,28 0:37,8]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_ranger inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,28 (line 10) 37,8 (line 12)]"
+sources = ["void-npc-zamorak-ranger"]
 status = "gap"
 see = "npcs/zamorak_ranger"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-ranger-coat"
 section = "spawns"
-claim = "Spawns of zamorak_ranger_coat: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:23,6]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_ranger_coat inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,6 (line 11)]"
+sources = ["void-npc-zamorak-ranger-coat"]
 status = "gap"
 see = "npcs/zamorak_ranger_coat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-warrior-kite"
 section = "spawns"
-claim = "Spawns of zamorak_warrior_kite: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:7,15 0:20,6]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_warrior_kite inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,15 (line 4) 20,6 (line 6)]"
+sources = ["void-npc-zamorak-warrior-kite"]
 status = "gap"
 see = "npcs/zamorak_warrior_kite"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zamorak-warrior-square"
 section = "spawns"
-claim = "Spawns of zamorak_warrior_square: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,38]"
-sources = ["void-npc"]
+claim = "Spawns of zamorak_warrior_square inside this mapsquare (world x 3264-3327, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,38 (line 5)]"
+sources = ["void-npc-zamorak-warrior-square"]
 status = "gap"
 see = "npcs/zamorak_warrior_square"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

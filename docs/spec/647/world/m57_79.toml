@@ -25,7 +25,47 @@ kind = "cache"
 ref = "loc:bank_store_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-farli"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-cavefish-shoal"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-rocktail-shoal"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-living-rock-protector"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-living-rock-striker"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-fishing-spot-cavefish"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-fishing-spot-rocktail"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-rock-creature-melee"
+kind = "void"
+ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lrc-rock-creature-ranged"
 kind = "void"
 ref = "data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml@e235f58"
 
@@ -67,95 +107,104 @@ impl = "content/647/maps/l57_79.jm2:1"
 [[facts]]
 id = "npc-farli"
 section = "spawns"
-claim = "Spawns of farli: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,59]"
-sources = ["void-npc"]
+claim = "Spawns of farli inside this mapsquare (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,59 (line 78)]"
+sources = ["void-npc-farli"]
 status = "gap"
 see = "npcs/farli"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,59"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:7,59"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-cavefish-shoal"
 section = "spawns"
-claim = "Spawns of fishing_spot_cavefish_shoal: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:5,29 0:26,59]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_cavefish_shoal inside this mapsquare (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,29 (line 67) 26,59 (line 68)]"
+sources = ["void-npc-fishing-spot-cavefish-shoal"]
 status = "gap"
 see = "npcs/fishing_spot_cavefish_shoal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-rocktail-shoal"
 section = "spawns"
-claim = "Spawns of fishing_spot_rocktail_shoal: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,53]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_rocktail_shoal inside this mapsquare (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,53 (line 76)]"
+sources = ["void-npc-fishing-spot-rocktail-shoal"]
 status = "gap"
 see = "npcs/fishing_spot_rocktail_shoal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-living-rock-protector"
 section = "spawns"
-claim = "Spawns of living_rock_protector: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:10,44 0:12,31 0:21,26 0:23,55 0:31,49 0:33,41]"
-sources = ["void-npc"]
+claim = "Spawns of living_rock_protector inside this mapsquare (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,44 (line 16) 12,31 (line 17) 21,26 (line 18) 23,55 (line 19) 31,49 (line 20) 33,41 (line 21)]"
+sources = ["void-npc-living-rock-protector"]
 status = "gap"
 see = "npcs/living_rock_protector"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-living-rock-striker"
 section = "spawns"
-claim = "Spawns of living_rock_striker: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:2,34 0:8,37 0:23,38 0:24,49 0:28,44]"
-sources = ["void-npc"]
+claim = "Spawns of living_rock_striker inside this mapsquare (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,34 (line 38) 8,37 (line 39) 23,38 (line 40) 24,49 (line 41) 28,44 (line 42)]"
+sources = ["void-npc-living-rock-striker"]
 status = "gap"
 see = "npcs/living_rock_striker"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lrc-dwarven-explorer"
 section = "spawns"
-claim = "Spawns of lrc_dwarven_explorer: 647 file 1. Tiles (level:x,z): 647 [0:6,62]"
+claim = "Spawns of lrc_dwarven_explorer: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/lrc_dwarven_explorer"
 impl = "content/647/maps/n57_79.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,62]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-lrc-fishing-spot-cavefish"
 section = "spawns"
-claim = "Spawns of lrc_fishing_spot_cavefish: 647 file 2. Tiles (level:x,z): 647 [0:5,29 0:26,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named lrc_fishing_spot_cavefish; it has rows named fishing_spot_cavefish_shoal (not lrc_fishing_spot_cavefish) at Void local x,z (level: prefix only where the Void row has a level field) [5,29 (line 67) 26,59 (line 68)]"
+sources = ["void-npc-lrc-fishing-spot-cavefish"]
+status = "gap"
 see = "npcs/lrc_fishing_spot_cavefish"
 impl = "content/647/maps/n57_79.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:5,29 0:26,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-fishing-spot-rocktail"
 section = "spawns"
-claim = "Spawns of lrc_fishing_spot_rocktail: 647 file 1. Tiles (level:x,z): 647 [0:35,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named lrc_fishing_spot_rocktail; it has rows named fishing_spot_rocktail_shoal (not lrc_fishing_spot_rocktail) at Void local x,z (level: prefix only where the Void row has a level field) [35,53 (line 76)]"
+sources = ["void-npc-lrc-fishing-spot-rocktail"]
+status = "gap"
 see = "npcs/lrc_fishing_spot_rocktail"
 impl = "content/647/maps/n57_79.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-rock-creature-melee"
 section = "spawns"
-claim = "Spawns of lrc_rock_creature_melee: 647 file 6. Tiles (level:x,z): 647 [0:10,44 0:12,31 0:21,26 0:23,55 0:31,49 0:33,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named lrc_rock_creature_melee; it has rows named living_rock_protector (not lrc_rock_creature_melee) at Void local x,z (level: prefix only where the Void row has a level field) [10,44 (line 16) 12,31 (line 17) 21,26 (line 18) 23,55 (line 19) 31,49 (line 20) 33,41 (line 21)]"
+sources = ["void-npc-lrc-rock-creature-melee"]
+status = "gap"
 see = "npcs/lrc_rock_creature_melee"
 impl = "content/647/maps/n57_79.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:10,44 0:12,31 0:21,26 0:23,55 0:31,49 0:33,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lrc-rock-creature-ranged"
 section = "spawns"
-claim = "Spawns of lrc_rock_creature_ranged: 647 file 5. Tiles (level:x,z): 647 [0:2,34 0:8,37 0:23,38 0:24,49 0:28,44]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named lrc_rock_creature_ranged; it has rows named living_rock_striker (not lrc_rock_creature_ranged) at Void local x,z (level: prefix only where the Void row has a level field) [2,34 (line 38) 8,37 (line 39) 23,38 (line 40) 24,49 (line 41) 28,44 (line 42)]"
+sources = ["void-npc-lrc-rock-creature-ranged"]
+status = "gap"
 see = "npcs/lrc_rock_creature_ranged"
 impl = "content/647/maps/n57_79.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:2,34 0:8,37 0:23,38 0:24,49 0:28,44]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

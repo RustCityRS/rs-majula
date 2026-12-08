@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "16021fb801"
+result = "ok"
+detail = "void e235f58 data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml lines 43-47 are the only dwarf rows in x 1024-1087 / z 4544-4607: (1048,4572) (1054,4574) (1058,4573) (1063,4574) (1065,4571). Local x,z (x-1024, z-4544) = 24,28; 30,30; 34,29; 39,30; 41,27, matching the claim's tiles and line numbers. Count 5 matches. No level field on these rows, so no level prefix. Other dwarf rows (lines 3-41, 49-90) are outside the square. The square bounds 1024/1087/4544/4607 are not literal in the Void file; they are the square definition from the spec header, and the rows fall inside them. Working-tree copy read; Bash is disabled, so I could not confirm it byte-for-byte against commit e235f58 (refs/heads/main points at e235f58)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "38aa0c9bf7"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml lines 43-47 (Dwarven Mine resource dungeon block) are five rows, all `id = \"dwarf\"` with no level field: (1048,4572) (1054,4574) (1058,4573) (1063,4574) (1065,4571). Subtracting the square origin (x 1024, z 4544) gives local (24,28) (30,30) (34,29) (39,30) (41,27), matching the claim. A grep of the dwarf directory finds no `dwarf_normal` row; the only `normal` match is `[thorgel_normal]` in dwarf.npcs.toml. Caveat: the cited revision e235f58 could not be checked directly because Bash is disabled in this session. I read the working-tree copy of the file, which matched every cited line. The 1024/1087 and 4544/4607 square bounds come from the square header, not from the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"

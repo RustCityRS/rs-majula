@@ -25,9 +25,29 @@ kind = "289"
 ref = "content/289/maps/n41_58.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hobgoblin-armed"
 kind = "void"
-ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-small-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock-1"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-549802"
@@ -42,7 +62,7 @@ kind = "289"
 ref = "content/289/maps/o41_58.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bones"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
 
@@ -59,6 +79,31 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-bronze-hatchet"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-iron-pickaxe"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-knife"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-nature-rune"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-sapphire"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -88,141 +133,150 @@ impl = "content/647/maps/l41_58.jm2:1"
 [[facts]]
 id = "npc-hobgoblin-armed"
 section = "spawns"
-claim = "Spawns of hobgoblin_armed: 647 file 6, 289 5, Void 6. Tiles (level:x,z): 647 [0:29,8 0:30,17 0:35,21 0:45,13 0:51,19 0:60,18]; 289 [0:32,8 0:32,15 0:37,19 0:45,13 0:51,19]; Void [0:29,8 0:30,17 0:35,21 0:45,13 0:51,19 0:60,18]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of hobgoblin_armed inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 5, Void 6. Tiles: 289 level:x,z [0:32,8 0:32,15 0:37,19 0:45,13 0:51,19]; Void local x,z (level: prefix only where the Void row has a level field) [29,8 (line 17) 30,17 (line 16) 35,21 (line 15) 45,13 (line 18) 51,19 (line 19) 60,18 (line 20)]"
+sources = ["s289-n", "void-npc-hobgoblin-armed"]
 status = "gap"
 see = "npcs/hobgoblin_armed"
 impl = "content/647/maps/n41_58.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:32,8 0:32,15 0:37,19; 647 spawns not in 289: 0:29,8 0:30,17 0:35,21 0:60,18"
+note = "ours (647 spawn file, impl): 6 at [0:29,8 0:30,17 0:35,21 0:45,13 0:51,19 0:60,18]; IMPL GAP: 289 spawns not in 647: 0:32,8 0:32,15 0:37,19; 647 spawns not in 289: 0:29,8 0:30,17 0:35,21 0:60,18"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-rockcrab-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_inactive: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 +3]; 289 [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 +3]"
-sources = ["s289-n"]
+claim = "Spawns of horror_rockcrab_inactive inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 +3]"
+sources = ["s289-n", "void-npc-horror-rockcrab-inactive"]
 status = "gap"
 see = "npcs/horror_rockcrab_inactive"
 impl = "content/647/maps/n41_58.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-rockcrab-small-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_small_inactive: 647 file 11, 289 11. Tiles (level:x,z): 647 [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 +5]; 289 [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 +5]"
-sources = ["s289-n"]
+claim = "Spawns of horror_rockcrab_small_inactive inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 11. Tiles: 289 level:x,z [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 +5]"
+sources = ["s289-n", "void-npc-horror-rockcrab-small-inactive"]
 status = "gap"
 see = "npcs/horror_rockcrab_small_inactive"
 impl = "content/647/maps/n41_58.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 +5]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock"
 section = "spawns"
-claim = "Spawns of rock: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 +3]"
-sources = ["void-npc"]
+claim = "Spawns of rock inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,3 (line 47) 43,15 (line 48) 47,12 (line 49) 48,20 (line 50) 51,17 (line 51) 53,9 (line 52) 57,15 (line 53) 57,21 (line 54) 59,4 (line 55)]. The 289 map file for this square has no spawn named rock; it has rows named horror_rockcrab_inactive (not rock) at level:x,z [0:42,3 0:43,15 0:47,12 0:48,20 0:51,17 0:53,9 0:57,15 0:57,21 0:59,4] (9 rows in the file)"
+sources = ["s289-n", "void-npc-rock"]
 status = "gap"
 see = "npcs/rock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock-1"
 section = "spawns"
-claim = "Spawns of rock_1: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 +5]"
-sources = ["void-npc"]
+claim = "Spawns of rock_1 inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,4 (line 56) 45,6 (line 57) 46,15 (line 58) 49,4 (line 59) 52,1 (line 60) 53,5 (line 61) 53,21 (line 62) 54,17 (line 63) 60,8 (line 64) 62,1 (line 65) 63,12 (line 66)]. The 289 map file for this square has no spawn named rock_1; it has rows named horror_rockcrab_small_inactive (not rock_1) at level:x,z [0:39,4 0:45,6 0:46,15 0:49,4 0:52,1 0:53,5 0:53,21 0:54,17 0:60,8 0:62,1 0:63,12] (11 rows in the file)"
+sources = ["s289-n", "void-npc-rock-1"]
 status = "gap"
 see = "npcs/rock_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (41,58), the Fremennik Province and Troll Country, at 2011 (rev 647). Rellekka's beach and islands: \"Iron pickaxe ... Bronze hatchet ... Bones ... Knife - Respawns on the beach, amongst the rock crabs\", \"Nature Runes - Two of these respawn near the beach on a small island\" and \"Sapphire - A cut sapphire respawns near the nature runes on another small island\", both by Telegrab only (2011 wiki, Rellekka, rev 549802). 289's tiles (Void-634 has 3 of them on the same tiles)."
-sources = ["wiki-549802", "s289-o"]
+claim = "The 2011 wiki (Rellekka rev 549802) writes of these ground item spawns: \"Iron pickaxe ... Bronze hatchet ... Bones ... Knife - Respawns on the beach, amongst the rock crabs\" / \"Nature Runes - Two of these respawn near the beach on a small island\" / \"Sapphire - A cut sapphire respawns near the nature runes on another small island\""
+sources = ["wiki-549802"]
 status = "single"
 impl = "content/647/maps/o41_58.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (41,58), the Fremennik Province and Troll Country, at 2011 (rev 647). Rellekka's beach and islands: \"Iron pickaxe ... Bronze hatchet ... Bones ... Knife - Respawns on the beach, amongst the rock crabs\", \"Nature Runes - Two of these respawn near the beach on a small island\" and \"Sapphire - A cut sapphire respawns near the nature runes on another small island\", both by Telegrab only (2011 wiki, Rellekka, rev 549802). 289's tiles (Void-634 has 3 of them on the same tiles)."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:51,7 0:58,17]; 289 [0:51,7 0:58,17]; Void [0:51,8 0:58,17] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:51,7 0:58,17]; Void local x,z (level: prefix only where the Void row has a level field) [51,8 (line 8) 58,17 (line 14)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bones"]
 status = "gap"
 see = "items/bones"
 impl = "content/647/maps/o41_58.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:51,8"
+note = "ours (647 o-file, impl): 2 at [0:51,7 0:58,17]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:51,8"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-bronze-axe"
 section = "spawns"
-claim = "Ground spawns of bronze_axe: 647 1, 289 1. Tiles (level:x,z): 647 [0:54,19]; 289 [0:54,19]"
+claim = "Ground spawns of bronze_axe inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:54,19]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bronze_axe"
 impl = "content/647/maps/o41_58.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:54,19]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-bronze-hatchet"
 section = "spawns"
-claim = "Ground spawns of bronze_hatchet: 647 0, Void 1. 647 has none; Void [0:54,19] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of bronze_hatchet inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,19 (line 15)]; Void rows give delay = 100"
+sources = ["void-item-bronze-hatchet"]
 status = "gap"
 see = "items/bronze_hatchet"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:54,19; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:54,19; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-iron-pickaxe"
 section = "spawns"
-claim = "Ground spawns of iron_pickaxe: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:48,16]; 289 [0:48,16]; Void [0:48,16] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of iron_pickaxe inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:48,16]; Void local x,z (level: prefix only where the Void row has a level field) [48,16 (line 10)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-iron-pickaxe"]
 status = "gap"
 see = "items/iron_pickaxe"
 impl = "content/647/maps/o41_58.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:48,16]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-knife"
 section = "spawns"
-claim = "Ground spawns of knife: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:57,5]; 289 [0:57,5]; Void [0:57,5] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of knife inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:57,5]; Void local x,z (level: prefix only where the Void row has a level field) [57,5 (line 9)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-knife"]
 status = "gap"
 see = "items/knife"
 impl = "content/647/maps/o41_58.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:57,5]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-nature-rune"
 section = "spawns"
-claim = "Ground spawns of nature_rune: 647 0, Void 2. 647 has none; Void [0:46,27 0:47,28] respawn delay 200 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of nature_rune inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,27 (line 11) 47,28 (line 12)]; Void rows give delay = 200"
+sources = ["void-item-nature-rune"]
 status = "gap"
 see = "items/nature_rune"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:46,27 0:47,28; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:46,27 0:47,28; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-naturerune"
 section = "spawns"
-claim = "Ground spawns of naturerune: 647 2, 289 2. Tiles (level:x,z): 647 [0:47,25 0:48,26]; 289 [0:47,25 0:48,26]"
+claim = "Ground spawns of naturerune inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:47,25 0:48,26]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/naturerune"
 impl = "content/647/maps/o41_58.jm2:1"
+note = "ours (647 o-file, impl): 2 at [0:47,25 0:48,26]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-sapphire"
 section = "spawns"
-claim = "Ground spawns of sapphire: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:55,28]; 289 [0:55,28]; Void [0:55,29] respawn delay 1000 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of sapphire inside this mapsquare (world x 2624-2687, z 3712-3775; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:55,28]; Void local x,z (level: prefix only where the Void row has a level field) [55,29 (line 13)]; Void rows give delay = 1000"
+sources = ["s289-o", "void-item-sapphire"]
 status = "gap"
 see = "items/sapphire"
 impl = "content/647/maps/o41_58.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:55,29"
+note = "ours (647 o-file, impl): 1 at [0:55,28]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:55,29"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

@@ -45,9 +45,54 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-firedup-tender12"
 kind = "void"
-ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path-2"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path-3"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path-4"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path-5"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-wolf-ice-path-6"
+kind = "void"
+ref = "data/area/troll_country/ice_path/ice_wolf/ice_wolf.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nanuq"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-6202"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-gerry"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-stranded"
@@ -87,97 +132,101 @@ impl = "content/647/maps/l45_58.jm2:1"
 [[facts]]
 id = "npc-firedup-tender12"
 section = "spawns"
-claim = "Spawns of firedup_tender12: 647 file 1. Tiles (level:x,z): 647 [0:53,60]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named firedup_tender12; it has rows named nanuq (not firedup_tender12) at Void local x,z (level: prefix only where the Void row has a level field) [53,60 (line 405)]"
+sources = ["void-npc-firedup-tender12"]
+status = "gap"
 see = "npcs/firedup_tender12"
 impl = "content/647/maps/n45_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,60]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ice-wolf-ice-path"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:6,11 0:7,8 0:10,9 0:10,12 0:25,27 0:29,24 +1]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,11 (line 11) 7,8 (line 14) 10,9 (line 15) 10,12 (line 16) 25,27 (line 38) 29,24 (line 39) 33,24 (line 40)]"
+sources = ["void-npc-ice-wolf-ice-path"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,11 0:7,8 0:10,9 0:10,12 0:25,27 0:29,24 +1"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,11 0:7,8 0:10,9 0:10,12 0:25,27 0:29,24 +1"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-ice-path-2"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:12,14 0:14,14 0:15,16 0:15,18 0:42,45]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path_2 inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,14 (line 19) 14,14 (line 20) 15,16 (line 21) 15,18 (line 22) 42,45 (line 34)]"
+sources = ["void-npc-ice-wolf-ice-path-2"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,14 0:14,14 0:15,16 0:15,18 0:42,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,14 0:14,14 0:15,16 0:15,18 0:42,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-ice-path-3"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:17,21 0:17,25]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path_3 inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,21 (line 27) 17,25 (line 28)]"
+sources = ["void-npc-ice-wolf-ice-path-3"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,21 0:17,25"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:17,21 0:17,25"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-ice-path-4"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path_4: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:15,39 0:15,43 0:18,39 0:18,43 0:50,53]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path_4 inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,39 (line 25) 15,43 (line 26) 18,39 (line 31) 18,43 (line 32) 50,53 (line 37)]"
+sources = ["void-npc-ice-wolf-ice-path-4"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path_4"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,39 0:15,43 0:18,39 0:18,43 0:50,53"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,39 0:15,43 0:18,39 0:18,43 0:50,53"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-ice-path-5"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path_5: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:15,28 0:15,32 0:18,28 0:18,32 0:48,51]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path_5 inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,28 (line 23) 15,32 (line 24) 18,28 (line 29) 18,32 (line 30) 48,51 (line 35)]"
+sources = ["void-npc-ice-wolf-ice-path-5"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path_5"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,28 0:15,32 0:18,28 0:18,32 0:48,51"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:15,28 0:15,32 0:18,28 0:18,32 0:48,51"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-wolf-ice-path-6"
 section = "spawns"
-claim = "Spawns of ice_wolf_ice_path_6: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:6,46 0:6,50 0:10,44 0:10,50 0:49,40]"
-sources = ["void-npc"]
+claim = "Spawns of ice_wolf_ice_path_6 inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,46 (line 12) 6,50 (line 13) 10,44 (line 17) 10,50 (line 18) 49,40 (line 36)]"
+sources = ["void-npc-ice-wolf-ice-path-6"]
 status = "gap"
 see = "npcs/ice_wolf_ice_path_6"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,46 0:6,50 0:10,44 0:10,50 0:49,40"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:6,46 0:6,50 0:10,44 0:10,50 0:49,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nanuq"
 section = "spawns"
-claim = "Spawns of nanuq: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,60]"
-sources = ["void-npc"]
+claim = "Spawns of nanuq inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,60 (line 405)]"
+sources = ["void-npc-nanuq"]
 status = "gap"
 see = "npcs/nanuq"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-6202"
 section = "spawns"
-claim = "Spawns of npc_6202: 647 file 1. Tiles (level:x,z): 647 [0:32,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares) have no row named npc_6202; it has rows named sir_gerry (not npc_6202) at Void local x,z (level: prefix only where the Void row has a level field) [32,36 (line 3)]"
+sources = ["void-npc-npc-6202"]
+status = "gap"
 see = "npcs/npc_6202"
 impl = "content/647/maps/n45_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sir-gerry"
 section = "spawns"
-claim = "Spawns of sir_gerry: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,36]"
-sources = ["void-npc"]
+claim = "Spawns of sir_gerry inside this mapsquare (world x 2880-2943, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,36 (line 3)]"
+sources = ["void-npc-sir-gerry"]
 status = "gap"
 see = "npcs/sir_gerry"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

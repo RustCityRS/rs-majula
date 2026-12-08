@@ -1,0 +1,226 @@
+[[checks]]
+fact = "npc-0-43-51-saltfish"
+claim_hash = "0277eaadb7"
+result = "ok"
+detail = "content/289/maps/n43_51.jm2 has exactly 4 lines naming 0_43_51_saltfish: line 32 (0 37 9), line 33 (0 38 9), line 38 (0 42 19), line 39 (0 43 15). Matches the claimed count of 4 and the tiles 0:37,9 0:38,9 0:42,19 0:43,15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bailey"
+claim_hash = "b84f973535"
+result = "ok"
+detail = "content/289/maps/n43_51.jm2 line 2 (0 11 12: bailey) is the only line naming bailey, so the count is 1 at 0:11,12. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishplatform1"
+claim_hash = "96cd9c5c53"
+result = "ok"
+detail = "content/289/maps/n43_51.jm2 has 6 lines naming fishplatform1: line 7 (0 16 10), line 12 (0 20 9), line 14 (0 23 21), line 22 (0 29 27), line 51 (1 29 26), line 56 (1 33 20). Matches the claimed count of 6 and the six tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishplatform2"
+claim_hash = "cef7a5c3a8"
+result = "ok"
+detail = "content/289/maps/n43_51.jm2 has 5 lines naming fishplatform2: line 9 (0 16 21), line 16 (0 26 14), line 37 (0 42 15), line 43 (1 14 21), line 53 (1 32 13). Matches the claimed count of 5 and the five tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishplatform3"
+claim_hash = "774b25d9f1"
+result = "ok"
+detail = "content/289/maps/n43_51.jm2 has 4 lines naming fishplatform3: line 18 (0 26 22), line 19 (0 26 27), line 46 (1 19 18), line 57 (1 35 16). Matches the claimed count of 4 and the four tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holgartplatform"
+claim_hash = "467f8d67fc"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2 line 23: '0 30 12: holgartplatform'. Grep for the name returns one match, so count 1 at level 0, (30,12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holgartsunkboat"
+claim_hash = "922200d4b5"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2 line 40: '0 47 56: holgartsunkboat'. Only match, count 1 at level 0, (47,56)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith"
+claim_hash = "882e6dea57"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2 line 41: '1 12 24: kennith'. Only match, count 1 at level 1, (12,24)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent"
+claim_hash = "498df473ec"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2 line 36: '0 41 57: kent'. Only match, count 1 at level 0, (41,57)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seaslug"
+claim_hash = "39dfc86001"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2 grep for seaslug: 33 lines, 23 at level 0 and 10 at level 1, matching the count of 33. Level-0 lines 1, 3, 4, 5, 6, 8 are 0 9 20, 0 14 10, 0 14 13, 0 14 22, 0 14 24, 0 16 13, matching the six tiles shown in the claim. Remaining 27 tiles elided as +27 and not individually checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-broken-glass"
+claim_hash = "157e460886"
+result = "ok"
+detail = "289 content/289/maps/o43_51.jm2 lines 1-2: 0 13 14 broken_glass 1 and 0 13 25 broken_glass 1. Grep for broken_glass finds no other line, so the count of 2 and tiles 0:13,14 and 0:13,25 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-damp-sticks"
+claim_hash = "5e707b89f9"
+result = "ok"
+detail = "289 content/289/maps/o43_51.jm2 line 3: 0 32 25 damp_sticks 1. Grep for damp_sticks finds no other line, so the count of 1 and tile 0:32,25 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rope"
+claim_hash = "894b718ac5"
+result = "ok"
+detail = "289 content/289/maps/o43_51.jm2 lines 4-6: 0 33 15 rope 1, 0 34 22 rope 1, 0 34 23 rope 1. Grep for rope finds no other line, so the count of 3 and tiles 0:33,15, 0:34,22, 0:34,23 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bailey-fishing-platform"
+claim_hash = "08ab5c9aa3"
+result = "ok"
+detail = "Void data/area/kandarin/fishing_platform/fishing_platform.npc-spawns.toml line 37: bailey_fishing_platform x=2765 y=3276, no level -> local 13,12. Only bailey_fishing_platform row in the square, so count 1. Numbers checked: 1, 13,12, line 37, all match. 289 content/289/maps/n43_51.jm2 has no spawn named bailey_fishing_platform (only 'bailey' at line 2, '0 11 12'). Void and 289 judged on content only, not date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith-fishing-platform"
+claim_hash = "49a8e5bead"
+result = "ok"
+detail = "Void npc-spawns.toml line 38: kennith_fishing_platform 2766,3288 level 1 -> 1:14,24. Count 1. Numbers checked: 1, 1:14,24, line 38, all match. 289 n43_51.jm2 has no spawn named kennith_fishing_platform (its 'kennith' is at line 41, '1 12 24')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kennith-fishing-platform-2"
+claim_hash = "cea928bbd3"
+result = "ok"
+detail = "Void fishing_platform.npc-spawns.toml line 52: kennith_fishing_platform_2 at x=2766, y=3275, no level field. Local 2766-2752=14, 3275-3264=11, so 14,11 at level 0; this is the only such row (count 1). 289 n43_51.jm2 has no kennith_fishing_platform_2 (grep: no match; 289 has only 'kennith' at 1 12 24, line 41). Numbers checked: 14, 11, line 52, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fisherman"
+claim_hash = "c5932b41d2"
+result = "ok"
+detail = "Void fishing_platform.npc-spawns.toml (read from working tree; @e235f58 not verified) lines 41-44: fisherman at 2774,3273 -> 22,9; 2775,3284 -> 23,20; 2781,3290 level=1 -> 1:29,26; 2785,3284 level=1 -> 1:33,20; 4 rows. 289 n43_51.jm2 (57 lines, full file): no fisherman row; fishplatform1 at lines 7,12,14,22,51,56 = 0 16 10, 0 20 9, 0 23 21, 0 29 27, 1 29 26, 1 33 20; 6 rows. Numbers 4, 6, and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fisherman-2"
+claim_hash = "0b0a54aa29"
+result = "ok"
+detail = "Void lines 45-48: fisherman_2 at 2770,3284 -> 18,20; 2794,3279 -> 42,15; 2768,3285 level=1 -> 1:16,21; 2784,3277 level=1 -> 1:32,13; 4 rows. 289 n43_51.jm2 (full file): no fisherman_2 row; fishplatform2 at lines 9,16,37,43,53 = 0 16 21, 0 26 14, 0 42 15, 1 14 21, 1 32 13; 5 rows. Numbers 4, 5 and all coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fisherman-3"
+claim_hash = "64aadb2a7b"
+result = "ok"
+detail = "Void lines 49-51: fisherman_3 at 2778,3291 -> 26,27; 2773,3282 level=1 -> 1:21,18; 2787,3280 level=1 -> 1:35,16; 3 rows. 289 n43_51.jm2 (full file): no fisherman_3 row; fishplatform3 at lines 18,19,46,57 = 0 26 22, 0 26 27, 1 19 18, 1 35 16; 4 rows. Numbers 3, 4 and all coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-fishing-platform"
+claim_hash = "470fde9abf"
+result = "ok"
+detail = "Void lines 27-29: fishing_spot_fishing_platform at 2790,3273 -> 38,9; 2794,3283 -> 42,19; 2795,3279 -> 43,15; 3 rows. 289 n43_51.jm2 (full file): no fishing_spot_fishing_platform row; 0_43_51_saltfish at lines 32,33,38,39 = 0 37 9, 0 38 9, 0 42 19, 0 43 15; 4 rows. Numbers 3, 4 and all coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-lobster"
+claim_hash = "4cfd787efa"
+result = "ok"
+detail = "Void lines 31-36: giant_lobster at 2768,3286 -> 16,22; 2777,3278 -> 25,14; 2783,3289 -> 31,25; 2784,3277 -> 32,13; 2768,3289 level=1 -> 1:16,25; 2780,3288 level=1 -> 1:28,24; 6 rows. 289 n43_51.jm2 (full file): no giant_lobster row; seaslug has 33 rows (lines 1,3,4,5,6,8,10,11,13,15,17,20,21,24-31,34,35,42,44,45,47-50,52,54,55), all listed coordinates match. Numbers 6, 33 match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holgart-fishing-platform"
+claim_hash = "49cb9215eb"
+result = "ok"
+detail = "Void line 39: holgart_fishing_platform at 2799,3320 -> 47,56; 1 row. 289 n43_51.jm2 line 40: holgartsunkboat 0 47 56; no holgart_fishing_platform row; 1 row. Numbers 1 and coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeb"
+claim_hash = "1b7e2277e6"
+result = "ok"
+detail = "Void line 30: jeb at 2782,3276 -> 30,12; 1 row. 289 n43_51.jm2 line 23: holgartplatform 0 30 12; no jeb row; 1 row. Numbers 1 and coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ken-kennith-fishingplatform"
+claim_hash = "d718968ceb"
+result = "ok"
+detail = "Void fishing_platform.npc-spawns.toml (working tree; @e235f58 not verified): no ken_kennith_fishingplatform row in the file; kennith_fishing_platform_2 at line 52 = 2766,3275 -> 14,11, no level field. 289 n43_51.jm2 (full file): no ken_kennith_fishingplatform row. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kent-fishing-platform"
+claim_hash = "949287466e"
+result = "ok"
+detail = "Void line 40: kent_fishing_platform at 2793,3321 -> 41,57; 1 row. 289 n43_51.jm2 line 36: kent 0 41 57; no kent_fishing_platform row; 1 row. Numbers 1 and coordinates match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sea-slug-fishing-platform"
+claim_hash = "a68a4a5510"
+result = "ok"
+detail = "Void lines 2-26: sea_slug_fishing_platform, 25 rows (Void 25). Local coordinates (world minus 2752,3264) match every listed tile: lines 2-18 level 0 (11,20; 16,10; 16,24; 18,13; 18,26; 19,15; 22,27; 26,21; 29,14; 29,21; 31,11; 32,15; 33,12; 33,23; 36,10; 41,11; 41,16), lines 19-26 level 1 (16,18; 18,18; 21,27; 28,19; 28,26; 31,22; 32,15; 33,18). 289 n43_51.jm2 (full file): no sea_slug_fishing_platform row; fishplatform1 6 rows (lines 7,12,14,22,51,56); seaslug 33 rows (lines 1,3,4,5,6,8,10,11,13,15,17,20,21,24-31,34,35,42,44,45,47-50,52,54,55). Numbers 25, 6, 33 match. Void read from working tree; @e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-holgart-jeb"
+claim_hash = "31267cb1e9"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2: line 23 is '0 30 12: holgartplatform' (the only holgartplatform row); grep finds no slug2 row. Void data/area/kandarin/fishing_platform/fishing_platform.npc-spawns.toml line 30 is jeb at x=2782 y=3276, which is local [30,12] from square base 2752,3264; grep finds no slug2 row. Checked the Void working-tree copy, not commit e235f58 directly (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-invisi-lobster"
+claim_hash = "84f8c687be"
+result = "ok"
+detail = "289 content/289/maps/n43_51.jm2: seaslug rows counted 33 (23 at level 0, 10 at level 1), matching the listed coordinates; grep finds no slug2 row. Void data/area/kandarin/fishing_platform/fishing_platform.npc-spawns.toml lines 31-36 are giant_lobster at local [16,22] [25,14] [31,25] [32,13] level1 [16,25] level1 [28,24] (x,y minus 2752,3264); grep finds no slug2 row. Checked the Void working-tree copy, not commit e235f58 directly (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

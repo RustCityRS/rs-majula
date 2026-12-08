@@ -65,14 +65,109 @@ kind = "cache"
 ref = "loc:dugupsoil2_light2"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n51_48.jm2"
+
+[[sources]]
+id = "void-npc-ana-shantay-pass"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf3"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-wolf-brown"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-irena-shantay-pass"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-irena-shantay-pass-2"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magic-carpet-monkey"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magic-carpet-seller1"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-shantay-pass"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-shantay"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rug-merchant-shantay-pass"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scout-shantay-pass"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-maj-multi-scout4"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shantay"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shantay-guard"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shantay-guard-still"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tourtrap-qip-ana-shanty-multi"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tourtrap-qip-irena-multi-happy"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tourtrap-qip-irena-multi-sad"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ugthanki"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-egypt"
@@ -157,215 +252,232 @@ impl = "content/647/maps/l51_48.jm2:1"
 [[facts]]
 id = "npc-ana-shantay-pass"
 section = "spawns"
-claim = "Spawns of ana_shantay_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,40]"
-sources = ["void-npc"]
+claim = "Spawns of ana_shantay_pass inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,40 (line 8)]. The 289 map file for this square has no spawn named ana_shantay_pass"
+sources = ["s289-n", "void-npc-ana-shantay-pass"]
 status = "gap"
 see = "npcs/ana_shantay_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-camel"
 section = "spawns"
-claim = "Spawns of camel: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:40,37]"
+claim = "Spawns of camel inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,37]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/camel"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,37"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:40,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf"
 section = "spawns"
-claim = "Spawns of desert_wolf: 647 file 2, 289 4, Void 2. Tiles (level:x,z): 647 [0:19,36 0:59,22]; 289 [0:19,12 0:19,36 0:46,4 0:59,22]; Void [0:19,36 0:59,22]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of desert_wolf inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 4, Void 2. Tiles: 289 level:x,z [0:19,12 0:19,36 0:46,4 0:59,22]; Void local x,z (level: prefix only where the Void row has a level field) [19,36 (line 129) 59,22 (line 130)]"
+sources = ["s289-n", "void-npc-desert-wolf"]
 status = "gap"
 see = "npcs/desert_wolf"
 impl = "content/647/maps/n51_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:19,12 0:46,4"
+note = "ours (647 spawn file, impl): 2 at [0:19,36 0:59,22]; IMPL GAP: 289 spawns not in 647: 0:19,12 0:46,4"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf3"
 section = "spawns"
-claim = "Spawns of desert_wolf3: 647 file 2. Tiles (level:x,z): 647 [0:19,12 0:46,4]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named desert_wolf3; it has rows named desert_wolf (not desert_wolf3) at level:x,z [0:19,12 0:19,36 0:46,4 0:59,22] (4 rows in the file). Void's spawn rows for this square have no row named desert_wolf3; it has rows named desert_wolf_brown (not desert_wolf3) at Void local x,z (level: prefix only where the Void row has a level field) [19,12 (line 165) 46,4 (line 147)]"
+sources = ["s289-n", "void-npc-desert-wolf3"]
 status = "gap"
 see = "npcs/desert_wolf3"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:19,12 0:46,4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-wolf-brown"
 section = "spawns"
-claim = "Spawns of desert_wolf_brown: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:19,12 0:46,4]"
-sources = ["void-npc"]
+claim = "Spawns of desert_wolf_brown inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,12 (line 165) 46,4 (line 147)]. The 289 map file for this square has no spawn named desert_wolf_brown; it has rows named desert_wolf (not desert_wolf_brown) at level:x,z [0:19,12 0:19,36 0:46,4 0:59,22] (4 rows in the file)"
+sources = ["s289-n", "void-npc-desert-wolf-brown"]
 status = "gap"
 see = "npcs/desert_wolf_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irena"
 section = "spawns"
-claim = "Spawns of irena: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:39,41]"
+claim = "Spawns of irena inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:39,41]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/irena"
-note = "IMPL GAP: 289 spawns not in 647: 0:39,41"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:39,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irena-shantay-pass"
 section = "spawns"
-claim = "Spawns of irena_shantay_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,41]"
-sources = ["void-npc"]
+claim = "Spawns of irena_shantay_pass inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,41 (line 5)]. The 289 map file for this square has no spawn named irena_shantay_pass; it has rows named irena (not irena_shantay_pass) at level:x,z [0:39,41] (1 rows in the file)"
+sources = ["s289-n", "void-npc-irena-shantay-pass"]
 status = "gap"
 see = "npcs/irena_shantay_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irena-shantay-pass-2"
 section = "spawns"
-claim = "Spawns of irena_shantay_pass_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,41]"
-sources = ["void-npc"]
+claim = "Spawns of irena_shantay_pass_2 inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,41 (line 6)]. The 289 map file for this square has no spawn named irena_shantay_pass_2"
+sources = ["s289-n", "void-npc-irena-shantay-pass-2"]
 status = "gap"
 see = "npcs/irena_shantay_pass_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-carpet-monkey"
 section = "spawns"
-claim = "Spawns of magic_carpet_monkey: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:47,36]; Void [0:47,36]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of magic_carpet_monkey inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,36 (line 4)]. The 289 map file for this square has no spawn named magic_carpet_monkey"
+sources = ["s289-n", "void-npc-magic-carpet-monkey"]
 status = "gap"
 see = "npcs/magic_carpet_monkey"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-carpet-seller1"
 section = "spawns"
-claim = "Spawns of magic_carpet_seller1: 647 file 1. Tiles (level:x,z): 647 [0:47,37]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named magic_carpet_seller1. Void's spawn rows for this square have no row named magic_carpet_seller1; it has rows named rug_merchant_shantay_pass (not magic_carpet_seller1) at Void local x,z (level: prefix only where the Void row has a level field) [47,37 (line 22)]"
+sources = ["s289-n", "void-npc-magic-carpet-seller1"]
 status = "gap"
 see = "npcs/magic_carpet_seller1"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-musician-shantay-pass"
 section = "spawns"
-claim = "Spawns of musician_shantay_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,54]"
-sources = ["void-npc"]
+claim = "Spawns of musician_shantay_pass inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,54 (line 3)]. The 289 map file for this square has no spawn named musician_shantay_pass"
+sources = ["s289-n", "void-npc-musician-shantay-pass"]
 status = "gap"
 see = "npcs/musician_shantay_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-shantay"
 section = "spawns"
-claim = "Spawns of rest_musician_shantay: 647 file 1. Tiles (level:x,z): 647 [0:45,54]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rest_musician_shantay. Void's spawn rows for this square have no row named rest_musician_shantay; it has rows named musician_shantay_pass (not rest_musician_shantay) at Void local x,z (level: prefix only where the Void row has a level field) [45,54 (line 3)]"
+sources = ["s289-n", "void-npc-rest-musician-shantay"]
 status = "gap"
 see = "npcs/rest_musician_shantay"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rug-merchant-shantay-pass"
 section = "spawns"
-claim = "Spawns of rug_merchant_shantay_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,37]"
-sources = ["void-npc"]
+claim = "Spawns of rug_merchant_shantay_pass inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,37 (line 22)]. The 289 map file for this square has no spawn named rug_merchant_shantay_pass"
+sources = ["s289-n", "void-npc-rug-merchant-shantay-pass"]
 status = "gap"
 see = "npcs/rug_merchant_shantay_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scout-shantay-pass"
 section = "spawns"
-claim = "Spawns of scout_shantay_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,28]"
-sources = ["void-npc"]
+claim = "Spawns of scout_shantay_pass inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,28 (line 7)]. The 289 map file for this square has no spawn named scout_shantay_pass"
+sources = ["s289-n", "void-npc-scout-shantay-pass"]
 status = "gap"
 see = "npcs/scout_shantay_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadow-maj-multi-scout4"
 section = "spawns"
-claim = "Spawns of shadow_maj_multi_scout4: 647 file 1. Tiles (level:x,z): 647 [0:37,28]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named shadow_maj_multi_scout4. Void's spawn rows for this square have no row named shadow_maj_multi_scout4; it has rows named scout_shantay_pass (not shadow_maj_multi_scout4) at Void local x,z (level: prefix only where the Void row has a level field) [37,28 (line 7)]"
+sources = ["s289-n", "void-npc-shadow-maj-multi-scout4"]
 status = "gap"
 see = "npcs/shadow_maj_multi_scout4"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shantay"
 section = "spawns"
-claim = "Spawns of shantay: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:40,46]; 289 [0:40,51]; Void [0:40,46]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of shantay inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:40,51]; Void local x,z (level: prefix only where the Void row has a level field) [40,46 (line 9)]"
+sources = ["s289-n", "void-npc-shantay"]
 status = "gap"
 see = "npcs/shantay"
 impl = "content/647/maps/n51_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,51; 647 spawns not in 289: 0:40,46"
+note = "ours (647 spawn file, impl): 1 at [0:40,46]; IMPL GAP: 289 spawns not in 647: 0:40,51; 647 spawns not in 289: 0:40,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shantay-guard"
 section = "spawns"
-claim = "Spawns of shantay_guard: 647 file 2, 289 3, Void 2. Tiles (level:x,z): 647 [0:41,57 0:43,51]; 289 [0:35,52 0:41,57 0:43,51]; Void [0:41,57 0:43,51]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of shantay_guard inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 3, Void 2. Tiles: 289 level:x,z [0:35,52 0:41,57 0:43,51]; Void local x,z (level: prefix only where the Void row has a level field) [41,57 (line 19) 43,51 (line 20)]"
+sources = ["s289-n", "void-npc-shantay-guard"]
 status = "gap"
 see = "npcs/shantay_guard"
 impl = "content/647/maps/n51_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:35,52"
+note = "ours (647 spawn file, impl): 2 at [0:41,57 0:43,51]; IMPL GAP: 289 spawns not in 647: 0:35,52"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shantay-guard-still"
 section = "spawns"
-claim = "Spawns of shantay_guard_still: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:39,46]; 289 [0:39,46]; Void [0:39,46]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of shantay_guard_still inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:39,46]; Void local x,z (level: prefix only where the Void row has a level field) [39,46 (line 21)]"
+sources = ["s289-n", "void-npc-shantay-guard-still"]
 status = "gap"
 see = "npcs/shantay_guard_still"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,46]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tourtrap-qip-ana-shanty-multi"
 section = "spawns"
-claim = "Spawns of tourtrap_qip_ana_shanty_multi: 647 file 1. Tiles (level:x,z): 647 [0:41,40]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tourtrap_qip_ana_shanty_multi. Void's spawn rows for this square have no row named tourtrap_qip_ana_shanty_multi; it has rows named ana_shantay_pass (not tourtrap_qip_ana_shanty_multi) at Void local x,z (level: prefix only where the Void row has a level field) [41,40 (line 8)]"
+sources = ["s289-n", "void-npc-tourtrap-qip-ana-shanty-multi"]
 status = "gap"
 see = "npcs/tourtrap_qip_ana_shanty_multi"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tourtrap-qip-irena-multi-happy"
 section = "spawns"
-claim = "Spawns of tourtrap_qip_irena_multi_happy: 647 file 1. Tiles (level:x,z): 647 [0:40,41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tourtrap_qip_irena_multi_happy. Void's spawn rows for this square have no row named tourtrap_qip_irena_multi_happy; it has rows named irena_shantay_pass_2 (not tourtrap_qip_irena_multi_happy) at Void local x,z (level: prefix only where the Void row has a level field) [40,41 (line 6)]"
+sources = ["s289-n", "void-npc-tourtrap-qip-irena-multi-happy"]
 status = "gap"
 see = "npcs/tourtrap_qip_irena_multi_happy"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tourtrap-qip-irena-multi-sad"
 section = "spawns"
-claim = "Spawns of tourtrap_qip_irena_multi_sad: 647 file 1. Tiles (level:x,z): 647 [0:39,41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tourtrap_qip_irena_multi_sad; it has rows named irena (not tourtrap_qip_irena_multi_sad) at level:x,z [0:39,41] (1 rows in the file). Void's spawn rows for this square have no row named tourtrap_qip_irena_multi_sad; it has rows named irena_shantay_pass (not tourtrap_qip_irena_multi_sad) at Void local x,z (level: prefix only where the Void row has a level field) [39,41 (line 5)]"
+sources = ["s289-n", "void-npc-tourtrap-qip-irena-multi-sad"]
 status = "gap"
 see = "npcs/tourtrap_qip_irena_multi_sad"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ugthanki"
 section = "spawns"
-claim = "Spawns of ugthanki: 647 file 8, 289 8, Void 8. Tiles (level:x,z): 647 [0:3,5 0:5,38 0:11,22 0:27,6 0:27,28 0:41,17 +2]; 289 [0:3,5 0:5,38 0:11,22 0:27,6 0:27,28 0:41,17 +2]; Void [0:3,5 0:5,38 0:11,22 0:27,6 0:27,28 0:41,17 +2]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ugthanki inside this mapsquare (world x 3264-3327, z 3072-3135; Void rows outside these bounds belong to other squares): 289 8, Void 8. Tiles: 289 level:x,z [0:3,5 0:5,38 0:11,22 0:27,6 0:27,28 0:41,17 +2]; Void local x,z (level: prefix only where the Void row has a level field) [3,5 (line 10) 5,38 (line 11) 11,22 (line 12) 27,6 (line 13) 27,28 (line 14) 41,17 (line 15) 54,6 (line 16) 57,32 (line 17)]"
+sources = ["s289-n", "void-npc-ugthanki"]
 status = "gap"
 see = "npcs/ugthanki"
 impl = "content/647/maps/n51_48.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:3,5 0:5,38 0:11,22 0:27,6 0:27,28 0:41,17 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

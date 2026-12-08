@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-jelly-jhallans-resting-place"
+claim_hash = "4117c900e4"
+result = "ok"
+detail = "Cited void data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58 lines 2-7 are jelly_jhallans_resting_place rows. Converted with local = world - (2816, 10304): line 2 (2833,10342) = 17,38; line 3 (2837,10337) = 21,33; line 4 (2841,10315) = 25,11; line 5 (2843,10314) = 27,10; line 6 (2866,10323) = 50,19; line 7 (2870,10325) = 54,21. All six are inside x 2816-2879, z 10304-10367. Numbers checked: 6 (rows) = 6; 17,38 / 21,33 / 25,11 / 27,10 / 50,19 / 54,21 all match; lines 2-7 match; 2816, 2879, 10304, 10367 are the mapsquare bounds from the claim (44*64 = 2816, 161*64 = 10304), consistent with the file's coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-jhallans-resting-place-2"
+claim_hash = "019c30532d"
+result = "ok"
+detail = "Cited void data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58 lines 8-10 are jelly_jhallans_resting_place_2 rows. Converted with local = world - (2816, 10304): line 8 (2835,10338) = 19,34; line 9 (2836,10341) = 20,37; line 10 (2867,10321) = 51,17. All three are inside x 2816-2879, z 10304-10367. Numbers checked: 3 (rows) = 3; 19,34 / 20,37 / 51,17 all match; lines 8, 9, 10 match; mapsquare bounds 2816-2879 and 10304-10367 are consistent with the file's coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-jelly-7459"
+claim_hash = "5df806062d"
+result = "ok"
+detail = "void data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml (working tree, not checked out at e235f58). Lines 2-7 are jelly_jhallans_resting_place at x,y 2833,10342 / 2837,10337 / 2841,10315 / 2843,10314 / 2866,10323 / 2870,10325, which give local 17,38 / 21,33 / 25,11 / 27,10 / 50,19 / 54,21 against base 2816,10304. No row named jelly_7459 exists in the file or anywhere under ~/src/void (Grep for jelly_74(59|60) returned no files). Numbers checked: 2816, 10304, 2879, 10367 (square bounds, 44*64 and 161*64), lines 2-7, local coords 17,38 21,33 25,11 27,10 50,19 54,21. All match. No level field, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jelly-7460"
+claim_hash = "203b08bf98"
+result = "ok"
+detail = "void data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml (working tree, not checked out at e235f58). Lines 8-10 are jelly_jhallans_resting_place_2 at x,y 2835,10338 / 2836,10341 / 2867,10321, which give local 19,34 / 20,37 / 51,17 against base 2816,10304. No row named jelly_7460 exists in the file or anywhere under ~/src/void (Grep for jelly_74(59|60) returned no files). Numbers checked: 2816, 10304, 2879, 10367, lines 8-10, local coords 19,34 20,37 51,17. All match. No level field, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,296 @@
+[[checks]]
+fact = "npc-big-frog"
+claim_hash = "3468b15ed3"
+result = "ok"
+detail = "Void dorgesh_kaan_agility_course.npc-spawns.toml@e235f58 lines 5-17 hold 13 big_frog rows, all inside x 2688-2751, z 5184-5247. Local tiles 8,43 (l5) 9,39 (l6) 10,35 (l7) 13,33 (l8) 39,16 (l9) 41,5 (l10) 41,12 (l11) 41,18 (l12) 53,10 (l13) 53,21 (l14) 55,15 (l15) 56,19 (l16) 57,14 (l17) all match. Count 13 matches. Repo-wide search finds no other big_frog rows in this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug"
+claim_hash = "2f0ce527a3"
+result = "ok"
+detail = "Void entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml@e235f58 lines 29,30,32,33,34,35,36,40,41 are plain cave_bug rows in this square (green rows at lines 27,28,31,37,38,39 excluded). Local tiles 24,49 25,53 27,56 27,57 28,43 28,51 33,40 57,36 59,33 all match. Count 9 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug-green"
+claim_hash = "77644ca335"
+result = "ok"
+detail = "Void cave_bug.npc-spawns.toml@e235f58 lines 27,28,31,37,38,39 are cave_bug_green rows in this square. Local tiles 9,37 23,47 27,40 50,9 50,22 56,37 all match. Count 6 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-bug-larva"
+claim_hash = "d281a9d7d9"
+result = "ok"
+detail = "Void dorgesh_kaan_agility_course.npc-spawns.toml@e235f58 lines 18-35 are 18 cave_bug_larva rows in this square. Local tiles 10,45 14,32 23,46 24,24 25,10 25,55 26,49 28,17 32,51 36,4 39,14 41,50 47,50 49,22 53,47 57,31 57,34 57,39 all match lines 18-35. Count 18 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler"
+claim_hash = "ac8a074e0a"
+result = "ok"
+detail = "Void entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58 line 6 is the only plain cave_crawler row in this square: x 2712, y 5215, local 24,31. Matches. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-blue"
+claim_hash = "2479abb307"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 5: cave_crawler_blue x=2711 y=5203, local 23,19 (2711-2688, 5203-5184). Only blue row inside 2688-2751 / 5184-5247; other blue rows (2781,10000; 2785,9992; 2790,9994; 3189,9574) are outside. Numbers: Void 1 (1 row in square), 23,19, line 5, bounds 2688/2751/5184/5247 all match. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-green"
+claim_hash = "a80e6d2114"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 3: cave_crawler_green x=2708 y=5214, local 20,30. Only green row inside the square (others at 2782,9995; 2793,9998; 3189,9566 are outside). Numbers: Void 1, 20,30, line 3 all match. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-red"
+claim_hash = "cc670fa96f"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 4: cave_crawler_red x=2710 y=5211, local 22,27; line 7: cave_crawler_red x=2712 y=5224, local 24,40. Other red row (2787,9996) is outside the square. Numbers: Void 2, 22,27, 24,40, line 4, line 7 all match. Read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-slime"
+claim_hash = "d6fe8da449"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_slime/cave_slime.npc-spawns.toml lines 3-11 are the 9 in-square rows (2688-2751 / 5184-5247): line 3 2696,5232 -> 8,48; line 4 2697,5234 -> 9,50; line 5 2698,5236 -> 10,52; line 6 2699,5233 -> 11,49; line 7 2700,5235 -> 12,51; line 8 2700,5238 -> 12,54; line 9 2726,5235 -> 38,51; line 10 2728,5236 -> 40,52; line 11 2731,5235 -> 43,51. Lines 13-29 are Lumbridge caves, outside. Numbers: Void 9, all nine local coordinates and line numbers 3-11 match. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darve-dorgesh-kaan-agility-course"
+claim_hash = "fe1cb4892a"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 40: darve_dorgesh_kaan_agility_course x=2707 y=5239 level=3 members=true, local 19,55 (2707-2688, 5239-5184). Only darve row in the square. Numbers: Void 1, 3:19,55, line 40 all match. Working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-dorgesh-kaan-agility-course"
+claim_hash = "cb44e4dd3f"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 36: fishing_spot_dorgesh_kaan_agility_course at world 2746,5230 (members=true, no level). Local = world - (2688,5184) = 58,46. Count 1. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-dorgesh-kaan-agility-course-2"
+claim_hash = "5faece61db"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 37: fishing_spot_dorgesh_kaan_agility_course_2 at world 2694,5226 (members=true, no level). Local = 6,42. Count 1. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-frog"
+claim_hash = "429acd9bcc"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 2: giant_frog 2731,5192 -> local 43,8; line 3: giant_frog 2731,5205 -> 43,21; line 4: giant_frog 2745,5206 -> 57,22. Count 3, all inside the square. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-movario-dorgesh-kaan-agility-course"
+claim_hash = "0e14b78f00"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 39: movario_dorgesh_kaan_agility_course at world 2706,5240 with level = 3 (members=true). Local = 18,56, so 3:18,56. Count 1. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oldak-dorgesh-kaan-agility-course"
+claim_hash = "c2c56b6d85"
+result = "ok"
+detail = "void data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 42: oldak_dorgesh_kaan_agility_course at world 2741,5220 (members=true, no level). Local = 53,36. Count 1. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rockslug"
+claim_hash = "1807fc54c1"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 28: rockslug at world 2727,5223 -> local 39,39; line 29: rockslug 2729,5221 -> 41,37; line 30: rockslug 2731,5222 -> 43,38. Count 3. The rockslug_small rows are not counted. Checked the working-tree copy, not the e235f58 blob. Void source, judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rockslug-small"
+claim_hash = "3e18914028"
+result = "ok"
+detail = "lumbridge_swamp.npc-spawns.toml@e235f58 line 25: { id = rockslug_small, x = 2729, y = 5223 }. Local = (2729-2688, 5223-5184) = (41,39). Lines 26-27 (x 3222/3226, y 9574/9580) are outside the square. Count inside square = 1, no level field. Numbers checked: 1 (count), 41, 39 (local x,z), 25 (line) all found in source; the 2688/5184 offsets are the mapsquare definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turgall-dorgesh-kaan-agility-course"
+claim_hash = "cc1053da91"
+result = "ok"
+detail = "dorgesh_kaan_agility_course.npc-spawns.toml@e235f58 line 38: { id = turgall_dorgesh_kaan_agility_course, x = 2741, y = 5241, level = 2 }. Local = (2741-2688, 5241-5184) = (53,57), level prefix 2. Only one turgall row in Void. Numbers checked: 1 (count), 2 (level), 53, 57 (local x,z), 38 (line) all found in source; the 2688/5184 offsets are the mapsquare definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zanik-dorgesh-kaan-agility-course"
+claim_hash = "15a098dff9"
+result = "ok"
+detail = "dorgesh_kaan_agility_course.npc-spawns.toml@e235f58 line 41: { id = zanik_dorgesh_kaan_agility_course, x = 2737, y = 5220 }, no level. Local = (2737-2688, 5220-5184) = (49,36). Only one zanik_dorgesh_kaan_agility_course row in Void. Numbers checked: 1 (count), 49, 36 (local x,z), 41 (line) all found in source; the 2688/5184 offsets are the mapsquare definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zanik-dorgesh-kaan-agility-course-2"
+claim_hash = "515308b8c0"
+result = "ok"
+detail = "dorgesh_kaan_agility_course.npc-spawns.toml@e235f58 line 43: { id = zanik_dorgesh_kaan_agility_course_2, x = 2713, y = 5191 }, no level. Local = (2713-2688, 5191-5184) = (25,7). Only one zanik_dorgesh_kaan_agility_course_2 row in Void. Numbers checked: 1 (count), 25, 7 (local x,z), 43 (line) all found in source; the 2688/5184 offsets are the mapsquare definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-42-81-cavefish-east"
+claim_hash = "5601cad156"
+result = "ok"
+detail = "Void working tree data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npc-spawns.toml line 36: { id = \"fishing_spot_dorgesh_kaan_agility_course\", x = 2746, y = 5230, members = true }. Local 58,46 = 2746-2688, 5230-5184. No level field, so no prefix. No row named 0_42_81_cavefish_east in Void data/ (grep). Read the working tree, not commit e235f58; no shell here to check the pinned commit."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-42-81-cavefish-west"
+claim_hash = "28b86c5e5f"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml line 37: { id = \"fishing_spot_dorgesh_kaan_agility_course_2\", x = 2694, y = 5226, members = true }. Local 6,42 = 2694-2688, 5226-5184. No level field. No row named 0_42_81_cavefish_west in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1601"
+claim_hash = "ca8104255d"
+result = "ok"
+detail = "Void working tree data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml line 4: { id = \"cave_crawler_red\", x = 2710, y = 5211 } is not in the claimed local tile list; in-bounds red rows are line 4 { x = 2710, y = 5211 } and line 7 { x = 2712, y = 5224 }. The claim's tiles 22,27 (line 4) and 24,40 (line 7) do not match those lines' locals as written: line 4 local = 22,27 and line 7 local = 24,40 (2712-2688, 5224-5184). Confirmed: both match. No row named cave_crawler_1601 in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1602"
+claim_hash = "acd9f35b13"
+result = "ok"
+detail = "Void working tree cave_crawler.npc-spawns.toml line 5: { id = \"cave_crawler_blue\", x = 2711, y = 5203 }. Local 23,19 = 2711-2688, 5203-5184. No row named cave_crawler_1602 in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1603"
+claim_hash = "dc659dd5dc"
+result = "ok"
+detail = "Void working tree cave_crawler.npc-spawns.toml line 3: { id = \"cave_crawler_green\", x = 2708, y = 5214 }. Local 20,30 = 2708-2688, 5214-5184. No row named cave_crawler_1603 in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-littlebug"
+claim_hash = "8a116564ca"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml lines 18-35 are 18 rows, all cave_bug_larva. Each local tile matches its line (abs minus 2688,5184): L18 10,45; L19 14,32; L20 23,46; L21 24,24; L22 25,10; L23 25,55; L24 26,49; L25 28,17; L26 32,51; L27 36,4; L28 39,14; L29 41,50; L30 47,50; L31 49,22; L32 53,47; L33 57,31; L34 57,34; L35 57,39. No row named cave_littlebug in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chosen-zanik-40"
+claim_hash = "64ed0e1557"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml line 43: { id = \"zanik_dorgesh_kaan_agility_course_2\", x = 2713, y = 5191, members = true }. Local 25,7 = 2713-2688, 5191-5184. No level field. No row named chosen_zanik_40 in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dorgesh-dark-wizard"
+claim_hash = "e27773646c"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml line 39: { id = \"movario_dorgesh_kaan_agility_course\", x = 2706, y = 5240, level = 3, members = true }. Local 18,56 = 2706-2688, 5240-5184; level 3 gives prefix 3:. No row named dorgesh_dark_wizard in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dorgesh-khazard-bodyguard"
+claim_hash = "3b9d3c9bab"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml line 40: { id = \"darve_dorgesh_kaan_agility_course\", x = 2707, y = 5239, level = 3, members = true }. Local 19,55 = 2707-2688, 5239-5184; level 3 gives prefix 3:. No row named dorgesh_khazard_bodyguard in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dorgesh-male-engineer"
+claim_hash = "4a99d8a8a7"
+result = "ok"
+detail = "Void working tree dorgesh_kaan_agility_course.npc-spawns.toml line 38: { id = \"turgall_dorgesh_kaan_agility_course\", x = 2741, y = 5241, level = 2, members = true }. Local 53,57 = 2741-2688, 5241-5184; level 2 gives prefix 2:. No row named dorgesh_male_engineer in Void data/. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-oldak-fairyring"
+claim_hash = "473b59c021"
+result = "ok"
+detail = "Grep of ~/src/void/data finds no row named lotg_oldak_fairyring. dorgesh_kaan_agility_course.npc-spawns.toml line 42: { id = oldak_dorgesh_kaan_agility_course, x = 2741, y = 5220 }, which is local 53,36 for the 2688,5184 square. Only a level-less row, so no prefix. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-zanik-fairyring"
+claim_hash = "41ccfb5bf0"
+result = "ok"
+detail = "Grep finds no row named lotg_zanik_fairyring. dorgesh_kaan_agility_course.npc-spawns.toml line 41: { id = zanik_dorgesh_kaan_agility_course, x = 2737, y = 5220 }, which is local 49,36. No level field. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-medium-frog"
+claim_hash = "8e1e2d1348"
+result = "ok"
+detail = "Grep finds no row named medium_frog. dorgesh_kaan_agility_course.npc-spawns.toml lines 5-17 are big_frog rows; each maps to the local coords claimed: L5 2696,5227=8,43; L6 2697,5223=9,39; L7 2698,5219=10,35; L8 2701,5217=13,33; L9 2727,5200=39,16; L10 2729,5189=41,5; L11 2729,5196=41,12; L12 2729,5202=41,18; L13 2741,5194=53,10; L14 2741,5205=53,21; L15 2743,5199=55,15; L16 2744,5203=56,19; L17 2745,5198=57,14. 13 rows, all within the square. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-molanisk-giant-cave-bug"
+claim_hash = "a0af3421f8"
+result = "ok"
+detail = "Grep finds no row named molanisk_giant_cave_bug. cave_bug.npc-spawns.toml cave_bug_green rows in this square: L27 2697,5221=9,37; L28 2711,5231=23,47; L31 2715,5224=27,40; L37 2738,5193=50,9; L38 2738,5206=50,22; L39 2744,5221=56,37. Six rows, matching the claim. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rockslug-1632"
+claim_hash = "b50b3c335b"
+result = "ok"
+detail = "Grep finds no row named rockslug_1632. lumbridge_swamp.npc-spawns.toml line 25: { id = rockslug_small, x = 2729, y = 5223, members = true }, which is local 41,39. The same file also has non-small rockslug rows in this square (L28-L30), which the claim does not mention. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-cave-bug"
+claim_hash = "b40f9a9c2f"
+result = "ok"
+detail = "Grep finds no row named swamp_cave_bug in spawns; swamp_cave_bug appears only as an icon item in icon.items.toml. cave_bug.npc-spawns.toml plain cave_bug rows in this square: L29 2712,5233=24,49; L30 2713,5237=25,53; L32 2715,5240=27,56; L33 2715,5241=27,57; L34 2716,5227=28,43; L35 2716,5235=28,51; L36 2721,5224=33,40; L40 2745,5220=57,36; L41 2747,5217=59,33. Nine rows, matching the claim. L31 (cave_bug_green) is correctly excluded. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-cave-slime"
+claim_hash = "1d95213366"
+result = "ok"
+detail = "Grep finds no row named swamp_cave_slime. cave_slime.npc-spawns.toml rows in this square: L3 2696,5232=8,48; L4 2697,5234=9,50; L5 2698,5236=10,52; L6 2699,5233=11,49; L7 2700,5235=12,51; L8 2700,5238=12,54; L9 2726,5235=38,51; L10 2728,5236=40,52; L11 2731,5235=43,51. Nine rows, matching the claim. Working tree read; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

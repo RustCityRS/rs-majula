@@ -85,7 +85,22 @@ kind = "cache"
 ref = "loc:rockslide3"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-golden-warbler"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-bird-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-orange-salamander"
+kind = "void"
+ref = "data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-salamander-orange"
 kind = "void"
 ref = "data/area/kharidian_desert/uzer/hunter_area/uzer_hunter_area.npc-spawns.toml@e235f58"
 
@@ -163,37 +178,41 @@ impl = "content/647/maps/l53_48.jm2:1"
 [[facts]]
 id = "npc-golden-warbler"
 section = "spawns"
-claim = "Spawns of golden_warbler: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,23 0:14,25 0:15,13 0:18,13]"
-sources = ["void-npc"]
+claim = "Spawns of golden_warbler inside this mapsquare (world x 3392-3455, z 3072-3135; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,23 (line 2) 14,25 (line 3) 15,13 (line 4) 18,13 (line 5)]"
+sources = ["void-npc-golden-warbler"]
 status = "gap"
 see = "npcs/golden_warbler"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-bird-desert"
 section = "spawns"
-claim = "Spawns of hunting_bird_desert: 647 file 4. Tiles (level:x,z): 647 [0:10,23 0:14,25 0:15,13 0:18,13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named hunting_bird_desert; it has rows named golden_warbler (not hunting_bird_desert) at Void local x,z (level: prefix only where the Void row has a level field) [10,23 (line 2) 14,25 (line 3) 15,13 (line 4) 18,13 (line 5)]"
+sources = ["void-npc-hunting-bird-desert"]
+status = "gap"
 see = "npcs/hunting_bird_desert"
 impl = "content/647/maps/n53_48.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:10,23 0:14,25 0:15,13 0:18,13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-orange-salamander"
 section = "spawns"
-claim = "Spawns of orange_salamander: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:10,62 0:11,18 0:13,29 0:13,61 0:15,60 0:16,23 +5]"
-sources = ["void-npc"]
+claim = "Spawns of orange_salamander inside this mapsquare (world x 3392-3455, z 3072-3135; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,62 (line 6) 11,18 (line 7) 13,29 (line 8) 13,61 (line 9) 15,60 (line 10) 16,23 (line 11) 18,16 (line 12) 20,9 (line 13) 22,3 (line 14) 23,8 (line 15) 25,1 (line 16)]"
+sources = ["void-npc-orange-salamander"]
 status = "gap"
 see = "npcs/orange_salamander"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-salamander-orange"
 section = "spawns"
-claim = "Spawns of salamander_orange: 647 file 11. Tiles (level:x,z): 647 [0:10,62 0:11,18 0:13,29 0:13,61 0:15,60 0:16,23 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3072-3135; Void rows outside these bounds belong to other squares) have no row named salamander_orange; it has rows named orange_salamander (not salamander_orange) at Void local x,z (level: prefix only where the Void row has a level field) [10,62 (line 6) 11,18 (line 7) 13,29 (line 8) 13,61 (line 9) 15,60 (line 10) 16,23 (line 11) 18,16 (line 12) 20,9 (line 13) 22,3 (line 14) 23,8 (line 15) 25,1 (line 16)]"
+sources = ["void-npc-salamander-orange"]
+status = "gap"
 see = "npcs/salamander_orange"
 impl = "content/647/maps/n53_48.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:10,62 0:11,18 0:13,29 0:13,61 0:15,60 0:16,23 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -50,14 +50,39 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n40_57.jm2"
+
+[[sources]]
+id = "void-npc-jarvald-rellekka"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n40_57.jm2"
+id = "void-npc-lokar-searunner"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-2435"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-413"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-guard2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-warrior-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-rellekka"
@@ -115,56 +140,62 @@ impl = "content/647/maps/l40_57.jm2:1"
 [[facts]]
 id = "npc-jarvald-rellekka"
 section = "spawns"
-claim = "Spawns of jarvald_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:61,35]"
-sources = ["void-npc"]
+claim = "Spawns of jarvald_rellekka inside this mapsquare (world x 2560-2623, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,35 (line 154)]. The 289 map file for this square has no spawn named jarvald_rellekka"
+sources = ["s289-n", "void-npc-jarvald-rellekka"]
 status = "gap"
 see = "npcs/jarvald_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lokar-searunner"
 section = "spawns"
-claim = "Spawns of lokar_searunner: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:61,40]"
-sources = ["void-npc"]
+claim = "Spawns of lokar_searunner inside this mapsquare (world x 2560-2623, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,40 (line 194)]. The 289 map file for this square has no spawn named lokar_searunner"
+sources = ["s289-n", "void-npc-lokar-searunner"]
 status = "gap"
 see = "npcs/lokar_searunner"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-2435"
 section = "spawns"
-claim = "Spawns of npc_2435: 647 file 1. Tiles (level:x,z): 647 [0:61,35]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named npc_2435. Void's spawn rows for this square have no row named npc_2435; it has rows named jarvald_rellekka (not npc_2435) at Void local x,z (level: prefix only where the Void row has a level field) [61,35 (line 154)]"
+sources = ["s289-n", "void-npc-npc-2435"]
 status = "gap"
 see = "npcs/npc_2435"
 impl = "content/647/maps/n40_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:61,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-413"
 section = "spawns"
-claim = "Spawns of npc_413: 647 file 1. Tiles (level:x,z): 647 [0:61,40]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named npc_413. Void's spawn rows for this square have no row named npc_413; it has rows named lokar_searunner (not npc_413) at Void local x,z (level: prefix only where the Void row has a level field) [61,40 (line 194)]"
+sources = ["s289-n", "void-npc-npc-413"]
 status = "gap"
 see = "npcs/npc_413"
 impl = "content/647/maps/n40_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:61,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-guard2"
 section = "spawns"
-claim = "Spawns of viking_guard2: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:59,23 0:62,6]; 289 [0:59,23 0:62,6]"
-sources = ["s289-n"]
+claim = "Spawns of viking_guard2 inside this mapsquare (world x 2560-2623, z 3648-3711; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:59,23 0:62,6]"
+sources = ["s289-n", "void-npc-viking-guard2"]
 status = "gap"
 see = "npcs/viking_guard2"
 impl = "content/647/maps/n40_57.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:59,23 0:62,6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-warrior-rellekka"
 section = "spawns"
-claim = "Spawns of warrior_rellekka: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:59,23 0:62,6]"
-sources = ["void-npc"]
+claim = "Spawns of warrior_rellekka inside this mapsquare (world x 2560-2623, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,23 (line 71) 62,6 (line 72)]. The 289 map file for this square has no spawn named warrior_rellekka; it has rows named viking_guard2 (not warrior_rellekka) at level:x,z [0:59,23 0:62,6] (2 rows in the file)"
+sources = ["s289-n", "void-npc-warrior-rellekka"]
 status = "gap"
 see = "npcs/warrior_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

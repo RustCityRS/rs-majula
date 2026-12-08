@@ -1,0 +1,19 @@
+[[checks]]
+fact = "npc-saradominist-zealot"
+claim_hash = "0ea426fd16"
+result = "ok"
+detail = "289 content/289/maps/n53_50.jm2 line 1: '0 52 58: saradominist_zealot' (one spawn, level 0, x 52, z 58). Matches '289 1' and 'Tiles: 289 level:x,z [0:52,58]'. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-zealot-abandoned-mine"
+claim_hash = "f1dbb86aa6"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml line 22: { id = \"zealot_abandoned_mine\", x = 3444, y = 3258, members = true }. Only one zealot_abandoned_mine row in the file (grep). Local x = 3444 - 3392 = 52, local z = 3258 - 3200 = 58, both inside the square. The row has no level field, so no level prefix. Checked the working-tree file, not commit e235f58: Bash is disabled in this session, so the commit content and date were not checked. Void is later code, so no source-late check applies. 289 content/289/maps/n53_50.jm2 line 1 has '0 52 58: saradominist_zealot', a different NPC id on the same tile. It does not say zealot_abandoned_mine is absent, so it does not contradict the Void spawn. Flag for Tyler: the NPC id differs at this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-castlewars-judge"
+claim_hash = "8eea618c93"
+result = "ok"
+detail = "289 content/289/maps/n38_48.jm2 line 1: '0 9 17: castlewars_judge'. One spawn at level 0, x 9, z 17, matching '289 1. Tiles: 289 level:x,z [0:9,17]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-assistant-marrow-castle-wars"
+claim_hash = "7d868085ab"
+result = "ok"
+detail = "Void castle_wars.npc-spawns.toml line 4: { id = \"assistant_marrow_castle_wars\", x = 2462, y = 3108 }. Local x,z = 2462-2432 = 30, 3108-3072 = 36, matching [30,36 (line 4)]. Square bounds 2432-2495 / 3072-3135 contain the point. Only one row with this name. 289 content/289/maps/n38_48.jm2: no line naming assistant_marrow_castle_wars (grep over the file found only castlewars_judge). Numbers checked: 30, 36, line 4, 2462, 3108, 2432, 3072. Void main = e235f58 (read from working tree; git show unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lanthus-castle-wars"
+claim_hash = "04bf074be8"
+result = "ok"
+detail = "Void castle_wars.npc-spawns.toml line 2: { id = \"lanthus_castle_wars\", x = 2442, y = 3089 }. Local x,z = 2442-2432 = 10, 3089-3072 = 17, matching [10,17 (line 2)]. Only one row with this name. 289 content/289/maps/n38_48.jm2 line 1: \"0 9 17: castlewars_judge\"; no line names lanthus_castle_wars. Numbers checked: 10, 17, line 2, 2442, 3089, 2432, 3072. Void main = e235f58 (working tree read; git show unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-postie-pete-castle-wars"
+claim_hash = "7b38776789"
+result = "ok"
+detail = "Void castle_wars.npc-spawns.toml line 3: { id = \"postie_pete_castle_wars\", x = 2446, y = 3097, members = true }. Local x,z = 2446-2432 = 14, 3097-3072 = 25, matching [14,25 (line 3)]. Only one row with this name. 289 content/289/maps/n38_48.jm2 has no line naming postie_pete_castle_wars. Numbers checked: 14, 25, line 3, 2446, 3097, 2432, 3072. Void main = e235f58 (working tree read; git show unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-postie-pete"
+claim_hash = "22b1f2ef9c"
+result = "ok"
+detail = "289 content/289/maps/n38_48.jm2 has one line (line 1: `0 9 17: castlewars_judge`) and no spawn named postie_pete. Void data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58 line 3 has `postie_pete_castle_wars` at x=2446, y=3097 (no level field, so no prefix). Square origin is (2432, 3072), so local x,z = [14,25]. Numbers checked: 38,48 (square), 14,25, line 3. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-multi-assistant-cast"
+claim_hash = "4dd787b3a0"
+result = "ok"
+detail = "289 content/289/maps/n38_48.jm2 has one line (line 1: `0 9 17: castlewars_judge`) and no spawn named zep_multi_assistant_cast. Void data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58 line 4 has `assistant_marrow_castle_wars` at x=2462, y=3108 (no level field, so no prefix). Square origin is (2432, 3072), so local x,z = [30,36]. Numbers checked: 38,48 (square), 30,36, line 4. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

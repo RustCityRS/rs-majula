@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-crab-mos-le-harmless"
+claim_hash = "948534dda0"
+result = "ok"
+detail = "Void file lines 12-29 are 18 crab_mos_le_harmless rows, all inside x 3776-3839, z 3008-3071. Local tiles match in order: 3777,3056=1,48 (l12); 3785,3053=9,45 (l13); 3791,3042=15,34 (l14); 3791,3048=15,40 (l15); 3798,3051=22,43 (l16); 3803,3049=27,41 (l17); 3808,3045=32,37 (l18); 3809,3038=33,30 (l19); 3812,3057=36,49 (l20); 3816,3062=40,54 (l21); 3817,3043=41,35 (l22); 3827,3038=51,30 (l23); 3828,3051=52,43 (l24); 3830,3066=54,58 (l25); 3831,3023=55,15 (l26); 3831,3030=55,22 (l27); 3834,3057=58,49 (l28); 3838,3029=62,21 (l29). Numbers checked: 18, lines 12-29, all 18 tile pairs. No level field on these rows. Void source only; not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fancy-dan-trouble-brewing"
+claim_hash = "e15e94e958"
+result = "ok"
+detail = "Void file line 39: fancy_dan_trouble_brewing x=3801 y=3015, which is local 25,7 in the square. Only one such row in the file. Numbers checked: Void 1, 25,7, line 39. Void source only; not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honest-jimmy-trouble-brewing"
+claim_hash = "5a21f34b24"
+result = "ok"
+detail = "Void file line 40: honest_jimmy_trouble_brewing x=3812 y=3021, which is local 36,13. Only one such row. Numbers checked: Void 1, 36,13, line 40. Void source only; not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-horror"
+claim_hash = "5e810fa403"
+result = "ok"
+detail = "Void file lines 30-37 are 8 jungle_horror rows, all inside the square: 3778,3009=2,1 (l30); 3778,3024=2,16 (l31); 3780,3021=4,13 (l32); 3782,3010=6,2 (l33); 3784,3022=8,14 (l34); 3786,3037=10,29 (l35); 3789,3019=13,11 (l36); 3789,3028=13,20 (l37). Numbers checked: Void 8, lines 30-37, all 8 tile pairs. No level field. Void source only; not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-mos-le-harmless"
+claim_hash = "f53b08753e"
+result = "ok"
+detail = "void data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml lines 9-11 are monkey_mos_le_harmless at (3789,3027), (3832,3056), (3834,3021). Local (x-3776, z-3008): (13,19), (56,48), (58,13). Count 3. Rows have no level field. Numbers checked: 3, 13, 19, 9, 56, 48, 10, 58, 13, 11 all match. Bounds 3776/3839/3008/3071 are not in the file; they are the square 59,47 origin (59*64, 47*64) plus 63, and all three spawns fall inside them. Read from the working tree (branch main), not pinned commit e235f58, which was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-san-fan-trouble-brewing"
+claim_hash = "2a1c4b8378"
+result = "ok"
+detail = "void data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml line 38: san_fan_trouble_brewing at (3824,3015). Local (48,7). Count 1. No level field. Numbers checked: 1, 48, 7, 38, 3776/3839/3008/3071 (square arithmetic, the spawn lies inside them). Read from working tree (branch main), not pinned commit e235f58, which was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-mos-le-harmless"
+claim_hash = "e4774caf3e"
+result = "ok"
+detail = "void data/minigame/trouble_brewing/trouble_brewing.npc-spawns.toml lines 2-8 are snake_mos_le_harmless at (3779,3011), (3781,3030), (3792,3033), (3805,3028), (3821,3033), (3828,3058), (3836,3014). Local (x-3776, z-3008): (3,3), (5,22), (16,25), (29,20), (45,25), (52,50), (60,6). Count 7. Numbers checked: 7, 3, 3, 5, 22, 16, 25, 29, 20, 45, 25, 52, 50, 60, 6, lines 2-8 all match. Bounds are square arithmetic as above. Read from working tree (branch main), not pinned commit e235f58, which was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-edible-seaweed"
+claim_hash = "cf45de7084"
+result = "ok"
+detail = "void data/minigame/trouble_brewing/trouble_brewing.item-spawns.toml lines 3,4,5,10,11 are edible_seaweed with delay = 100 at (3834,3065), (3834,3068), (3828,3060), (3813,3058), (3811,3056). Local: (58,57), (58,60), (52,52), (37,50), (35,48). Count 5. Numbers checked: 5, 100, 35, 48, 37, 50, 52, 52, 58, 57, 58, 60, lines 3,4,5,10,11 all match. Bounds are square arithmetic as above. Read from working tree (branch main), not pinned commit e235f58, which was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "135a332572"
+result = "ok"
+detail = "void data/minigame/trouble_brewing/trouble_brewing.item-spawns.toml lines 6-9 are seaweed with delay = 100 at (3829,3052), (3815,3064), (3814,3065), (3808,3060). Local: (53,44), (39,56), (38,57), (32,52). Count 4. Numbers checked: 4, 100, 53, 44, 39, 56, 38, 57, 32, 52, lines 6,7,8,9 all match. Bounds are square arithmetic as above. Read from working tree (branch main), not pinned commit e235f58, which was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fancy-dan"
+claim_hash = "628ef8fa7e"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named fancy_dan anywhere in the file. Line 39 is { id = \"fancy_dan_trouble_brewing\", x = 3801, y = 3015 }, which is local 25,7 from base 3776,3008. Its 3801 and 3015 are in the source, and the base comes from the claim header. No level field on the row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-crab"
+claim_hash = "6ecc439778"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named harmless_island_crab in the file. Lines 12-29 are crab_mos_le_harmless, 18 rows, and each x-3776, y-3008 matches the listed local tile: line 12 1,48; 13 9,45; 14 15,34; 15 15,40; 16 22,43; 17 27,41; 18 32,37; 19 33,30; 20 36,49; 21 40,54; 22 41,35; 23 51,30; 24 52,43; 25 54,58; 26 55,15; 27 55,22; 28 58,49; 29 62,21. Count 18 matches. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-jungle-horror-guard"
+claim_hash = "5dc37bb87b"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named harmless_island_jungle_horror_guard in the file. Lines 30-37 are jungle_horror, 8 rows, and each x-3776, y-3008 matches the listed local tile: line 30 2,1; 31 2,16; 32 4,13; 33 6,2; 34 8,14; 35 10,29; 36 13,11; 37 13,20. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-monkey"
+claim_hash = "0da9b1ea37"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named harmless_island_monkey in the file. Lines 9-11 are monkey_mos_le_harmless: line 9 13,19; line 10 56,48; line 11 58,13, each x-3776, y-3008. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-snake"
+claim_hash = "a5c881d098"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named harmless_island_snake in the file. Lines 2-8 are snake_mos_le_harmless: line 2 3,3; 3 5,22; 4 16,25; 5 29,20; 6 45,25; 7 52,50; 8 60,6, each x-3776, y-3008. Count 7 matches. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-honest-jimmy"
+claim_hash = "e2fda28d8e"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named honest_jimmy in the file. Line 40 is { id = \"honest_jimmy_trouble_brewing\", x = 3812, y = 3021 }, which is local 36,13 from base 3776,3008. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-san-fan"
+claim_hash = "074ebf28ca"
+result = "ok"
+detail = "Void trouble_brewing.npc-spawns.toml (working tree; e235f58 blob not checked): no row named san_fan in the file. Line 38 is { id = \"san_fan_trouble_brewing\", x = 3824, y = 3015 }, which is local 48,7 from base 3776,3008. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

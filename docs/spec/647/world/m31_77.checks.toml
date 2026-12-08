@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-desert-eagle"
+claim_hash = "7186baff36"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml line 19: { id = \"desert_eagle\", x = 2019, y = 4957, level = 3 }. Local x,z = 2019-1984 = 35, 4957-4928 = 29, level 3, matching [3:35,29]. Only desert_eagle row in the file, so Void 1 matches. Square bounds 1984/2047/4928/4991 come from the claim header, not the source. Read from the working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eagle-2"
+claim_hash = "64ec3bfb0f"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml line 22: { id = \"eagle_2\", x = 2007, y = 4954, level = 3 }. Local x,z = 2007-1984 = 23, 4954-4928 = 26, level 3, matching [3:23,26]. Only eagle_2 row in the file, so Void 1 matches. Square bounds come from the claim header, not the source. Read from the working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-eagle"
+claim_hash = "07522f9fec"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml line 20: { id = \"jungle_eagle\", x = 2023, y = 4961, level = 3 }. Local x,z = 2023-1984 = 39, 4961-4928 = 33, level 3, matching [3:39,33]. Only jungle_eagle row in the file, so Void 1 matches. Square bounds come from the claim header, not the source. Read from the working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karamjan-jungle-eagle-peak"
+claim_hash = "831bfd2c52"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml line 25: { id = \"karamjan_jungle_eagle_peak\", x = 2019, y = 4961, level = 3 }. Local x,z = 2019-1984 = 35, 4961-4928 = 33, level 3, matching [3:35,33]. Only karamjan_jungle_eagle_peak row in the file, so Void 1 matches. Square bounds come from the claim header, not the source. Read from the working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nickolaus"
+claim_hash = "7b7cd9ada3"
+result = "ok"
+detail = "void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml line 17: { id = \"nickolaus\", x = 2006, y = 4959, level = 3 }. Local x,z = 2006-1984 = 22, 4959-4928 = 31, level 3, matching [3:22,31]. Only nickolaus row in the file (nickolaus_2 on line 18 is a separate id at a different tile), so Void 1 matches. Square bounds come from the claim header, not the source. Read from the working tree, not a checkout at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-polar-eagle"
+claim_hash = "5f06da84db"
+result = "ok"
+detail = "Void eagels_peak.npc-spawns.toml line 21: polar_eagle x=2026 y=4963 level=3. Local to square: 2026-1984=42, 4963-4928=35, so 3:42,35. Only polar_eagle row inside the square (polar_eagle_2 at 2727,10217 and 2730,10203 is outside). Numbers checked: count 1, level 3, 42, 35, line 21. Void code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "ce86e638c8"
+result = "ok"
+detail = "Void eagels_peak.item-spawns.toml line 4: coins x=2020 y=4948 level=3 delay=100, which is 3:36,20 (2020-1984=36, 4948-4928=20). Line 5: coins x=2017 y=4949 level=3 delay=100, which is 3:33,21 (2017-1984=33, 4949-4928=21). Both inside the square; 2 coin rows in square. Numbers checked: count 2, 3:33,21, line 5, 3:36,20, line 4, delay 100, level 3. Void code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-feathered-journal"
+claim_hash = "977250aa80"
+result = "ok"
+detail = "Void eagels_peak.item-spawns.toml line 3: feathered_journal x=2004 y=4983 level=3 delay=60, which is 3:20,55 (2004-1984=20, 4983-4928=55). Only feathered_journal row in the square. Numbers checked: count 1, 3:20,55, line 3, delay 60, level 3. Void code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-guard"
+claim_hash = "25ee0be3dd"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row anywhere in the file has id eaglepeak_eagle_guard or any eaglepeak_ id. Line 22: { id = 'eagle_2', x = 2007, y = 4954, level = 3, members = true }. Local 2007-1984=23, 4954-4928=26, level 3 -> [3:23,26 (line 22)]. Numbers checked: 1984, 2047, 4928, 4991 (square bounds; all in-square rows fall inside), 3, 23, 26, 22 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-todesert"
+claim_hash = "82943ddb9e"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row has id eaglepeak_eagle_todesert. Line 19: { id = 'desert_eagle', x = 2019, y = 4957, level = 3, members = true }. Local 2019-1984=35, 4957-4928=29, level 3 -> [3:35,29 (line 19)]. Numbers checked: 1984, 2047, 4928, 4991, 3, 35, 29, 19 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-tojungle"
+claim_hash = "a2b132ade9"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row has id eaglepeak_eagle_tojungle. Line 20: { id = 'jungle_eagle', x = 2023, y = 4961, level = 3, members = true }. Local 2023-1984=39, 4961-4928=33, level 3 -> [3:39,33 (line 20)]. Numbers checked: 1984, 2047, 4928, 4991, 3, 39, 33, 20 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-eagle-topolar"
+claim_hash = "039702da1c"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row has id eaglepeak_eagle_topolar. Line 21: { id = 'polar_eagle', x = 2026, y = 4963, level = 3, members = true }. Local 2026-1984=42, 4963-4928=35, level 3 -> [3:42,35 (line 21)]. Numbers checked: 1984, 2047, 4928, 4991, 3, 42, 35, 21 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-nickolaus"
+claim_hash = "15889e29ba"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row has id eaglepeak_nickolaus. Line 17: { id = 'nickolaus', x = 2006, y = 4959, level = 3, members = true }. Local 2006-1984=22, 4959-4928=31, level 3 -> [3:22,31 (line 17)]. Numbers checked: 1984, 2047, 4928, 4991, 3, 22, 31, 17 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roots-eagle-tokaramja"
+claim_hash = "a9d9a3ea46"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58 (refs/heads/main = e235f58; working tree read, git status not run). No row has id roots_eagle_tokaramja. Line 25: { id = 'karamjan_jungle_eagle_peak', x = 2019, y = 4961, level = 3, members = true }. Local 2019-1984=35, 4961-4928=33, level 3 -> [3:35,33 (line 25)]. Numbers checked: 1984, 2047, 4928, 4991, 3, 35, 33, 25 all match. File names the second axis y; the claim's z is read as y."
+checked = "2026-12-08"
+by = "haiku-5.5"

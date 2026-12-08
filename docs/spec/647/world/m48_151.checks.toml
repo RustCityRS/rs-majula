@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-rat"
+claim_hash = "ad16f9e395"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml lines 3-12 are the 10 rat rows, none with a level field. Local = world minus (3072,9664): line 3 (3083,9673)=11,9; line 4 (3091,9670)=19,6; line 5 (3099,9674)=27,10; line 6 (3108,9672)=36,8; line 7 (3118,9670)=46,6; line 8 (3122,9673)=50,9; line 9 (3123,9666)=51,2; line 10 (3117,9694)=45,30; line 11 (3106,9689)=34,25; line 12 (3113,9683)=41,19. Count 10 matches. Bounds 3072/3135/9664/9727 are the square scope from the task header, not stated in the Void file. No other rat rows fall in this square in data/."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ruantun-draynor-sewers"
+claim_hash = "3995df5e51"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml line 13: ruantun_draynor_sewers at (3112,9690) = local 40,26. It is the only ruantun_draynor_sewers row in data/. Count 1 matches. Bounds are the header scope, not in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "00087bf34b"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml line 17: skeleton_mace_shield at (3109,9675) = local 37,11. It is the only skeleton_mace_shield row inside the square in data/. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "200cea9e72"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml line 16: skeleton_shield_helmet at (3115,9674) = local 43,10. It is the only in-square row for this id. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "b8a4743cd0"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml line 15: skeleton_sword_shield at (3101,9671) = local 29,7. It is the only in-square row for this id. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "a10ddbed07"
+result = "ok"
+detail = "Void e235f58 draynor_sewers.npc-spawns.toml line 14: skeleton_unarmed at (3123,9669) = local 51,5. It is the only in-square row for this id. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-blue-skirt-sword-2"
+claim_hash = "c53e734f6c"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 13: zombie_blue_skirt_sword_2 x=3096 y=9672 gives local (24,8), matching [24,8 (line 13)]. The other rows with this id are at lines 27 (x=3229) and 85 (x=3130), both outside the square, so Void 1 is correct. Numbers checked: 1, 24, 8, 13 match. The bounds 3072/3135/9664/9727 are the mapsquare 48,151 bounds (48*64=3072, 151*64=9664), not in the Void file. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-shorts"
+claim_hash = "81d26cf339"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 11: zombie_grey_shorts x=3086 y=9674 gives local (14,10), matching [14,10 (line 11)]. The other row with this id is at line 87 (x=3259), outside the square, so Void 1 is correct. Numbers checked: 1, 14, 10, 11 match. The bounds 3072/3135/9664/9727 are the mapsquare 48,151 bounds (48*64=3072, 151*64=9664), not in the Void file. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-shorts-axe"
+claim_hash = "99b50bdee1"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58 line 12: zombie_tan_shorts_axe x=3088 y=9672 gives local (16,8), matching [16,8 (line 12)]. The other rows with this id are at lines 26 (x=3226), 82 (x=3119) and outside the square, so Void 1 is correct. Numbers checked: 1, 16, 8, 12 match. The bounds 3072/3135/9664/9727 are the mapsquare 48,151 bounds (48*64=3072, 151*64=9664), not in the Void file. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-malak"
+claim_hash = "cbf012b7c4"
+result = "ok"
+detail = "Void draynor/sewers/draynor_sewers.npc-spawns.toml line 13: { id = \"ruantun_draynor_sewers\", x = 3112, y = 9690 } -> local 40,26 (3112-3072, 9690-9664). Whole file read (18 lines): no row named malak. Numbers checked: 40, 26, 13, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "55b684dcfb"
+result = "ok"
+detail = "Void draynor_sewers.npc-spawns.toml line 17: { id = \"skeleton_mace_shield\", x = 3109, y = 9675 } -> local 37,11. Whole file read: no row named skeleton_armed. Numbers checked: 37, 11, 17, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "247eeb3219"
+result = "ok"
+detail = "Void draynor_sewers.npc-spawns.toml line 15: { id = \"skeleton_sword_shield\", x = 3101, y = 9671 } -> local 29,7. Whole file read: no row named skeleton_armed3. Numbers checked: 29, 7, 15, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "7b4b0fbe82"
+result = "ok"
+detail = "Void draynor_sewers.npc-spawns.toml line 14: { id = \"skeleton_unarmed\", x = 3123, y = 9669 } -> local 51,5. Whole file read: no row named skeleton_unarmed3. Numbers checked: 51, 5, 14, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer2"
+claim_hash = "03da57c4ea"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml line 12: { id = \"zombie_tan_shorts_axe\", x = 3088, y = 9672 } -> local 16,8. Grep of the file finds no zombie_armed_sewer2 row. Numbers checked: 16, 8, 12, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer4"
+claim_hash = "aa440a55b1"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 13: { id = \"zombie_blue_skirt_sword_2\", x = 3096, y = 9672 } -> local 24,8. Grep finds no zombie_armed_sewer4 row. Numbers checked: 24, 8, 13, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-sewer2"
+claim_hash = "faecae23f8"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 11: { id = \"zombie_grey_shorts\", x = 3086, y = 9674 } -> local 14,10. Grep finds no zombie_unarmed_sewer2 row. Numbers checked: 14, 10, 11, 3072, 3135, 9664, 9727 all match. Void code, not date-judged."
+checked = "2026-12-08"
+by = "haiku-5.5"

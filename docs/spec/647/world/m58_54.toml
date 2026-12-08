@@ -30,7 +30,17 @@ kind = "cache"
 ref = "loc:ship_net1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bill-teach-port-phasmatys"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-3157"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
 kind = "void"
 ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
 
@@ -54,28 +64,31 @@ impl = "content/647/maps/l58_54.jm2:1"
 [[facts]]
 id = "npc-bill-teach-port-phasmatys"
 section = "spawns"
-claim = "Spawns of bill_teach_port_phasmatys: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:1,41]"
-sources = ["void-npc"]
+claim = "Spawns of bill_teach_port_phasmatys inside this mapsquare (world x 3712-3775, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:1,41 (line 58)]"
+sources = ["void-npc-bill-teach-port-phasmatys"]
 status = "gap"
 see = "npcs/bill_teach_port_phasmatys"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-3157"
 section = "spawns"
-claim = "Spawns of npc_3157: 647 file 1. Tiles (level:x,z): 647 [1:1,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3456-3519; Void rows outside these bounds belong to other squares) have no row named npc_3157; it has rows named bill_teach_port_phasmatys (not npc_3157) at Void local x,z (level: prefix only where the Void row has a level field) [1:1,41 (line 58)]"
+sources = ["void-npc-npc-3157"]
+status = "gap"
 see = "npcs/npc_3157"
 impl = "content/647/maps/n58_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:1,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:1,36 0:2,42 1:3,46]; Void [0:1,36 0:2,42 1:3,46]"
-sources = ["void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3712-3775, z 3456-3519; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,36 (line 5) 2,42 (line 4) 1:3,46 (line 3)]"
+sources = ["void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n58_54.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:1,36 0:2,42 1:3,46]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

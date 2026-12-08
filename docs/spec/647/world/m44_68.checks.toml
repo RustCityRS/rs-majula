@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-tormented-wraith-spirit-realm"
+claim_hash = "58c77b7c6b"
+result = "ok"
+detail = "Void spirit_realm.npc-spawns.toml line 22 (working-tree copy; git show e235f58 unavailable, see above): { id = \"tormented_wraith_spirit_realm\", x = 2847, y = 4383 }. Only one row for this id falls in the square, so 'Void 1' holds. Local tile = (2847-2816, 4383-4352) = (31, 31), matching [31,31 (line 22)]. The row has no level field, so no level prefix is expected, which matches the claim. The square bounds 2816-2879 / 4352-4415 are not written in the Void file; they come from the mapsquare (44,68) header, and 2847 and 4383 lie inside them. Source is Void code, so the source-late rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sum2-ghost-wraith-prisoner"
+claim_hash = "3dddd613e2"
+result = "ok"
+detail = "Void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml (main = e235f58; read from the working tree, git show unavailable). Line 22: { id = \"tormented_wraith_spirit_realm\", x = 2847, y = 4383 }; local = 2847-2816 = 31, 4383-4352 = 31, so [31,31] matches; the row has no level field, so no level prefix. Case-insensitive search of the whole file for sum2 / sum2_ghost_wraith_prisoner / prisoner returns no match; the only other names are ghostly_warrior_spirit_realm (lines 13-21, x 2782-2789, outside this square). Numbers checked: 2816, 2879, 4352, 4415 (square bounds, not in the source file; they are the square's own bounds and 2847/4383 fall inside them), 31, 31, line 22 (all match)."
+checked = "2026-12-08"
+by = "haiku-5.5"

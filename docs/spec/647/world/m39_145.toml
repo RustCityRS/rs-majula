@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:eaglepeak_jungle_cave_entrance_big"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-eaglepeak-eagle-jungle"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-eagle-eagles-eyrie"
 kind = "void"
 ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l39_145.jm2:1"
 [[facts]]
 id = "npc-eaglepeak-eagle-jungle"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_jungle: 647 file 2. Tiles (level:x,z): 647 [0:20,42 0:27,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_jungle; it has rows named jungle_eagle_eagles_eyrie (not eaglepeak_eagle_jungle) at Void local x,z (level: prefix only where the Void row has a level field) [20,42 (line 4) 27,37 (line 5)]"
+sources = ["void-npc-eaglepeak-eagle-jungle"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_jungle"
 impl = "content/647/maps/n39_145.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:20,42 0:27,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jungle-eagle-eagles-eyrie"
 section = "spawns"
-claim = "Spawns of jungle_eagle_eagles_eyrie: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:20,42 0:27,37]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_eagle_eagles_eyrie inside this mapsquare (world x 2496-2559, z 9280-9343; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,42 (line 4) 27,37 (line 5)]"
+sources = ["void-npc-jungle-eagle-eagles-eyrie"]
 status = "gap"
 see = "npcs/jungle_eagle_eagles_eyrie"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

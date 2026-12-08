@@ -1,0 +1,72 @@
+[[checks]]
+fact = "npc-library-assistant-tzhaar-caves"
+claim_hash = "8d0ec922a1"
+result = "ok"
+detail = "Void file (ref @e235f58) line 87: { id = library_assistant_tzhaar_caves, x = 2469, y = 5217 }. In bounds (2432-2495, 5184-5247). Local x = 2469-2432 = 37, local z = 5217-5184 = 33. Only one row in bounds. Numbers checked: Void 1 (matches), 37 (matches), 33 (matches), line 87 (matches). Caveat: working-tree copy read, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-hur-tzhaar-caves"
+claim_hash = "f1c80c4954"
+result = "ok"
+detail = "Void file (ref @e235f58) line 83: x = 2454, y = 5211 -> local 22,27 (matches). Line 84: x = 2467, y = 5209 -> local 35,25 (matches). Both in bounds, two rows in bounds. Numbers checked: Void 2, 22, 27, 35, 25, lines 83 and 84 all match. Caveat: working-tree copy read, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-lor"
+claim_hash = "e8bdb97844"
+result = "ok"
+detail = "Void file (ref @e235f58) line 80: { id = tzhaar_mej_lor, x = 2469, y = 5213 } -> local 37,29 (matches). Only row in bounds. Numbers checked: Void 1, 37, 29, line 80 all match. Caveat: working-tree copy read, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-tzhaar-caves"
+claim_hash = "18b44cd26d"
+result = "ok"
+detail = "Void file (ref @e235f58) line 81: x = 2459, y = 5217 -> local 27,33 (matches). Line 82: x = 2462, y = 5209 -> local 30,25 (matches). Both in bounds, two rows in bounds. Numbers checked: Void 2, 27, 33, 30, 25, lines 81 and 82 all match. Caveat: working-tree copy read, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-tzhaar-caves"
+claim_hash = "5285e292f8"
+result = "ok"
+detail = "Void file (ref @e235f58) line 85: x = 2458, y = 5218 -> local 26,34 (matches). Line 86: x = 2466, y = 5217 -> local 34,33 (matches). Both in bounds, two rows in bounds. Numbers checked: Void 2, 26, 34, 34, 33, lines 85 and 86 all match. Caveat: working-tree copy read, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dillo-tzhaar-hur-library"
+claim_hash = "6dae09bc9c"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml (working-tree copy; commit e235f58 not checked, git unavailable): no row with id dillo_tzhaar_hur_library anywhere in the file. Rows with id tzhaar_hur_tzhaar_caves at line 83 (x 2454, y 5211 -> local 22,27) and line 84 (x 2467, y 5209 -> local 35,25); neither has a level field. Numbers: 2432/2495/5184/5247 are the square bounds, not in the Void file (38*64=2432, 81*64=5184), and the local offsets 22,27,35,25 match them; 83, 84 are line numbers and match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dillo-tzhaar-librarian"
+claim_hash = "aa8d949f30"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml (working-tree copy; commit e235f58 not checked, git unavailable): no row with id dillo_tzhaar_librarian. Row library_assistant_tzhaar_caves at line 87 (x 2469, y 5217 -> local 37,33); no level field. Numbers: 2432/2495/5184/5247 are the square bounds, not in the Void file (38*64=2432, 81*64=5184), and the local offsets 37,33 match them; 87 is a line number and matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-mej-7753"
+claim_hash = "43d1150d24"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml (working-tree copy; commit e235f58 not checked, git unavailable): no row with id tzhaar_mej_7753. Rows with id tzhaar_mej_tzhaar_caves at line 81 (x 2459, y 5217 -> local 27,33) and line 82 (x 2462, y 5209 -> local 30,25); no level fields. Numbers: 2432/2495/5184/5247 are the square bounds, not in the Void file (38*64=2432, 81*64=5184), and the local offsets 27,33,30,25 match them; 81, 82 are line numbers and match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tzhaar-xil-7755"
+claim_hash = "ad0e947e84"
+result = "ok"
+detail = "Void tzhaar_city.npc-spawns.toml (working-tree copy; commit e235f58 not checked, git unavailable): no row with id tzhaar_xil_7755. Rows with id tzhaar_xil_tzhaar_caves at line 85 (x 2458, y 5218 -> local 26,34) and line 86 (x 2466, y 5217 -> local 34,33); no level fields. Numbers: 2432/2495/5184/5247 are the square bounds, not in the Void file (38*64=2432, 81*64=5184), and the local offsets 26,34,34,33 match them; 85, 86 are line numbers and match."
+checked = "2026-12-08"
+by = "haiku-5.5"

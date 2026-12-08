@@ -25,7 +25,22 @@ kind = "cache"
 ref = "loc:invisable_nonblocking_wall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-boulder-eagles-eyrie"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-eagle-eagles-eyrie"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-desert-boulder"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-eagle-desert"
 kind = "void"
 ref = "data/quest/members/eagles_peak/eagles_eyrie/eagles_eyrie.npc-spawns.toml@e235f58"
 
@@ -49,37 +64,41 @@ impl = "content/647/maps/l53_149.jm2:1"
 [[facts]]
 id = "npc-boulder-eagles-eyrie"
 section = "spawns"
-claim = "Spawns of boulder_eagles_eyrie: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,28]"
-sources = ["void-npc"]
+claim = "Spawns of boulder_eagles_eyrie inside this mapsquare (world x 3392-3455, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,28 (line 6)]"
+sources = ["void-npc-boulder-eagles-eyrie"]
 status = "gap"
 see = "npcs/boulder_eagles_eyrie"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-eagle-eagles-eyrie"
 section = "spawns"
-claim = "Spawns of desert_eagle_eagles_eyrie: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:30,32 0:36,29]"
-sources = ["void-npc"]
+claim = "Spawns of desert_eagle_eagles_eyrie inside this mapsquare (world x 3392-3455, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,32 (line 2) 36,29 (line 3)]"
+sources = ["void-npc-desert-eagle-eagles-eyrie"]
 status = "gap"
 see = "npcs/desert_eagle_eagles_eyrie"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-eaglepeak-desert-boulder"
 section = "spawns"
-claim = "Spawns of eaglepeak_desert_boulder: 647 file 1. Tiles (level:x,z): 647 [0:27,28]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named eaglepeak_desert_boulder; it has rows named boulder_eagles_eyrie (not eaglepeak_desert_boulder) at Void local x,z (level: prefix only where the Void row has a level field) [27,28 (line 6)]"
+sources = ["void-npc-eaglepeak-desert-boulder"]
+status = "gap"
 see = "npcs/eaglepeak_desert_boulder"
 impl = "content/647/maps/n53_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,28]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-eagle-desert"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_desert: 647 file 2. Tiles (level:x,z): 647 [0:30,32 0:36,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_desert; it has rows named desert_eagle_eagles_eyrie (not eaglepeak_eagle_desert) at Void local x,z (level: prefix only where the Void row has a level field) [30,32 (line 2) 36,29 (line 3)]"
+sources = ["void-npc-eaglepeak-eagle-desert"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_desert"
 impl = "content/647/maps/n53_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:30,32 0:36,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

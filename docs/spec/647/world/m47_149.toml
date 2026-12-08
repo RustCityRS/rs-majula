@@ -40,7 +40,97 @@ kind = "289"
 ref = "content/289/maps/n47_149.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-hobgoblin"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hobgoblin-armed"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hobgoblin-unarmed"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-giant-beard"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-giant-hair"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-warrior"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-warrior-2"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant-low-wanderrange"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icegiant-low-wanderrange2"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icewarrior"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icewarrior-low-wanderrange"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern1"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern2"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern3"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern4"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern-double"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern-horns"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-wyvern-single"
 kind = "void"
 ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/asgarnian_ice_dungeon.npc-spawns.toml@e235f58"
 
@@ -91,192 +181,209 @@ impl = "content/647/maps/l47_149.jm2:1"
 [[facts]]
 id = "npc-hobgoblin"
 section = "spawns"
-claim = "Spawns of hobgoblin: 647 file 6. Tiles (level:x,z): 647 [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hobgoblin; it has rows named hobgoblin_unarmed (not hobgoblin) at level:x,z [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58] (6 rows in the file). Void's spawn rows for this square have no row named hobgoblin; it has rows named hobgoblin_unarmed (not hobgoblin) at Void local x,z (level: prefix only where the Void row has a level field) [2,42 (line 18) 2,57 (line 16) 2,59 (line 15) 3,43 (line 19) 8,42 (line 20) 8,58 (line 17)]"
+sources = ["s289-n", "void-npc-hobgoblin"]
 status = "gap"
 see = "npcs/hobgoblin"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hobgoblin-armed"
 section = "spawns"
-claim = "Spawns of hobgoblin_armed: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:11,55]; 289 [0:11,55]; Void [0:11,55]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of hobgoblin_armed inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:11,55]; Void local x,z (level: prefix only where the Void row has a level field) [11,55 (line 21)]"
+sources = ["s289-n", "void-npc-hobgoblin-armed"]
 status = "gap"
 see = "npcs/hobgoblin_armed"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hobgoblin-unarmed"
 section = "spawns"
-claim = "Spawns of hobgoblin_unarmed: 647 file 0, 289 6, Void 6. Tiles (level:x,z): 647 none; 289 [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58]; Void [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of hobgoblin_unarmed inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): 289 6, Void 6. Tiles: 289 level:x,z [0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58]; Void local x,z (level: prefix only where the Void row has a level field) [2,42 (line 18) 2,57 (line 16) 2,59 (line 15) 3,43 (line 19) 8,42 (line 20) 8,58 (line 17)]"
+sources = ["s289-n", "void-npc-hobgoblin-unarmed"]
 status = "gap"
 see = "npcs/hobgoblin_unarmed"
-note = "IMPL GAP: 289 spawns not in 647: 0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:2,42 0:2,57 0:2,59 0:3,43 0:8,42 0:8,58; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-beard"
 section = "spawns"
-claim = "Spawns of ice_giant_beard: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,37]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_beard inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,37 (line 34)]. The 289 map file for this square has no spawn named ice_giant_beard"
+sources = ["s289-n", "void-npc-ice-giant-beard"]
 status = "gap"
 see = "npcs/ice_giant_beard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-giant-hair"
 section = "spawns"
-claim = "Spawns of ice_giant_hair: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:49,37 0:57,35]"
-sources = ["void-npc"]
+claim = "Spawns of ice_giant_hair inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,37 (line 33) 57,35 (line 35)]. The 289 map file for this square has no spawn named ice_giant_hair; it has rows named icegiant (not ice_giant_hair) at level:x,z [0:46,28 0:49,32 0:57,35] (3 rows in the file)"
+sources = ["s289-n", "void-npc-ice-giant-hair"]
 status = "gap"
 see = "npcs/ice_giant_hair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-warrior"
 section = "spawns"
-claim = "Spawns of ice_warrior: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:36,45 0:38,39 0:40,47 0:41,54 0:45,40 0:48,47 +3]"
-sources = ["void-npc"]
+claim = "Spawns of ice_warrior inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,45 (line 22) 38,39 (line 23) 40,47 (line 24) 41,54 (line 25) 45,40 (line 26) 48,47 (line 28) 48,51 (line 29) 54,40 (line 31) 54,45 (line 32)]. The 289 map file for this square has no spawn named ice_warrior; it has rows named icewarrior (not ice_warrior) at level:x,z [0:36,45 0:38,39 0:40,47 0:41,54 0:44,32 0:45,40 0:48,47 0:48,51 0:49,30 0:54,40 0:54,45] (11 rows in the file)"
+sources = ["s289-n", "void-npc-ice-warrior"]
 status = "gap"
 see = "npcs/ice_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-warrior-2"
 section = "spawns"
-claim = "Spawns of ice_warrior_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:48,36 0:52,36]"
-sources = ["void-npc"]
+claim = "Spawns of ice_warrior_2 inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,36 (line 27) 52,36 (line 30)]. The 289 map file for this square has no spawn named ice_warrior_2"
+sources = ["s289-n", "void-npc-ice-warrior-2"]
 status = "gap"
 see = "npcs/ice_warrior_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant"
 section = "spawns"
-claim = "Spawns of icegiant: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:46,28 0:49,32 0:57,35]"
+claim = "Spawns of icegiant inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:46,28 0:49,32 0:57,35]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/icegiant"
-note = "IMPL GAP: 289 spawns not in 647: 0:46,28 0:49,32 0:57,35"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:46,28 0:49,32 0:57,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant-low-wanderrange"
 section = "spawns"
-claim = "Spawns of icegiant_low_wanderrange: 647 file 1. Tiles (level:x,z): 647 [0:53,37]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant_low_wanderrange. Void's spawn rows for this square have no row named icegiant_low_wanderrange; it has rows named ice_giant_beard (not icegiant_low_wanderrange) at Void local x,z (level: prefix only where the Void row has a level field) [53,37 (line 34)]"
+sources = ["s289-n", "void-npc-icegiant-low-wanderrange"]
 status = "gap"
 see = "npcs/icegiant_low_wanderrange"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icegiant-low-wanderrange2"
 section = "spawns"
-claim = "Spawns of icegiant_low_wanderrange2: 647 file 2. Tiles (level:x,z): 647 [0:49,37 0:57,35]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icegiant_low_wanderrange2; it has rows named icegiant (not icegiant_low_wanderrange2) at level:x,z [0:46,28 0:49,32 0:57,35] (3 rows in the file). Void's spawn rows for this square have no row named icegiant_low_wanderrange2; it has rows named ice_giant_hair (not icegiant_low_wanderrange2) at Void local x,z (level: prefix only where the Void row has a level field) [49,37 (line 33) 57,35 (line 35)]"
+sources = ["s289-n", "void-npc-icegiant-low-wanderrange2"]
 status = "gap"
 see = "npcs/icegiant_low_wanderrange2"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:49,37 0:57,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icewarrior"
 section = "spawns"
-claim = "Spawns of icewarrior: 647 file 9, 289 11. Tiles (level:x,z): 647 [0:36,45 0:38,39 0:40,47 0:41,54 0:45,40 0:48,47 +3]; 289 [0:36,45 0:38,39 0:40,47 0:41,54 0:44,32 0:45,40 +5]"
-sources = ["s289-n"]
+claim = "Spawns of icewarrior inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): 289 11. Tiles: 289 level:x,z [0:36,45 0:38,39 0:40,47 0:41,54 0:44,32 0:45,40 +5]"
+sources = ["s289-n", "void-npc-icewarrior"]
 status = "gap"
 see = "npcs/icewarrior"
 impl = "content/647/maps/n47_149.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:44,32 0:49,30"
+note = "ours (647 spawn file, impl): 9 at [0:36,45 0:38,39 0:40,47 0:41,54 0:45,40 0:48,47 +3]; IMPL GAP: 289 spawns not in 647: 0:44,32 0:49,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icewarrior-low-wanderrange"
 section = "spawns"
-claim = "Spawns of icewarrior_low_wanderrange: 647 file 2. Tiles (level:x,z): 647 [0:48,36 0:52,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named icewarrior_low_wanderrange. Void's spawn rows for this square have no row named icewarrior_low_wanderrange; it has rows named ice_warrior_2 (not icewarrior_low_wanderrange) at Void local x,z (level: prefix only where the Void row has a level field) [48,36 (line 27) 52,36 (line 30)]"
+sources = ["s289-n", "void-npc-icewarrior-low-wanderrange"]
 status = "gap"
 see = "npcs/icewarrior_low_wanderrange"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:48,36 0:52,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:17,7 0:55,18]"
-sources = ["void-npc"]
+claim = "Spawns of skeletal_wyvern inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,7 (line 42) 55,18 (line 48)]. The 289 map file for this square has no spawn named skeletal_wyvern"
+sources = ["s289-n", "void-npc-skeletal-wyvern"]
 status = "gap"
 see = "npcs/skeletal_wyvern"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern1"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern1: 647 file 2. Tiles (level:x,z): 647 [0:17,7 0:55,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeletal_wyvern1. Void's spawn rows for this square have no row named skeletal_wyvern1; it has rows named skeletal_wyvern (not skeletal_wyvern1) at Void local x,z (level: prefix only where the Void row has a level field) [17,7 (line 42) 55,18 (line 48)]"
+sources = ["s289-n", "void-npc-skeletal-wyvern1"]
 status = "gap"
 see = "npcs/skeletal_wyvern1"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:17,7 0:55,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern2"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern2: 647 file 2. Tiles (level:x,z): 647 [0:17,17 0:49,3]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeletal_wyvern2. Void's spawn rows for this square have no row named skeletal_wyvern2; it has rows named skeletal_wyvern_horns (not skeletal_wyvern2) at Void local x,z (level: prefix only where the Void row has a level field) [17,17 (line 43) 49,3 (line 47)]"
+sources = ["s289-n", "void-npc-skeletal-wyvern2"]
 status = "gap"
 see = "npcs/skeletal_wyvern2"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:17,17 0:49,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern3"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern3: 647 file 2. Tiles (level:x,z): 647 [0:25,18 0:37,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeletal_wyvern3. Void's spawn rows for this square have no row named skeletal_wyvern3; it has rows named skeletal_wyvern_double (not skeletal_wyvern3) at Void local x,z (level: prefix only where the Void row has a level field) [25,18 (line 44) 37,17 (line 46)]"
+sources = ["s289-n", "void-npc-skeletal-wyvern3"]
 status = "gap"
 see = "npcs/skeletal_wyvern3"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:25,18 0:37,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern4"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern4: 647 file 2. Tiles (level:x,z): 647 [0:31,5 0:58,9]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named skeletal_wyvern4. Void's spawn rows for this square have no row named skeletal_wyvern4; it has rows named skeletal_wyvern_single (not skeletal_wyvern4) at Void local x,z (level: prefix only where the Void row has a level field) [31,5 (line 45) 58,9 (line 49)]"
+sources = ["s289-n", "void-npc-skeletal-wyvern4"]
 status = "gap"
 see = "npcs/skeletal_wyvern4"
 impl = "content/647/maps/n47_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:31,5 0:58,9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern-double"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern_double: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:25,18 0:37,17]"
-sources = ["void-npc"]
+claim = "Spawns of skeletal_wyvern_double inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,18 (line 44) 37,17 (line 46)]. The 289 map file for this square has no spawn named skeletal_wyvern_double"
+sources = ["s289-n", "void-npc-skeletal-wyvern-double"]
 status = "gap"
 see = "npcs/skeletal_wyvern_double"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern-horns"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern_horns: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:17,17 0:49,3]"
-sources = ["void-npc"]
+claim = "Spawns of skeletal_wyvern_horns inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,17 (line 43) 49,3 (line 47)]. The 289 map file for this square has no spawn named skeletal_wyvern_horns"
+sources = ["s289-n", "void-npc-skeletal-wyvern-horns"]
 status = "gap"
 see = "npcs/skeletal_wyvern_horns"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-wyvern-single"
 section = "spawns"
-claim = "Spawns of skeletal_wyvern_single: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:31,5 0:58,9]"
-sources = ["void-npc"]
+claim = "Spawns of skeletal_wyvern_single inside this mapsquare (world x 3008-3071, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,5 (line 45) 58,9 (line 49)]. The 289 map file for this square has no spawn named skeletal_wyvern_single"
+sources = ["s289-n", "void-npc-skeletal-wyvern-single"]
 status = "gap"
 see = "npcs/skeletal_wyvern_single"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

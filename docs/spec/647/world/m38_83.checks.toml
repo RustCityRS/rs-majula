@@ -1,0 +1,417 @@
+[[checks]]
+fact = "npc-beny-easter-2009"
+claim_hash = "6ef10999c3"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 14: { id = 'beny_easter_2009', x = 2451, y = 5337 }. Local x,z = 2451-2432 = 19, 5337-5312 = 25. Only beny_easter_2009 row in the file, so Void 1. No level field, so no prefix. Numbers: 2432/2495/5312/5375 are the mapsquare 38,83 bounds (38*64, 83*64) used for the offset, not stated in the row; 1, 19, 25, line 14 all match. Void code only, not 2011; no date judgement applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-big-ben-easter"
+claim_hash = "0d32faff8a"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 16: { id = 'big_ben_easter', x = 2449, y = 5334 }. Local x,z = 2449-2432 = 17, 5334-5312 = 22. Only big_ben_easter row in the file, so Void 1. No level field. Numbers: bounds as above (mapsquare arithmetic); 1, 17, 22, line 16 all match. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bubbles-easter-2009"
+claim_hash = "83c5af2884"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 15: { id = 'bubbles_easter_2009', x = 2451, y = 5336 }. Local x,z = 2451-2432 = 19, 5336-5312 = 24. Only bubbles_easter_2009 row, so Void 1. No level field. Numbers: bounds as above (mapsquare arithmetic); 1, 19, 24, line 15 all match. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cockroach-easter-2008"
+claim_hash = "9c6ad434eb"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 lines 56-66 are cockroach_easter_2008 rows. Lines 56-63 have y 5259-5296 (below 5312, outside the square). In-square rows: line 64 { x = 2477, y = 5319 } -> 45,7; line 65 { x = 2481, y = 5337 } -> 49,25; line 66 { x = 2488, y = 5327 } -> 56,15. Void 3 matches. No level field. Numbers: 3, 45, 7, 49, 25, 56, 15, lines 64/65/66 all match; bounds as above. Void code only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bird-easter"
+claim_hash = "dbdd36a478"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 17: { id = easter_bird_easter, x = 2460, y = 5331 }; the only easter_bird_easter row. Numbers: Void 1 (one row), line 17, x 2460 and y 5331 are inside the square; local 28,19 = 2460-2432 and 5331-5312. The bounds 2432-2495 and 5312-5375 are not in the file; they come from the mapsquare (38,83) frame in the feature name. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter"
+claim_hash = "1cd8f93f0e"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 7: { id = easter_bunny_jr_easter, x = 2447, y = 5356 }; the only row with this exact id. Numbers: Void 1, line 7, local 15,44 = 2447-2432 and 5356-5312; coordinates inside the square. Bounds are the mapsquare frame, not in the file. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter-2"
+claim_hash = "b962838941"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 8: { id = easter_bunny_jr_easter_2, x = 2458, y = 5331 }; the only row with this id. Numbers: Void 1, line 8, local 26,19 = 2458-2432 and 5331-5312; coordinates inside the square. Bounds are the mapsquare frame, not in the file. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter-3"
+claim_hash = "981de59066"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 9: { id = easter_bunny_jr_easter_3, x = 2461, y = 5340 }; the only row with this id. Numbers: Void 1, line 9, local 29,28 = 2461-2432 and 5340-5312; coordinates inside the square. Bounds are the mapsquare frame, not in the file. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter-4"
+claim_hash = "037a90966c"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 10: { id = easter_bunny_jr_easter_4, x = 2448, y = 5331 }; the only row with this id. Numbers: Void 1, line 10, local 16,19 = 2448-2432 and 5331-5312; coordinates inside the square. Bounds are the mapsquare frame, not in the file. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter-5"
+claim_hash = "36073fc2fa"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 11: { id = easter_bunny_jr_easter_5, x = 2459, y = 5324 } -> local 27,12 (2459-2432, 5324-5312); one row for this id (count 1); no level field. Claimed 1, 27, 12, line 11 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-bunny-jr-easter-6"
+claim_hash = "cd868d32d0"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 12: { id = easter_bunny_jr_easter_6, x = 2464, y = 5355 } -> local 32,43 (2464-2432, 5355-5312); one row (count 1); no level field. Claimed 1, 32, 43, line 12 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-impling-easter"
+claim_hash = "354f656762"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 18: { id = easter_impling_easter, x = 2478, y = 5348 } -> local 46,36 (2478-2432, 5348-5312); one row (count 1); no level field. Claimed 1, 46, 36, line 18 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-impling-easter-2"
+claim_hash = "31deddc2b7"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 19: { id = easter_impling_easter_2, x = 2476, y = 5320 } -> local 44,8 (2476-2432, 5320-5312); one row (count 1); no level field. Claimed 1, 44, 8, line 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-impling-easter-3"
+claim_hash = "cace32c3ac"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 20: { id = easter_impling_easter_3, x = 2491, y = 5326 } -> local 59,14 (2491-2432, 5326-5312); one row (count 1); no level field. Claimed 1, 59, 14, line 20 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-impling-easter-4"
+claim_hash = "afa143ac89"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 21: { id = easter_impling_easter_4, x = 2488, y = 5346 } -> local 56,34 (2488-2432, 5346-5312); one row (count 1); no level field. Claimed 1, 56, 34, line 21 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter-impling-easter-5"
+claim_hash = "c801adffb0"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 22: { id = easter_impling_easter_5, x = 2475, y = 5341 } -> local 43,29 (2475-2432, 5341-5312); one row (count 1); no level field. Claimed 1, 43, 29, line 22 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fluffy-easter-2009"
+claim_hash = "4151b372df"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 13: { id = fluffy_easter_2009, x = 2451, y = 5338 } -> local 19,26 (2451-2432, 5338-5312); one row (count 1); no level field. Claimed 1, 19, 26, line 13 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-manager-easter"
+claim_hash = "0dcc3f0360"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 28: { id = impling_manager_easter, x = 2453, y = 5326 } -> local 21,14 (2453-2432, 5326-5312); one row (count 1); no level field. Claimed 1, 21, 14, line 28 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-worker-easter"
+claim_hash = "e85edf2a15"
+result = "ok"
+detail = "void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml@e235f58 line 24: { id = impling_worker_easter, x = 2460, y = 5324 } -> local 28,12 (2460-2432, 5324-5312); one row (count 1); no level field. Claimed 1, 28, 12, line 24 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-worker-easter-2"
+claim_hash = "2d300b7014"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml line 29: impling_worker_easter_2 at x=2456,y=5340 -> local (24,28). Only in-bounds row for this id (bounds 2432-2495, 5312-5375). Count 1 matches. Numbers checked: 1, 24, 28, line 29, 2432, 2495, 5312, 5375 all found. No level field on the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-worker-easter-3"
+claim_hash = "6e91b94735"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml line 23: impling_worker_easter_3 at x=2456,y=5324 -> local (24,12). Only in-bounds row for this id. Count 1 matches. Numbers checked: 1, 24, 12, line 23, 2432, 2495, 5312, 5375 all found. No level field on the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-impling-worker-easter-4"
+claim_hash = "fb9036d730"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml lines 25-27: impling_worker_easter_4 at (2454,5320)->(22,8) line 25; (2458,5320)->(26,8) line 26; (2461,5320)->(29,8) line 27. Count 3 matches. Numbers checked: 3, 22, 26, 29, 8, lines 25/26/27, 2432, 2495, 5312, 5375 all found. No level field on the rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mouse-easter-2008"
+claim_hash = "e9e8a2fa03"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml lines 52-55: mouse_easter_2008 at (2479,5347)->(47,35) line 52; (2483,5336)->(51,24) line 53; (2485,5327)->(53,15) line 54; (2487,5346)->(55,34) line 55. Lines 44-51 fall outside y 5312-5375 and are excluded. Count 4 matches. Numbers checked: 4, 47, 35, 51, 24, 53, 15, 55, 34, lines 52-55, 2432, 2495, 5312, 5375 all found. No level field on the rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-easter-2008"
+claim_hash = "845ed8cf05"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml lines 38-39: rat_easter_2008 at (2477,5328)->(45,16) line 38; (2480,5323)->(48,11) line 39. Lines 30-37 fall outside the bounds. rat_2_easter_2008 rows are a different id and excluded. Count 2 matches. Numbers checked: 2, 45, 16, 48, 11, lines 38/39, 2432, 2495, 5312, 5375 all found. No level field on the rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snail-easter-2008"
+claim_hash = "3d89fe3d59"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml line 99: snail_easter_2008 at (2491,5325)->(59,13). Lines 90-98 fall outside the bounds. Count 1 matches. Numbers checked: 1, 59, 13, line 99, 2432, 2495, 5312, 5375 all found. No level field on the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-easter-2008"
+claim_hash = "f6a5a47dce"
+result = "ok"
+detail = "void e235f58 easter_2009.npc-spawns.toml lines 84-89: spider_easter_2008 at (2476,5336)->(44,24) line 84; (2481,5329)->(49,17) line 86 (2481,5325)->(49,13) line 85; (2482,5333)->(50,21) line 87; (2484,5342)->(52,30) line 88; (2485,5337)->(53,25) line 89. Lines 67-83 fall outside the bounds. Count 6 matches. Numbers checked: 6, 44, 24, 49, 13, 17, 50, 21, 52, 30, 53, 25, lines 84-89, 2432, 2495, 5312, 5375 all found. No level field on the rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-easter08-cockroach"
+claim_hash = "afea97f1eb"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (read from the working tree at ~/src/void; e235f58 not re-checked, Bash unavailable). No row id easter08_cockroach exists in the file. Rows cockroach_easter_2008 in bounds: line 64 (x 2477, y 5319), line 65 (x 2481, y 5337), line 66 (x 2488, y 5327); the other cockroach rows (lines 56-63) have y 5259-5290, outside the square. Line numbers and world coords match. The claim's local coords 45,7 / 49,25 / 56,15 are world minus (2432, 5312); the file does not print them, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-mousey"
+claim_hash = "447ea9b217"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter08_mousey exists. mouse_easter_2008 in bounds: line 52 (2479, 5347), line 53 (2483, 5336), line 54 (2485, 5327), line 55 (2487, 5346). Line numbers and world coords match. The local coords 47,35 / 51,24 / 53,15 / 55,34 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-rat"
+claim_hash = "dddea05f98"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter08_rat exists. rat_easter_2008 in bounds: line 38 (2477, 5328), line 39 (2480, 5323). Line numbers and world coords match. The local coords 45,16 / 48,11 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-snails"
+claim_hash = "f52ff81fe5"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter08_snails exists. snail_easter_2008 in bounds: line 99 (2491, 5325). Line number and world coords match. The local coords 59,13 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter08-spider"
+claim_hash = "6bc96999a7"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter08_spider exists. spider_easter_2008 in bounds: line 84 (2476, 5336), 85 (2481, 5325), 86 (2481, 5329), 87 (2482, 5333), 88 (2484, 5342), 89 (2485, 5337). Line numbers and world coords match. The local coords 44,24 / 49,13 / 49,17 / 50,21 / 52,30 / 53,25 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-bird"
+claim_hash = "ce994d1522"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter09_bird exists. easter_bird_easter at line 17 (x 2460, y 5331), which matches world coords. The local coords 28,19 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-bird"
+claim_hash = "17ef15d0c6"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter09_ebjr_bird exists. easter_bunny_jr_easter_2 at line 8 (x 2458, y 5331), which matches world coords. The local coords 26,19 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-eggs"
+claim_hash = "35bc5ea457"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter09_ebjr_eggs exists. easter_bunny_jr_easter_5 at line 11 (x 2459, y 5324), which matches world coords. The local coords 27,12 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-incubator"
+claim_hash = "381aee98a1"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter09_ebjr_incubator exists. easter_bunny_jr_easter_3 at line 9 (x 2461, y 5340), which matches world coords. The local coords 29,28 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-lazing"
+claim_hash = "9a7e7812ee"
+result = "unsupported"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml (working tree, e235f58 not re-checked). No row id easter09_ebjr_lazing exists. easter_bunny_jr_easter at line 7 (x 2447, y 5356), which matches world coords. The local coords 15,44 are world minus (2432, 5312) and are not printed in the file, so they are unsupported."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-office"
+claim_hash = "98bf550bc8"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 12: easter_bunny_jr_easter_6 at x=2464,y=5355 -> local 32,43. No easter09 row in file (0 matches). Numbers 32, 43, line 12 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-ebjr-squirrel"
+claim_hash = "6ec2671098"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 10: easter_bunny_jr_easter_4 at x=2448,y=5331 -> local 16,19. No easter09 row in file (0 matches). Numbers 16, 19, line 10 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling1"
+claim_hash = "29640b2f93"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 18: easter_impling_easter at x=2478,y=5348 -> local 46,36. No easter09 row in file (0 matches). Numbers 46, 36, line 18 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling2"
+claim_hash = "523f649f26"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 19: easter_impling_easter_2 at x=2476,y=5320 -> local 44,8. No easter09 row in file (0 matches). Numbers 44, 8, line 19 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling3"
+claim_hash = "aafca4c2fd"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 20: easter_impling_easter_3 at x=2491,y=5326 -> local 59,14. No easter09 row in file (0 matches). Numbers 59, 14, line 20 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling4"
+claim_hash = "66293a0952"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 21: easter_impling_easter_4 at x=2488,y=5346 -> local 56,34. No easter09 row in file (0 matches). Numbers 56, 34, line 21 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling5"
+claim_hash = "2c2baf7fdb"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 22: easter_impling_easter_5 at x=2475,y=5341 -> local 43,29. No easter09 row in file (0 matches). Numbers 43, 29, line 22 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling-buttons"
+claim_hash = "54cc51727d"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 24: impling_worker_easter at x=2460,y=5324 -> local 28,12. No easter09 row in file (0 matches). Numbers 28, 12, line 24 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling-floor-manager"
+claim_hash = "1845a066e8"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml line 28: impling_manager_easter at x=2453,y=5326 -> local 21,14. No easter09 row in file (0 matches). Numbers 21, 14, line 28 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling-generic"
+claim_hash = "140ca77b35"
+result = "ok"
+detail = "Void easter_2009.npc-spawns.toml lines 25, 26, 27: impling_worker_easter_4 at x=2454,y=5320 -> 22,8; x=2458,y=5320 -> 26,8; x=2461,y=5320 -> 29,8. No easter09 row in file (0 matches). Numbers 22,8 / 26,8 / 29,8 and lines 25/26/27 match. Working-tree copy; commit e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling-incubator-worker"
+claim_hash = "2882ad7ab4"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 29: { id = \"impling_worker_easter_2\", x = 2456, y = 5340 }. Local = (2456-2432, 5340-5312) = [24,28]. No row named easter09_impling_incubator_worker (grep for easter09|impling_incubator in the file: no matches). Rows have no level field. Checked the working-tree file; Bash was disabled, so commit e235f58 was not checked against the working tree."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-impling-painting"
+claim_hash = "f5ce6c7118"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 23: { id = \"impling_worker_easter_3\", x = 2456, y = 5324 }. Local = (2456-2432, 5324-5312) = [24,12]. No row named easter09_impling_painting (grep: no matches). Rows have no level field. Working-tree file only; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-beny"
+claim_hash = "4881c7c8d8"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 14: { id = \"beny_easter_2009\", x = 2451, y = 5337 }. Local = (2451-2432, 5337-5312) = [19,25]. No row named easter09_squirrel_beny (grep: no matches). Rows have no level field. Working-tree file only; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-boss"
+claim_hash = "3ba679158a"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 16: { id = \"big_ben_easter\", x = 2449, y = 5334 }. Local = (2449-2432, 5334-5312) = [17,22]. No row named easter09_squirrel_boss (grep: no matches). Rows have no level field. Working-tree file only; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-bubbles"
+claim_hash = "c8a309c56d"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 15: { id = \"bubbles_easter_2009\", x = 2451, y = 5336 }. Local = (2451-2432, 5336-5312) = [19,24]. No row named easter09_squirrel_bubbles (grep: no matches). Rows have no level field. Working-tree file only; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-easter09-squirrel-fluffy"
+claim_hash = "23ff456fe9"
+result = "ok"
+detail = "Void data/activity/event/easter/easter_2009/easter_2009.npc-spawns.toml line 13: { id = \"fluffy_easter_2009\", x = 2451, y = 5338 }. Local = (2451-2432, 5338-5312) = [19,26]. No row named easter09_squirrel_fluffy (grep: no matches). Rows have no level field. Working-tree file only; e235f58 not checked (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

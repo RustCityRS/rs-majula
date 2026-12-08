@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-boulder-upass"
+claim_hash = "c509a1cd3b"
+result = "ok"
+detail = "289 content/289/maps/n37_149.jm2 line 1: \"0 28 59: boulder_upass\". That is one spawn, level 0, x 28, z 59, which matches the claim's [0:28,59]. The level x z reading is consistent with the repo's own comments on jm2 lines (e.g. rs-engine/rs-test/tests/black_knights_fortress.rs:21, \"level 0, 18,51\")."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-boulder-underground-pass"
+claim_hash = "cd8c94c7a7"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml line 254: { id = \"boulder_underground_pass\", x = 2396, y = 9595 }, a single row with no level field. Local tile = (2396-2368, 9595-9536) = (28, 59), inside this mapsquare. Grep of the whole Void data tree finds only this one spawn of boulder_underground_pass, matching 'Void 1'. Numbers checked: 28 and 59 (local x,z) match; line 254 matches; count 1 matches. Void code is later than the build date, cited on purpose, so no source-late mark. The 289 source (n37_149.jm2 row '0 28 59: boulder_upass') uses a different name and was not used to judge this fact."
+checked = "2026-12-08"
+by = "haiku-5.5"

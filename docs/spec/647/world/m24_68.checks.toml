@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-baby-black-dragon"
+claim_hash = "312650c1e6"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml line 4: { id = \"baby_black_dragon\", x = 1542, y = 4393 }. Local with base 1536,4352: [6,41]. Only one baby_black_dragon row in the file, so Void 1 matches. Read from the working-tree copy; could not check the e235f58 commit (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon"
+claim_hash = "c45be33075"
+result = "ok"
+detail = "void evil_chicken_lair.npc-spawns.toml line 8: { id = \"black_dragon\", x = 1564, y = 4376 }. Local: [28,24]. One row, so Void 1 matches. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-evil-chicken-lair"
+claim_hash = "7fb6519c07"
+result = "ok"
+detail = "void evil_chicken_lair.npc-spawns.toml line 5: { id = \"black_dragon_evil_chicken_lair\", x = 1563, y = 4359 }. Local: [27,7]. One row, so Void 1 matches. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-evil-chicken-lair-2"
+claim_hash = "17ece560bc"
+result = "ok"
+detail = "void evil_chicken_lair.npc-spawns.toml line 6: { id = \"black_dragon_evil_chicken_lair_2\", x = 1558, y = 4370 }. Local: [22,18]. One row, so Void 1 matches. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-evil-chicken-lair-3"
+claim_hash = "80ba140c08"
+result = "ok"
+detail = "void evil_chicken_lair.npc-spawns.toml line 7: { id = \"black_dragon_evil_chicken_lair_3\", x = 1552, y = 4359 }. Local: [16,7]. One row, so Void 1 matches. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kklik"
+claim_hash = "659e563ee1"
+result = "ok"
+detail = "void evil_chicken_lair.npc-spawns.toml line 3: { id = \"kklik\", x = 1560, y = 4401, direction = \"NORTH\" }. Local: [24,49]. One row, so Void 1 matches. Working-tree copy; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-dragon3"
+claim_hash = "47684d602e"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58: no row with id black_dragon3 (grep for black_dragon/chickenquest finds none). Line 5 is black_dragon_evil_chicken_lair at x=1563, y=4359, which is local 27,7 against origin 1536,4352. Bounds 1536/4352 come from the square header, not the file. Numbers checked: 3, 27, 7, 5; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon4"
+claim_hash = "36bcaf07f9"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58: no row with id black_dragon4. Line 6 is black_dragon_evil_chicken_lair_2 at x=1558, y=4370, which is local 22,18 against origin 1536,4352. Bounds 1536/4352 come from the square header, not the file. Numbers checked: 4, 6, 22, 18; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon5"
+claim_hash = "1250381449"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58: no row with id black_dragon5. Line 7 is black_dragon_evil_chicken_lair_3 at x=1552, y=4359, which is local 16,7 against origin 1536,4352. Bounds 1536/4352 come from the square header, not the file. Numbers checked: 5, 7, 16, 7; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chickenquest-baby-black-dragon"
+claim_hash = "1d34a3d5ac"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/evil_chicken_lair/evil_chicken_lair.npc-spawns.toml@e235f58: no row with id chickenquest_baby_black_dragon. Line 4 is baby_black_dragon at x=1542, y=4393, which is local 6,41 against origin 1536,4352. Bounds 1536/4352 come from the square header, not the file. Numbers checked: 4, 6, 41; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

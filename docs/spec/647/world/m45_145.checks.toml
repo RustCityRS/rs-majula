@@ -1,0 +1,146 @@
+[[checks]]
+fact = "npc-zqskeleton-armed"
+claim_hash = "acdcf28ad9"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2 lines 1 and 7 place zqskeleton_armed at 0 6 13 and 0 37 24. No other zqskeleton_armed line in the file, so the count is 2 and the tiles match the claim. 289 is later code, cited to fill the gap; judged on content only. Not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqskeleton-unarmed"
+claim_hash = "f3e08272ef"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2 lines 2, 8 and 11 place zqskeleton_unarmed at 0 6 14, 0 37 25 and 0 51 37. No other zqskeleton_unarmed line in the file, so the count is 3 and the tiles match the claim. 289 is later code, cited to fill the gap; judged on content only. Not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed"
+claim_hash = "961889732e"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2 lines 4, 5, 6, 9, 10, 13, 14, 15, 16 and 18 place zqzombie_armed at 0 12 32, 0 17 41, 0 17 42, 0 44 12, 0 50 14, 0 53 14, 0 54 5, 0 54 29, 0 54 37 and 0 57 21. That is 10, matching the claim. The claim's '+4' stands for 0:54,5, 0:54,29, 0:54,37 and 0:57,21. 289 is later code, cited to fill the gap; judged on content only. Not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed"
+claim_hash = "086223f6c1"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2 lines 3, 12 and 17 place zqzombie_unarmed at 0 7 32, 0 53 3 and 0 57 19. No other zqzombie_unarmed line in the file, so the count is 3 and the tiles match the claim. 289 is later code, cited to fill the gap; judged on content only. Not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves"
+claim_hash = "ce04738447"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 2: undead_one_kharazi_caves x=2917 y=9305 gives local 37,25 (in bounds). Lines 3-4 are out of bounds (y=9356, 9381). Count 1 matches. Rows have no level field, so no level prefix. 289 n45_145.jm2: no undead_one_kharazi_caves; zqskeleton_unarmed at 0:6,14 (line 2), 0:37,25 (line 8), 0:51,37 (line 11), 3 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-2"
+claim_hash = "0fa88966df"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 5: undead_one_kharazi_caves_2 x=2886 y=9293 gives local 6,13 (in bounds). Lines 6-7 are out of bounds (y=9366, 9349). Count 1 matches. 289 n45_145.jm2: no undead_one_kharazi_caves_2; zqskeleton_armed at 0:6,13 (line 1) and 0:37,24 (line 7), 2 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-3"
+claim_hash = "be2a7bf4cb"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 17: undead_one_kharazi_caves_3 x=2886 y=9294 gives local 6,14. Line 18: x=2931 y=9317 gives local 51,37. Both in bounds. Lines 19-20 are out of bounds (y=9349, 9368). Count 2 matches. 289 n45_145.jm2: no undead_one_kharazi_caves_3; zqskeleton_unarmed at 0:6,14 (line 2), 0:37,25 (line 8), 0:51,37 (line 11), 3 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-kharazi-caves-4"
+claim_hash = "9949076a0e"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 21: undead_one_kharazi_caves_4 x=2917 y=9304 gives local 37,24 (in bounds). Lines 22-23 are out of bounds (y=9384, 9362). Count 1 matches. 289 n45_145.jm2: no undead_one_kharazi_caves_4; zqskeleton_armed at 0:6,13 (line 1) and 0:37,24 (line 7), 2 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village"
+claim_hash = "b48be79331"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 8: undead_one_shilo_village x=2887 y=9312 gives local 7,32 (in bounds). Lines 9-10 are out of bounds (y=9376, 9354). Count 1 matches. 289 n45_145.jm2: no undead_one_shilo_village; zqzombie_unarmed at 0:7,32 (line 3), 0:53,3 (line 12), 0:57,19 (line 17), 3 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-2"
+claim_hash = "90a84bc353"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml lines 11-14 are in bounds: line 11 x=2892 y=9312 gives 12,32; line 12 x=2924 y=9292 gives 44,12; line 13 x=2934 y=9285 gives 54,5; line 14 x=2937 y=9301 gives 57,21. Lines 15-16 are out of bounds (y=9365, 9353). Count 4 matches. 289 n45_145.jm2: no undead_one_shilo_village_2; zqzombie_armed at 10 tiles (lines 4, 5, 6, 9, 10, 13, 14, 15, 16, 18), matching the claim's list. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-3"
+claim_hash = "2c4435b9b3"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 24: undead_one_shilo_village_3 x=2933 y=9283 gives local 53,3 (in bounds). Lines 25-26 are out of bounds (y=9363, 9355). Count 1 matches. 289 n45_145.jm2: no undead_one_shilo_village_3; zqzombie_unarmed at 0:7,32, 0:53,3, 0:57,19, 3 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-4"
+claim_hash = "4a0849d06e"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml line 27: undead_one_shilo_village_4 x=2937 y=9299 gives local 57,19 (in bounds). Lines 28-29 are out of bounds (y=9358, 9348). Count 1 matches. 289 n45_145.jm2: no undead_one_shilo_village_4; zqzombie_unarmed at 0:7,32, 0:53,3, 0:57,19, 3 rows. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-5"
+claim_hash = "aa8d8b417e"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml lines 30-32 are in bounds: line 30 x=2897 y=9322 gives 17,42; line 31 x=2930 y=9294 gives 50,14; line 32 x=2934 y=9309 gives 54,29. Lines 33-34 are out of bounds (y=9360, 9347). Count 3 matches. 289 n45_145.jm2: no undead_one_shilo_village_5; zqzombie_armed at 10 tiles, matching the claim's list. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-6"
+claim_hash = "efc7435d6d"
+result = "ok"
+detail = "Void kharazi_caves.npc-spawns.toml lines 35-37 are in bounds: line 35 x=2897 y=9321 gives 17,41; line 36 x=2933 y=9294 gives 53,14; line 37 x=2934 y=9317 gives 54,37. Lines 38-39 are out of bounds (y=9355, 9354). Count 3 matches. 289 n45_145.jm2: no undead_one_shilo_village_6; zqzombie_armed at 10 tiles, matching the claim's list. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed2"
+claim_hash = "e371eeb5c1"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2: no zqzombie_armed2 name; 10 zqzombie_armed rows at 12,32 17,41 17,42 44,12 50,14 53,14 54,5 54,29 54,37 57,21 (lines 4-18). Void data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58: no zq* names; lines 30 (2897,9322 = 17,42), 31 (2930,9294 = 50,14), 32 (2934,9309 = 54,29) are undead_one_shilo_village_5. Numbers checked: 10 rows, 0 level, all coords, lines 30/31/32 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed3"
+claim_hash = "2c5e608eee"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2: no zqzombie_armed3 name; same 10 zqzombie_armed rows (lines 4-18). Void kharazi_caves.npc-spawns.toml@e235f58: no zq* names; lines 35 (2897,9321 = 17,41), 36 (2933,9294 = 53,14), 37 (2934,9317 = 54,37) are undead_one_shilo_village_6. Numbers checked: 10 rows, 0 level, all coords, lines 35/36/37 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed2"
+claim_hash = "7f429e50a9"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2: no zqzombie_unarmed2 name; 3 zqzombie_unarmed rows at 7,32 (line 3), 53,3 (line 12), 57,19 (line 17). Void kharazi_caves.npc-spawns.toml@e235f58: no zq* names; line 24 (2933,9283 = 53,3) is undead_one_shilo_village_3. Numbers checked: 3 rows, 0 level, all coords, line 24 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed3"
+claim_hash = "405456d2a2"
+result = "ok"
+detail = "289 content/289/maps/n45_145.jm2: no zqzombie_unarmed3 name; 3 zqzombie_unarmed rows at 7,32 (line 3), 53,3 (line 12), 57,19 (line 17). Void kharazi_caves.npc-spawns.toml@e235f58: no zq* names; line 27 (2937,9299 = 57,19) is undead_one_shilo_village_4. Numbers checked: 3 rows, 0 level, all coords, line 27 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"

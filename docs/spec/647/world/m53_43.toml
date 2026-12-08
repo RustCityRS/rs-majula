@@ -30,7 +30,82 @@ kind = "cache"
 ref = "loc:water_source_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crocodile-6779"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile-ullek"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kerner"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lead-archaeologist-abigail"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-locust-lancer-ullek"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-locust-ranger-ullek"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-archaeo-1"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-archaeo-2"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-archer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-insectoid-lancer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-locust"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-locust-bow"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-locust-lance"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-lancer"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-locust-ullek"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scabaras-ranger"
 kind = "void"
 ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
 
@@ -72,151 +147,167 @@ impl = "content/647/maps/l53_43.jm2:1"
 [[facts]]
 id = "npc-crocodile-6779"
 section = "spawns"
-claim = "Spawns of crocodile_6779: 647 file 6. Tiles (level:x,z): 647 [0:0,7 0:16,11 0:18,34 0:28,26 0:35,40 0:37,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named crocodile_6779; it has rows named crocodile_ullek (not crocodile_6779) at Void local x,z (level: prefix only where the Void row has a level field) [0,7 (line 42) 16,11 (line 43) 18,34 (line 44) 28,26 (line 45) 35,40 (line 46) 37,50 (line 47)]"
+sources = ["void-npc-crocodile-6779"]
+status = "gap"
 see = "npcs/crocodile_6779"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:0,7 0:16,11 0:18,34 0:28,26 0:35,40 0:37,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crocodile-ullek"
 section = "spawns"
-claim = "Spawns of crocodile_ullek: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:0,7 0:16,11 0:18,34 0:28,26 0:35,40 0:37,50]"
-sources = ["void-npc"]
+claim = "Spawns of crocodile_ullek inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,7 (line 42) 16,11 (line 43) 18,34 (line 44) 28,26 (line 45) 35,40 (line 46) 37,50 (line 47)]"
+sources = ["void-npc-crocodile-ullek"]
 status = "gap"
 see = "npcs/crocodile_ullek"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kerner"
 section = "spawns"
-claim = "Spawns of kerner: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:16,61]"
-sources = ["void-npc"]
+claim = "Spawns of kerner inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:16,61 (line 49)]"
+sources = ["void-npc-kerner"]
 status = "gap"
 see = "npcs/kerner"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lead-archaeologist-abigail"
 section = "spawns"
-claim = "Spawns of lead_archaeologist_abigail: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:17,60]"
-sources = ["void-npc"]
+claim = "Spawns of lead_archaeologist_abigail inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:17,60 (line 48)]"
+sources = ["void-npc-lead-archaeologist-abigail"]
 status = "gap"
 see = "npcs/lead_archaeologist_abigail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-locust-lancer-ullek"
 section = "spawns"
-claim = "Spawns of locust_lancer_ullek: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,58]"
-sources = ["void-npc"]
+claim = "Spawns of locust_lancer_ullek inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,58 (line 29)]"
+sources = ["void-npc-locust-lancer-ullek"]
 status = "gap"
 see = "npcs/locust_lancer_ullek"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-locust-ranger-ullek"
 section = "spawns"
-claim = "Spawns of locust_ranger_ullek: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,54]"
-sources = ["void-npc"]
+claim = "Spawns of locust_ranger_ullek inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,54 (line 30)]"
+sources = ["void-npc-locust-ranger-ullek"]
 status = "gap"
 see = "npcs/locust_ranger_ullek"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scab-archaeo-1"
 section = "spawns"
-claim = "Spawns of scab_archaeo_1: 647 file 1. Tiles (level:x,z): 647 [1:17,60]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_archaeo_1; it has rows named lead_archaeologist_abigail (not scab_archaeo_1) at Void local x,z (level: prefix only where the Void row has a level field) [1:17,60 (line 48)]"
+sources = ["void-npc-scab-archaeo-1"]
+status = "gap"
 see = "npcs/scab_archaeo_1"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:17,60]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-archaeo-2"
 section = "spawns"
-claim = "Spawns of scab_archaeo_2: 647 file 1. Tiles (level:x,z): 647 [1:16,61]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_archaeo_2; it has rows named kerner (not scab_archaeo_2) at Void local x,z (level: prefix only where the Void row has a level field) [1:16,61 (line 49)]"
+sources = ["void-npc-scab-archaeo-2"]
+status = "gap"
 see = "npcs/scab_archaeo_2"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:16,61]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-archer"
 section = "spawns"
-claim = "Spawns of scab_insectoid_archer: 647 file 1. Tiles (level:x,z): 647 [0:47,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_archer; it has rows named scabaras_ranger (not scab_insectoid_archer) at Void local x,z (level: prefix only where the Void row has a level field) [47,56 (line 25)]"
+sources = ["void-npc-scab-insectoid-archer"]
+status = "gap"
 see = "npcs/scab_insectoid_archer"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-insectoid-lancer"
 section = "spawns"
-claim = "Spawns of scab_insectoid_lancer: 647 file 1. Tiles (level:x,z): 647 [0:43,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_insectoid_lancer; it has rows named scabaras_lancer (not scab_insectoid_lancer) at Void local x,z (level: prefix only where the Void row has a level field) [43,56 (line 26)]"
+sources = ["void-npc-scab-insectoid-lancer"]
+status = "gap"
 see = "npcs/scab_insectoid_lancer"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-locust"
 section = "spawns"
-claim = "Spawns of scab_locust: 647 file 2. Tiles (level:x,z): 647 [0:49,58 0:53,61]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_locust; it has rows named scabaras_locust_ullek (not scab_locust) at Void local x,z (level: prefix only where the Void row has a level field) [49,58 (line 27) 53,61 (line 28)]"
+sources = ["void-npc-scab-locust"]
+status = "gap"
 see = "npcs/scab_locust"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:49,58 0:53,61]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-locust-bow"
 section = "spawns"
-claim = "Spawns of scab_locust_bow: 647 file 1. Tiles (level:x,z): 647 [0:48,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_locust_bow; it has rows named locust_ranger_ullek (not scab_locust_bow) at Void local x,z (level: prefix only where the Void row has a level field) [48,54 (line 30)]"
+sources = ["void-npc-scab-locust-bow"]
+status = "gap"
 see = "npcs/scab_locust_bow"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-locust-lance"
 section = "spawns"
-claim = "Spawns of scab_locust_lance: 647 file 1. Tiles (level:x,z): 647 [0:40,58]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares) have no row named scab_locust_lance; it has rows named locust_lancer_ullek (not scab_locust_lance) at Void local x,z (level: prefix only where the Void row has a level field) [40,58 (line 29)]"
+sources = ["void-npc-scab-locust-lance"]
+status = "gap"
 see = "npcs/scab_locust_lance"
 impl = "content/647/maps/n53_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,58]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scabaras-lancer"
 section = "spawns"
-claim = "Spawns of scabaras_lancer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,56]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_lancer inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,56 (line 26)]"
+sources = ["void-npc-scabaras-lancer"]
 status = "gap"
 see = "npcs/scabaras_lancer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scabaras-locust-ullek"
 section = "spawns"
-claim = "Spawns of scabaras_locust_ullek: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:49,58 0:53,61]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_locust_ullek inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,58 (line 27) 53,61 (line 28)]"
+sources = ["void-npc-scabaras-locust-ullek"]
 status = "gap"
 see = "npcs/scabaras_locust_ullek"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scabaras-ranger"
 section = "spawns"
-claim = "Spawns of scabaras_ranger: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,56]"
-sources = ["void-npc"]
+claim = "Spawns of scabaras_ranger inside this mapsquare (world x 3392-3455, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,56 (line 25)]"
+sources = ["void-npc-scabaras-ranger"]
 status = "gap"
 see = "npcs/scabaras_ranger"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

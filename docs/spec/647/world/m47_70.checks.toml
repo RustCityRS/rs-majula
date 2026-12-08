@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-butterfly-enchanted-valley"
+claim_hash = "b2fbe9aaf5"
+result = "ok"
+detail = "void data/area/realm/enchanted_valley/enchanted_valley.npc-spawns.toml line 11: { id = \"butterfly_enchanted_valley\", x = 3025, y = 4513 }. Local x = 3025-3008 = 17, local z = 4513-4480 = 33 -> (17,33). Count in bounds = 1. Numbers checked: 1, 17, 33 (and bounds 3008/4480). Read from working tree; e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-enchanted-valley-2"
+claim_hash = "ef1f455a2f"
+result = "ok"
+detail = "void data/area/realm/enchanted_valley/enchanted_valley.npc-spawns.toml line 12: { id = \"butterfly_enchanted_valley_2\", x = 3031, y = 4493 }. Local x = 3031-3008 = 23, local z = 4493-4480 = 13 -> (23,13). Count in bounds = 1. Numbers checked: 1, 23, 13. Read from working tree; e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-centaur-enchanted-valley"
+claim_hash = "cf51fbb958"
+result = "ok"
+detail = "void data/area/realm/enchanted_valley/enchanted_valley.npc-spawns.toml line 3: { id = \"centaur_enchanted_valley\", x = 3025, y = 4503 }. Local x = 17, local z = 4503-4480 = 23 -> (17,23). Count in bounds = 1. Numbers checked: 1, 17, 23. Read from working tree; e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-centaur-enchanted-valley-2"
+claim_hash = "74535d7309"
+result = "ok"
+detail = "void data/area/realm/enchanted_valley/enchanted_valley.npc-spawns.toml line 4: { id = \"centaur_enchanted_valley_2\", x = 3024, y = 4506 }. Local x = 3024-3008 = 16, local z = 4506-4480 = 26 -> (16,26). Count in bounds = 1. Numbers checked: 1, 16, 26. Read from working tree; e235f58 not verified (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-enchanted-valley"
+claim_hash = "de14c5348c"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 13: fishing_spot_enchanted_valley x=3042, y=4510 -> local 34,30 (3042-3008, 4510-4480). Only one such line, so Void 1. Numbers checked: 1, 34, 30, 13, bounds 3008-3071 / 4480-4543 (47*64, 70*64) all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-gromblod-enchanted-valley"
+claim_hash = "7bb20336ec"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 2: general_gromblod_enchanted_valley x=3034, y=4509 -> local 26,29 (3034-3008, 4509-4480). Only one such line, so Void 1. Numbers checked: 1, 26, 29, 2 all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-enchanted-valley"
+claim_hash = "94a247c353"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 7: rabbit_enchanted_valley x=3034, y=4505 -> local 26,25. Line 8: rabbit_enchanted_valley x=3059, y=4503 -> local 51,23. Both inside bounds. Exact-id lines are only 7 and 8 (the _2 ids are separate), so Void 2. Numbers checked: 2, 26, 25, 51, 23, lines 7 and 8 all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-enchanted-valley-2"
+claim_hash = "3e14f435d0"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 9: rabbit_enchanted_valley_2 x=3032, y=4505 -> local 24,25. Line 10: rabbit_enchanted_valley_2 x=3045, y=4490 -> local 37,10. Both inside bounds, so Void 2. Numbers checked: 2, 24, 25, 37, 10, lines 9 and 10 all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stag-enchanted-valley"
+claim_hash = "8d20862f51"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 5: stag_enchanted_valley x=3037, y=4503 -> local 29,23. Only one such line, so Void 1. Numbers checked: 1, 29, 23, 5 all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wood-dryad-enchanted-valley"
+claim_hash = "573610a4c6"
+result = "ok"
+detail = "Void enchanted_valley.npc-spawns.toml line 6: wood_dryad_enchanted_valley x=3027, y=4520 -> local 19,40. Only one such line, so Void 1. Numbers checked: 1, 19, 40, 6 all match. Void source, so no source-late test applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fairy2-butterfly1"
+claim_hash = "153bbfa67c"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 11: { id = \"butterfly_enchanted_valley\", x = 3025, y = 4513 } -> local 3025-3008=17, 4513-4480=33 [17,33]. No fairy2_butterfly1 row in the file (file has 12 rows, none with fairy2). Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-butterfly2"
+claim_hash = "68faa03a4e"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 12: { id = \"butterfly_enchanted_valley_2\", x = 3031, y = 4493 } -> local 23,13 [23,13]. No fairy2_butterfly2 row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-centaur-female"
+claim_hash = "3c58eebf91"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 4: { id = \"centaur_enchanted_valley_2\", x = 3024, y = 4506 } -> local 16,26 [16,26]. No fairy2_centaur_female row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-centaur-male"
+claim_hash = "f9808c1041"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 3: { id = \"centaur_enchanted_valley\", x = 3025, y = 4503 } -> local 17,23 [17,23]. No fairy2_centaur_male row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-dryad"
+claim_hash = "09da719d09"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 6: { id = \"wood_dryad_enchanted_valley\", x = 3027, y = 4520 } -> local 19,40 [19,40]. No fairy2_dryad row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-rabbit1"
+claim_hash = "f6e5517245"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 7: { id = \"rabbit_enchanted_valley\", x = 3034, y = 4505 } -> local 26,25 [26,25]; line 8: same id, x = 3059, y = 4503 -> local 51,23 [51,23]. No fairy2_rabbit1 row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-rabbit2"
+claim_hash = "8ed06e0254"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 9: { id = \"rabbit_enchanted_valley_2\", x = 3032, y = 4505 } -> local 24,25 [24,25]; line 10: same id, x = 3045, y = 4490 -> local 37,10 [37,10]. No fairy2_rabbit2 row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy2-stag"
+claim_hash = "17ba5dae6f"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 5: { id = \"stag_enchanted_valley\", x = 3037, y = 4503 } -> local 29,23 [29,23]. No fairy2_stag row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-gromblod-enchanted-valley-multi"
+claim_hash = "1605131e93"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 2: { id = \"general_gromblod_enchanted_valley\", x = 3034, y = 4509, members = true } -> local 26,29 [26,29]. No ft3_gromblod_enchanted_valley_multi row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-macro-rivertrollguardian-fishingspot"
+claim_hash = "56d04fdbbc"
+result = "ok"
+detail = "void enchanted_valley.npc-spawns.toml line 13: { id = \"fishing_spot_enchanted_valley\", x = 3042, y = 4510, members = true } -> local 34,30 [34,30]. No macro_rivertrollguardian_fishingspot row. Read from working tree; commit e235f58 not separately confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

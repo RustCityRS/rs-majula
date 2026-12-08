@@ -1,0 +1,265 @@
+[[checks]]
+fact = "npc-duel-fadli"
+claim_hash = "fa91c18623"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 line 7: '0 55 5: duel_fadli', the only duel_fadli line, so 0:(55,5) matches. Void duel_arena line 12 (fadli, x 3383, y 3269) is a different entry and not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-injured1"
+claim_hash = "3d1d2790d6"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 line 4: '0 44 15: duel_injured1', the only duel_injured1 line, so 0:(44,15) matches the claim. The 647 implementation at 0:44,13 is an implementation gap noted in the claim, not a source conflict, so it is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-jaraah"
+claim_hash = "faba458649"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 line 1: '0 30 12: duel_jaraah', the only duel_jaraah line, so 0:(30,12) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-monk"
+claim_hash = "abedf7c255"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 line 6: '0 47 21: duel_monk', the only duel_monk line, so 0:(47,21) matches. The 647 implementation at 0:55,13 is an implementation gap noted in the claim, not a source conflict, so it is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-nurse1"
+claim_hash = "5e5df2c4b2"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 line 2: '0 34 9: duel_nurse1', the only duel_nurse1 line, so 0:(34,9) matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-nurse2"
+claim_hash = "40646fe6e9"
+result = "ok"
+detail = "s289-n content/289/maps/n52_51.jm2 line 3: '0 40 14: duel_nurse2'. It is the only duel_nurse2 line in the 7-line file, so the count of 1 holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duel-nurse3"
+claim_hash = "bf0724c793"
+result = "ok"
+detail = "s289-n content/289/maps/n52_51.jm2 line 5: '0 45 8: duel_nurse3'. It is the only duel_nurse3 line in the file, so the count of 1 holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-charmed-warrior"
+claim_hash = "5ee32ed7f8"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 7: charmed_warrior x=3359 y=3304 -> local 31,40, level 0, the only in-square row (lines 22-26 are at y 9630-9713, outside z 3264-3327). 289 n52_51.jm2 has no charmed_warrior line. Numbers: 1, 31, 40, 7, 3359, 3304 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-2"
+claim_hash = "1d05d1ecba"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 8: charmed_warrior_2 x=3364 y=3311 level=1 -> local 1:36,47. 289 n52_51.jm2 has no charmed_warrior_2 line. Numbers: 1, 36, 47, 8, 3364, 3311 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-3"
+claim_hash = "e87b05af23"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 9: charmed_warrior_3 x=3363 y=3307 level=1 -> local 1:35,43. 289 n52_51.jm2 has no charmed_warrior_3 line. Numbers: 1, 35, 43, 9, 3363, 3307 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-charmed-warrior-4"
+claim_hash = "0c5cbbc293"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 10: charmed_warrior_4 x=3364 y=3311 members=true, no level -> local 36,47 (level 0). 289 n52_51.jm2 has no charmed_warrior_4 line. Numbers: 1, 36, 47, 10, 3364, 3311 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-entrance-guardian"
+claim_hash = "7bcc57a510"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 5: entrance_guardian x=3363 y=3304 members=true -> local 35,40, level 0. 289 n52_51.jm2 has no entrance_guardian line. Numbers: 1, 35, 40, 5, 3363, 3304 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book"
+claim_hash = "3d119feae5"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58 line 2: flying_book x=3367 y=3304 members=true -> local 39,40, level 0, the only in-square flying_book row. 289 n52_51.jm2 has no flying_book line. Numbers: 1, 39, 40, 2, 3367, 3304 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flying-book-2"
+claim_hash = "24ecca6e44"
+result = "ok"
+detail = "Void mage_training_arena.npc-spawns.toml@e235f58: line 3 flying_book_2 x=3364 y=3308 -> local 36,44 (level 0); line 4 flying_book_2 x=3365 y=3318 level=1 -> local 1:37,54. Two in-square rows, count 2. 289 n52_51.jm2 has no flying_book_2 line. Numbers: 2, 36, 44, 3, 3364, 3308, 37, 54, 4, 3365, 3318, 1 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hamid"
+claim_hash = "d8856b75ec"
+result = "ok"
+detail = "Void duel_arena.npc-spawns.toml@e235f58 line 18: hamid x=3383 y=3277 -> local 55,13, level 0. 289 n52_51.jm2 has no hamid line. Numbers: 1, 55, 13, 18, 3383, 3277 matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-head-registrar"
+claim_hash = "c90a64a0ff"
+result = "ok"
+detail = "Void tournament_arena.npc-spawns.toml@e235f58 line 2: { id = \"head_registrar\", x = 3367, y = 3267 } -> local 39,3 (3367-3328, 3267-3264). Only head_registrar row in the file. Numbers: 39, 3, line 2, count 1 all match. 289 n52_51.jm2 (7 lines) has no head_registrar. Void npcs.toml has [head_registrar] at line 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rewards-guardian"
+claim_hash = "b40b3ee8ae"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 6: { id = \"rewards_guardian\", x = 3362, y = 3318, level = 1 }. Local (3362-3328, 3318-3264) = (34,54), level 1, one row. Only one rewards_guardian row in the file. 289 content/289/maps/n52_51.jm2 has no rewards_guardian (all 7 lines are duel_* spawns). Void was read from the working tree; the e235f58 blob could not be checked because Bash is disabled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-shug"
+claim_hash = "98d2d27f39"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 11: { id = \"wizard_shug\", x = 3365, y = 3321, level = 1 }, local (37,57), level 1, one row. 289 content/289/maps/n52_51.jm2 has no wizard_shug. Void was read from the working tree, not the e235f58 blob (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zahwa"
+claim_hash = "d1695b675f"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 17: { id = \"zahwa\", x = 3372, y = 3277 }, no level field, local (44,13), one row. 289 content/289/maps/n52_51.jm2 has no zahwa; line 4 is \"0 44 15: duel_injured1\", which the claim cites only as a neighbouring row. Void was read from the working tree, not the e235f58 blob (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-a-abla"
+claim_hash = "2a49022fae"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 13: { id = a_abla, x = 3362, y = 3273 }; 3362-3328=34, 3273-3264=9, no level field. It is the only a_abla row in the Void spawn files for this square (other a_abla hits are npcs/wander-range definitions). 289 content/289/maps/n52_51.jm2 (7 rows, read in full) has no a_abla; duel_nurse1 is at '0 34 9' and is the only row with that name (1 row). Numbers 34, 9, line 13, Void 1, 1 row: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fadli"
+claim_hash = "0944c72997"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 12: { id = fadli, x = 3383, y = 3269 }; 3383-3328=55, 3269-3264=5. Only fadli row in Void spawn files for this square (count 1). 289 n52_51.jm2 has no row named fadli; duel_fadli is at '0 55 5' (1 row). Numbers 55, 5, line 12, Void 1, 1 row: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jaraah"
+claim_hash = "176e51a244"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 16: { id = jaraah, x = 3358, y = 3276 }; 3358-3328=30, 3276-3264=12. Only jaraah row in Void spawn files for this square (count 1). 289 n52_51.jm2 has no row named jaraah; duel_jaraah is at '0 30 12' (1 row). Numbers 30, 12, line 16, Void 1, 1 row: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-flying-book"
+claim_hash = "44f51479af"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 2: { id = flying_book, x = 3367, y = 3304 }, no level; 3367-3328=39, 3304-3264=40. Grep of Void data/ spawn files finds no magictraining_ rows. 289 n52_51.jm2 has no magictraining_flying_book row. Numbers 39, 40, line 2: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-flying-book2"
+claim_hash = "6547a06f00"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 3: { id = flying_book_2, x = 3364, y = 3308 }, no level; 3364-3328=36, 3308-3264=44. Line 4: { id = flying_book_2, x = 3365, y = 3318, level = 1 }; 3365-3328=37, 3318-3264=54, so '1:37,54'. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_flying_book2 row. Numbers 36, 44, 37, 54, level 1, lines 3 and 4: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes"
+claim_hash = "02a12f5c68"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 7: { id = charmed_warrior, x = 3359, y = 3304 }, no level; 3359-3328=31, 3304-3264=40. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_ghost_shoes row. Numbers 31, 40, line 7: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes2"
+claim_hash = "cd4074d7fe"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 8: { id = charmed_warrior_2, x = 3364, y = 3311, level = 1 }; 3364-3328=36, 3311-3264=47, so '1:36,47'. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_ghost_shoes2 row. Numbers 1, 36, 47, line 8: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes3"
+claim_hash = "b04c515dab"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 9: { id = charmed_warrior_3, x = 3363, y = 3307, level = 1 }; 3363-3328=35, 3307-3264=43, so '1:35,43'. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_ghost_shoes3 row. Numbers 1, 35, 43, line 9: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-ghost-shoes4"
+claim_hash = "8a10dbeef6"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 10: { id = charmed_warrior_4, x = 3364, y = 3311, members = true }, no level; 3364-3328=36, 3311-3264=47. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_ghost_shoes4 row. Numbers 36, 47, line 10: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-guard-entrance"
+claim_hash = "b095cde2c4"
+result = "ok"
+detail = "Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 5: { id = entrance_guardian, x = 3363, y = 3304, members = true }, no level; 3363-3328=35, 3304-3264=40. Grep finds no magictraining_ rows in Void data/. 289 n52_51.jm2 has no magictraining_guard_entrance row. Numbers 35, 40, line 5: all found. Void checkout e235f58 = refs/heads/main."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magictraining-guard-rewards"
+claim_hash = "4a5163d83a"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 has 7 rows (lines 1-7: duel_jaraah, duel_nurse1, duel_nurse2, duel_injured1, duel_nurse3, duel_monk, duel_fadli) and no magictraining_guard_rewards. Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 6: { id = \"rewards_guardian\", x = 3362, y = 3318, level = 1 }, which is local 34,54 at level 1 for this square (3362-3328=34, 3318-3264=54). No row named magictraining_guard_rewards exists. Numbers checked: 52,51 (square, bounds 3328-3391 / 3264-3327 hold for 3362,3318), 34, 54, level 1, line 6. Caveat: read the Void working-tree file; git was unavailable, so commit e235f58 was not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rm-shug"
+claim_hash = "8ff4c0b907"
+result = "ok"
+detail = "289 content/289/maps/n52_51.jm2 has no rm_shug row. Void data/minigame/mage_training_arena/mage_training_arena.npc-spawns.toml line 11: { id = \"wizard_shug\", x = 3365, y = 3321, level = 1, members = true }, which is local 37,57 at level 1 (3365-3328=37, 3321-3264=57). No row named rm_shug exists. Numbers checked: 37, 57, level 1, line 11. Caveat: read the Void working-tree file; commit e235f58 not confirmed (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sabreen"
+claim_hash = "b233e4ab2e"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 14: { id = \"sabreen\", x = 3368, y = 3278 } (no level field), which is local 40,14 (3368-3328=40, 3278-3264=14) and the only sabreen row, so the count of 1 holds. The 289 content/289/maps/n52_51.jm2 line 3 is \"0 40 14: duel_nurse2\", the only row at 40,14, with no sabreen row. Numbers checked: 40, 14, line 14, level 0 in 289 (matches the claim's [0:40,14]), 1 row. Caveat: read the Void working-tree file; commit e235f58 not confirmed (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surgeon-general-tafani"
+claim_hash = "d499fb7462"
+result = "ok"
+detail = "Void data/minigame/duel_arena/duel_arena.npc-spawns.toml line 15: { id = \"surgeon_general_tafani\", x = 3373, y = 3272 } (no level field), which is local 45,8 (3373-3328=45, 3272-3264=8) and the only row, so the count of 1 holds. The 289 content/289/maps/n52_51.jm2 line 5 is \"0 45 8: duel_nurse3\", the only row at 45,8, with no surgeon_general_tafani row. Numbers checked: 45, 8, line 15, level 0 in 289 (matches the claim's [0:45,8]), 1 row. Caveat: read the Void working-tree file; commit e235f58 not confirmed (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

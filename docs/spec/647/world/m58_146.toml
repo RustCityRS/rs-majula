@@ -25,7 +25,22 @@ kind = "cache"
 ref = "loc:swampbubbles"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-albino-bat"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-horror"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-albino-bat"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-cave-horror-guard"
 kind = "void"
 ref = "data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml@e235f58"
 
@@ -58,37 +73,41 @@ impl = "content/647/maps/l58_146.jm2:1"
 [[facts]]
 id = "npc-albino-bat"
 section = "spawns"
-claim = "Spawns of albino_bat: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:6,13 0:13,26 0:22,54 0:27,41 0:35,54 0:44,47 +1]"
-sources = ["void-npc"]
+claim = "Spawns of albino_bat inside this mapsquare (world x 3712-3775, z 9344-9407; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,13 (line 2) 13,26 (line 3) 22,54 (line 4) 27,41 (line 5) 35,54 (line 6) 44,47 (line 7) 49,61 (line 8)]"
+sources = ["void-npc-albino-bat"]
 status = "gap"
 see = "npcs/albino_bat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-horror"
 section = "spawns"
-claim = "Spawns of cave_horror: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:8,5 0:12,47 0:14,55 0:17,5 0:21,9 0:21,23 +3]"
-sources = ["void-npc"]
+claim = "Spawns of cave_horror inside this mapsquare (world x 3712-3775, z 9344-9407; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,5 (line 20) 12,47 (line 21) 14,55 (line 22) 17,5 (line 23) 21,9 (line 24) 21,23 (line 25) 29,29 (line 26) 42,41 (line 27) 47,51 (line 28)]"
+sources = ["void-npc-cave-horror"]
 status = "gap"
 see = "npcs/cave_horror"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-harmless-island-albino-bat"
 section = "spawns"
-claim = "Spawns of harmless_island_albino_bat: 647 file 7. Tiles (level:x,z): 647 [0:6,13 0:13,26 0:22,54 0:27,41 0:35,54 0:44,47 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named harmless_island_albino_bat; it has rows named albino_bat (not harmless_island_albino_bat) at Void local x,z (level: prefix only where the Void row has a level field) [6,13 (line 2) 13,26 (line 3) 22,54 (line 4) 27,41 (line 5) 35,54 (line 6) 44,47 (line 7) 49,61 (line 8)]"
+sources = ["void-npc-harmless-island-albino-bat"]
+status = "gap"
 see = "npcs/harmless_island_albino_bat"
 impl = "content/647/maps/n58_146.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:6,13 0:13,26 0:22,54 0:27,41 0:35,54 0:44,47 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-harmless-island-cave-horror-guard"
 section = "spawns"
-claim = "Spawns of harmless_island_cave_horror_guard: 647 file 9. Tiles (level:x,z): 647 [0:8,5 0:12,47 0:14,55 0:17,5 0:21,9 0:21,23 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named harmless_island_cave_horror_guard; it has rows named cave_horror (not harmless_island_cave_horror_guard) at Void local x,z (level: prefix only where the Void row has a level field) [8,5 (line 20) 12,47 (line 21) 14,55 (line 22) 17,5 (line 23) 21,9 (line 24) 21,23 (line 25) 29,29 (line 26) 42,41 (line 27) 47,51 (line 28)]"
+sources = ["void-npc-harmless-island-cave-horror-guard"]
+status = "gap"
 see = "npcs/harmless_island_cave_horror_guard"
 impl = "content/647/maps/n58_146.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:8,5 0:12,47 0:14,55 0:17,5 0:21,9 0:21,23 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

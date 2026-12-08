@@ -45,7 +45,27 @@ kind = "289"
 ref = "content/289/maps/n31_73.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-caveguide7"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-disciple-of-iban-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ibanmonk"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-koftik-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard"
 kind = "void"
 ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
@@ -96,58 +116,62 @@ impl = "content/647/maps/l31_73.jm2:1"
 [[facts]]
 id = "npc-caveguide6"
 section = "spawns"
-claim = "Spawns of caveguide6: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [1:28,41]"
+claim = "Spawns of caveguide6 inside this mapsquare (world x 1984-2047, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:28,41]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/caveguide6"
-note = "IMPL GAP: 289 spawns not in 647: 1:28,41"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 1:28,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-caveguide7"
 section = "spawns"
-claim = "Spawns of caveguide7: 647 file 1. Tiles (level:x,z): 647 [1:28,41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named caveguide7; it has rows named caveguide6 (not caveguide7) at level:x,z [1:28,41] (1 rows in the file). Void's spawn rows for this square have no row named caveguide7; it has rows named koftik_ibans_lair (not caveguide7) at Void local x,z (level: prefix only where the Void row has a level field) [1:28,41 (line 38)]"
+sources = ["s289-n", "void-npc-caveguide7"]
 status = "gap"
 see = "npcs/caveguide7"
 impl = "content/647/maps/n31_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:28,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-disciple-of-iban-ibans-lair"
 section = "spawns"
-claim = "Spawns of disciple_of_iban_ibans_lair: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
-sources = ["void-npc"]
+claim = "Spawns of disciple_of_iban_ibans_lair inside this mapsquare (world x 1984-2047, z 4672-4735; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:37,38 (line 3) 1:38,40 (line 4) 1:41,38 (line 5) 1:41,41 (line 6) 1:44,38 (line 7) 1:45,41 (line 8) 1:47,27 (line 9) 1:47,34 (line 10) 1:47,38 (line 11) 1:47,42 (line 12) 1:48,54 (line 13) 1:51,45 (line 14) 1:51,52 (line 15)]. The 289 map file for this square has no spawn named disciple_of_iban_ibans_lair; it has rows named ibanmonk (not disciple_of_iban_ibans_lair) at level:x,z [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 1:47,27 1:47,34 1:47,38 1:47,42 1:48,54 1:51,45 1:51,52] (13 rows in the file)"
+sources = ["s289-n", "void-npc-disciple-of-iban-ibans-lair"]
 status = "gap"
 see = "npcs/disciple_of_iban_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ibanmonk"
 section = "spawns"
-claim = "Spawns of ibanmonk: 647 file 13, 289 13. Tiles (level:x,z): 647 [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]; 289 [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
-sources = ["s289-n"]
+claim = "Spawns of ibanmonk inside this mapsquare (world x 1984-2047, z 4672-4735; Void rows outside these bounds belong to other squares): 289 13. Tiles: 289 level:x,z [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
+sources = ["s289-n", "void-npc-ibanmonk"]
 status = "gap"
 see = "npcs/ibanmonk"
 impl = "content/647/maps/n31_73.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-koftik-ibans-lair"
 section = "spawns"
-claim = "Spawns of koftik_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:28,41]"
-sources = ["void-npc"]
+claim = "Spawns of koftik_ibans_lair inside this mapsquare (world x 1984-2047, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:28,41 (line 38)]. The 289 map file for this square has no spawn named koftik_ibans_lair; it has rows named caveguide6 (not koftik_ibans_lair) at level:x,z [1:28,41] (1 rows in the file)"
+sources = ["s289-n", "void-npc-koftik-ibans-lair"]
 status = "gap"
 see = "npcs/koftik_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard"
 section = "spawns"
-claim = "Spawns of wizard: 647 file 2, 289 2, Void 2. Tiles (level:x,z): 647 [1:26,38 1:26,42]; 289 [0:26,38 0:26,42]; Void [1:26,38 1:26,42]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of wizard inside this mapsquare (world x 1984-2047, z 4672-4735; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:26,38 0:26,42]; Void local x,z (level: prefix only where the Void row has a level field) [1:26,38 (line 39) 1:26,42 (line 40)]"
+sources = ["s289-n", "void-npc-wizard"]
 status = "gap"
 see = "npcs/wizard"
 impl = "content/647/maps/n31_73.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:26,38 0:26,42; 647 spawns not in 289: 1:26,38 1:26,42"
+note = "ours (647 spawn file, impl): 2 at [1:26,38 1:26,42]; IMPL GAP: 289 spawns not in 647: 0:26,38 0:26,42; 647 spawns not in 289: 1:26,38 1:26,42"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

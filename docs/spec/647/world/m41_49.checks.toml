@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-khazard-shopkeeper"
+claim_hash = "5f59c4adf6"
+result = "ok"
+detail = "s289-n content/289/maps/n41_49.jm2 lines 1-2: '0 17 35: khazard_shopkeeper' and '0 31 16: khazard_shopkeeper'. Two spawns at 0:17,35 and 0:31,16, exactly as claimed. The note's 647 mismatch (0:16,35) is an implementation gap, not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murphy"
+claim_hash = "3e078486fa"
+result = "ok"
+detail = "s289-n content/289/maps/n41_49.jm2 line 3: '0 44 26: murphy'. One spawn at 0:44,26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-musician-port-khazard"
+claim_hash = "819ed1b379"
+result = "ok"
+detail = "void port_khazard.npc-spawns.toml line 3: musician_port_khazard at world 2630,3196 = local 6,60 (only row with that id, inside the square). s289-n lines 1-3 contain no musician_port_khazard. Numbers checked: 1, 6, 60, line 3. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tindel-marchant-port-khazard"
+claim_hash = "864c3d0da0"
+result = "ok"
+detail = "void port_khazard.npc-spawns.toml line 6: tindel_marchant_port_khazard at world 2678,3153 = local 54,17; the only row with that id. s289-n has no tindel_marchant_port_khazard. Numbers checked: 1, 54, 17, line 6. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-grey"
+claim_hash = "940d12b6bf"
+result = "ok"
+detail = "void port_khazard.npc-spawns.toml line 4: trader_crewmember_grey at world 2673,3144 = local 49,8; the only row with that id. s289-n has no trader_crewmember_grey. Numbers checked: 1, 49, 8, line 4. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-pink"
+claim_hash = "4b840bc561"
+result = "ok"
+detail = "void port_khazard.npc-spawns.toml line 5: trader_crewmember_pink at world 2675,3144 = local 51,8; the only row with that id. s289-n has no trader_crewmember_pink. Numbers checked: 1, 51, 8, line 5. Void read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "64880074fc"
+result = "ok"
+detail = "Void file data/area/kandarin/port_khazard/port_khazard.item-spawns.toml (working-tree copy; commit e235f58 not verified, Bash disabled). Lines 3-4 read: line 3 `{ id = \"plank\", x = 2648, y = 3156, delay = 100, members = true }`, line 4 `{ id = \"plank\", x = 2651, y = 3155, delay = 100, members = true }`. Local coords = world minus origin 2624/3136: 2648-2624=24, 3156-3136=20 (line 3, matches 24,20); 2651-2624=27, 3155-3136=19 (line 4, matches 27,19). Rows in square: 2 (matches). delay = 100 on both rows (matches). No level field, so no level prefix (matches). Numbers checked: 2 (row count), 24, 20, 27, 19, 100, lines 3 and 4 all found; 2624 and 3136 (square origin) are implied by 2648-24 and 3156-20. Void code is later than the build date, cited for gap-filling; judged only on content, not date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-murphy-port-khazard"
+claim_hash = "e7fc44351e"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 7: { id = \"murphy_port_khazard\", x = 2668, y = 3162 } -> local 44,26. Only one murphy_port_khazard row in the file (count 1). No level field, so no prefix. 289 n41_49.jm2 line 3: '0 44 26: murphy' (no murphy_port_khazard row; 1 row). Numbers checked: 1 (count), 44, 26, 7 (line), 0 (level). All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-khazard-fight-arena"
+claim_hash = "4aec6a91d3"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 3: { id = \"musician_port_khazard\", x = 2630, y = 3196 } -> local 6,60. No rest_musician_khazard_fight_arena row. 289 n41_49.jm2 has no rest_musician_khazard_fight_arena row (lines 1-3 are khazard_shopkeeper, khazard_shopkeeper, murphy). Numbers checked: 6, 60, line 3. All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: 1 at [0:6,60]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man2"
+claim_hash = "c41a2ffb96"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 4: { id = \"trader_crewmember_grey\", x = 2673, y = 3144 } -> local 49,8. No sailing_transport_trader_stan_crew_man2 row. 289 n41_49.jm2 has no such row. Numbers checked: 49, 8, line 4. All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: 1 at [0:49,8]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman1"
+claim_hash = "17e68ae114"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 5: { id = \"trader_crewmember_pink\", x = 2675, y = 3144 } -> local 51,8. No sailing_transport_trader_stan_crew_woman1 row. 289 n41_49.jm2 has no such row. Numbers checked: 51, 8, line 5. All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: 1 at [0:51,8]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-port-khazard"
+claim_hash = "64b62a70eb"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 8: { id = \"shopkeeper_port_khazard\", x = 2640, y = 3171 } -> local 16,35. Line 9: { id = \"shopkeeper_port_khazard\", x = 2655, y = 3152 } -> local 31,16. Two rows, both inside the square. No level field. 289 n41_49.jm2 line 1: '0 17 35: khazard_shopkeeper'; line 2: '0 31 16: khazard_shopkeeper'; no shopkeeper_port_khazard row. Numbers checked: 2 (count), 16, 35, 31, 16, lines 8 and 9, level 0. All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tindel-marchant"
+claim_hash = "f4ccb9f8f0"
+result = "ok"
+detail = "Void port_khazard.npc-spawns.toml line 6: { id = \"tindel_marchant_port_khazard\", x = 2678, y = 3153 } -> local 54,17. No tindel_marchant row. 289 n41_49.jm2 has no tindel_marchant row. Numbers checked: 54, 17, line 6. All match. Read from the working-tree file, not the e235f58 blob (Bash disabled). The 'ours: 1 at [0:54,17]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

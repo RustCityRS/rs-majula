@@ -1,0 +1,90 @@
+[[checks]]
+fact = "npc-pirate-aggressive"
+claim_hash = "5cbbb21322"
+result = "ok"
+detail = "289 content/289/maps/n47_61.jm2 lines 1-12 are all pirate_aggressive, 12 spawns. The listed tiles match: 0 31 46 (l1), 0 31 51 (l2), 0 31 54 (l3), 0 32 51 (l4), 0 33 46 (l5), 0 33 47 (l6), then +6 = 0 33 49, 0 33 52, 0 35 46, 0 35 47, 0 35 52, 0 35 54 (l7-12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-half-a-redberry-pie"
+claim_hash = "31846bbcf3"
+result = "ok"
+detail = "289 content/289/maps/o47_61.jm2 line 1: '0 34 48: half_a_redberry_pie 1'. That is 1 ground spawn at level 0, x 34, z 48, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mysterious-ghost-wilderness"
+claim_hash = "9635699c97"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 line 261: { id = \"mysterious_ghost_wilderness\", x = 3022, y = 3946, members = true } = local 14,42, no level field; the only row with this id in the file (grep). 289 content/289/maps/n47_61.jm2: no mysterious_ghost_wilderness line (grep matched only pirate_aggressive lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-redberry-pie-half"
+claim_hash = "c53c4712f2"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml@e235f58 line 55: { id = \"redberry_pie_half\", x = 3042, y = 3952, delay = 100 } = local 34,48, delay = 100; the only row with this id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-pirate-wilderness"
+claim_hash = "1f0f88539e"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 260: id=pirate_wilderness x=3039 y=3958 -> local (31,54); only row with this id, count 1. Mapsquare origin 3008,3904 applied. 289 content/289/maps/n47_61.jm2 has 12 pirate_aggressive rows and no pirate_wilderness name, as the claim says. Numbers checked: 31, 54, line 260, count 1 all match. Ours (647 spawn file) not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-2"
+claim_hash = "896086dc61"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 349: id=pirate_wilderness_2 x=3041 y=3951 -> local (33,47); line 350: id=pirate_wilderness_2 x=3043 y=3958 -> local (35,54); count 2. 289 n47_61.jm2 has no pirate_wilderness_2 name. Numbers checked: 33, 47, 35, 54, lines 349 and 350, count 2 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-3"
+claim_hash = "3838813e93"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 351: id=pirate_wilderness_3 x=3039 y=3955 -> local (31,51); line 352: id=pirate_wilderness_3 x=3043 y=3951 -> local (35,47); count 2. 289 n47_61.jm2 has no pirate_wilderness_3 name. Numbers checked: 31, 51, 35, 47, lines 351 and 352, count 2 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-4"
+claim_hash = "8a4540a0e8"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 353: id=pirate_wilderness_4 x=3039 y=3950 -> local (31,46); line 354: id=pirate_wilderness_4 x=3040 y=3955 -> local (32,51); count 2. 289 n47_61.jm2 has no pirate_wilderness_4 name. Numbers checked: 31, 46, 32, 51, lines 353 and 354, count 2 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-5"
+claim_hash = "3dfd1182ee"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 355: id=pirate_wilderness_5 x=3041 y=3950 -> local (33,46); line 356: id=pirate_wilderness_5 x=3041 y=3956 -> local (33,52); count 2. 289 n47_61.jm2 has no pirate_wilderness_5 name. Numbers checked: 33, 46, 33, 52, lines 355 and 356, count 2 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-6"
+claim_hash = "d407458b6d"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 357: id=pirate_wilderness_6 x=3043 y=3950 members=true -> local (35,46); line 358: id=pirate_wilderness_6 x=3043 y=3956 members=true -> local (35,52); count 2. The members flag is not in the claim and does not contradict it. 289 n47_61.jm2 has no pirate_wilderness_6 name. Numbers checked: 35, 46, 35, 52, lines 357 and 358, count 2 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-7"
+claim_hash = "fa68a5cc05"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (e235f58 pinned; read from working tree, commit not checked) line 359: id=pirate_wilderness_7 x=3041 y=3953 -> local (33,49); only row with this id, count 1. 289 n47_61.jm2 has no pirate_wilderness_7 name. Numbers checked: 33, 49, line 359, count 1 all match. Ours not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

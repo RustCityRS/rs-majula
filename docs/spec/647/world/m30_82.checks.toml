@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-muncher-deaths-office"
+claim_hash = "2c025b55ab"
+result = "ok"
+detail = "Cited source void-npc-muncher-deaths-office (void data/activity/event/halloween/deaths_office/deaths_office.npc-spawns.toml, checked in the working tree; e235f58 not separately read) has one row on line 2: { id = \"muncher_deaths_office\", x = 1976, y = 5307, direction = \"NORTH_WEST\" }. Count 1 matches. Local x = 1976 - 1920 = 56 and local z = 5307 - 5248 = 59, giving [56,59] at line 2, which matches the claim. The row lies inside x 1920-1983 and z 5248-5311. The bounds come from mapsquare (30,82) arithmetic (30*64, 82*64), not from the source text. The row has no level field, so no level prefix is used. Void is not dated, so the source-late rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-muncher-8868"
+claim_hash = "52bd794926"
+result = "unsupported"
+detail = "Void file data/activity/event/halloween/deaths_office/deaths_office.npc-spawns.toml (working-tree copy; commit e235f58 not checked out, Bash disabled) line 2: { id = \"muncher_deaths_office\", x = 1976, y = 5307, direction = \"NORTH_WEST\" }. Only spawn row in the file; no level field, so no level prefix. Local x,z = 1976-1920 = 56, 5307-5248 = 59, matching [56,59 (line 2)]. No row named muncher_8868 in this file or anywhere in ~/src/void (grep for muncher_8868 finds nothing; muncher_deaths_office appears in deaths_office.npcs.toml:1 and wander_ranges.tables.toml:22110). Unsupported only because the claim's square bounds 1920, 1983, 5248, 5311 do not appear in the source; the row content matches."
+checked = "2026-12-08"
+by = "haiku-5.5"

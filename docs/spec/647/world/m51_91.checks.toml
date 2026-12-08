@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-statue-nomads-temple"
+claim_hash = "f824151737"
+result = "ok"
+detail = "Void e235f58 nomads_temple.npc-spawns.toml line 2: { id = statue_nomads_temple, x = 3283, y = 5840 }. Local 19,16 (3283-3264, 5840-5824). One Void row for this id. No level field, so no level prefix. Claim count 1 matches. The bounds 3264-3327 and 5824-5887 are the mapsquare (51*64, 91*64) arithmetic and are not stated in the file; the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-2"
+claim_hash = "3e3385a589"
+result = "ok"
+detail = "Void e235f58 nomads_temple.npc-spawns.toml line 3: { id = statue_nomads_temple_2, x = 3279, y = 5840 }. Local 15,16 (3279-3264, 5840-5824). One Void row for this id. No level field, so no level prefix. Claim count 1 matches. The bounds 3264-3327 and 5824-5887 are the mapsquare (51*64, 91*64) arithmetic and are not stated in the file; the row falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-3"
+claim_hash = "fbb1bf43ca"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 4: statue_nomads_temple_3 at x=3275, y=5840 -> local 11,16 (3275-3264, 5840-5824); one row for this id; inside mapsquare. Numbers checked: 11, 16, line 4, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-4"
+claim_hash = "2cc0f2cfd3"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 5: statue_nomads_temple_4 at x=3279, y=5848 -> local 15,24 (3279-3264, 5848-5824); one row for this id; inside mapsquare. Numbers checked: 15, 24, line 5, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-5"
+claim_hash = "fefcce158f"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 6: statue_nomads_temple_5 at x=3283, y=5848 -> local 19,24 (3283-3264, 5848-5824); one row for this id; inside mapsquare. Numbers checked: 19, 24, line 6, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-6"
+claim_hash = "f6a3fc8e4a"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 7: statue_nomads_temple_6 at x=3275, y=5848 -> local 11,24 (3275-3264, 5848-5824); one row for this id; inside mapsquare. Numbers checked: 11, 24, line 7, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-7"
+claim_hash = "3f6ecd46d0"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 8: statue_nomads_temple_7 at x=3283, y=5844 -> local 19,20 (3283-3264, 5844-5824); one row for this id; inside mapsquare. Numbers checked: 19, 20, line 8, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-8"
+claim_hash = "aea620fb9f"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 9: statue_nomads_temple_8 at x=3275, y=5844 -> local 11,20 (3275-3264, 5844-5824); one row for this id; inside mapsquare. Numbers checked: 11, 20, line 9, count 1. Read from working tree; e235f58 not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-cross-piece-npc-1"
+claim_hash = "e79332b9c0"
+result = "ok"
+detail = "void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml line 2: { id = \"statue_nomads_temple\", x = 3283, y = 5840 }. Local x,z = 3283-3264=19, 5840-5824=16, matching [19,16]. No nom_tile_puzzle row exists anywhere in that directory (Grep). Source commit: refs/heads/main = e235f58 (checked via .git refs; git show not available). Numbers checked: 19, 16, line 2, 3283, 5840 all match; square bounds 3264/5824 are 51*64 and 91*64."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-cross-piece-npc-2"
+claim_hash = "3853e50db9"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 3: { id = \"statue_nomads_temple_2\", x = 3279, y = 5840 }. Local = 15, 16, matching [15,16]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 15, 16, line 3, 3279, 5840 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-cross-piece-npc-3"
+claim_hash = "ea6be88d6a"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 4: { id = \"statue_nomads_temple_3\", x = 3275, y = 5840 }. Local = 11, 16, matching [11,16]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 11, 16, line 4, 3275, 5840 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-straight-piece-npc"
+claim_hash = "735426a61b"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 5: { id = \"statue_nomads_temple_4\", x = 3279, y = 5848 }. Local = 15, 24, matching [15,24]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 15, 24, line 5, 3279, 5848 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-t-east-piece-npc"
+claim_hash = "4ec050efe9"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 8: { id = \"statue_nomads_temple_7\", x = 3283, y = 5844 }. Local = 19, 20, matching [19,20]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 19, 20, line 8, 3283, 5844 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-t-south-piece-npc-1"
+claim_hash = "4e3191c3c6"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 6: { id = \"statue_nomads_temple_5\", x = 3283, y = 5848 }. Local = 19, 24, matching [19,24]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 19, 24, line 6, 3283, 5848 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-t-south-piece-npc-2"
+claim_hash = "b2d6b11346"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 7: { id = \"statue_nomads_temple_6\", x = 3275, y = 5848 }. Local = 11, 24, matching [11,24]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 11, 24, line 7, 3275, 5848 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-tile-puzzle-t-west-piece-npc"
+claim_hash = "2a228393c1"
+result = "ok"
+detail = "void nomads_temple.npc-spawns.toml line 9: { id = \"statue_nomads_temple_8\", x = 3275, y = 5844 }. Local = 11, 20, matching [11,20]. No nom_tile_puzzle row in that directory. Source commit e235f58 (refs/heads/main). Numbers checked: 11, 20, line 9, 3275, 5844 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

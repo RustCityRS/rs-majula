@@ -60,9 +60,44 @@ kind = "289"
 ref = "content/289/maps/n43_143.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mm-warehouse-spider"
 kind = "void"
-ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-zombie-monkey-large"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-zombie-monkey-large-guard"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-zombie-monkey-small"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-zombie-large"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-zombie-medium"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-zombie-small"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-ape-atoll"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -70,7 +105,7 @@ kind = "289"
 ref = "content/289/maps/o43_143.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-monkey-skull"
 kind = "void"
 ref = "data/area/kandarin/ape_atoll/ape_atoll.item-spawns.toml@e235f58"
 
@@ -129,96 +164,103 @@ impl = "content/647/maps/l43_143.jm2:1"
 [[facts]]
 id = "npc-mm-warehouse-spider"
 section = "spawns"
-claim = "Spawns of mm_warehouse_spider: 647 file 22, 289 22. Tiles (level:x,z): 647 [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 +16]; 289 [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 +16]"
-sources = ["s289-n"]
+claim = "Spawns of mm_warehouse_spider inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): 289 22. Tiles: 289 level:x,z [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 +16]"
+sources = ["s289-n", "void-npc-mm-warehouse-spider"]
 status = "gap"
 see = "npcs/mm_warehouse_spider"
 impl = "content/647/maps/n43_143.jm2:1"
+note = "ours (647 spawn file, impl): 22 at [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 +16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-zombie-monkey-large"
 section = "spawns"
-claim = "Spawns of mm_zombie_monkey_large: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38]; 289 [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38]"
-sources = ["s289-n"]
+claim = "Spawns of mm_zombie_monkey_large inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38]"
+sources = ["s289-n", "void-npc-mm-zombie-monkey-large"]
 status = "gap"
 see = "npcs/mm_zombie_monkey_large"
 impl = "content/647/maps/n43_143.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-zombie-monkey-large-guard"
 section = "spawns"
-claim = "Spawns of mm_zombie_monkey_large_guard: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:16,51 0:17,50 0:18,50 0:56,39 0:56,42 0:56,56 +1]; 289 [0:16,51 0:17,50 0:18,50 0:56,39 0:56,58 0:57,41 +1]"
-sources = ["s289-n"]
+claim = "Spawns of mm_zombie_monkey_large_guard inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:16,51 0:17,50 0:18,50 0:56,39 0:56,58 0:57,41 +1]"
+sources = ["s289-n", "void-npc-mm-zombie-monkey-large-guard"]
 status = "gap"
 see = "npcs/mm_zombie_monkey_large_guard"
 impl = "content/647/maps/n43_143.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:57,41 0:57,56; 647 spawns not in 289: 0:56,42 0:56,56"
+note = "ours (647 spawn file, impl): 7 at [0:16,51 0:17,50 0:18,50 0:56,39 0:56,42 0:56,56 +1]; IMPL GAP: 289 spawns not in 647: 0:57,41 0:57,56; 647 spawns not in 289: 0:56,42 0:56,56"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-zombie-monkey-small"
 section = "spawns"
-claim = "Spawns of mm_zombie_monkey_small: 647 file 29, 289 29. Tiles (level:x,z): 647 [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 +23]; 289 [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 +23]"
-sources = ["s289-n"]
+claim = "Spawns of mm_zombie_monkey_small inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): 289 29. Tiles: 289 level:x,z [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 +23]"
+sources = ["s289-n", "void-npc-mm-zombie-monkey-small"]
 status = "gap"
 see = "npcs/mm_zombie_monkey_small"
 impl = "content/647/maps/n43_143.jm2:1"
+note = "ours (647 spawn file, impl): 29 at [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 +23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-zombie-large"
 section = "spawns"
-claim = "Spawns of monkey_zombie_large: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:16,51 0:17,50 0:18,50 0:56,39 0:56,42 0:56,56 +1]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_zombie_large inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,51 (line 108) 17,50 (line 109) 18,50 (line 110) 56,39 (line 111) 56,42 (line 112) 56,56 (line 113) 56,58 (line 114)]. The 289 map file for this square has no spawn named monkey_zombie_large; it has rows named mm_zombie_monkey_large_guard (not monkey_zombie_large) at level:x,z [0:16,51 0:17,50 0:18,50 0:56,39 0:56,58 0:57,41 0:57,56] (7 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-zombie-large"]
 status = "gap"
 see = "npcs/monkey_zombie_large"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-zombie-medium"
 section = "spawns"
-claim = "Spawns of monkey_zombie_medium: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_zombie_medium inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,45 (line 103) 11,49 (line 104) 12,39 (line 105) 14,47 (line 106) 17,38 (line 107)]. The 289 map file for this square has no spawn named monkey_zombie_medium; it has rows named mm_zombie_monkey_large (not monkey_zombie_medium) at level:x,z [0:9,45 0:11,49 0:12,39 0:14,47 0:17,38] (5 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-zombie-medium"]
 status = "gap"
 see = "npcs/monkey_zombie_medium"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-zombie-small"
 section = "spawns"
-claim = "Spawns of monkey_zombie_small: 647 file 0, Void 29. Tiles (level:x,z): 647 none; Void [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 +23]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_zombie_small inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): Void 29. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,41 (line 115) 9,52 (line 116) 11,53 (line 117) 12,41 (line 118) 12,45 (line 119) 13,36 (line 120) 13,50 (line 121) 13,51 (line 122) 14,39 (line 123) 14,44 (line 124) 16,45 (line 125) 16,49 (line 126) 18,36 (line 127) 18,40 (line 128) 18,47 (line 129) 19,43 (line 130) 30,41 (line 131) 33,48 (line 132) 34,52 (line 133) 38,42 (line 134) +9 more]. The 289 map file for this square has no spawn named monkey_zombie_small; it has rows named mm_zombie_monkey_small (not monkey_zombie_small) at level:x,z [0:9,41 0:9,52 0:11,53 0:12,41 0:12,45 0:13,36 0:13,50 0:13,51 0:14,39 0:14,44 0:16,45 0:16,49 0:18,36 0:18,40 0:18,47 0:19,43 0:30,41 0:33,48 0:34,52 0:38,42 0:46,44 0:46,47 0:46,52 0:48,44 0:48,46 0:48,51 0:54,49 0:55,48 0:55,50] (29 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-zombie-small"]
 status = "gap"
 see = "npcs/monkey_zombie_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-ape-atoll"
 section = "spawns"
-claim = "Spawns of spider_ape_atoll: 647 file 0, Void 22. Tiles (level:x,z): 647 none; Void [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 +16]"
-sources = ["void-npc"]
+claim = "Spawns of spider_ape_atoll inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,37 (line 139) 12,43 (line 140) 15,11 (line 141) 16,35 (line 142) 17,41 (line 143) 18,49 (line 144) 21,42 (line 145) 24,11 (line 146) 27,11 (line 147) 32,49 (line 148) 33,12 (line 149) 33,38 (line 150) 35,17 (line 151) 36,44 (line 152) 37,20 (line 153) 40,15 (line 154) 44,18 (line 155) 44,23 (line 156) 45,46 (line 157) 47,53 (line 158) +2 more]. The 289 map file for this square has no spawn named spider_ape_atoll; it has rows named mm_warehouse_spider (not spider_ape_atoll) at level:x,z [0:9,37 0:12,43 0:15,11 0:16,35 0:17,41 0:18,49 0:21,42 0:24,11 0:27,11 0:32,49 0:33,12 0:33,38 0:35,17 0:36,44 0:37,20 0:40,15 0:44,18 0:44,23 0:45,46 0:47,53 0:48,10 0:49,46] (22 rows in the file)"
+sources = ["s289-n", "void-npc-spider-ape-atoll"]
 status = "gap"
 see = "npcs/spider_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-mm-ancient-monkey-skull"
 section = "spawns"
-claim = "Ground spawns of mm_ancient_monkey_skull: 647 0, 289 1. 647 has none; 289 [0:17,51]"
+claim = "Ground spawns of mm_ancient_monkey_skull inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:17,51]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/mm_ancient_monkey_skull"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:17,51"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:17,51"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-monkey-skull"
 section = "spawns"
-claim = "Ground spawns of monkey_skull: 647 0, Void 1. 647 has none; Void [0:17,51] respawn delay 200 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of monkey_skull inside this mapsquare (world x 2752-2815, z 9152-9215; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,51 (line 15)]; Void rows give delay = 200"
+sources = ["void-item-monkey-skull"]
 status = "gap"
 see = "items/monkey_skull"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:17,51; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:17,51; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

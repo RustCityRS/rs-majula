@@ -20,7 +20,7 @@ kind = "cache"
 ref = "loc:dugupsoil2_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-deadly-red-spider"
 kind = "void"
 ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
 
@@ -44,9 +44,10 @@ impl = "content/647/maps/l45_66.jm2:1"
 [[facts]]
 id = "npc-deadly-red-spider"
 section = "spawns"
-claim = "Spawns of deadly_red_spider: 647 file 2, Void 2. Tiles (level:x,z): 647 [0:44,60 0:46,54]; Void [0:44,60 0:46,54]"
-sources = ["void-npc"]
+claim = "Spawns of deadly_red_spider inside this mapsquare (world x 2880-2943, z 4224-4287; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,60 (line 2) 46,54 (line 3)]"
+sources = ["void-npc-deadly-red-spider"]
 status = "gap"
 see = "npcs/deadly_red_spider"
 impl = "content/647/maps/n45_66.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:44,60 0:46,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

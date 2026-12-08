@@ -40,18 +40,34 @@ kind = "cache"
 ref = "loc:body_rift"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-abyssal-guardian"
 kind = "void"
 ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 161-168 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-abyssal-leech"
+kind = "void"
+ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-abyssal-pyramid"
+kind = "void"
+ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-abyssal-walker"
+kind = "void"
+ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dark-mage"
+kind = "void"
+ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rcu-zammy-mage2"
+kind = "void"
+ref = "data/area/wilderness/abyss/abyss.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-misc_other"
@@ -82,57 +98,63 @@ impl = "content/647/maps/l47_75.jm2:1"
 [[facts]]
 id = "npc-abyssal-guardian"
 section = "spawns"
-claim = "Spawns of abyssal_guardian: 647 file 0, Void 18. Tiles (level:x,z): 647 none; Void [0:6,26 0:9,47 0:19,8 0:32,57 0:42,55 0:48,51 +12]"
-sources = ["void-npc"]
+claim = "Spawns of abyssal_guardian inside this mapsquare (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares): Void 18. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,26 (line 53) 9,47 (line 51) 19,8 (line 52) 32,57 (line 36) 42,55 (line 37) 48,51 (line 38) 49,17 (line 39) 49,46 (line 40) 50,48 (line 41) 51,12 (line 42) 52,10 (line 43) 52,19 (line 44) 52,24 (line 45) 52,36 (line 46) 53,41 (line 47) 55,23 (line 48) 56,30 (line 49) 56,40 (line 50)]"
+sources = ["void-npc-abyssal-guardian"]
 status = "gap"
 see = "npcs/abyssal_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-abyssal-leech"
 section = "spawns"
-claim = "Spawns of abyssal_leech: 647 file 32, Void 32. Tiles (level:x,z): 647 [0:6,38 0:7,28 0:7,37 0:8,24 0:8,30 0:8,34 +26]; Void [0:6,38 0:7,28 0:7,37 0:8,24 0:8,30 0:8,34 +26]"
-sources = ["void-npc"]
+claim = "Spawns of abyssal_leech inside this mapsquare (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares): Void 32. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,38 (line 4) 7,28 (line 5) 7,37 (line 6) 8,24 (line 7) 8,30 (line 8) 8,34 (line 9) 8,38 (line 10) 9,13 (line 11) 9,16 (line 12) 9,25 (line 13) 10,41 (line 14) 10,44 (line 15) 11,16 (line 16) 12,47 (line 17) 13,13 (line 18) 15,51 (line 19) 17,51 (line 20) 20,54 (line 21) 21,10 (line 22) 25,54 (line 23) +12 more]"
+sources = ["void-npc-abyssal-leech"]
 status = "gap"
 see = "npcs/abyssal_leech"
 impl = "content/647/maps/n47_75.jm2:1"
+note = "ours (647 spawn file, impl): 32 at [0:6,38 0:7,28 0:7,37 0:8,24 0:8,30 0:8,34 +26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-abyssal-pyramid"
 section = "spawns"
-claim = "Spawns of abyssal_pyramid: 647 file 18. Tiles (level:x,z): 647 [0:6,26 0:9,47 0:19,8 0:32,57 0:42,55 0:48,51 +12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named abyssal_pyramid; it has rows named abyssal_guardian (not abyssal_pyramid) at Void local x,z (level: prefix only where the Void row has a level field) [6,26 (line 53) 9,47 (line 51) 19,8 (line 52) 32,57 (line 36) 42,55 (line 37) 48,51 (line 38) 49,17 (line 39) 49,46 (line 40) 50,48 (line 41) 51,12 (line 42) 52,10 (line 43) 52,19 (line 44) 52,24 (line 45) 52,36 (line 46) 53,41 (line 47) 55,23 (line 48) 56,30 (line 49) 56,40 (line 50)]"
+sources = ["void-npc-abyssal-pyramid"]
+status = "gap"
 see = "npcs/abyssal_pyramid"
 impl = "content/647/maps/n47_75.jm2:1"
+note = "ours (647 spawn file, impl): 18 at [0:6,26 0:9,47 0:19,8 0:32,57 0:42,55 0:48,51 +12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-abyssal-walker"
 section = "spawns"
-claim = "Spawns of abyssal_walker: 647 file 34, Void 34. Tiles (level:x,z): 647 [0:8,32 0:9,23 0:12,17 0:14,49 0:15,13 0:17,11 +28]; Void [0:8,32 0:9,23 0:12,17 0:14,49 0:15,13 0:17,11 +28]"
-sources = ["void-npc"]
+claim = "Spawns of abyssal_walker inside this mapsquare (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares): Void 34. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,32 (line 54) 9,23 (line 55) 12,17 (line 56) 14,49 (line 86) 15,13 (line 57) 17,11 (line 58) 18,9 (line 59) 20,7 (line 60) 20,11 (line 61) 22,8 (line 62) 22,56 (line 87) 23,11 (line 63) 24,8 (line 64) 26,9 (line 65) 28,8 (line 66) 29,10 (line 67) 30,7 (line 68) 32,10 (line 69) 37,11 (line 70) 39,8 (line 71) +14 more]"
+sources = ["void-npc-abyssal-walker"]
 status = "gap"
 see = "npcs/abyssal_walker"
 impl = "content/647/maps/n47_75.jm2:1"
+note = "ours (647 spawn file, impl): 34 at [0:8,32 0:9,23 0:12,17 0:14,49 0:15,13 0:17,11 +28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dark-mage"
 section = "spawns"
-claim = "Spawns of dark_mage: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,34]"
-sources = ["void-npc"]
+claim = "Spawns of dark_mage inside this mapsquare (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 3)]"
+sources = ["void-npc-dark-mage"]
 status = "gap"
 see = "npcs/dark_mage"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rcu-zammy-mage2"
 section = "spawns"
-claim = "Spawns of rcu_zammy_mage2: 647 file 1. Tiles (level:x,z): 647 [0:31,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rcu_zammy_mage2; it has rows named dark_mage (not rcu_zammy_mage2) at Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 3)]"
+sources = ["void-npc-rcu-zammy-mage2"]
+status = "gap"
 see = "npcs/rcu_zammy_mage2"
 impl = "content/647/maps/n47_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

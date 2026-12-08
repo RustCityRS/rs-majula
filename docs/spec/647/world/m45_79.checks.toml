@@ -1,0 +1,209 @@
+[[checks]]
+fact = "npc-barman-rat-pits"
+claim_hash = "1a9a5dd3bd"
+result = "ok"
+detail = "void data/quest/members/ratcatchers/rat_pits.npc-spawns.toml@e235f58 line 14: { id = 'barman_rat_pits', x = 2909, y = 5076 } gives local 29,20 (2909-2880, 5076-5056). Line 15 (barman_rat_pits, z 9656) is outside the square, so the count is 1. No level field, so no prefix. Bounds 2880-2943 and 5056-5119 are the mapsquare (45,79) arithmetic (45*64, 79*64), not stated in the file. Checked the working-tree copy; no shell here to confirm the e235f58 blob. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits"
+claim_hash = "9d899bff4f"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 12: { id = 'gambler_rat_pits', x = 2909, y = 5098 } gives local 29,42. Line 13 (z 9652) is outside, so the count is 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits-2"
+claim_hash = "bfe733e3a3"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 16: { id = 'gambler_rat_pits_2', x = 2915, y = 5088 } gives local 35,32. Only row for this id; count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits-4"
+claim_hash = "dfa503ce2d"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 18: { id = 'gambler_rat_pits_4', x = 2914, y = 5099 } gives local 34,43. Only row for this id; count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits-5"
+claim_hash = "87c9823994"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 19: { id = 'gambler_rat_pits_5', x = 2905, y = 5094 } gives local 25,38. Line 20 (z 9640) is outside, so count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits-6"
+claim_hash = "7734284c28"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 21: { id = 'gambler_rat_pits_6', x = 2908, y = 5078 } gives local 28,22. Line 22 (z 9636) is outside, so count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gambler-rat-pits-7"
+claim_hash = "86e4f4548f"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 23: { id = 'gambler_rat_pits_7', x = 2906, y = 5077 } gives local 26,21. Line 24 (z 9633) is outside, so count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gertrudes-cat-rat-pits"
+claim_hash = "935c2326d7"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 11: { id = 'gertrudes_cat_rat_pits', x = 2910, y = 5100 } gives local 30,44. Only row for this id; count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mittens-rat-pits"
+claim_hash = "e3ece7203f"
+result = "ok"
+detail = "void rat_pits.npc-spawns.toml@e235f58 line 10: { id = 'mittens_rat_pits', x = 2916, y = 5104 } gives local 36,48. Only row for this id; count 1. No level field. Bounds are mapsquare (45,79) arithmetic. Working-tree copy read; commit blob not separately verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-rat-pits-4"
+claim_hash = "bf5f410467"
+result = "ok"
+detail = "Void rat_pits.npc-spawns.toml lines 55-64 are the 10 rat_rat_pits_4 rows, all inside x 2880-2943 and z 5056-5119. Local tiles (x-2880, z-5056) are 25,31 / 26,30 / 26,33 / 28,31 / 29,27 / 29,33 / 31,26 / 33,47 / 34,46 / 34,49, matching the claim's lines 55-64. Numbers checked: 10, lines 55-64, and all 20 coordinates. Working-tree copy, commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-rat-pits-5"
+claim_hash = "e0e44e3699"
+result = "ok"
+detail = "Void rat_pits.npc-spawns.toml lines 65-74 are the 10 rat_rat_pits_5 rows, all inside the square. Local tiles are 25,28 / 26,27 / 28,29 / 30,29 / 30,34 / 31,27 / 31,30 / 31,47 / 37,46 / 37,49, matching the claim's lines 65-74. Numbers checked: 10, lines 65-74, and all 20 coordinates. Working-tree copy, commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-rat-pits-6"
+claim_hash = "cd60c276af"
+result = "ok"
+detail = "Void rat_pits.npc-spawns.toml lines 75-84 are the 10 rat_rat_pits_6 rows, all inside the square. Local tiles are 24,26 / 27,25 / 27,28 / 27,34 / 30,25 / 31,32 / 32,29 / 32,46 / 32,49 / 35,47, matching the claim's lines 75-84. Numbers checked: 10, lines 75-84, and all 20 coordinates. Working-tree copy, commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-treacle-rat-pits"
+claim_hash = "8b73314796"
+result = "ok"
+detail = "Void rat_pits.npc-spawns.toml line 9 is the only treacle_rat_pits row, at x 2914, y 5104, which gives local 34,48 and is inside the square. Numbers checked: 1, line 9, and 34,48. Working-tree copy, commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-pitrat-varrock-agr"
+claim_hash = "6c958564de"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named pitrat_varrock_agr. The in-square rows at the listed local tiles are named rat_rat_pits_5, lines 65-74 (10 rows; line 65 = x 2905, z 5084 = local 25,28). The file has no level fields. Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pitrat-varrock-def"
+claim_hash = "1b9ccf36c1"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named pitrat_varrock_def. The in-square rows at the listed local tiles are named rat_rat_pits_4, lines 55-64 (10 rows; line 55 = x 2905, z 5087 = local 25,31). The file has no level fields. Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pitrat-varrock-neu"
+claim_hash = "9d3dccf1ff"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named pitrat_varrock_neu. The in-square rows at the listed local tiles are named rat_rat_pits_6, lines 75-84 (10 rows; line 75 = x 2904, z 5082 = local 24,26). The file has no level fields. Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-poor1"
+claim_hash = "d74cee39a6"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_poor1. The in-square row at local 28,22 is named gambler_rat_pits_6, line 21 (x 2908, z 5078). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-poor2"
+claim_hash = "62cb465b3d"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_poor2. The in-square row at local 26,21 is named gambler_rat_pits_7, line 23 (x 2906, z 5077). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-rich1"
+claim_hash = "84a8bc131f"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_rich1. The in-square row at local 29,42 is named gambler_rat_pits, line 12 (x 2909, z 5098). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-rich3"
+claim_hash = "50b23f9b58"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_rich3. The in-square row at local 29,20 is named barman_rat_pits, line 14 (x 2909, z 5076). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-rich4"
+claim_hash = "f7bd3ac532"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_rich4. The in-square row at local 35,32 is named gambler_rat_pits_2, line 16 (x 2915, z 5088). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-woman2"
+claim_hash = "21a7740358"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_woman2. The in-square row at local 34,43 is named gambler_rat_pits_4, line 18 (x 2914, z 5099). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gambler-woman3"
+claim_hash = "363cd7a365"
+result = "unsupported"
+detail = "void e235f58 data/quest/members/ratcatchers/rat_pits.npc-spawns.toml: no row named vc_gambler_woman3. The in-square row at local 25,38 is named gambler_rat_pits_5, line 19 (x 2905, z 5094). Void code, so not judged source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-gertrudescat"
+claim_hash = "03c35e56d5"
+result = "ok"
+detail = "void data/quest/members/ratcatchers/rat_pits.npc-spawns.toml line 11: { id = \"gertrudes_cat_rat_pits\", x = 2910, y = 5100, members = true }. No row named vc_gertrudescat exists in ~/src/void/data. Local coords: 2910-2880=30, 5100-5056=44, matching [30,44]. The row has no level field, so no prefix. Bounds 2880/2943/5056/5119 are not in the Void file; they follow from mapsquare (45,79) as 45*64=2880, 79*64=5056, +63. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-mittens"
+claim_hash = "c2b6f18a7c"
+result = "ok"
+detail = "void data/quest/members/ratcatchers/rat_pits.npc-spawns.toml line 10: { id = \"mittens_rat_pits\", x = 2916, y = 5104, members = true }. No row named vc_mittens exists in ~/src/void/data. Local coords: 2916-2880=36, 5104-5056=48, matching [36,48]. The row has no level field, so no prefix. Bounds 2880/2943/5056/5119 are not in the Void file; they follow from mapsquare (45,79) as 45*64=2880, 79*64=5056, +63. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-treacle"
+claim_hash = "4458a72fcd"
+result = "ok"
+detail = "void data/quest/members/ratcatchers/rat_pits.npc-spawns.toml line 9: { id = \"treacle_rat_pits\", x = 2914, y = 5104, members = true }. No row named vc_treacle exists in ~/src/void/data. Local coords: 2914-2880=34, 5104-5056=48, matching [34,48]. The row has no level field, so no prefix. Bounds 2880/2943/5056/5119 are not in the Void file; they follow from mapsquare (45,79) as 45*64=2880, 79*64=5056, +63. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

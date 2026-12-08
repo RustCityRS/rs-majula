@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-fishing-spot-burgh-de-rott"
+claim_hash = "3403adacce"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working copy; commit e235f58 not checked with git, Bash unavailable) lines 73-84 are the 12 rows with id fishing_spot_burgh_de_rott, members = true, no level field. Coordinates (x,y) map to local (x-3456, y-3136): 3471,3199->15,63 (line 73); 3472,3196->16,60 (74); 3474,3193->18,57 (75); 3476,3191->20,55 (76); 3479,3189->23,53 (77); 3482,3186->26,50 (78); 3484,3185->28,49 (79); 3486,3184->30,48 (80); 3489,3184->33,48 (81); 3490,3183->34,47 (82); 3492,3181->36,45 (83); 3494,3178->38,42 (84). All of these fall inside x 3456-3519, z 3136-3199. Lines 85-93 (fishing_spot_burgh_de_rott_2, x 3527-3543) are outside the bounds and correctly excluded. Numbers checked: 3456, 3519, 3136, 3199 (bounds are 54*64, 49*64 and +63 arithmetic, not stated in the source), 12, lines 73-84, and all 24 local coordinates. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-54-49-memberfish"
+claim_hash = "04daef5981"
+result = "ok"
+detail = "Void data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml (working tree; e235f58 not checked directly): no row or other file in ~/src/void contains '0_54_49_memberfish' or 'memberfish'. The file has 12 fishing_spot_burgh_de_rott rows at lines 73-84 (world x,y 3471,3199 / 3472,3196 / 3474,3193 / 3476,3191 / 3479,3189 / 3482,3186 / 3484,3185 / 3486,3184 / 3489,3184 / 3490,3183 / 3492,3181 / 3494,3178), which convert to the claimed local x,z (world minus 3456, 3136): 15,63 16,60 18,57 20,55 23,53 26,50 28,49 30,48 33,48 34,47 36,45 38,42. No row has a level field. Numbers checked: count 12 (matches); line numbers 73-84 (match); all 24 local coordinates (match). Bounds 3456, 3519, 3136, 3199 are not stated in the Void file; they are the mapsquare bounds (54x64, 49x64) and do not conflict with it. Void is later code: judged only on whether it says the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

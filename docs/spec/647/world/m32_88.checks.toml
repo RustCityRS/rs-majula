@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-fire-monster-tzhaar-caves"
+claim_hash = "d8ded4fffe"
+result = "ok"
+detail = "Void spawn file (working tree; e235f58 not verified) has exactly 2 fire_monster_tzhaar_caves rows, lines 103 and 104: {x=2074,y=5670,level=1} and {x=2084,y=5671,level=2}. Both fall inside x 2048-2111, z 5632-5695. Local tiles are world minus (2048,5632): 2074-2048=26, 5670-5632=38 gives 1:26,38; 2084-2048=36, 5671-5632=39 gives 2:36,39. Both match the claim. The bounds and the subtraction come from the mapsquare definition, not from text in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-monster-tzhaar-caves"
+claim_hash = "47af82b6f9"
+result = "ok"
+detail = "Void spawn file (working tree; e235f58 not verified) has exactly 2 lava_monster_tzhaar_caves rows, lines 101 and 102: {x=2069,y=5672,level=2} and {x=2079,y=5671,level=2}. Both fall inside x 2048-2111, z 5632-5695. Local tiles are world minus (2048,5632): 2069-2048=21, 5672-5632=40 gives 2:21,40; 2079-2048=31, 5671-5632=39 gives 2:31,39. Both match the claim. The bounds and the subtraction come from the mapsquare definition, not from text in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dillo-fire-monster1"
+claim_hash = "24c169bbc4"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; the cited e235f58 was not verified): no dillo_fire_monster* row in the file or anywhere in ~/src/void. Line 101 { id = lava_monster_tzhaar_caves, x = 2069, y = 5672, level = 2 } = local 21,40 level 2; line 102 { id = lava_monster_tzhaar_caves, x = 2079, y = 5671, level = 2 } = local 31,39 level 2. Both absolute coords are inside x 2048-2111, z 5632-5695. Numbers checked: 21, 40, 31, 39, 2, 101, 102, 2069, 5672, 2079, 5671. Square bounds 2048/2111/5632/5695 are from the spec header, not the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dillo-fire-monster2"
+claim_hash = "797e348a28"
+result = "ok"
+detail = "void data/area/karamja/tzhaar_city/tzhaar_city.npc-spawns.toml (working tree; the cited e235f58 was not verified): no dillo_fire_monster* row in the file or anywhere in ~/src/void. Line 103 { id = fire_monster_tzhaar_caves, x = 2074, y = 5670, level = 1 } = local 26,38 level 1; line 104 { id = fire_monster_tzhaar_caves, x = 2084, y = 5671, level = 2 } = local 36,39 level 2. Both absolute coords are inside x 2048-2111, z 5632-5695. Numbers checked: 26, 38, 36, 39, 1, 2, 103, 104, 2074, 5670, 2084, 5671. Square bounds 2048/2111/5632/5695 are from the spec header, not the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,289 @@
+[[checks]]
+fact = "take-bronze-pickaxe"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "Backpack claim: wayback KB Controls - Inventory 2010-01-24 (20100124163844), page text: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) does not mention the backpack; its ground-item line only says 'Take the most expensive item from the pile'. Respawn time and full-inventory message were not judged; the claim itself says no 2011 source yet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ana"
+claim_hash = "81515ee84c"
+result = "ok"
+detail = "289 content/289/maps/n51_147.jm2 line 48 is '0 38 58: ana'. Grep for ana/desertminingmercenary/female_slave/guard_desert gives 7 hits total, and only one is 'ana', so the count is 1 at [0:38,58]. 289 is later code, judged only on whether it contains the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desertminingmercenary1"
+claim_hash = "cc648fb6b5"
+result = "ok"
+detail = "289 content/289/maps/n51_147.jm2 lines 30 ('0 23 8: desertminingmercenary1') and 45 ('0 35 59: desertminingmercenary1'). Exactly 2 lines, so count 2 at [0:23,8 0:35,59] matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desertminingmercenary2"
+claim_hash = "bce7840668"
+result = "ok"
+detail = "289 content/289/maps/n51_147.jm2 lines 24 ('0 15 6'), 25 ('0 15 8'), 35 ('0 27 15') and 37 ('0 29 27'), all desertminingmercenary2. Exactly 4 lines, so count 4 at the claimed tiles matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mining-slave-female"
+claim_hash = "35d2eb7f90"
+result = "ok"
+detail = "289 n51_147.jm2 grep for mining_slave_female gives 18 lines: 3 (0 3 20), 5 (0 3 33), 9 (0 6 7), 12 (0 8 25), 13 (0 8 44), 15 (0 9 14), 17 (0 9 52), 19 (0 11 51), 20 (0 12 26), 23 (0 13 46), 32 (0 25 51), 33 (0 25 60), 39 (0 33 18), 41 (0 33 60), 47 (0 37 17), 51 (0 41 35), 53 (0 50 50), 56 (0 58 18). Count 18 and the first six tiles are correct. Code-only judgement, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mining-slave-male"
+claim_hash = "3ef7941178"
+result = "ok"
+detail = "289 n51_147.jm2 grep for mining_slave_male gives 25 lines: 1 (0 2 49), 2 (0 2 51), 4 (0 3 23), 6 (0 3 35), 8 (0 5 12), 10 (0 7 42), 11 (0 8 21), 16 (0 9 22), 18 (0 10 57), 21 (0 12 56), and 15 more. Count 25 and the first six tiles are correct. Code-only judgement, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rowdymineguard"
+claim_hash = "454c1e3ae3"
+result = "ok"
+detail = "289 n51_147.jm2 grep for rowdymineguard gives 6 lines: 7 (0 4 9), 22 (0 13 44), 28 (0 22 58), 29 (0 23 6), 42 (0 34 24), 54 (0 53 33). Count 6 and all six tiles are correct. Code-only judgement, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-rowdy"
+claim_hash = "0384ed58fb"
+result = "ok"
+detail = "content/289/maps/n51_147.jm2 has 2 slave_rowdy lines: line 14 '0 9 12: slave_rowdy' and line 31 '0 24 38: slave_rowdy'. Both tiles are inside the square and match the claim's level:x,z tiles and count of 2. 289 is later code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-bronze-pickaxe"
+claim_hash = "e84afc4bd7"
+result = "ok"
+detail = "289 content/289/o51_147.jm2 has 2 bronze_pickaxe lines: line 1 '0 24 23: bronze_pickaxe 1' and line 2 '0 24 34: bronze_pickaxe 1'. Void data/area/kharidian_desert/mining_camp/desert_mining_camp.item-spawns.toml lines 8-9 are bronze_pickaxe at 3288,9431 (local 24,23) and 3288,9442 (local 24,34), both delay = 228. Void file has no other bronze_pickaxe rows. Void read from the working tree, not checked against commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "3ea52fb7e5"
+result = "ok"
+detail = "wiki-528186 (Desert Mining Camp, revid 528186, 2011-04-22, before build 2011-05-23). Full text line 64, under 'Mine features' of the underground mines: '#[[Bronze pickaxe]] spawns.' (renders as 'Bronze pickaxe spawns'). The wiki names no mapsquare; the tie to (51,147) rests on the underground mine being in this square, as the Void and 289 data place it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ana-desert-mining-camp"
+claim_hash = "8d3350c4b7"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 54: ana_desert_mining_camp x=3302 y=9466 -> local 38,58. Only in-square row for this id, so count 1. No level field, matching 'level: prefix only where the row has one'. Numbers checked: 1, 38, 58, line 54 all match. The square bounds 3264-3327 / 9408-9471 are not in either source; they are the mapsquare frame (51*64, 147*64) and were treated as framing. 289 n51_147.jm2 line 48 '0 38 58: ana' is the same tile under the shorter name; it supports location only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-female-slave-desert-mining-camp"
+claim_hash = "3896e269b0"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 lines 30-44: female_slave_desert_mining_camp rows, all 15 in square. Local tiles: line 30 8,25; 31 8,44; 32 9,14; 33 11,51; 34 13,46; 35 25,51; 36 25,60; 37 33,18; 38 33,60; 39 34,5; 40 41,35; 41 42,4; 42 42,17; 43 50,50; 44 58,18. Every tile and line in the claim matches. Numbers checked: 15, all 15 coordinate pairs, lines 30-44 all match. Square bounds are framing as above. No level field on these rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-female-slave-desert-mining-camp-2"
+claim_hash = "c652336f6c"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 lines 45-53: female_slave_desert_mining_camp_2 rows, all 9 in square. Local tiles: line 45 3,20; 46 3,33; 47 6,7; 48 9,52; 49 12,26; 50 30,5; 51 36,4; 52 37,17; 53 45,14. Every tile and line in the claim matches. Numbers checked: 9, all 9 coordinate pairs, lines 45-53 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp"
+claim_hash = "b1debe922f"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 lines 62-66 are the in-square guard_desert_mining_camp rows: line 62 4,9; 63 13,44; 64 22,58; 65 34,24; 66 53,33. Line 61 (guard at 3303,3035) is outside the square and is correctly excluded. Numbers checked: 5, all 5 coordinate pairs, lines 62-66 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-2"
+claim_hash = "c0afe4deb5"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 69: guard_desert_mining_camp_2 x=3299 y=9467 -> local 35,59. Lines 67-68 (y=3018, 3032) are outside the square and correctly excluded. Numbers checked: 1, 35, 59, line 69 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-4"
+claim_hash = "44bd9b535f"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 72: guard_desert_mining_camp_4 x=3287 y=9416 -> local 23,8. Line 71 (y=3018) is outside the square and correctly excluded. Numbers checked: 1, 23, 8, line 72 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-6"
+claim_hash = "015466de32"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 76: guard_desert_mining_camp_6 x=3287 y=9414 -> local 23,6. Lines 74-75 (y=3030, 3036; line 75 has level=1) are outside the square and correctly excluded. Numbers checked: 1, 23, 6, line 76 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-7"
+claim_hash = "fde04450d5"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 lines 78-79: guard_desert_mining_camp_7 x=3291 y=9423 -> local 27,15 and x=3293 y=9435 -> local 29,27. Line 77 (y=3030) is outside the square and correctly excluded. Numbers checked: 2, 27, 15, 29, 27, lines 78 and 79 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-8"
+claim_hash = "470b8b771c"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 81: guard_desert_mining_camp_8 x=3279 y=9416 -> local 15,8. Line 80 (y=3026) is outside the square and correctly excluded. Numbers checked: 1, 15, 8, line 81 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-desert-mining-camp-9"
+claim_hash = "680f36e49e"
+result = "ok"
+detail = "Void desert_mining_camp.npc-spawns.toml@e235f58 line 82: guard_desert_mining_camp_9 x=3279 y=9414 -> local 15,6. Numbers checked: 1, 15, 6, line 82 all match. Square bounds are framing as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-male-slave-desert-mining-camp"
+claim_hash = "0766615aa3"
+result = "ok"
+detail = "Void working tree desert_mining_camp.npc-spawns.toml lines 2-17: 16 rows named male_slave_desert_mining_camp, all inside x 3264-3327 / z 9408-9471. Local x,z match the claim: 7,42 8,21 12,56 17,30 28,52 33,4 33,55 34,30 35,17 36,45 37,5 40,43 43,16 43,49 56,57 59,24; no level field. 289 n51_147.jm2 has no male_slave_desert_mining_camp name. Its rows named mining_slave_male are lines 1,2,4,6,8,10,11,16,18,21,26,27,34,36,38,40,43,44,46,49,50,52,55,57,58 = 25 rows, all male, at the local x,z listed in the claim. Numbers checked: 16, 3264, 3327, 9408, 9471, 25. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-male-slave-desert-mining-camp-2"
+claim_hash = "fe23236bbf"
+result = "ok"
+detail = "Void working tree lines 18-29: 12 rows named male_slave_desert_mining_camp_2, all in bounds. Local x,z match the claim: 2,49 3,23 3,35 5,12 9,22 10,57 18,38 26,58 28,5 31,60 39,17 59,31. 289 has no male_slave_desert_mining_camp_2 name; its 25 mining_slave_male rows are the same as in the first check (lines 1-58). Numbers checked: 12, 25. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-male-slave-desert-mining-camp-3"
+claim_hash = "b61a2206cb"
+result = "ok"
+detail = "Void working tree line 84: male_slave_desert_mining_camp_3 at x 3266, y 9459, local 2,51. That is the only row with this name, so the count is 1. 289 has no male_slave_desert_mining_camp_3 name; its 25 mining_slave_male rows are as in the first check. Numbers checked: 1, 25. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rowdy-slave"
+claim_hash = "9bc3b82b7b"
+result = "ok"
+detail = "Void working tree lines 85-86: rowdy_slave at 3273,9420 (local 9,12) and 3288,9446 (local 24,38), so 2 rows. 289 file line 14 (0 9 12 slave_rowdy) and line 31 (0 24 38 slave_rowdy) are the only slave_rowdy rows, so 2 rows. Numbers checked: 2, 9,12, 24,38. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-ana-multi"
+claim_hash = "473a6009d8"
+result = "ok"
+detail = "289 file line 48 (0 38 58 ana) is the only ana row, so 1 row. The 289 file has no tourtrap_qip_ana_multi name. Void working tree line 54: ana_desert_mining_camp at 3302,9466 (local 38,58), and no row named tourtrap_qip_ana_multi. Numbers checked: 1, 38,58. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-1"
+claim_hash = "b8e040ddc8"
+result = "ok"
+detail = "289 file rowdymineguard rows: lines 7 (4,9), 22 (13,44), 28 (22,58), 29 (23,6), 42 (34,24), 54 (53,33), so 6 rows. Void working tree guard_desert_mining_camp lines 62-66 at local 4,9 / 13,44 / 22,58 / 34,24 / 53,33 (5 rows). No tourtrap_qip_desert_mining_guard_1 name in either file. Numbers checked: 6, 5, 4,9, 13,44, 22,58, 34,24, 53,33. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-2"
+claim_hash = "614b20e191"
+result = "ok"
+detail = "289 file desertminingmercenary1 rows: line 30 (23,8) and line 45 (35,59), so 2 rows. Void working tree guard_desert_mining_camp_2 line 69 at 3299,9467 (local 35,59). Lines 67-68 are outside the square. No tourtrap_qip_desert_mining_guard_2 name in either file. Numbers checked: 2, 23,8, 35,59. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-4"
+claim_hash = "ebac5a5026"
+result = "ok"
+detail = "289 file desertminingmercenary1 rows: line 30 (23,8) and line 45 (35,59), so 2 rows. Void working tree guard_desert_mining_camp_4 line 72 at 3287,9416 (local 23,8). Line 71 is outside the square. No tourtrap_qip_desert_mining_guard_4 name in either file. Numbers checked: 2, 23,8. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-6"
+claim_hash = "fbf884e451"
+result = "ok"
+detail = "289 file rowdymineguard rows: lines 7, 22, 28, 29, 42, 54, so 6 rows including 0 23 6 at line 29. Void working tree guard_desert_mining_camp_6 line 76 at 3287,9414 (local 23,6). Lines 74-75 are outside the square. No tourtrap_qip_desert_mining_guard_6 name in either file. Numbers checked: 6, 23,6. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-still-1"
+claim_hash = "ff95c4b22e"
+result = "ok"
+detail = "289 file desertminingmercenary2 rows: lines 24 (15,6), 25 (15,8), 35 (27,15), 37 (29,27), so 4 rows. Void working tree guard_desert_mining_camp_7 lines 78-79 at 3291,9423 (local 27,15) and 3293,9435 (local 29,27). Line 77 is outside the square. No tourtrap_qip_desert_mining_guard_still_1 name in either file. Numbers checked: 4, 27,15, 29,27. Commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-still-2"
+claim_hash = "df5f686c78"
+result = "ok"
+detail = "289 content/289/maps/n51_147.jm2: no tourtrap_qip_desert_mining_guard_still_2 id; desertminingmercenary2 rows at lines 24 (0 15 6), 25 (0 15 8), 35 (0 27 15), 37 (0 29 27) = 4 rows. Void data/area/kharidian_desert/mining_camp/desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; guard_desert_mining_camp_8 at 3279,9416 = local 15,8 on line 81 (square origin 3264,9408)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-desert-mining-guard-still-3"
+claim_hash = "d35c287748"
+result = "ok"
+detail = "289 content/289/maps/n51_147.jm2: no tourtrap_qip_desert_mining_guard_still_3 id; desertminingmercenary2 rows at lines 24 (0 15 6), 25 (0 15 8), 35 (0 27 15), 37 (0 29 27) = 4 rows. Void desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; guard_desert_mining_camp_9 at 3279,9414 = local 15,6 on line 82."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-mining-slave-female-1"
+claim_hash = "102b10a3fb"
+result = "ok"
+detail = "289 n51_147.jm2: no tourtrap_qip_mining_slave_female_1 id; mining_slave_female at 18 rows (0 3 20, 0 3 33, 0 6 7, 0 8 25, 0 8 44, 0 9 14, 0 9 52, 0 11 51, 0 12 26, 0 13 46, 0 25 51, 0 25 60, 0 33 18, 0 33 60, 0 37 17, 0 41 35, 0 50 50, 0 58 18), matching the claim. Void desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; female_slave_desert_mining_camp on lines 30-44 = 15 rows at local 8,25 / 8,44 / 9,14 / 11,51 / 13,46 / 25,51 / 25,60 / 33,18 / 33,60 / 34,5 / 41,35 / 42,4 / 42,17 / 50,50 / 58,18, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-mining-slave-female-2"
+claim_hash = "dc5a4806d4"
+result = "ok"
+detail = "289 n51_147.jm2: no tourtrap_qip_mining_slave_female_2 id; mining_slave_female at 18 rows, same list as female-1, matching the claim. Void desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; female_slave_desert_mining_camp_2 on lines 45-53 = 9 rows at local 3,20 / 3,33 / 6,7 / 9,52 / 12,26 / 30,5 / 36,4 / 37,17 / 45,14, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-mining-slave-male-2"
+claim_hash = "272a05a184"
+result = "ok"
+detail = "289 n51_147.jm2: no tourtrap_qip_mining_slave_male_2 id; mining_slave_male at 25 rows (0 2 49, 0 2 51, 0 3 23, 0 3 35, 0 5 12, 0 7 42, 0 8 21, 0 9 22, 0 10 57, 0 12 56, 0 17 30, 0 18 38, 0 26 58, 0 28 52, 0 31 60, 0 33 55, 0 34 30, 0 35 17, 0 36 45, 0 39 17, 0 40 43, 0 43 49, 0 56 57, 0 59 24, 0 59 31), matching the claim. Void desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; male_slave_desert_mining_camp_2 on lines 18-29 = 12 rows at local 2,49 / 3,23 / 3,35 / 5,12 / 9,22 / 10,57 / 18,38 / 26,58 / 28,5 / 31,60 / 39,17 / 59,31, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-slave-male-1"
+claim_hash = "2da259529a"
+result = "ok"
+detail = "289 n51_147.jm2: no tourtrap_qip_slave_male_1 id; mining_slave_male at 25 rows, same list as slave-male-2, matching the claim. Void desert_mining_camp.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no tourtrap id; male_slave_desert_mining_camp on lines 2-17 = 16 rows at local 7,42 / 8,21 / 12,56 / 17,30 / 28,52 / 33,4 / 33,55 / 34,30 / 35,17 / 36,45 / 37,5 / 40,43 / 43,16 / 43,49 / 56,57 / 59,24, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

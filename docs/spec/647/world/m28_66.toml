@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-jury-courtroom"
+kind = "void"
+ref = "data/area/kandarin/camelot/courtroom/courtroom.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-jury-dummy"
 kind = "void"
 ref = "data/area/kandarin/camelot/courtroom/courtroom.npc-spawns.toml@e235f58"
 
@@ -86,18 +91,20 @@ impl = "content/647/maps/l28_66.jm2:1"
 [[facts]]
 id = "npc-jury-courtroom"
 section = "spawns"
-claim = "Spawns of jury_courtroom: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:23,19 0:23,48]"
-sources = ["void-npc"]
+claim = "Spawns of jury_courtroom inside this mapsquare (world x 1792-1855, z 4224-4287; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,19 (line 2) 23,48 (line 3)]"
+sources = ["void-npc-jury-courtroom"]
 status = "gap"
 see = "npcs/jury_courtroom"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kr-jury-dummy"
 section = "spawns"
-claim = "Spawns of kr_jury_dummy: 647 file 2. Tiles (level:x,z): 647 [0:23,19 0:23,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_jury_dummy; it has rows named jury_courtroom (not kr_jury_dummy) at Void local x,z (level: prefix only where the Void row has a level field) [23,19 (line 2) 23,48 (line 3)]"
+sources = ["void-npc-kr-jury-dummy"]
+status = "gap"
 see = "npcs/kr_jury_dummy"
 impl = "content/647/maps/n28_66.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,19 0:23,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

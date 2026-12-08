@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-spider-queen-halloween-2009"
+claim_hash = "3ec417db3d"
+result = "ok"
+detail = "Void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml@e235f58 line 17: { id = 'spider_queen_halloween_2009', x = 3807, y = 5281 }. The only row with x in 3776-3839 and y in 5248-5311 is line 17 (the other rows are at x 3739-3750 or at y 5140-5156). Count 1. Local tile 3807-3776=31, 5281-5248=33. The row has no level field, so no level prefix. The square bounds 3776-3839 / 5248-5311 are arithmetic from mapsquare (59,82) (59*64, 82*64), not text in the source. Numbers checked: 1, 31, 33, 17, 3807, 5281; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hw09-spider-queen"
+claim_hash = "3e6078ca21"
+result = "ok"
+detail = "Void data/activity/event/halloween/halloween_2009/halloween_2009.npc-spawns.toml line 17 is { id = \"spider_queen_halloween_2009\", x = 3807, y = 5281 } with no level field. Local x = 3807-3776 = 31, local z = 5281-5248 = 33, so [31,33] matches. Grep over ~/src/void finds no row named hw09_spider_queen anywhere. Numbers checked: line 17, 31, 33 all match. Void is later code, so no source-late judgement applied. Working-tree copy only; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -30,9 +30,109 @@ kind = "289"
 ref = "content/289/maps/n49_149.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-49-149-cavefish"
 kind = "void"
-ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58 (+3 more)"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-big-frog"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-bug"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-bug-larva"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-crawler"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-crawler-1602"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-crawler-1603"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-crawler-blue"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-crawler-green"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-littlebug"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-slime"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/cave/cave_slime/cave_slime.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-fishing-spot-lumbridge-swamp-caves"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hole-in-the-wall"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-medium-frog"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sergeant-mossfists-lumbridge-swamp-caves"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sergeant-slimetoes-lumbridge-swamp-caves"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slice-sergeant-mossfists-cave"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slice-sergeant-slimetoes-cave"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swamp-cave-bug"
+kind = "void"
+ref = "data/entity/npc/monster/cave/cave_bug/cave_bug.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swamp-cave-slime"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/cave/cave_slime/cave_slime.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-swamp-wallbeast"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/caves/lumbridge_swamp_caves.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -91,310 +191,323 @@ impl = "content/647/maps/l49_149.jm2:1"
 [[facts]]
 id = "npc-0-49-149-cavefish"
 section = "spawns"
-claim = "Spawns of 0_49_149_cavefish: 647 file 1. Tiles (level:x,z): 647 [0:18,8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 0_49_149_cavefish. Void's spawn rows for this square have no row named 0_49_149_cavefish; it has rows named fishing_spot_lumbridge_swamp_caves (not 0_49_149_cavefish) at Void local x,z (level: prefix only where the Void row has a level field) [18,8 (line 68)]"
+sources = ["s289-n", "void-npc-0-49-149-cavefish"]
 status = "gap"
 see = "npcs/0_49_149_cavefish"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-big-frog"
 section = "spawns"
-claim = "Spawns of big_frog: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:15,14 0:15,26 0:17,19 0:23,18 0:45,8]"
-sources = ["void-npc"]
+claim = "Spawns of big_frog inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 9) 15,26 (line 10) 17,19 (line 11) 23,18 (line 12) 45,8 (line 13)]. The 289 map file for this square has no spawn named big_frog"
+sources = ["s289-n", "void-npc-big-frog"]
 status = "gap"
 see = "npcs/big_frog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly"
 section = "spawns"
-claim = "Spawns of butterfly: 647 file 0, 289 4. Tiles (level:x,z): 647 none; 289 [0:47,50 0:51,11 0:53,52 0:58,15]"
+claim = "Spawns of butterfly inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:47,50 0:51,11 0:53,52 0:58,15]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/butterfly"
-note = "IMPL GAP: 289 spawns not in 647: 0:47,50 0:51,11 0:53,52 0:58,15"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:47,50 0:51,11 0:53,52 0:58,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-butterfly2"
 section = "spawns"
-claim = "Spawns of butterfly2: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:26,37 0:26,41 0:38,31]"
+claim = "Spawns of butterfly2 inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:26,37 0:26,41 0:38,31]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/butterfly2"
-note = "IMPL GAP: 289 spawns not in 647: 0:26,37 0:26,41 0:38,31"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:26,37 0:26,41 0:38,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-bug"
 section = "spawns"
-claim = "Spawns of cave_bug: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:12,42 0:14,35 0:14,39 0:21,22 0:28,6 0:33,10 +10]"
-sources = ["void-npc"]
+claim = "Spawns of cave_bug inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,42 (line 43) 14,35 (line 44) 14,39 (line 45) 21,22 (line 46) 28,6 (line 47) 33,10 (line 48) 36,22 (line 49) 42,22 (line 50) 45,49 (line 51) 46,20 (line 52) 48,13 (line 53) 51,25 (line 54) 51,41 (line 55) 53,14 (line 56) 55,35 (line 57) 55,46 (line 58)]. The 289 map file for this square has no spawn named cave_bug"
+sources = ["s289-n", "void-npc-cave-bug"]
 status = "gap"
 see = "npcs/cave_bug"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-bug-larva"
 section = "spawns"
-claim = "Spawns of cave_bug_larva: 647 file 0, Void 22. Tiles (level:x,z): 647 none; Void [0:11,40 0:16,15 0:17,22 0:17,36 0:21,11 0:23,36 +16]"
-sources = ["void-npc"]
+claim = "Spawns of cave_bug_larva inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,40 (line 25) 16,15 (line 26) 17,22 (line 27) 17,36 (line 28) 21,11 (line 29) 23,36 (line 30) 24,53 (line 31) 28,10 (line 32) 30,51 (line 33) 31,9 (line 34) 31,37 (line 35) 32,20 (line 36) 34,35 (line 37) 39,49 (line 38) 45,13 (line 39) 48,19 (line 40) 48,45 (line 41) 49,35 (line 42) 51,14 (line 43) 56,40 (line 44) +2 more]. The 289 map file for this square has no spawn named cave_bug_larva; it has rows named fairy (not cave_bug_larva) at level:x,z [0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 0:15,39 0:17,42 0:18,15 0:20,9 0:23,37 0:25,31 0:26,24 0:27,45 0:28,41 0:30,32 0:40,29 0:44,21 0:47,22 0:50,21 0:50,31 0:51,49 0:55,45 0:58,17 0:59,45 0:63,41] (26 rows in the file); rows named sheepunsheered (not cave_bug_larva) at level:x,z [0:42,40 0:47,13 0:47,35 0:48,19 0:55,16] (5 rows in the file)"
+sources = ["s289-n", "void-npc-cave-bug-larva"]
 status = "gap"
 see = "npcs/cave_bug_larva"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-crawler"
 section = "spawns"
-claim = "Spawns of cave_crawler: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:50,46]; Void [0:50,46]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of cave_crawler inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,46 (line 18)]. The 289 map file for this square has no spawn named cave_crawler"
+sources = ["s289-n", "void-npc-cave-crawler"]
 status = "gap"
 see = "npcs/cave_crawler"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,46]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-crawler-1602"
 section = "spawns"
-claim = "Spawns of cave_crawler_1602: 647 file 1. Tiles (level:x,z): 647 [0:53,38]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cave_crawler_1602. Void's spawn rows for this square have no row named cave_crawler_1602; it has rows named cave_crawler_blue (not cave_crawler_1602) at Void local x,z (level: prefix only where the Void row has a level field) [53,38 (line 20)]"
+sources = ["s289-n", "void-npc-cave-crawler-1602"]
 status = "gap"
 see = "npcs/cave_crawler_1602"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-crawler-1603"
 section = "spawns"
-claim = "Spawns of cave_crawler_1603: 647 file 1. Tiles (level:x,z): 647 [0:53,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cave_crawler_1603. Void's spawn rows for this square have no row named cave_crawler_1603; it has rows named cave_crawler_green (not cave_crawler_1603) at Void local x,z (level: prefix only where the Void row has a level field) [53,30 (line 19)]"
+sources = ["s289-n", "void-npc-cave-crawler-1603"]
 status = "gap"
 see = "npcs/cave_crawler_1603"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-crawler-blue"
 section = "spawns"
-claim = "Spawns of cave_crawler_blue: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,38]"
-sources = ["void-npc"]
+claim = "Spawns of cave_crawler_blue inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,38 (line 20)]. The 289 map file for this square has no spawn named cave_crawler_blue"
+sources = ["s289-n", "void-npc-cave-crawler-blue"]
 status = "gap"
 see = "npcs/cave_crawler_blue"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-crawler-green"
 section = "spawns"
-claim = "Spawns of cave_crawler_green: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,30]"
-sources = ["void-npc"]
+claim = "Spawns of cave_crawler_green inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,30 (line 19)]. The 289 map file for this square has no spawn named cave_crawler_green"
+sources = ["s289-n", "void-npc-cave-crawler-green"]
 status = "gap"
 see = "npcs/cave_crawler_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-littlebug"
 section = "spawns"
-claim = "Spawns of cave_littlebug: 647 file 22. Tiles (level:x,z): 647 [0:11,40 0:16,15 0:17,22 0:17,36 0:21,11 0:23,36 +16]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cave_littlebug; it has rows named fairy (not cave_littlebug) at level:x,z [0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 0:15,39 0:17,42 0:18,15 0:20,9 0:23,37 0:25,31 0:26,24 0:27,45 0:28,41 0:30,32 0:40,29 0:44,21 0:47,22 0:50,21 0:50,31 0:51,49 0:55,45 0:58,17 0:59,45 0:63,41] (26 rows in the file); rows named sheepunsheered (not cave_littlebug) at level:x,z [0:42,40 0:47,13 0:47,35 0:48,19 0:55,16] (5 rows in the file). Void's spawn rows for this square have no row named cave_littlebug; it has rows named cave_bug_larva (not cave_littlebug) at Void local x,z (level: prefix only where the Void row has a level field) [11,40 (line 25) 16,15 (line 26) 17,22 (line 27) 17,36 (line 28) 21,11 (line 29) 23,36 (line 30) 24,53 (line 31) 28,10 (line 32) 30,51 (line 33) 31,9 (line 34) 31,37 (line 35) 32,20 (line 36) 34,35 (line 37) 39,49 (line 38) 45,13 (line 39) 48,19 (line 40) 48,45 (line 41) 49,35 (line 42) 51,14 (line 43) 56,40 (line 44) +2 more]"
+sources = ["s289-n", "void-npc-cave-littlebug"]
 status = "gap"
 see = "npcs/cave_littlebug"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 22 at [0:11,40 0:16,15 0:17,22 0:17,36 0:21,11 0:23,36 +16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-slime"
 section = "spawns"
-claim = "Spawns of cave_slime: 647 file 0, Void 14. Tiles (level:x,z): 647 none; Void [0:14,19 0:17,10 0:20,11 0:21,8 0:21,25 0:23,55 +8]"
-sources = ["void-npc"]
+claim = "Spawns of cave_slime inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 14. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,19 (cave_slime.npc-spawns.toml:13) 17,10 (cave_slime.npc-spawns.toml:14) 20,11 (lumbridge_swamp_caves.npc-spawns.toml:20) 21,8 (cave_slime.npc-spawns.toml:15) 21,25 (cave_slime.npc-spawns.toml:16) 23,55 (cave_slime.npc-spawns.toml:17) 25,23 (lumbridge_swamp_caves.npc-spawns.toml:21) 26,21 (cave_slime.npc-spawns.toml:18) 28,55 (cave_slime.npc-spawns.toml:19) 32,54 (lumbridge_swamp_caves.npc-spawns.toml:22) 32,56 (cave_slime.npc-spawns.toml:20) 42,12 (cave_slime.npc-spawns.toml:21) 44,7 (cave_slime.npc-spawns.toml:22) 45,10 (cave_slime.npc-spawns.toml:23)]. The 289 map file for this square has no spawn named cave_slime"
+sources = ["s289-n", "void-npc-cave-slime"]
 status = "gap"
 see = "npcs/cave_slime"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fairy"
 section = "spawns"
-claim = "Spawns of fairy: 647 file 0, 289 26. Tiles (level:x,z): 647 none; 289 [0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 +20]"
+claim = "Spawns of fairy inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 26. Tiles: 289 level:x,z [0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 +20]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/fairy"
-note = "IMPL GAP: 289 spawns not in 647: 0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 +20"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:5,31 0:7,32 0:8,29 0:9,34 0:13,43 0:15,8 +20"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fairy-banker"
 section = "spawns"
-claim = "Spawns of fairy_banker: 647 file 0, 289 4. Tiles (level:x,z): 647 none; 289 [0:14,41 0:17,41 0:17,43 0:18,44]"
+claim = "Spawns of fairy_banker inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:14,41 0:17,41 0:17,43 0:18,44]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/fairy_banker"
-note = "IMPL GAP: 289 spawns not in 647: 0:14,41 0:17,41 0:17,43 0:18,44"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:14,41 0:17,41 0:17,43 0:18,44"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fishing-spot-lumbridge-swamp-caves"
 section = "spawns"
-claim = "Spawns of fishing_spot_lumbridge_swamp_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,8]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_lumbridge_swamp_caves inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,8 (line 68)]. The 289 map file for this square has no spawn named fishing_spot_lumbridge_swamp_caves"
+sources = ["s289-n", "void-npc-fishing-spot-lumbridge-swamp-caves"]
 status = "gap"
 see = "npcs/fishing_spot_lumbridge_swamp_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-generalassistant8"
 section = "spawns"
-claim = "Spawns of generalassistant8: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:8,31]"
+claim = "Spawns of generalassistant8 inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:8,31]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/generalassistant8"
-note = "IMPL GAP: 289 spawns not in 647: 0:8,31"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:8,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-generalshopkeeper8"
 section = "spawns"
-claim = "Spawns of generalshopkeeper8: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:10,31]"
+claim = "Spawns of generalshopkeeper8 inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:10,31]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/generalshopkeeper8"
-note = "IMPL GAP: 289 spawns not in 647: 0:10,31"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:10,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hole-in-the-wall"
 section = "spawns"
-claim = "Spawns of hole_in_the_wall: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:25,11 0:26,38 0:28,20 0:62,18 0:62,36]"
-sources = ["void-npc"]
+claim = "Spawns of hole_in_the_wall inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,11 (line 61) 26,38 (line 62) 28,20 (line 63) 62,18 (line 64) 62,36 (line 65)]. The 289 map file for this square has no spawn named hole_in_the_wall"
+sources = ["s289-n", "void-npc-hole-in-the-wall"]
 status = "gap"
 see = "npcs/hole_in_the_wall"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-medium-frog"
 section = "spawns"
-claim = "Spawns of medium_frog: 647 file 5. Tiles (level:x,z): 647 [0:15,14 0:15,26 0:17,19 0:23,18 0:45,8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named medium_frog. Void's spawn rows for this square have no row named medium_frog; it has rows named big_frog (not medium_frog) at Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 9) 15,26 (line 10) 17,19 (line 11) 23,18 (line 12) 45,8 (line 13)]"
+sources = ["s289-n", "void-npc-medium-frog"]
 status = "gap"
 see = "npcs/medium_frog"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:15,14 0:15,26 0:17,19 0:23,18 0:45,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-otherworldly-being"
 section = "spawns"
-claim = "Spawns of otherworldly_being: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:13,9 0:14,5 0:14,13 0:18,3 0:20,12 0:21,6]"
+claim = "Spawns of otherworldly_being inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:13,9 0:14,5 0:14,13 0:18,3 0:20,12 0:21,6]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/otherworldly_being"
-note = "IMPL GAP: 289 spawns not in 647: 0:13,9 0:14,5 0:14,13 0:18,3 0:20,12 0:21,6"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:13,9 0:14,5 0:14,13 0:18,3 0:20,12 0:21,6"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sergeant-mossfists-lumbridge-swamp-caves"
 section = "spawns"
-claim = "Spawns of sergeant_mossfists_lumbridge_swamp_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,36]"
-sources = ["void-npc"]
+claim = "Spawns of sergeant_mossfists_lumbridge_swamp_caves inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,36 (line 70)]. The 289 map file for this square has no spawn named sergeant_mossfists_lumbridge_swamp_caves"
+sources = ["s289-n", "void-npc-sergeant-mossfists-lumbridge-swamp-caves"]
 status = "gap"
 see = "npcs/sergeant_mossfists_lumbridge_swamp_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sergeant-slimetoes-lumbridge-swamp-caves"
 section = "spawns"
-claim = "Spawns of sergeant_slimetoes_lumbridge_swamp_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,36]"
-sources = ["void-npc"]
+claim = "Spawns of sergeant_slimetoes_lumbridge_swamp_caves inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,36 (line 71)]. The 289 map file for this square has no spawn named sergeant_slimetoes_lumbridge_swamp_caves"
+sources = ["s289-n", "void-npc-sergeant-slimetoes-lumbridge-swamp-caves"]
 status = "gap"
 see = "npcs/sergeant_slimetoes_lumbridge_swamp_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sheepunsheered"
 section = "spawns"
-claim = "Spawns of sheepunsheered: 647 file 0, 289 5. Tiles (level:x,z): 647 none; 289 [0:42,40 0:47,13 0:47,35 0:48,19 0:55,16]"
+claim = "Spawns of sheepunsheered inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:42,40 0:47,13 0:47,35 0:48,19 0:55,16]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/sheepunsheered"
-note = "IMPL GAP: 289 spawns not in 647: 0:42,40 0:47,13 0:47,35 0:48,19 0:55,16"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:42,40 0:47,13 0:47,35 0:48,19 0:55,16"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slice-sergeant-mossfists-cave"
 section = "spawns"
-claim = "Spawns of slice_sergeant_mossfists_cave: 647 file 1. Tiles (level:x,z): 647 [0:32,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named slice_sergeant_mossfists_cave. Void's spawn rows for this square have no row named slice_sergeant_mossfists_cave; it has rows named sergeant_mossfists_lumbridge_swamp_caves (not slice_sergeant_mossfists_cave) at Void local x,z (level: prefix only where the Void row has a level field) [32,36 (line 70)]"
+sources = ["s289-n", "void-npc-slice-sergeant-mossfists-cave"]
 status = "gap"
 see = "npcs/slice_sergeant_mossfists_cave"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slice-sergeant-slimetoes-cave"
 section = "spawns"
-claim = "Spawns of slice_sergeant_slimetoes_cave: 647 file 1. Tiles (level:x,z): 647 [0:34,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named slice_sergeant_slimetoes_cave. Void's spawn rows for this square have no row named slice_sergeant_slimetoes_cave; it has rows named sergeant_slimetoes_lumbridge_swamp_caves (not slice_sergeant_slimetoes_cave) at Void local x,z (level: prefix only where the Void row has a level field) [34,36 (line 71)]"
+sources = ["s289-n", "void-npc-slice-sergeant-slimetoes-cave"]
 status = "gap"
 see = "npcs/slice_sergeant_slimetoes_cave"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-swamp-cave-bug"
 section = "spawns"
-claim = "Spawns of swamp_cave_bug: 647 file 16. Tiles (level:x,z): 647 [0:12,42 0:14,35 0:14,39 0:21,22 0:28,6 0:33,10 +10]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named swamp_cave_bug. Void's spawn rows for this square have no row named swamp_cave_bug; it has rows named cave_bug (not swamp_cave_bug) at Void local x,z (level: prefix only where the Void row has a level field) [12,42 (line 43) 14,35 (line 44) 14,39 (line 45) 21,22 (line 46) 28,6 (line 47) 33,10 (line 48) 36,22 (line 49) 42,22 (line 50) 45,49 (line 51) 46,20 (line 52) 48,13 (line 53) 51,25 (line 54) 51,41 (line 55) 53,14 (line 56) 55,35 (line 57) 55,46 (line 58)]"
+sources = ["s289-n", "void-npc-swamp-cave-bug"]
 status = "gap"
 see = "npcs/swamp_cave_bug"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:12,42 0:14,35 0:14,39 0:21,22 0:28,6 0:33,10 +10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-swamp-cave-slime"
 section = "spawns"
-claim = "Spawns of swamp_cave_slime: 647 file 14. Tiles (level:x,z): 647 [0:14,19 0:17,10 0:20,11 0:21,8 0:21,25 0:23,55 +8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named swamp_cave_slime. Void's spawn rows for this square have no row named swamp_cave_slime; it has rows named cave_slime (not swamp_cave_slime) at Void local x,z (level: prefix only where the Void row has a level field) [14,19 (cave_slime.npc-spawns.toml:13) 17,10 (cave_slime.npc-spawns.toml:14) 20,11 (lumbridge_swamp_caves.npc-spawns.toml:20) 21,8 (cave_slime.npc-spawns.toml:15) 21,25 (cave_slime.npc-spawns.toml:16) 23,55 (cave_slime.npc-spawns.toml:17) 25,23 (lumbridge_swamp_caves.npc-spawns.toml:21) 26,21 (cave_slime.npc-spawns.toml:18) 28,55 (cave_slime.npc-spawns.toml:19) 32,54 (lumbridge_swamp_caves.npc-spawns.toml:22) 32,56 (cave_slime.npc-spawns.toml:20) 42,12 (cave_slime.npc-spawns.toml:21) 44,7 (cave_slime.npc-spawns.toml:22) 45,10 (cave_slime.npc-spawns.toml:23)]"
+sources = ["s289-n", "void-npc-swamp-cave-slime"]
 status = "gap"
 see = "npcs/swamp_cave_slime"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 14 at [0:14,19 0:17,10 0:20,11 0:21,8 0:21,25 0:23,55 +8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-swamp-wallbeast"
 section = "spawns"
-claim = "Spawns of swamp_wallbeast: 647 file 5. Tiles (level:x,z): 647 [0:25,11 0:26,38 0:28,20 0:62,18 0:62,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named swamp_wallbeast. Void's spawn rows for this square have no row named swamp_wallbeast; it has rows named hole_in_the_wall (not swamp_wallbeast) at Void local x,z (level: prefix only where the Void row has a level field) [25,11 (line 61) 26,38 (line 62) 28,20 (line 63) 62,18 (line 64) 62,36 (line 65)]"
+sources = ["s289-n", "void-npc-swamp-wallbeast"]
 status = "gap"
 see = "npcs/swamp_wallbeast"
 impl = "content/647/maps/n49_149.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:25,11 0:26,38 0:28,20 0:62,18 0:62,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (49,149), members, at 2011 (rev 647). The Lumbridge Swamp Caves: a chocolate bar, 289's (289 had a table on its tile; cache 786 has open floor). 289's bucket is dropped: cache 786 puts a cave wall on its tile. No 2011 source names them."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o49_149.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-bucket-empty"
 section = "spawns"
-claim = "Ground spawns of bucket_empty: 647 0, 289 1. 647 has none; 289 [0:29,45]"
+claim = "Ground spawns of bucket_empty inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:29,45]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bucket_empty"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,45"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,45"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-chocolate-bar"
 section = "spawns"
-claim = "Ground spawns of chocolate_bar: 647 1, 289 1. Tiles (level:x,z): 647 [0:16,24]; 289 [0:16,24]"
+claim = "Ground spawns of chocolate_bar inside this mapsquare (world x 3136-3199, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:16,24]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/chocolate_bar"
 impl = "content/647/maps/o49_149.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:16,24]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

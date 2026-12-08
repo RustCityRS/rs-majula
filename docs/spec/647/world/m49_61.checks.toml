@@ -1,0 +1,26 @@
+[[checks]]
+fact = "npc-magicaxe"
+claim_hash = "4afc07ceb5"
+result = "ok"
+detail = "s289-n content/289/maps/n49_61.jm2 lines 1-9, all level 0: magicaxe at 51,55 / 52,57 / 53,56 / 54,55 / 55,55 / 55,57 / 56,56 / 57,54 / 58,56. Count 9 matches '289 9'; the claimed tiles 0:51,55 0:52,57 0:53,56 0:54,55 0:55,55 0:55,57 +3 are the first six plus three more from the same file. The claim lists no source beyond s289-n, so the 289 file is the only source checked for it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hellhound"
+claim_hash = "c1f334181d"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml (read from the working tree, not the e235f58 blob, since git was unavailable): hellhound rows 294-297 at absolute (3176,3906), (3180,3909), (3193,3909), (3189,3915). Local x,z with square origin 3136,3904: (40,2), (44,5), (57,5), (53,11). That is 4 spawns, matching 'Void 4' and all four claimed tiles. Rows 166-174 (x 3103-3133) are outside this square and excluded. No Void row has a level field, so no level prefix. 289 content/289/maps/n49_61.jm2 has only magicaxe lines 2-9 (plus line 1 is magicaxe) and no hellhound, matching the claim. Numbers checked: 4, 40,2, 44,5, 53,11, 57,5, lines 294-297."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-magic-axe"
+claim_hash = "cf613a3b7f"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 lines 201-209 list nine { id = \"magic_axe\" } spawns at world (x,y): 3187,3959; 3188,3961; 3189,3960; 3190,3959; 3191,3959; 3191,3961; 3192,3960; 3193,3958; 3194,3960. Subtracting the square origin (3136, 3904) gives local 51,55; 52,57; 53,56; 54,55; 55,55; 55,57; 56,56; 57,54; 58,56, matching every claimed tile and the line numbers 201-209. Count 9 matches. All tiles fall inside x 3136-3199, z 3904-3967. The Void rows have no level field, so no level prefix is claimed or present. s289-n content/289/maps/n49_61.jm2 lines 1-9 place nine rows at level 0 on the same local tiles, but name them magicaxe (no underscore), so it corroborates placement only, not the id. Numbers checked: 9, 51,55, 52,57, 53,56, 54,55, 55,55, 55,57, 56,56, 57,54, 58,56, lines 201-209 (all found)."
+checked = "2026-12-08"
+by = "haiku-5.5"

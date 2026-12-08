@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:daisys"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-brian-twitcher"
+kind = "void"
+ref = "data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-phoenix-guthix-priest"
 kind = "void"
 ref = "data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml@e235f58"
 
@@ -68,18 +73,20 @@ impl = "content/647/maps/l35_56.jm2:1"
 [[facts]]
 id = "npc-brian-twitcher"
 section = "spawns"
-claim = "Spawns of brian_twitcher: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,42]"
-sources = ["void-npc"]
+claim = "Spawns of brian_twitcher inside this mapsquare (world x 2240-2303, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,42 (line 28)]"
+sources = ["void-npc-brian-twitcher"]
 status = "gap"
 see = "npcs/brian_twitcher"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-phoenix-guthix-priest"
 section = "spawns"
-claim = "Spawns of phoenix_guthix_priest: 647 file 1. Tiles (level:x,z): 647 [0:52,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named phoenix_guthix_priest; it has rows named brian_twitcher (not phoenix_guthix_priest) at Void local x,z (level: prefix only where the Void row has a level field) [52,42 (line 28)]"
+sources = ["void-npc-phoenix-guthix-priest"]
+status = "gap"
 see = "npcs/phoenix_guthix_priest"
 impl = "content/647/maps/n35_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

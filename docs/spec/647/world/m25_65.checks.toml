@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-ivory-breegth-cursed"
+claim_hash = "e66dade2dc"
+result = "ok"
+detail = "Void orks_rift.npc-spawns.toml lines 26-37 hold 12 ivory_breegth_cursed rows (world x,y): 1609,4199; 1609,4213; 1616,4186; 1623,4199; 1623,4213; 1629,4189; 1637,4213; 1638,4199; 1639,4185; 1649,4213; 1654,4185; 1654,4199. With local = world - (1600,4160) these give 9,39 (l26) 9,53 (l27) 16,26 (l28) 23,39 (l29) 23,53 (l30) 29,29 (l31) 37,53 (l32) 38,39 (l33) 39,25 (l34) 49,53 (l35) 54,25 (l36) 54,39 (l37), all inside the square. Numbers checked: count 12; line numbers 26-37; tile coords as listed; no level field so no level prefix. Bounds 1600/1663/4160/4223 come from the mapsquare arithmetic in the spec header, not from the Void file. Void is later code, so no source-late mark."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ivory-gromblod-cursed"
+claim_hash = "e952049d68"
+result = "ok"
+detail = "Void orks_rift.npc-spawns.toml lines 14-25 hold 12 ivory_gromblod_cursed rows (world x,y): 1611,4199; 1611,4213; 1618,4186; 1625,4199; 1625,4213; 1631,4189; 1639,4213; 1640,4199; 1641,4185; 1651,4213; 1656,4186; 1656,4199. With local = world - (1600,4160) these give 11,39 (l14) 11,53 (l15) 18,26 (l16) 25,39 (l17) 25,53 (l18) 31,29 (l19) 39,53 (l20) 40,39 (l21) 41,25 (l22) 51,53 (l23) 56,26 (l24) 56,39 (l25), all inside the square. Numbers checked: count 12; line numbers 14-25; tile coords as listed; no level field so no level prefix. Bounds 1600/1663/4160/4223 come from the mapsquare arithmetic in the spec header, not from the Void file. Void is later code, so no source-late mark."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ivory-shredflesh-cursed"
+claim_hash = "e77bd11839"
+result = "ok"
+detail = "Void orks_rift.npc-spawns.toml lines 2-13 hold 12 ivory_shredflesh_cursed rows (world x,y): 1610,4201; 1610,4215; 1617,4188; 1624,4201; 1624,4215; 1630,4191; 1638,4215; 1639,4201; 1640,4187; 1650,4215; 1655,4188; 1655,4201. With local = world - (1600,4160) these give 10,41 (l2) 10,55 (l3) 17,28 (l4) 24,41 (l5) 24,55 (l6) 30,31 (l7) 38,55 (l8) 39,41 (l9) 40,27 (l10) 50,55 (l11) 55,28 (l12) 55,41 (l13), all inside the square. Numbers checked: count 12; line numbers 2-13; tile coords as listed; no level field so no level prefix. Bounds 1600/1663/4160/4223 come from the mapsquare arithmetic in the spec header, not from the Void file. Void is later code, so no source-late mark."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ft3-tooth-breegth-enemy"
+claim_hash = "1fdacdb851"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml, read from the working tree at ~/src/void (not checked against commit e235f58; Bash was unavailable). The file has 44 spawn rows (lines 2-44). Grep for ft3 finds 0 rows, so no row is named ft3_tooth_breegth_enemy. Rows named ivory_breegth_cursed are at lines 26-37 (12 rows). Local tile = (x-1600, y-4160): 1609,4199 -> 9,39 (l26); 1609,4213 -> 9,53 (l27); 1616,4186 -> 16,26 (l28); 1623,4199 -> 23,39 (l29); 1623,4213 -> 23,53 (l30); 1629,4189 -> 29,29 (l31); 1637,4213 -> 37,53 (l32); 1638,4199 -> 38,39 (l33); 1639,4185 -> 39,25 (l34); 1649,4213 -> 49,53 (l35); 1654,4185 -> 54,25 (l36); 1654,4199 -> 54,39 (l37). All 12 match the claim. Grep for level finds no level field in the file, so no level prefix applies. Rows 38-44 are outside the square (y 4120-4144). Numbers: 12 rows and the line numbers 26-37 match; the square bounds 1600/1663/4160/4223 are the square's own arithmetic (25*64, 65*64, +63) and do not appear in the file, but every in-square row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-tooth-gromblod-enemy"
+claim_hash = "90c9c4c87e"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml, read from the working tree (not checked against commit e235f58; Bash was unavailable). Grep for ft3 finds 0 rows, so no row is named ft3_tooth_gromblod_enemy. Rows named ivory_gromblod_cursed are at lines 14-25 (12 rows). Local tile = (x-1600, y-4160): 1611,4199 -> 11,39 (l14); 1611,4213 -> 11,53 (l15); 1618,4186 -> 18,26 (l16); 1625,4199 -> 25,39 (l17); 1625,4213 -> 25,53 (l18); 1631,4189 -> 31,29 (l19); 1639,4213 -> 39,53 (l20); 1640,4199 -> 40,39 (l21); 1641,4185 -> 41,25 (l22); 1651,4213 -> 51,53 (l23); 1656,4186 -> 56,26 (l24); 1656,4199 -> 56,39 (l25). All 12 match the claim. No level field exists in the file, so no level prefix applies. Numbers: 12 rows and line numbers 14-25 match; the square bounds 1600/1663/4160/4223 are the square's arithmetic and do not appear in the file, but every in-square row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ft3-tooth-shredflesh-enemy"
+claim_hash = "7e7d6888dc"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml, read from the working tree (not checked against commit e235f58; Bash was unavailable). Grep for ft3 finds 0 rows, so no row is named ft3_tooth_shredflesh_enemy. Rows named ivory_shredflesh_cursed are at lines 2-13 (12 rows). Local tile = (x-1600, y-4160): 1610,4201 -> 10,41 (l2); 1610,4215 -> 10,55 (l3); 1617,4188 -> 17,28 (l4); 1624,4201 -> 24,41 (l5); 1624,4215 -> 24,55 (l6); 1630,4191 -> 30,31 (l7); 1638,4215 -> 38,55 (l8); 1639,4201 -> 39,41 (l9); 1640,4187 -> 40,27 (l10); 1650,4215 -> 50,55 (l11); 1655,4188 -> 55,28 (l12); 1655,4201 -> 55,41 (l13). All 12 match the claim. No level field exists in the file, so no level prefix applies. Numbers: 12 rows and line numbers 2-13 match; the square bounds 1600/1663/4160/4223 are the square's arithmetic and do not appear in the file, but every in-square row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

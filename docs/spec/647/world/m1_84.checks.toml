@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "c5eee0d0cf"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy read; commit e235f58 blob not checked, Bash disabled). Lines 113-128 are the 16 smuggler_dungeoneering rows inside world x 64-127, y 5376-5439: (73,5381) (73,5397) (73,5413) (73,5429) (87,5381) (87,5397) (87,5413) (87,5429) (103,5381) (103,5397) (103,5413) (103,5429) (119,5381) (119,5397) (119,5413) (119,5429). Subtracting 64 from x and 5376 from y gives local x 9/23/39/55 and z 5/21/37/53, in the claim's order (9,5 line 113 through 55,53 line 128). A grep for smuggler_dungeoneering rows with y 5376-5439 returns exactly these 16 lines; the file has 100 smuggler rows in total. The rows have no level field, so no level prefix applies. Numbers checked: 16 spawns, lines 113-128, local x 9/23/39/55, local z 5/21/37/53, bounds 64-127 and 5376-5439."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "4d32770604"
+result = "wrong"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (e235f58; read from working tree, lines 113-128 match): 16 rows with id = \"smuggler_dungeoneering\" at x,y = (73,5381) (73,5397) (73,5413) (73,5429) (87,5381) (87,5397) (87,5413) (87,5429) (103,5381) (103,5397) (103,5413) (103,5429) (119,5381) (119,5397) (119,5413) (119,5429). Local coords (x-64, y-5376) are 9,5 / 9,21 / 9,37 / 9,53 / 23,5 / ... / 55,53, so the positions and the count of 16 match the claim. The NPC id does not: the source says smuggler_dungeoneering, not rand_smuggler. A grep of ~/src/void finds no rand_smuggler anywhere. dungeoneering.npcs.toml:13-15 defines [smuggler_dungeoneering] id = 11226, examine = \"Our contact on the inside.\" Only one source is cited, so there is no conflict to resolve. Claim numbers: count 16 matches; coordinates and local coords match the rows above; no other numbers in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

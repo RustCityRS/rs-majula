@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-homunculus-3"
+claim_hash = "4eb7965228"
+result = "ok"
+detail = "Void data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58 (read from working tree, not the pinned revision): line 23 is { id = 'homunculus_3', x = 3038, y = 4395, members = true }. It is the only homunculus_3 row in the file, so the count is 1. The row has no level field, so no level prefix. Local x,z = 3038-3008 = 30 and 4395-4352 = 43, giving [30,43]. Line 23 matches. Numbers checked: 1 (count) found; 30 and 43 derived from x=3038, y=4395 and the square origin; 23 (line) found. The bounds 3008, 3071, 4352 and 4415 do not appear in the Void file; they are the square's own coordinates (47*64=3008, 68*64=4352, +63), and 3038 and 4395 fall inside them. This is Void code, not a 2011 source, so it is judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-tol-homonculus-nocage"
+claim_hash = "8e1f6a4fc9"
+result = "ok"
+detail = "Read data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml in the working tree (not checked out at e235f58; Bash is disabled, so the commit was not verified). Line 23 is `{ id = \"homunculus_3\", x = 3038, y = 4395, members = true }`. Local coords: 3038-3008 = 30, 4395-4352 = 43, so the claim's [30,43] matches. The row has no level field, so no level prefix applies. No row is named tol_homonculus_nocage, and Grep for 'nocage' in the tower_of_life directory returns nothing. The only other row in the file inside this square's bounds is none; the other rows are at x 2625-2671, outside 3008-3071. Numbers checked: 3008, 3071, 4352, 4415 (square bounds, from the task, not in the source; the row's 3038/4395 fall inside them); 30, 43 (derived from 3038, 4395, found); 23 (line number, found); 3 (in the id homunculus_3, found)."
+checked = "2026-12-08"
+by = "haiku-5.5"

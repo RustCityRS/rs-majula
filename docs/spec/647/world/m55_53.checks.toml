@@ -1,0 +1,136 @@
+[[checks]]
+fact = "npc-bark-blamish-snail"
+claim_hash = "acca1049b4"
+result = "ok"
+detail = "Void mort_myre_swamp.npc-spawns.toml line 341 is bark_blamish_snail at (3530,3398), inside the square, which gives local (10,6). The other bark_blamish_snail rows (256-265) have x 3430-3510, all outside. Numbers: count 1 = 1 row; local 10,6 = 3530-3520, 3398-3392; line 341 = line 341. Void code, not a 289 source, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blood-blamish-snail"
+claim_hash = "faeab22046"
+result = "ok"
+detail = "Void lines 337 (3531,3438) and 338 (3558,3453) are blood_blamish_snail inside the square, giving local (11,46) and (38,61). Line 228 (3519,3439) is outside because x<3520 and is correctly excluded. Numbers: count 2 = 2 rows; 11,46 = 3531-3520, 3438-3392; 38,61 = 3558-3520, 3453-3392; lines 337 and 338 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blood-blamish-snail-2"
+claim_hash = "b1b7bcccd0"
+result = "ok"
+detail = "Void line 342 is blood_blamish_snail_2 at (3534,3428), inside the square, giving local (14,36). Lines 290-292 are outside (x<3520). Numbers: count 1 = 1 row; 14,36 = 3534-3520, 3428-3392; line 342 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bruise-blamish-snail"
+claim_hash = "c900d35c29"
+result = "ok"
+detail = "Void line 340 is bruise_blamish_snail at (3520,3407), inside the square (x=3520 is the lower bound), giving local (0,15). Lines 253-255 are outside (x 3474-3517). Numbers: count 1 = 1 row; 0,15 = 3520-3520, 3407-3392; line 340 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghast"
+claim_hash = "741032299c"
+result = "ok"
+detail = "Void lines 327-331 are ghast inside the square: (3523,3436)->local (3,44); (3526,3398)->(6,6); (3531,3425)->(11,33); (3548,3450)->(28,58); (3563,3444)->(43,52). All other ghast rows (lines 4-177) have x<=3518, outside. Numbers: count 5 = 5 rows; each tile matches its cited line (327 to 331); all 10 coordinate values match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myre-blamish-snail"
+claim_hash = "c08d15b630"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml lines 332-336: myre_blamish_snail at (3524,3413), (3530,3441), (3541,3410), (3544,3430), (3563,3438). Minus square origin (3520,3392) gives local 4,21 / 10,49 / 21,18 / 24,38 / 43,46. Count 5, lines 332-336. No other myre_blamish_snail rows fall in x 3520-3583, z 3392-3455 (other rows are at x<=3518 or x>=3425 outside the square). Numbers checked: 5, 4, 21, 10, 49, 21, 18, 24, 38, 43, 46, 332-336, 3520, 3583, 3392, 3455 (the bounds are the square definition; the rows fall inside them)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail"
+claim_hash = "17befa6259"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 339: ochre_blamish_snail at (3540,3430) gives local 20,38. Count 1 (line 339). No other ochre_blamish_snail rows fall in the square. Numbers checked: 1, 20, 38, 339, 3520, 3583, 3392, 3455."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail-2"
+claim_hash = "c9cfdfa7ae"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 343: ochre_blamish_snail_2 at (3545,3440) gives local 25,48. Count 1 (line 343). No other ochre_blamish_snail_2 rows fall in the square (the others are at x<=3484). Numbers checked: 1, 25, 48, 343, 3520, 3583, 3392, 3455."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-lizard"
+claim_hash = "964ef53c38"
+result = "ok"
+detail = "hunter_area/mort_myre_swamp_hunter_area.npc-spawns.toml lines 2-13 are 12 swamp_lizard rows. Local coords (raw minus 3520,3392): line 2 12,54; 3 17,53; 4 17,59; 5 27,50; 6 29,45; 7 29,57; 8 32,58; 9 34,48; 10 34,61; 11 36,46; 12 38,52; 13 42,43. All match the claim in order. Count 12. Numbers checked: 12, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 54, 17, 53, 17, 59, 27, 50, 29, 45, 29, 57, 32, 58, 34, 48, 34, 61, 36, 46, 38, 52, 42, 43, 3520, 3583, 3392, 3455."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ghast-invis"
+claim_hash = "6e3ebd4751"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml lines 327-331: id ghast at (3523,3436)=local 3,44; (3526,3398)=6,6; (3531,3425)=11,33; (3548,3450)=28,58; (3563,3444)=43,52. No ghast_invis row in any void data file (grep). Rows have no level field, so no prefix. Local = world minus (3520,3392); all rows inside the square. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-red-black"
+claim_hash = "25a0c2c785"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 342: id blood_blamish_snail_2 at (3534,3428)=local 14,36. No mmsnailpoint_red+black in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-yellow"
+claim_hash = "19a907befb"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 343: id ochre_blamish_snail_2 at (3545,3440)=local 25,48. No mmsnailpoint_yellow in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-blue"
+claim_hash = "2696baf376"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 340: id bruise_blamish_snail at (3520,3407)=local 0,15. No mmsnailround_blue in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-orange"
+claim_hash = "43f7b5e7e4"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 341: id bark_blamish_snail at (3530,3398)=local 10,6. No mmsnailround_orange in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-swamp"
+claim_hash = "101f727ac3"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml lines 332-336: id myre_blamish_snail at (3524,3413)=4,21; (3530,3441)=10,49; (3541,3410)=21,18; (3544,3430)=24,38; (3563,3438)=43,46. No mmsnailround_swamp in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-yellow"
+claim_hash = "9296227140"
+result = "ok"
+detail = "mort_myre_swamp.npc-spawns.toml line 339: id ochre_blamish_snail at (3540,3430)=local 20,38. No mmsnailround_yellow in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-salamander-green"
+claim_hash = "dfc1232978"
+result = "ok"
+detail = "mort_myre_swamp/hunter_area/mort_myre_swamp_hunter_area.npc-spawns.toml lines 2-13: id swamp_lizard at (3532,3446)=12,54; (3537,3445)=17,53; (3537,3451)=17,59; (3547,3442)=27,50; (3549,3437)=29,45; (3549,3449)=29,57; (3552,3450)=32,58; (3554,3440)=34,48; (3554,3453)=34,61; (3556,3438)=36,46; (3558,3444)=38,52; (3562,3435)=42,43. Twelve rows, matching the claim. No salamander_green in any void data file. Commit e235f58 not verified (git unavailable); working-tree file read."
+checked = "2026-12-08"
+by = "haiku-5.5"

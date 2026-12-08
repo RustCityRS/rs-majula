@@ -1,0 +1,88 @@
+[[checks]]
+fact = "npc-alran"
+claim_hash = "c22790afc0"
+result = "ok"
+detail = "Void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml line 7: { id = \"alran\", x = 1699, y = 5599 }. Local = (1699-1664, 5599-5568) = 35,31. One alran row, so Void 1. No level field, so no prefix. Bounds 1664-1727 / 5568-5631 are the mapsquare frame (26*64, 87*64, +63), not text in the source; the spawn lies inside them. Read from working tree, HEAD ref e235f58; git show not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-fist-of-guthix"
+claim_hash = "f62a8c7948"
+result = "ok"
+detail = "Void fist_of_guthix.npc-spawns.toml line 3: { id = \"banker_fist_of_guthix\", x = 1705, y = 5599 }. Local = (1705-1664, 5599-5568) = 41,31. One row, so Void 1. No level field. Bounds are the mapsquare frame, not source text; spawn lies inside. Working tree, HEAD ref e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fiara"
+claim_hash = "d7f23243eb"
+result = "ok"
+detail = "Void fist_of_guthix.npc-spawns.toml line 8: { id = \"fiara\", x = 1714, y = 5602, direction = \"SOUTH\", members = true }. Local = (1714-1664, 5602-5568) = 50,34. One row, so Void 1. No level field. Bounds are the mapsquare frame, not source text; spawn lies inside. Working tree, HEAD ref e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-getorix"
+claim_hash = "0bc1610803"
+result = "ok"
+detail = "Void fist_of_guthix.npc-spawns.toml line 5: { id = \"getorix\", x = 1693, y = 5598 }. Local = (1693-1664, 5598-5568) = 29,30. One row, so Void 1. No level field. Bounds are the mapsquare frame, not source text; spawn lies inside. Working tree, HEAD ref e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pontimer"
+claim_hash = "ae26d2583a"
+result = "ok"
+detail = "Void fist_of_guthix.npc-spawns.toml line 6: { id = \"pontimer\", x = 1696, y = 5600 }. Local = (1696-1664, 5600-5568) = 32,32. One row, so Void 1. No level field. Bounds are the mapsquare frame, not source text; spawn lies inside. Working tree, HEAD ref e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-reggie"
+claim_hash = "5aecd4cb1b"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml line 4: { id = \"reggie\", x = 1697, y = 5605 }; only reggie row in file; no level field. Local = 1697-1664 = 33, 5605-5568 = 37. Count 1. Void source, not source-late. Caveat: Bash is disabled, so I read the working-tree copy of the file, not the e235f58 blob; the commit was not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hvh-banker"
+claim_hash = "42bbe6cf82"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml (working-tree copy; e235f58 not checked, git unavailable): line 3 is { id = \"banker_fist_of_guthix\", x = 1705, y = 5599 } -> local [41,31]. Grep for hvh_ in the fist_of_guthix directory: no matches, so no hvh_banker row. Numbers checked: 41 = 1705-1664, 31 = 5599-5568, line 3. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hvh-druid1"
+claim_hash = "0f08a30e8e"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml (working-tree copy; e235f58 not checked, git unavailable): line 5 is { id = \"getorix\", x = 1693, y = 5598 } -> local [29,30]. Grep for hvh_ in the fist_of_guthix directory: no matches, so no hvh_druid1 row. Numbers checked: 29 = 1693-1664, 30 = 5598-5568, line 5. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hvh-druid2"
+claim_hash = "e4fd9106e2"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml (working-tree copy; e235f58 not checked, git unavailable): line 6 is { id = \"pontimer\", x = 1696, y = 5600 } -> local [32,32]. Grep for hvh_ in the fist_of_guthix directory: no matches, so no hvh_druid2 row. Numbers checked: 32 = 1696-1664, 32 = 5600-5568, line 6. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hvh-druid3"
+claim_hash = "e2347d7f89"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml (working-tree copy; e235f58 not checked, git unavailable): line 7 is { id = \"alran\", x = 1699, y = 5599 } -> local [35,31]. Grep for hvh_ in the fist_of_guthix directory: no matches, so no hvh_druid3 row. Numbers checked: 35 = 1699-1664, 31 = 5599-5568, line 7. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hvh-shopkeeper"
+claim_hash = "be87fe3d1a"
+result = "ok"
+detail = "void data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml (working-tree copy; e235f58 not checked, git unavailable): line 4 is { id = \"reggie\", x = 1697, y = 5605 } -> local [33,37]. Grep for hvh_ in the fist_of_guthix directory: no matches, so no hvh_shopkeeper row. Numbers checked: 33 = 1697-1664, 37 = 5605-5568, line 4. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"

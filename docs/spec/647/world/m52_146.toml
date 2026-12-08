@@ -35,7 +35,22 @@ kind = "cache"
 ref = "loc:myq3_lab_wall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-catolax-pollninveach-dungeon"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mighty-banshee"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smki-catolax-multi"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smki-new-banshee"
 kind = "void"
 ref = "data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml@e235f58"
 
@@ -86,37 +101,41 @@ impl = "content/647/maps/l52_146.jm2:1"
 [[facts]]
 id = "npc-catolax-pollninveach-dungeon"
 section = "spawns"
-claim = "Spawns of catolax_pollninveach_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,12]"
-sources = ["void-npc"]
+claim = "Spawns of catolax_pollninveach_dungeon inside this mapsquare (world x 3328-3391, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,12 (line 64)]"
+sources = ["void-npc-catolax-pollninveach-dungeon"]
 status = "gap"
 see = "npcs/catolax_pollninveach_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mighty-banshee"
 section = "spawns"
-claim = "Spawns of mighty_banshee: 647 file 0, Void 14. Tiles (level:x,z): 647 none; Void [0:20,44 0:22,49 0:22,56 0:22,62 0:23,36 0:24,30 +8]"
-sources = ["void-npc"]
+claim = "Spawns of mighty_banshee inside this mapsquare (world x 3328-3391, z 9344-9407; Void rows outside these bounds belong to other squares): Void 14. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,44 (line 65) 22,49 (line 66) 22,56 (line 67) 22,62 (line 68) 23,36 (line 69) 24,30 (line 70) 26,43 (line 71) 30,34 (line 72) 30,52 (line 73) 30,62 (line 74) 37,37 (line 75) 37,43 (line 76) 37,58 (line 77) 41,46 (line 78)]"
+sources = ["void-npc-mighty-banshee"]
 status = "gap"
 see = "npcs/mighty_banshee"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-smki-catolax-multi"
 section = "spawns"
-claim = "Spawns of smki_catolax_multi: 647 file 1. Tiles (level:x,z): 647 [0:30,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named smki_catolax_multi; it has rows named catolax_pollninveach_dungeon (not smki_catolax_multi) at Void local x,z (level: prefix only where the Void row has a level field) [30,12 (line 64)]"
+sources = ["void-npc-smki-catolax-multi"]
+status = "gap"
 see = "npcs/smki_catolax_multi"
 impl = "content/647/maps/n52_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-smki-new-banshee"
 section = "spawns"
-claim = "Spawns of smki_new_banshee: 647 file 14. Tiles (level:x,z): 647 [0:20,44 0:22,49 0:22,56 0:22,62 0:23,36 0:24,30 +8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named smki_new_banshee; it has rows named mighty_banshee (not smki_new_banshee) at Void local x,z (level: prefix only where the Void row has a level field) [20,44 (line 65) 22,49 (line 66) 22,56 (line 67) 22,62 (line 68) 23,36 (line 69) 24,30 (line 70) 26,43 (line 71) 30,34 (line 72) 30,52 (line 73) 30,62 (line 74) 37,37 (line 75) 37,43 (line 76) 37,58 (line 77) 41,46 (line 78)]"
+sources = ["void-npc-smki-new-banshee"]
+status = "gap"
 see = "npcs/smki_new_banshee"
 impl = "content/647/maps/n52_146.jm2:1"
+note = "ours (647 spawn file, impl): 14 at [0:20,44 0:22,49 0:22,56 0:22,62 0:23,36 0:24,30 +8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

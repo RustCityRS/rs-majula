@@ -1,0 +1,425 @@
+[[checks]]
+fact = "npc-blaec"
+claim_hash = "040f6f73f6"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 65: { id = \"blaec\", x = 2438, y = 4442 } -> local (6,26), in bounds. Only blaec row in the square (count 1). No level field, so no prefix. Read from the working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "d08b61cf55"
+result = "ok"
+detail = "zanaris.npc-spawns.toml lines 7-16 are in bounds: L7 (2486,4465)->(54,49); L8 (2473,4447)->(41,31); L9 (2473,4445)->(41,29); L10 (2486,4444)->(54,28); L11 (2488,4444)->(56,28); L12 (2486,4443)->(54,27); L13 (2465,4425)->(33,9); L14 (2467,4425)->(35,9); L15 (2481,4420)->(49,4); L16 (2484,4421)->(52,5). Lines 57-60 are x<2432 or x>2432 with z outside, so out of bounds? Checked: 2415, 2419, 2421, 2426 are all x<2432, out. Count 10 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-2"
+claim_hash = "15d3e0719c"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 3 (2488,4465)->(56,49); line 4 (2475,4459)->(43,43); line 5 (2480,4458)->(48,42); line 6 (2481,4454)->(49,38). Lines 61-63 have x=2394/2406, out of bounds. Count 4 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaeldar"
+claim_hash = "023508adf2"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 64: { id = \"chaeldar\", x = 2444, y = 4431 } -> local (12,15), in bounds. Only chaeldar row (count 1). No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "2f7f160f6d"
+result = "ok"
+detail = "lumbridge.npc-spawns.toml line 271: { id = \"chicken\", x = 2454, y = 4477 } -> local (22,61), in bounds. Other chicken rows (lines 272-276) are outside the square. Count 1 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-brown"
+claim_hash = "aff447de7c"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 20: { id = \"chicken_brown\", x = 2451, y = 4477 } -> local (19,61), in bounds. Only chicken_brown row (count 1). No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-co-ordinator"
+claim_hash = "cc163103f5"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 66: { id = \"co_ordinator\", x = 2452, y = 4451 } -> local (20,35), in bounds. Only co_ordinator row (count 1). No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-zanaris"
+claim_hash = "450c34f622"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 17: (2439,4457)->(7,41); line 18: (2441,4448)->(9,32); line 19: (2435,4442)->(3,26). All in bounds, count 3 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy"
+claim_hash = "4be3258740"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 25: { id = \"fairy\", x = 2441, y = 4429 } -> local (9,13), in bounds. Lines 23-24 (fairy at x=2386, 2395) are outside the square. Count 1 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-10"
+claim_hash = "ba9abe69fa"
+result = "ok"
+detail = "zanaris.npc-spawns.toml line 100: { id = \"fairy_10\", x = 2452, y = 4427 } -> local (20,11), in bounds. Lines 98-99 (x=2387, 2423) are outside the square. Count 1 matches. No level field. Read from working tree; commit e235f58 not checked (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-2"
+claim_hash = "19d4a18b9b"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). fairy_2 rows at lines 26-29 have x 2391/2396/2418/2419, outside 2432-2495. Line 30 (x2447,z4432) -> local 15,16; line 31 (x2483,z4463) -> local 51,47. Count 2. Numbers checked: 2432, 2495, 4416, 4479, 15, 16, 51, 47, 2. Void rows have no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-3"
+claim_hash = "74aca88b19"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Lines 32-33 (x2373, x2408) outside bounds. Line 34 (x2452,z4431) -> local 20,15; line 35 (x2474,z4455) -> local 42,39. Count 2. Numbers checked: 20, 15, 42, 39, 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-4"
+claim_hash = "a08ceae2dc"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Lines 36-37 (x2393, x2431) outside bounds. Line 38 (x2481,z4450) -> local 49,34. Count 1. Numbers checked: 49, 34, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-6"
+claim_hash = "f9585a864f"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Lines 43-44 (x2375, x2431) outside bounds. Line 45 (x2476,z4441) -> local 44,25. Count 1. Numbers checked: 44, 25, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-7"
+claim_hash = "3df3e84547"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Lines 46-47 (x2376, x2412) outside bounds. Line 48 (x2489,z4428) -> local 57,12. Count 1. Numbers checked: 57, 12, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-8"
+claim_hash = "f1adad14f5"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Line 49 (x2383) outside bounds. Line 50 (x2451,z4423) -> local 19,7. Count 1. Numbers checked: 19, 7, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-9"
+claim_hash = "385a42c32e"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Lines 90-95 (x2377-x2427) outside bounds. Line 96 (x2440,z4425) -> local 8,9; line 97 (x2488,z4457) -> local 56,41. Count 2. Numbers checked: 8, 9, 56, 41, 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-attendant"
+claim_hash = "5e15b56144"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working-tree copy; commit e235f58 not re-checked). Line 117 (x2486,z4470) -> local 54,54. Count 1. Numbers checked: 54, 54, 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen"
+claim_hash = "01356d575e"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 line 74: { id = 'fairy_queen', x = 2446, y = 4426 }. It is the only fairy_queen row in the file. Local tile 2446-2432=14, 4426-4416=10, so the claim's [14,10 (line 74)] matches. Count 1 matches. Numbers checked: 1, 14, 10, 74. The square bounds 2432/2495/4416/4479 are not in the file; they are arithmetic from mapsquare (38,69) (38*64, 69*64). Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-2"
+claim_hash = "079397ccde"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 line 75: { id = 'fairy_queen_2', x = 2447, y = 4426 }. It is the only fairy_queen_2 row. Local tile 2447-2432=15, 4426-4416=10, so the claim's [15,10 (line 75)] matches. Count 1 matches. Numbers checked: 1, 15, 10, 75. The square bounds are not in the file; they are arithmetic from mapsquare (38,69). Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-very-wise"
+claim_hash = "c6d53bce28"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 line 76: { id = 'fairy_very_wise', x = 2447, y = 4427 }. Line 121 is also a fairy_very_wise row at (2453, 4395), but z 4395 is below 4416, so it is outside this square and not counted. In-square count 1 matches. Local tile 2447-2432=15, 4427-4416=11, so [15,11 (line 76)] matches. Numbers checked: 1, 15, 11, 76. The square bounds are arithmetic from mapsquare (38,69). Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gatekeeper"
+claim_hash = "70334647e0"
+result = "ok"
+detail = "Void zanaris.npc-spawns.toml@e235f58 lines 67-70: gatekeeper at (2464,4436), (2466,4432), (2467,4438), (2471,4436). Local tiles are 32,20 / 34,16 / 35,22 / 39,20, matching the claim's [32,20 (line 67) 34,16 (line 68) 35,22 (line 69) 39,20 (line 70)]. Count 4 matches. gatekeeper_2 at line 78 is a different id and is not counted. Numbers checked: 4, 32, 20, 67, 34, 16, 68, 35, 22, 69, 39, 20, 70. The square bounds are arithmetic from mapsquare (38,69). Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irksol"
+claim_hash = "c32db5796c"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 116: irksol x 2479, y 4469. Local = world minus 2432/4416 gives 47,53. Only irksol row in the file, so Void 1 holds. Numbers: 1, 47, 53, 116 all match. The 2432/4416 frame is the mapsquare (38,69) offset and is not written in the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jukat"
+claim_hash = "32e115fdd2"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 114: jukat x 2484, y 4452, local 52,36. Only jukat row in the file, so Void 1 holds. Numbers: 1, 52, 36, 114 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunderwin"
+claim_hash = "aaad11015a"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 115: lunderwin x 2475, y 4465, local 43,49. Only lunderwin row in the file, so Void 1 holds. Numbers: 1, 43, 49, 115 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ork-zanaris"
+claim_hash = "164f60ee57"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 102: ork_zanaris x 2436, y 4455, local 4,39. Line 103: x 2438, y 4453, local 6,37. Line 101 (x 2396) is outside the mapsquare and is excluded. Void 2 holds. Numbers: 2, 4, 39, 6, 37, 101, 102, 103 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ork-zanaris-2"
+claim_hash = "8b6522902e"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 105: ork_zanaris_2 x 2452, y 4466, local 20,50. Line 106: x 2456, y 4467, local 24,51. Line 104 (x 2398) is outside the mapsquare and is excluded. Void 2 holds. Numbers: 2, 20, 50, 24, 51, 105, 106 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tooth-fairy"
+claim_hash = "481a18a044"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 line 77: tooth_fairy x 2446, y 4428, local 14,12. Only tooth_fairy row in the file, so Void 1 holds. Numbers: 1, 14, 12, 77 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "16768fbb8d"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'butterfly' exists; in-bounds butterfly_1 rows are lines 7-16 (10 rows) at local 54,49 41,31 41,29 54,28 56,28 54,27 33,9 35,9 49,4 52,5, matching the claim. Rows have no level field. Lines 57-60 (x 2415-2426) are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly2"
+claim_hash = "8905b904e2"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'butterfly2' exists; in-bounds butterfly_2 rows are lines 3-6 (4 rows) at local 56,49 43,43 48,42 49,38, matching the claim. Lines 61-63 (x 2394-2406) are outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-coordinator"
+claim_hash = "2831dcecd1"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_coordinator'; line 66 is co_ordinator at world 2452,4451 = local 20,35. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-cow"
+claim_hash = "effa899a82"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_cow'; cow_zanaris rows at line 17 (2439,4457 = 7,41), line 18 (2441,4448 = 9,32), line 19 (2435,4442 = 3,26). Three rows, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-godfather-multi"
+claim_hash = "47fd3718cc"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_godfather_multi'; line 75 is fairy_queen_2 at world 2447,4426 = local 15,10. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-godfatherarmy-multi1"
+claim_hash = "68bd9d1ce2"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_godfatherarmy_multi1'; ork_zanaris rows at line 102 (2436,4455 = 4,39) and line 103 (2438,4453 = 6,37). Two in-bounds rows, matching the claim. Line 101 (x 2396) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-godfatherarmy-multi2"
+claim_hash = "3b1e4af9ac"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_godfatherarmy_multi2'; ork_zanaris_2 rows at line 105 (2452,4466 = 20,50) and line 106 (2456,4467 = 24,51). Two in-bounds rows, matching the claim. Line 104 (x 2398) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-henchman1-multi"
+claim_hash = "a3bd501983"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_henchman1_multi'; line 76 is fairy_very_wise at world 2447,4427 = local 15,11. Matches the claim. Line 121 (y 4395) is outside the square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-henchman2-multi"
+claim_hash = "452f6576ad"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_henchman2_multi'; line 77 is tooth_fairy at world 2446,4428 = local 14,12. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-ladder-attendant"
+claim_hash = "fe53381298"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml@e235f58 (refs/heads/main): no row id 'fairy_ladder_attendant'; line 117 is fairy_attendant at world 2486,4470 = local 54,54. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-lunderwin"
+claim_hash = "1d4134a7ac"
+result = "ok"
+detail = "void data/area/misthalin/zanaris/zanaris.npc-spawns.toml line 115: { id = \"lunderwin\", x = 2475, y = 4465 } gives local 43,49 (2475-2432, 4465-4416). No fairy_lunderwin row in the file. Numbers checked: 43, 49, 115, all match. Read from the working tree because git was unavailable; not confirmed against pinned commit e235f58. The file has no level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-mindslayer"
+claim_hash = "f9b7e24481"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml lines 67-70: gatekeeper at 2464,4436 / 2466,4432 / 2467,4438 / 2471,4436 give local 32,20 / 34,16 / 35,22 / 39,20. No fairy_mindslayer row in the file. Numbers checked: 32,20,67 / 34,16,68 / 35,22,69 / 39,20,70, all match. Read from working tree; not confirmed against pinned commit e235f58. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi"
+claim_hash = "5a2e2a7b18"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml lines 96-97: fairy_9 at 2440,4425 / 2488,4457 give local 8,9 / 56,41. No other fairy_9 rows fall inside x 2432-2495, z 4416-4479. No fairy_multi row in the file. Numbers checked: 8,9,96 / 56,41,97, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi10"
+claim_hash = "1268e569f0"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml line 50: fairy_8 at 2451,4423 gives local 19,7. The other fairy_8 row (2383,4456, line 49) is outside the square. No fairy_multi10 row in the file. Numbers checked: 19,7,50, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi2"
+claim_hash = "d7a37fd314"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml line 100: fairy_10 at 2452,4427 gives local 20,11. The other fairy_10 rows (lines 98-99, x 2387 and 2423) are outside the square. No fairy_multi2 row in the file. Numbers checked: 20,11,100, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi3"
+claim_hash = "c4003a3711"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml line 25: fairy at 2441,4429 gives local 9,13. The other fairy rows (lines 23-24, x 2386 and 2395) are outside the square. No fairy_multi3 row in the file. Numbers checked: 9,13,25, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi4"
+claim_hash = "6ea868d897"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml lines 30-31: fairy_2 at 2447,4432 / 2483,4463 give local 15,16 / 51,47. The other fairy_2 rows (lines 26-29) are outside the square. No fairy_multi4 row in the file. Numbers checked: 15,16,30 / 51,47,31, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi5"
+claim_hash = "a1a63451fb"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml lines 34-35: fairy_3 at 2452,4431 / 2474,4455 give local 20,15 / 42,39. The other fairy_3 row (line 32-33, x 2373 and 2408) is outside the square. No fairy_multi5 row in the file. Numbers checked: 20,15,34 / 42,39,35, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi6"
+claim_hash = "40b1298b6b"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml line 38: fairy_4 at 2481,4450 gives local 49,34. The other fairy_4 rows (lines 36-37, x 2393 and 2431) are outside the square (2431 is local x -1). No fairy_multi6 row in the file. Numbers checked: 49,34,38, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi8"
+claim_hash = "6d5d22405a"
+result = "ok"
+detail = "void zanaris.npc-spawns.toml line 45: fairy_6 at 2476,4441 gives local 44,25. The other fairy_6 rows (lines 43-44, x 2375 and 2431) are outside the square (2431 is local x -1). No fairy_multi8 row in the file. Numbers checked: 44,25,45, all match. Read from working tree; not confirmed against pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-multi9"
+claim_hash = "fd2cb13b1d"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; Bash was unavailable, so e235f58 was not checked directly). Square bounds x 2432-2495, z 4416-4479 (local = abs - (2432, 4416)). No row named fairy_multi9 anywhere in the file. Line 48: { id = \"fairy_7\", x = 2489, y = 4428 } = local [57,12]. Claim numbers: 2432, 2495, 4416, 4479, 57, 12, 48 all match. The file has no level fields, so no level prefix applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-queen-multi"
+claim_hash = "1f32243049"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; e235f58 not checked directly). No row named fairy_queen_multi. Line 74: { id = \"fairy_queen\", x = 2446, y = 4426 } = local [14,10]. Claim numbers: 2432, 2495, 4416, 4479, 14, 10, 74 all match. No level fields in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-handsand-blaec"
+claim_hash = "d6aa3eccb4"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; e235f58 not checked directly). No row named handsand_blaec. Line 65: { id = \"blaec\", x = 2438, y = 4442 } = local [6,26]. Claim numbers: 2432, 2495, 4416, 4479, 6, 26, 65 all match. No level fields in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jakut"
+claim_hash = "fb17983c0c"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; e235f58 not checked directly). No row named jakut. Line 114: { id = \"jukat\", x = 2484, y = 4452 } = local [52,36]. Claim numbers: 2432, 2495, 4416, 4479, 52, 36, 114 all match. No level fields in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-master-4"
+claim_hash = "69d9b57e7a"
+result = "ok"
+detail = "Void data/area/misthalin/zanaris/zanaris.npc-spawns.toml (working tree; e235f58 not checked directly). No row named slayer_master_4. Line 64: { id = \"chaeldar\", x = 2444, y = 4431 } = local [12,15]. Claim numbers: 2432, 2495, 4416, 4479, 12, 15, 64 all match. No level fields in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

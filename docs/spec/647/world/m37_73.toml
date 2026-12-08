@@ -50,14 +50,54 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n37_73.jm2"
+
+[[sources]]
+id = "void-npc-boulder-kharazi-caves"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-irvig-senay-kharazi-caves"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon"
+kind = "void"
+ref = "data/quest/members/legends_quest/viyeldi_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-2"
+kind = "void"
+ref = "data/quest/members/legends_quest/viyeldi_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-3"
+kind = "void"
+ref = "data/quest/members/legends_quest/viyeldi_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4694"
+kind = "void"
+ref = "data/quest/members/legends_quest/viyeldi_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lesser-demon-4695"
+kind = "void"
+ref = "data/quest/members/legends_quest/viyeldi_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ranalph-devere"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-san-tojalon-kharazi-caves"
+kind = "void"
+ref = "data/area/karamja/kharazi_jungle/caves/kharazi_caves.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -129,126 +169,133 @@ impl = "content/647/maps/l37_73.jm2:1"
 [[facts]]
 id = "npc-boulder-kharazi-caves"
 section = "spawns"
-claim = "Spawns of boulder_kharazi_caves: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:5,20 0:18,17 0:24,6]"
-sources = ["void-npc"]
+claim = "Spawns of boulder_kharazi_caves inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,20 (line 52) 18,17 (line 53) 24,6 (line 54)]. The 289 map file for this square has no spawn named boulder_kharazi_caves; it has rows named boulder_legends (not boulder_kharazi_caves) at level:x,z [0:5,20 0:18,17 0:24,6] (3 rows in the file)"
+sources = ["s289-n", "void-npc-boulder-kharazi-caves"]
 status = "gap"
 see = "npcs/boulder_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-boulder-legends"
 section = "spawns"
-claim = "Spawns of boulder_legends: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:5,20 0:18,17 0:24,6]"
+claim = "Spawns of boulder_legends inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:5,20 0:18,17 0:24,6]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/boulder_legends"
-note = "IMPL GAP: 289 spawns not in 647: 0:5,20 0:18,17 0:24,6"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:5,20 0:18,17 0:24,6"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irvig-senay"
 section = "spawns"
-claim = "Spawns of irvig_senay: 647 file 0, 289 4. Tiles (level:x,z): 647 none; 289 [0:33,33 0:37,40 0:44,51 0:46,59]"
+claim = "Spawns of irvig_senay inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:33,33 0:37,40 0:44,51 0:46,59]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/irvig_senay"
-note = "IMPL GAP: 289 spawns not in 647: 0:33,33 0:37,40 0:44,51 0:46,59"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:33,33 0:37,40 0:44,51 0:46,59"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irvig-senay-kharazi-caves"
 section = "spawns"
-claim = "Spawns of irvig_senay_kharazi_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,40]"
-sources = ["void-npc"]
+claim = "Spawns of irvig_senay_kharazi_caves inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,40 (line 50)]. The 289 map file for this square has no spawn named irvig_senay_kharazi_caves; it has rows named irvig_senay (not irvig_senay_kharazi_caves) at level:x,z [0:33,33 0:37,40 0:44,51 0:46,59] (4 rows in the file)"
+sources = ["s289-n", "void-npc-irvig-senay-kharazi-caves"]
 status = "gap"
 see = "npcs/irvig_senay_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon"
 section = "spawns"
-claim = "Spawns of lesser_demon: 647 file 1, 289 3, Void 1. Tiles (level:x,z): 647 [0:48,12]; 289 [0:44,5 0:45,9 0:48,12]; Void [0:48,12]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of lesser_demon inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 3, Void 1. Tiles: 289 level:x,z [0:44,5 0:45,9 0:48,12]; Void local x,z (level: prefix only where the Void row has a level field) [48,12 (line 3)]"
+sources = ["s289-n", "void-npc-lesser-demon"]
 status = "gap"
 see = "npcs/lesser_demon"
 impl = "content/647/maps/n37_73.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:44,5 0:45,9"
+note = "ours (647 spawn file, impl): 1 at [0:48,12]; IMPL GAP: 289 spawns not in 647: 0:44,5 0:45,9"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-2"
 section = "spawns"
-claim = "Spawns of lesser_demon_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,9]"
-sources = ["void-npc"]
+claim = "Spawns of lesser_demon_2 inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,9 (line 4)]. The 289 map file for this square has no spawn named lesser_demon_2; it has rows named lesser_demon (not lesser_demon_2) at level:x,z [0:44,5 0:45,9 0:48,12] (3 rows in the file)"
+sources = ["s289-n", "void-npc-lesser-demon-2"]
 status = "gap"
 see = "npcs/lesser_demon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-3"
 section = "spawns"
-claim = "Spawns of lesser_demon_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,5]"
-sources = ["void-npc"]
+claim = "Spawns of lesser_demon_3 inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,5 (line 5)]. The 289 map file for this square has no spawn named lesser_demon_3; it has rows named lesser_demon (not lesser_demon_3) at level:x,z [0:44,5 0:45,9 0:48,12] (3 rows in the file)"
+sources = ["s289-n", "void-npc-lesser-demon-3"]
 status = "gap"
 see = "npcs/lesser_demon_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4694"
 section = "spawns"
-claim = "Spawns of lesser_demon_4694: 647 file 1. Tiles (level:x,z): 647 [0:45,9]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lesser_demon_4694; it has rows named lesser_demon (not lesser_demon_4694) at level:x,z [0:44,5 0:45,9 0:48,12] (3 rows in the file). Void's spawn rows for this square have no row named lesser_demon_4694; it has rows named lesser_demon_2 (not lesser_demon_4694) at Void local x,z (level: prefix only where the Void row has a level field) [45,9 (line 4)]"
+sources = ["s289-n", "void-npc-lesser-demon-4694"]
 status = "gap"
 see = "npcs/lesser_demon_4694"
 impl = "content/647/maps/n37_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lesser-demon-4695"
 section = "spawns"
-claim = "Spawns of lesser_demon_4695: 647 file 1. Tiles (level:x,z): 647 [0:44,5]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lesser_demon_4695; it has rows named lesser_demon (not lesser_demon_4695) at level:x,z [0:44,5 0:45,9 0:48,12] (3 rows in the file). Void's spawn rows for this square have no row named lesser_demon_4695; it has rows named lesser_demon_3 (not lesser_demon_4695) at Void local x,z (level: prefix only where the Void row has a level field) [44,5 (line 5)]"
+sources = ["s289-n", "void-npc-lesser-demon-4695"]
 status = "gap"
 see = "npcs/lesser_demon_4695"
 impl = "content/647/maps/n37_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,5]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ranalph-devere"
 section = "spawns"
-claim = "Spawns of ranalph_devere: 647 file 1, 289 4, Void 1. Tiles (level:x,z): 647 [0:56,29]; 289 [0:40,26 0:49,27 0:56,29 0:60,24]; Void [0:56,29]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of ranalph_devere inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 4, Void 1. Tiles: 289 level:x,z [0:40,26 0:49,27 0:56,29 0:60,24]; Void local x,z (level: prefix only where the Void row has a level field) [56,29 (line 51)]"
+sources = ["s289-n", "void-npc-ranalph-devere"]
 status = "gap"
 see = "npcs/ranalph_devere"
 impl = "content/647/maps/n37_73.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,26 0:49,27 0:60,24"
+note = "ours (647 spawn file, impl): 1 at [0:56,29]; IMPL GAP: 289 spawns not in 647: 0:40,26 0:49,27 0:60,24"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-san-tojalon"
 section = "spawns"
-claim = "Spawns of san_tojalon: 647 file 0, 289 4. Tiles (level:x,z): 647 none; 289 [0:16,34 0:25,41 0:26,59 0:27,49]"
+claim = "Spawns of san_tojalon inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:16,34 0:25,41 0:26,59 0:27,49]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/san_tojalon"
-note = "IMPL GAP: 289 spawns not in 647: 0:16,34 0:25,41 0:26,59 0:27,49"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:16,34 0:25,41 0:26,59 0:27,49"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-san-tojalon-kharazi-caves"
 section = "spawns"
-claim = "Spawns of san_tojalon_kharazi_caves: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,49]"
-sources = ["void-npc"]
+claim = "Spawns of san_tojalon_kharazi_caves inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,49 (line 49)]. The 289 map file for this square has no spawn named san_tojalon_kharazi_caves; it has rows named san_tojalon (not san_tojalon_kharazi_caves) at level:x,z [0:16,34 0:25,41 0:26,59 0:27,49] (4 rows in the file)"
+sources = ["s289-n", "void-npc-san-tojalon-kharazi-caves"]
 status = "gap"
 see = "npcs/san_tojalon_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-viyeldihat"
 section = "spawns"
-claim = "Ground spawns of viyeldihat: 647 0, 289 1. 647 has none; 289 [0:11,40]"
+claim = "Ground spawns of viyeldihat inside this mapsquare (world x 2368-2431, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,40]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/viyeldihat"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:11,40"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:11,40"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-dragon-head-ancient-cavern-cave"
+claim_hash = "18d0f18cc5"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/cave/ancient_cavern_cave.npc-spawns.toml lines 2-4 list three dragon_head_ancient_cavern_cave spawns at (1816,5278), (1822,5284), (1828,5278). Minus origin 1792,5248 these are local [24,30], [30,36], [36,30]. No level field, so no prefix. All three fall inside the square bounds. Count 3 matches. Numbers checked: 3, 24, 30, 30, 36, 36, 30, lines 2/3/4 all match. The bounds 1792, 1855, 5248, 5311 are the square scope from the header, not text in the file. Void is not 2011 and is not treated as source-late. Read from the working tree: git is unavailable in this session, so commit e235f58 was not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-luc2-dragonkin-dragon"
+claim_hash = "c4f98ef98d"
+result = "ok"
+detail = "Void data/area/kandarin/ancient_cavern/cave/ancient_cavern_cave.npc-spawns.toml lines 2-4 (read from the working tree, not commit e235f58, since Bash is unavailable here): three spawns with id = dragon_head_ancient_cavern_cave at (x1816,y5278), (x1822,y5284), (x1828,y5278). Local coords relative to 1792/5248 are (24,30), (30,36), (36,30). None of the rows has a level field, so no level prefix. A Grep of ~/src/void for 'luc2_dragonkin' returns no files, so no row named luc2_dragonkin_dragon exists. Numbers checked: 1792, 1855, 5248, 5311 (bounds, consistent with the coords), 24, 30, 30, 36, 36, 30, lines 2, 3, 4. All match. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-abyssal-demon"
+claim_hash = "d5025f539b"
+result = "ok"
+detail = "void abyss.npc-spawns.toml (working tree, lines 89-101, not e235f58): 13 abyssal_demon rows, all inside x 3008-3071 and z 4864-4927. Local tiles 8,27 10,38 15,13 17,52 21,35 27,19 28,41 38,10 38,23 40,53 45,28 48,45 53,18 match the claim. Rows have no level field, so no prefix. Numbers checked: 13, lines 89-101, 3008-3071, 4864-4927, all 13 tiles. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-guardian"
+claim_hash = "187c8ebcc6"
+result = "ok"
+detail = "void abyss.npc-spawns.toml (working tree, lines 115-120, not e235f58): 6 abyssal_guardian rows inside the square. Local tiles 12,32 19,50 30,42 36,20 44,34 49,44 match the claim. Guardian rows at lines 36-53 are at z 4808-4857, outside the square, as the claim excludes. Numbers checked: 6, lines 115-120, all 6 tiles. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-leech"
+claim_hash = "4f14c5a0ec"
+result = "ok"
+detail = "void abyss.npc-spawns.toml (working tree, lines 102-114, not e235f58): 13 abyssal_leech rows inside the square. Local tiles 9,39 9,46 12,13 13,54 21,53 22,12 28,45 32,6 37,52 42,9 48,48 53,16 56,37 match the claim. Rows have no level field. Numbers checked: 13, lines 102-114, all 13 tiles. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-walker"
+claim_hash = "eae0fd9380"
+result = "ok"
+detail = "void abyss.npc-spawns.toml (working tree, lines 121-127, not e235f58): 7 abyssal_walker rows inside the square. Local tiles 12,50 23,8 23,38 25,22 35,38 53,51 55,21 match the claim. Walker rows at lines 54-87 are at z below 4864, outside the square, as the claim excludes. Numbers checked: 7, lines 121-127, all 7 tiles. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-abyssal-pyramid"
+claim_hash = "845021cdb6"
+result = "ok"
+detail = "Void data/area/wilderness/abyss/abyss.npc-spawns.toml (read from the working tree; the cited ref e235f58 was not checked, Bash disabled). No row named abyssal_pyramid anywhere in the file. Six abyssal_guardian rows fall in world x 3008-3071, z 4864-4927: line 115 (3020,4896)=local 12,32; line 116 (3027,4914)=19,50; line 117 (3038,4906)=30,42; line 118 (3044,4884)=36,20; line 119 (3052,4898)=44,34; line 120 (3057,4908)=49,44. No level fields, so no level prefix. Numbers checked: lines 115, 116, 117, 118, 119, 120; local coords 12,32 19,50 30,42 36,20 44,34 49,44; bounds 3008, 3071, 4864, 4927; all match. Void is code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-abyssal"
+claim_hash = "2dfebfdeac"
+result = "ok"
+detail = "Void data/area/wilderness/abyss/abyss.npc-spawns.toml (read from the working tree; the cited ref e235f58 was not checked, Bash disabled). No row named slayer_abyssal anywhere in the file. Thirteen abyssal_demon rows fall in world x 3008-3071, z 4864-4927, on lines 89-101: (3016,4891)=8,27 line 89; (3018,4902)=10,38 line 90; (3023,4877)=15,13 line 91; (3025,4916)=17,52 line 92; (3029,4899)=21,35 line 93; (3035,4883)=27,19 line 94; (3036,4905)=28,41 line 95; (3046,4874)=38,10 line 96; (3046,4887)=38,23 line 97; (3048,4917)=40,53 line 98; (3053,4892)=45,28 line 99; (3056,4909)=48,45 line 100; (3061,4882)=53,18 line 101. No level fields, so no level prefix. Numbers checked: all 13 local coordinate pairs, line numbers 89-101 and the 13-row count, bounds 3008, 3071, 4864, 4927; all match. Void is code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

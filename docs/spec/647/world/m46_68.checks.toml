@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-corporeal-beast"
+claim_hash = "1bf3b129d4"
+result = "ok"
+detail = "void data/area/realm/corporeal_beasts_lair/corporeal_beasts_lair.npc-spawns.toml@e235f58, line 2: { id = \"corporeal_beast\", x = 2993, y = 4382, level = 2 }. The file has one spawn. Numbers: count 1 (one row), level 2, local x 49 = 2993 - 2944, local z 30 = 4382 - 4352, line 2, square bounds 2944-3007 / 4352-4415 (2993 and 4382 both fall inside). All match the claim. Void code, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-sum2-spirit-beast-corporeal"
+claim_hash = "00f5ea592d"
+result = "ok"
+detail = "void data/area/realm/corporeal_beasts_lair/corporeal_beasts_lair.npc-spawns.toml line 2: { id = \"corporeal_beast\", x = 2993, y = 4382, level = 2 }. The file has one spawn row and none named sum2_spirit_beast_corporeal (grep of ~/src/void finds no match for that id). Local coords: 2993-2944 = 49, 4382-4352 = 30, so [2:49,30] matches with the level 2 prefix. A grep of all Void spawn files for x 2944-3007 / z 4352-4415 finds only this row. Caveats: Bash is disabled in this session, so I read the working tree at HEAD and could not confirm commit e235f58. The bounds 2944/3007/4352/4415 come from the square definition, not from the source file, so they are not found in the source; the row's x and z fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

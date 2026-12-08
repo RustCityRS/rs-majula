@@ -60,14 +60,99 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n42_58.jm2"
+
+[[sources]]
+id = "void-npc-cerulean-twitch"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-erjolf-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-small-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-bird-polar"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-sabreteeth"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-larry-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-larry-rellekka-2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah1-erjolf-outside-multi"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-olaf"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-olaf-hradson-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-multi-larry-rell"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-rak-multi-larry-rell"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock-1"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sabre-toothed-kebbit"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-seagull"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-549802"
@@ -82,7 +167,7 @@ kind = "289"
 ref = "content/289/maps/o42_58.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-seaweed"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.item-spawns.toml@e235f58"
 
@@ -174,194 +259,211 @@ sources = []
 [[facts]]
 id = "npc-cerulean-twitch"
 section = "spawns"
-claim = "Spawns of cerulean_twitch: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:26,53 0:28,63 0:31,57 0:39,60 0:43,55 0:45,63 +2]"
-sources = ["void-npc"]
+claim = "Spawns of cerulean_twitch inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,53 (line 161) 28,63 (line 162) 31,57 (line 163) 39,60 (line 164) 43,55 (line 165) 45,63 (line 166) 48,53 (line 167) 52,58 (line 168)]. The 289 map file for this square has no spawn named cerulean_twitch"
+sources = ["s289-n", "void-npc-cerulean-twitch"]
 status = "gap"
 see = "npcs/cerulean_twitch"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-erjolf-rellekka"
 section = "spawns"
-claim = "Spawns of erjolf_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,18]"
-sources = ["void-npc"]
+claim = "Spawns of erjolf_rellekka inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,18 (line 183)]. The 289 map file for this square has no spawn named erjolf_rellekka"
+sources = ["s289-n", "void-npc-erjolf-rellekka"]
 status = "gap"
 see = "npcs/erjolf_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-rellekka"
 section = "spawns"
-claim = "Spawns of gull_rellekka: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48]"
-sources = ["void-npc"]
+claim = "Spawns of gull_rellekka inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,40 (line 103) 9,43 (line 104) 12,46 (line 105) 16,48 (line 106) 20,48 (line 107) 26,48 (line 108)]. The 289 map file for this square has no spawn named gull_rellekka; it has rows named viking_seagull (not gull_rellekka) at level:x,z [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48] (6 rows in the file)"
+sources = ["s289-n", "void-npc-gull-rellekka"]
 status = "gap"
 see = "npcs/gull_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-rockcrab-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_inactive: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:20,7 0:24,7 0:27,15 0:28,9 0:30,18 0:32,15]; 289 [0:12,6 0:14,8 0:16,15 0:20,7 0:24,7 0:28,9]"
-sources = ["s289-n"]
+claim = "Spawns of horror_rockcrab_inactive inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:12,6 0:14,8 0:16,15 0:20,7 0:24,7 0:28,9]"
+sources = ["s289-n", "void-npc-horror-rockcrab-inactive"]
 status = "gap"
 see = "npcs/horror_rockcrab_inactive"
 impl = "content/647/maps/n42_58.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:12,6 0:14,8 0:16,15; 647 spawns not in 289: 0:27,15 0:30,18 0:32,15"
+note = "ours (647 spawn file, impl): 6 at [0:20,7 0:24,7 0:27,15 0:28,9 0:30,18 0:32,15]; IMPL GAP: 289 spawns not in 647: 0:12,6 0:14,8 0:16,15; 647 spawns not in 289: 0:27,15 0:30,18 0:32,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-rockcrab-small-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_small_inactive: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:6,12 0:7,15 0:15,4 0:23,3 0:24,13 0:27,17 +2]; 289 [0:6,12 0:13,16 0:15,4 0:17,13 0:23,3 0:24,13 +2]"
-sources = ["s289-n"]
+claim = "Spawns of horror_rockcrab_small_inactive inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:6,12 0:13,16 0:15,4 0:17,13 0:23,3 0:24,13 +2]"
+sources = ["s289-n", "void-npc-horror-rockcrab-small-inactive"]
 status = "gap"
 see = "npcs/horror_rockcrab_small_inactive"
 impl = "content/647/maps/n42_58.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:13,16 0:17,13; 647 spawns not in 289: 0:7,15 0:28,20"
+note = "ours (647 spawn file, impl): 8 at [0:6,12 0:7,15 0:15,4 0:23,3 0:24,13 0:27,17 +2]; IMPL GAP: 289 spawns not in 647: 0:13,16 0:17,13; 647 spawns not in 289: 0:7,15 0:28,20"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-bird-polar"
 section = "spawns"
-claim = "Spawns of hunting_bird_polar: 647 file 8. Tiles (level:x,z): 647 [0:26,53 0:28,63 0:31,57 0:39,60 0:43,55 0:45,63 +2]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_bird_polar. Void's spawn rows for this square have no row named hunting_bird_polar; it has rows named cerulean_twitch (not hunting_bird_polar) at Void local x,z (level: prefix only where the Void row has a level field) [26,53 (line 161) 28,63 (line 162) 31,57 (line 163) 39,60 (line 164) 43,55 (line 165) 45,63 (line 166) 48,53 (line 167) 52,58 (line 168)]"
+sources = ["s289-n", "void-npc-hunting-bird-polar"]
 status = "gap"
 see = "npcs/hunting_bird_polar"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:26,53 0:28,63 0:31,57 0:39,60 0:43,55 0:45,63 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-huntingbeast-sabreteeth"
 section = "spawns"
-claim = "Spawns of huntingbeast_sabreteeth: 647 file 8. Tiles (level:x,z): 647 [0:19,62 0:23,56 0:24,61 0:26,58 0:27,52 0:27,54 +2]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named huntingbeast_sabreteeth. Void's spawn rows for this square have no row named huntingbeast_sabreteeth; it has rows named sabre_toothed_kebbit (not huntingbeast_sabreteeth) at Void local x,z (level: prefix only where the Void row has a level field) [19,62 (line 169) 23,56 (line 170) 24,61 (line 171) 26,58 (line 172) 27,52 (line 173) 27,54 (line 174) 28,58 (line 175) 32,52 (line 176)]"
+sources = ["s289-n", "void-npc-huntingbeast-sabreteeth"]
 status = "gap"
 see = "npcs/huntingbeast_sabreteeth"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:19,62 0:23,56 0:24,61 0:26,58 0:27,52 0:27,54 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-larry-rellekka"
 section = "spawns"
-claim = "Spawns of larry_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,21]"
-sources = ["void-npc"]
+claim = "Spawns of larry_rellekka inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,21 (line 186)]. The 289 map file for this square has no spawn named larry_rellekka"
+sources = ["s289-n", "void-npc-larry-rellekka"]
 status = "gap"
 see = "npcs/larry_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-larry-rellekka-2"
 section = "spawns"
-claim = "Spawns of larry_rellekka_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,22]"
-sources = ["void-npc"]
+claim = "Spawns of larry_rellekka_2 inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,22 (line 191)]. The 289 map file for this square has no spawn named larry_rellekka_2"
+sources = ["s289-n", "void-npc-larry-rellekka-2"]
 status = "gap"
 see = "npcs/larry_rellekka_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mah1-erjolf-outside-multi"
 section = "spawns"
-claim = "Spawns of mah1_erjolf_outside_multi: 647 file 1. Tiles (level:x,z): 647 [0:48,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mah1_erjolf_outside_multi. Void's spawn rows for this square have no row named mah1_erjolf_outside_multi; it has rows named erjolf_rellekka (not mah1_erjolf_outside_multi) at Void local x,z (level: prefix only where the Void row has a level field) [48,18 (line 183)]"
+sources = ["s289-n", "void-npc-mah1-erjolf-outside-multi"]
 status = "gap"
 see = "npcs/mah1_erjolf_outside_multi"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-olaf"
 section = "spawns"
-claim = "Spawns of olaf: 647 file 1. Tiles (level:x,z): 647 [0:36,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named olaf. Void's spawn rows for this square have no row named olaf; it has rows named olaf_hradson_rellekka (not olaf) at Void local x,z (level: prefix only where the Void row has a level field) [36,17 (line 155)]"
+sources = ["s289-n", "void-npc-olaf"]
 status = "gap"
 see = "npcs/olaf"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-olaf-hradson-rellekka"
 section = "spawns"
-claim = "Spawns of olaf_hradson_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,17]"
-sources = ["void-npc"]
+claim = "Spawns of olaf_hradson_rellekka inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,17 (line 155)]. The 289 map file for this square has no spawn named olaf_hradson_rellekka"
+sources = ["s289-n", "void-npc-olaf-hradson-rellekka"]
 status = "gap"
 see = "npcs/olaf_hradson_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-multi-larry-rell"
 section = "spawns"
-claim = "Spawns of peng_multi_larry_rell: 647 file 1. Tiles (level:x,z): 647 [0:19,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named peng_multi_larry_rell. Void's spawn rows for this square have no row named peng_multi_larry_rell; it has rows named larry_rellekka_2 (not peng_multi_larry_rell) at Void local x,z (level: prefix only where the Void row has a level field) [19,22 (line 191)]"
+sources = ["s289-n", "void-npc-peng-multi-larry-rell"]
 status = "gap"
 see = "npcs/peng_multi_larry_rell"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-rak-multi-larry-rell"
 section = "spawns"
-claim = "Spawns of peng_rak_multi_larry_rell: 647 file 1. Tiles (level:x,z): 647 [0:19,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named peng_rak_multi_larry_rell. Void's spawn rows for this square have no row named peng_rak_multi_larry_rell; it has rows named larry_rellekka (not peng_rak_multi_larry_rell) at Void local x,z (level: prefix only where the Void row has a level field) [19,21 (line 186)]"
+sources = ["s289-n", "void-npc-peng-rak-multi-larry-rell"]
 status = "gap"
 see = "npcs/peng_rak_multi_larry_rell"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock"
 section = "spawns"
-claim = "Spawns of rock: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:12,6 0:14,9 0:16,14 0:20,7 0:24,7 0:28,9]"
-sources = ["void-npc"]
+claim = "Spawns of rock inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,6 (line 68) 14,9 (line 69) 16,14 (line 70) 20,7 (line 71) 24,7 (line 72) 28,9 (line 73)]. The 289 map file for this square has no spawn named rock; it has rows named horror_rockcrab_inactive (not rock) at level:x,z [0:12,6 0:14,8 0:16,15 0:20,7 0:24,7 0:28,9] (6 rows in the file)"
+sources = ["s289-n", "void-npc-rock"]
 status = "gap"
 see = "npcs/rock"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:14,9 0:16,14"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:14,9 0:16,14"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock-1"
 section = "spawns"
-claim = "Spawns of rock_1: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:6,12 0:13,16 0:15,4 0:17,13 0:23,3 0:24,13 +2]"
-sources = ["void-npc"]
+claim = "Spawns of rock_1 inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,12 (line 74) 13,16 (line 76) 15,4 (line 75) 17,13 (line 77) 23,3 (line 78) 24,13 (line 79) 27,17 (line 80) 31,7 (line 81)]. The 289 map file for this square has no spawn named rock_1; it has rows named horror_rockcrab_small_inactive (not rock_1) at level:x,z [0:6,12 0:13,16 0:15,4 0:17,13 0:23,3 0:24,13 0:27,17 0:31,7] (8 rows in the file)"
+sources = ["s289-n", "void-npc-rock-1"]
 status = "gap"
 see = "npcs/rock_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sabre-toothed-kebbit"
 section = "spawns"
-claim = "Spawns of sabre_toothed_kebbit: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:19,62 0:23,56 0:24,61 0:26,58 0:27,52 0:27,54 +2]"
-sources = ["void-npc"]
+claim = "Spawns of sabre_toothed_kebbit inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,62 (line 169) 23,56 (line 170) 24,61 (line 171) 26,58 (line 172) 27,52 (line 173) 27,54 (line 174) 28,58 (line 175) 32,52 (line 176)]. The 289 map file for this square has no spawn named sabre_toothed_kebbit"
+sources = ["s289-n", "void-npc-sabre-toothed-kebbit"]
 status = "gap"
 see = "npcs/sabre_toothed_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-seagull"
 section = "spawns"
-claim = "Spawns of viking_seagull: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48]; 289 [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48]"
-sources = ["s289-n"]
+claim = "Spawns of viking_seagull inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48]"
+sources = ["s289-n", "void-npc-viking-seagull"]
 status = "gap"
 see = "npcs/viking_seagull"
 impl = "content/647/maps/n42_58.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:6,40 0:9,43 0:12,46 0:16,48 0:20,48 0:26,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (42,58), the Fremennik Province and Troll Country, at 2011 (rev 647). Rellekka's north-eastern beach: \"many seaweed respawns\" amongst the rock crabs (2011 wiki, Rellekka, rev 549802). 289's 9, on Void-634's tiles."
-sources = ["wiki-549802", "s289-o"]
+claim = "The 2011 wiki (Rellekka rev 549802) writes of these ground item spawns: \"many seaweed respawns\""
+sources = ["wiki-549802"]
 status = "single"
 impl = "content/647/maps/o42_58.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (42,58), the Fremennik Province and Troll Country, at 2011 (rev 647). Rellekka's north-eastern beach: \"many seaweed respawns\" amongst the rock crabs (2011 wiki, Rellekka, rev 549802). 289's 9, on Void-634's tiles."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-seaweed"
 section = "spawns"
-claim = "Ground spawns of seaweed: 647 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:5,15 0:11,17 0:13,19 0:20,16 0:24,20 0:26,21 +3]; 289 [0:5,15 0:11,17 0:13,19 0:20,16 0:24,20 0:26,21 +3]; Void [0:5,15 0:11,17 0:13,19 0:20,16 0:24,20 0:26,21 +3] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of seaweed inside this mapsquare (world x 2688-2751, z 3712-3775; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:5,15 0:11,17 0:13,19 0:20,16 0:24,20 0:26,21 +3]; Void local x,z (level: prefix only where the Void row has a level field) [5,15 (line 31) 11,17 (line 33) 13,19 (line 32) 20,16 (line 34) 24,20 (line 35) 26,21 (line 36) 31,21 (line 37) 33,19 (line 38) 37,19 (line 39)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-seaweed"]
 status = "gap"
 see = "items/seaweed"
 impl = "content/647/maps/o42_58.jm2:1"
+note = "ours (647 o-file, impl): 9 at [0:5,15 0:11,17 0:13,19 0:20,16 0:24,20 0:26,21 +3]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

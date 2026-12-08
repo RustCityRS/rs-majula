@@ -15,14 +15,19 @@ kind = "cache"
 ref = "loc:dugupsoil2_light"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n48_156.jm2"
+
+[[sources]]
+id = "void-npc-earth-warrior"
 kind = "void"
 ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n48_156.jm2"
+id = "void-npc-earthwarrior"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-530373"
@@ -51,7 +56,7 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "void-item"
+id = "void-item-steel-arrowtips"
 kind = "void"
 ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.item-spawns.toml@e235f58"
 
@@ -84,50 +89,53 @@ impl = "content/647/maps/l48_156.jm2:1"
 [[facts]]
 id = "npc-earth-warrior"
 section = "spawns"
-claim = "Spawns of earth_warrior: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:52,10 +1]"
-sources = ["void-npc"]
+claim = "Spawns of earth_warrior inside this mapsquare (world x 3072-3135, z 9984-10047; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,8 (line 59) 46,5 (line 60) 49,8 (line 61) 50,12 (line 62) 51,4 (line 63) 52,10 (line 64) 54,8 (line 65)]. The 289 map file for this square has no spawn named earth_warrior; it has rows named earthwarrior (not earth_warrior) at level:x,z [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:53,10 0:54,8] (7 rows in the file)"
+sources = ["s289-n", "void-npc-earth-warrior"]
 status = "gap"
 see = "npcs/earth_warrior"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-earthwarrior"
 section = "spawns"
-claim = "Spawns of earthwarrior: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:52,10 +1]; 289 [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:53,10 +1]"
-sources = ["s289-n"]
+claim = "Spawns of earthwarrior inside this mapsquare (world x 3072-3135, z 9984-10047; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:53,10 +1]"
+sources = ["s289-n", "void-npc-earthwarrior"]
 status = "gap"
 see = "npcs/earthwarrior"
 impl = "content/647/maps/n48_156.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:53,10; 647 spawns not in 289: 0:52,10"
+note = "ours (647 spawn file, impl): 7 at [0:44,8 0:46,5 0:49,8 0:50,12 0:51,4 0:52,10 +1]; IMPL GAP: 289 spawns not in 647: 0:53,10; 647 spawns not in 289: 0:52,10"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (48,156), members, at 2011 (rev 647). The Edgeville Dungeon: \"Steel arrowtips spawn at the northern-most point of the warriors' area\" (2011 wiki, Edgeville Dungeon, rev 530373). 289's tile."
-sources = ["wiki-530373", "s289-o"]
+claim = "The 2011 wiki (Edgeville Dungeon rev 530373) writes of these ground item spawns: \"Steel arrowtips spawn at the northern-most point of the warriors' area\""
+sources = ["wiki-530373"]
 status = "single"
 impl = "content/647/maps/o48_156.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (48,156), members, at 2011 (rev 647). The Edgeville Dungeon: \"Steel arrowtips spawn at the northern-most point of the warriors' area\" (2011 wiki, Edgeville Dungeon, rev 530373). 289's tile."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-steel-arrowheads"
 section = "spawns"
-claim = "Ground spawns of steel_arrowheads: 647 1, 289 1. Tiles (level:x,z): 647 [0:53,13]; 289 [0:53,13]"
+claim = "Ground spawns of steel_arrowheads inside this mapsquare (world x 3072-3135, z 9984-10047; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:53,13]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/steel_arrowheads"
 impl = "content/647/maps/o48_156.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:53,13]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-steel-arrowtips"
 section = "spawns"
-claim = "Ground spawns of steel_arrowtips: 647 0, Void 1. 647 has none; Void [0:53,13] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of steel_arrowtips inside this mapsquare (world x 3072-3135, z 9984-10047; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0:53,13 (line 26)]; Void rows give delay = 100"
+sources = ["void-item-steel-arrowtips"]
 status = "gap"
 see = "items/steel_arrowtips"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:53,13; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:53,13; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

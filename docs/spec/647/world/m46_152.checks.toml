@@ -1,0 +1,35 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24 16:38:44): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) gives the ground-item 'Take' default action but does not mention the backpack; the KB line carries the claim. Respawn time and full-inventory message are not asserted as verdicts here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magicaxe"
+claim_hash = "99694028b9"
+result = "ok"
+detail = "289 content/289/maps/n46_152.jm2 lines 1-6: magicaxe at 0 11,47; 0 12,62; 0 13,52; 0 18,63; 0 22,47; 0 22,59. That is 6 spawns on the listed tiles, matching the claim. The source is non-2011 code, so this confirms only what the code says; no May 2011 source is cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "ea2208fcac"
+result = "ok"
+detail = "289 content/289/maps/o46_152.jm2 lines 1-2 list bones 1 at 0 22 44 and 0 24 43, matching level:x,z [0:22,44 0:24,43]. Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.item-spawns.toml line 44 is bones at (2968,9771), local (24,43), with delay = 100. Line 45 is bones at (2966,9772), local (22,44), with delay = 100. Both are inside the square bounds. The other Void bones rows (lines 3-7, 15-32, 44-45) are outside x 2944-3007 / z 9728-9791 and are correctly excluded. Numbers checked: count 2 (both sources), delay 100, local 22,44 and 24,43, lines 44 and 45, bounds 2944-3007 and 9728-9791, level 0. The 289 'bones 1' value is not part of the claim. Read from the Void working tree, not at revision e235f58, because Bash was unavailable to run git show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-magic-axe"
+claim_hash = "df84a2034d"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml lines 73-78 (working-tree copy; commit e235f58 not verified, Bash disabled) give magic_axe at (x,y) 2955,9775 / 2956,9790 / 2957,9780 / 2962,9791 / 2966,9775 / 2966,9787. Subtracting the square origin (2944,9728) gives local (11,47) (12,62) (13,52) (18,63) (22,47) (22,59), matching the claim. Line 79 (2955,9795, local z 67) is outside z 9728-9791 and is excluded, so the in-square count is 6, matching 'Void 6'. The Void rows have no level field, so no level prefix. The 289 file content/289/maps/n46_152.jm2 lines 1-6 give the same six tiles at level 0 but name them 'magicaxe', not 'magic_axe'; the tiles and level agree, the name differs, and the Void source alone settles the magic_axe spawn set."
+checked = "2026-12-08"
+by = "haiku-5.5"

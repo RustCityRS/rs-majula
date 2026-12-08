@@ -15,14 +15,19 @@ kind = "cache"
 ref = "loc:manicals"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n46_152.jm2"
+
+[[sources]]
+id = "void-npc-magic-axe"
 kind = "void"
 ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n46_152.jm2"
+id = "void-npc-magicaxe"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -30,7 +35,7 @@ kind = "289"
 ref = "content/289/maps/o46_152.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bones"
 kind = "void"
 ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.item-spawns.toml@e235f58"
 
@@ -68,39 +73,33 @@ impl = "content/647/maps/l46_152.jm2:1"
 [[facts]]
 id = "npc-magic-axe"
 section = "spawns"
-claim = "Spawns of magic_axe: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59]"
-sources = ["void-npc"]
+claim = "Spawns of magic_axe inside this mapsquare (world x 2944-3007, z 9728-9791; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,47 (line 73) 12,62 (line 74) 13,52 (line 75) 18,63 (line 76) 22,47 (line 77) 22,59 (line 78)]. The 289 map file for this square has no spawn named magic_axe; it has rows named magicaxe (not magic_axe) at level:x,z [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59] (6 rows in the file)"
+sources = ["s289-n", "void-npc-magic-axe"]
 status = "gap"
 see = "npcs/magic_axe"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magicaxe"
 section = "spawns"
-claim = "Spawns of magicaxe: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59]; 289 [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59]"
-sources = ["s289-n"]
+claim = "Spawns of magicaxe inside this mapsquare (world x 2944-3007, z 9728-9791; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59]"
+sources = ["s289-n", "void-npc-magicaxe"]
 status = "gap"
 see = "npcs/magicaxe"
 impl = "content/647/maps/n46_152.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:11,47 0:12,62 0:13,52 0:18,63 0:22,47 0:22,59]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (46,152), members, at 2011 (rev 647). Taverley Dungeon: bones, 289's, on Void-634's tiles."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o46_152.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 2, 289 2, Void 2. Tiles (level:x,z): 647 [0:22,44 0:24,43]; 289 [0:22,44 0:24,43]; Void [0:22,44 0:24,43] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 2944-3007, z 9728-9791; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:22,44 0:24,43]; Void local x,z (level: prefix only where the Void row has a level field) [22,44 (line 45) 24,43 (line 44)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bones"]
 status = "gap"
 see = "items/bones"
 impl = "content/647/maps/o46_152.jm2:1"
+note = "ours (647 o-file, impl): 2 at [0:22,44 0:24,43]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

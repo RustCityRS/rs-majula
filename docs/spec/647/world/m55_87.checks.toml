@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-agility-assistant-circus"
+claim_hash = "78a6e185a0"
+result = "ok"
+detail = "void data/activity/circus/circus.npc-spawns.toml line 2: agility_assistant_circus x=3550 y=5606 level=2 (local 30,38). One row, so Void 1. Level 2 appears only on this row. Pinned commit e235f58 not checked (Bash disabled); working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-assistant-circus"
+claim_hash = "2dab6882d1"
+result = "ok"
+detail = "void circus.npc-spawns.toml line 3: magic_assistant_circus x=3559 y=5604 (local 39,36). One row, so Void 1. No level in the claim or the row. Pinned commit e235f58 not checked (Bash disabled); working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ranged-assistant-circus"
+claim_hash = "305a8dc02a"
+result = "ok"
+detail = "void circus.npc-spawns.toml line 4: ranged_assistant_circus x=3541 y=5591 (local 21,23). One row, so Void 1. No level in the claim or the row. Pinned commit e235f58 not checked (Bash disabled); working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ringmaster-circus"
+claim_hash = "37efe5e586"
+result = "ok"
+detail = "void circus.npc-spawns.toml line 5: ringmaster_circus x=3550 y=5598 (local 30,30). One row, so Void 1. No level in the claim or the row. Pinned commit e235f58 not checked (Bash disabled); working-tree file read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-crcs-agility-assistant"
+claim_hash = "153c4e2d05"
+result = "ok"
+detail = "Working-tree copy of void data/activity/circus/circus.npc-spawns.toml, line 2: { id = 'agility_assistant_circus', x = 3550, y = 5606, level = 2, members = true }. Local [2:30,38] (3550-3520=30, 5606-5568=38, level 2). No row named crcs_agility_assistant in the file. Caveat: read from the working tree, not the e235f58 blob (Bash disabled). Numbers checked: 3520, 5568 (square base), 2 (level), 30, 38 (local x,z), line 2; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crcs-magic-assistant"
+claim_hash = "2fe0455d9c"
+result = "ok"
+detail = "Working-tree copy of void data/activity/circus/circus.npc-spawns.toml, line 3: { id = 'magic_assistant_circus', x = 3559, y = 5604, members = true }. Local [39,36] (3559-3520=39, 5604-5568=36), no level field. No row named crcs_magic_assistant in the file. Caveat: working tree, not the e235f58 blob (Bash disabled). Numbers checked: 3520, 5568, 39, 36, line 3; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crcs-ranged-assistant"
+claim_hash = "d68d7faee7"
+result = "ok"
+detail = "Working-tree copy of void data/activity/circus/circus.npc-spawns.toml, line 4: { id = 'ranged_assistant_circus', x = 3541, y = 5591, members = true }. Local [21,23] (3541-3520=21, 5591-5568=23), no level field. No row named crcs_ranged_assistant in the file. Caveat: working tree, not the e235f58 blob (Bash disabled). Numbers checked: 3520, 5568, 21, 23, line 4; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crcs-ringmaster-inside"
+claim_hash = "180b7a219b"
+result = "ok"
+detail = "Working-tree copy of void data/activity/circus/circus.npc-spawns.toml, line 5: { id = 'ringmaster_circus', x = 3550, y = 5598, members = true }. Local [30,30] (3550-3520=30, 5598-5568=30), no level field. No row named crcs_ringmaster_inside in the file. Caveat: working tree, not the e235f58 blob (Bash disabled). Numbers checked: 3520, 5568, 30, 30, line 5; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-farming-patch-orks-rift"
+claim_hash = "ae69eb3880"
+result = "ok"
+detail = "Void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml (working tree, not verified at e235f58) has 6 farming_patch_orks_rift rows, lines 38-43. Three fall in mapsquare (25,64), world x 1600-1663, z 4096-4159: line 41 x=1640 y=4120 -> local 40,24; line 42 x=1648 y=4122 -> local 48,26; line 43 x=1654 y=4129 -> local 54,33. Lines 38-40 (x=1576, 1584, 1590) fall in the neighbouring square and are excluded. Rows have no level field, so no level prefix. Numbers checked: count 3, local tiles 40,24 / 48,26 / 54,33, lines 41/42/43 all match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ft3-patch-empty"
+claim_hash = "ce7e8c462b"
+result = "ok"
+detail = "Read the working-tree copy of void data/quest/members/fairy_tale_iii/orks_rift/orks_rift.npc-spawns.toml (not commit e235f58; Bash was unavailable, so the commit was not checked against the tree). Lines 41-43 are farming_patch_orks_rift at (1640,4120), (1648,4122), (1654,4129). Local coords against the square origin (1600,4096) are (40,24), (48,26), (54,33), matching the claim. These rows have no level field, so no level prefix. Lines 38-40 (x 1576-1590) lie outside x 1600-1663 and are excluded. Grep over all of ~/src/void finds no occurrence of ft3_patch_empty. Numbers checked: 40,24 / 48,26 / 54,33 / lines 41, 42, 43 / bounds 1600, 1663, 4096, 4159. Void is later code, so no source-late check was applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-edmond"
+claim_hash = "697bf2bda5"
+result = "ok"
+detail = "s289-n content/289/maps/n39_151.jm2 line 1: '0 39 55: edmond'. That is one 289 spawn of edmond at level 0, x 39, z 55, matching '289 1' and '[0:39,55]'. No Void row is cited for edmond. 289 is later code, judged only on whether it says the claim, not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-elenap"
+claim_hash = "6162c3be2c"
+result = "ok"
+detail = "289 content/289/maps/n39_151.jm2 line 2: '0 45 8: elenap' (one elenap line, level 0, x 45, z 8). Void data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml line 14: '{ id = \"elenap\", x = 2541, y = 9672, members = true }' (one elenap row, no level field). Local coords: 2541-2496 = 45, 9672-9664 = 8. Numbers checked: 289 count 1, Void count 1, level 0, tile 45,8, Void line 14, bounds 2496/9664 all match. Caveat: I read the Void file in the working tree, not the pinned commit e235f58 (the shell needed to check the commit was unavailable). 289 and Void are not 2011 sources, so this supports only the code-level claim, not the 2011-05-23 build date; the fact's 'needs' note still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-albino-bat"
+claim_hash = "86b304aaf5"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml (working-tree copy; pinned commit e235f58 not checked, Bash unavailable). Rows in square x 3776-3839, z 9408-9471: lines 15 (3817,9465), 16 (3823,9447), 17 (3826,9458), 18 (3832,9439), 19 (3833,9462) = 5 spawns, local (41,57) (47,39) (50,50) (56,31) (57,54). Line 14 (3773,9461) is outside x-bound. Rows have no level field, so no level prefix. Numbers checked: 5, 41, 57, 47, 39, 50, 50, 56, 31, 57, 54; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-harmless-island-albino-bat"
+claim_hash = "5dbcdefe5e"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npc-spawns.toml lines 15-19 are albino_bat rows at world (3817,9465), (3823,9447), (3826,9458), (3832,9439), (3833,9462). Subtracting the square origin (3776,9408) gives local (41,57), (47,39), (50,50), (56,31), (57,54), matching the claim. Line 14 (3773,9461) falls outside the square, so it is correctly excluded. The spawn rows carry no level field, so no level prefix applies. Grep over ~/src/void finds no harmless_island_albino_bat row anywhere, which matches the gap. Numbers checked: square bounds 3776/3839/9408/9471; local coords 41,57 47,39 50,50 56,31 57,54; line numbers 15-19; count 5. Caveat: I read the working-tree copy of the file, not the e235f58 blob, because Bash was unavailable, so the commit pin itself is not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

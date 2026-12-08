@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-gnomekingsguard"
+claim_hash = "61bc49abad"
+result = "ok"
+detail = "289 n38_52.jm2 line 18 (0 27 57: gnomekingsguard) and line 22 (0 31 57: gnomekingsguard): two spawns at level 0, x,z (27,57) and (31,57), matching the claim. Count 2. Judged on content only; no wiki or video date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnomekingsguard2"
+claim_hash = "f839f1eb88"
+result = "ok"
+detail = "289 n38_52.jm2 line 19 (0 28 54: gnomekingsguard2) and line 20 (0 30 54: gnomekingsguard2): two spawns at level 0, (28,54) and (30,54), matching the claim. Count 2. Judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grandtree-femi"
+claim_hash = "964c2fca85"
+result = "ok"
+detail = "289 n38_52.jm2 line 17 (0 27 54: grandtree_femi): one spawn at level 0, (27,54), matching the claim. Count 1. Judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terrorbird2"
+claim_hash = "576de70ba7"
+result = "ok"
+detail = "content/289/maps/n38_52.jm2 lines 1, 7, 16, 21: '0 0 59', '0 10 60', '0 21 35', '0 31 47' all terrorbird2. As level:x,z: 0:0,59 0:10,60 0:21,35 0:31,47, 4 spawns, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "43d792ee6a"
+result = "ok"
+detail = "Void lines 3-6 butterfly_1 at world (2481,3384), (2479,3381), (2478,3373), (2490,3371). All fall inside x 2432-2495, z 3328-3391, so the count is 4. Local coords (49,56) L3, (47,53) L4, (46,45) L5, (58,43) L6 match. 289 n38_52.jm2 lines 1-22 contain no butterfly_1. Numbers: count 4, lines 3-6, coords all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-armed"
+claim_hash = "db2b22eb64"
+result = "ok"
+detail = "Void lines 14-19 hobgoblin_armed: (2443,3359) gives local (11,31) L14, (2445,3359) gives (13,31) L15, (2446,3357) gives (14,29) L16, (2448,3331) gives (16,3) L17, (2448,3329) gives (16,1) L18, (2451,3330) gives (19,2) L19. All six are inside the square. 289 n38_52.jm2 hobgoblin_armed lines 8, 9, 11, 13, 14, 15 are 0 11 31, 0 13 31, 0 14 29, 0 16 1, 0 16 3, 0 19 2. Numbers: Void 6, 289 6, lines 14-19, all coords match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "27802653eb"
+result = "ok"
+detail = "Void lines 12-13 hobgoblin_unarmed at (2445,3362) gives local (13,34), and (2447,3361) gives (15,33). 289 n38_52.jm2 lines 10 and 12 are '0 13 34: hobgoblin_unarmed' and '0 15 33: hobgoblin_unarmed'. Numbers: Void 2, 289 2, lines 12-13 and 10/12, coords (13,34) and (15,33) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jorral-outpost"
+claim_hash = "3281d9dae9"
+result = "ok"
+detail = "Void line 28: jorral_outpost at (2437,3347) gives local (5,19), inside the square. No jorral_outpost in 289 n38_52.jm2. Numbers: 1 Void row, line 28, local (5,19) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scout-outpost"
+claim_hash = "2ae18e4dbc"
+result = "ok"
+detail = "Void outpost.npc-spawns.toml line 29: scout_outpost at (2457,3357), which is local 25,29. Only one scout_outpost row in Void, so count 1. 289 n38_52.jm2 has no scout_outpost. Numbers checked: 1, 25, 29, line 29."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ticket-vendor-outpost"
+claim_hash = "2f9ab3f51c"
+result = "ok"
+detail = "Void outpost.npc-spawns.toml line 31: ticket_vendor_outpost at (2443,3380), which is local 11,52. Only one row, so count 1. 289 n38_52.jm2 has no ticket_vendor_outpost. Numbers checked: 1, 11, 52, line 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf"
+claim_hash = "e93d73a0ad"
+result = "ok"
+detail = "289 n38_52.jm2 wolf rows: 0 5 8, 0 7 5, 0 7 7, 0 8 5, 0 8 7 (5 total). Void outpost.npc-spawns.toml lines 7-11: wolf at (2437,3336) line 7 = local 5,8; (2439,3335) line 8 = 7,7; (2440,3335) line 9 = 8,7; (2439,3333) line 10 = 7,5; (2440,3333) line 11 = 8,5. Void count 5. Numbers checked: 5, 5, 0 5 8 / 7 5 / 7 7 / 8 5 / 8 7, lines 7-11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-barrel"
+claim_hash = "e6a8858b68"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/outpost/outpost.item-spawns.toml line 3: barrel at (2487,3371), which is local 55,43, inside the square. delay = 50, members = true. Only one barrel row, so count 1. Numbers checked: 1, 50, 55, 43, line 3. The 'item name not in all.obj' and 'missing from 647' remarks are not part of the claim and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "07ae693f98"
+result = "ok"
+detail = "289 n38_52.jm2 has no 'butterfly' row. Void outpost.npc-spawns.toml (working tree, not e235f58) lines 3-6 are butterfly_1 at 2481,3384 / 2479,3381 / 2478,3373 / 2490,3371, which are local 49,56 / 47,53 / 46,45 / 58,43 from base 2432,3328. The 'no butterfly row' and 'butterfly_1 rows at 46,45 (line 5) 47,53 (line 4) 49,56 (line 3) 58,43 (line 6)' parts both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crcs-ticket-tent"
+claim_hash = "7cda2141f6"
+result = "ok"
+detail = "289 n38_52.jm2 has no 'crcs_ticket_tent' row. Void lines 31: ticket_vendor_outpost at 2443,3380 = local 11,52 (line 31). No crcs_ticket_tent row in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-femi-outpost"
+claim_hash = "ebec9001ed"
+result = "ok"
+detail = "Void line 30: femi_outpost at 2459,3382 = local 27,54, the only femi_outpost row, so the count is 1. 289 n38_52.jm2 has no femi_outpost row; its only femi row is line 17 '0 27 54: grandtree_femi' (1 row)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-guard"
+claim_hash = "e28e807f85"
+result = "ok"
+detail = "Void lines 20-21: gnome_guard at 2459,3385 = local 27,57 and 2463,3385 = local 31,57 (count 2). 289 n38_52.jm2 has no gnome_guard row; gnomekingsguard rows are at 0 27 57 (line 18) and 0 31 57 (line 22), 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-guard-sword"
+claim_hash = "04dc820b3f"
+result = "ok"
+detail = "Void lines 22-23: gnome_guard_sword at 2460,3382 = local 28,54 and 2462,3382 = local 30,54 (count 2). 289 n38_52.jm2 has no gnome_guard_sword row; gnomekingsguard2 rows are at 0 28 54 (line 19) and 0 30 54 (line 20), 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "719c935b1d"
+result = "ok"
+detail = "Void lines 12-13: hobgoblin_unarmed at 2445,3362 = local 13,34 and 2447,3361 = local 15,33. Void has no plain 'hobgoblin' row (the armed hobgoblins are hobgoblin_armed, not in this square's bounds of interest). 289 n38_52.jm2 has no 'hobgoblin' row; hobgoblin_unarmed rows are 0 13 34 (line 10) and 0 15 33 (line 12), 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-makinghistory-jorral"
+claim_hash = "d4cffd47a1"
+result = "ok"
+detail = "Void line 28: jorral_outpost at 2437,3347 = local 5,19. Void has no makinghistory_jorral row. 289 n38_52.jm2 has no makinghistory_jorral row (no 'jorral' text at all in the file)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mounted-terrorbird"
+claim_hash = "27a7489fca"
+result = "ok"
+detail = "Void lines 24-27: mounted_terrorbird at 2432,3387 = local 0,59; 2442,3388 = 10,60; 2453,3363 = 21,35; 2463,3375 = 31,47 (count 4, all inside the square). 289 n38_52.jm2 has no mounted_terrorbird row; terrorbird2 rows are 0 0 59 (line 1), 0 10 60 (line 7), 0 21 35 (line 16), 0 31 47 (line 21), 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-multi-scout2"
+claim_hash = "81ae3342f2"
+result = "ok"
+detail = "Void line 29: scout_outpost at 2457,3357 = local 25,29, the only scout row. Void has no shadow_maj_multi_scout2 row. 289 n38_52.jm2 has no shadow_maj_multi_scout2 row (no 'shadow' or 'scout' text in the file)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terrorbird-mounted"
+claim_hash = "a3750c98c3"
+result = "ok"
+detail = "289 n38_52.jm2 has no terrorbird_mounted row; terrorbird2 rows at 0 0 59, 0 10 60, 0 21 35, 0 31 47 (4 rows). Void lines 24-27 are mounted_terrorbird at local 0,59 / 10,60 / 21,35 / 31,47 with no terrorbird_mounted row."
+checked = "2026-12-08"
+by = "haiku-5.5"

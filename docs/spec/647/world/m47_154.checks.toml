@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-fish-ramarnos-forge"
+claim_hash = "b2361eb49f"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 3: { id = \"fish_ramarnos_forge\", x = 3030, y = 9892 }. Local x = 3030-3008 = 22, z = 9892-9856 = 36. One row for this id. No level field, so no prefix. Numbers checked: 1, 22, 36, line 3. Read from the working tree; git show e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-ramarnos-forge-2"
+claim_hash = "99722dd657"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 4: { id = \"fish_ramarnos_forge_2\", x = 3030, y = 9896, members = true }. Local x = 3030-3008 = 22, z = 9896-9856 = 40. One row. No level field. Numbers checked: 1, 22, 40, line 4. The members = true flag is not in the claim. Read from the working tree; git show e235f58 was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ramarno-ramarnos-forge"
+claim_hash = "321b54a7a9"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 2: { id = \"ramarno_ramarnos_forge\", x = 3045, y = 9881 }. Local x = 3045-3008 = 37, z = 9881-9856 = 25. One row. No level field. Numbers checked: 1, 37, 25, line 2. Read from the working tree; git show e235f58 was not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-zemo-fish-jumping-1"
+claim_hash = "ed179c9fe9"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 3: { id = \"fish_ramarnos_forge\", x = 3030, y = 9892 }. No row named zemo_fish_jumping_1 anywhere in ~/src/void (Grep). Local = (3030-3008, 9892-9856) = [22,36], matching the claim. Row is inside the square bounds. Numbers: 3008/3071/9856/9919 are the square origin/extent from the task header, not written in the Void file. 22, 36, line 3 match. Checked the working-tree file, not the pinned commit e235f58 (shell unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zemo-fish-jumping-2"
+claim_hash = "a3488a3b71"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 4: { id = \"fish_ramarnos_forge_2\", x = 3030, y = 9896, members = true }. No row named zemo_fish_jumping_2 anywhere in ~/src/void (Grep). Local = (3030-3008, 9896-9856) = [22,40], matching the claim. Row is inside the square bounds. Numbers: 3008/3071/9856/9919 are the square origin/extent from the task header, not written in the Void file. 22, 40, line 4 match. Checked the working-tree file, not the pinned commit e235f58 (shell unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zemo-ramarno"
+claim_hash = "c560d6a2f7"
+result = "ok"
+detail = "void data/area/misthalin/ice_mountain/ramarnos_forge/ramarnos_forge.npc-spawns.toml line 2: { id = \"ramarno_ramarnos_forge\", x = 3045, y = 9881 }. No row named zemo_ramarno anywhere in ~/src/void (Grep). Local = (3045-3008, 9881-9856) = [37,25], matching the claim. Row is inside the square bounds. Numbers: 3008/3071/9856/9919 are the square origin/extent from the task header, not written in the Void file. 37, 25, line 2 match. Checked the working-tree file, not the pinned commit e235f58 (shell unavailable to run git show)."
+checked = "2026-12-08"
+by = "haiku-5.5"

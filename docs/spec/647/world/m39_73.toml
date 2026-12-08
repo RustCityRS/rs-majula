@@ -50,7 +50,42 @@ kind = "289"
 ref = "content/289/maps/n39_73.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-arenamage1"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chamber-guardian"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gundai"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kolodion"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lundail"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magearena-banker"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magearena-guardian"
+kind = "void"
+ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magearena-runeshop"
 kind = "void"
 ref = "data/area/wilderness/mage_arena/mage_arena.npc-spawns.toml@e235f58"
 
@@ -100,75 +135,83 @@ impl = "content/647/maps/l39_73.jm2:1"
 [[facts]]
 id = "npc-arenamage1"
 section = "spawns"
-claim = "Spawns of arenamage1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:45,43]; 289 [0:45,43]"
-sources = ["s289-n"]
+claim = "Spawns of arenamage1 inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:45,43]"
+sources = ["s289-n", "void-npc-arenamage1"]
 status = "gap"
 see = "npcs/arenamage1"
 impl = "content/647/maps/n39_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,43]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chamber-guardian"
 section = "spawns"
-claim = "Spawns of chamber_guardian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,24]"
-sources = ["void-npc"]
+claim = "Spawns of chamber_guardian inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,24 (line 14)]. The 289 map file for this square has no spawn named chamber_guardian; it has rows named magearena_guardian (not chamber_guardian) at level:x,z [0:12,24] (1 rows in the file)"
+sources = ["s289-n", "void-npc-chamber-guardian"]
 status = "gap"
 see = "npcs/chamber_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gundai"
 section = "spawns"
-claim = "Spawns of gundai: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,42]"
-sources = ["void-npc"]
+claim = "Spawns of gundai inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,42 (line 12)]. The 289 map file for this square has no spawn named gundai; it has rows named magearena_banker (not gundai) at level:x,z [0:38,42] (1 rows in the file)"
+sources = ["s289-n", "void-npc-gundai"]
 status = "gap"
 see = "npcs/gundai"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kolodion"
 section = "spawns"
-claim = "Spawns of kolodion: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,43]"
-sources = ["void-npc"]
+claim = "Spawns of kolodion inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,43 (line 15)]. The 289 map file for this square has no spawn named kolodion; it has rows named arenamage1 (not kolodion) at level:x,z [0:45,43] (1 rows in the file)"
+sources = ["s289-n", "void-npc-kolodion"]
 status = "gap"
 see = "npcs/kolodion"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lundail"
 section = "spawns"
-claim = "Spawns of lundail: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,47]"
-sources = ["void-npc"]
+claim = "Spawns of lundail inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,47 (line 13)]. The 289 map file for this square has no spawn named lundail; it has rows named magearena_runeshop (not lundail) at level:x,z [0:38,47] (1 rows in the file)"
+sources = ["s289-n", "void-npc-lundail"]
 status = "gap"
 see = "npcs/lundail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magearena-banker"
 section = "spawns"
-claim = "Spawns of magearena_banker: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:38,42]; 289 [0:38,42]"
-sources = ["s289-n"]
+claim = "Spawns of magearena_banker inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:38,42]"
+sources = ["s289-n", "void-npc-magearena-banker"]
 status = "gap"
 see = "npcs/magearena_banker"
 impl = "content/647/maps/n39_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:38,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magearena-guardian"
 section = "spawns"
-claim = "Spawns of magearena_guardian: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:12,24]; 289 [0:12,24]"
-sources = ["s289-n"]
+claim = "Spawns of magearena_guardian inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:12,24]"
+sources = ["s289-n", "void-npc-magearena-guardian"]
 status = "gap"
 see = "npcs/magearena_guardian"
 impl = "content/647/maps/n39_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magearena-runeshop"
 section = "spawns"
-claim = "Spawns of magearena_runeshop: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:38,47]; 289 [0:38,47]"
-sources = ["s289-n"]
+claim = "Spawns of magearena_runeshop inside this mapsquare (world x 2496-2559, z 4672-4735; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:38,47]"
+sources = ["s289-n", "void-npc-magearena-runeshop"]
 status = "gap"
 see = "npcs/magearena_runeshop"
 impl = "content/647/maps/n39_73.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:38,47]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

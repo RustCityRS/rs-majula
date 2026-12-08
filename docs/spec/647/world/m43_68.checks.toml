@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-ghostly-warrior-spirit-realm"
+claim_hash = "4b8cb22ee9"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml lines 13-21 hold 9 ghostly_warrior_spirit_realm entries at world (2782,4387), (2783,4389), (2784,4388), (2785,4387), (2786,4387), (2786,4389), (2787,4388), (2788,4386), (2789,4388). Subtracting 2752 and 4352 gives local (30,35), (31,37), (32,36), (33,35), (34,35), (34,37), (35,36), (36,34), (37,36), matching the claim in order and line number. All nine fall inside x 2752-2815, z 4352-4415. The Void row has no level field, so no prefix is needed. Count 9 matches. Caveat: I read the working-tree file. Git was unavailable, so I could not confirm the blob at @e235f58 matches it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-sum1-ghost-axe-warrior"
+claim_hash = "6a39c6212e"
+result = "ok"
+detail = "Void repo main is at e235f589 (.git/refs/heads/main), matching the cited commit. data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml lines 13-21 are nine rows with id ghostly_warrior_spirit_realm at absolute (x,y): (2782,4387), (2783,4389), (2784,4388), (2785,4387), (2786,4387), (2786,4389), (2787,4388), (2788,4386), (2789,4388). Minus the square origin (2752,4352) these give local (30,35), (31,37), (32,36), (33,35), (34,35), (34,37), (35,36), (36,34), (37,36), matching the claim's nine coordinates. The file has no level field, so no level prefix. A grep of the whole void repo finds no sum1_ghost_axe_warrior row. Caveat: git could not run here, so the working tree was read; it may carry uncommitted edits relative to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

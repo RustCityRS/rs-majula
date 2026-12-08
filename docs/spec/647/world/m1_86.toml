@@ -65,7 +65,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rand-smuggler"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-smuggler-dungeoneering"
 kind = "void"
 ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
 
@@ -134,18 +139,20 @@ impl = "content/647/maps/l1_86.jm2:1"
 [[facts]]
 id = "npc-rand-smuggler"
 section = "spawns"
-claim = "Spawns of rand_smuggler: 647 file 16. Tiles (level:x,z): 647 [0:9,5 0:9,21 0:9,37 0:9,53 0:23,5 0:23,21 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 64-127, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named rand_smuggler; it has rows named smuggler_dungeoneering (not rand_smuggler) at Void local x,z (level: prefix only where the Void row has a level field) [9,5 (line 133) 9,21 (line 134) 9,37 (line 135) 9,53 (line 136) 23,5 (line 137) 23,21 (line 138) 23,37 (line 139) 23,53 (line 140) 39,5 (line 141) 39,21 (line 142) 39,37 (line 143) 39,53 (line 144) 55,5 (line 145) 55,21 (line 146) 55,37 (line 147) 55,53 (line 148)]"
+sources = ["void-npc-rand-smuggler"]
+status = "gap"
 see = "npcs/rand_smuggler"
 impl = "content/647/maps/n1_86.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:9,5 0:9,21 0:9,37 0:9,53 0:23,5 0:23,21 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-smuggler-dungeoneering"
 section = "spawns"
-claim = "Spawns of smuggler_dungeoneering: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:9,5 0:9,21 0:9,37 0:9,53 0:23,5 0:23,21 +10]"
-sources = ["void-npc"]
+claim = "Spawns of smuggler_dungeoneering inside this mapsquare (world x 64-127, z 5504-5567; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,5 (line 133) 9,21 (line 134) 9,37 (line 135) 9,53 (line 136) 23,5 (line 137) 23,21 (line 138) 23,37 (line 139) 23,53 (line 140) 39,5 (line 141) 39,21 (line 142) 39,37 (line 143) 39,53 (line 144) 55,5 (line 145) 55,21 (line 146) 55,37 (line 147) 55,53 (line 148)]"
+sources = ["void-npc-smuggler-dungeoneering"]
 status = "gap"
 see = "npcs/smuggler_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

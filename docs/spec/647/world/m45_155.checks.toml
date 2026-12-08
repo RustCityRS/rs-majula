@@ -1,0 +1,58 @@
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "78e1cc4043"
+result = "ok"
+detail = "289 n45_155.jm2 icegiant lines 1,2,3,4,7,8,9 = 0 0 7, 0 3 12, 0 3 45, 0 4 39, 0 7 35, 0 10 30, 0 11 21: 7 spawns, matching the claim's 289 count and its listed tiles (last one as the +1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ice-spider"
+claim_hash = "aad8767d90"
+result = "ok"
+detail = "Void ice_queens_lair.npc-spawns.toml: ice_spider rows at lines 24 (2885,9962) and 25 (2887,9936) fall inside the square, giving local 5,42 and 7,16; count 2. The other ice_spider rows (2857,9969; 2872,9972; 2819-2828 x) are outside x 2880-2943 and excluded. 289 n45_155.jm2: ice_spider at 0 5 42 (line 5) and 0 7 16 (line 6); count 2. Numbers checked: 289 count 2, Void count 2, 5,42, 7,16, level 0 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "088624200e"
+result = "ok"
+detail = "Void (working-tree copy of e235f58) lines 2 and 3 are ice_giant at world 2883,9932 and 2883,9965, which are local 3,12 and 3,45 (bounds 2880,9920). Count 2 matches. 289 content/289/maps/n45_155.jm2 has no ice_giant row; its icegiant rows are lines 1,2,3,4,7,8,9 = 0 0 7, 0 3 12, 0 3 45, 0 4 39, 0 7 35, 0 10 30, 0 11 21 (7 rows). Numbers checked: 2880, 2943, 9920, 9983, 2, 3, 12, 45, 0, 7, 7 rows, 2883, 9932, 9965. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light"
+claim_hash = "2604628da0"
+result = "ok"
+detail = "Void (working-tree copy of e235f58) lines 13 and 14 are ice_giant_light at world 2884,9959 and 2890,9950, which are local 4,39 and 10,30. Count 2 matches. 289 n45_155.jm2 has no ice_giant_light row; it has the same 7 icegiant rows (lines 1-9 as above). Numbers checked: 2880, 2943, 9920, 9983, 2, 4, 39, 10, 30, 0, 7 rows, 2884, 9959, 2890, 9950. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "b53335e692"
+result = "ok"
+detail = "Void (working-tree copy of e235f58) lines 15, 16 and 17 are ice_giant_light_hair at world 2880,9927, 2887,9955 and 2891,9941, which are local 0,7, 7,35 and 11,21. Count 3 matches. 289 n45_155.jm2 has no ice_giant_light_hair row; it has the same 7 icegiant rows. Numbers checked: 2880, 2943, 9920, 9983, 3, 0, 7, 7, 35, 11, 21, 2927, 2955, 2941, 7 rows, 0 level. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant2"
+claim_hash = "4e447e04ac"
+result = "ok"
+detail = "289 n45_155.jm2 has no icegiant2 row; it has 7 icegiant rows at 0 0 7, 0 3 12, 0 3 45, 0 4 39, 0 7 35, 0 10 30, 0 11 21. Void (working-tree copy of e235f58) has no icegiant2 row; its ice_giant_light rows are lines 13 and 14 at local 4,39 and 10,30. Numbers checked: 7 rows, 0, 3, 12, 45, 4, 39, 7, 35, 10, 30, 11, 21, lines 13 and 14. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "d3c44735b3"
+result = "ok"
+detail = "289 n45_155.jm2 has no icegiant3 row; it has 7 icegiant rows at 0 0 7, 0 3 12, 0 3 45, 0 4 39, 0 7 35, 0 10 30, 0 11 21. Void (working-tree copy of e235f58) has no icegiant3 row; its ice_giant_light_hair rows are lines 15, 16 and 17 at local 0,7, 7,35 and 11,21. Numbers checked: 7 rows, 0, 3, 12, 45, 4, 39, 7, 35, 10, 30, 11, 21, 0, 7, lines 15-17. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,185 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "d5e1b011c8"
+result = "ok"
+detail = "289 content/289/maps/n38_151.jm2 lines 28, 29, 31, 32, 33, 34 are bat at 0 36 32, 0 39 29, 0 53 40, 0 56 39, 0 58 34, 0 59 41. That is 6 entries and every claimed tile matches. Judged on code only (289 is later code, not 2011)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blessed-spider"
+claim_hash = "f433ceffc4"
+result = "ok"
+detail = "289 content/289/maps/n38_151.jm2 lines 1-20 list blessed_spider at 17 tiles: 0 0 59, 0 1 22, 0 1 28, 0 1 56, 0 2 24, 0 2 29, 0 2 58, 0 2 61, 0 3 26, 0 3 60, 0 4 58, 0 4 60, 0 5 28, 0 6 23, 0 6 58, 0 7 25, 0 8 26. The count is 17 and the first six plus the +11 match. Judged on code only (289 is later code, not 2011)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caveguide2"
+claim_hash = "59eab2a26e"
+result = "ok"
+detail = "289 content/289/maps/n38_151.jm2 line 23: caveguide2 at 0 17 52. This is the only caveguide2 entry, matching count 1 and tile. Judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-caveguide3"
+claim_hash = "57cec04c36"
+result = "ok"
+detail = "289 content/289/maps/n38_151.jm2 line 30: caveguide3 at 0 47 15. This is the only caveguide3 entry, matching count 1 and tile. Judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "3526f77d75"
+result = "ok"
+detail = "289 content/289/maps/n38_151.jm2 lines 15, 16, 17, 21, 22 list goblin_armed at 0 6 31, 0 6 34, 0 6 35, 0 8 33, 0 9 34. That is 5 entries, matching the claim. Judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "9f9b1af321"
+result = "ok"
+detail = "289 n38_151.jm2 line 27: '0 23 16: zombie_armed' -> level 0, local (23,16). This is 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed"
+claim_hash = "416169d353"
+result = "ok"
+detail = "289 n38_151.jm2 lines 24-26: '0 20 20', '0 21 16', '0 23 13' zombie_unarmed, so 3 spawns at those tiles on level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "d327b9fac4"
+result = "ok"
+detail = "289 o38_151.jm2 line 1: '0 3 62: woodplank 1' -> level 0, local (3,62), count 1. This is 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "6008065155"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/underground_pass/underground_pass.item-spawns.toml line 7: plank at x=2435 y=9726 delay=100, which is local 3,62. It is the only plank row in range; bucket (2309,9801) and old_journal (2417,9673) are outside the square. Numbers checked: 3, 62, 100, 1, line 7 all match. Void is later code, so no source-late. The note's 'item name not in all.obj' is not in the cited source; a grep of content/647/scripts/_unpack/all.obj finds no [plank] section (only woodplank, fever_nail_plank, and similar), so that part is supported by a check outside the cited sources. Caveat: read from the working tree, not at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blessed-spider-underground-pass"
+claim_hash = "2175aadec4"
+result = "unresolved"
+detail = "Void underground_pass.npc-spawns.toml lines 230-246 (working-tree copy, not checked at e235f58) hold 17 blessed_spider_underground_pass rows inside x 2432-2495, z 9664-9727; local tiles match the claim exactly (0,59 1,22 1,28 1,56 2,24 2,29 2,58 2,61 3,26 3,60 4,58 4,60 5,28 6,23 6,58 7,25 8,26). 289 n38_151.jm2 rows 1-20 (level 0) have the same 17 tiles but name them 'blessed_spider', so the id conflicts and no cited source settles it. Wiki/date: none cited, 289 and Void not date-checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "288fd92e22"
+result = "unresolved"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 172-177 hold 6 giant_bat rows in this square (2485,9704->53,40; 2488,9703->56,39; 2490,9698->58,34; 2491,9705->59,41; 2468,9696->36,32; 2471,9693->39,29), matching the claim's count and tiles. 289 n38_151.jm2 rows 28-34 have the same six tiles named 'bat', so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-12361"
+claim_hash = "893ce57e1c"
+result = "ok"
+detail = "289 n38_151.jm2 has no goblin_12361 row; it has 5 goblin_armed rows at 0:6,31 0:6,34 0:6,35 0:8,33 0:9,34, as stated. Void underground_pass.npc-spawns.toml has no goblin_12361 (grep); it has goblin_light_grey_bald_spear at lines 71 (6,36), 73 (7,32), 72 (9,34), as stated. All claim statements match the lines shown."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-light-grey-bald-spear"
+claim_hash = "0f0be115a5"
+result = "unresolved"
+detail = "Void underground_pass.npc-spawns.toml lines 71 (6,36), 72 (9,34), 73 (7,32) hold 3 goblin_light_grey_bald_spear rows, matching the claim. 289 n38_151.jm2 row 22 puts goblin_armed at 0:9,34, the same tile as Void's goblin_light_grey_bald_spear row 72, so the id conflicts there and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-red-soldier-underground"
+claim_hash = "274084eac4"
+result = "ok"
+detail = "No goblin_red_soldier_underground in 289 n38_151.jm2 or in Void underground_pass.npc-spawns.toml (grep). 289 has 5 goblin_armed rows as stated. Void line 153 has goblin_underground_pass at 2438,9698 = local 6,34, as stated. Claim is an absence claim plus this description; all statements match the lines shown."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-underground-pass"
+claim_hash = "1c391ae38a"
+result = "unresolved"
+detail = "Void underground_pass.npc-spawns.toml line 153 (2438,9698 = local 6,34) holds goblin_underground_pass, count 1, matching the claim. 289 n38_151.jm2 row 16 puts goblin_armed at 0:6,34, the same tile, so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-koftik-underground-pass-2"
+claim_hash = "0216c9d299"
+result = "unresolved"
+detail = "Void underground_pass.npc-spawns.toml line 192 (2449,9716 = local 17,52) holds koftik_underground_pass_2, count 1, matching the claim. 289 n38_151.jm2 row 23 puts caveguide2 at 0:17,52, the same tile, so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-koftik-underground-pass-3"
+claim_hash = "d85a054c97"
+result = "unresolved"
+detail = "Void underground_pass.npc-spawns.toml line 193 (2479,9679 = local 47,15) holds koftik_underground_pass_3, count 1, matching the claim. 289 n38_151.jm2 row 30 puts caveguide3 at 0:47,15, the same tile, so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie"
+claim_hash = "03228a3104"
+result = "unresolved"
+detail = "Void zombie.npc-spawns.toml line 77 (2452,9684 = local 20,20) holds zombie, count 1, matching the claim. 289 n38_151.jm2 row 24 puts zombie_unarmed at 0:20,20, the same tile, so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts"
+claim_hash = "371da07d0c"
+result = "unresolved"
+detail = "Void zombie.npc-spawns.toml line 78 (2453,9680 = local 21,16) holds zombie_armour_green_shorts, count 1, matching the claim (grep confirms no other row in this square). 289 n38_151.jm2 row 25 puts zombie_unarmed at 0:21,16, the same tile, so the id conflicts and no cited source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "afebcfa3a1"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml line 80: zombie_green_shorts_sword at x=2455, y=9680; local (2455-2432, 9680-9664) = 23,16. It is the only zombie_green_shorts_sword row in the square. 289 content/289/maps/n38_151.jm2 line 27: '0 23 16: zombie_armed', the only row at 23,16, with no zombie_green_shorts_sword row. Numbers checked: Void 1, line 80, 23,16, level 0, 1 row in 289 file. Void was read from the working tree, not commit e235f58 (shell unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-armour"
+claim_hash = "7954ec21ac"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 79: zombie_grey_armour at x=2455, y=9677; local 23,13. It is the only zombie_grey_armour row in the square. 289 n38_151.jm2 lines 24-26: '0 20 20', '0 21 16', '0 23 13' all zombie_unarmed (3 rows), with no zombie_grey_armour row. Numbers checked: Void 1, line 79, 23,13, 3 rows, 20,20, 21,16. Void was read from the working tree, not commit e235f58 (shell unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed3"
+claim_hash = "db282ffc10"
+result = "ok"
+detail = "289 n38_151.jm2 lines 24-34: no zombie_unarmed3 row; zombie_unarmed rows at 20,20 (line 24), 21,16 (line 25), 23,13 (line 26), 3 rows. Void zombie.npc-spawns.toml: no zombie_unarmed3 in this square. Void's in-square rows are line 77 zombie (20,20), line 78 zombie_armour_green_shorts at 2453,9680 = local 21,16, line 79 zombie_grey_armour (23,13), line 80 zombie_green_shorts_sword (23,16). The claim names only the line 78 row, which matches. Numbers checked: line 78, 21,16, 3 rows, 20,20, 21,16, 23,13. Void was read from the working tree, not commit e235f58 (shell unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed5"
+claim_hash = "d4718e883b"
+result = "ok"
+detail = "289 n38_151.jm2 lines 24-26: zombie_unarmed rows at 20,20, 21,16, 23,13 (3 rows); no zombie_unarmed5 row. Void zombie.npc-spawns.toml line 79: zombie_grey_armour at 2455,9677 = local 23,13, which matches the claim's named row. No zombie_unarmed5 exists in the square. Numbers checked: line 79, 23,13, 3 rows. Void was read from the working tree, not commit e235f58 (shell unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

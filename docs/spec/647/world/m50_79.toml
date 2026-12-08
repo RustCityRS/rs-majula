@@ -40,18 +40,69 @@ kind = "cache"
 ref = "loc:bank_store_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-registrar-1"
 kind = "void"
 ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 193-200 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-registrar-2"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-registrar-3"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-registrar-4"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-registrar-5"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-1"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-2"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-3"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-4"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-5"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-6"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-7"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spectator-8"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/tournament_arena/tournament_arena.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-banks"
@@ -91,129 +142,129 @@ impl = "content/647/maps/l50_79.jm2:1"
 [[facts]]
 id = "npc-registrar-1"
 section = "spawns"
-claim = "Spawns of registrar_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,30]"
-sources = ["void-npc"]
+claim = "Spawns of registrar_1 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,30 (line 3)]"
+sources = ["void-npc-registrar-1"]
 status = "gap"
 see = "npcs/registrar_1"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:22,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:22,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-registrar-2"
 section = "spawns"
-claim = "Spawns of registrar_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,30]"
-sources = ["void-npc"]
+claim = "Spawns of registrar_2 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,30 (line 4)]"
+sources = ["void-npc-registrar-2"]
 status = "gap"
 see = "npcs/registrar_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:27,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:27,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-registrar-3"
 section = "spawns"
-claim = "Spawns of registrar_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,30]"
-sources = ["void-npc"]
+claim = "Spawns of registrar_3 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 5)]"
+sources = ["void-npc-registrar-3"]
 status = "gap"
 see = "npcs/registrar_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-registrar-4"
 section = "spawns"
-claim = "Spawns of registrar_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,30]"
-sources = ["void-npc"]
+claim = "Spawns of registrar_4 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,30 (line 6)]"
+sources = ["void-npc-registrar-4"]
 status = "gap"
 see = "npcs/registrar_4"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:37,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:37,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-registrar-5"
 section = "spawns"
-claim = "Spawns of registrar_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,30]"
-sources = ["void-npc"]
+claim = "Spawns of registrar_5 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,30 (line 7)]"
+sources = ["void-npc-registrar-5"]
 status = "gap"
 see = "npcs/registrar_5"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-1"
 section = "spawns"
-claim = "Spawns of spectator_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,46]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_1 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,46 (line 8)]"
+sources = ["void-npc-spectator-1"]
 status = "gap"
 see = "npcs/spectator_1"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-2"
 section = "spawns"
-claim = "Spawns of spectator_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,36]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_2 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,36 (line 9)]"
+sources = ["void-npc-spectator-2"]
 status = "gap"
 see = "npcs/spectator_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,36"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:18,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-3"
 section = "spawns"
-claim = "Spawns of spectator_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,24]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_3 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,24 (line 10)]"
+sources = ["void-npc-spectator-3"]
 status = "gap"
 see = "npcs/spectator_3"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,24"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:24,24"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-4"
 section = "spawns"
-claim = "Spawns of spectator_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,46]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_4 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,46 (line 11)]"
+sources = ["void-npc-spectator-4"]
 status = "gap"
 see = "npcs/spectator_4"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-5"
 section = "spawns"
-claim = "Spawns of spectator_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,36]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_5 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,36 (line 12)]"
+sources = ["void-npc-spectator-5"]
 status = "gap"
 see = "npcs/spectator_5"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,36"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-6"
 section = "spawns"
-claim = "Spawns of spectator_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,36]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_6 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,36 (line 13)]"
+sources = ["void-npc-spectator-6"]
 status = "gap"
 see = "npcs/spectator_6"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,36"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,36"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-7"
 section = "spawns"
-claim = "Spawns of spectator_7: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,24]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_7 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,24 (line 14)]"
+sources = ["void-npc-spectator-7"]
 status = "gap"
 see = "npcs/spectator_7"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,24"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:42,24"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spectator-8"
 section = "spawns"
-claim = "Spawns of spectator_8: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,46]"
-sources = ["void-npc"]
+claim = "Spawns of spectator_8 inside this mapsquare (world x 3200-3263, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,46 (line 15)]"
+sources = ["void-npc-spectator-8"]
 status = "gap"
 see = "npcs/spectator_8"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:33,46"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:33,46"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -30,7 +30,17 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cormorant-daemonheim"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-wilderness"
+kind = "void"
+ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-surface-cormorant"
 kind = "void"
 ref = "data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58"
 
@@ -63,28 +73,30 @@ impl = "content/647/maps/l54_56.jm2:1"
 [[facts]]
 id = "npc-cormorant-daemonheim"
 section = "spawns"
-claim = "Spawns of cormorant_daemonheim: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:0,54 0:6,3]"
-sources = ["void-npc"]
+claim = "Spawns of cormorant_daemonheim inside this mapsquare (world x 3456-3519, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,54 (line 33) 6,3 (line 34)]"
+sources = ["void-npc-cormorant-daemonheim"]
 status = "gap"
 see = "npcs/cormorant_daemonheim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gull-wilderness"
 section = "spawns"
-claim = "Spawns of gull_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,59]"
-sources = ["void-npc"]
+claim = "Spawns of gull_wilderness inside this mapsquare (world x 3456-3519, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,59 (line 28)]"
+sources = ["void-npc-gull-wilderness"]
 status = "gap"
 see = "npcs/gull_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,59"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:21,59"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-surface-cormorant"
 section = "spawns"
-claim = "Spawns of rand_surface_cormorant: 647 file 2. Tiles (level:x,z): 647 [0:0,54 0:6,3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 3584-3647; Void rows outside these bounds belong to other squares) have no row named rand_surface_cormorant; it has rows named cormorant_daemonheim (not rand_surface_cormorant) at Void local x,z (level: prefix only where the Void row has a level field) [0,54 (line 33) 6,3 (line 34)]"
+sources = ["void-npc-rand-surface-cormorant"]
+status = "gap"
 see = "npcs/rand_surface_cormorant"
 impl = "content/647/maps/n54_56.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:0,54 0:6,3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

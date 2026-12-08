@@ -100,14 +100,59 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n42_154.jm2"
+
+[[sources]]
+id = "void-npc-air-elemental"
 kind = "void"
 ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n42_154.jm2"
+id = "void-npc-earth-elemental"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elem1-qip-earth-elemental-rock-version-rock"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elemental-air"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elemental-earth"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elemental-fire"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elemental-rock-elemental-workshop"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elemental-water"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-elemental"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-water-elemental"
+kind = "void"
+ref = "data/area/kandarin/seers_village/elemental_workshop/elemental_workshop.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -209,95 +254,104 @@ impl = "content/647/maps/l42_154.jm2:1"
 [[facts]]
 id = "npc-air-elemental"
 section = "spawns"
-claim = "Spawns of air_elemental: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 +1]"
-sources = ["void-npc"]
+claim = "Spawns of air_elemental inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,31 (line 20) 45,38 (line 21) 46,35 (line 22) 47,37 (line 23) 48,35 (line 24) 50,33 (line 25) 50,38 (line 26)]. The 289 map file for this square has no spawn named air_elemental; it has rows named elemental_air (not air_elemental) at level:x,z [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 0:50,38] (7 rows in the file)"
+sources = ["s289-n", "void-npc-air-elemental"]
 status = "gap"
 see = "npcs/air_elemental"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-earth-elemental"
 section = "spawns"
-claim = "Spawns of earth_elemental: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:5,23 0:5,48 0:6,16 0:7,11 0:8,52 0:11,12 +4]"
-sources = ["void-npc"]
+claim = "Spawns of earth_elemental inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,23 (line 10) 5,48 (line 11) 6,16 (line 12) 7,11 (line 13) 8,52 (line 14) 11,12 (line 15) 11,55 (line 16) 12,19 (line 17) 13,45 (line 18) 13,49 (line 19)]. The 289 map file for this square has no spawn named earth_elemental; it has rows named elemental_earth (not earth_elemental) at level:x,z [0:5,48 0:8,52 0:11,55 0:13,45 0:13,49] (5 rows in the file)"
+sources = ["s289-n", "void-npc-earth-elemental"]
 status = "gap"
 see = "npcs/earth_elemental"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elem1-qip-earth-elemental-rock-version-rock"
 section = "spawns"
-claim = "Spawns of elem1_qip_earth_elemental_rock_version_rock: 647 file 47. Tiles (level:x,z): 647 [0:2,24 0:2,47 0:3,43 0:4,18 0:4,20 0:4,29 +41]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named elem1_qip_earth_elemental_rock_version_rock. Void's spawn rows for this square have no row named elem1_qip_earth_elemental_rock_version_rock; it has rows named elemental_rock_elemental_workshop (not elem1_qip_earth_elemental_rock_version_rock) at Void local x,z (level: prefix only where the Void row has a level field) [2,24 (line 34) 2,47 (line 35) 3,43 (line 36) 4,18 (line 37) 4,20 (line 38) 4,29 (line 39) 4,39 (line 40) 4,44 (line 41) 4,46 (line 42) 4,58 (line 43) 5,25 (line 44) 5,35 (line 45) 5,44 (line 46) 5,50 (line 47) 6,22 (line 48) 6,52 (line 49) 6,59 (line 50) 7,13 (line 51) 7,14 (line 52) 7,21 (line 53) +27 more]"
+sources = ["s289-n", "void-npc-elem1-qip-earth-elemental-rock-version-rock"]
 status = "gap"
 see = "npcs/elem1_qip_earth_elemental_rock_version_rock"
 impl = "content/647/maps/n42_154.jm2:1"
+note = "ours (647 spawn file, impl): 47 at [0:2,24 0:2,47 0:3,43 0:4,18 0:4,20 0:4,29 +41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elemental-air"
 section = "spawns"
-claim = "Spawns of elemental_air: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 +1]; 289 [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 +1]"
-sources = ["s289-n"]
+claim = "Spawns of elemental_air inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 +1]"
+sources = ["s289-n", "void-npc-elemental-air"]
 status = "gap"
 see = "npcs/elemental_air"
 impl = "content/647/maps/n42_154.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:45,31 0:45,38 0:46,35 0:47,37 0:48,35 0:50,33 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elemental-earth"
 section = "spawns"
-claim = "Spawns of elemental_earth: 647 file 10, 289 5. Tiles (level:x,z): 647 [0:5,23 0:5,48 0:6,16 0:7,11 0:8,52 0:11,12 +4]; 289 [0:5,48 0:8,52 0:11,55 0:13,45 0:13,49]"
-sources = ["s289-n"]
+claim = "Spawns of elemental_earth inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:5,48 0:8,52 0:11,55 0:13,45 0:13,49]"
+sources = ["s289-n", "void-npc-elemental-earth"]
 status = "gap"
 see = "npcs/elemental_earth"
 impl = "content/647/maps/n42_154.jm2:1"
-note = "647 spawns not in 289: 0:5,23 0:6,16 0:7,11 0:11,12 0:12,19"
+note = "ours (647 spawn file, impl): 10 at [0:5,23 0:5,48 0:6,16 0:7,11 0:8,52 0:11,12 +4]; 647 spawns not in 289: 0:5,23 0:6,16 0:7,11 0:11,12 0:12,19"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elemental-fire"
 section = "spawns"
-claim = "Spawns of elemental_fire: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 +2]; 289 [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 +2]"
-sources = ["s289-n"]
+claim = "Spawns of elemental_fire inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 +2]"
+sources = ["s289-n", "void-npc-elemental-fire"]
 status = "gap"
 see = "npcs/elemental_fire"
 impl = "content/647/maps/n42_154.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elemental-rock-elemental-workshop"
 section = "spawns"
-claim = "Spawns of elemental_rock_elemental_workshop: 647 file 0, Void 47. Tiles (level:x,z): 647 none; Void [0:2,24 0:2,47 0:3,43 0:4,18 0:4,20 0:4,29 +41]"
-sources = ["void-npc"]
+claim = "Spawns of elemental_rock_elemental_workshop inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): Void 47. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,24 (line 34) 2,47 (line 35) 3,43 (line 36) 4,18 (line 37) 4,20 (line 38) 4,29 (line 39) 4,39 (line 40) 4,44 (line 41) 4,46 (line 42) 4,58 (line 43) 5,25 (line 44) 5,35 (line 45) 5,44 (line 46) 5,50 (line 47) 6,22 (line 48) 6,52 (line 49) 6,59 (line 50) 7,13 (line 51) 7,14 (line 52) 7,21 (line 53) +27 more]. The 289 map file for this square has no spawn named elemental_rock_elemental_workshop"
+sources = ["s289-n", "void-npc-elemental-rock-elemental-workshop"]
 status = "gap"
 see = "npcs/elemental_rock_elemental_workshop"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elemental-water"
 section = "spawns"
-claim = "Spawns of elemental_water: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 +1]; 289 [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 +1]"
-sources = ["s289-n"]
+claim = "Spawns of elemental_water inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 +1]"
+sources = ["s289-n", "void-npc-elemental-water"]
 status = "gap"
 see = "npcs/elemental_water"
 impl = "content/647/maps/n42_154.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-elemental"
 section = "spawns"
-claim = "Spawns of fire_elemental: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 +2]"
-sources = ["void-npc"]
+claim = "Spawns of fire_elemental inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,21 (line 2) 26,19 (line 3) 28,22 (line 4) 29,18 (line 5) 31,22 (line 6) 32,19 (line 7) 35,21 (line 8) 36,23 (line 9)]. The 289 map file for this square has no spawn named fire_elemental; it has rows named elemental_fire (not fire_elemental) at level:x,z [0:23,21 0:26,19 0:28,22 0:29,18 0:31,22 0:32,19 0:35,21 0:36,23] (8 rows in the file)"
+sources = ["s289-n", "void-npc-fire-elemental"]
 status = "gap"
 see = "npcs/fire_elemental"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-water-elemental"
 section = "spawns"
-claim = "Spawns of water_elemental: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 +1]"
-sources = ["void-npc"]
+claim = "Spawns of water_elemental inside this mapsquare (world x 2688-2751, z 9856-9919; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,48 (line 27) 27,50 (line 28) 30,46 (line 29) 30,48 (line 30) 34,47 (line 31) 38,48 (line 32) 41,48 (line 33)]. The 289 map file for this square has no spawn named water_elemental; it has rows named elemental_water (not water_elemental) at level:x,z [0:25,48 0:27,50 0:30,46 0:30,48 0:34,47 0:38,48 0:41,48] (7 rows in the file)"
+sources = ["s289-n", "void-npc-water-elemental"]
 status = "gap"
 see = "npcs/water_elemental"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

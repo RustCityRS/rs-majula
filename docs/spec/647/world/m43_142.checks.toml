@@ -1,0 +1,83 @@
+[[checks]]
+fact = "npc-mm-bunkwicket"
+claim_hash = "e4c09d9e97"
+result = "ok"
+detail = "s289 content/289/maps/n43_142.jm2 line 30: '0 51 60: mm_bunkwicket'; the only mm_bunkwicket line; count 1 at level 0, local (51,60). 289 code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-warehouse-spider"
+claim_hash = "9cccc9950a"
+result = "ok"
+detail = "s289 content/289/maps/n43_142.jm2 mm_warehouse_spider lines 2,3,4,6,9,10,18,19,20,22,24,26,27,35,38 = 15 rows, all level 0. Lines 2 (9,6), 3 (9,32), 4 (9,56), 6 (12,15), 9 (14,45), 10 (16,23) match the cited tiles; the +9 are the remaining lines. 289 code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-waymottin"
+claim_hash = "8ecde63281"
+result = "ok"
+detail = "s289 content/289/maps/n43_142.jm2 line 32: '0 53 59: mm_waymottin'; count 1 at level 0, local (53,59). 289 code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-zombie-monkey-large"
+claim_hash = "e591025994"
+result = "ok"
+detail = "s289 content/289/maps/n43_142.jm2 mm_zombie_monkey_large lines 1,5,7,8,11-17,21,23,25,28,29,33,34,36,37 = 20 rows, all level 0. Lines 1 (0,56), 5 (11,30), 7 (12,45), 8 (13,25), 11 (17,6), 12 (20,22) match the cited tiles; the +14 are the remaining lines. 289 code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-zooknock"
+claim_hash = "2e647349ae"
+result = "ok"
+detail = "s289 content/289/maps/n43_142.jm2 line 31: '0 52 57: mm_zooknock'; count 1 at level 0, local (52,57). 289 code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-bunkwicket"
+claim_hash = "5598bf0f78"
+result = "ok"
+detail = "void ape_atoll_tunnels.npc-spawns.toml line 2: { id = \"bunkwicket\", x = 2803, y = 9148 } -> local 51,60 (2803-2752, 9148-9088); the only bunkwicket row, count 1. 289 n43_142.jm2 line 30: '0 51 60: mm_bunkwicket'; no plain 'bunkwicket' row in the file. Numbers checked: count 1, local 51,60, line 2, level 0, 1 row. Both sources are later code, judged on content only. Working-tree copy, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-zombie-medium"
+claim_hash = "4e83444461"
+result = "ok"
+detail = "void ape_atoll_tunnels.npc-spawns.toml lines 15-34 are the 20 monkey_zombie_medium rows inside x 2752-2815, z 9088-9151 (lines 5-14 have x < 2752); each converts to the claimed local tile (e.g. line 15 2752,9144 -> 0,56; line 34 2810,9123 -> 58,35). 289 n43_142.jm2 lines 1,5,7,8,11,12,13,14,15,16,17,21,23,25,28,29,33,34,36,37 are mm_zombie_monkey_large: 20 rows at the same positions. No plain 'monkey_zombie_medium' row in 289. Numbers checked: count 20, lines 15-34, all 20 tiles. Later code, content only. Working-tree copy, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-ape-atoll"
+claim_hash = "7693d676be"
+result = "ok"
+detail = "spider.npc-spawns.toml lines 21-35 are the 15 spider_ape_atoll rows inside the square (other rows in the file are outside x 2752-2815 or z 9088-9151); each converts to the claimed tile (line 21 2761,9094 -> 9,6; line 35 2810,9124 -> 58,36). 289 n43_142.jm2 has 15 mm_warehouse_spider rows at lines 2,3,4,6,9,10,18,19,20,22,24,26,27,35,38 with the same positions; no plain 'spider_ape_atoll' row. Numbers checked: count 15, lines 21-35, all 15 tiles. Later code, content only. Working-tree copy, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waymottin"
+claim_hash = "ac1fd448c5"
+result = "ok"
+detail = "void ape_atoll_tunnels.npc-spawns.toml line 3: { id = \"waymottin\", x = 2805, y = 9147 } -> local 53,59 (2805-2752, 9147-9088); the only waymottin row, count 1. 289 n43_142.jm2 line 32: '0 53 59: mm_waymottin'. Numbers checked: count 1, local 53,59, line 3, level 0. Later code, content only. Working-tree copy, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zooknock"
+claim_hash = "17d8d895e2"
+result = "ok"
+detail = "void ape_atoll_tunnels.npc-spawns.toml line 4: { id = \"zooknock\", x = 2804, y = 9145 } -> local 52,57 (2804-2752, 9145-9088); the only zooknock row, count 1. 289 n43_142.jm2 line 31: '0 52 57: mm_zooknock'. Numbers checked: count 1, local 52,57, line 4, level 0. Later code, content only. Working-tree copy, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

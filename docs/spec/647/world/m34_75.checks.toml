@@ -1,0 +1,121 @@
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "5023b20ed7"
+result = "ok"
+detail = "289 n34_75.jm2 lines 1-17 are all ghost at level 0: 17 spawns, including 0 12 55, 0 14 20, 0 16 52, 0 17 45, 0 18 24, 0 21 49 (6 listed + 11 more = 17). Void ghost.npc-spawns.toml@e235f58 lines 3-5 are id ghost in the square (world 2188,4855 / 2193,4845 / 2216,4829), local 12,55 / 17,45 / 40,29, so 3 spawns. Numbers checked: 289 count 17, Void count 3, tile coords, +11 remainder. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ghost2"
+claim_hash = "748bc3ff36"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost' (lines 1-17), none named ghost2, so the absence holds. Void ghost.npc-spawns.toml (working-tree copy, not e235f58) has ghost_2 at (2192,4852)->local 16,52 (line 6) and (2218,4818)->local 42,18 (line 7). Numbers checked: 17 rows, 16, 52, 42, 18, lines 6 and 7, all match. 289 and Void are later code, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost3"
+claim_hash = "da5a5444b3"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost3. Void ghost.npc-spawns.toml (working-tree copy) has ghost_3 at (2197,4849)->local 21,49 (line 8) and (2227,4819)->local 51,19 (line 9). Numbers checked: 17, 21, 49, 51, 19, lines 8 and 9, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost4"
+claim_hash = "c5e9919382"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost4. Void ghost.npc-spawns.toml (working-tree copy) has ghost_4 at (2210,4824)->local 34,24 (line 10) and (2218,4843)->local 42,43 (line 11). Numbers checked: 17, 34, 24, 42, 43, lines 10 and 11, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost5"
+claim_hash = "8a0e611455"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost5. Void ghost.npc-spawns.toml (working-tree copy) has ghost_5 at (2206,4824)->local 30,24 (line 12) and (2223,4848)->local 47,48 (line 13). Numbers checked: 17, 30, 24, 47, 48, lines 12 and 13, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost6"
+claim_hash = "e79f30f989"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost6. Void ghost.npc-spawns.toml (working-tree copy) has ghost_6 at (2198,4825)->local 22,25 (line 14) and (2225,4850)->local 49,50 (line 15). Numbers checked: 17, 22, 25, 49, 50, lines 14 and 15, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost7"
+claim_hash = "63234e8122"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost7. Void ghost.npc-spawns.toml (working-tree copy) has ghost_7 at (2194,4824)->local 18,24 (line 16) and (2226,4855)->local 50,55 (line 17). Numbers checked: 17, 18, 24, 50, 55, lines 16 and 17, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost8"
+claim_hash = "6a981a235e"
+result = "ok"
+detail = "289 n34_75.jm2 has 17 rows, all named 'ghost', none named ghost8. Void ghost.npc-spawns.toml (working-tree copy) has ghost_8 at (2190,4820)->local 14,20 (line 18) and (2218,4837)->local 42,37 (line 19). Numbers checked: 17, 14, 20, 42, 37, lines 18 and 19, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-2"
+claim_hash = "4594580186"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml (working-tree copy) has exactly 2 ghost_2 rows inside the square bounds 2176-2239 x 4800-4863: (2192,4852)->local 16,52 (line 6) and (2218,4818)->local 42,18 (line 7). Count 2, numbers 16, 52, 42, 18 and lines 6, 7 match. 289 n34_75.jm2 has no ghost_2 and 17 'ghost' rows, as claimed. Later code, no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-3"
+claim_hash = "ce79dd4029"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml (working-tree copy) has exactly 2 ghost_3 rows inside the square: (2197,4849)->local 21,49 (line 8) and (2227,4819)->local 51,19 (line 9). Count 2, numbers 21, 49, 51, 19 and lines 8, 9 match. 289 n34_75.jm2 has no ghost_3 and 17 'ghost' rows, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-4"
+claim_hash = "628bee1f3d"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml (working-tree copy) has exactly 2 ghost_4 rows inside the square: (2210,4824)->local 34,24 (line 10) and (2218,4843)->local 42,43 (line 11). Count 2, numbers 34, 24, 42, 43 and lines 10, 11 match. 289 n34_75.jm2 has no ghost_4 and 17 'ghost' rows, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-5"
+claim_hash = "0bcf0829bc"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml lines 12-13 have ghost_5 at (2206,4824) and (2223,4848). Local = minus base (2176,4800): (30,24) and (47,48), both inside the square. Two spawns, matching 'Void 2'. 289 n34_75.jm2 lines 1-17 are all 'ghost' with no ghost_5; the 17 level:x,z rows match the claim. Caveat: the Void commit e235f58 was not verified (Bash unavailable); the working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-6"
+claim_hash = "b98d66e8fd"
+result = "ok"
+detail = "void ghost.npc-spawns.toml lines 14-15 have ghost_6 at (2198,4825) and (2225,4850). Local: (22,25) and (49,50). Two spawns, matching 'Void 2'. 289 n34_75.jm2 has only 'ghost' rows (lines 1-17), no ghost_6; the 17 rows match the claim. Caveat: commit e235f58 not verified (Bash unavailable); working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-7"
+claim_hash = "5a44473a6d"
+result = "ok"
+detail = "void ghost.npc-spawns.toml lines 16-17 have ghost_7 at (2194,4824) and (2226,4855). Local: (18,24) and (50,55). Two spawns, matching 'Void 2'. 289 n34_75.jm2 has only 'ghost' rows (lines 1-17), no ghost_7; the 17 rows match the claim. Caveat: commit e235f58 not verified (Bash unavailable); working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-8"
+claim_hash = "07c26498b5"
+result = "ok"
+detail = "void ghost.npc-spawns.toml lines 18-19 have ghost_8 at (2190,4820) and (2218,4837). Local: (14,20) and (42,37). Two spawns, matching 'Void 2'. 289 n34_75.jm2 has only 'ghost' rows (lines 1-17), no ghost_8; the 17 rows match the claim. Caveat: commit e235f58 not verified (Bash unavailable); working-tree file was read."
+checked = "2026-12-08"
+by = "haiku-5.5"

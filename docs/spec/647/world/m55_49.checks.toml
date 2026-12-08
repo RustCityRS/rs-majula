@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-fishing-spot-burgh-de-rott-2"
+claim_hash = "48ecf64989"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml@e235f58 (working-tree copy) lines 85-93: 9 fishing_spot_burgh_de_rott_2 rows, all inside x 3520-3583 / z 3136-3199. Local tiles: 3527,3169->7,33 (l85); 3529,3165->9,29 (l86); 3530,3165->10,29 (l87); 3531,3169->11,33 (l88); 3534,3175->14,39 (l89); 3536,3177->16,41 (l90); 3538,3179->18,43 (l91); 3540,3178->20,42 (l92); 3543,3180->23,44 (l93). Count 9 matches. No other rows of this name lie in the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch"
+claim_hash = "d3ab288519"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml@e235f58 (working-tree copy) line 94: vyrewatch 3553,3193 -> local 33,57; line 95: vyrewatch 3562,3178 -> local 42,42. Count 2 matches. Other vyrewatch rows (3551,3219; 3559,3237; 3560,3202; 3565,3238) fall outside z 3136-3199."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-2"
+claim_hash = "26a18eeaeb"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml@e235f58 (working-tree copy) line 100: vyrewatch_2 3570,3180 -> local 50,44. Count 1 matches. Other vyrewatch_2 rows (3554,3219; 3558,3242; 3560,3207) fall outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-3"
+claim_hash = "d16229c793"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml@e235f58 (working-tree copy) line 104: vyrewatch_3 3555,3187 -> local 35,51. Count 1 matches. Other vyrewatch_3 rows (3548,3223; 3557,3246) fall outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7"
+claim_hash = "45f5a94c1e"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml@e235f58 (working-tree copy) line 113: vyrewatch_7 3565,3190 -> local 45,54; line 114: vyrewatch_7 3577,3183 -> local 57,47. Count 2 matches. Other vyrewatch_7 rows (3550,3230; 3550,3252) fall outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-8"
+claim_hash = "601b3cc490"
+result = "ok"
+detail = "Void data/area/morytania/burgh_de_rott/burgh_de_rott.npc-spawns.toml (read from the working tree; git was unavailable, so @e235f58 was not checked out). Lines 117-118: vyrewatch_8 at x=3564,y=3196 -> local 44,60 (line 117) and x=3581,y=3187 -> local 61,51 (line 118). Both fall inside world x 3520-3583, z 3136-3199. The other vyrewatch_8 rows (lines 119-120, x=3546,y=3252 and x=3554,y=3230) are outside the z range. Numbers checked: Void 2, local 44, 60, 61, 51, lines 117 and 118, all found. Square bounds 3520/3583/3136/3199 match the tile arithmetic. The rows have no level field, so no level prefix, as claimed. Judged on code only, as a Void source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-55-49-memberfish"
+claim_hash = "b5110634bb"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified, git unavailable) lines 85-93 are fishing_spot_burgh_de_rott_2 at world (3527,3169) (3529,3165) (3530,3165) (3531,3169) (3534,3175) (3536,3177) (3538,3179) (3540,3178) (3543,3180), which is local [7,33 9,29 10,29 11,33 14,39 16,41 18,43 20,42 23,44]. No row named 0_55_49_memberfish exists in the file. Numbers checked: 9 rows, lines 85-93, the 18 local coordinates. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7691"
+claim_hash = "fe9f39b915"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 94 vyrewatch at world (3553,3193) = local [33,57]; line 95 vyrewatch at world (3562,3178) = local [42,42]. No row named vyrewatch_7691 exists. Rows at lines 96-99 are outside z 3136-3199 and are excluded. Numbers checked: lines 94 and 95, local coordinates 33,57 and 42,42. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7692"
+claim_hash = "99a9fa822a"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 100 vyrewatch_2 at world (3570,3180) = local [50,44]. No row named vyrewatch_7692 exists. Rows at lines 101-103 have z above 3199 and are excluded. Numbers checked: line 100, local 50,44. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7693"
+claim_hash = "9149e37b81"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 104 vyrewatch_3 at world (3555,3187) = local [35,51]. No row named vyrewatch_7693 exists. Rows at lines 105-106 have z above 3199 and are excluded. Numbers checked: line 104, local 35,51. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7701"
+claim_hash = "892436fdaf"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 113 vyrewatch_7 at world (3565,3190) = local [45,54]; line 114 vyrewatch_7 at world (3577,3183) = local [57,47]. No row named vyrewatch_7701 exists. Rows at lines 115-116 have z above 3199 and are excluded. Numbers checked: lines 113 and 114, local 45,54 and 57,47. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-7702"
+claim_hash = "593ef0c57c"
+result = "ok"
+detail = "Void burgh_de_rott.npc-spawns.toml (working-tree copy; commit e235f58 not verified) line 117 vyrewatch_8 at world (3564,3196) = local [44,60]; line 118 vyrewatch_8 at world (3581,3187) = local [61,51]. No row named vyrewatch_7702 exists. Rows at lines 119-120 have z above 3199 and are excluded. Numbers checked: lines 117 and 118, local 44,60 and 61,51. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

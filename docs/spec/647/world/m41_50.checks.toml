@@ -1,0 +1,192 @@
+[[checks]]
+fact = "npc-black-eye"
+claim_hash = "14b28856c9"
+result = "ok"
+detail = "void data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml line 6: { id = 'black_eye', x = 2645, y = 3229 }, no level field. Local (2645-2624, 3229-3200) = 21,29; one black_eye row, so Void 1. 289 content/289/maps/n41_50.jm2 lines 1-11 (imp x9, necromancer, invrigar_the_necromancer) has no black_eye. Void read from the working tree at ~/src/void, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bonafido"
+claim_hash = "7a02c7edbe"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 5: { id = 'bonafido', x = 2650, y = 3227 }, no level field. Local (26,27); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no bonafido. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-currency-the-alchemist"
+claim_hash = "b97f8ea5d2"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 13: { id = 'currency_the_alchemist', x = 2640, y = 3220, members = true }, no level field. Local (16,20); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no currency_the_alchemist. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-effigy"
+claim_hash = "e22545cae2"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 9: { id = 'effigy', x = 2639, y = 3219, members = true }, no level field. Local (15,19); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no effigy. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gummy"
+claim_hash = "44c295fa31"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 8: { id = 'gummy', x = 2645, y = 3230 }, no level field. Local (21,30); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no gummy. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-homunculus"
+claim_hash = "c544191980"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 10: { id = 'homunculus', x = 2648, y = 3217, level = 3, members = true }. Local (24,17) with level prefix 3, so 3:24,17; one 'homunculus' row, so Void 1 (homunculus_3 at 3038,4395 is out of bounds and a different id). 289 n41_50.jm2 lines 1-11 has no homunculus (only imp, necromancer, invrigar_the_necromancer). Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-homunculus-2"
+claim_hash = "8b4b81fe55"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 11: { id = 'homunculus_2', x = 2640, y = 3221, members = true }, no level field. Local (16,21); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no homunculus_2. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "abf83b6014"
+result = "ok"
+detail = "289 n41_50.jm2 lines 1-9 are 9 imp rows: 0 1 3 | 0 1 17 | 0 5 33 | 0 6 10 | 0 8 2 | 0 9 22 | 0 9 43 | 0 15 6 | 0 15 30, so 289 9 and 0:1,3 0:1,17 0:5,33 0:6,10 0:8,2 0:9,22 +3 match. Void tower_of_life.npc-spawns.toml lines 14-22 are 9 imp rows, local: 1,3 | 1,17 | 5,33 | 6,10 | 8,3 | 9,22 | 9,43 | 15,6 | 15,30, so Void 9 and each line number matches. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-invrigar-the-necromancer"
+claim_hash = "800b9c9a27"
+result = "ok"
+detail = "289 n41_50.jm2 line 11: '1 43 41: invrigar_the_necromancer', so 289 1 and 1:43,41. Void tower_of_life.npc-spawns.toml line 2: { id = 'invrigar_the_necromancer', x = 2667, y = 3241, level = 1 }; local 43,41 with level prefix 1, so 1:43,41; Void 1. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irwin-feaselbaum"
+claim_hash = "05f977b52b"
+result = "ok"
+detail = "void tower_of_life.npc-spawns.toml line 4: { id = 'irwin_feaselbaum', x = 2666, y = 3246, members = true }, no level field. Local (42,46); one row, so Void 1. 289 n41_50.jm2 lines 1-11 has no irwin_feaselbaum. Void read from the working tree, not checked at e235f58. No dated source, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-necromancer"
+claim_hash = "d7dea206e0"
+result = "ok"
+detail = "289 content/289/maps/n41_50.jm2 line 10: '0 47 40: necromancer' (1 spawn, level 0, local 47,40). Void tower_of_life.npc-spawns.toml line 3: necromancer x=2671,y=3240 -> local 47,40, no level field (1 spawn). Numbers checked: 289 count 1, Void count 1, level 0, 47, 40, line 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-no-fingers"
+claim_hash = "3952bd3a44"
+result = "ok"
+detail = "Void line 7: no_fingers x=2645,y=3224 -> local 21,24, no level field (1 spawn). 289 n41_50.jm2 has only imp, necromancer and invrigar_the_necromancer, so no no_fingers. Numbers checked: Void count 1, 21, 24, line 7 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-guns"
+claim_hash = "e8b76db1de"
+result = "ok"
+detail = "Void line 24: the_guns x=2643,y=3226 -> local 19,26, no level field (1 spawn). 289 n41_50.jm2 has no the_guns. Numbers checked: Void count 1, 19, 26, line 24 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-transmute-the-alchemist"
+claim_hash = "74e2ba9823"
+result = "ok"
+detail = "289 content/289/maps/n41_50.jm2 has no spawn named transmute_the_alchemist. Void tower_of_life.npc-spawns.toml@e235f58 has exactly one transmute_the_alchemist row, line 12: { id = \"transmute_the_alchemist\", x = 2638, y = 3220, members = true }, inside the square (x 2624-2687, z 3200-3263) at local [14,20]; no level field. Count 1, numbers 14, 20, 12 match. Void code checked in the working tree; the commit's tree was not diffed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-tol-homonculus-multi"
+claim_hash = "cd44af8ea2"
+result = "ok"
+detail = "289 content/289/maps/n41_50.jm2 has no tol_* spawn; its rows are imp, necromancer and invrigar_the_necromancer. Void data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml line 10 is { id = \"homunculus\", x = 2648, y = 3217, level = 3 }, which is local 24,17 (base 2624,3200) with level 3. No tol_homonculus_multi row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-homonculus-multi2"
+claim_hash = "e1527b69c0"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 11 is { id = \"homunculus_2\", x = 2640, y = 3221 }, which is local 16,21, no level field. No tol_homonculus_multi2 row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-barry01"
+claim_hash = "793bab1154"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 5 is { id = \"bonafido\", x = 2650, y = 3227 }, which is local 26,27. No tol_npc_barry01 row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-builder01"
+claim_hash = "9b757e0110"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 6 is { id = \"black_eye\", x = 2645, y = 3229 }, which is local 21,29. No tol_npc_builder01 row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-builder02"
+claim_hash = "49dd9ce615"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 7 is { id = \"no_fingers\", x = 2645, y = 3224 }, which is local 21,24. No tol_npc_builder02 row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-builder03"
+claim_hash = "4b0de9b498"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 8 is { id = \"gummy\", x = 2645, y = 3230 }, which is local 21,30. No tol_npc_builder03 row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-efergy01-multi"
+claim_hash = "7eb1cc3c21"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 9 is { id = \"effigy\", x = 2639, y = 3219 }, which is local 15,19. No tol_npc_efergy01_multi row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-mage01-multi"
+claim_hash = "7652a825f7"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 12 is { id = \"transmute_the_alchemist\", x = 2638, y = 3220 }, which is local 14,20. No tol_npc_mage01_multi row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tol-npc-mage02-multi"
+claim_hash = "2015afc6a1"
+result = "ok"
+detail = "289 n41_50.jm2 has no tol_* spawn. Void tower_of_life.npc-spawns.toml line 13 is { id = \"currency_the_alchemist\", x = 2640, y = 3220 }, which is local 16,20. No tol_npc_mage02_multi row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zogre-necromancers-assistant"
+claim_hash = "b2e6e1ef4e"
+result = "ok"
+detail = "289 n41_50.jm2 has no zogre_necromancers_assistant spawn. Void tower_of_life.npc-spawns.toml line 4 is { id = \"irwin_feaselbaum\", x = 2666, y = 3246 }, which is local 42,46. No zogre_necromancers_assistant row exists in Void. Read from the working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

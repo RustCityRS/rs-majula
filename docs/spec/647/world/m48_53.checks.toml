@@ -1,0 +1,728 @@
+[[checks]]
+fact = "take-beer"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' This matches the claim. wiki-game-controls-533770 (revid 533770, 2011-04-29) says only 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' It does not name the backpack but does not contradict it. Respawn time and full-inventory message are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-bronze-pickaxe"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' This matches the claim. wiki-game-controls-533770 (revid 533770, 2011-04-29) says only 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' It does not name the backpack but does not contradict it. Respawn time and full-inventory message are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-cooked-meat"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' This matches the claim. wiki-game-controls-533770 (revid 533770, 2011-04-29) says only 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' It does not name the backpack but does not contradict it. Respawn time and full-inventory message are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-pot-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' This matches the claim. wiki-game-controls-533770 (revid 533770, 2011-04-29) says only 'On an item on the ground: Take the most expensive (in shop value) item from the pile.' It does not name the backpack but does not contradict it. Respawn time and full-inventory message are not covered by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-48-53-freshfish"
+claim_hash = "4640b1e9f5"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2 (full file read): 0_48_53_freshfish on lines 22 (0 32 32) and 23 (0 38 42), so 2 spawns at the tiles claimed. 289 code, not 2011 evidence; no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian"
+claim_hash = "f834dfe745"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2 (full file read): exact name 'barbarian' on lines 3, 5, 6, 8, 9, 10, 11, 12, 14, 17, 19, 21 (level 0) and 29 (level 2) = 13 spawns. Tiles 0:4,22 0:6,27 0:6,44 0:6,50 0:7,17 0:7,45 match lines 3, 5, 6, 8, 9, 10. 289 code, not 2011 evidence; no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-woman"
+claim_hash = "eac9e5e0e8"
+result = "ok"
+detail = "s289-n n48_53.jm2 lines 1, 2, 7, 15, 18 are barbarian_woman at level 0 with (x,z) 3,28 / 3,53 / 6,48 / 12,34 / 14,27. That is 5 spawns, matching the claim's count and tile list. The 'IMPL GAP' and 'npc name not in all.npc' notes are implementation notes; no cache source is cited for them, so they were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "9d3fd07d97"
+result = "ok"
+detail = "289 n48_53.jm2 lines 24-28: goblin_armed at 0 46 40, 0 47 52, 0 49 30, 0 54 39, 0 54 58 -> 5 spawns at level 0, local x,z as claimed. No goblin_armed rows elsewhere in the file. The 'IMPL GAP' note is not a claim about the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gunthor-the-brave"
+claim_hash = "b0a44c6330"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2 line 13: \"0 9 52: gunthor_the_brave\" → level 0, [9,52]; gunthor_the_brave is the only such line (count 1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peksa"
+claim_hash = "163a4a28d5"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2 line 4: \"0 4 37: peksa\" → level 0, [4,37]; the only peksa line (count 1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-pot-empty"
+claim_hash = "a6a5749948"
+result = "ok"
+detail = "289 content/289/maps/o48_53.jm2 line 1: '0 2 39: pot_empty 1' (1 spawn, level 0). No other pot_empty line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-edelschwarz"
+claim_hash = "013dbb0bde"
+result = "ok"
+detail = "void barbarian_village.npc-spawns.toml line 30: { id = barbarian_edelschwarz, x = 3077, y = 3422 } -> local (5,30), inside the square, no level field; one spawn. 289 n48_53.jm2 has no barbarian_edelschwarz name. Read from the working-tree copy; @e235f58 not re-verified (no shell)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chieftain-gunthor"
+claim_hash = "4edc5a92c6"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml@e235f58 line 10: chieftain_gunthor x=3078 y=3444, local 6,52. 289 n48_53.jm2 full file: no chieftain_gunthor line (only gunthor_the_brave at line 13, 0 9 52, which the claim does not assert as a match). Numbers: 6, 52, line 10 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dororan"
+claim_hash = "2a02880479"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml@e235f58 line 8: dororan x=3098 y=3422, local 26,30. 289 n48_53.jm2 full file: no dororan line (goblin_armed at line 26, 0 49 30, is a different spawn). Numbers: 26, 30, line 8 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dororan-after-cutscene"
+claim_hash = "f70eeed3f2"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 6: dororan_after_cutscene x=3083 y=3417 gives local 11,25 (origin 3072,3392). It is the only dororan_after_cutscene row, so count 1 matches. Numbers 11, 25, line 6 all found. 289 content/289/maps/n48_53.jm2 (30 lines): no spawn name contains dororan or fai_, so the absence claim holds. Void file was read from the working tree; commit e235f58 was not checked against it (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gudrun"
+claim_hash = "5fa3701995"
+result = "ok"
+detail = "Void npc-spawns.toml line 9 gudrun at x=3082,y=3417 gives local 10,25; count 1 correct (gudrun_after_cutscene at line 7 is a different name and is not counted). 289 n48_53.jm2 has no gudrun name (grep); it has gunthor_the_brave at line 13. Void working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gudrun-after-cutscene"
+claim_hash = "5999b7382e"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 7: { id = gudrun_after_cutscene, x = 3082, y = 3417 } -> local 10,25 (3082-3072, 3417-3392); one row only. 289 content/289/maps/n48_53.jm2 has no gudrun_after_cutscene entry (its lines carry type names only). Numbers checked: 3072, 3135, 3392, 3455, 1, 10, 25, 7. Read from the working tree, not the e235f58 blob (git was unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kjell"
+claim_hash = "c409eb08df"
+result = "ok"
+detail = "Void line 12: { id = kjell, x = 3079, y = 3414 } -> local 7,22; one row. 289 n48_53.jm2 has no kjell entry. Numbers checked: 12, 7, 22, 1. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-litara-barbarian-village"
+claim_hash = "b3886762a5"
+result = "ok"
+detail = "Void line 54: { id = litara_barbarian_village, x = 3083, y = 3423 } -> local 11,31; one row. 289 n48_53.jm2 has no litara_barbarian_village entry. Numbers checked: 54, 11, 31, 1. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sigurd"
+claim_hash = "73de077456"
+result = "ok"
+detail = "289 n48_53.jm2 has no sigurd spawn. Void npc-spawns.toml line 5 is the only sigurd row: x=3113 y=3413, inside the square, giving local 41,21. Count 1. Working-tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-barbarian-village"
+claim_hash = "bd67068e67"
+result = "ok"
+detail = "289 n48_53.jm2 has no student_barbarian_village spawn. Void has exactly one row with that id inside the square: line 61, x=3081 y=3455, giving local 9,63. Count 1. The _2 to _4 rows are separate ids. Working-tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-barbarian-village-2"
+claim_hash = "976b1c3f47"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml line 62: student_barbarian_village_2 at x=3081,y=3453 gives local 9,61 (inside 3072-3135 x 3392-3455 z). Only one entry with this id. Numbers checked: Void 1, 9, 61, line 62. 289 n48_53.jm2 contains no 'student' string, so no 289 spawn of that name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-barbarian-village-3"
+claim_hash = "b87bc0d518"
+result = "ok"
+detail = "Void npc-spawns.toml line 63: student_barbarian_village_3 at x=3079,y=3455 gives local 7,63. Only one entry with this id. Numbers checked: Void 1, 7, 63, line 63. 289 n48_53.jm2 contains no 'student' string, so no 289 spawn of that name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-barbarian-village-4"
+claim_hash = "92dc7f7db1"
+result = "ok"
+detail = "Void npc-spawns.toml line 64: student_barbarian_village_4 at x=3077,y=3453 gives local 5,61. Only one entry with this id. Numbers checked: Void 1, 5, 61, line 64. 289 n48_53.jm2 contains no 'student' string, so no 289 spawn of that name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tassie-slipcast"
+claim_hash = "1f693e2af7"
+result = "ok"
+detail = "Void npc-spawns.toml line 13: tassie_slipcast at x=3084,y=3408 gives local 12,16. Only one entry with this id. Numbers checked: Void 1, 12, 16, line 13. 289 n48_53.jm2 contains no 'tassie' string, so no 289 spawn of that name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "1a705662d7"
+result = "ok"
+detail = "289 n48_53.jm2 lines 16 and 20: unicorn at 0 12 62 and 0 18 58, matching the claim's 289 2 and 0:12,62 0:18,58. Void npc-spawns.toml line 66: unicorn at x=3090,y=3450 gives local 18,58. The second Void unicorn (line 67, x=3097,y=3458, z=3458 is outside 3392-3455) is correctly excluded, giving Void 1. Numbers checked: 2, 1, 12, 62, 18, 58, line 66."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-beer"
+claim_hash = "e49cdc6614"
+result = "ok"
+detail = "289 o48_53.jm2 lines 2, 4, 5: beer 1 at 0 5 47, 0 5 51, 0 8 49 (three beers). Void item-spawns.toml lines 5, 7, 9: beer at 3077,3439 (local 5,47), 3077,3443 (local 5,51), 3080,3441 (local 8,49), each delay = 100. Numbers checked: 289 3, Void 3, 0:5,47, 0:5,51, 0:8,49, lines 5, 7, 9, delay 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-pickaxe"
+claim_hash = "59955290d6"
+result = "ok"
+detail = "289 o48_53.jm2 line 7: bronze_pickaxe 1 at 0 9 37. Void item-spawns.toml line 4: bronze_pickaxe at 3081,3429 (local 9,37), delay = 228. Numbers checked: 289 1, Void 1, 0:9,37, line 4, delay 228."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cooked-meat"
+claim_hash = "6acf9486ac"
+result = "ok"
+detail = "289 o48_53.jm2 lines 3 and 6: cooked_meat 1 at 0 5 49 and 0 8 51. Void item-spawns.toml lines 6 and 8: cooked_meat at 3077,3441 (local 5,49) and 3080,3443 (local 8,51), each delay = 100. Numbers checked: 289 2, Void 2, 0:5,49, 0:8,51, lines 6, 8, delay 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-empty-pot"
+claim_hash = "e7fddc12fe"
+result = "ok"
+detail = "Void item-spawns.toml line 3: empty_pot at x=3074,y=3431 gives local 2,39 (in bounds), delay = 100. Only one empty_pot entry. Numbers checked: Void 1, 2, 39, line 3, delay 100. The claim makes no 289 statement; 289 o48_53.jm2 line 1 has pot_empty at 0 2 39, which the claim does not cite."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "540379e21e"
+result = "ok"
+detail = "wiki-520770 (Barbarian Village, revid 520770, 2011-05-16), line 62: 'Free beer and cooked meat respawns on the tables.' Matches the claim's first quote. wiki-530821 (Empty pot, revid 530821, 2011-04-17), line 32: 'and the floor of the helmet shop in the Barbarian Village.' Matches the second quote. Both revids predate the 2011-05-23 build date. Caveat: neither page gives coordinates or a mapsquare, so the tie of these lines to mapsquare (48,53) is not in the cited sources; only the quoted wording is confirmed. The claim contains no other numbers."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-barbarian-acelin"
+claim_hash = "c84708c1fe"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 24: { id = \"barbarian_acelin\", x = 3085, y = 3409 }. Only one such row. Local = (3085-3072, 3409-3392) = (13,17). Matches 'Void 1', '13,17 (line 24)'. Row has no level field. 289 n48_53.jm2 has no barbarian_acelin; 13 'barbarian' rows at the listed level:x,z (lines 3,5,6,8,9,10,11,12,14,17,19,21,29) match. Commit e235f58 not confirmed: Bash was unavailable, so I read the working-tree file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-adelino"
+claim_hash = "ff89af3b90"
+result = "ok"
+detail = "Void npc-spawns.toml line 25: { id = \"barbarian_adelino\", x = 3096, y = 3432 }. Only one row. Local = (24,40). Matches 'Void 1', '24,40 (line 25)'. No level field. 289 map has no barbarian_adelino; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-adolpho"
+claim_hash = "189a58123a"
+result = "ok"
+detail = "Void npc-spawns.toml line 26: { id = \"barbarian_adolpho\", x = 3086, y = 3440 }. Only one row. Local = (14,48). Matches 'Void 1', '14,48 (line 26)'. No level field. 289 map has no barbarian_adolpho; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-aitan"
+claim_hash = "95b85b11ff"
+result = "ok"
+detail = "Void npc-spawns.toml line 27: { id = \"barbarian_aitan\", x = 3078, y = 3442 }. Only one row. Local = (6,50). Matches 'Void 1', '6,50 (line 27)'. No level field. 289 map has no barbarian_aitan; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-alberich"
+claim_hash = "9c410c844a"
+result = "ok"
+detail = "Void npc-spawns.toml line 14: { id = \"barbarian_alberich\", x = 3079, y = 3444 }. Only one row. Local = (7,52). Matches 'Void 1', '7,52 (line 14)'. No level field. 289 map has no barbarian_alberich; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-brunnhilde"
+claim_hash = "b102e0fc4a"
+result = "ok"
+detail = "Void npc-spawns.toml line 28: { id = \"barbarian_brunnhilde\", x = 3078, y = 3440 }. Only one row. Local = (6,48). Matches 'Void 1', '6,48 (line 28)'. No level field. 289 map has no barbarian_brunnhilde; the 5 'barbarian_woman' rows at 0:3,28 0:3,53 0:6,48 0:12,34 0:14,27 match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-fafner"
+claim_hash = "3ab90e2781"
+result = "ok"
+detail = "Void npc-spawns.toml line 15: { id = \"barbarian_fafner\", x = 3079, y = 3409 }. Only one row. Local = (7,17). Matches 'Void 1', '7,17 (line 15)'. No level field. 289 map has no barbarian_fafner; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-fasolt"
+claim_hash = "52013abb6f"
+result = "ok"
+detail = "Void npc-spawns.toml line 16: { id = \"barbarian_fasolt\", x = 3079, y = 3437 }. Only one row. Local = (7,45). Matches 'Void 1', '7,45 (line 16)'. No level field. 289 map has no barbarian_fasolt; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-gutrune"
+claim_hash = "e618c27ea3"
+result = "ok"
+detail = "Void npc-spawns.toml line 29: { id = \"barbarian_gutrune\", x = 3084, y = 3426 }. Only one row. Local = (12,34). Matches 'Void 1', '12,34 (line 29)'. No level field. 289 map has no barbarian_gutrune; the 5 'barbarian_woman' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-hagen"
+claim_hash = "72d8dd7ef8"
+result = "ok"
+detail = "Void npc-spawns.toml line 20: { id = \"barbarian_hagen\", x = 3078, y = 3419 }. Only one row. Local = (6,27). Matches 'Void 1', '6,27 (line 20)'. No level field. 289 map has no barbarian_hagen; the 13 'barbarian' rows match. Commit e235f58 not confirmed (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-lydspor"
+claim_hash = "7b70b4b0f5"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 19: { id = \"barbarian_lydspor\", x = 3080, y = 3423 } (no level field). Local = 3080-3072=8, 3423-3392=31 -> 8,31. Only one such row. 289 n48_53.jm2: grep finds no 'lydspor'. 289 rows named 'barbarian' are 13: 0:4,22 0:6,27 0:6,44 0:6,50 0:7,17 0:7,45 0:7,52 0:8,31 0:11,37 0:13,17 0:14,48 0:24,40 2:24,36 (file lines 3,5,6,8,9,10,11,12,14,17,19,21,29). Numbers checked: 1, 8, 31, 19, 13, bounds 3072/3392. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-minarch"
+claim_hash = "cb5af74725"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 21: barbarian_minarch x=3075, y=3445 -> local 3,53 (no level). One row. 289 n48_53.jm2: no 'minarch'. 289 rows named 'barbarian_woman' are 5: 0:3,28 (line 1), 0:3,53 (line 2), 0:6,48 (line 7), 0:12,34 (line 15), 0:14,27 (line 18). Numbers checked: 1, 3, 53, 21, 5, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-siegfried"
+claim_hash = "b0dfa694ec"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 18: barbarian_siegfried x=3083, y=3429 -> local 11,37 (no level). One row. 289 n48_53.jm2: no 'siegfried'. 289 rows named 'barbarian' are 13 (same list as lydspor; includes 0:11,37 at file line 14). Numbers checked: 1, 11, 37, 18, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-sieglinde"
+claim_hash = "442401dc46"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 31: barbarian_sieglinde x=3086, y=3419 -> local 14,27 (no level). One row. 289 n48_53.jm2: no 'sieglinde'. 289 rows named 'barbarian_woman' are 5 (same list as minarch; includes 0:14,27 at file line 18). Numbers checked: 1, 14, 27, 31, 5, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-siegmund"
+claim_hash = "1651c6b355"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 17: barbarian_siegmund x=3078, y=3436 -> local 6,44 (no level). One row. 289 n48_53.jm2: no 'siegmund'. 289 rows named 'barbarian' are 13 (includes 0:6,44 at file line 6). Numbers checked: 1, 6, 44, 17, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbarian-wotan"
+claim_hash = "5dc95c7394"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 23: barbarian_wotan x=3076, y=3414 -> local 4,22 (no level). One row. 289 n48_53.jm2: no 'wotan'. 289 rows named 'barbarian' are 13 (includes 0:4,22 at file line 3). Numbers checked: 1, 4, 22, 23, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-canoeing-sigurd"
+claim_hash = "b87f7224df"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 5: sigurd x=3113, y=3413 -> local 41,21 (no level). No 'canoeing_sigurd' row in the Void file. 289 n48_53.jm2: no 'sigurd' or 'canoeing' match. Numbers checked: 41, 21, 5, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-1"
+claim_hash = "c24b666d60"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 14: barbarian_alberich x=3079, y=3444 -> local 7,52 (no level). No 'fai_barbarian_1' row in Void. 289 n48_53.jm2: no 'fai_' match; the 13 'barbarian' rows include 0:7,52 (file line 11). Numbers checked: 7, 52, 14, 1, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-10"
+claim_hash = "294d4c3bdf"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 23: barbarian_wotan x=3076, y=3414 -> local 4,22 (no level). No 'fai_barbarian_10' row in Void. 289 n48_53.jm2: no 'fai_' match; the 13 'barbarian' rows include 0:4,22 (file line 3). Numbers checked: 10, 4, 22, 23, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-11"
+claim_hash = "a45d3031dc"
+result = "ok"
+detail = "Void barbarian_village.npc-spawns.toml line 24: barbarian_acelin x=3085, y=3409 -> local 13,17 (no level). No 'fai_barbarian_11' row in Void. 289 n48_53.jm2: no 'fai_' match; the 13 'barbarian' rows include 0:13,17 (file line 17). Numbers checked: 11, 13, 17, 24, 13, bounds. Void read from working tree; e235f58 not verified (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-12"
+claim_hash = "0fa4580275"
+result = "unsupported"
+detail = "289 content/289/maps/n48_53.jm2 line 21 has '0 24 40: barbarian' (level 0, tile 24,40), but no row named fai_barbarian_12. Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml@e235f58 line 25 has barbarian_adelino at x=3096 y=3432 (local 24,40), and no row named fai_barbarian_12. The tile matches; the spawn name does not appear in either source. No wiki source cited."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-13"
+claim_hash = "690075bed5"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 19 has '0 14 48: barbarian', with no row named fai_barbarian_13. Void barbarian_village.npc-spawns.toml@e235f58 line 26 has barbarian_adolpho at x=3086 y=3440 (local 14,48), with no row named fai_barbarian_13. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-14"
+claim_hash = "0639bcf5c5"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 8 has '0 6 50: barbarian', with no row named fai_barbarian_14. Void barbarian_village.npc-spawns.toml@e235f58 line 27 has barbarian_aitan at x=3078 y=3442 (local 6,50), with no row named fai_barbarian_14. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-2"
+claim_hash = "a07bbd5980"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 9 has '0 7 17: barbarian', with no row named fai_barbarian_2. Void barbarian_village.npc-spawns.toml@e235f58 line 15 has barbarian_fafner at x=3079 y=3409 (local 7,17), with no row named fai_barbarian_2. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-3"
+claim_hash = "a263de5b0c"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 10 has '0 7 45: barbarian', with no row named fai_barbarian_3. Void barbarian_village.npc-spawns.toml@e235f58 line 16 has barbarian_fasolt at x=3079 y=3437 (local 7,45), with no row named fai_barbarian_3. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-4"
+claim_hash = "2f80a214fa"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 6 has '0 6 44: barbarian', with no row named fai_barbarian_4. Void barbarian_village.npc-spawns.toml@e235f58 line 17 has barbarian_siegmund at x=3078 y=3436 (local 6,44), with no row named fai_barbarian_4. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-5"
+claim_hash = "59ad8403b2"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 14 has '0 11 37: barbarian', with no row named fai_barbarian_5. Void barbarian_village.npc-spawns.toml@e235f58 line 18 has barbarian_siegfried at x=3083 y=3429 (local 11,37), with no row named fai_barbarian_5. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-6"
+claim_hash = "956bb31ba7"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 12 has '0 8 31: barbarian', with no row named fai_barbarian_6. Void barbarian_village.npc-spawns.toml@e235f58 line 19 has barbarian_lydspor at x=3080 y=3423 (local 8,31), with no row named fai_barbarian_6. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-7"
+claim_hash = "30342de09a"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 5 has '0 6 27: barbarian', with no row named fai_barbarian_7. Void barbarian_village.npc-spawns.toml@e235f58 line 20 has barbarian_hagen at x=3078 y=3419 (local 6,27), with no row named fai_barbarian_7. The tile matches; the name does not appear in either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-8"
+claim_hash = "ccfaec0f44"
+result = "unsupported"
+detail = "289 n48_53.jm2 line 2 has '0 3 53: barbarian_woman' (not barbarian), with no row named fai_barbarian_8. Void barbarian_village.npc-spawns.toml@e235f58 line 21 has barbarian_minarch at x=3075 y=3445 (local 3,53), with no row named fai_barbarian_8. The tile matches; the name and the 289 NPC type differ from the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-9"
+claim_hash = "6464538c92"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no fai_barbarian_9 (grep 0 matches); barbarian rows at level:x,z 0:4,22 (line 3), 0:6,27 (5), 0:6,44 (6), 0:6,50 (8), 0:7,17 (9), 0:7,45 (10), 0:7,52 (11), 0:8,31 (12), 0:11,37 (14), 0:13,17 (17), 0:14,48 (19), 0:24,40 (21), 2:24,36 (29) match the claim's 13 rows. Void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml (main = e235f58): no fai_barbarian_9 (grep 0 matches); hunding_barbarian_village x=3096,y=3428 = local 24,36, level=2, line 22, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-1"
+claim_hash = "d9aba2f9ce"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_female_1 (grep 0 matches); barbarian_woman rows at 0:3,28 (line 1), 0:3,53 (2), 0:6,48 (7), 0:12,34 (15), 0:14,27 (18) match the claim's 5 rows. Void barbarian_village.npc-spawns.toml: no fai_barbarian_female_1; barbarian_brunnhilde x=3078,y=3440 = local 6,48, line 28, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-2"
+claim_hash = "8e58246ff3"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_female_2 (grep 0 matches); barbarian_woman rows match the claim's 5 rows (lines 1, 2, 7, 15, 18). Void barbarian_village.npc-spawns.toml: no fai_barbarian_female_2; barbarian_gutrune x=3084,y=3426 = local 12,34, line 29, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-3"
+claim_hash = "cadf4b9644"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_female_3 (grep 0 matches). Void barbarian_village.npc-spawns.toml: no fai_barbarian_female_3; barbarian_edelschwarz x=3077,y=3422 = local 5,30, line 30, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-female-4"
+claim_hash = "d145a2c9ca"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_female_4 (grep 0 matches); barbarian_woman rows match the claim's 5 rows. Void barbarian_village.npc-spawns.toml: no fai_barbarian_female_4; barbarian_sieglinde x=3086,y=3419 = local 14,27, line 31, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-goblin-armed-1"
+claim_hash = "6618d1e213"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_goblin_armed_1 (grep 0 matches); goblin_armed rows at 0:46,40 (line 24), 0:47,52 (25), 0:49,30 (26), 0:54,39 (27), 0:54,58 (28) match. Void barbarian_village.npc-spawns.toml: no fai_barbarian_goblin_armed_1; goblin_orange_hat_spear x=3121,y=3422 = local 49,30 (line 4) and x=3126,y=3450 = local 54,58 (line 3), matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-goblin-armed-2"
+claim_hash = "bde843f10f"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_goblin_armed_2 (grep 0 matches); goblin_armed rows match the claim's 5 rows. Void barbarian_village.npc-spawns.toml: no fai_barbarian_goblin_armed_2; goblin_barbarian_village x=3126,y=3431 = local 54,39, line 32, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-goblin-armed-3"
+claim_hash = "682d0ce5a4"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_goblin_armed_3 (grep 0 matches); goblin_armed rows match the claim's 5 rows. Void barbarian_village.npc-spawns.toml: no fai_barbarian_goblin_armed_3; goblin_barbarian_village_2 x=3118,y=3432 = local 46,40, line 33, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-barbarian-goblin-armed-4"
+claim_hash = "86339476c6"
+result = "ok"
+detail = "289 n48_53.jm2: no fai_barbarian_goblin_armed_4 (grep 0 matches); goblin_armed rows match the claim's 5 rows. Void barbarian_village.npc-spawns.toml: no fai_barbarian_goblin_armed_4; goblin_barbarian_village_3 x=3119,y=3444 = local 47,52, line 34, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-tassie-slipcast"
+claim_hash = "871f5a6916"
+result = "ok"
+detail = "289 n48_53.jm2: no favour_tassie_slipcast (grep 0 matches). Void barbarian_village.npc-spawns.toml: no favour_tassie_slipcast (grep 0 matches); tassie_slipcast x=3084,y=3408 = local 12,16, line 13, matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-barbarian-village"
+claim_hash = "4e680dee57"
+result = "ok"
+detail = "Void (working-tree copy of barbarian_village.npc-spawns.toml, cited @e235f58; not checked against that commit): lines 35-36 are fishing_spot_barbarian_village at world 3104,3424 and 3110,3433, i.e. local 32,32 and 38,41, both in bounds, so 2 rows. 289 n48_53.jm2 lines 22-23: 0 32 32 and 0 38 42 are 0_48_53_freshfish; grep finds no fishing_spot row. Numbers: 2, 32, 32, 38, 41, 38, 42, lines 35, 36, 22, 23 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-barbarian-village"
+claim_hash = "67357a80af"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 32 is goblin_barbarian_village at world 3126,3431, local 54,39; it is the only such row. 289 n48_53.jm2 lines 24-28 are goblin_armed at 0 46 40, 0 47 52, 0 49 30, 0 54 39, 0 54 58 (5 rows); no goblin_barbarian_village row. Numbers: 1, 54, 39, 32, 5, and the five 289 coordinates all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-barbarian-village-2"
+claim_hash = "05d97295fa"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 33 is goblin_barbarian_village_2 at world 3118,3432, local 46,40; the only such row. 289 n48_53.jm2 lines 24-28 are goblin_armed (same five rows as above); no goblin_barbarian_village_2 row. Numbers: 1, 46, 40, 33 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-barbarian-village-3"
+claim_hash = "71092408c6"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 34 is goblin_barbarian_village_3 at world 3119,3444, local 47,52; the only such row. 289 n48_53.jm2 lines 24-28 are goblin_armed (same five rows); no goblin_barbarian_village_3 row. Numbers: 1, 47, 52, 34 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-orange-hat-spear"
+claim_hash = "68e7eb5887"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 3 is goblin_orange_hat_spear at world 3126,3450, local 54,58; line 4 at world 3121,3422, local 49,30; 2 rows in this square (other rows in varrock.npc-spawns.toml are at x 3259+, outside the square). 289 n48_53.jm2 has no goblin_orange_hat_spear row. Numbers: 2, 49, 30, 54, 58, lines 4, 3 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-haakon-the-champion"
+claim_hash = "687fd6a44e"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 11 is haakon_the_champion at world 3081,3444, local 9,52, no level field; 1 row. 289 n48_53.jm2 line 13 is 0 9 52: gunthor_the_brave, the only row at 9,52; no haakon_the_champion row. Numbers: 1, 9, 52, line 11, line 13 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunding-barbarian-village"
+claim_hash = "ee2920b9cf"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 22 is hunding_barbarian_village at world 3096,3428 with level = 2, local 2:24,36; 1 row. 289 n48_53.jm2 has no hunding row; it has barbarian rows at 0 4 22, 0 6 27, 0 6 44, 0 6 50, 0 7 17, 0 7 45, 0 7 52, 0 8 31, 0 11 37, 0 13 17, 0 14 48, 0 24 40 and 2 24 36, which is 13 rows as claimed. Numbers: 1, 2, 24, 36, 13 and the listed coordinates all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peksa-barbarian-village"
+claim_hash = "19d105e901"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): line 55 is peksa_barbarian_village at world 3076,3429, local 4,37; 1 row. 289 n48_53.jm2 line 4 is 0 4 37: peksa, the only row at 4,37; no peksa_barbarian_village row. Numbers: 1, 4, 37, line 55, line 4 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-dororan-village2-multi"
+claim_hash = "70e6061661"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): the file has no romcom_dororan_village2_multi row (no romcom rows at all). Line 6 is dororan_after_cutscene at world 3083,3417, local 11,25, the only such row. 289 n48_53.jm2 has no romcom row (grep). Numbers: 11, 25, line 6 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-dororan-village-multi"
+claim_hash = "a427191b78"
+result = "ok"
+detail = "Void (working-tree copy, cited @e235f58): the file has no romcom_dororan_village_multi row. Line 8 is dororan at world 3098,3422, local 26,30, the only exact 'dororan' row (dororan_after_cutscene is a different name). 289 n48_53.jm2 has no romcom row (grep). Numbers: 26, 30, line 8 all found. Code sources only, no revid or timestamp."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-gudrun-village2-multi"
+claim_hash = "b101d2d4a2"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: grep for romcom_gudrun_village2_multi finds no spawn; the only hit for the square's names is line 13 '0 9 52: gunthor_the_brave'. Void void data/area/misthalin/barbarian_village/barbarian_village.npc-spawns.toml: no romcom row; gudrun at line 9 {x=3082,y=3417} = local [10,25]; gudrun_after_cutscene at line 7 {x=3082,y=3417} = local [10,25]. Numbers 10, 25, 9, 7 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-gudrun-village-multi"
+claim_hash = "fc46ccd4cb"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named romcom_gudrun_village_multi (grep finds none). Void barbarian_village.npc-spawns.toml: no romcom row; gudrun at line 9 = local [10,25]; gudrun_after_cutscene at line 7 = local [10,25]. Numbers 10, 25, 9, 7 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-gunthor-multi"
+claim_hash = "28c608d19c"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named romcom_gunthor_multi (grep finds none). Void barbarian_village.npc-spawns.toml: no romcom row; chieftain_gunthor at line 10 {x=3078,y=3444} = local [6,52]. Numbers 6, 52, 10 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-haakon"
+claim_hash = "f35b6267e7"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named romcom_haakon; the one row named gunthor_the_brave is line 13 '0 9 52: gunthor_the_brave' (level 0, x 9, z 52), so the 1-row count matches. Void barbarian_village.npc-spawns.toml: no romcom row; haakon_the_champion at line 11 {x=3081,y=3444} = local [9,52]. Numbers 9, 52, 11, 0 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-romcom-kjell-multi"
+claim_hash = "1684ff61ee"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named romcom_kjell_multi (grep finds none). Void barbarian_village.npc-spawns.toml: no romcom row; kjell at line 12 {x=3079,y=3414} = local [7,22]. Numbers 7, 22, 12 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student2"
+claim_hash = "af25558e05"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named sops_student2 (grep finds none). Void barbarian_village.npc-spawns.toml: no sops row; student_barbarian_village at line 61 {x=3081,y=3455} = local [9,63]. Numbers 9, 63, 61 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student3"
+claim_hash = "ee214e8627"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named sops_student3 (grep finds none). Void barbarian_village.npc-spawns.toml: no sops row; student_barbarian_village_2 at line 62 {x=3081,y=3453} = local [9,61]. Numbers 9, 61, 62 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student5"
+claim_hash = "d3ecd55171"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named sops_student5 (grep finds none). Void barbarian_village.npc-spawns.toml: no sops row; student_barbarian_village_3 at line 63 {x=3079,y=3455} = local [7,63]. Numbers 7, 63, 63 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student7"
+claim_hash = "988ddff0a2"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named sops_student7 (grep finds none). Void barbarian_village.npc-spawns.toml: no sops row; student_barbarian_village_4 at line 64 {x=3077,y=3453} = local [5,61]. Numbers 5, 61, 64 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-barb"
+claim_hash = "d09acf53e7"
+result = "ok"
+detail = "289 content/289/maps/n48_53.jm2: no spawn named sos_barb (grep finds none). Void barbarian_village.npc-spawns.toml: no sos row; litara_barbarian_village at line 54 {x=3083,y=3423} = local [11,31]. Numbers 11, 31, 54 all match. Void read from working tree, not pinned e235f58 (Bash unavailable, so the commit could not be checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"

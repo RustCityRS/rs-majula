@@ -60,7 +60,52 @@ kind = "cache"
 ref = "loc:swamp_cavewall_outsidecorner"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cave-goblin-tears-of-guthix-cavern"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chosen-zanik-84-with-juna"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-darve-tears-of-guthix-cavern"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-juna"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-light-creature"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-cave-goblin-multi"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-darve-multi"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-luc2-movario-multi"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-movario-tears-of-guthix-cavern"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zanik-tears-of-guthix-cavern"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml@e235f58"
 
@@ -111,105 +156,115 @@ impl = "content/647/maps/l50_148.jm2:1"
 [[facts]]
 id = "npc-cave-goblin-tears-of-guthix-cavern"
 section = "spawns"
-claim = "Spawns of cave_goblin_tears_of_guthix_cavern: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [2:27,56 2:29,57 2:31,55]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_tears_of_guthix_cavern inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:27,56 (line 14) 2:29,57 (line 15) 2:31,55 (line 16)]"
+sources = ["void-npc-cave-goblin-tears-of-guthix-cavern"]
 status = "gap"
 see = "npcs/cave_goblin_tears_of_guthix_cavern"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chosen-zanik-84-with-juna"
 section = "spawns"
-claim = "Spawns of chosen_zanik_84_with_juna: 647 file 1. Tiles (level:x,z): 647 [2:51,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares) have no row named chosen_zanik_84_with_juna; it has rows named zanik_tears_of_guthix_cavern (not chosen_zanik_84_with_juna) at Void local x,z (level: prefix only where the Void row has a level field) [2:51,45 (line 11)]"
+sources = ["void-npc-chosen-zanik-84-with-juna"]
+status = "gap"
 see = "npcs/chosen_zanik_84_with_juna"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:51,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-darve-tears-of-guthix-cavern"
 section = "spawns"
-claim = "Spawns of darve_tears_of_guthix_cavern: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:30,56]"
-sources = ["void-npc"]
+claim = "Spawns of darve_tears_of_guthix_cavern inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:30,56 (line 13)]"
+sources = ["void-npc-darve-tears-of-guthix-cavern"]
 status = "gap"
 see = "npcs/darve_tears_of_guthix_cavern"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-juna"
 section = "spawns"
-claim = "Spawns of juna: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:52,45]"
-sources = ["void-npc"]
+claim = "Spawns of juna inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:52,45 (line 17)]"
+sources = ["void-npc-juna"]
 status = "gap"
 see = "npcs/juna"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:52,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 1:52,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-light-creature"
 section = "spawns"
-claim = "Spawns of light_creature: 647 file 9, Void 9. Tiles (level:x,z): 647 [2:24,44 2:24,45 2:24,46 2:25,44 2:25,45 2:25,46 +3]; Void [2:24,44 2:24,45 2:24,46 2:25,44 2:25,45 2:25,46 +3]"
-sources = ["void-npc"]
+claim = "Spawns of light_creature inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:24,44 (line 2) 2:24,45 (line 3) 2:24,46 (line 4) 2:25,44 (line 5) 2:25,45 (line 6) 2:25,46 (line 7) 2:26,44 (line 8) 2:26,45 (line 9) 2:26,46 (line 10)]"
+sources = ["void-npc-light-creature"]
 status = "gap"
 see = "npcs/light_creature"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [2:24,44 2:24,45 2:24,46 2:25,44 2:25,45 2:25,46 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-luc2-cave-goblin-multi"
 section = "spawns"
-claim = "Spawns of luc2_cave_goblin_multi: 647 file 3. Tiles (level:x,z): 647 [2:27,56 2:29,57 2:31,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares) have no row named luc2_cave_goblin_multi; it has rows named cave_goblin_tears_of_guthix_cavern (not luc2_cave_goblin_multi) at Void local x,z (level: prefix only where the Void row has a level field) [2:27,56 (line 14) 2:29,57 (line 15) 2:31,55 (line 16)]"
+sources = ["void-npc-luc2-cave-goblin-multi"]
+status = "gap"
 see = "npcs/luc2_cave_goblin_multi"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [2:27,56 2:29,57 2:31,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-darve-multi"
 section = "spawns"
-claim = "Spawns of luc2_darve_multi: 647 file 1. Tiles (level:x,z): 647 [2:30,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares) have no row named luc2_darve_multi; it has rows named darve_tears_of_guthix_cavern (not luc2_darve_multi) at Void local x,z (level: prefix only where the Void row has a level field) [2:30,56 (line 13)]"
+sources = ["void-npc-luc2-darve-multi"]
+status = "gap"
 see = "npcs/luc2_darve_multi"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:30,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-luc2-movario-multi"
 section = "spawns"
-claim = "Spawns of luc2_movario_multi: 647 file 1. Tiles (level:x,z): 647 [2:28,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares) have no row named luc2_movario_multi; it has rows named movario_tears_of_guthix_cavern (not luc2_movario_multi) at Void local x,z (level: prefix only where the Void row has a level field) [2:28,55 (line 12)]"
+sources = ["void-npc-luc2-movario-multi"]
+status = "gap"
 see = "npcs/luc2_movario_multi"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:28,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-movario-tears-of-guthix-cavern"
 section = "spawns"
-claim = "Spawns of movario_tears_of_guthix_cavern: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:28,55]"
-sources = ["void-npc"]
+claim = "Spawns of movario_tears_of_guthix_cavern inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:28,55 (line 12)]"
+sources = ["void-npc-movario-tears-of-guthix-cavern"]
 status = "gap"
 see = "npcs/movario_tears_of_guthix_cavern"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tog-juna-dummy"
 section = "spawns"
-claim = "Spawns of tog_juna_dummy: 647 file 1. Tiles (level:x,z): 647 [1:53,45]"
+claim = "Spawns of tog_juna_dummy: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/tog_juna_dummy"
 impl = "content/647/maps/n50_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:53,45]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-zanik-tears-of-guthix-cavern"
 section = "spawns"
-claim = "Spawns of zanik_tears_of_guthix_cavern: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:51,45]"
-sources = ["void-npc"]
+claim = "Spawns of zanik_tears_of_guthix_cavern inside this mapsquare (world x 3200-3263, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:51,45 (line 11)]"
+sources = ["void-npc-zanik-tears-of-guthix-cavern"]
 status = "gap"
 see = "npcs/zanik_tears_of_guthix_cavern"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

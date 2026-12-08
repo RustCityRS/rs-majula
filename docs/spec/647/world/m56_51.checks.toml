@@ -1,0 +1,673 @@
+[[checks]]
+fact = "npc-a-meiyerditch-child-meiyerditch"
+claim_hash = "ea6f4c2d53"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml line 92: a_meiyerditch_child_meiyerditch x=3639 y=3267 -> local 55,3, no level field. Line 91 (y=3203) is outside the z range. Count 1. Working-tree copy read; the @e235f58 pin could not be confirmed (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-a-meiyerditch-child-meiyerditch-4"
+claim_hash = "217bad4405"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 98: a_meiyerditch_child_meiyerditch_4 x=3631 y=3299 -> local 47,35. Line 99: x=3641 y=3279 -> local 57,15. Lines 96-97 (y=3211, 3208) are outside the z range. Count 2. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-a-meiyerditch-child-meiyerditch-5"
+claim_hash = "f0365e3eb6"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 101: a_meiyerditch_child_meiyerditch_5 x=3632 y=3313 -> local 48,49. Line 102: x=3642 y=3287 -> local 58,23. Line 100 (y=3228) is outside the z range. Count 2. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-a-meiyerditch-child-meiyerditch-6"
+claim_hash = "82eb7067a7"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 105: a_meiyerditch_child_meiyerditch_6 x=3639 y=3287 -> local 55,23. Lines 103-104 (y=3189, 3217) are outside the z range. Count 1. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-a-meiyerditch-child-meiyerditch-9"
+claim_hash = "273465e8b1"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 111: a_meiyerditch_child_meiyerditch_9 x=3631 y=3272 -> local 47,8. Lines 109-110 (y=3184, 3224) are outside the z range. Count 1. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cat-meiyerditch"
+claim_hash = "fc69c5b87e"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 125: cat_meiyerditch x=3629 y=3309 -> local 45,45. Line 126: x=3635 y=3296 -> local 51,32. Lines 123-124 (y=3195, 3240) are outside the z range. Count 2. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cat-meiyerditch-2"
+claim_hash = "29ba2f700d"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 129: cat_meiyerditch_2 x=3631 y=3315 -> local 47,51. Line 130: x=3634 y=3294 -> local 50,30. Lines 127-128 (y=3207, 3207) are outside the z range. Count 2. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch"
+claim_hash = "568096bed6"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 6: meiyerditch_citizen_meiyerditch x=3637 y=3275 -> local 53,11. Line 5 (y=3212) is outside the z range. Count 1. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-10"
+claim_hash = "840d504006"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 37: meiyerditch_citizen_meiyerditch_10 x=3629 y=3280 -> local 45,16. Lines 34-36 (y=3195, 3215, 3201) are outside the z range. Count 1. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-13"
+claim_hash = "13193c7280"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 43: meiyerditch_citizen_meiyerditch_13 x=3621 y=3325 -> local 37,61. Lines 41-42 (y=3222, 3235) are outside the z range. Count 1. Working-tree copy; @e235f58 pin not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-14"
+claim_hash = "696e44ca33"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (read from working copy ~/src/void; line numbers match the claim): rows for meiyerditch_citizen_meiyerditch_14 are lines 44-47. Lines 44-46 (3632,3196), (3619,3230), (3620,3219) have z below 3264, so they are outside the square. Line 47 (3622,3325) is inside, giving local (3622-3584, 3325-3264) = (38,61). Count 1 matches 'Void 1'. No level field on line 47, so no prefix. Numbers checked: 1, 38, 61, 47, square bounds 3584/3647/3264/3327 (bounds from the feature id, 56*64 and 51*64, not stated in the source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-15"
+claim_hash = "e35503d5cd"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 48-49): line 48 (3606,3209) is outside (z below 3264). Line 49 (3599,3285) is inside, giving local (15,21). Count 1 matches 'Void 1'. No level field. Numbers checked: 1, 15, 21, 49, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-16"
+claim_hash = "a26ba43f74"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 50-53): line 50 (3627,3204) is outside. Line 51 (3601,3284) gives local (17,20); line 52 (3630,3308) gives (46,44); line 53 (3636,3280) gives (52,16). All three are inside. Count 3 matches 'Void 3'. No level fields. Numbers checked: 3, 17, 20, 51, 46, 44, 52, 16, 52, 53, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-17"
+claim_hash = "d3775f1a16"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 54-59): lines 54-56 are outside (z 3189, 3200, 3213; line 56 has level=1 but is still outside). Line 57 (3603,3285) gives local (19,21); line 58 (3632,3265) gives (48,1); line 59 (3634,3310) gives (50,46). All three inside. Count 3 matches 'Void 3'. Line 57 has no level field. Numbers checked: 3, 19, 21, 57, 48, 1, 58, 50, 46, 59, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-18"
+claim_hash = "9ef190f2d5"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 60-63): lines 60-61 are outside (z 3215, 3233). Line 62 (3605,3284) gives local (21,20); line 63 (3624,3271) gives (40,7). Both inside. Count 2 matches 'Void 2'. No level fields. Numbers checked: 2, 21, 20, 62, 40, 7, 63, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-19"
+claim_hash = "82320ea9d7"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 64-67): lines 64-66 are outside (z 3184, 3207, 3219; line 66 has level=1 but is outside). Line 67 (3607,3285) is inside, giving local (23,21). Count 1 matches 'Void 1'. No level field on line 67. Numbers checked: 1, 23, 21, 67, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-20"
+claim_hash = "76af703ad7"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 68-69): line 68 (3623,3212) is outside. Line 69 (3602,3275) is inside, giving local (18,11). Count 1 matches 'Void 1'. No level field. Numbers checked: 1, 18, 11, 69, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-21"
+claim_hash = "ab47f457bc"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 70-72): lines 70-71 are outside (z 3196, 3222). Line 72 (3611,3285) is inside, giving local (27,21). Count 1 matches 'Void 1'. No level field. Numbers checked: 1, 27, 21, 72, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-22"
+claim_hash = "c022c50b97"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 73-75): line 73 (3623,3189) is outside. Line 74 (3596,3265) gives local (12,1); line 75 (3621,3319) gives (37,55). Both inside. Count 2 matches 'Void 2'. No level fields. Numbers checked: 2, 12, 1, 74, 37, 55, 75, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-23"
+claim_hash = "35a7319a4c"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml@e235f58 (working copy, lines 76-80): line 76 (3627,3231) is outside. Line 77 (3603,3266) gives local (19,2); line 78 (3635,3271) gives (51,7); line 79 (3638,3296) gives (54,32); line 80 (3640,3286) gives (56,22). All four inside. Count 4 matches 'Void 4'. No level fields. Numbers checked: 4, 19, 2, 77, 51, 7, 78, 54, 32, 79, 56, 22, 80, bounds (as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-24"
+claim_hash = "9f31076c3e"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 81-83: line 81 (3621,3201) z outside bounds; line 82 (3634,3269) -> local 50,5; line 83 (3638,3319) -> local 54,55. Count in bounds = 2, no level field. Numbers 3584/3264 (mapsquare origin), 2, 50,5, 54,55, lines 82/83 all found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-25"
+claim_hash = "faffd7266d"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 84-86: lines 84 (3592,3227) and 85 (3593,3200) outside bounds; line 86 (3641,3278) -> local 57,14. Count in bounds = 1, no level field. Numbers 1, 57,14, line 86 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-26"
+claim_hash = "394aa8d8bf"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 87-90: lines 87 (3620,3214) and 88 (3637,3232) outside bounds; line 89 (3595,3264) -> local 11,0; line 90 (3620,3321) -> local 36,57. Count in bounds = 2, no level field. Numbers 2, 11,0, 36,57, lines 89/90 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-3"
+claim_hash = "d6b6b95fce"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 8-9: line 8 (3615,3283) -> local 31,19; line 9 (3632,3286) -> local 48,22. Count in bounds = 2, no level field. Numbers 2, 31,19, 48,22, lines 8/9 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-4"
+claim_hash = "67d7970067"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 10-11: line 10 (3610,3272) -> local 26,8; line 11 (3631,3300) -> local 47,36. Count in bounds = 2, no level field. Numbers 2, 26,8, 47,36, lines 10/11 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-5"
+claim_hash = "6d1f9b515c"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 12-15: lines 12 (3615,3207) and 13 (3615,3222, level=1) outside bounds; line 14 (3628,3283) -> local 44,19; line 15 (3642,3282) -> local 58,18. Count in bounds = 2. Numbers 2, 44,19, 58,18, lines 14/15 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-6"
+claim_hash = "755519ac42"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 16-19: line 16 (3605,3218) outside bounds; line 17 (3616,3273) -> local 32,9; line 18 (3621,3284) -> local 37,20; line 19 (3632,3299) -> local 48,35. Count in bounds = 3, no level field. Numbers 3, 32,9, 37,20, 48,35, lines 17/18/19 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-7"
+claim_hash = "468560dc29"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 20-23: lines 20 (3604,3222) and 21 (3624,3205) outside bounds; line 22 (3623,3283) -> local 39,19; line 23 (3638,3317) -> local 54,53. Count in bounds = 2, no level field. Numbers 2, 39,19, 54,53, lines 22/23 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-8"
+claim_hash = "558fce26b9"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 24-27: lines 24 (3625,3214) and 25 (3617,3230, level=1) outside bounds; line 26 (3600,3280) -> local 16,16; line 27 (3624,3281) -> local 40,17. Count in bounds = 2, no level field. Numbers 2, 16,16, 40,17, lines 26/27 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meiyerditch-citizen-meiyerditch-9"
+claim_hash = "9fe53b1e9c"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 28-33: lines 28 (3599,3190), 29 (3609,3207) and 30 (3623,3228) outside bounds; line 31 (3605,3268) -> local 21,4; line 32 (3627,3281) -> local 43,17; line 33 (3631,3325) -> local 47,61. Count in bounds = 3, no level field. Numbers 3, 21,4, 43,17, 47,61, lines 31/32/33 found. Working-tree copy, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-papers-meiyerditch"
+claim_hash = "447d3f623c"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree, not e235f58): papers_meiyerditch rows lines 200-210. Lines 200-205 are outside the square (z below 3264). In-square rows: line 206 (3606,3273) = 22,9; line 207 (3624,3319) = 40,55; line 208 (3628,3297) = 44,33; line 209 (3631,3317) = 47,53; line 210 (3632,3276) = 48,12. Numbers checked: 3584-3647, 3264-3327, count 5, lines 206-210, all tiles. No level fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-meiyerditch"
+claim_hash = "b59c67c73a"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): stray_dog_meiyerditch rows lines 113-116. Lines 113-114 are outside the square. In-square rows: line 115 (3605,3282) = 21,18; line 116 (3637,3313) = 53,49. Numbers checked: 3584-3647, 3264-3327, count 2, lines 115-116, tiles 21,18 and 53,49. No level fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stray-dog-meiyerditch-2"
+claim_hash = "89d392a9cc"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): stray_dog_meiyerditch_2 rows lines 117-122. Lines 117-120 are outside the square (line 120 at z 3261). In-square rows: line 121 (3636,3284) = 52,20; line 122 (3641,3301) = 57,37. Numbers checked: 3584-3647, 3264-3327, count 2, lines 121-122, tiles 52,20 and 57,37. No level fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-5"
+claim_hash = "86c9a86a69"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): vyrewatch_darkmeyer_5 rows lines 173-182. Lines 173-175 are outside the square. In-square rows: line 176 (3591,3275) lvl1 = 7,11; line 177 (3606,3280) lvl1 = 22,16; line 178 (3629,3310) lvl1 = 45,46; line 179 (3635,3267) lvl1 = 51,3; line 180 (3643,3300) lvl1 = 59,36; line 181 (3645,3285) lvl1 = 61,21; line 182 (3598,3293) lvl2 = 14,29. Numbers checked: 3584-3647, 3264-3327, count 7, lines 176-182, all tiles, all level prefixes (1 x6, 2 x1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-darkmeyer-6"
+claim_hash = "b38576c3dc"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): vyrewatch_darkmeyer_6 rows lines 183-186. Lines 183-184 are outside the square. In-square rows: line 185 (3601,3297) lvl1 = 17,33; line 186 (3613,3290) lvl2 = 29,26. Numbers checked: 3584-3647, 3264-3327, count 2, lines 185-186, tiles 17,33 and 29,26, levels 1 and 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch"
+claim_hash = "39762fb5c6"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): vyrewatch_meiyerditch rows lines 131-133. Lines 131-132 are outside the square. In-square row: line 133 (3630,3279) = 46,15. Numbers checked: 3584-3647, 3264-3327, count 1, line 133, tile 46,15. Other vyrewatch_meiyerditch_N ids are different ids and were not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-10"
+claim_hash = "7a65230189"
+result = "ok"
+detail = "Void working-tree spawn file (not e235f58): vyrewatch_meiyerditch_10 rows lines 162-169. Lines 162-163 are outside the square. In-square rows: line 164 (3596,3307) lvl1 = 12,43; line 165 (3603,3305) lvl1 = 19,41; line 166 (3621,3280) lvl1 = 37,16; line 167 (3630,3298) lvl1 = 46,34; line 168 (3636,3286) lvl1 = 52,22; line 169 (3642,3323) lvl2 = 58,59. Numbers checked: 3584-3647, 3264-3327, count 6, lines 164-169, all tiles, levels 1 x5 and 2 x1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-11"
+claim_hash = "74b8e3d9ac"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree; git show e235f58 could not be run, Bash is disabled, so the commit match is unverified). Only vyrewatch_meiyerditch_11 row in the square is line 172: x=3614, y=3287, level=1. Local 3614-3584=30, 3287-3264=23, so 1:30,23. Count 1 (no other _11 rows). Numbers checked: count 1, level 1, local 30, 23, line 172, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-3"
+claim_hash = "89e1d05763"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree; commit e235f58 not checked, Bash disabled). Rows for vyrewatch_meiyerditch_3 in the square: only line 141, x=3636, y=3270, no level field, so no prefix. Local 3636-3584=52, 3270-3264=6, giving 52,6. Other _3 rows (lines 137-140) have y<3264 and fall outside. Count 1. Numbers checked: count 1, local 52, 6, line 141, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-6"
+claim_hash = "ace4eba392"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree; commit e235f58 not checked, Bash disabled). Rows in the square: line 149, x=3631, y=3305, no level, local 47,41; line 150, x=3620, y=3269, level=1, local 36,5 with prefix 1:. Line 148 (y=3217) is outside. Count 2. Numbers checked: count 2, locals 47, 41, 36, 5, levels 1, lines 149 and 150, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-meiyerditch-9"
+claim_hash = "85372e1ec4"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml (working tree; commit e235f58 not checked, Bash disabled). Rows in the square: line 157 x=3593,y=3281,level=1 -> 1:9,17; line 158 x=3617,y=3307,level=1 -> 1:33,43; line 159 x=3641,y=3315,level=1 -> 1:57,51; line 160 x=3644,y=3275,level=1 -> 1:60,11; line 161 x=3628,y=3324,level=2 -> 2:44,60. Lines 154-156 have y<3264 and are outside. Count 5. Numbers checked: count 5, levels 1 and 2, all locals (9,17; 33,43; 57,51; 60,11; 44,60), lines 157-161, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "cbedc9fdad"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.item-spawns.toml (working tree; commit e235f58 not checked, Bash disabled). 'bucket' rows in the square: line 25 (3635,3276) -> 51,12; line 27 (3628,3275) -> 44,11; line 30 (3627,3291) -> 43,27; line 32 (3621,3282) -> 37,18; line 33 (3606,3267) -> 22,3; line 36 (3597,3301) -> 13,37. Other bucket rows have y<3264 or are outside. None carry a level field, so no prefix. All six rows have delay = 100. Count 6. Numbers checked: count 6, delay 100, all locals and lines 25, 27, 30, 32, 33, 36, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-of-water"
+claim_hash = "cd00dc0872"
+result = "ok"
+detail = "Void data/area/morytania/meiyerditch/meiyerditch.item-spawns.toml (working tree; commit e235f58 not checked, Bash disabled). 'bucket_of_water' rows in the square: line 24 (3633,3264) -> 49,0; line 26 (3627,3273) -> 43,9; line 29 (3634,3282) -> 50,18; line 31 (3620,3282) -> 36,18; line 34 (3604,3300) -> 20,36; line 35 (3601,3303) -> 17,39; line 37 (3627,3316) -> 43,52; line 38 (3627,3323) -> 43,59; line 39 (3636,3315) -> 52,51; line 40 (3633,3322) -> 49,58. Line 20 (level 1) has y=3258, outside. Count 10. Every row has delay = 100. Numbers checked: count 10, delay 100, all 20 locals, lines 24, 26, 29, 31, 34, 35, 37, 38, 39, 40, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-myq3-cat-01"
+claim_hash = "882d0c629e"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_cat_01 row (0 myq3 matches). cat_meiyerditch rows in bounds: line 125 (3629,3309 -> local 45,45), line 126 (3635,3296 -> local 51,32); both match. Lines 123-124 fall outside z 3264-3327. Bounds 3584-3647 / 3264-3327 not found in the cited file, so in-bounds selection is not source-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-cat-02"
+claim_hash = "38641e458f"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_cat_02 row. cat_meiyerditch_2 rows in bounds: line 129 (3631,3315 -> local 47,51), line 130 (3634,3294 -> local 50,30); both match. Lines 127-128 fall outside z 3264-3327. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-child-female-3"
+claim_hash = "360ac58cf1"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_child_female_3 row. a_meiyerditch_child_meiyerditch_9 in bounds: line 111 (3631,3272 -> local 47,8), matches; line 109 (z 3184) and line 110 (z 3224) fall outside. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-child-male-1"
+claim_hash = "29b6a9d22e"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_child_male_1 row. a_meiyerditch_child_meiyerditch in bounds: line 92 (3639,3267 -> local 55,3), matches; line 91 (z 3203) is outside. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-child-male-4"
+claim_hash = "dbe70dfa46"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_child_male_4 row. a_meiyerditch_child_meiyerditch_4 in bounds: line 98 (3631,3299 -> local 47,35), line 99 (3641,3279 -> local 57,15); both match. Lines 96-97 fall outside z. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-child-male-5"
+claim_hash = "3d2b81395e"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_child_male_5 row. a_meiyerditch_child_meiyerditch_5 in bounds: line 101 (3632,3313 -> local 48,49), line 102 (3642,3287 -> local 58,23); both match. Line 100 (z 3228) is outside. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-child-male-6"
+claim_hash = "26386b04c5"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_child_male_6 row. a_meiyerditch_child_meiyerditch_6 in bounds: line 105 (3639,3287 -> local 55,23), matches; lines 103-104 fall outside z. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-citizen-male-old-1"
+claim_hash = "08168d5d6e"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_citizen_male_old_1 row. meiyerditch_citizen_meiyerditch in bounds: line 6 (3637,3275 -> local 53,11), matches; line 5 (z 3212) is outside. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-dog-stray-01"
+claim_hash = "c8c35c0da2"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_dog_stray_01 row. stray_dog_meiyerditch in bounds: line 115 (3605,3282 -> local 21,18), line 116 (3637,3313 -> local 53,49); both match. Lines 113-114 fall outside z. Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-dog-stray-02"
+claim_hash = "1bdf09500d"
+result = "unsupported"
+detail = "Void meiyerditch.npc-spawns.toml: no myq3_dog_stray_02 row. stray_dog_meiyerditch_2 in bounds: line 121 (3636,3284 -> local 52,20), line 122 (3641,3301 -> local 57,37); both match. Lines 117-120 fall outside z (line 120 at z 3261). Bounds 3584-3647 / 3264-3327 not found in the cited file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq3-paper"
+claim_hash = "720edee50c"
+result = "ok"
+detail = "Grep of ~/src/void finds no myq3_paper row, so the absence holds. Rows named papers_meiyerditch inside the square (x 3584-3647, z 3264-3327) are line 206 (3606,3273 -> local 22,9), line 207 (3624,3319 -> 40,55), line 208 (3628,3297 -> 44,33), line 209 (3631,3317 -> 47,53), line 210 (3632,3276 -> 48,12). None has a level field. Lines 200-205 are outside (z < 3264). Square bounds 56*64=3584..3647 and 51*64=3264..3327 are arithmetic, not stated in the source. Read from the working-tree copy of the Void file; the e235f58 blob was not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen1"
+claim_hash = "d99268c59e"
+result = "ok"
+detail = "Grep finds no myreque_pt3_female_citizen* name in ~/src/void, so the absence holds. In-square meiyerditch_citizen_meiyerditch_15 row: line 49 (3599,3285 -> local 15,21). Line 48 is outside (z 3209). No level field. Square bounds are arithmetic (56*64, 51*64). Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen10"
+claim_hash = "f76ce12284"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_24 rows: line 82 (3634,3269 -> 50,5) and line 83 (3638,3319 -> 54,55). Line 81 is outside (z 3201). No level field. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen2"
+claim_hash = "b1efd8c591"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_16 rows: line 51 (3601,3284 -> 17,20), line 52 (3630,3308 -> 46,44), line 53 (3636,3280 -> 52,16). Line 50 is outside (z 3204). No level field. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen3"
+claim_hash = "06302b7866"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_17 rows: line 57 (3603,3285 -> 19,21), line 58 (3632,3265 -> 48,1), line 59 (3634,3310 -> 50,46). Lines 54-56 are outside (z 3189, 3200, 3213); line 56 has level = 1 but is outside. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen4"
+claim_hash = "5762896c74"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_18 rows: line 62 (3605,3284 -> 21,20), line 63 (3624,3271 -> 40,7). Lines 60-61 are outside (z 3215, 3233). No level field. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen5"
+claim_hash = "95c6fa9c4a"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_19 row: line 67 (3607,3285 -> 23,21), no level field. Lines 64-65 are outside (z 3184, 3207); line 66 has level = 1 but z 3219 is outside. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen6"
+claim_hash = "772b47bf22"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_20 row: line 69 (3602,3275 -> 18,11), no level field. Line 68 is outside (z 3212). Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen7"
+claim_hash = "257cb86b1d"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_21 row: line 72 (3611,3285 -> 27,21), no level field. Lines 70-71 are outside (z 3196, 3222). Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen8"
+claim_hash = "9b0fd2694a"
+result = "ok"
+detail = "No myreque_pt3_female_citizen* name anywhere in ~/src/void. In-square meiyerditch_citizen_meiyerditch_22 rows: line 74 (3596,3265 -> 12,1) and line 75 (3621,3319 -> 37,55). Line 73 is outside (z 3189). No level field. Square bounds are arithmetic. Working-tree copy read; e235f58 blob not separately checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-citizen9"
+claim_hash = "94484a4386"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows in file. meiyerditch_citizen_meiyerditch_23 at lines 77-80: (3603,3266)->19,2; (3635,3271)->51,7; (3638,3296)->54,32; (3640,3286)->56,22 local (square origin 3584,3264). No level fields on these rows. Numbers 19,2 51,7 54,32 56,22 and lines 77-80 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-huddled1"
+claim_hash = "9154cc2f0d"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_25 line 86: (3641,3278)->57,14 local. No level field. Numbers 57,14 and line 86 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-female-huddled2"
+claim_hash = "621fab56ca"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_26 line 89: (3595,3264)->11,0; line 90: (3620,3321)->36,57 local. No level fields. Numbers 11,0 36,57 and lines 89-90 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen1"
+claim_hash = "86b5c7602c"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_3 line 8: (3615,3283)->31,19; line 9: (3632,3286)->48,22 local. No level fields. Numbers 31,19 48,22 and lines 8-9 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen2"
+claim_hash = "b9fe99b7cd"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_4 line 10: (3610,3272)->26,8; line 11: (3631,3300)->47,36 local. No level fields. Numbers 26,8 47,36 and lines 10-11 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen3"
+claim_hash = "fccc877f86"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_5 line 14: (3628,3283)->44,19; line 15: (3642,3282)->58,18 local. No level fields. Numbers 44,19 58,18 and lines 14-15 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen4"
+claim_hash = "6df9fff9ca"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_6 line 17: (3616,3273)->32,9; line 18: (3621,3284)->37,20; line 19: (3632,3299)->48,35 local. No level fields. Numbers 32,9 37,20 48,35 and lines 17-19 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen5"
+claim_hash = "4dd8c418d3"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_7 line 22: (3623,3283)->39,19; line 23: (3638,3317)->54,53 local. No level fields. Numbers 39,19 54,53 and lines 22-23 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen6"
+claim_hash = "0643cd4f8b"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_8 line 26: (3600,3280)->16,16; line 27: (3624,3281)->40,17 local. No level fields. Numbers 16,16 40,17 and lines 26-27 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen7"
+claim_hash = "493a51bd3d"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58 (working-tree copy; e235f58 not compared): no myreque_* rows. meiyerditch_citizen_meiyerditch_9 line 31: (3605,3268)->21,4; line 32: (3627,3281)->43,17; line 33: (3631,3325)->47,61 local. No level fields. Numbers 21,4 43,17 47,61 and lines 31-33 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-citizen8"
+claim_hash = "8ebab6e1d8"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml line 37: { id = meiyerditch_citizen_meiyerditch_10, x = 3629, y = 3280 } -> local 45,16. Lines 34-36 are outside z 3264-3327. No myreque_pt3_male_citizen8 row anywhere in the file (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-huddled1"
+claim_hash = "91693b6155"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 43: meiyerditch_citizen_meiyerditch_13, x = 3621, y = 3325 -> local 37,61. Lines 41-42 are outside the square. No myreque_pt3_male_huddled1 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-male-huddled2"
+claim_hash = "ae72ffa0cb"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 47: meiyerditch_citizen_meiyerditch_14, x = 3622, y = 3325 -> local 38,61. Lines 44-46 are outside the square. No myreque_pt3_male_huddled2 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-female-flying-ns-vyrewatch-2"
+claim_hash = "4f7c78157d"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 157-161, vyrewatch_meiyerditch_9: line 157 (3593,3281,lvl1) -> 1:9,17; line 158 (3617,3307,lvl1) -> 1:33,43; line 159 (3641,3315,lvl1) -> 1:57,51; line 160 (3644,3275,lvl1) -> 1:60,11; line 161 (3628,3324,lvl2) -> 2:44,60. Lines 154-156 are outside the square. Count 5 matches. No sang_myq3_female_flying_ns_vyrewatch_2 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-female-flying-ns-vyrewatch-3"
+claim_hash = "e3f8f16d58"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 164-169, vyrewatch_meiyerditch_10: line 164 (3596,3307,lvl1) -> 1:12,43; line 165 (3603,3305,lvl1) -> 1:19,41; line 166 (3621,3280,lvl1) -> 1:37,16; line 167 (3630,3298,lvl1) -> 1:46,34; line 168 (3636,3286,lvl1) -> 1:52,22; line 169 (3642,3323,lvl2) -> 2:58,59. Lines 162-163 are outside the square. Count 6 matches. No sang_myq3_female_flying_ns_vyrewatch_3 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-1"
+claim_hash = "4a0c0b0d85"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 172: vyrewatch_meiyerditch_11, x = 3614, y = 3287, lvl1 -> 1:30,23. Only in-square row for that id. No sang_myq3_male_flying_ns_vyrewatch_1 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-2"
+claim_hash = "f2278c45a3"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 176-182, vyrewatch_darkmeyer_5: line 176 (3591,3275,lvl1) -> 1:7,11; line 177 (3606,3280,lvl1) -> 1:22,16; line 178 (3629,3310,lvl1) -> 1:45,46; line 179 (3635,3267,lvl1) -> 1:51,3; line 180 (3643,3300,lvl1) -> 1:59,36; line 181 (3645,3285,lvl1) -> 1:61,21; line 182 (3598,3293,lvl2) -> 2:14,29. Lines 173-175 are outside the square. Count 7 matches. No sang_myq3_male_flying_ns_vyrewatch_2 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sang-myq3-male-flying-ns-vyrewatch-3"
+claim_hash = "774533189c"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml lines 185-186, vyrewatch_darkmeyer_6: line 185 (3601,3297,lvl1) -> 1:17,33; line 186 (3613,3290,lvl2) -> 2:29,26. Lines 183-184 are outside the square. Count 2 matches. No sang_myq3_male_flying_ns_vyrewatch_3 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-4813"
+claim_hash = "56a3ca714c"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 133: vyrewatch_meiyerditch, x = 3630, y = 3279, no level -> 0:46,15. Lines 131-132 are outside the square. No vyrewatch_4813 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-4815"
+claim_hash = "b2b7249328"
+result = "ok"
+detail = "void meiyerditch.npc-spawns.toml line 141: vyrewatch_meiyerditch_3, x = 3636, y = 3270, no level -> 0:52,6. Lines 137-140 are outside the square. No vyrewatch_4815 row (grep: no match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vyrewatch-4827"
+claim_hash = "ffe9a642aa"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml @ e235f58 (main HEAD). No row named vyrewatch_4827 anywhere in the file. Rows named vyrewatch_meiyerditch_6 at line 149 {x=3631, y=3305, no level} = local 47,41 and line 150 {x=3620, y=3269, level=1} = local 1:36,5, both inside the square. Square bounds 3584-3647 / 3264-3327 are 56*64 and 51*64; the source does not state them. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

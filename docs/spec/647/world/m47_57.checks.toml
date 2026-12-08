@@ -1,0 +1,169 @@
+[[checks]]
+fact = "npc-0-47-57-saltfish"
+claim_hash = "a231c1ae12"
+result = "ok"
+detail = "content/289/maps/n47_57.jm2 line 18: '0 42 56: 0_47_57_saltfish'. It is the only saltfish row in the file, so the count of 1 at [0:42,56] matches. The 289 file is cited on purpose as later code, so it was not checked for source-late. Void has no saltfish row here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brawling-bandit"
+claim_hash = "fecde61097"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 lines 2,3,4,5,10,15: '0 21 53', '0 23 37', '0 24 47', '0 25 57', '0 29 35', '0 32 55' brawling_bandit. That is 6 rows, and the tiles match the claim exactly. No Void row for brawling_bandit is part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "acbb6a70f5"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 line 16: '0 41 43: giantrat' (1 at [0:41,43]). Line 17 '0 41 47: giantrat1' is a separate name and is not counted here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "598bcb915c"
+result = "ok"
+detail = "content/289/maps/n47_57.jm2 line 17: '0 41 47: giantrat1' (the only 289 spawn of giantrat1; the file has 18 lines). Matches 289 1 at level 0, tile [41,47]. No Void source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-heather"
+claim_hash = "cf5f873b38"
+result = "ok"
+detail = "Numbers: 289 count 1, Void count 1, 31, 52, line 45, level 0. 289 n47_57.jm2 line 14 '0 31 52: black_heather'. Void line 45 is 3039,3700, local 31,52 (only black_heather row in the square)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-donny-the-lad"
+claim_hash = "a6e7ae1f3a"
+result = "ok"
+detail = "Numbers: 289 count 1, Void count 1, 30, 47, line 46, level 0. 289 n47_57.jm2 line 12 '0 30 47: donny_the_lad'. Void line 46 is 3038,3695, local 30,47."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fat-tony"
+claim_hash = "540c927871"
+result = "ok"
+detail = "Numbers: 289 count 1, Void count 1, 28, 59, line 50, level 0. 289 n47_57.jm2 line 8 '0 28 59: fat_tony'. Void line 50 is 3036,3707, local 28,59."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-bandit"
+claim_hash = "72d229fc32"
+result = "ok"
+detail = "Numbers: 289 count 4, Void count 4, levels 0. 289 guard_bandit at 0:28,24 (line 7), 0:29,13 (line 9), 0:30,22 (line 11), 0:31,12 (line 13). Void guard_bandit at local 29,21 (line 41, 3037,3669), 29,24 (line 42, 3037,3672), 30,11 (line 43, 3038,3659), 30,14 (line 44, 3038,3662)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-wilderness-bandit-camp"
+claim_hash = "1558dbec8a"
+result = "ok"
+detail = "Numbers: Void count 1, 26, 53, line 48. Void line 48 is 3034,3701, local 26,53. 289 has no mysterious_ghost_wilderness_bandit_camp (no matching line in n47_57.jm2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-neil"
+claim_hash = "154a522e75"
+result = "ok"
+detail = "Void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml line 18: { id = \"neil\", x = 3026, y = 3707 } -> local 18,59 (3026-3008, 3707-3648); it is the only neil row, so Void 1 holds. 289 content/289/maps/n47_57.jm2 has 18 spawn lines and none is named neil. Read the working-tree copy of the Void file; Bash was unavailable so e235f58 was not checked with git show, though the line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-noterazzo"
+claim_hash = "aa02c1c60b"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 line 1: '0 17 53: noterazzo' (289 1, level 0, 17,53). Void npc-spawns.toml line 51: { id = \"noterazzo\", x = 3025, y = 3701 } -> local 17,53; the only noterazzo row (Void 1). Working-tree copy of the Void file; e235f58 not checked with git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-speedy-keith"
+claim_hash = "9856763697"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 line 6: '0 27 48: speedy_keith' (289 1, 0:27,48). Void npc-spawns.toml line 47: { id = \"speedy_keith\", x = 3035, y = 3696 } -> local 27,48 (Void 1). Working-tree copy of the Void file; e235f58 not checked with git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cheese"
+claim_hash = "4cbc117aa5"
+result = "ok"
+detail = "289 content/289/maps/o47_57.jm2 line 2: '0 31 59: cheese 1' (289 1, 0:31,59). Void item-spawns.toml line 12: { id = \"cheese\", x = 3039, y = 3707, delay = 100 } -> local 31,59; only cheese row (Void 1); delay = 100 matches. Working-tree copy of the Void file; e235f58 not checked with git (Bash unavailable). Both sources are non-2011 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tomato"
+claim_hash = "24d2f822aa"
+result = "ok"
+detail = "289 content/289/maps/o47_57.jm2 line 1: '0 31 58: tomato 1' (289 1, 0:31,58). Void item-spawns.toml line 11: { id = \"tomato\", x = 3039, y = 3706, delay = 100 } -> local 31,58; only tomato row (Void 1); delay = 100 matches. Working-tree copy of the Void file; e235f58 not checked with git (Bash unavailable). Both sources are non-2011 code, judged only on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bandit"
+claim_hash = "3b1d20ac97"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 lines 1-18 have no row named bandit. Brawling_bandit rows are at 0 21 53 (line 2), 0 23 37 (line 3), 0 24 47 (line 4), 0 25 57 (line 5), 0 29 35 (line 10), 0 32 55 (line 15), which is 6 rows at the claimed coordinates. Void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npc-spawns.toml@e235f58 has no row named bandit. Rows bandit_bandit_camp_wilderness are at lines 35-40 (3029,3701 / 3031,3685 / 3031,3705 / 3032,3695 / 3037,3683 / 3040,3702), which convert to local 21,53 / 23,37 / 23,57 / 24,47 / 29,35 / 32,54 with origin 3008,3648. Void rows have no level field, so no level prefix applies. Numbers checked: 21,53 23,37 23,57 24,47 29,35 32,54 32,55 25,57 24,47 6 rows, lines 35-40, level 0. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bandit-bandit-camp-wilderness"
+claim_hash = "4c7644eda0"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml@e235f58 lines 35-40 are the only bandit_bandit_camp_wilderness rows, so the count is 6. Local coordinates (origin 3008,3648): line 35 gives 21,53; line 36 gives 23,37; line 37 gives 23,57; line 38 gives 24,47; line 39 gives 29,35; line 40 gives 32,54. All are inside the square bounds. 289 content/289/maps/n47_57.jm2 has no row named bandit_bandit_camp_wilderness. It has 6 brawling_bandit rows at 0:21,53 0:23,37 0:24,47 0:25,57 0:29,35 0:32,55. Numbers checked: 6, 21,53, 23,37, 23,57, 24,47, 29,35, 32,54, lines 35-40, 6 rows. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-wilderness-bandit-camp"
+claim_hash = "41d25856d8"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml@e235f58 line 49 is fishing_spot_wilderness_bandit_camp at 3050,3704, which gives local 42,56 with origin 3008,3648. It is the only such row, so the count is 1. 289 content/289/maps/n47_57.jm2 line 18 is 0 42 56: 0_47_57_saltfish, which is 1 row at level 0 42,56 and has no row named fishing_spot_wilderness_bandit_camp. Numbers checked: 1, 42,56, line 49, level 0. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "84793abb49"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml@e235f58 line 16 is giant_rat at 3049,3691, which gives local 41,43 with origin 3008,3648. It is the only giant_rat row, so the count is 1. 289 content/289/maps/n47_57.jm2 line 16 is 0 41 43: giantrat (1 row, level 0) and has no row named giant_rat. Numbers checked: 1, 41,43, line 16, level 0. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-wilderness"
+claim_hash = "5f7ec1fe66"
+result = "ok"
+detail = "Void wilderness_bandit_camp.npc-spawns.toml@e235f58 line 17 is giant_rat_wilderness at 3049,3695, which gives local 41,47 with origin 3008,3648. It is the only such row, so the count is 1. 289 content/289/maps/n47_57.jm2 line 17 is 0 41 47: giantrat1 (1 row, level 0) and has no row named giant_rat_wilderness. Numbers checked: 1, 41,47, line 17, level 0. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-secret-ghost3"
+claim_hash = "f290163177"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 has no row named secret_ghost3. Void wilderness_bandit_camp.npc-spawns.toml@e235f58 has no row named secret_ghost3. Its mysterious_ghost_wilderness_bandit_camp row is at line 48, 3034,3701, which gives local 26,53 with origin 3008,3648. Numbers checked: 26,53, line 48. All match. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilderness-capeseller-7"
+claim_hash = "1d0d7413a3"
+result = "ok"
+detail = "289 content/289/maps/n47_57.jm2 lines 1-18 have no row named wilderness_capeseller_7. A grep of ~/src/void/data finds no capeseller rows at all. The claim is a negative and matches both sources. Code source, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

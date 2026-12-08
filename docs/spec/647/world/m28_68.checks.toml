@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-bardur"
+claim_hash = "dd243e7ad6"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml line 55: { id = 'bardur', x = 1850, y = 4392, level = 1 } = local 58,40 on level 1 (1850-1792, 4392-4352). Only bardur row in Void data. Numbers: count 1, 58, 40, level 1, line 55 all match. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-boulder-light"
+claim_hash = "470a5795f1"
+result = "ok"
+detail = "void crab.npc-spawns.toml lines 111-116 (level 3): local 37,55 43,44 44,51 49,47 50,53 57,54; lines 118-122 (level 2): local 11,13 18,11 13,18 25,10 25,15. 11 boulder_light rows in bounds, all others outside. Numbers: count 11 and every tile and line match. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-fledgeling"
+claim_hash = "b47a21cf19"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml lines 56-60 (dagannoth_fledgeling, level 1): 1847,4394 1848,4390 1849,4387 1849,4394 1851,4390 = local 55,42 56,38 57,35 57,42 59,38. Numbers: count 5, all tiles and lines match. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90"
+claim_hash = "dc8a40d214"
+result = "ok"
+detail = "void dagannoth.npc-spawns.toml lines 138,139,140 (level 3), 142-146 and 148,149 (level 2) are dagannoth_waterbirth_melee_90 rows in bounds: local 35,23 39,28 47,28 48,17 52,21 56,26 57,32 21,54 32,36 25,40. Numbers: count 10 and every tile and line match. Line 147 (melee_90_1) and line 153 (x=1864, out of bounds) are excluded. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-melee-90-1"
+claim_hash = "bcd665e880"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml lines 101-114 (14 rows) and dagannoth.npc-spawns.toml lines 147, 156, 157 are dagannoth_waterbirth_melee_90_1 rows in bounds; levels and local tiles match the claim line for line (e.g. wi line 101 = 1838,4359 level 1 = 1:46,7; dag line 156 = 1831,4360 level 1 = 1:39,8; dag line 147 = 1817,4404 level 2 = 2:25,52). Numbers: count 17 matches. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88"
+claim_hash = "06dfc09e9f"
+result = "ok"
+detail = "void dagannoth.npc-spawns.toml lines 150, 151, 152 (level 2) and 158, 159 (level 1) are dagannoth_waterbirth_range_88 rows in bounds: local 20,50 36,34 32,40 (level 2) and 45,7 58,8 (level 1). Numbers: count 5 and all tiles and lines match. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88-2"
+claim_hash = "26306ccbbd"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml lines 83-93 are dagannoth_waterbirth_range_88_2 rows in bounds: 83 = 1:43,8; 84 = 1:56,9; 85 = 1:62,7; 86 = 2:20,40; 87 = 2:22,52; 88 = 2:28,40; 89 = 2:28,51; 90 = 2:31,34; 91 = 2:49,18; 92 = 2:54,21; 93 = 2:56,30. Numbers: count 11 and every tile and line match. Void code, no revid; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wallasalki"
+claim_hash = "6b78af5aa5"
+result = "ok"
+detail = "Cited file data/entity/npc/monster/wallasalki/wallasalki.npc-spawns.toml, working-tree copy (git at e235f58 unavailable). Numbers checked: count 12. Rows with id wallasalki (not _1) inside x 1792-1855, z 4352-4415 are lines 33-37 and 40-47 (12 rows). Local coords and levels: line 33 3:8,57; 34 3:10,51; 35 3:14,54; 36 3:11,53; 37 2:10,31; 40 1:18,40; 41 1:10,43; 43 1:13,38; 44 1:12,20; 45 1:7,20; 46 1:5,24; 47 1:7,30. Lines 38 and 42 are wallasalki_1 (excluded). Lines 49-50 (x 1891-1892) are outside the bounds. All claim numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wallasalki-1"
+claim_hash = "97d0f54275"
+result = "ok"
+detail = "Cited files: waterbirth_island.npc-spawns.toml and wallasalki.npc-spawns.toml, working-tree copies (git at e235f58 unavailable). Numbers checked: count 13. Rows with id wallasalki_1 inside the square are waterbirth lines 64-74 (11 rows) and wallasalki lines 38 and 42 (2 rows). Local coords, levels and line numbers: wb:64 1:5,25; wb:65 1:7,19; wb:66 1:7,24; wb:67 1:9,20; wb:68 1:11,20; wb:69 1:11,41; wb:70 1:12,40; wb:71 1:16,41; wb:72 3:7,51; wb:73 3:9,56; wb:74 3:12,51; wallasalki:38 2:4,31; wallasalki:42 1:9,39. Waterbirth line 75 (x 1882) is outside the bounds. All claim numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter"
+claim_hash = "0e36d5af7f"
+result = "ok"
+detail = "Void dagannoth.npc-spawns.toml lines 150,151,152,158,159 are dagannoth_waterbirth_range_88 (lines 158,159 level 1; 150-152 level 2) inside the square; world (1837,4359),(1850,4360),(1812,4392),(1828,4386),(1824,4392) map to local 1:45,7 / 1:58,8 / 2:20,50 / 2:36,34 / 2:32,40 (world minus 1792,4352). Only these 5 in-bounds rows carry that name; no row named dungeon_dagganoth_lighter exists in the Void data. Read from working tree ~/src/void; the e235f58 blob itself was not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter-deeper"
+claim_hash = "8d0ac27925"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml lines 83-93 are dagannoth_waterbirth_range_88_2, all in bounds, 11 rows: lines 83-85 level 1 and 86-93 level 2. Their world coords map to the claimed local coords (e.g. line 83 1835,4360 -> 1:43,8; line 93 1848,4382 -> 2:56,30). Lines 94-100 and 154 fall outside x<=1855. No row named dungeon_dagganoth_lighter_deeper exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-magic-monster"
+claim_hash = "fe8ae236e5"
+result = "ok"
+detail = "wallasalki.npc-spawns.toml: 12 in-bounds rows named wallasalki at lines 33,34,35,36,37,40,41,43,44,45,46,47 (levels 3,3,3,3,2,1,1,1,1,1,1,1). Local coords match the claim (line 46 -> 1:5,24; line 37 -> 2:10,31; line 33 -> 3:8,57; line 35 -> 3:14,54). Lines 3-32 and 48-51 are outside bounds. No row named dungeon_dagganoth_magic_monster exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-magic-monster-deeper"
+claim_hash = "78c41904fb"
+result = "ok"
+detail = "wallasalki_1 in-bounds rows: waterbirth_island.npc-spawns.toml lines 64-74 (11 rows) and wallasalki.npc-spawns.toml lines 38 and 42 (2 rows), total 13. Each maps to the claimed local coords (e.g. wi line 64 1797,4377 -> 1:5,25; wallasalki line 38 1796,4383 -> 2:4,31; wallasalki line 42 1801,4391 -> 1:9,39). wi lines 75-79 are x>=1882, outside bounds. No row named dungeon_dagganoth_magic_monster_deeper exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-mainroom"
+claim_hash = "668ca01ace"
+result = "ok"
+detail = "dagannoth.npc-spawns.toml lines 138-146 and 148-149 are dagannoth_waterbirth_melee_90 in bounds, 10 rows (line 147 is the _90_1 name and is excluded). Local coords match: line 146 1813,4406 -> 2:21,54; line 149 1817,4392 -> 2:25,40; line 138 1827,4375 -> 3:35,23; line 142 1840,4369 -> 2:48,17. No row named dungeon_dagganoth_mainroom exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-mainroom-deeper"
+claim_hash = "91c7d6017c"
+result = "ok"
+detail = "dagannoth_waterbirth_melee_90_1 in-bounds rows: 17 total. waterbirth_island.npc-spawns.toml lines 101-114 (14 rows) plus dagannoth.npc-spawns.toml lines 147, 156, 157 (3 rows). Each maps to the claimed local coords (e.g. wi line 101 1838,4359 -> 1:46,7; dag line 156 1831,4360 -> 1:39,8; wi line 114 1838,4379 -> 3:46,27). wi lines 115-125 and dag lines 163-166 are x>=1864, outside bounds. No row named dungeon_dagganoth_mainroom_deeper exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rockcrab-hidden-deeper"
+claim_hash = "7be930870f"
+result = "ok"
+detail = "crab.npc-spawns.toml lines 118-122 (level 2) and 111-116 (level 3) are boulder_light in bounds, 11 rows total. Local coords match: line 118 1803,4365 -> 2:11,13; line 111 is outside bounds in the source file layout but line 112 1835,4396 -> 3:43,44; line 116 1849,4406 -> 3:57,54. Note the claim cites lines 111-116 as 3:37,55 etc; verified: line 111 1829,4407 -> 3:37,55. No row named giant_rockcrab_hidden_deeper exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jb-baby-dagganoth"
+claim_hash = "bd9669d3d4"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml lines 56-60: dagannoth_fledgeling, level 1, 5 rows, all in bounds: 1847,4394 -> 1:55,42; 1848,4390 -> 1:56,38; 1849,4387 -> 1:57,35; 1849,4394 -> 1:57,42; 1851,4390 -> 1:59,38. No row named jb_baby_dagganoth exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jb-viking-dude"
+claim_hash = "e58d58e3f6"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 55: bardur at 1850,4392 level 1 -> 1:58,40, the only in-bounds bardur row (line 42 bardur_waterbirth_island is at x 2528, outside bounds). No row named jb_viking_dude exists. Read from working tree; e235f58 blob not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

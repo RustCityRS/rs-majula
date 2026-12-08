@@ -35,14 +35,29 @@ kind = "cache"
 ref = "loc:dugupsoil1_upass"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n33_72.jm2"
+
+[[sources]]
+id = "void-npc-disciple-of-iban-ibans-lair"
 kind = "void"
 ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n33_72.jm2"
+id = "void-npc-iban"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ibanmonk"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lord-iban-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-iban"
@@ -82,37 +97,41 @@ impl = "content/647/maps/l33_72.jm2:1"
 [[facts]]
 id = "npc-disciple-of-iban-ibans-lair"
 section = "spawns"
-claim = "Spawns of disciple_of_iban_ibans_lair: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
-sources = ["void-npc"]
+claim = "Spawns of disciple_of_iban_ibans_lair inside this mapsquare (world x 2112-2175, z 4608-4671; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:37,38 (line 16) 1:38,40 (line 17) 1:41,38 (line 18) 1:41,41 (line 19) 1:44,38 (line 20) 1:45,41 (line 21) 1:47,27 (line 22) 1:47,34 (line 23) 1:47,38 (line 24) 1:47,42 (line 25) 1:48,54 (line 26) 1:51,45 (line 27) 1:51,52 (line 28)]. The 289 map file for this square has no spawn named disciple_of_iban_ibans_lair; it has rows named ibanmonk (not disciple_of_iban_ibans_lair) at level:x,z [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 1:47,27 1:47,34 1:47,38 1:47,42 1:48,54 1:51,45 1:51,52] (13 rows in the file)"
+sources = ["s289-n", "void-npc-disciple-of-iban-ibans-lair"]
 status = "gap"
 see = "npcs/disciple_of_iban_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-iban"
 section = "spawns"
-claim = "Spawns of iban: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:21,39]; 289 [1:21,39]"
-sources = ["s289-n"]
+claim = "Spawns of iban inside this mapsquare (world x 2112-2175, z 4608-4671; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:21,39]"
+sources = ["s289-n", "void-npc-iban"]
 status = "gap"
 see = "npcs/iban"
 impl = "content/647/maps/n33_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:21,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ibanmonk"
 section = "spawns"
-claim = "Spawns of ibanmonk: 647 file 13, 289 13. Tiles (level:x,z): 647 [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]; 289 [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
-sources = ["s289-n"]
+claim = "Spawns of ibanmonk inside this mapsquare (world x 2112-2175, z 4608-4671; Void rows outside these bounds belong to other squares): 289 13. Tiles: 289 level:x,z [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
+sources = ["s289-n", "void-npc-ibanmonk"]
 status = "gap"
 see = "npcs/ibanmonk"
 impl = "content/647/maps/n33_72.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [1:37,38 1:38,40 1:41,38 1:41,41 1:44,38 1:45,41 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lord-iban-ibans-lair"
 section = "spawns"
-claim = "Spawns of lord_iban_ibans_lair: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:21,39]"
-sources = ["void-npc"]
+claim = "Spawns of lord_iban_ibans_lair inside this mapsquare (world x 2112-2175, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:21,39 (line 29)]. The 289 map file for this square has no spawn named lord_iban_ibans_lair; it has rows named iban (not lord_iban_ibans_lair) at level:x,z [1:21,39] (1 rows in the file)"
+sources = ["s289-n", "void-npc-lord-iban-ibans-lair"]
 status = "gap"
 see = "npcs/lord_iban_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

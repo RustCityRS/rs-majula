@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-giant"
+claim_hash = "5133d8e250"
+result = "ok"
+detail = "s289-n content/289/maps/n48_60.jm2 (whole file, 8 lines): giant at 0 22 9 (line 4), 0 32 35 (line 6), 0 38 14 (line 7), 0 45 14 (line 8) = 4 giant spawns, matching the claim. 289 is later code, not 2011 evidence; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kingscorpion"
+claim_hash = "9c41a3b9f9"
+result = "ok"
+detail = "s289-n content/289/maps/n48_60.jm2: line 1 '0 3 8: kingscorpion' and line 2 '0 18 1: kingscorpion' = 2 spawns at 0:3,8 and 0:18,1, matching the claim. 289 is later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "1860ff5276"
+result = "ok"
+detail = "s289-n content/289/maps/n48_60.jm2: line 3 '0 19 21: lesser_demon' and line 5 '0 22 29: lesser_demon' = 2 spawns at 0:19,21 and 0:22,29, matching the claim. 289 is later code, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bodyrune"
+claim_hash = "6e7b6f83ed"
+result = "ok"
+detail = "289 content/289/maps/o48_60.jm2 line 3: '0 19 25: bodyrune 15' (level 0, x 19, z 25). One row in this square, so count 1 at [0:19,25] matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-platebody"
+claim_hash = "6f79680559"
+result = "ok"
+detail = "289 o48_60.jm2 line 2: '0 13 19: steel_platebody 1' at [0:13,19]; count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hill-giant-5"
+claim_hash = "ee1245cff7"
+result = "ok"
+detail = "void wilderness.npc-spawns.toml@e235f58 line 87: hill_giant_5 x=3116 y=3858 -> local 44,18; only in-bounds row. 289 n48_60.jm2 has no spawn named hill_giant_5. Claim text as shown ends after that statement, so only the Void count/tile and the 289 absence were checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-body-rune"
+claim_hash = "fd2bcea724"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml line 74: body_rune amount=15 at x=3091,y=3865 = local 19,25, delay=100. Only body_rune row in the square (lines 98-100 are at x=3223+, line 5 is another file at 3021,3637). Numbers checked: 19, 25, 74 (line), 100 (delay), 1 (count). Void main = e235f58 per refs/heads/main; not confirmed with git show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "b02d27d02b"
+result = "ok"
+detail = "289 o48_60.jm2 line 1: '0 4 5: coins 21'; line 5: '0 36 19: coins 25'; so 289 count 2 at 0:4,5 and 0:36,19. Void item-spawns line 76: coins amount=21 at 3076,3845 = local 4,5, delay=100; line 75: coins at 3108,3859 = local 36,19, delay=100. Other Void coins rows are outside the square (lines 41-43, 57-62, 155-156). Numbers checked: 2 (289 count), 2 (Void count), 4, 5, 36, 19, 75, 76 (lines), 100 (delay), 0 (level). Void main = e235f58 per refs/heads/main; not confirmed with git show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-platebody"
+claim_hash = "1f46db769b"
+result = "ok"
+detail = "Void item-spawns line 78: iron_platebody at x=3085,y=3859 = local 13,19, delay=1000. Only iron_platebody row in the item-spawns file. Numbers checked: 13, 19, 78 (line), 1000 (delay), 1 (count). Void main = e235f58 per refs/heads/main; not confirmed with git show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-staff-of-earth"
+claim_hash = "62391767a8"
+result = "ok"
+detail = "289 o48_60.jm2 line 4: '0 28 22: staff_of_earth 1' (289 count 1 at 0:28,22). Void item-spawns line 77: staff_of_earth at x=3100,y=3862 = local 28,22, delay=2000; only staff_of_earth row in the file. Numbers checked: 1 (289 count), 1 (Void count), 28, 22, 77 (line), 2000 (delay), 0 (level). Void main = e235f58 per refs/heads/main; not confirmed with git show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "e1ae94c7e7"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 85: hill_giant_3 at x=3104,y=3875 -> local 32,35 (3104-3072, 3875-3840). Only Void hill_giant_3 row inside the square (line 149 is at 3308,3661, outside). 289 n48_60.jm2 has no hill_giant_3; its rows 6-8 are giant. Numbers: 3072, 3135, 3840, 3903 (square bounds from filename n48_60, 64-tile squares), 32, 35, line 85, count 1 all match. Void file read from the working tree; its line numbers match the e235f58 citation."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4"
+claim_hash = "19167ca280"
+result = "ok"
+detail = "Void line 86: hill_giant_4 at 3110,3854 -> local 38,14. Only Void hill_giant_4 row in the square. 289 n48_60.jm2 has no hill_giant_4; rows 6-8 are giant. Numbers: 38, 14, line 86, count 1 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "07072d95da"
+result = "ok"
+detail = "289 n48_60.jm2 has no hill_giant_4690 (only kingscorpion, giant, lesser_demon rows). Void has no hill_giant_4690 row (grep of the file). Void line 85 is hill_giant_3 at 3104,3875 -> 32,35, as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4691"
+claim_hash = "0e8e5cf079"
+result = "ok"
+detail = "289 n48_60.jm2 has no hill_giant_4691 (rows 6-8 are giant). Void has no hill_giant_4691 row. Void line 86 is hill_giant_4 at 3110,3854 -> 38,14, as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4692"
+claim_hash = "d0325460cd"
+result = "ok"
+detail = "289 n48_60.jm2 has no hill_giant_4692 (rows 2, 4, 6 are kingscorpion, giant, giant). Void has no hill_giant_4692 row. Void line 87 is hill_giant_5 at 3116,3858 -> 44,18, as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4693"
+claim_hash = "22f209b981"
+result = "ok"
+detail = "289 n48_60.jm2 has no hill_giant_4693 (rows 6-8 are giant). Void has no hill_giant_4693 row. Void line 88 is hill_giant_6 at 3094,3849 -> 22,9, as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-6"
+claim_hash = "2ff8466959"
+result = "ok"
+detail = "Void line 88: hill_giant_6 at 3094,3849 -> local 22,9. Only Void hill_giant_6 row in the square. 289 n48_60.jm2 has no hill_giant_6; rows 4, 6-8 are giant at 22,9 / 32,35 / 38,14 / 45,14. Numbers: 22, 9, line 88, count 1 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-scorpion"
+claim_hash = "cea739d75b"
+result = "ok"
+detail = "Void lines 233 and 234: king_scorpion at 3075,3848 -> 3,8 and 3090,3841 -> 18,1. Lines 231-232 (3069,3836 and 3070,3829) fall outside the square and are correctly excluded. 289 n48_60.jm2 rows 1 and 2 are kingscorpion at 0 3 8 and 0 18 1. Numbers: 2 Void rows, 3,8, 18,1, lines 233 and 234 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "250e2fd726"
+result = "ok"
+detail = "Void line 83: lesser_demon_2 at 3094,3869 -> local 22,29. Only Void lesser_demon_2 row in the square (line 56 and line 154 are outside). 289 n48_60.jm2 has no lesser_demon_2; rows 3 and 5 are lesser_demon at 19,21 and 22,29. Numbers: 22, 29, line 83, count 1 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "3330709fc0"
+result = "ok"
+detail = "Void line 84: lesser_demon_4 at 3091,3861 -> local 19,21. Only Void lesser_demon_4 row in the square (line 58 is outside). 289 n48_60.jm2 has no lesser_demon_4; rows 3 and 5 are lesser_demon at 19,21 and 22,29. Numbers: 19, 21, line 84, count 1 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "0b8f6a8c7f"
+result = "ok"
+detail = "289 content/289/maps/n48_60.jm2 has two spawn rows, line 3 '0 19 21: lesser_demon' and line 5 '0 22 29: lesser_demon'. No row is named lesser_demon_4694. Void data/area/wilderness/wilderness.npc-spawns.toml line 83 is '{ id = \"lesser_demon_2\", x = 3094, y = 3869 }' under the '# 12348' comment, which is local 22,29 for square 48,60 (3094-3072=22, 3869-3840=29). No Void row is named lesser_demon_4694. Read from the working tree, not pinned to e235f58. Rows carry no level field. Numbers checked: 4694 absent, 0, 19, 21, 22, 29, 83, 2 rows; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "349ac6a42b"
+result = "ok"
+detail = "289 content/289/maps/n48_60.jm2 has two spawn rows, line 3 '0 19 21: lesser_demon' and line 5 '0 22 29: lesser_demon'. No row is named lesser_demon_4696. Void data/area/wilderness/wilderness.npc-spawns.toml line 84 is '{ id = \"lesser_demon_4\", x = 3091, y = 3861 }' under the '# 12348' comment, which is local 19,21 for square 48,60 (3091-3072=19, 3861-3840=21). No Void row is named lesser_demon_4696. Read from the working tree, not pinned to e235f58. Rows carry no level field. Numbers checked: 4696 absent, 0, 19, 21, 84, 2 rows; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

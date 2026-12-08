@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-azzanadra-jaldraocht-pyramid"
+claim_hash = "603633704d"
+result = "ok"
+detail = "Void e235f58 jaldraocht_pyramid.npc-spawns.toml line 80: { id = azzanadra_jaldraocht_pyramid, x = 3233, y = 9317, members = true }. It is the only row with this id, so count 1. Local tile 3233-3200=33, 9317-9280=37, giving [33,37]. Numbers checked: 1, 33, 37, 80 all match. The square bounds 3200-3263 and 9280-9343 are from the claim header, not the file; 3233 and 9317 fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy"
+claim_hash = "3858ed2e25"
+result = "ok"
+detail = "Void e235f58 jaldraocht_pyramid.npc-spawns.toml lines 7-20 are the mummy rows inside x 3200-3263, z 9280-9343; lines 2-6 are at x 2764-2832 and fall outside. Lines 7-20 give 14 rows, each matching the claimed local tile: line 7 1,13; 8 5,23; 9 6,48; 10 7,30; 11 11,4; 12 20,9; 13 24,54; 14 49,6; 15 51,23; 16 52,47; 17 52,52; 18 55,35; 19 61,16; 20 61,26. Numbers checked: 14 and all 28 coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-2"
+claim_hash = "94a82715e4"
+result = "ok"
+detail = "Void e235f58 jaldraocht_pyramid.npc-spawns.toml lines 28-36 are the mummy_2 rows inside the square; lines 21-27 are at x 2762-2900 and fall outside. Lines 28-36 give 9 rows matching the claimed local tiles: line 28 5,49; 29 10,12; 30 21,30; 31 25,43; 32 43,30; 33 46,10; 34 55,21; 35 55,41; 36 61,51. Numbers checked: 9 and all 18 coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female"
+claim_hash = "2b03ebe72f"
+result = "ok"
+detail = "Void e235f58 jaldraocht_pyramid.npc-spawns.toml lines 44-53 are the mummy_female rows inside the square; lines 37-43 are at x 2771-2926 and fall outside. Lines 44-53 give 10 rows matching the claimed local tiles: line 44 4,29; 45 14,53; 46 19,17; 47 39,20; 48 40,6; 49 40,50; 50 45,26; 51 50,36; 52 50,37; 53 57,10. Numbers checked: 10 and all 20 coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-female-2"
+claim_hash = "e9a5696c49"
+result = "ok"
+detail = "Void e235f58 jaldraocht_pyramid.npc-spawns.toml lines 67-79 are the mummy_female_2 rows inside the square; lines 54-66 are at x 2761-2864 and fall outside. Lines 67-79 give 13 rows matching the claimed local tiles: line 67 2,3; 68 6,53; 69 9,19; 70 19,21; 71 26,5; 72 27,23; 73 28,13; 74 29,53; 75 37,13; 76 46,41; 77 56,16; 78 60,5; 79 62,37. Numbers checked: 13 and all 26 coordinates match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-azzanadra"
+claim_hash = "288d8705a8"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58 line 80: { id = \"azzanadra_jaldraocht_pyramid\", x = 3233, y = 9317, members = true }. No row is named azzanadra. Local tile = (3233-3200, 9317-9280) = [33,37]. The row has no level field, so no level prefix. Numbers checked: 33, 37, line 80 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-5-on-fire"
+claim_hash = "631663eef7"
+result = "ok"
+detail = "void data/area/kharidian_desert/jaldraocht_pyramid/jaldraocht_pyramid.npc-spawns.toml@e235f58: no row is named scab_mummy_5_on_fire. Rows named mummy with world x 3200-3263, z 9280-9343 are on lines 7-20, 14 rows, local tiles: [1,13] L7, [5,23] L8, [6,48] L9, [7,30] L10, [11,4] L11, [20,9] L12, [24,54] L13, [49,6] L14, [51,23] L15, [52,47] L16, [52,52] L17, [55,35] L18, [61,16] L19, [61,26] L20. None of these rows has a level field. Lines 2-6 are outside the square and are excluded. Numbers checked: 14 rows, lines 7-20, every coordinate pair match."
+checked = "2026-12-08"
+by = "haiku-5.5"

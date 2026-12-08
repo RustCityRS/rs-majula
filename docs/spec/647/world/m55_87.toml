@@ -135,7 +135,42 @@ kind = "cache"
 ref = "loc:lunar_little_flowers_3"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-agility-assistant-circus"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crcs-agility-assistant"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crcs-magic-assistant"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crcs-ranged-assistant"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crcs-ringmaster-inside"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-magic-assistant-circus"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ranged-assistant-circus"
+kind = "void"
+ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ringmaster-circus"
 kind = "void"
 ref = "data/activity/circus/circus.npc-spawns.toml@e235f58"
 
@@ -303,75 +338,83 @@ impl = "content/647/maps/l55_87.jm2:1"
 [[facts]]
 id = "npc-agility-assistant-circus"
 section = "spawns"
-claim = "Spawns of agility_assistant_circus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:30,38]"
-sources = ["void-npc"]
+claim = "Spawns of agility_assistant_circus inside this mapsquare (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:30,38 (line 2)]"
+sources = ["void-npc-agility-assistant-circus"]
 status = "gap"
 see = "npcs/agility_assistant_circus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crcs-agility-assistant"
 section = "spawns"
-claim = "Spawns of crcs_agility_assistant: 647 file 1. Tiles (level:x,z): 647 [2:30,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named crcs_agility_assistant; it has rows named agility_assistant_circus (not crcs_agility_assistant) at Void local x,z (level: prefix only where the Void row has a level field) [2:30,38 (line 2)]"
+sources = ["void-npc-crcs-agility-assistant"]
+status = "gap"
 see = "npcs/crcs_agility_assistant"
 impl = "content/647/maps/n55_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:30,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crcs-magic-assistant"
 section = "spawns"
-claim = "Spawns of crcs_magic_assistant: 647 file 1. Tiles (level:x,z): 647 [0:39,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named crcs_magic_assistant; it has rows named magic_assistant_circus (not crcs_magic_assistant) at Void local x,z (level: prefix only where the Void row has a level field) [39,36 (line 3)]"
+sources = ["void-npc-crcs-magic-assistant"]
+status = "gap"
 see = "npcs/crcs_magic_assistant"
 impl = "content/647/maps/n55_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crcs-ranged-assistant"
 section = "spawns"
-claim = "Spawns of crcs_ranged_assistant: 647 file 1. Tiles (level:x,z): 647 [0:21,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named crcs_ranged_assistant; it has rows named ranged_assistant_circus (not crcs_ranged_assistant) at Void local x,z (level: prefix only where the Void row has a level field) [21,23 (line 4)]"
+sources = ["void-npc-crcs-ranged-assistant"]
+status = "gap"
 see = "npcs/crcs_ranged_assistant"
 impl = "content/647/maps/n55_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crcs-ringmaster-inside"
 section = "spawns"
-claim = "Spawns of crcs_ringmaster_inside: 647 file 1. Tiles (level:x,z): 647 [0:30,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named crcs_ringmaster_inside; it has rows named ringmaster_circus (not crcs_ringmaster_inside) at Void local x,z (level: prefix only where the Void row has a level field) [30,30 (line 5)]"
+sources = ["void-npc-crcs-ringmaster-inside"]
+status = "gap"
 see = "npcs/crcs_ringmaster_inside"
 impl = "content/647/maps/n55_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-magic-assistant-circus"
 section = "spawns"
-claim = "Spawns of magic_assistant_circus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,36]"
-sources = ["void-npc"]
+claim = "Spawns of magic_assistant_circus inside this mapsquare (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,36 (line 3)]"
+sources = ["void-npc-magic-assistant-circus"]
 status = "gap"
 see = "npcs/magic_assistant_circus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ranged-assistant-circus"
 section = "spawns"
-claim = "Spawns of ranged_assistant_circus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,23]"
-sources = ["void-npc"]
+claim = "Spawns of ranged_assistant_circus inside this mapsquare (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,23 (line 4)]"
+sources = ["void-npc-ranged-assistant-circus"]
 status = "gap"
 see = "npcs/ranged_assistant_circus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ringmaster-circus"
 section = "spawns"
-claim = "Spawns of ringmaster_circus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,30]"
-sources = ["void-npc"]
+claim = "Spawns of ringmaster_circus inside this mapsquare (world x 3520-3583, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,30 (line 5)]"
+sources = ["void-npc-ringmaster-circus"]
 status = "gap"
 see = "npcs/ringmaster_circus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

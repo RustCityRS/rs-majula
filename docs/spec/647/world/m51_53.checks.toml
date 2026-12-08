@@ -1,0 +1,417 @@
+[[checks]]
+fact = "take-jug-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "Interaction claim only: KB Controls - Inventory (wayback 2010-01-24, before build date) says 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) lists 'On an item on the ground: Take' as the default action. Neither names the jug. Respawn time and full-inventory message are not covered by these sources and are not part of the interaction fact as written."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-donkey-bartender"
+claim_hash = "60ca6060c7"
+result = "ok"
+detail = "289 n51_53.jm2 line 1: '0 4 1: donkey_bartender' (1 spawn at 0:4,1). Matches the claim's 289 count and tile. No Void claim in this entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnomepilot"
+claim_hash = "95ecb55e6a"
+result = "ok"
+detail = "289 n51_53.jm2 line 9: '0 57 39: gnomepilot' (1 spawn at 0:57,39). Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard1"
+claim_hash = "df75af00c7"
+result = "ok"
+detail = "289 n51_53.jm2 guard1 lines: line 3 '0 7 36', line 4 '0 9 38', line 5 '0 11 30', line 6 '0 11 36'. Four spawns, matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tailorp"
+claim_hash = "427b4e717a"
+result = "ok"
+detail = "289 n51_53.jm2 line 8: '0 17 6: tailorp'. Level 0, local x,z = [17,6]. Single 289 spawn, matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-display-tea"
+claim_hash = "aaa7e1bae3"
+result = "ok"
+detail = "content/289/maps/o51_53.jm2 line 1: '0 7 21: display_tea 1' (level 0, x 7, z 21, count 1). Matches the claim: 1 spawn at [0:7,21]. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-empty"
+claim_hash = "3fa486f7cb"
+result = "ok"
+detail = "content/289/maps/o51_53.jm2 line 2: '0 8 17: jug_empty 1' (level 0, x 8, z 17, count 1). Matches the claim: 1 spawn at [0:8,17]. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-raccoon-brown"
+claim_hash = "12b96e68a2"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml, lines 343 (x3307,z3417 -> local 43,25) and 344 (x3310,z3412 -> local 46,20), both inside 3264-3327 / 3392-3455; count 2 matches. Void file read from working tree because git is unavailable here, so e235f58 is not confirmed; cited line numbers match. s289 content/289/maps/n51_53.jm2 has 9 spawn lines (1-9), none named baby_raccoon_brown, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-grey"
+claim_hash = "353cc50eea"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, lines 333 (x3306,z3412 -> local 42,20) and 334 (x3313,z3418 -> local 49,26), both inside the square; count 2 matches. Working-tree read, e235f58 not confirmed; line numbers match. s289 n51_53.jm2 (9 lines) has no baby_raccoon_grey, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-red"
+claim_hash = "cf883458f4"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, lines 345 (x3308,z3408 -> local 44,16) and 346 (x3312,z3413 -> local 48,21), both inside the square; count 2 matches. Working-tree read, e235f58 not confirmed; line numbers match. s289 n51_53.jm2 (9 lines) has no baby_raccoon_red, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-cream"
+claim_hash = "e576fe0216"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, line 332 (x3314,z3440 -> local 50,48) inside the square; count 1 matches. Working-tree read, e235f58 not confirmed; line number matches. s289 n51_53.jm2 (9 lines) has no baby_squirrel_cream, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-golden"
+claim_hash = "52a51dbb8a"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, line 347 (x3305,z3439 -> local 41,47) inside the square; count 1 matches. Working-tree read, e235f58 not confirmed; line number matches. s289 n51_53.jm2 (9 lines) has no baby_squirrel_golden, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-grey"
+claim_hash = "78546feb33"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, line 349 (x3306,z3444 -> local 42,52) inside the square; count 1 matches. Working-tree read, e235f58 not confirmed; line number matches. s289 n51_53.jm2 (9 lines) has no baby_squirrel_grey, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-orange"
+claim_hash = "22b89fa6f9"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, line 350 (x3310,z3439 -> local 46,47) inside the square; count 1 matches. Working-tree read, e235f58 not confirmed; line number matches. s289 n51_53.jm2 (9 lines) has no baby_squirrel_orange, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-white"
+claim_hash = "db2ce6b01a"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml, line 348 (x3313,z3446 -> local 49,54) inside the square; count 1 matches. Working-tree read, e235f58 not confirmed; line number matches. s289 n51_53.jm2 (9 lines) has no baby_squirrel_white, so the gap holds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-2"
+claim_hash = "90c57306e8"
+result = "ok"
+detail = "Void tree_gnome_stronghold.npc-spawns.toml@e235f58 line 5 is butterfly_2 at x=3280,y=3422; local 3280-3264=16, 3422-3392=30 -> [16,30 (line 5)]. It is the only butterfly_2 row inside the square (other butterfly_2 rows are at x<3264 or z>3455). 289 n51_53.jm2 has no butterfly_2 line (lines 5-9 are guard1, guard1, dimintheis, tailorp, gnomepilot). Numbers: 16, 30, line 5, Void 1, bounds 3264-3327/3392-3455 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dimintheis"
+claim_hash = "dd4996e4ff"
+result = "ok"
+detail = "289 n51_53.jm2 line 7: '0 15 12: dimintheis' (level 0, 15,12). Void varrock/varrock.npc-spawns.toml@e235f58 line 329: dimintheis x=3279,y=3404, members=true; local 15,12 -> [15,12 (line 329)]. It is the only dimintheis row. Numbers: 289 1, Void 1, 15, 12, line 329, level 0 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-varrock"
+claim_hash = "b95ce8954a"
+result = "ok"
+detail = "Void varrock/varrock.npc-spawns.toml@e235f58 guard_varrock rows inside the square: line 227 (3270,3428 -> local 6,36), line 228 (3276,3428 -> 12,36), line 229 (3278,3422 -> 14,30). All other guard_varrock rows have x<3264. 289 n51_53.jm2 has guard1 lines 3-6 and no guard_varrock line. Numbers: Void 3, 6,36, 12,36, 14,30, lines 227/228/229 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-varrock-2"
+claim_hash = "db1983f195"
+result = "ok"
+detail = "Void varrock/varrock.npc-spawns.toml@e235f58 line 234: guard_varrock_2 x=3276,y=3430; local 12,38 -> [12,38 (line 234)]. It is the only guard_varrock_2 row inside the square (line 230 at x=3175, 231 at x=3175, 232 at x=3211, 233 at x=3213 are outside). 289 n51_53.jm2 has no guard_varrock_2 line. Numbers: 12, 38, line 234, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-historian-minas"
+claim_hash = "b5f1f09e3e"
+result = "ok"
+detail = "Void varrock/varrock.npc-spawns.toml@e235f58 line 257: historian_minas x=3264,y=3455, level=1, members=true; local 0,63 with level prefix -> [1:0,63 (line 257)]. It is the only such row. 289 n51_53.jm2 has no historian_minas line. Numbers: 1, 0, 63, line 257, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hooknosed-jack"
+claim_hash = "445227e5ce"
+result = "ok"
+detail = "Void varrock/varrock.npc-spawns.toml@e235f58 line 173: hooknosed_jack x=3268,y=3400, members=true; local 4,8 -> [4,8 (line 173)]. It is the only such row. 289 n51_53.jm2 has no hooknosed_jack line. Numbers: 4, 8, line 173, Void 1 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-launa"
+claim_hash = "b026d6f1b7"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 185: launa at x3309,y3453 (local 45,61), inside the square. A search of all of void/data finds only this one launa spawn row, so Void count 1 matches. 289 content/289/maps/n51_53.jm2 has no launa entry. Numbers checked: 1 / 45,61 / line 185 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-lumber-yard"
+claim_hash = "0e63a29ea3"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 105: musician_lumber_yard at x3291,y3455 (local 27,63), inside the square. A search of all of void/data finds only this one spawn row, so Void count 1 matches. 289 content/289/maps/n51_53.jm2 has no musician_lumber_yard entry. Numbers checked: 1 / 27,63 / line 105 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pox"
+claim_hash = "27de6312f5"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 172: pox at x3268,y3399 (local 4,7), inside the square. A search of all of void/data finds only this one pox spawn row, so Void count 1 matches. 289 content/289/maps/n51_53.jm2 has no pox entry. Numbers checked: 1 / 4,7 / line 172 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sinco-doar"
+claim_hash = "3b457e7151"
+result = "ok"
+detail = "Void varrock.npc-spawns.toml line 262: { id = \"sinco_doar\", x = 3266, y = 3445, members = true }; one row in bounds. Local x,z = 3266-3264=2, 3445-3392=53. s289-n n51_53.jm2 has no sinco_doar. Count 1 and numbers 2, 53, 262 match. Checked the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tea-seller"
+claim_hash = "b6e739691f"
+result = "ok"
+detail = "s289-n n51_53.jm2 line 2: \"0 7 19: tea_seller\" (level 0, x 7, z 19), so 289 count 1 at 0:7,19. Void line 292: { id = \"tea_seller\", x = 3271, y = 3411, direction = \"WEST\" }; local x,z = 3271-3264=7, 3411-3392=19. Void count 1 (only tea_seller row; teacher rows are other names). Numbers 7, 19, 292, 2 match. Checked the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tinse-torpe"
+claim_hash = "a3f8399001"
+result = "ok"
+detail = "Void line 263: { id = \"tinse_torpe\", x = 3267, y = 3444, members = true }; one row in bounds. Local x,z = 3267-3264=3, 3444-3392=52. s289-n n51_53.jm2 has no tinse_torpe. Numbers 3, 52, 263 match. Checked the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tolna"
+claim_hash = "e00987ac07"
+result = "ok"
+detail = "Void line 148: { id = \"tolna\", x = 3308, y = 3452, members = true }; one row in bounds. Local x,z = 44,60. s289-n n51_53.jm2 has no tolna spawn. Numbers 44, 60, 148 match. Checked the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cup-of-tea"
+claim_hash = "b5c9e98c81"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.item-spawns.toml line 52: { id = \"cup_of_tea\", x = 3271, y = 3413 } = local 7,21 (no level field, so no prefix). It is the only ground cup_of_tea spawn inside the mapsquare box; other cup_of_tea references are in varrock.drops.toml and varrock.shops.toml, which are not ground spawns. Numbers checked: 1, 7, 21, 52 (all match). Read from the Void working tree; git show e235f58 unavailable (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-empty-jug"
+claim_hash = "62b341297a"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.item-spawns.toml line 51: { id = \"empty_jug\", x = 3272, y = 3409, delay = 100 } = local 8,17, delay 100. The other empty_jug (line 25, x = 3142, y = 3447, level = 2) is outside the box, so it is excluded. Numbers checked: 1, 8, 17, 51, 100 (all match). Read from the Void working tree; git show e235f58 unavailable (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bartender-varrock"
+claim_hash = "6803b917d8"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 351: { id = \"bartender_varrock\", x = 3268, y = 3393 }; local 3268-3264=4, 3393-3392=1 -> [4,1]; only bartender_varrock row in the file. 289 content/289/maps/n51_53.jm2 line 1: \"0 4 1: donkey_bartender\" is the only bartender row (no bartender_varrock). Numbers 4,1,351,0 all match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly2"
+claim_hash = "c88d31a4f6"
+result = "ok"
+detail = "289 n51_53.jm2 has no butterfly row (only guard1 at line 5 in the match list). Void data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml line 5: { id = \"butterfly_2\", x = 3280, y = 3422 }; local [16,30]; no other butterfly_2 row in this square. Numbers 16,30,5 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-errdo-crashed"
+claim_hash = "52fdb88fef"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml line 2: { id = \"captain_errdo_crashed\", x = 3321, y = 3431 }; local 3321-3264=57, 3431-3392=39 -> [57,39]. 289 n51_53.jm2 line 9: \"0 57 39: gnomepilot\"; no captain_errdo_crashed row in 289. Numbers 57,39,2,9,0 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fancy-dress-shop-owner"
+claim_hash = "9da9708fa1"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 200: { id = \"fancy_dress_shop_owner\", x = 3281, y = 3398 }; local 17,6. 289 n51_53.jm2 line 8: \"0 17 6: tailorp\"; no fancy_dress_shop_owner row in 289. Numbers 17,6,200,8,0 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-1"
+claim_hash = "3362a99447"
+result = "ok"
+detail = "289 n51_53.jm2 has no raccoon row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 333: baby_raccoon_grey x=3306 y=3412 -> [42,20]; line 334: baby_raccoon_grey x=3313 y=3418 -> [49,26]. No other baby_raccoon_grey row in this square. Numbers 42,20,49,26,333,334 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-2"
+claim_hash = "05177dc27d"
+result = "ok"
+detail = "289 n51_53.jm2 has no raccoon row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 343: baby_raccoon_brown x=3307 y=3417 -> [43,25]; line 344: baby_raccoon_brown x=3310 y=3412 -> [46,20]. Numbers 43,25,46,20,343,344 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-3"
+claim_hash = "2b92f7a50d"
+result = "ok"
+detail = "289 n51_53.jm2 has no raccoon row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 345: baby_raccoon_red x=3308 y=3408 -> [44,16]; line 346: baby_raccoon_red x=3312 y=3413 -> [48,21]. Numbers 44,16,48,21,345,346 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-1"
+claim_hash = "434f5c47d1"
+result = "ok"
+detail = "289 n51_53.jm2 has no squirrel row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 332: baby_squirrel_cream x=3314 y=3440 -> [50,48]. Only cream squirrel row in square. Numbers 50,48,332 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-2"
+claim_hash = "8d579a7535"
+result = "ok"
+detail = "289 n51_53.jm2 has no squirrel row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 347: baby_squirrel_golden x=3305 y=3439 -> [41,47]. Numbers 41,47,347 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-3"
+claim_hash = "f65e3f4c59"
+result = "ok"
+detail = "289 n51_53.jm2 has no squirrel row. Void data/area/misthalin/varrock/varrock.npc-spawns.toml line 348: baby_squirrel_white x=3313 y=3446 -> [49,54]. Numbers 49,54,348 match. Read from working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-4"
+claim_hash = "805786f80f"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9 hold 9 NPC rows (donkey_bartender, tea_seller, guard1 x4, dimintheis, tailorp, gnomepilot); no hunting_baby_squirrel_4. Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 has no hunting_baby_squirrel_4 row; line 349 is { id = \"baby_squirrel_grey\", x = 3306, y = 3444 } = local 42,52 (base 3264,3392). Numbers 42,52 and line 349 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-5"
+claim_hash = "5e9d381b97"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no hunting_baby_squirrel_5. Void varrock.npc-spawns.toml@e235f58 has no hunting_baby_squirrel_5 row; line 350 is { id = \"baby_squirrel_orange\", x = 3310, y = 3439 } = local 46,47. Numbers 46,47 and line 350 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pilot-digsite"
+claim_hash = "fb5390f9d3"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 line 9 is \"0 57 39: gnomepilot\" (level 0, x 57, z 39; the only matching row, 9 NPC rows in file); no pilot_digsite. Void data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58 has no pilot_digsite; line 2 is { id = \"captain_errdo_crashed\", x = 3321, y = 3431 } = local 57,39. Numbers 57,39, line 2 and 1 row match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-varrock-lumberyard"
+claim_hash = "fc966a8304"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no rest_musician_varrock_lumberyard. Void varrock.npc-spawns.toml@e235f58 has no such row; line 105 is { id = \"musician_lumber_yard\", x = 3291, y = 3455 } = local 27,63. Numbers 27,63 and line 105 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulbane-launa-young"
+claim_hash = "f046d9ffa3"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no soulbane_launa_young. Void varrock.npc-spawns.toml@e235f58 has no such row; line 185 is { id = \"launa\", x = 3309, y = 3453 } = local 45,61. Numbers 45,61 and line 185 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soulbane-tolna-top"
+claim_hash = "22623f4032"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no soulbane_tolna_top. Void varrock.npc-spawns.toml@e235f58 has no such row; line 148 is { id = \"tolna\", x = 3308, y = 3452 } = local 44,60. Numbers 44,60 and line 148 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-hooknosed-jack"
+claim_hash = "53c0a068c2"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no vc_hooknosed_jack. Void varrock.npc-spawns.toml@e235f58 has no such row; line 173 is { id = \"hooknosed_jack\", x = 3268, y = 3400 } = local 4,8. Numbers 4,8 and line 173 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-pox-inwarehouse"
+claim_hash = "089d5745e7"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no vc_pox_inwarehouse. Void varrock.npc-spawns.toml@e235f58 has no such row; line 172 is { id = \"pox\", x = 3268, y = 3399 } = local 4,7. Numbers 4,7 and line 172 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist5-npc-dummy"
+claim_hash = "03580e9bb8"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no vm_archaeologist5_npc_dummy. Void varrock.npc-spawns.toml@e235f58 has no such row; line 262 is { id = \"sinco_doar\", x = 3266, y = 3445 } = local 2,53. Numbers 2,53 and line 262 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-archaeologist6-npc-dummy"
+claim_hash = "0a766a2bc5"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 lines 1-9: no vm_archaeologist6_npc_dummy. Void varrock.npc-spawns.toml@e235f58 has no such row; line 263 is { id = \"tinse_torpe\", x = 3267, y = 3444 } = local 3,52. Numbers 3,52 and line 263 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vm-timeline-historian"
+claim_hash = "1baaa77b3c"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 has 9 spawn rows (lines 1-9); none is named vm_timeline_historian. Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 has no row named vm_timeline_historian. It has historian_minas at x=3264, y=3455, level=1 (line 257), which is local [1:0,63] for this square (3264-3264=0, 3455-3392=63). Numbers checked: 1, 0, 63, 257, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zemo-dimintheis-original"
+claim_hash = "e22218291e"
+result = "ok"
+detail = "289 content/289/maps/n51_53.jm2 line 7 is '0 15 12: dimintheis' (level 0, x 15, z 12); it has no row named zemo_dimintheis_original, and dimintheis is the only such row in the file. Void data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58 line 329 is dimintheis at x=3279, y=3404, which is local [15,12] (3279-3264=15, 3404-3392=12); it has no row named zemo_dimintheis_original. Numbers checked: 0, 15, 12, 329, 1, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

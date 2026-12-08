@@ -1,0 +1,91 @@
+[[checks]]
+fact = "npc-dragonslayer-demon"
+claim_hash = "80e6cf0b69"
+result = "ok"
+detail = "content/289/maps/n45_150.jm2 line 9 '0 56 50: dragonslayer_demon' is the only dragonslayer_demon line (count 1, level 0), so the claim 289 1 at 0:56,50 holds. No Void row for dragonslayer_demon in melzars_maze.npc-spawns.toml@e235f58 or zombie.npc-spawns.toml@e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-zombie"
+claim_hash = "af06f24543"
+result = "ok"
+detail = "content/289/maps/n45_150.jm2 line 6 '0 52 42: dragonslayer_zombie' is the only dragonslayer_zombie line (count 1, level 0), so the claim 289 1 at 0:52,42 holds. No Void row for dragonslayer_zombie in the two Void files @e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan"
+claim_hash = "7a8a5676cb"
+result = "ok"
+detail = "content/289/maps/n45_150.jm2 line 7 '0 53 40: zombie_entranan' is the only zombie_entranan line (count 1, level 0), so the claim 289 1 at 0:53,40 holds. No Void row for zombie_entranan."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-melzar-the-mad"
+claim_hash = "5889a84e44"
+result = "ok"
+detail = "289 content/289/maps/n45_150.jm2 line 3 is '0 49 49: melzar_the_mad' (level 0, tile 49,49); count 1. Void melzars_maze.npc-spawns.toml@e235f58 line 10 is melzar_the_mad at x=2929, y=9649, which is local 49,49; count 1. Numbers checked: 289 count 1, Void count 1, 49, 49, level 0, line 3, line 10 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "4853f392aa"
+result = "ok"
+detail = "289 content/289/maps/n45_150.jm2 has rat rows at lines 1 (0 41 53), 2 (0 43 39) and 8 (0 56 48), so count 3 at level 0 tiles 41,53 / 43,39 / 56,48. Void melzars_maze.npc-spawns.toml@e235f58 has rats at lines 3 (x=2921, y=9653 = local 41,53), 4 (x=2936, y=9648 = local 56,48) and 5 (x=2923, y=9639 = local 43,39); count 3. Numbers checked: 3, 3, 41, 53, 43, 39, 56, 48, levels 0, lines 1-8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "7ce6b86002"
+result = "ok"
+detail = "289 content/289/maps/n45_150.jm2 has spider rows at lines 4 (0 49 59), 5 (0 50 48) and 10 (0 56 54); count 3, level 0. Void melzars_maze.npc-spawns.toml@e235f58 has spiders at lines 7 (x=2929, y=9659 = local 49,59), 8 (x=2930, y=9648 = local 50,48) and 9 (x=2936, y=9654 = local 56,54); count 3. Numbers checked: 3, 3, 49, 59, 50, 48, 56, 54, level 0, lines 4-10 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dragonslayer-zombie-1-key"
+claim_hash = "093b85cb8f"
+result = "ok"
+detail = "289 content/289/maps/n45_150.jm2 line 6: '0 52 42: dragonslayer_zombie' is the only row at 52,42. No row is named dragonslayer_zombie_1_key, and the claim's 1 row count matches. Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml line 101: zombie_melzars_maze at x=2932,y=9642, which is local 52,42 (2932-2880, 9642-9600). No dragonslayer_zombie_1_key string exists in void data. Numbers checked: 0, 52, 42, 1, 101 all match. Read from the ~/src/void working tree; pinned commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragonslayer-zombie-2"
+claim_hash = "a0f2a30653"
+result = "ok"
+detail = "289 n45_150.jm2 line 7: '0 53 40: zombie_entranan' is the only row at 53,40. No row is named dragonslayer_zombie_2. Void zombie.npc-spawns.toml line 102: zombie_melzars_maze_strong at x=2933,y=9640, which is local 53,40. Numbers checked: 0, 53, 40, 1, 102 all match. Read from the working tree; pinned commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-melzars-maze"
+claim_hash = "d842b76d16"
+result = "ok"
+detail = "Void data/area/asgarnia/rimmington/melzars_maze/melzars_maze.npc-spawns.toml line 6: lesser_demon_melzars_maze at x=2936,y=9650, which is local 56,50 (2936-2880, 9650-9600). It is the only spawn row with that id in void data, so Void count 1 matches. 289 n45_150.jm2 line 9: '0 56 50: dragonslayer_demon' is the only row at 56,50 and no row is named lesser_demon_melzars_maze. Numbers checked: 0, 56, 50, 1, 6 all match. Read from the working tree; pinned commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-melzars-maze"
+claim_hash = "2ea59b7a87"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 101: zombie_melzars_maze at x=2932,y=9642, which is local 52,42. It is the only spawn row with that id, so Void count 1 matches. 289 n45_150.jm2 line 6: '0 52 42: dragonslayer_zombie' is the only row at 52,42 and no row is named zombie_melzars_maze. Numbers checked: 0, 52, 42, 1, 101 all match. Read from the working tree; pinned commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-melzars-maze-strong"
+claim_hash = "d5e4b5e3b5"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 102: zombie_melzars_maze_strong at x=2933,y=9640, which is local 53,40. It is the only spawn row with that id, so Void count 1 matches. 289 n45_150.jm2 line 7: '0 53 40: zombie_entranan' is the only row at 53,40 and no row is named zombie_melzars_maze_strong. Numbers checked: 0, 53, 40, 1, 102 all match. Read from the working tree; pinned commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

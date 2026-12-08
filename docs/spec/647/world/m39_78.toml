@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:bgsound_pog_cave_wind"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sir-vant-lumbridge-cellar"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/lumbridge_cellar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tutorial2-knight-relaxed"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/cellar/lumbridge_cellar.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l39_78.jm2:1"
 [[facts]]
 id = "npc-sir-vant-lumbridge-cellar"
 section = "spawns"
-claim = "Spawns of sir_vant_lumbridge_cellar: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,13]"
-sources = ["void-npc"]
+claim = "Spawns of sir_vant_lumbridge_cellar inside this mapsquare (world x 2496-2559, z 4992-5055; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,13 (line 2)]"
+sources = ["void-npc-sir-vant-lumbridge-cellar"]
 status = "gap"
 see = "npcs/sir_vant_lumbridge_cellar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tutorial2-knight-relaxed"
 section = "spawns"
-claim = "Spawns of tutorial2_knight_relaxed: 647 file 1. Tiles (level:x,z): 647 [0:28,13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 4992-5055; Void rows outside these bounds belong to other squares) have no row named tutorial2_knight_relaxed; it has rows named sir_vant_lumbridge_cellar (not tutorial2_knight_relaxed) at Void local x,z (level: prefix only where the Void row has a level field) [28,13 (line 2)]"
+sources = ["void-npc-tutorial2-knight-relaxed"]
+status = "gap"
 see = "npcs/tutorial2_knight_relaxed"
 impl = "content/647/maps/n39_78.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

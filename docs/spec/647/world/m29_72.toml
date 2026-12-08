@@ -110,7 +110,32 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-arianwyn"
+kind = "void"
+ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mourning-deathalter-dwarf"
+kind = "void"
+ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mourning-shadow-beast"
+kind = "void"
+ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-mournings-end-part-2"
+kind = "void"
+ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thorgel"
+kind = "void"
+ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wtl-arianwyn-2"
 kind = "void"
 ref = "data/quest/members/mournings_end_part_2/mournings_end_part_2.npc-spawns.toml@e235f58"
 
@@ -215,56 +240,62 @@ impl = "content/647/maps/l29_72.jm2:1"
 [[facts]]
 id = "npc-arianwyn"
 section = "spawns"
-claim = "Spawns of arianwyn: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,33]"
-sources = ["void-npc"]
+claim = "Spawns of arianwyn inside this mapsquare (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,33 (line 98)]"
+sources = ["void-npc-arianwyn"]
 status = "gap"
 see = "npcs/arianwyn"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mourning-deathalter-dwarf"
 section = "spawns"
-claim = "Spawns of mourning_deathalter_dwarf: 647 file 1. Tiles (level:x,z): 647 [0:4,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named mourning_deathalter_dwarf; it has rows named thorgel (not mourning_deathalter_dwarf) at Void local x,z (level: prefix only where the Void row has a level field) [4,33 (line 3)]"
+sources = ["void-npc-mourning-deathalter-dwarf"]
+status = "gap"
 see = "npcs/mourning_deathalter_dwarf"
 impl = "content/647/maps/n29_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:4,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mourning-shadow-beast"
 section = "spawns"
-claim = "Spawns of mourning_shadow_beast: 647 file 94. Tiles (level:x,z): 647 [0:3,51 0:3,56 0:4,4 0:5,16 0:6,43 0:9,48 +88]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named mourning_shadow_beast; it has rows named shadow_mournings_end_part_2 (not mourning_shadow_beast) at Void local x,z (level: prefix only where the Void row has a level field) [3,51 (line 4) 3,56 (line 5) 4,4 (line 6) 5,16 (line 7) 6,43 (line 8) 9,48 (line 9) 10,56 (line 10) 13,18 (line 11) 13,44 (line 12) 15,6 (line 13) 21,52 (line 14) 22,14 (line 15) 28,30 (line 16) 30,3 (line 17) 30,13 (line 18) 31,40 (line 19) 34,58 (line 20) 36,13 (line 21) 39,43 (line 22) 41,24 (line 23) +74 more]"
+sources = ["void-npc-mourning-shadow-beast"]
+status = "gap"
 see = "npcs/mourning_shadow_beast"
 impl = "content/647/maps/n29_72.jm2:1"
+note = "ours (647 spawn file, impl): 94 at [0:3,51 0:3,56 0:4,4 0:5,16 0:6,43 0:9,48 +88]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-shadow-mournings-end-part-2"
 section = "spawns"
-claim = "Spawns of shadow_mournings_end_part_2: 647 file 0, Void 94. Tiles (level:x,z): 647 none; Void [0:3,51 0:3,56 0:4,4 0:5,16 0:6,43 0:9,48 +88]"
-sources = ["void-npc"]
+claim = "Spawns of shadow_mournings_end_part_2 inside this mapsquare (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares): Void 94. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,51 (line 4) 3,56 (line 5) 4,4 (line 6) 5,16 (line 7) 6,43 (line 8) 9,48 (line 9) 10,56 (line 10) 13,18 (line 11) 13,44 (line 12) 15,6 (line 13) 21,52 (line 14) 22,14 (line 15) 28,30 (line 16) 30,3 (line 17) 30,13 (line 18) 31,40 (line 19) 34,58 (line 20) 36,13 (line 21) 39,43 (line 22) 41,24 (line 23) +74 more]"
+sources = ["void-npc-shadow-mournings-end-part-2"]
 status = "gap"
 see = "npcs/shadow_mournings_end_part_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thorgel"
 section = "spawns"
-claim = "Spawns of thorgel: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:4,33]"
-sources = ["void-npc"]
+claim = "Spawns of thorgel inside this mapsquare (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,33 (line 3)]"
+sources = ["void-npc-thorgel"]
 status = "gap"
 see = "npcs/thorgel"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wtl-arianwyn-2"
 section = "spawns"
-claim = "Spawns of wtl_arianwyn_2: 647 file 1. Tiles (level:x,z): 647 [0:5,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named wtl_arianwyn_2; it has rows named arianwyn (not wtl_arianwyn_2) at Void local x,z (level: prefix only where the Void row has a level field) [5,33 (line 98)]"
+sources = ["void-npc-wtl-arianwyn-2"]
+status = "gap"
 see = "npcs/wtl_arianwyn_2"
 impl = "content/647/maps/n29_72.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

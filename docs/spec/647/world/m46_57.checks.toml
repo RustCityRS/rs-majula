@@ -1,0 +1,242 @@
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "14b382a6aa"
+result = "ok"
+detail = "s289-n content/289/maps/n46_57.jm2 lines 23 ('0 44 23: brownbear') and 35 ('0 57 26: brownbear'); 2 brownbear, tiles 0:44,23 and 0:57,26 as claimed. 289 is later code, cited on purpose; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "a33061725c"
+result = "ok"
+detail = "s289-n content/289/maps/n46_57.jm2 lines 9 ('0 23 46: giantrat'), 14 ('0 29 46: giantrat'), 17 ('0 33 52: giantrat'); 3 spawns at 0:23,46 0:29,46 0:33,52 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "bd8e22cab3"
+result = "ok"
+detail = "s289-n content/289/maps/n46_57.jm2 lines 6 ('0 18 41: giantrat1'), 10 ('0 25 38: giantrat1'), 11 ('0 27 42: giantrat1'); 3 spawns at 0:18,41 0:25,38 0:27,42 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "ea7bf9027b"
+result = "ok"
+detail = "s289-n content/289/maps/n46_57.jm2 lines 20 ('0 41 29'), 22 ('0 43 39'), 25 ('0 45 36'), 27 ('0 46 40'), 29 ('0 48 41'), all giantspider1; 5 spawns as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-net"
+claim_hash = "1b126773e4"
+result = "ok"
+detail = "289 o46_57.jm2 line 19: 0 55 53 net 1 = 1, the only 'net' row in the file (line 20 is bones, line 2-style rows are rooftile). The Void row small_fishing_net at 2999,3701 is a different item id and is not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rooftile"
+claim_hash = "f2fdb36a72"
+result = "ok"
+detail = "content/289/maps/o46_57.jm2 lines 1-21: 11 rooftile rows at level 0, first six 11,52 / 12,54 / 13,49 / 15,49 / 19,58 / 32,34, remaining five 34,56 / 39,49 / 43,36 / 49,43 / 58,50. Matches 289 11 and the tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-goth-leprechaun-wilderness"
+claim_hash = "9a5812f21b"
+result = "ok"
+detail = "void-npc-goth-leprechaun-wilderness wilderness.npc-spawns.toml line 360 is goth_leprechaun_wilderness at world 2987,3692 = local 43,44; count 1 matches. s289-n n46_57.jm2 has no goth_leprechaun_wilderness name. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "32903e26b3"
+result = "ok"
+detail = "s289-n n46_57.jm2 has 16 rat lines (1, 2, 3, 4, 5, 7, 8, 12, 13, 15, 16, 18, 31, 32, 33, 34), so 289 16 matches. The first six listed tiles (10,59 / 11,54 / 12,56 / 14,58 / 16,54 / 22,43) are lines 1-5 and 7; the +10 is the remaining ten lines. void-npc-rat wilderness.npc-spawns.toml lines 8-11 are rat at local 56,55 / 53,54 / 52,52 / 55,52; count 4 matches. Working-tree copy only; e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "fc31554cfb"
+result = "ok"
+detail = "289 content/289/maps/n46_57.jm2 lines 19,21,24,26,28,30 list spider at 0 38 35, 0 43 35, 0 44 31, 0 45 38, 0 47 44, 0 49 36 (6 spiders, level 0). Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 132-137 list spider at (2982,3683), (2987,3683), (2988,3679), (2989,3686), (2991,3692), (2993,3684); local (x-2944, z-3648) gives 38,35 43,35 44,31 45,38 47,44 49,36 (6). Numbers: 289 count 6 matches, Void count 6 matches, level 0 matches, line numbers 132-137 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "f105028b79"
+result = "ok"
+detail = "289 content/289/maps/o46_57.jm2 lines 5,7,20 list bones at 0 18 49, 0 25 41, 0 55 54 (3, level 0). Void data/area/wilderness/wilderness.item-spawns.toml line 38 bones (2969,3689) delay=100 gives local 25,41; no other Void bones fall in the box. Numbers: 289 count 3 matches, Void count 1 matches, delay 100 matches, line 38 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "46aa3dd3fe"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 26 bucket (2970,3705) delay=100 gives local 26,57; line 27 bucket (2981,3691) delay=100 gives local 37,43. Numbers: Void count 2 matches, line 26 and 27 match, delay 100 matches. No bucket in 289 o46_57.jm2 (none listed in the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cake-tin"
+claim_hash = "f11ad4e550"
+result = "ok"
+detail = "289 content/289/maps/o46_57.jm2 line 14 lists 0 43 38 cake_tin 1 (count 1). Void wilderness.item-spawns.toml line 39 cake_tin (2987,3686) delay=100 gives local 43,38. Numbers: 289 count 1 matches, Void count 1 matches, delay 100 matches, line 39 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "c6d6039f62"
+result = "ok"
+detail = "289 content/289/maps/o46_57.jm2 lines 10,12,16 list coins at 0 35 27 (5), 0 41 27 (5), 0 46 27 (4). Void wilderness.item-spawns.toml lines 41,42,43 coins (2990,3675) delay=100 gives local 46,27; (2985,3675) gives 41,27; (2979,3675) gives 35,27. Numbers: 289 count 3 matches, Void count 3 matches, delay 100 matches, line numbers 41,42,43 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fishing-bait"
+claim_hash = "8e014dd113"
+result = "ok"
+detail = "289 content/289/maps/o46_57.jm2 lines 15,18 list fishing_bait at 0 44 35 and 0 54 57 (2). Void wilderness.item-spawns.toml line 28 fishing_bait (2998,3705) gives local 54,57 and line 29 (2988,3683) gives 44,35; both delay=100. Numbers: 289 count 2 matches, Void count 2 matches, delay 100 matches, line numbers 28 and 29 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "eec1e9e15b"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 6,7,8 hammer (2957,3708) delay=100 gives local 13,60; (2992,3686) gives 48,38 (line 7); (2985,3685) gives 41,37 (line 8). Numbers: Void count 3 matches, delays 100 match, line numbers match. No hammer in 289 o46_57.jm2 (full file read), consistent with the claim listing no 289 count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "61be1fec71"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 9-17 plank entries in the box, all delay=100: (2956,3706)=12,58 line 9; (2952,3704)=8,56 line 10; (2961,3702)=17,54 line 11; (2964,3704)=20,56 line 12; (2957,3699)=13,51 line 13; (2974,3708)=30,60 line 14; (2983,3700)=39,52 line 15; (2975,3697)=31,49 line 16; (2969,3682)=25,34 line 17. Numbers: Void count 9 matches, all nine local tiles and line numbers match. No plank in 289 o46_57.jm2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rake"
+claim_hash = "d3dcd9f755"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 32 rake (2995,3707) delay=100 members=true gives local 51,59. Numbers: Void count 1 matches, delay 100 matches, line 32 matches. No rake in 289 o46_57.jm2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seed-dibber"
+claim_hash = "f22621dccb"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 31 seed_dibber (2997,3703) delay=100 members=true gives local 53,55. Numbers: Void count 1 matches, delay 100 matches, line 31 matches. No seed_dibber in 289 o46_57.jm2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-small-fishing-net"
+claim_hash = "934bf21bae"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml line 30: { id = \"small_fishing_net\", x = 2999, y = 3701, delay = 100 }. Local = (2999-2944, 3701-3648) = (55,53); delay 100; no level field. Numbers checked: 55, 53, 100, line 30, count 1 all match. Read from the ~/src/void working tree; git was unavailable so commit e235f58 itself was not confirmed. Code source, not dated. Note: small_fishing_net is present in content/647/scripts/_unpack/all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-bar"
+claim_hash = "c621a0ad34"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml line 40: { id = \"steel_bar\", x = 2986, y = 3681, delay = 1000 }. Local = (2986-2944, 3681-3648) = (42,33); delay 1000; no level field. Numbers checked: 42, 33, 1000, line 40, count 1 all match. Read from the ~/src/void working tree; commit e235f58 not confirmed (git unavailable). Code source, not dated. steel_bar is present in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-nails"
+claim_hash = "4edd3afa9b"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml lines 33-37, all delay 100, no level field: line 33 (2981,3689)->(37,41); line 34 (2992,3688)->(48,40); line 35 (2984,3685)->(40,37); line 36 (2989,3683)->(45,35); line 37 (2986,3680)->(42,32). Numbers checked: 5 spawns, 37,41 / 40,37 / 42,32 / 45,35 / 48,40, lines 33/35/37/36/34, delay 100 all match. Read from the ~/src/void working tree; commit e235f58 not confirmed (git unavailable). Code source, not dated. steel_nails is NOT present in all.obj (0 matches), as the claim's note says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tile"
+claim_hash = "fa9b681572"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml lines 18-25, all delay 100, no level field: 18 (2956,3702)->(12,54); 19 (2963,3706)->(19,58); 20 (2957,3697)->(13,49); 21 (2959,3697)->(15,49); 22 (2978,3704)->(34,56); 23 (2983,3697)->(39,49); 24 (2976,3682)->(32,34); 25 (2987,3684)->(43,36). Numbers checked: 8 spawns, all 8 coordinate pairs, lines 18-25, delay 100 all match. Read from the ~/src/void working tree; commit e235f58 not confirmed (git unavailable). Code source, not dated. tile is present in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "9884a14c9f"
+result = "unsupported"
+detail = "Void wilderness.npc-spawns.toml lines 12, 13, 14 are giant_rat at local (33,52), (23,46), (29,46); 3 rows, matching the claim. 289 content/289/maps/n46_57.jm2 lines 9, 14, 17 are giantrat at 0:23,46, 0:29,46, 0:33,52; no giant_rat string in the file. Not in any cited source: the bounds world x 2944-3007, z 3648-3711 (not stated in the Void or 289 files)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8828"
+claim_hash = "dc71f4a5a3"
+result = "ok"
+detail = "289 n46_57.jm2 lines 6, 10, 11 are giantrat1 at 0:18,41, 0:25,38, 0:27,42 (3 rows); no giant_rat_8828 string in the file. Void wilderness.npc-spawns.toml line 15 is giant_rat_dark at (25,38); grep finds no giant_rat_8828 in the Void data tree. Numbers checked: 8828, 0:18,41, 0:25,38, 0:27,42, 3 rows, line 15, 25,38."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8829"
+claim_hash = "ab305c522e"
+result = "ok"
+detail = "289 n46_57.jm2 lines 6, 10, 11 are giantrat1 at 0:18,41, 0:25,38, 0:27,42 (3 rows); no giant_rat_8829 string in the file. Void wilderness.npc-spawns.toml lines 16, 17 are giant_rat_dark_injured at (18,41), (27,42); grep finds no giant_rat_8829 in the Void data tree. Numbers checked: 8829, 0:18,41, 0:25,38, 0:27,42, 3 rows, lines 16 and 17, 18,41, 27,42."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark"
+claim_hash = "c7be651053"
+result = "unsupported"
+detail = "Void wilderness.npc-spawns.toml line 15 is giant_rat_dark at local (25,38); count 1, matching the claim. 289 n46_57.jm2 lines 6, 10, 11 are giantrat1 at 0:18,41, 0:25,38, 0:27,42 (3 rows). Not in any cited source: the bounds world x 2944-3007, z 3648-3711."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "9be8df6487"
+result = "unsupported"
+detail = "Void wilderness.npc-spawns.toml lines 16, 17 are giant_rat_dark_injured at local (18,41), (27,42); count 2, matching the claim. 289 n46_57.jm2 lines 6, 10, 11 are giantrat1 at 0:18,41, 0:25,38, 0:27,42 (3 rows). Not in any cited source: the bounds world x 2944-3007, z 3648-3711."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "0fbc53ce06"
+result = "unsupported"
+detail = "Void wilderness.npc-spawns.toml lines 3-7 are giant_spider at local (48,41), (46,40), (42,38), (45,36), (41,29); count 5, matching the claim. 289 n46_57.jm2 lines 20, 22, 25, 27, 29 are giantspider1 at 0:41,29, 0:43,39, 0:45,36, 0:46,40, 0:48,41 (5 rows). Not in any cited source: the bounds world x 2944-3007, z 3648-3711."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grizzly-bear"
+claim_hash = "9427488c9d"
+result = "unsupported"
+detail = "Void bear.npc-spawns.toml lines 34, 35 are grizzly_bear at local (44,23), (57,26); count 2, matching the claim. 289 n46_57.jm2 lines 23, 35 are brownbear at 0:44,23 and 0:57,26 (2 rows). Not in any cited source: the bounds world x 2944-3007, z 3648-3711."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-darkbear"
+claim_hash = "a130d141a7"
+result = "ok"
+detail = "289 n46_57.jm2 lines 23, 35 are brownbear at 0:44,23 and 0:57,26 (2 rows); no regicide_darkbear string in the file. Void bear.npc-spawns.toml lines 34, 35 are grizzly_bear at (44,23), (57,26); grep finds no regicide_darkbear in the Void data tree. Numbers checked: 0:44,23, 0:57,26, 2 rows, lines 34 and 35, 44,23, 57,26."
+checked = "2026-12-08"
+by = "haiku-5.5"

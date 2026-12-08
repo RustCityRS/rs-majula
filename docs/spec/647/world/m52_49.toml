@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:rockslide1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mound-desert-strykewyrm"
+kind = "void"
+ref = "data/area/kharidian_desert/al_kharid/desert_strykewyrm/desert_strykewyrm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-strykewyrm-mound-desert"
 kind = "void"
 ref = "data/area/kharidian_desert/al_kharid/desert_strykewyrm/desert_strykewyrm.npc-spawns.toml@e235f58"
 
@@ -67,18 +72,20 @@ impl = "content/647/maps/l52_49.jm2:1"
 [[facts]]
 id = "npc-mound-desert-strykewyrm"
 section = "spawns"
-claim = "Spawns of mound_desert_strykewyrm: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:35,19 0:36,11 0:38,25 0:43,18 0:43,30 0:45,7 +6]"
-sources = ["void-npc"]
+claim = "Spawns of mound_desert_strykewyrm inside this mapsquare (world x 3328-3391, z 3136-3199; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,19 (line 2) 36,11 (line 3) 38,25 (line 4) 43,18 (line 5) 43,30 (line 6) 45,7 (line 7) 47,22 (line 8) 50,5 (line 9) 50,12 (line 10) 50,25 (line 11) 56,17 (line 12) 56,27 (line 13)]"
+sources = ["void-npc-mound-desert-strykewyrm"]
 status = "gap"
 see = "npcs/mound_desert_strykewyrm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-strykewyrm-mound-desert"
 section = "spawns"
-claim = "Spawns of strykewyrm_mound_desert: 647 file 12. Tiles (level:x,z): 647 [0:35,19 0:36,11 0:38,25 0:43,18 0:43,30 0:45,7 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named strykewyrm_mound_desert; it has rows named mound_desert_strykewyrm (not strykewyrm_mound_desert) at Void local x,z (level: prefix only where the Void row has a level field) [35,19 (line 2) 36,11 (line 3) 38,25 (line 4) 43,18 (line 5) 43,30 (line 6) 45,7 (line 7) 47,22 (line 8) 50,5 (line 9) 50,12 (line 10) 50,25 (line 11) 56,17 (line 12) 56,27 (line 13)]"
+sources = ["void-npc-strykewyrm-mound-desert"]
+status = "gap"
 see = "npcs/strykewyrm_mound_desert"
 impl = "content/647/maps/n52_49.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:35,19 0:36,11 0:38,25 0:43,18 0:43,30 0:45,7 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

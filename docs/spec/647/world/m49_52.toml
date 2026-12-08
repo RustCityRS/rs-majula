@@ -105,7 +105,132 @@ kind = "289"
 ref = "content/289/maps/n49_52.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chicken"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-chicken-brown"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-12362"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-12363"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-12365"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-2"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-brown-2"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cow-light-spots-2"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dreven"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duck"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duck-female"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duck-grey-swim"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duck-swim"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-gardener-bush-1"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-tools-leprechaun"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farquie"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guildmaster"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-katrine"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nasty-tree"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scavvo"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-black-arm-gang"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-black-arm-gang-blonde"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-black-arm-gang-red"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-tree-draynor"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-valaine"
 kind = "void"
 ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
 
@@ -192,302 +317,325 @@ impl = "content/647/maps/l49_52.jm2:1"
 [[facts]]
 id = "npc-chicken"
 section = "spawns"
-claim = "Spawns of chicken: 647 file 3, 289 5, Void 3. Tiles (level:x,z): 647 [0:60,24 0:61,25 0:62,27]; 289 [0:60,24 0:61,24 0:61,25 0:62,26 0:62,27]; Void [0:60,24 0:61,25 0:62,27]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of chicken inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 5, Void 3. Tiles: 289 level:x,z [0:60,24 0:61,24 0:61,25 0:62,26 0:62,27]; Void local x,z (level: prefix only where the Void row has a level field) [60,24 (line 30) 61,25 (line 29) 62,27 (line 28)]"
+sources = ["s289-n", "void-npc-chicken"]
 status = "gap"
 see = "npcs/chicken"
 impl = "content/647/maps/n49_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:61,24 0:62,26"
+note = "ours (647 spawn file, impl): 3 at [0:60,24 0:61,25 0:62,27]; IMPL GAP: 289 spawns not in 647: 0:61,24 0:62,26"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chicken-brown"
 section = "spawns"
-claim = "Spawns of chicken_brown: 647 file 2, Void 2. Tiles (level:x,z): 647 [0:61,24 0:62,26]; Void [0:61,24 0:62,26]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of chicken_brown inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,24 (line 114) 62,26 (line 115)]. The 289 map file for this square has no spawn named chicken_brown; it has rows named chicken (not chicken_brown) at level:x,z [0:60,24 0:61,24 0:61,25 0:62,26 0:62,27] (5 rows in the file)"
+sources = ["s289-n", "void-npc-chicken-brown"]
 status = "gap"
 see = "npcs/chicken_brown"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:61,24 0:62,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow"
 section = "spawns"
-claim = "Spawns of cow: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:20,14 0:46,1 0:61,3]"
+claim = "Spawns of cow inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:20,14 0:46,1 0:61,3]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/cow"
-note = "IMPL GAP: 289 spawns not in 647: 0:20,14 0:46,1 0:61,3"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:20,14 0:46,1 0:61,3"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-12362"
 section = "spawns"
-claim = "Spawns of cow_12362: 647 file 2. Tiles (level:x,z): 647 [0:20,4 0:33,11]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cow_12362. Void's spawn rows for this square have no row named cow_12362; it has rows named cow_2 (not cow_12362) at Void local x,z (level: prefix only where the Void row has a level field) [33,11 (line 23)]"
+sources = ["s289-n", "void-npc-cow-12362"]
 status = "gap"
 see = "npcs/cow_12362"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:20,4 0:33,11]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-12363"
 section = "spawns"
-claim = "Spawns of cow_12363: 647 file 4. Tiles (level:x,z): 647 [0:20,15 0:46,3 0:47,3 0:61,3]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cow_12363; it has rows named cow (not cow_12363) at level:x,z [0:20,14 0:46,1 0:61,3] (3 rows in the file). Void's spawn rows for this square have no row named cow_12363; it has rows named cow_brown_2 (not cow_12363) at Void local x,z (level: prefix only where the Void row has a level field) [20,15 (line 24) 46,3 (line 141) 47,3 (line 26) 61,3 (line 25)]"
+sources = ["s289-n", "void-npc-cow-12363"]
 status = "gap"
 see = "npcs/cow_12363"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:20,15 0:46,3 0:47,3 0:61,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-12365"
 section = "spawns"
-claim = "Spawns of cow_12365: 647 file 3. Tiles (level:x,z): 647 [0:19,9 0:31,5 0:44,10]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named cow_12365. Void's spawn rows for this square have no row named cow_12365; it has rows named cow_light_spots_2 (not cow_12365) at Void local x,z (level: prefix only where the Void row has a level field) [44,10 (line 27)]"
+sources = ["s289-n", "void-npc-cow-12365"]
 status = "gap"
 see = "npcs/cow_12365"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:19,9 0:31,5 0:44,10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-2"
 section = "spawns"
-claim = "Spawns of cow_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,11]"
-sources = ["void-npc"]
+claim = "Spawns of cow_2 inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,11 (line 23)]. The 289 map file for this square has no spawn named cow_2"
+sources = ["s289-n", "void-npc-cow-2"]
 status = "gap"
 see = "npcs/cow_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-brown-2"
 section = "spawns"
-claim = "Spawns of cow_brown_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:20,15 0:46,3 0:47,3 0:61,3]"
-sources = ["void-npc"]
+claim = "Spawns of cow_brown_2 inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,15 (line 24) 46,3 (line 141) 47,3 (line 26) 61,3 (line 25)]. The 289 map file for this square has no spawn named cow_brown_2; it has rows named cow (not cow_brown_2) at level:x,z [0:20,14 0:46,1 0:61,3] (3 rows in the file)"
+sources = ["s289-n", "void-npc-cow-brown-2"]
 status = "gap"
 see = "npcs/cow_brown_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-calf-12364"
 section = "spawns"
-claim = "Spawns of cow_calf_12364: 647 file 2. Tiles (level:x,z): 647 [0:23,12 0:28,10]"
+claim = "The 289 map file for this square has no spawn named cow_calf_12364"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/cow_calf_12364"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,12 0:28,10]; Void has no row named cow_calf_12364 on this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-calf-12366"
 section = "spawns"
-claim = "Spawns of cow_calf_12366: 647 file 2. Tiles (level:x,z): 647 [0:23,7 0:31,9]"
+claim = "The 289 map file for this square has no spawn named cow_calf_12366"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/cow_calf_12366"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,7 0:31,9]; Void has no row named cow_calf_12366 on this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cow-light-spots-2"
 section = "spawns"
-claim = "Spawns of cow_light_spots_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,10]"
-sources = ["void-npc"]
+claim = "Spawns of cow_light_spots_2 inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,10 (line 27)]. The 289 map file for this square has no spawn named cow_light_spots_2"
+sources = ["s289-n", "void-npc-cow-light-spots-2"]
 status = "gap"
 see = "npcs/cow_light_spots_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dreven"
 section = "spawns"
-claim = "Spawns of dreven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,31]"
-sources = ["void-npc"]
+claim = "Spawns of dreven inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,31 (line 159)]. The 289 map file for this square has no spawn named dreven"
+sources = ["s289-n", "void-npc-dreven"]
 status = "gap"
 see = "npcs/dreven"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duck"
 section = "spawns"
-claim = "Spawns of duck: 647 file 22, 289 23. Tiles (level:x,z): 647 [0:4,59 0:7,56 0:10,54 0:12,44 0:14,40 0:14,43 +16]; 289 [0:4,59 0:7,56 0:10,54 0:12,44 0:14,40 0:14,43 +17]"
-sources = ["s289-n"]
+claim = "Spawns of duck inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 23. Tiles: 289 level:x,z [0:4,59 0:7,56 0:10,54 0:12,44 0:14,40 0:14,43 +17]"
+sources = ["s289-n", "void-npc-duck"]
 status = "gap"
 see = "npcs/duck"
 impl = "content/647/maps/n49_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:21,26 0:24,23 0:27,22 0:33,17 0:33,27 0:36,17 +4; 647 spawns not in 289: 0:16,28 0:16,32 0:17,26 0:17,30 0:32,19 0:34,19 +3"
+note = "ours (647 spawn file, impl): 22 at [0:4,59 0:7,56 0:10,54 0:12,44 0:14,40 0:14,43 +16]; IMPL GAP: 289 spawns not in 647: 0:21,26 0:24,23 0:27,22 0:33,17 0:33,27 0:36,17 +4; 647 spawns not in 289: 0:16,28 0:16,32 0:17,26 0:17,30 0:32,19 0:34,19 +3"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duck-female"
 section = "spawns"
-claim = "Spawns of duck_female: 647 file 27, 289 18. Tiles (level:x,z): 647 [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,38 +21]; 289 [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,43 +12]"
-sources = ["s289-n"]
+claim = "Spawns of duck_female inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 18. Tiles: 289 level:x,z [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,43 +12]"
+sources = ["s289-n", "void-npc-duck-female"]
 status = "gap"
 see = "npcs/duck_female"
 impl = "content/647/maps/n49_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:21,24 0:25,22 0:26,23 0:36,27 0:37,18 0:39,18 +3; 647 spawns not in 289: 0:15,38 0:16,58 0:19,24 0:19,27 0:25,23 0:26,22 +12"
+note = "ours (647 spawn file, impl): 27 at [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,38 +21]; IMPL GAP: 289 spawns not in 647: 0:21,24 0:25,22 0:26,23 0:36,27 0:37,18 0:39,18 +3; 647 spawns not in 289: 0:15,38 0:16,58 0:19,24 0:19,27 0:25,23 0:26,22 +12"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duck-grey-swim"
 section = "spawns"
-claim = "Spawns of duck_grey_swim: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:6,58 0:11,52 0:15,38 0:15,43 0:16,58 0:19,27 +7]"
-sources = ["void-npc"]
+claim = "Spawns of duck_grey_swim inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,58 (line 162) 11,52 (line 18) 15,38 (line 163) 15,43 (line 19) 16,58 (line 17) 19,27 (line 164) 31,18 (line 21) 33,26 (line 165) 34,17 (line 166) 35,18 (line 167) 35,25 (line 168) 47,19 (line 169) 51,16 (line 170)]. The 289 map file for this square has no spawn named duck_grey_swim; it has rows named duck_female (not duck_grey_swim) at level:x,z [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,43 0:16,29 0:21,24 0:25,22 0:26,23 0:28,20 0:33,18 0:36,27 0:37,18 0:39,18 0:39,26 0:41,21 0:41,24] (18 rows in the file)"
+sources = ["s289-n", "void-npc-duck-grey-swim"]
 status = "gap"
 see = "npcs/duck_grey_swim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duck-swim"
 section = "spawns"
-claim = "Spawns of duck_swim: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:4,59 0:10,54 0:14,40 0:14,45 0:16,28 0:16,29 +9]"
-sources = ["void-npc"]
+claim = "Spawns of duck_swim inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,59 (line 14) 10,54 (line 13) 14,40 (line 11) 14,45 (line 12) 16,28 (line 8) 16,29 (line 20) 16,32 (line 10) 17,26 (line 7) 17,30 (line 9) 26,22 (line 16) 37,25 (line 15) 45,20 (line 6) 47,20 (line 5) 55,14 (line 4) 58,13 (line 3)]. The 289 map file for this square has no spawn named duck_swim; it has rows named duck (not duck_swim) at level:x,z [0:4,59 0:7,56 0:10,54 0:12,44 0:14,40 0:14,43 0:14,45 0:21,26 0:24,23 0:27,22 0:33,17 0:33,27 0:35,27 0:36,17 0:37,28 0:38,19 0:40,19 0:40,26 0:47,20 0:55,14 0:58,13 0:58,15 0:60,11] (23 rows in the file); rows named duck_female (not duck_swim) at level:x,z [0:6,58 0:8,54 0:11,52 0:12,46 0:14,42 0:15,43 0:16,29 0:21,24 0:25,22 0:26,23 0:28,20 0:33,18 0:36,27 0:37,18 0:39,18 0:39,26 0:41,21 0:41,24] (18 rows in the file)"
+sources = ["s289-n", "void-npc-duck-swim"]
 status = "gap"
 see = "npcs/duck_swim"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-gardener-bush-1"
 section = "spawns"
-claim = "Spawns of farming_gardener_bush_1: 647 file 1. Tiles (level:x,z): 647 [0:45,31]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_gardener_bush_1. Void's spawn rows for this square have no row named farming_gardener_bush_1; it has rows named dreven (not farming_gardener_bush_1) at Void local x,z (level: prefix only where the Void row has a level field) [45,31 (line 159)]"
+sources = ["s289-n", "void-npc-farming-gardener-bush-1"]
 status = "gap"
 see = "npcs/farming_gardener_bush_1"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,31]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-tools-leprechaun"
 section = "spawns"
-claim = "Spawns of farming_tools_leprechaun: 647 file 1. Tiles (level:x,z): 647 [0:46,26]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_tools_leprechaun. Void's spawn rows for this square have no row named farming_tools_leprechaun; it has rows named tool_leprechaun (not farming_tools_leprechaun) at Void local x,z (level: prefix only where the Void row has a level field) [46,26 (line 174)]"
+sources = ["s289-n", "void-npc-farming-tools-leprechaun"]
 status = "gap"
 see = "npcs/farming_tools_leprechaun"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,26]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farquie"
 section = "spawns"
-claim = "Spawns of farquie: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,9]"
-sources = ["void-npc"]
+claim = "Spawns of farquie inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,9 (line 22)]. The 289 map file for this square has no spawn named farquie"
+sources = ["s289-n", "void-npc-farquie"]
 status = "gap"
 see = "npcs/farquie"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,9"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:28,9"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guildmaster"
 section = "spawns"
-claim = "Spawns of guildmaster: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:55,34]; 289 [0:55,34]; Void [0:55,34]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of guildmaster inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:55,34]; Void local x,z (level: prefix only where the Void row has a level field) [55,34 (line 154)]"
+sources = ["s289-n", "void-npc-guildmaster"]
 status = "gap"
 see = "npcs/guildmaster"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-katrine"
 section = "spawns"
-claim = "Spawns of katrine: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:50,57]; 289 [0:50,57]; Void [0:50,57]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of katrine inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:50,57]; Void local x,z (level: prefix only where the Void row has a level field) [50,57 (line 323)]"
+sources = ["s289-n", "void-npc-katrine"]
 status = "gap"
 see = "npcs/katrine"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mugger"
 section = "spawns"
-claim = "Spawns of mugger: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:39,33]"
+claim = "Spawns of mugger inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:39,33]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mugger"
-note = "IMPL GAP: 289 spawns not in 647: 0:39,33"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:39,33"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nasty-tree"
 section = "spawns"
-claim = "Spawns of nasty_tree: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:1,31 0:2,24 0:4,32 0:7,37]; 289 [0:2,24 0:4,32 0:7,29 0:7,37]"
-sources = ["s289-n"]
+claim = "Spawns of nasty_tree inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:2,24 0:4,32 0:7,29 0:7,37]"
+sources = ["s289-n", "void-npc-nasty-tree"]
 status = "gap"
 see = "npcs/nasty_tree"
 impl = "content/647/maps/n49_52.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:7,29; 647 spawns not in 289: 0:1,31"
+note = "ours (647 spawn file, impl): 4 at [0:1,31 0:2,24 0:4,32 0:7,37]; IMPL GAP: 289 spawns not in 647: 0:7,29; 647 spawns not in 289: 0:1,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scavvo"
 section = "spawns"
-claim = "Spawns of scavvo: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [1:55,23]; 289 [1:55,23]; Void [1:55,23]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of scavvo inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [1:55,23]; Void local x,z (level: prefix only where the Void row has a level field) [1:55,23 (line 194)]"
+sources = ["s289-n", "void-npc-scavvo"]
 status = "gap"
 see = "npcs/scavvo"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:55,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief1"
 section = "spawns"
-claim = "Spawns of thief1: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:48,57 0:48,61 0:49,62]"
+claim = "Spawns of thief1 inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:48,57 0:48,61 0:49,62]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/thief1"
-note = "IMPL GAP: 289 spawns not in 647: 0:48,57 0:48,61 0:49,62"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:48,57 0:48,61 0:49,62"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,57]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,57 (line 246)]. The 289 map file for this square has no spawn named thief_black_arm_gang; it has rows named thief1 (not thief_black_arm_gang) at level:x,z [0:48,57 0:48,61 0:49,62] (3 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang"]
 status = "gap"
 see = "npcs/thief_black_arm_gang"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang-blonde"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang_blonde: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,62]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang_blonde inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,62 (line 253)]. The 289 map file for this square has no spawn named thief_black_arm_gang_blonde; it has rows named thief1 (not thief_black_arm_gang_blonde) at level:x,z [0:48,57 0:48,61 0:49,62] (3 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang-blonde"]
 status = "gap"
 see = "npcs/thief_black_arm_gang_blonde"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang-red"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang_red: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,61]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang_red inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,61 (line 251)]. The 289 map file for this square has no spawn named thief_black_arm_gang_red; it has rows named thief1 (not thief_black_arm_gang_red) at level:x,z [0:48,57 0:48,61 0:49,62] (3 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang-red"]
 status = "gap"
 see = "npcs/thief_black_arm_gang_red"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun"
 section = "spawns"
-claim = "Spawns of tool_leprechaun: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,26]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,26 (line 174)]. The 289 map file for this square has no spawn named tool_leprechaun"
+sources = ["s289-n", "void-npc-tool-leprechaun"]
 status = "gap"
 see = "npcs/tool_leprechaun"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-tree-draynor"
 section = "spawns"
-claim = "Spawns of undead_tree_draynor: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:1,31 0:2,24 0:4,32 0:7,37]"
-sources = ["void-npc"]
+claim = "Spawns of undead_tree_draynor inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,31 (line 144) 2,24 (line 145) 4,32 (line 146) 7,37 (line 147)]. The 289 map file for this square has no spawn named undead_tree_draynor; it has rows named nasty_tree (not undead_tree_draynor) at level:x,z [0:2,24 0:4,32 0:7,29 0:7,37] (4 rows in the file)"
+sources = ["s289-n", "void-npc-undead-tree-draynor"]
 status = "gap"
 see = "npcs/undead_tree_draynor"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-valaine"
 section = "spawns"
-claim = "Spawns of valaine: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [1:57,33]; 289 [1:57,33]; Void [1:57,33]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of valaine inside this mapsquare (world x 3136-3199, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [1:57,33]; Void local x,z (level: prefix only where the Void row has a level field) [1:57,33 (line 193)]"
+sources = ["s289-n", "void-npc-valaine"]
 status = "gap"
 see = "npcs/valaine"
 impl = "content/647/maps/n49_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:57,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

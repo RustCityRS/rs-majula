@@ -1,0 +1,432 @@
+[[checks]]
+fact = "npc-ali-the-wise"
+claim_hash = "2eff15e687"
+result = "ok"
+detail = "Void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 (working-tree copy read, commit not checked), line 32: { id = 'ali_the_wise', x = 3420, y = 2938, members = true }. Local 3420-3392=28, 2938-2880=58. One row, no level field. Numbers in claim: 1 (count), 28, 58, 32 (line) all match. Square bounds are from the spec header; 3420,2938 is inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-artimeus"
+claim_hash = "c983a39758"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58 (working-tree copy read, commit not checked), line 31: { id = 'artimeus', x = 3443, y = 2902, members = true }. Local 3443-3392=51, 2902-2880=22. One row, no level field. Numbers in claim: 1, 51, 22, 31 all match. Square bounds from spec header; position inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-awusah-the-mayor"
+claim_hash = "895ee37682"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58 (working-tree copy read, commit not checked), line 15: { id = 'awusah_the_mayor', x = 3442, y = 2912, members = true }. Local 3442-3392=50, 2912-2880=32. One row, no level field. Numbers in claim: 1, 50, 32, 15 all match. Square bounds from spec header; position inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-billy-goat"
+claim_hash = "c69b8d2f4b"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58 (working-tree copy read, commit not checked), line 30: { id = 'billy_goat', x = 3397, y = 2932, members = true }. Local 3397-3392=5, 2932-2880=52. One row, no level field. Numbers in claim: 1, 5, 52, 30 all match. Square bounds from spec header; position inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-billy-goat-nardah"
+claim_hash = "ad60cbdc97"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58 (working-tree copy read, commit not checked), line 27: { id = 'billy_goat_nardah', x = 3413, y = 2888 }. Local 3413-3392=21, 2888-2880=8. One row, no level field. Numbers in claim: 1, 21, 8, 27 all match. Square bounds from spec header; position inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-garai"
+claim_hash = "ea0b52d059"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58, line 8: { id = \"garai\", x = 3436, y = 2901 } (no level field). Numbers: 1 Void row (grep finds one garai row in void/data); local x 44 = 3436-3392; local z 21 = 2901-2880; line 8. The square bounds 3392, 3455, 2880, 2943 are not written in the Void file; they follow from mapsquare (53,45) (53*64=3392, 45*64=2880, +63). The Void coordinates fall inside those bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghaslor-the-elder"
+claim_hash = "4361a04599"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58, line 5: { id = \"ghaslor_the_elder\", x = 3441, y = 2933, members = true } (no level field). Numbers: 1 Void row (grep finds one ghaslor_the_elder row in void/data); local x 49 = 3441-3392; local z 53 = 2933-2880; line 5. The square bounds 3392, 3455, 2880, 2943 are not written in the Void file; they follow from mapsquare (53,45) (53*64=3392, 45*64=2880, +63). The Void coordinates fall inside those bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat"
+claim_hash = "912ec344a5"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml@e235f58, line 28: { id = \"goat\", x = 3395, y = 2932, members = true } (no level field). Numbers: 1 Void row with id exactly goat in this square (grep finds goat_2 and billy_goat as other ids, and goat rows at x 3326/3327/3337 in kharidian_desert.npc-spawns.toml, which are outside the square); local x 3 = 3395-3392; local z 52 = 2932-2880; line 28. The square bounds 3392, 3455, 2880, 2943 are not written in the Void file; they follow from mapsquare (53,45) (53*64=3392, 45*64=2880, +63)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-2"
+claim_hash = "cf22243253"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 29: { id = \"goat_2\", x = 3396, y = 2934 } -> local (4,54), one entry. Numbers: 3392-3455/2880-2943 are the square bounds (53*64, 45*64, +63); line 29, Void 1, 4, 54 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-kharidian-desert"
+claim_hash = "5ae0d396a3"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 24: { id = \"goat_kharidian_desert\", x = 3409, y = 2889 } -> local (17,9), one entry. Numbers: line 24, Void 1, 17, 9 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goat-kharidian-desert-2"
+claim_hash = "9fd0726065"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 25: x = 3411, y = 2885 -> local (19,5); line 26: x = 3415, y = 2885 -> local (23,5). Two entries. Numbers: Void 2, lines 25 and 26, 19,5, 23,5 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-habibah"
+claim_hash = "7494c736c8"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 9: { id = \"habibah\", x = 3410, y = 2929, level = 1 } -> local (18,49), level 1 (claim prefix 1:). One entry. Numbers: line 9, Void 1, level 1, 18, 49 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kazemde"
+claim_hash = "075e4142e8"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 14: { id = \"kazemde\", x = 3414, y = 2906 } -> local (22,26), one entry. Numbers: line 14, Void 1, 22, 26 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-monkey"
+claim_hash = "045846493e"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 3: { id = \"magic_carpet_monkey\", x = 3400, y = 2918 } -> local (8,38), one entry. Numbers: line 3, Void 1, 8, 38 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-meskhenet"
+claim_hash = "75bb6fb37e"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 line 10: { id = \"meskhenet\", x = 3427, y = 2900 } -> local (35,20), one entry. Numbers: line 10, Void 1, 35, 20 all match. Working-tree read, commit not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nardah-banker"
+claim_hash = "c17d9d651b"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml lines 20-23 (working tree, commit e235f58 not checked): nardah_banker at (3425,2889),(3425,2891),(3425,2893),(3425,2894) -> local (33,9),(33,11),(33,13),(33,14); 4 rows, matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nkuku"
+claim_hash = "2387c28159"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 7 (working tree, e235f58 not checked): nkuku (3415,2938) -> local (23,58); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poltenip"
+claim_hash = "67647bdc3b"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 17 (working tree, e235f58 not checked): poltenip (3438,2914) -> local (46,34); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radat"
+claim_hash = "193a707a79"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 18 (working tree, e235f58 not checked): radat (3442,2920) -> local (50,40); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rokuh"
+claim_hash = "3ca7e7c4bc"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 2 (working tree, e235f58 not checked): rokuh (3430,2914) -> local (38,34); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-nardah"
+claim_hash = "1f77af8e6c"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 4 (working tree, e235f58 not checked): rug_merchant_nardah (3401,2918) -> local (9,38); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seddu"
+claim_hash = "c546b23fe1"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 13 (working tree, e235f58 not checked): seddu (3406,2922) -> local (14,42); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shiratti-the-custodian"
+claim_hash = "4a2b9a596c"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 19 (working tree, e235f58 not checked): shiratti_the_custodian (3424,2929) -> local (32,49); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tarik-nardah"
+claim_hash = "827ff1123a"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 16 (working tree, e235f58 not checked): tarik_nardah (3438,2917) -> local (46,37); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-usi"
+claim_hash = "909557f7d3"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 6 (working tree, e235f58 not checked): usi (3428,2908) -> local (36,28); matches claim. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zahra"
+claim_hash = "9d3d5a05f2"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 (working-tree copy; commit not confirmed), line 11: { id = \"zahra\", x = 3448, y = 2898 }. Local = 3448-3392=56, 2898-2880=18 (3392/2880 are the mapsquare origin from the spec header, not a number in the Void file; 3448,2898 lies inside x 3392-3455, z 2880-2943). No level field, so no prefix. One zahra row in the file. Claim numbers: 3392, 3455, 2880, 2943, 1, 56, 18, line 11; all match or derive from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zahur"
+claim_hash = "bd87461afa"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.npc-spawns.toml@e235f58 (working-tree copy; commit not confirmed), line 12: { id = \"zahur\", x = 3442, y = 2886 }. Local = 3442-3392=50, 2886-2880=6. No level field. One zahur row in the file. Claim numbers: 3392, 3455, 2880, 2943, 1, 50, 6, line 12; all match or derive from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ancestral-key"
+claim_hash = "7d6b43edb9"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.item-spawns.toml@e235f58 (working-tree copy; commit not confirmed), line 4: { id = \"ancestral_key\", x = 3432, y = 2928, delay = 4, members = true }. Local = 3432-3392=40, 2928-2880=48; delay = 4. One ancestral_key row. Claim numbers: 3392, 3455, 2880, 2943, 1, 40, 48, line 4, delay 4; all match or derive from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shoes-spirits-of-the-elid"
+claim_hash = "f15aa90fa8"
+result = "ok"
+detail = "void data/area/kharidian_desert/nardah/nardah.item-spawns.toml@e235f58 (working-tree copy; commit not confirmed), line 3: { id = \"shoes_spirits_of_the_elid\", x = 3439, y = 2913, delay = 4, members = true }. Local = 3439-3392=47, 2913-2880=33; delay = 4. One shoes_spirits_of_the_elid row. Claim numbers: 3392, 3455, 2880, 2943, 1, 47, 33, line 3, delay 4; all match or derive from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-desert-goat-black1"
+claim_hash = "6584b9fba3"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 24: goat_kharidian_desert at x3409,y2889 = local 17,9; grep for desert_goat in the file returns 0 matches. Numbers checked: 17,9, line 24, square 3392/2880. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-black2"
+claim_hash = "7e163a4d77"
+result = "ok"
+detail = "void nardah.npc-spawns.toml lines 25-26: goat_kharidian_desert_2 at x3411,y2885 = local 19,5 and x3415,y2885 = local 23,5; grep for desert_goat in the file returns 0 matches. Numbers checked: 19,5 and 23,5, lines 25 and 26. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-black3"
+claim_hash = "c86dd9802e"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 27: billy_goat_nardah at x3413,y2888 = local 21,8; grep for desert_goat in the file returns 0 matches. Numbers checked: 21,8, line 27. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white1"
+claim_hash = "6cc1ff97d0"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 28: goat at x3395,y2932 = local 3,52; grep for desert_goat in the file returns 0 matches. Numbers checked: 3,52, line 28. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white2"
+claim_hash = "9d84284a15"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 29: goat_2 at x3396,y2934 = local 4,54; grep for desert_goat in the file returns 0 matches. Numbers checked: 4,54, line 29. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-goat-white3"
+claim_hash = "3346480f5f"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 30: billy_goat at x3397,y2932 = local 5,52; grep for desert_goat in the file returns 0 matches. Numbers checked: 5,52, line 30. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-banker"
+claim_hash = "ad974d9a42"
+result = "ok"
+detail = "void nardah.npc-spawns.toml lines 20-23: nardah_banker (direction EAST) at x3425 with y2889, 2891, 2893, 2894 = local 33,9 / 33,11 / 33,13 / 33,14; no elid_banker row. Numbers checked: 33,9, 33,11, 33,13, 33,14, lines 20-23. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-choc-ice-seller-multi"
+claim_hash = "db0ae61f94"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 2: rokuh at x3430,y2914 = local 38,34; no elid_choc_ice_seller_multi row. Numbers checked: 38,34, line 2. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-general-seller"
+claim_hash = "dce094c01f"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 14: kazemde at x3414,y2906 = local 22,26; no elid_general_seller row. Numbers checked: 22,26, line 14. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-ghaslor"
+claim_hash = "c979495ec3"
+result = "ok"
+detail = "void nardah.npc-spawns.toml line 5: ghaslor_the_elder at x3441,y2933 = local 49,53; no elid_ghaslor row. Numbers checked: 49,53, line 5. Working-tree copy; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-herbalist"
+claim_hash = "5d04fa1491"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_herbalist. Row zahur, line 12: x=3442, y=2886 gives local 50,6. No level field, so no prefix. Numbers: 3392-3455 and 2880-2943 are the square bounds (53*64, 45*64); the row's absolute coords lie inside them. Line 12 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-mayor"
+claim_hash = "54e25d5772"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_mayor. Row awusah_the_mayor, line 15: x=3442, y=2912 gives local 50,32. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 15 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-mayor-guard-1"
+claim_hash = "dad9b6af17"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_mayor_guard_1. Row tarik_nardah, line 16: x=3438, y=2917 gives local 46,37. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 16 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-mayor-guard-2"
+claim_hash = "6df116e3b1"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_mayor_guard_2. Row poltenip, line 17: x=3438, y=2914 gives local 46,34. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 17 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-mayor-guard-3"
+claim_hash = "f5bb1725fb"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_mayor_guard_3. Row radat, line 18: x=3442, y=2920 gives local 50,40. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 18 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-shiratti"
+claim_hash = "873519d60c"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_shiratti. Row shiratti_the_custodian, line 19: x=3424, y=2929 gives local 32,49. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 19 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager1"
+claim_hash = "bf2e0b2d6e"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_villager1. Row usi, line 6: x=3428, y=2908 gives local 36,28. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 6 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager2"
+claim_hash = "14e18d2b56"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_villager2. Row nkuku, line 7: x=3415, y=2938 gives local 23,58. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 7 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager3"
+claim_hash = "b72d313ad0"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_villager3. Row garai, line 8: x=3436, y=2901 gives local 44,21. No level field. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 8 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager4"
+claim_hash = "9752438278"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (e235f58 path; working-tree copy read, commit not re-checked): no row named elid_villager4. Row habibah, line 9: x=3410, y=2929, level=1 gives local 18,49 with prefix 1:. Numbers: bounds 3392-3455 and 2880-2943 are the square origin (53*64, 45*64) and contain the row; line 9 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager5"
+claim_hash = "df0957f1aa"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (ref @e235f58; read from working tree, commit not confirmed): no row with id elid_villager5. Line 10 is { id = \"meskhenet\", x = 3427, y = 2900 }; local 3427-3392 = 35, 2900-2880 = 20, so [35,20]. Numbers in claim: 5 (id suffix), 3392/3455/2880/2943 (square bounds, not in the file; used only to scope rows), 35, 20, line 10. Line 10 and 35,20 match. Bounds are mapsquare (53,45) scoping, not a spawn fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elid-villager6"
+claim_hash = "a1b9ea4d0c"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (ref @e235f58; read from working tree, commit not confirmed): no row with id elid_villager6. Line 11 is { id = \"zahra\", x = 3448, y = 2898 }; local 3448-3392 = 56, 2898-2880 = 18, so [56,18]. Numbers in claim: 6 (id suffix), 3392/3455/2880/2943 (square bounds, not in the file; used only to scope rows), 56, 18, line 11. Line 11 and 56,18 match. Bounds are mapsquare (53,45) scoping, not a spawn fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-shop-owner-nardah"
+claim_hash = "f438bcaf53"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (ref @e235f58; read from working tree, commit not confirmed): no row with id hunting_shop_owner_nardah. Line 31 is { id = \"artimeus\", x = 3443, y = 2902, members = true }; local 3443-3392 = 51, 2902-2880 = 22, so [51,22]. Numbers in claim: 3392/3455/2880/2943 (square bounds, not in the file; used only to scope rows), 51, 22, line 31. Line 31 and 51,22 match. Bounds are mapsquare (53,45) scoping, not a spawn fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller8"
+claim_hash = "537f6393ff"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (ref @e235f58; read from working tree, commit not confirmed): no row with id magic_carpet_seller8. Line 4 is { id = \"rug_merchant_nardah\", x = 3401, y = 2918, members = true }; local 3401-3392 = 9, 2918-2880 = 38, so [9,38]. Numbers in claim: 8 (id suffix), 3392/3455/2880/2943 (square bounds, not in the file; used only to scope rows), 9, 38, line 4. Line 4 and 9,38 match. Bounds are mapsquare (53,45) scoping, not a spawn fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah3-ali-the-wise-multi"
+claim_hash = "47594b145d"
+result = "ok"
+detail = "Void nardah.npc-spawns.toml (ref @e235f58; read from working tree, commit not confirmed): no row with id mah3_ali_the_wise_multi. Line 32 is { id = \"ali_the_wise\", x = 3420, y = 2938, members = true }; local 3420-3392 = 28, 2938-2880 = 58, so [28,58]. Numbers in claim: 3392/3455/2880/2943 (square bounds, not in the file; used only to scope rows), 28, 58, line 32. Line 32 and 28,58 match. Bounds are mapsquare (53,45) scoping, not a spawn fact."
+checked = "2026-12-08"
+by = "haiku-5.5"

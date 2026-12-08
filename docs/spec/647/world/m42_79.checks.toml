@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "34c782b330"
+result = "ok"
+detail = "Void e235f58 bat.npc-spawns.toml (working-tree lines match): id = \"bat\" in the 10831 Shadow Dungeon block, lines 59-66, 8 rows inside the square. Lines 59 (2735,5105)->47,49; 60 (2742,5097)->54,41; 61 (2735,5073)->47,17; 62 (2744,5065)->56,9; 63 (2699,5083)->11,27; 64 (2693,5102)->5,46; 65 (2707,5106)->19,50; 66 (2721,5062)->33,6. Numbers checked: count 8, all 16 local coords, lines 59-66. Square bounds 2688/2751/5056/5119 are not in the Void file; they are the mapsquare origin (42x64=2688, 79x64=5056), and the file's world coords reproduce the local values. No level fields in the row, so the level clause is moot. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "e5224f7c7e"
+result = "ok"
+detail = "Void e235f58 bat.npc-spawns.toml line 185: id = \"giant_bat\" at (2709,5086) -> local 21,30. This is the only giant_bat row inside 2688-2751 / 5056-5119; the other giant_bat rows are outside it. Numbers checked: count 1, local 21,30, line 185. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "88100cece8"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml line 15: id = \"giant_rat\" at (2721,5102) -> local 33,46. Only giant_rat row in the square. Numbers checked: count 1, local 33,46, line 15. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "c15642c523"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml line 16: id = \"giant_rat_dark_injured\" at (2737,5062) -> local 49,6. Only such row in the square. Numbers checked: count 1, local 49,6, line 16. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-skeleton-shadow-dungeon"
+claim_hash = "31f19ab4cf"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml lines 24-38: id = \"giant_skeleton_shadow_dungeon\" in the square, 15 rows. Lines 17-23 (x 2626-2680) are outside x 2688-2751 and are excluded. Line-to-tile: 24->5,19; 25->7,33; 26->9,40; 27->15,8; 28->22,49; 29->31,22; 30->31,56; 31->32,40; 32->38,30; 33->41,40; 34->47,5; 35->52,13; 36->52,29; 37->58,36; 38->58,58. Numbers checked: count 15, all 30 local coords, lines 24-38. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-skeleton-shadow-dungeon-2"
+claim_hash = "c04af2d2d0"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml lines 57-69: id = \"giant_skeleton_shadow_dungeon_2\" in the square, 13 rows. Lines 49-56 (x 2627-2685) are outside x 2688-2751 and are excluded. Line-to-tile: 57->5,9; 58->5,33; 59->16,35; 60->22,39; 61->24,20; 62->26,52; 63->28,36; 64->31,15; 65->34,5; 66->44,31; 67->51,22; 68->52,48; 69->59,27. Numbers checked: count 13, all 26 local coords, lines 57-69. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "8299600d4d"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml lines 3-14: id = \"rat\", 12 rows, all inside the square. Line-to-tile: 3->5,55; 4->18,58; 5->24,54; 6->36,57; 7->51,56; 8->19,23; 9->33,20; 10->53,21; 11->11,13; 12->20,14; 13->12,5; 14->25,5. Numbers checked: count 12, all 24 local coords, lines 3-14. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-hound"
+claim_hash = "04ddb2b450"
+result = "ok"
+detail = "Void e235f58 shadow_dungeon.npc-spawns.toml lines 39-48: id = \"shadow_hound\", 10 rows, all inside the square (lowest z is 5060 on line 44). Line-to-tile: 39->6,11; 40->29,25; 41->30,52; 42->33,48; 43->38,35; 44->43,4; 45->44,17; 46->52,27; 47->54,47; 48->59,38. Numbers checked: count 10, all 20 local coords, lines 39-48. Bounds derived as in npc-bat. Void content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "c5eff2dd76"
+result = "ok"
+detail = "void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml line 15: { id = \"giant_rat\", x = 2721, y = 5102 } -> local 33,46 (2721-2688, 5102-5056). Only giant_rat row in the square; line 16 giant_rat_dark_injured is at 2737,5062 (local 49,6), outside the square's 2688-2751 x range? No, inside x range but a different id. Grep finds no 'giantrat' in the file. Numbers: 33,46 and line 15 match; 2688/2751/5056/5119 are the square bounds from the task, not source values. Read from working tree, not pinned commit e235f58 (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-dog-wild"
+claim_hash = "f27a8536a4"
+result = "ok"
+detail = "void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml lines 39-48: 10 rows { id = \"shadow_hound\" } at world 2694,5067 / 2717,5081 / 2718,5108 / 2721,5104 / 2726,5091 / 2731,5060 / 2732,5073 / 2740,5083 / 2742,5103 / 2747,5094 -> local 6,11 / 29,25 / 30,52 / 33,48 / 38,35 / 43,4 / 44,17 / 52,27 / 54,47 / 59,38, matching claim lines 39-48 in order. Grep finds no 'shadow_dog_wild' in the file. Numbers all match; bounds are the task's square bounds. Working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "3f892b0e4f"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 59-66 (under '# 10831 Shadow Dungeon'): 8 rows { id = \"bat\" } at world 2735,5105 (l59) / 2742,5097 (l60) / 2735,5073 (l61) / 2744,5065 (l62) / 2699,5083 (l63) / 2693,5102 (l64) / 2707,5106 (l65) / 2721,5062 (l66) -> local 47,49 / 54,41 / 47,17 / 56,9 / 11,27 / 5,46 / 19,50 / 33,6, matching the claim's 8 coordinates and line numbers. Grep finds no 'small_bat'. Line 185 giant_bat at 2709,5086 is a different id and is not claimed. Numbers all match; bounds are the task's square bounds. Working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-skeleton-3"
+claim_hash = "3f7065083f"
+result = "ok"
+detail = "void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml lines 24-38: 15 rows { id = \"giant_skeleton_shadow_dungeon\" } inside the square (rows 17-23 are at x<2688 and excluded). Local coords: 5,19 (l24) / 7,33 (l25) / 9,40 (l26) / 15,8 (l27) / 22,49 (l28) / 31,22 (l29) / 31,56 (l30) / 32,40 (l31) / 38,30 (l32) / 41,40 (l33) / 47,5 (l34) / 52,13 (l35) / 52,29 (l36) / 58,36 (l37) / 58,58 (l38), all matching the claim. Grep finds no 'sword_skeleton_3'. Numbers all match; bounds are the task's square bounds. Working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sword-skeleton-3b"
+claim_hash = "955dc2a3c8"
+result = "ok"
+detail = "void data/quest/members/desert_treasure/shadow_dungeon.npc-spawns.toml lines 57-69: 13 rows { id = \"giant_skeleton_shadow_dungeon_2\" } inside the square (rows 49-56 are at x<2688 and excluded). Local coords: 5,9 (l57) / 5,33 (l58) / 16,35 (l59) / 22,39 (l60) / 24,20 (l61) / 26,52 (l62) / 28,36 (l63) / 31,15 (l64) / 34,5 (l65) / 44,31 (l66) / 51,22 (l67) / 52,48 (l68) / 59,27 (l69), all matching the claim. Grep finds no 'sword_skeleton_3b'. Numbers all match; bounds are the task's square bounds. Working tree, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

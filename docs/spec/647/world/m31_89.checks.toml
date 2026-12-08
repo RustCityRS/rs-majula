@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-stone-block-land-of-snow"
+claim_hash = "4de211c157"
+result = "ok"
+detail = "void land_of_snow.npc-spawns.toml lines 2-3: stone_block_land_of_snow at (2005,5717) and (2008,5714), members = true; no other stone_block rows in the file. Mapsquare bounds 1984-2047 / 5696-5759 are consistent with the claim. Numbers checked: Void count 2 (2 rows in bounds); 2005-1984=21, 5717-5696=21 gives local 21,21 (line 2); 2008-1984=24, 5714-5696=18 gives local 24,18 (line 3). Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yeti-land-of-snow"
+claim_hash = "12c542b2ca"
+result = "ok"
+detail = "void land_of_snow.npc-spawns.toml lines 4-5: yeti_land_of_snow at (2023,5718) and (2039,5718), members = true; no other yeti rows in the file. Numbers checked: Void count 2 (2 rows in bounds); 2023-1984=39, 5718-5696=22 gives local 39,22 (line 4); 2039-1984=55, 5718-5696=22 gives local 55,22 (line 5). Void is later code, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-motwl-stone"
+claim_hash = "7b7e1a0edf"
+result = "ok"
+detail = "Void file data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml (commit e235f58 per the source label; I read the working-tree copy because Bash is unavailable, so the commit itself was not checked). Lines 2-3 are stone_block_land_of_snow at absolute x,y 2005,5717 and 2008,5714. Local coords with origin 1984,5696 are 21,21 and 24,18, matching the claim. Both rows fall inside x 1984-2047 and z 5696-5759. The rows have no level field, so no prefix is needed. Grep for motwl across the whole void tree returns no files, so no motwl_stone row exists. Numbers checked: 1984, 2047, 5696, 5759, 21, 21, 24, 18, line 2, line 3 all match (bounds and local coords are derived by subtracting the origin from the absolute coords). Void code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-motwl-yeti"
+claim_hash = "e24463835c"
+result = "ok"
+detail = "Void file data/activity/event/christmas/land_of_snow/land_of_snow.npc-spawns.toml (commit e235f58 per the source label; I read the working-tree copy because Bash is unavailable, so the commit itself was not checked). Lines 4-5 are yeti_land_of_snow at absolute x,y 2023,5718 and 2039,5718. Local coords with origin 1984,5696 are 39,22 and 55,22, matching the claim. Both rows fall inside x 1984-2047 and z 5696-5759. The rows have no level field, so no prefix is needed. Grep for motwl across the whole void tree returns no files, so no motwl_yeti row exists. Numbers checked: 1984, 2047, 5696, 5759, 39, 22, 55, 22, line 4, line 5 all match (bounds and local coords are derived by subtracting the origin from the absolute coords). Void code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"

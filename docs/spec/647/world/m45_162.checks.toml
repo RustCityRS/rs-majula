@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-icefiend-ghorrock"
+claim_hash = "92ebea1ce3"
+result = "ok"
+detail = "Void data/entity/npc/monster/fiend/icefiend/icefiend.npc-spawns.toml@e235f58, lines 15-38: 24 rows with id icefiend_ghorrock, all level = 1 and members = true, all inside x 2893-2930, z 10381-10417 (inside the square). Local = absolute minus (2880, 10368). Checked the listed tiles against their lines: line 15 (2897,10417) = 17,49; line 30 (2893,10385) = 13,17; line 32 = 15,13; line 22 = 15,40; line 27 = 16,32; line 37 = 45,17. All 20 listed tiles match, and the 4 unlisted rows are lines 21, 23, 29, 38. Count 24 matches the claim. The bounds 2880-2943 / 10368-10431 come from the square frame, not from this file. Void is later code, so this only checks what the code says, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend-ghorrock-fortress-dungeon"
+claim_hash = "2a59933a25"
+result = "ok"
+detail = "Void data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58: 22 rows with id waterfiend_ghorrock_fortress_dungeon (lines 3-24; line 2 is ice_demon_ghorrock_fortress_dungeon, a different id). No level field, so no prefix. All members = true. Positions run x 2894-2928, z 10382-10418, all inside the square. Local = absolute minus (2880, 10368). Checked the listed tiles: line 3 (2894,10384) = 14,16; line 6 (2898,10382) = 18,14; line 13 (2907,10384) = 27,16; line 20 (2926,10418) = 46,50; line 22 (2928,10385) = 48,17. All 20 listed tiles match, and the 2 unlisted rows are lines 23-24 = 48,29 and 48,49. Count 22 matches the claim. Void is later code, so this only checks what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mah4-icefiend"
+claim_hash = "5b045e331e"
+result = "ok"
+detail = "Void icefiend.npc-spawns.toml (working tree; pinned e235f58 not separately checked, git unavailable): no 'mah4' or 'mah4_icefiend' string in the file. Rows named icefiend_ghorrock are at lines 15-38 (24 rows, all with level = 1), x 2893-2930, y 10381-10417, all inside the square. Cited tiles map to local x,z (x-2880, y-10368) with the cited line numbers: line 30 -> 13,17; line 32 -> 15,13; line 22 -> 15,40; line 28 -> 16,23; line 27 -> 16,32; line 16 -> 16,46; line 15 -> 17,49; line 31 -> 19,17; line 17 -> 24,46; line 18 -> 27,48; line 25 -> 28,33; line 33 -> 29,17; line 35 -> 30,13; line 24 -> 31,37; line 19 -> 32,48; line 34 -> 35,15; line 26 -> 35,31; line 36 -> 43,15; line 37 -> 45,17; line 20 -> 45,48. The 4 unlisted rows are lines 21, 23, 29, 38. Numbers: 2880/2943/10368/10431 are the square bounds (45*64, 45*64+63, 162*64, 162*64+63), not in the Void file. 24 rows = 20 listed + '+4 more'. Level prefix '1:' matches level = 1. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend-9054"
+claim_hash = "3856771ae8"
+result = "ok"
+detail = "Void ghorrock_fortress_dungeon.npc-spawns.toml (working tree; pinned e235f58 not separately checked, git unavailable): no 'waterfiend_9054' string in the data tree. Rows named waterfiend_ghorrock_fortress_dungeon are at lines 3-24 (22 rows, no level field, so no level prefix), x 2894-2928, y 10382-10418, all inside the square. Cited tiles map to local x,z with the cited line numbers: line 3 -> 14,16; line 4 -> 14,21; line 5 -> 16,33; line 6 -> 18,14; line 7 -> 20,23; line 8 -> 20,46; line 9 -> 21,37; line 10 -> 22,44; line 11 -> 23,35; line 12 -> 23,48; line 13 -> 27,16; line 14 -> 28,23; line 15 -> 32,16; line 16 -> 37,47; line 17 -> 42,23; line 18 -> 43,16; line 19 -> 45,18; line 20 -> 46,50; line 21 -> 47,38; line 22 -> 48,17. The 2 unlisted rows are lines 23 and 24. Numbers: 2880/2943/10368/10431 are the square bounds (not in the Void file). 22 rows = 20 listed + '+2 more'. Void is later code, so no source-late judgement."
+checked = "2026-12-08"
+by = "haiku-5.5"

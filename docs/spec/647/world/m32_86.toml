@@ -30,7 +30,7 @@ kind = "cache"
 ref = "loc:shiphigherwall_low"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cabin-boy-jenkins"
 kind = "void"
 ref = "data/quest/free/dragon_slayer/the_lady_lumbridge.npc-spawns.toml@e235f58"
 
@@ -54,9 +54,10 @@ impl = "content/647/maps/l32_86.jm2:1"
 [[facts]]
 id = "npc-cabin-boy-jenkins"
 section = "spawns"
-claim = "Spawns of cabin_boy_jenkins: 647 file 1, Void 1. Tiles (level:x,z): 647 [1:16,12]; Void [1:16,12]"
-sources = ["void-npc"]
+claim = "Spawns of cabin_boy_jenkins inside this mapsquare (world x 2048-2111, z 5504-5567; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:16,12 (line 2)]"
+sources = ["void-npc-cabin-boy-jenkins"]
 status = "gap"
 see = "npcs/cabin_boy_jenkins"
 impl = "content/647/maps/n32_86.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:16,12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

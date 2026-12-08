@@ -60,9 +60,84 @@ kind = "289"
 ref = "content/289/maps/n44_57.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-death-troll-melee1"
 kind = "void"
-ref = "data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-death-troll-melee2"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-death-troll-melee4"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-death-troll-melee5"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-death-troll-melee6"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-drunken-dwarfs-leg"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-troll-troll-stronghold-tunnels"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-troll-troll-stronghold-tunnels-2"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-troll-troll-stronghold-tunnels-4"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-troll-troll-stronghold-tunnels-5"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mountain-troll-troll-stronghold-tunnels-6"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-my-arm-mountain-camp"
+kind = "void"
+ref = "data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myarm"
+kind = "void"
+ref = "data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myarm-leprechaun"
+kind = "void"
+ref = "data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myarm-troll-deaddwarf-multi"
+kind = "void"
+ref = "data/area/troll_country/trollheim/trollheim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-mountain-camp"
+kind = "void"
+ref = "data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-sojourn"
@@ -120,186 +195,197 @@ impl = "content/647/maps/l44_57.jm2:1"
 [[facts]]
 id = "npc-death-troll-melee1"
 section = "spawns"
-claim = "Spawns of death_troll_melee1: 647 file 3, 289 1. Tiles (level:x,z): 647 [0:27,27 0:34,25 0:34,34]; 289 [0:40,35]"
-sources = ["s289-n"]
+claim = "Spawns of death_troll_melee1 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:40,35]"
+sources = ["s289-n", "void-npc-death-troll-melee1"]
 status = "gap"
 see = "npcs/death_troll_melee1"
 impl = "content/647/maps/n44_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:40,35; 647 spawns not in 289: 0:27,27 0:34,25 0:34,34"
+note = "ours (647 spawn file, impl): 3 at [0:27,27 0:34,25 0:34,34]; IMPL GAP: 289 spawns not in 647: 0:40,35; 647 spawns not in 289: 0:27,27 0:34,25 0:34,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee2"
 section = "spawns"
-claim = "Spawns of death_troll_melee2: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:27,34 0:29,37]; 289 [0:27,27 0:34,34]"
-sources = ["s289-n"]
+claim = "Spawns of death_troll_melee2 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:27,27 0:34,34]"
+sources = ["s289-n", "void-npc-death-troll-melee2"]
 status = "gap"
 see = "npcs/death_troll_melee2"
 impl = "content/647/maps/n44_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,27 0:34,34; 647 spawns not in 289: 0:27,34 0:29,37"
+note = "ours (647 spawn file, impl): 2 at [0:27,34 0:29,37]; IMPL GAP: 289 spawns not in 647: 0:27,27 0:34,34; 647 spawns not in 289: 0:27,34 0:29,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee3"
 section = "spawns"
-claim = "Spawns of death_troll_melee3: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:36,29]"
+claim = "Spawns of death_troll_melee3 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:36,29]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/death_troll_melee3"
-note = "IMPL GAP: 289 spawns not in 647: 0:36,29"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:36,29"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee4"
 section = "spawns"
-claim = "Spawns of death_troll_melee4: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:36,29]; 289 [0:31,28]"
-sources = ["s289-n"]
+claim = "Spawns of death_troll_melee4 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,28]"
+sources = ["s289-n", "void-npc-death-troll-melee4"]
 status = "gap"
 see = "npcs/death_troll_melee4"
 impl = "content/647/maps/n44_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:31,28; 647 spawns not in 289: 0:36,29"
+note = "ours (647 spawn file, impl): 1 at [0:36,29]; IMPL GAP: 289 spawns not in 647: 0:31,28; 647 spawns not in 289: 0:36,29"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee5"
 section = "spawns"
-claim = "Spawns of death_troll_melee5: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:31,28]; 289 [0:34,25]"
-sources = ["s289-n"]
+claim = "Spawns of death_troll_melee5 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:34,25]"
+sources = ["s289-n", "void-npc-death-troll-melee5"]
 status = "gap"
 see = "npcs/death_troll_melee5"
 impl = "content/647/maps/n44_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:34,25; 647 spawns not in 289: 0:31,28"
+note = "ours (647 spawn file, impl): 1 at [0:31,28]; IMPL GAP: 289 spawns not in 647: 0:34,25; 647 spawns not in 289: 0:31,28"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee6"
 section = "spawns"
-claim = "Spawns of death_troll_melee6: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:40,35]; 289 [0:29,36]"
-sources = ["s289-n"]
+claim = "Spawns of death_troll_melee6 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:29,36]"
+sources = ["s289-n", "void-npc-death-troll-melee6"]
 status = "gap"
 see = "npcs/death_troll_melee6"
 impl = "content/647/maps/n44_57.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:29,36; 647 spawns not in 289: 0:40,35"
+note = "ours (647 spawn file, impl): 1 at [0:40,35]; IMPL GAP: 289 spawns not in 647: 0:29,36; 647 spawns not in 289: 0:40,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-death-troll-melee7"
 section = "spawns"
-claim = "Spawns of death_troll_melee7: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:27,34]"
+claim = "Spawns of death_troll_melee7 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,34]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/death_troll_melee7"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,34"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:27,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-drunken-dwarfs-leg"
 section = "spawns"
-claim = "Spawns of drunken_dwarfs_leg: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,33]"
-sources = ["void-npc"]
+claim = "Spawns of drunken_dwarfs_leg inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,33 (line 8)]. The 289 map file for this square has no spawn named drunken_dwarfs_leg"
+sources = ["s289-n", "void-npc-drunken-dwarfs-leg"]
 status = "gap"
 see = "npcs/drunken_dwarfs_leg"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-troll-troll-stronghold-tunnels"
 section = "spawns"
-claim = "Spawns of mountain_troll_troll_stronghold_tunnels: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:27,27 0:34,25 0:34,34]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_troll_troll_stronghold_tunnels inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,27 (line 10) 34,25 (line 14) 34,34 (line 15)]. The 289 map file for this square has no spawn named mountain_troll_troll_stronghold_tunnels; it has rows named death_troll_melee2 (not mountain_troll_troll_stronghold_tunnels) at level:x,z [0:27,27 0:34,34] (2 rows in the file); rows named death_troll_melee5 (not mountain_troll_troll_stronghold_tunnels) at level:x,z [0:34,25] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-troll-troll-stronghold-tunnels"]
 status = "gap"
 see = "npcs/mountain_troll_troll_stronghold_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-troll-troll-stronghold-tunnels-2"
 section = "spawns"
-claim = "Spawns of mountain_troll_troll_stronghold_tunnels_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:27,34 0:29,37]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_troll_troll_stronghold_tunnels_2 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,34 (line 11) 29,37 (line 12)]. The 289 map file for this square has no spawn named mountain_troll_troll_stronghold_tunnels_2; it has rows named death_troll_melee7 (not mountain_troll_troll_stronghold_tunnels_2) at level:x,z [0:27,34] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-troll-troll-stronghold-tunnels-2"]
 status = "gap"
 see = "npcs/mountain_troll_troll_stronghold_tunnels_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-troll-troll-stronghold-tunnels-4"
 section = "spawns"
-claim = "Spawns of mountain_troll_troll_stronghold_tunnels_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,29]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_troll_troll_stronghold_tunnels_4 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,29 (line 16)]. The 289 map file for this square has no spawn named mountain_troll_troll_stronghold_tunnels_4; it has rows named death_troll_melee3 (not mountain_troll_troll_stronghold_tunnels_4) at level:x,z [0:36,29] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-troll-troll-stronghold-tunnels-4"]
 status = "gap"
 see = "npcs/mountain_troll_troll_stronghold_tunnels_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-troll-troll-stronghold-tunnels-5"
 section = "spawns"
-claim = "Spawns of mountain_troll_troll_stronghold_tunnels_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,28]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_troll_troll_stronghold_tunnels_5 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,28 (line 13)]. The 289 map file for this square has no spawn named mountain_troll_troll_stronghold_tunnels_5; it has rows named death_troll_melee4 (not mountain_troll_troll_stronghold_tunnels_5) at level:x,z [0:31,28] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-troll-troll-stronghold-tunnels-5"]
 status = "gap"
 see = "npcs/mountain_troll_troll_stronghold_tunnels_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mountain-troll-troll-stronghold-tunnels-6"
 section = "spawns"
-claim = "Spawns of mountain_troll_troll_stronghold_tunnels_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,35]"
-sources = ["void-npc"]
+claim = "Spawns of mountain_troll_troll_stronghold_tunnels_6 inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,35 (line 17)]. The 289 map file for this square has no spawn named mountain_troll_troll_stronghold_tunnels_6; it has rows named death_troll_melee1 (not mountain_troll_troll_stronghold_tunnels_6) at level:x,z [0:40,35] (1 rows in the file)"
+sources = ["s289-n", "void-npc-mountain-troll-troll-stronghold-tunnels-6"]
 status = "gap"
 see = "npcs/mountain_troll_troll_stronghold_tunnels_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-my-arm-mountain-camp"
 section = "spawns"
-claim = "Spawns of my_arm_mountain_camp: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:14,49]"
-sources = ["void-npc"]
+claim = "Spawns of my_arm_mountain_camp inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,49 (line 19)]. The 289 map file for this square has no spawn named my_arm_mountain_camp"
+sources = ["s289-n", "void-npc-my-arm-mountain-camp"]
 status = "gap"
 see = "npcs/my_arm_mountain_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myarm"
 section = "spawns"
-claim = "Spawns of myarm: 647 file 1. Tiles (level:x,z): 647 [0:14,49]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named myarm. Void's spawn rows for this square have no row named myarm; it has rows named my_arm_mountain_camp (not myarm) at Void local x,z (level: prefix only where the Void row has a level field) [14,49 (line 19)]"
+sources = ["s289-n", "void-npc-myarm"]
 status = "gap"
 see = "npcs/myarm"
 impl = "content/647/maps/n44_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,49]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myarm-leprechaun"
 section = "spawns"
-claim = "Spawns of myarm_leprechaun: 647 file 1. Tiles (level:x,z): 647 [0:9,37]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named myarm_leprechaun. Void's spawn rows for this square have no row named myarm_leprechaun; it has rows named tool_leprechaun_mountain_camp (not myarm_leprechaun) at Void local x,z (level: prefix only where the Void row has a level field) [9,37 (line 20)]"
+sources = ["s289-n", "void-npc-myarm-leprechaun"]
 status = "gap"
 see = "npcs/myarm_leprechaun"
 impl = "content/647/maps/n44_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myarm-troll-deaddwarf-multi"
 section = "spawns"
-claim = "Spawns of myarm_troll_deaddwarf_multi: 647 file 1. Tiles (level:x,z): 647 [0:9,33]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named myarm_troll_deaddwarf_multi. Void's spawn rows for this square have no row named myarm_troll_deaddwarf_multi; it has rows named drunken_dwarfs_leg (not myarm_troll_deaddwarf_multi) at Void local x,z (level: prefix only where the Void row has a level field) [9,33 (line 8)]"
+sources = ["s289-n", "void-npc-myarm-troll-deaddwarf-multi"]
 status = "gap"
 see = "npcs/myarm_troll_deaddwarf_multi"
 impl = "content/647/maps/n44_57.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:9,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-mountain-camp"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_mountain_camp: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:9,37]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_mountain_camp inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,37 (line 20)]. The 289 map file for this square has no spawn named tool_leprechaun_mountain_camp"
+sources = ["s289-n", "void-npc-tool-leprechaun-mountain-camp"]
 status = "gap"
 see = "npcs/tool_leprechaun_mountain_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-troll-stronghold-camp-guard"
 section = "spawns"
-claim = "Spawns of troll_stronghold_camp_guard: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:38,41]"
+claim = "Spawns of troll_stronghold_camp_guard inside this mapsquare (world x 2816-2879, z 3648-3711; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:38,41]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/troll_stronghold_camp_guard"
-note = "IMPL GAP: 289 spawns not in 647: 0:38,41"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:38,41"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

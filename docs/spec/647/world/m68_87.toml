@@ -30,7 +30,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-barrel-rusty-anchor-cellar"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-empty-barrel-rusty-anchor-cellar"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-pushable-barrel"
+kind = "void"
+ref = "data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq2-sokobeer-empty-barrel"
 kind = "void"
 ref = "data/area/asgarnia/port_sarim/rusty_anchor_cellar/rusty_anchor_cellar.npc-spawns.toml@e235f58"
 
@@ -72,37 +87,41 @@ impl = "content/647/maps/l68_87.jm2:1"
 [[facts]]
 id = "npc-barrel-rusty-anchor-cellar"
 section = "spawns"
-claim = "Spawns of barrel_rusty_anchor_cellar: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:28,25 0:28,29 0:29,24 0:29,31 0:30,32 0:30,33 +10]"
-sources = ["void-npc"]
+claim = "Spawns of barrel_rusty_anchor_cellar inside this mapsquare (world x 4352-4415, z 5568-5631; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,25 (line 3) 28,29 (line 4) 29,24 (line 5) 29,31 (line 6) 30,32 (line 7) 30,33 (line 8) 31,24 (line 9) 31,25 (line 10) 31,29 (line 11) 31,32 (line 12) 32,27 (line 13) 33,26 (line 14) 33,29 (line 15) 33,32 (line 16) 34,24 (line 17) 34,30 (line 18)]"
+sources = ["void-npc-barrel-rusty-anchor-cellar"]
 status = "gap"
 see = "npcs/barrel_rusty_anchor_cellar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-empty-barrel-rusty-anchor-cellar"
 section = "spawns"
-claim = "Spawns of empty_barrel_rusty_anchor_cellar: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,25]"
-sources = ["void-npc"]
+claim = "Spawns of empty_barrel_rusty_anchor_cellar inside this mapsquare (world x 4352-4415, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,25 (line 2)]"
+sources = ["void-npc-empty-barrel-rusty-anchor-cellar"]
 status = "gap"
 see = "npcs/empty_barrel_rusty_anchor_cellar"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq2-pushable-barrel"
 section = "spawns"
-claim = "Spawns of vkq2_pushable_barrel: 647 file 16. Tiles (level:x,z): 647 [0:28,25 0:28,29 0:29,24 0:29,31 0:30,32 0:30,33 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named vkq2_pushable_barrel; it has rows named barrel_rusty_anchor_cellar (not vkq2_pushable_barrel) at Void local x,z (level: prefix only where the Void row has a level field) [28,25 (line 3) 28,29 (line 4) 29,24 (line 5) 29,31 (line 6) 30,32 (line 7) 30,33 (line 8) 31,24 (line 9) 31,25 (line 10) 31,29 (line 11) 31,32 (line 12) 32,27 (line 13) 33,26 (line 14) 33,29 (line 15) 33,32 (line 16) 34,24 (line 17) 34,30 (line 18)]"
+sources = ["void-npc-vkq2-pushable-barrel"]
+status = "gap"
 see = "npcs/vkq2_pushable_barrel"
 impl = "content/647/maps/n68_87.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:28,25 0:28,29 0:29,24 0:29,31 0:30,32 0:30,33 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq2-sokobeer-empty-barrel"
 section = "spawns"
-claim = "Spawns of vkq2_sokobeer_empty_barrel: 647 file 1. Tiles (level:x,z): 647 [0:29,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named vkq2_sokobeer_empty_barrel; it has rows named empty_barrel_rusty_anchor_cellar (not vkq2_sokobeer_empty_barrel) at Void local x,z (level: prefix only where the Void row has a level field) [29,25 (line 2)]"
+sources = ["void-npc-vkq2-sokobeer-empty-barrel"]
+status = "gap"
 see = "npcs/vkq2_sokobeer_empty_barrel"
 impl = "content/647/maps/n68_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

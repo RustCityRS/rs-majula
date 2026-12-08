@@ -1,0 +1,67 @@
+[[checks]]
+fact = "npc-mm-awowogei-cutscene"
+claim_hash = "87eae3851a"
+result = "ok"
+detail = "289 n41_71.jm2 line 10: '1 54 35: mm_awowogei_cutscene'. It is the only mm_awowogei_cutscene line, so the count is 1 and the tile is level 1 [54,35]. 289 is not a 2011 source; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-caranock-cutscene"
+claim_hash = "7e3876c714"
+result = "ok"
+detail = "289 n41_71.jm2 line 5: '0 48 15: mm_caranock_cutscene'; line 8: '1 53 36: mm_caranock_cutscene'. Two lines, so the count is 2 at [0:48,15] and [1:53,36]. 289 is not a 2011 source; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-cutscene-spider"
+claim_hash = "f539a7cd8b"
+result = "ok"
+detail = "289 n41_71.jm2 mm_cutscene_spider lines: 2 '0 47 14', 3 '0 47 15', 4 '0 47 16', 6 '1 53 32', 9 '1 53 38', 11 '1 55 35'. Six lines, so the count is 6, matching the claimed tile list exactly. 289 is not a 2011 source; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-waydar-cutscene"
+claim_hash = "c3d0d5b7d7"
+result = "ok"
+detail = "289 n41_71.jm2 mm_waydar_cutscene lines: 1 '0 46 15' and 7 '1 53 34'. Two lines, so the count is 2 at [0:46,15] and [1:53,34]. 289 is not a 2011 source; judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-awowogei"
+claim_hash = "3602ab4d19"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml line 4: { id = 'awowogei', x = 2678, y = 4579, level = 1 }. Local 54,35 (2678-2624, 4579-4544), level 1, the only awowogei row (Void 1). 289 content/289/maps/n41_71.jm2 line 10: '1 54 35: mm_awowogei_cutscene', the only row in the file (1 row), with no row named awowogei. Numbers checked: 2624/2687/4544/4607 are the square bounds from the claim's title, not stated in either source, and the source coords fall inside them; 1 (Void count), 54, 35, line 4, level 1, 1 (289 rows). Both sources are later code, judged on content only. Void read from the working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-glo-caranock-ape-atoll"
+claim_hash = "dfd8c7067c"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml line 3: { id = 'glo_caranock_ape_atoll', x = 2677, y = 4580, level = 1, members = true }. Local 53,36, level 1, the only glo_caranock_ape_atoll row (Void 1). 289 content/289/maps/n41_71.jm2 line 5: '0 48 15: mm_caranock_cutscene' and line 8: '1 53 36: mm_caranock_cutscene' (2 rows). No row named glo_caranock_ape_atoll. Numbers checked: square bounds 2624/2687/4544/4607 (from claim title, not in sources; source coords inside them); 1 (Void count); 53, 36; line 3; level 1; 0:48,15; 1:53,36; 2 rows. Later code, judged on content only. Void read from working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-ape-atoll-unattackable"
+claim_hash = "40177b83d4"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml lines 5-7: spider_ape_atoll_unattackable at (2677,4576), (2677,4582), (2679,4579), all level 1. Local 53,32 / 53,38 / 55,35 (3 rows, Void 3). 289 content/289/maps/n41_71.jm2 mm_cutscene_spider rows at lines 2-4 (0 47 14, 0 47 15, 0 47 16), 6 (1 53 32), 9 (1 53 38), 11 (1 55 35): 6 rows, tiles match the claim. No row named spider_ape_atoll_unattackable in 289. Numbers checked: bounds 2624/2687/4544/4607 (not in sources; source coords inside them); 3; 53,32; 53,38; 55,35; lines 5, 6, 7; 6 rows; levels 0:47,14 / 0:47,15 / 0:47,16 / 1:53,32 / 1:53,38 / 1:55,35 and level 1 for Void rows. Later code, judged on content only. Void read from working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waydar-ape-atoll"
+claim_hash = "2f7ced4d7e"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml line 2: { id = 'waydar_ape_atoll', x = 2677, y = 4578, level = 1 }. Local 53,34, level 1, the only waydar_ape_atoll row (Void 1). 289 content/289/maps/n41_71.jm2 line 1: '0 46 15: mm_waydar_cutscene' and line 7: '1 53 34: mm_waydar_cutscene' (2 rows). No row named waydar_ape_atoll in 289. Numbers checked: bounds 2624/2687/4544/4607 (not in sources; source coords inside them); 1 (Void count); 53, 34; line 2; level 1; 0:46,15; 1:53,34; 2 rows. Later code, judged on content only. Void read from working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

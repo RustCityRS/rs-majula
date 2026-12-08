@@ -1,0 +1,137 @@
+[[checks]]
+fact = "take-dwarven-stout"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, page text): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The wiki Game controls revid 533770 (2011-04-29) does not state the backpack destination for ground pickup; it gives 'Take' as the primary action on a ground item and F1 as Backpack inventory. The respawn and full-inventory parts are not claimed by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-mountain"
+claim_hash = "7f4c9e5801"
+result = "ok"
+detail = "s289 content/289/maps/n44_154.jm2 lines 6-14 minus line 13 (ice_spider): dwarf_mountain at 0 44 18, 44 21, 46 18, 46 21, 51 23, 52 18, 53 23, 54 18 = 8 spawns; first six tiles named in the claim plus +2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "42756a3aa7"
+result = "ok"
+detail = "s289 content/289/maps/n44_154.jm2 lines 1-5: icewarrior at 0 6 45, 0 20 49, 0 22 61, 0 31 63, 0 32 56 = 5 spawns; tiles match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-ninto"
+claim_hash = "1eb9eb8b29"
+result = "ok"
+detail = "void mountain_dwarf_coloney.npc-spawns.toml line 11: captain_ninto at x 2869, y 9877 (local 53,21), inside the square; one row. s289-n n44_154.jm2 has no captain_ninto."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-dwarf-coloney"
+claim_hash = "160060925f"
+result = "ok"
+detail = "void mountain_dwarf_coloney.npc-spawns.toml line 8: cart_conductor_dwarf_coloney at x 2874, y 9872 (local 58,16), inside the square; one row. s289-n n44_154.jm2 has no cart_conductor_dwarf_coloney."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holoy"
+claim_hash = "250b13ed09"
+result = "ok"
+detail = "void mountain_dwarf_coloney.npc-spawns.toml line 10: holoy at x 2865, y 9871 (local 49,15), inside the square; one row. s289-n n44_154.jm2 has no holoy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-spider"
+claim_hash = "98523af2cc"
+result = "ok"
+detail = "s289-n n44_154.jm2 line 13: 0 53 56 ice_spider, one row. void mountain_dwarf_coloney.npc-spawns.toml line 12: ice_spider at x 2869, y 9912 (local 53,56), one row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-khorvak-a-dwarven-engineer"
+claim_hash = "b353cfc895"
+result = "ok"
+detail = "void mountain_dwarf_coloney.npc-spawns.toml line 7: khorvak_a_dwarven_engineer at x 2864, y 9876 (local 48,20), inside the square; one row. s289-n n44_154.jm2 has no khorvak_a_dwarven_engineer."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rohak"
+claim_hash = "84e2759542"
+result = "ok"
+detail = "void mountain_dwarf_coloney.npc-spawns.toml@e235f58 line 9: { id = 'rohak', x = 2865, y = 9876 }, which is local 49,20 (2865-2816, 9876-9856) inside the square; rohak appears once in the file, so count 1 matches. s289-n n44_154.jm2 has no rohak row (lines 1-14 are icewarrior, dwarf_mountain, ice_spider). Numbers checked: 1; 49; 20; line 9; bounds 2816-2879 and 9856-9919 (44x64, 154x64, +63; arithmetic, not stated in the sources). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-dwarven-stout"
+claim_hash = "302db614d1"
+result = "ok"
+detail = "s289-o o44_154.jm2 lines 1-3: '0 45 22: dwarven_stout 1', '0 47 19: dwarven_stout 1', '0 54 22: dwarven_stout 1' (3 rows, level 0). void white_wolf_mountain.item-spawns.toml@e235f58 lines 3-5: dwarven_stout at abs 2861,9878 / 2863,9875 / 2870,9878, each delay = 100, which is local 45,22 / 47,19 / 54,22 (subtracting 2816, 9856). Numbers checked: 289 count 3; Void count 3; delay 100; tiles 45,22, 47,19, 54,22; level 0; line 3, 4, 5; bounds 2816-2879 and 9856-9919 (arithmetic). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-pilot-ninto"
+claim_hash = "0afe9d523c"
+result = "ok"
+detail = "289 n44_154.jm2 (14 lines, full file read) has no aluft_pilot_ninto row. Void mountain_dwarf_coloney.npc-spawns.toml line 11 is { id = captain_ninto, x = 2869, y = 9877 }, which is local 53,21 (2869-2816, 9877-9856). No aluft_pilot_ninto row in Void data. Read from the working tree, not the pinned e235f58 commit. Numbers: 53, 21, line 11 all match. No level field on the row, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-city-train-conductor6"
+claim_hash = "3f66acc3c6"
+result = "ok"
+detail = "289 n44_154.jm2 has no dwarf_city_train_conductor6 row. Void mountain_dwarf_coloney.npc-spawns.toml line 8 is { id = cart_conductor_dwarf_coloney, x = 2874, y = 9872 }, which is local 58,16 (2874-2816, 9872-9856). No dwarf_city_train_conductor6 row in Void data. Numbers: 58, 16, line 8 all match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-hammer"
+claim_hash = "71b756963a"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml lines 77-84 (under the White Wolf Mountain Caves comment) hold 8 dwarf_hammer rows, all in this square: 2860,9874 / 2860,9877 / 2862,9874 / 2862,9877 / 2867,9879 / 2868,9874 / 2869,9879 / 2870,9874, which are local 44,18 / 44,21 / 46,18 / 46,21 / 51,23 / 52,18 / 53,23 / 54,18. The other dwarf_hammer rows in Void data are at z 10118-10167, outside this square. The 289 n44_154.jm2 file has no dwarf_hammer row and 8 dwarf_mountain rows at 0:44,18 0:44,21 0:46,18 0:46,21 0:51,23 0:52,18 0:53,23 0:54,18. Numbers: 8, and all coordinates, match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarfrock-engineer2"
+claim_hash = "6d8db6e904"
+result = "ok"
+detail = "289 n44_154.jm2 has no dwarfrock_engineer2 row. Void mountain_dwarf_coloney.npc-spawns.toml line 7 is { id = khorvak_a_dwarven_engineer, x = 2864, y = 9876, members = true }, which is local 48,20 (2864-2816, 9876-9856). No dwarfrock_engineer2 row in Void data. Numbers: 48, 20, line 7 all match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "c104a260db"
+result = "ok"
+detail = "Void mountain_dwarf_coloney.npc-spawns.toml lines 2-6 hold 5 ice_warrior rows: 2822,9901 / 2836,9905 / 2838,9917 / 2847,9919 / 2848,9912, which are local 6,45 / 20,49 / 22,61 / 31,63 / 32,56. Other Void ice_warrior rows in this square: none. The ice_queens_lair rows (z 9940-9953) are outside it. The 289 n44_154.jm2 file has 5 icewarrior rows at 0:6,45 0:20,49 0:22,61 0:31,63 0:32,56 (lines 1-5). Numbers: 5, all coordinates, lines 2-6 match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-3401"
+claim_hash = "1febfc04fa"
+result = "ok"
+detail = "289 n44_154.jm2 has no npc_3401 row. Void mountain_dwarf_coloney.npc-spawns.toml line 9 is { id = rohak, x = 2865, y = 9876, members = true }, which is local 49,20 (2865-2816, 9876-9856). No npc_3401 row in Void data. Numbers: 49, 20, line 9 all match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xbows-sales-dwarf-white-wolf-mt"
+claim_hash = "b25efe42c8"
+result = "ok"
+detail = "289 n44_154.jm2 has no xbows_sales_dwarf_white_wolf_mt row. Void mountain_dwarf_coloney.npc-spawns.toml line 10 is { id = holoy, x = 2865, y = 9871, members = true }, which is local 49,15 (2865-2816, 9871-9856). No xbows_sales_dwarf_white_wolf_mt row in Void data. Numbers: 49, 15, line 10 all match. Working tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

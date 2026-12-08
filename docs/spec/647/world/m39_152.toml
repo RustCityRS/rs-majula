@@ -35,7 +35,12 @@ kind = "cache"
 ref = "loc:plague_straight_rope_end_multi"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-edmond-bottom"
+kind = "void"
+ref = "data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-edmond-sewer"
 kind = "void"
 ref = "data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml@e235f58"
 
@@ -77,18 +82,20 @@ impl = "content/647/maps/l39_152.jm2:1"
 [[facts]]
 id = "npc-edmond-bottom"
 section = "spawns"
-claim = "Spawns of edmond_bottom: 647 file 1. Tiles (level:x,z): 647 [0:21,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2496-2559, z 9728-9791; Void rows outside these bounds belong to other squares) have no row named edmond_bottom; it has rows named edmond_sewer (not edmond_bottom) at Void local x,z (level: prefix only where the Void row has a level field) [21,27 (line 2)]"
+sources = ["void-npc-edmond-bottom"]
+status = "gap"
 see = "npcs/edmond_bottom"
 impl = "content/647/maps/n39_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-edmond-sewer"
 section = "spawns"
-claim = "Spawns of edmond_sewer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,27]"
-sources = ["void-npc"]
+claim = "Spawns of edmond_sewer inside this mapsquare (world x 2496-2559, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,27 (line 2)]"
+sources = ["void-npc-edmond-sewer"]
 status = "gap"
 see = "npcs/edmond_sewer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -90,7 +90,92 @@ kind = "cache"
 ref = "loc:sand_detail2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-akthanakos-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crust-of-ice-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-akthanakos-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-dummy-fountain-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-dummy-furnace-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-enakhra-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-lazim-altar-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-lazim-fallen-statue-east-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-lazim-pedestal-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakh-pentyn"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enakhra-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-furnace-grate-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lazim-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lazim-enakhras-temple-2"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lazim-enakhras-temple-3"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-3128"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pentyn-enakhras-temple"
+kind = "void"
+ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pile-of-bones-enakhras-temple"
 kind = "void"
 ref = "data/area/kharidian_desert/bandit_camp/enakhras_temple/enakhras_temple.npc-spawns.toml@e235f58"
 
@@ -177,170 +262,188 @@ impl = "content/647/maps/l48_145.jm2:1"
 [[facts]]
 id = "npc-akthanakos-enakhras-temple"
 section = "spawns"
-claim = "Spawns of akthanakos_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:33,17]"
-sources = ["void-npc"]
+claim = "Spawns of akthanakos_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,17 (line 7)]"
+sources = ["void-npc-akthanakos-enakhras-temple"]
 status = "gap"
 see = "npcs/akthanakos_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-crust-of-ice-enakhras-temple"
 section = "spawns"
-claim = "Spawns of crust_of_ice_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:19,27]"
-sources = ["void-npc"]
+claim = "Spawns of crust_of_ice_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:19,27 (line 4)]"
+sources = ["void-npc-crust-of-ice-enakhras-temple"]
 status = "gap"
 see = "npcs/crust_of_ice_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-enakh-akthanakos-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_akthanakos_multinpc: 647 file 1. Tiles (level:x,z): 647 [1:33,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_akthanakos_multinpc; it has rows named akthanakos_enakhras_temple (not enakh_akthanakos_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [1:33,17 (line 7)]"
+sources = ["void-npc-enakh-akthanakos-multinpc"]
+status = "gap"
 see = "npcs/enakh_akthanakos_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:33,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-dummy-fountain-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_dummy_fountain_multinpc: 647 file 1. Tiles (level:x,z): 647 [1:19,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_dummy_fountain_multinpc; it has rows named crust_of_ice_enakhras_temple (not enakh_dummy_fountain_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [1:19,27 (line 4)]"
+sources = ["void-npc-enakh-dummy-fountain-multinpc"]
+status = "gap"
 see = "npcs/enakh_dummy_fountain_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:19,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-dummy-furnace-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_dummy_furnace_multinpc: 647 file 1. Tiles (level:x,z): 647 [1:43,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_dummy_furnace_multinpc; it has rows named furnace_grate_enakhras_temple (not enakh_dummy_furnace_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [1:43,43 (line 5)]"
+sources = ["void-npc-enakh-dummy-furnace-multinpc"]
+status = "gap"
 see = "npcs/enakh_dummy_furnace_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:43,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-enakhra-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_enakhra_multinpc: 647 file 1. Tiles (level:x,z): 647 [1:32,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_enakhra_multinpc; it has rows named enakhra_enakhras_temple (not enakh_enakhra_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [1:32,6 (line 6)]"
+sources = ["void-npc-enakh-enakhra-multinpc"]
+status = "gap"
 see = "npcs/enakh_enakhra_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:32,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-lazim-altar-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_lazim_altar_multinpc: 647 file 1. Tiles (level:x,z): 647 [2:36,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_lazim_altar_multinpc; it has rows named lazim_enakhras_temple_3 (not enakh_lazim_altar_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [2:36,40 (line 10)]"
+sources = ["void-npc-enakh-lazim-altar-multinpc"]
+status = "gap"
 see = "npcs/enakh_lazim_altar_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:36,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-lazim-fallen-statue-east-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_lazim_fallen_statue_east_multinpc: 647 file 1. Tiles (level:x,z): 647 [0:55,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_lazim_fallen_statue_east_multinpc; it has rows named lazim_enakhras_temple (not enakh_lazim_fallen_statue_east_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [55,45 (line 8)]"
+sources = ["void-npc-enakh-lazim-fallen-statue-east-multinpc"]
+status = "gap"
 see = "npcs/enakh_lazim_fallen_statue_east_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-lazim-pedestal-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_lazim_pedestal_multinpc: 647 file 1. Tiles (level:x,z): 647 [1:30,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_lazim_pedestal_multinpc; it has rows named lazim_enakhras_temple_2 (not enakh_lazim_pedestal_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [1:30,31 (line 9)]"
+sources = ["void-npc-enakh-lazim-pedestal-multinpc"]
+status = "gap"
 see = "npcs/enakh_lazim_pedestal_multinpc"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:30,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakh-pentyn"
 section = "spawns"
-claim = "Spawns of enakh_pentyn: 647 file 1. Tiles (level:x,z): 647 [1:19,44]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named enakh_pentyn; it has rows named pentyn_enakhras_temple (not enakh_pentyn) at Void local x,z (level: prefix only where the Void row has a level field) [1:19,44 (line 2)]"
+sources = ["void-npc-enakh-pentyn"]
+status = "gap"
 see = "npcs/enakh_pentyn"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:19,44]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-enakhra-enakhras-temple"
 section = "spawns"
-claim = "Spawns of enakhra_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:32,6]"
-sources = ["void-npc"]
+claim = "Spawns of enakhra_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:32,6 (line 6)]"
+sources = ["void-npc-enakhra-enakhras-temple"]
 status = "gap"
 see = "npcs/enakhra_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-furnace-grate-enakhras-temple"
 section = "spawns"
-claim = "Spawns of furnace_grate_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:43,43]"
-sources = ["void-npc"]
+claim = "Spawns of furnace_grate_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:43,43 (line 5)]"
+sources = ["void-npc-furnace-grate-enakhras-temple"]
 status = "gap"
 see = "npcs/furnace_grate_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lazim-enakhras-temple"
 section = "spawns"
-claim = "Spawns of lazim_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,45]"
-sources = ["void-npc"]
+claim = "Spawns of lazim_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,45 (line 8)]"
+sources = ["void-npc-lazim-enakhras-temple"]
 status = "gap"
 see = "npcs/lazim_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lazim-enakhras-temple-2"
 section = "spawns"
-claim = "Spawns of lazim_enakhras_temple_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:30,31]"
-sources = ["void-npc"]
+claim = "Spawns of lazim_enakhras_temple_2 inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:30,31 (line 9)]"
+sources = ["void-npc-lazim-enakhras-temple-2"]
 status = "gap"
 see = "npcs/lazim_enakhras_temple_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lazim-enakhras-temple-3"
 section = "spawns"
-claim = "Spawns of lazim_enakhras_temple_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:36,40]"
-sources = ["void-npc"]
+claim = "Spawns of lazim_enakhras_temple_3 inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:36,40 (line 10)]"
+sources = ["void-npc-lazim-enakhras-temple-3"]
 status = "gap"
 see = "npcs/lazim_enakhras_temple_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-3128"
 section = "spawns"
-claim = "Spawns of npc_3128: 647 file 1. Tiles (level:x,z): 647 [2:32,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares) have no row named npc_3128; it has rows named pile_of_bones_enakhras_temple (not npc_3128) at Void local x,z (level: prefix only where the Void row has a level field) [2:32,27 (line 3)]"
+sources = ["void-npc-npc-3128"]
+status = "gap"
 see = "npcs/npc_3128"
 impl = "content/647/maps/n48_145.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:32,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pentyn-enakhras-temple"
 section = "spawns"
-claim = "Spawns of pentyn_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:19,44]"
-sources = ["void-npc"]
+claim = "Spawns of pentyn_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:19,44 (line 2)]"
+sources = ["void-npc-pentyn-enakhras-temple"]
 status = "gap"
 see = "npcs/pentyn_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pile-of-bones-enakhras-temple"
 section = "spawns"
-claim = "Spawns of pile_of_bones_enakhras_temple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:32,27]"
-sources = ["void-npc"]
+claim = "Spawns of pile_of_bones_enakhras_temple inside this mapsquare (world x 3072-3135, z 9280-9343; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:32,27 (line 3)]"
+sources = ["void-npc-pile-of-bones-enakhras-temple"]
 status = "gap"
 see = "npcs/pile_of_bones_enakhras_temple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

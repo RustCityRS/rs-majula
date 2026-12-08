@@ -85,7 +85,72 @@ kind = "289"
 ref = "content/289/maps/n43_50.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-customs-officer-brimhaven"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-gardener-spirit-tree-3"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-garth-brimhaven"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hajedy-brimhaven"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider-hazelmeres-island"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-my-arm-brimhaven"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-praistan-ebola"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-man1"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sailing-transport-trader-stan-crew-woman3"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-brimhaven"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-black"
+kind = "void"
+ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trader-crewmember-blue"
 kind = "void"
 ref = "data/area/karamja/brimhaven/brimhaven.npc-spawns.toml@e235f58"
 
@@ -163,153 +228,164 @@ impl = "content/647/maps/l43_50.jm2:1"
 [[facts]]
 id = "npc-brimhavencartdriver"
 section = "spawns"
-claim = "Spawns of brimhavencartdriver: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:27,11]"
+claim = "Spawns of brimhavencartdriver inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:27,11]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/brimhavencartdriver"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,11"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:27,11"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-customs-officer"
 section = "spawns"
-claim = "Spawns of customs_officer: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:20,25 0:20,31 0:21,29]"
+claim = "Spawns of customs_officer inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:20,25 0:20,31 0:21,29]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/customs_officer"
-note = "IMPL GAP: 289 spawns not in 647: 0:20,25 0:20,31 0:21,29"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:20,25 0:20,31 0:21,29"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-customs-officer-brimhaven"
 section = "spawns"
-claim = "Spawns of customs_officer_brimhaven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:20,25]"
-sources = ["void-npc"]
+claim = "Spawns of customs_officer_brimhaven inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,25 (line 41)]. The 289 map file for this square has no spawn named customs_officer_brimhaven; it has rows named customs_officer (not customs_officer_brimhaven) at level:x,z [0:20,25 0:20,31 0:21,29] (3 rows in the file)"
+sources = ["s289-n", "void-npc-customs-officer-brimhaven"]
 status = "gap"
 see = "npcs/customs_officer_brimhaven"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-gardener-spirit-tree-3"
 section = "spawns"
-claim = "Spawns of farming_gardener_spirit_tree_3: 647 file 1. Tiles (level:x,z): 647 [0:47,2]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_gardener_spirit_tree_3. Void's spawn rows for this square have no row named farming_gardener_spirit_tree_3; it has rows named praistan_ebola (not farming_gardener_spirit_tree_3) at Void local x,z (level: prefix only where the Void row has a level field) [47,2 (line 43)]"
+sources = ["s289-n", "void-npc-farming-gardener-spirit-tree-3"]
 status = "gap"
 see = "npcs/farming_gardener_spirit_tree_3"
 impl = "content/647/maps/n43_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-garth-brimhaven"
 section = "spawns"
-claim = "Spawns of garth_brimhaven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:14,12]"
-sources = ["void-npc"]
+claim = "Spawns of garth_brimhaven inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,12 (line 37)]. The 289 map file for this square has no spawn named garth_brimhaven"
+sources = ["s289-n", "void-npc-garth-brimhaven"]
 status = "gap"
 see = "npcs/garth_brimhaven"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:14,12"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:14,12"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hajedy-brimhaven"
 section = "spawns"
-claim = "Spawns of hajedy_brimhaven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,11]"
-sources = ["void-npc"]
+claim = "Spawns of hajedy_brimhaven inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,11 (line 45)]. The 289 map file for this square has no spawn named hajedy_brimhaven; it has rows named brimhavencartdriver (not hajedy_brimhaven) at level:x,z [0:27,11] (1 rows in the file)"
+sources = ["s289-n", "void-npc-hajedy-brimhaven"]
 status = "gap"
 see = "npcs/hajedy_brimhaven"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider"
 section = "spawns"
-claim = "Spawns of jungle_spider: 647 file 2, 289 2. Tiles (level:x,z): 647 [0:15,4 0:16,10]; 289 [0:15,4 0:16,10]"
-sources = ["s289-n"]
+claim = "Spawns of jungle_spider inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:15,4 0:16,10]"
+sources = ["s289-n", "void-npc-jungle-spider"]
 status = "gap"
 see = "npcs/jungle_spider"
 impl = "content/647/maps/n43_50.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:15,4 0:16,10]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of jungle_spider_hazelmeres_island: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:15,4 0:16,10]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_spider_hazelmeres_island inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,4 (line 47) 16,10 (line 48)]. The 289 map file for this square has no spawn named jungle_spider_hazelmeres_island; it has rows named jungle_spider (not jungle_spider_hazelmeres_island) at level:x,z [0:15,4 0:16,10] (2 rows in the file)"
+sources = ["s289-n", "void-npc-jungle-spider-hazelmeres-island"]
 status = "gap"
 see = "npcs/jungle_spider_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-my-arm-brimhaven"
 section = "spawns"
-claim = "Spawns of my_arm_brimhaven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:20,23]"
-sources = ["void-npc"]
+claim = "Spawns of my_arm_brimhaven inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,23 (line 44)]. The 289 map file for this square has no spawn named my_arm_brimhaven"
+sources = ["s289-n", "void-npc-my-arm-brimhaven"]
 status = "gap"
 see = "npcs/my_arm_brimhaven"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:20,23"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:20,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-praistan-ebola"
 section = "spawns"
-claim = "Spawns of praistan_ebola: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,2]"
-sources = ["void-npc"]
+claim = "Spawns of praistan_ebola inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,2 (line 43)]. The 289 map file for this square has no spawn named praistan_ebola"
+sources = ["s289-n", "void-npc-praistan-ebola"]
 status = "gap"
 see = "npcs/praistan_ebola"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-man1"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_man1: 647 file 1. Tiles (level:x,z): 647 [0:8,39]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_man1. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_man1; it has rows named trader_crewmember_black (not sailing_transport_trader_stan_crew_man1) at Void local x,z (level: prefix only where the Void row has a level field) [8,39 (line 25)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-man1"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_man1"
 impl = "content/647/maps/n43_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sailing-transport-trader-stan-crew-woman3"
 section = "spawns"
-claim = "Spawns of sailing_transport_trader_stan_crew_woman3: 647 file 1. Tiles (level:x,z): 647 [0:7,39]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named sailing_transport_trader_stan_crew_woman3. Void's spawn rows for this square have no row named sailing_transport_trader_stan_crew_woman3; it has rows named trader_crewmember_blue (not sailing_transport_trader_stan_crew_woman3) at Void local x,z (level: prefix only where the Void row has a level field) [7,39 (line 24)]"
+sources = ["s289-n", "void-npc-sailing-transport-trader-stan-crew-woman3"]
 status = "gap"
 see = "npcs/sailing_transport_trader_stan_crew_woman3"
 impl = "content/647/maps/n43_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake"
 section = "spawns"
-claim = "Spawns of snake: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:20,9]; 289 [0:20,9]; Void [0:20,9]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of snake inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:20,9]; Void local x,z (level: prefix only where the Void row has a level field) [20,9 (line 23)]"
+sources = ["s289-n", "void-npc-snake"]
 status = "gap"
 see = "npcs/snake"
 impl = "content/647/maps/n43_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:20,9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-brimhaven"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_brimhaven: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,10]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_brimhaven inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,10 (line 61)]. The 289 map file for this square has no spawn named tool_leprechaun_brimhaven"
+sources = ["s289-n", "void-npc-tool-leprechaun-brimhaven"]
 status = "gap"
 see = "npcs/tool_leprechaun_brimhaven"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,10"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:12,10"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-black"
 section = "spawns"
-claim = "Spawns of trader_crewmember_black: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,39]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_black inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,39 (line 25)]. The 289 map file for this square has no spawn named trader_crewmember_black"
+sources = ["s289-n", "void-npc-trader-crewmember-black"]
 status = "gap"
 see = "npcs/trader_crewmember_black"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trader-crewmember-blue"
 section = "spawns"
-claim = "Spawns of trader_crewmember_blue: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,39]"
-sources = ["void-npc"]
+claim = "Spawns of trader_crewmember_blue inside this mapsquare (world x 2752-2815, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,39 (line 24)]. The 289 map file for this square has no spawn named trader_crewmember_blue"
+sources = ["s289-n", "void-npc-trader-crewmember-blue"]
 status = "gap"
 see = "npcs/trader_crewmember_blue"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

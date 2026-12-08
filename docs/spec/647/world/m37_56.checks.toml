@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-dark-kebbit"
+claim_hash = "9d398e256f"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/falconry_area/piscatoris_falconry_area.npc-spawns.toml (e235f58; read the working-tree copy with Read, since Bash is disabled. refs/heads/main points at e235f58). Lines 10-15: six dark_kebbit rows at world (2375,3591) (2379,3588) (2380,3600) (2383,3595) (2388,3590) (2389,3598). Subtracting origin (2368,3584) gives local 7,7 11,4 12,16 15,11 20,6 21,14, matching lines 10-15. Count 6 matches. The file has no level field, so no level prefix. All rows are inside the square. Numbers checked: 6, 7,7, 11,4, 12,16, 15,11, 20,6, 21,14, lines 10-15. Other Void spawn files have dark_kebbit only outside this square (hunter_area at 2365,3579)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dashing-kebbit"
+claim_hash = "9a5418c8f6"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/falconry_area/piscatoris_falconry_area.npc-spawns.toml (e235f58, working-tree copy). Lines 16-18: three dashing_kebbit rows at world (2375,3589) (2385,3596) (2387,3589). Local coordinates are 7,5 17,12 19,5, matching the claim. Count 3 matches. No level field. All rows are inside the square. Numbers checked: 3, 7,5, 17,12, 19,5, lines 16-18. The tree_gnome_stronghold and hunter_area dashing_kebbit rows are outside this square (2370,3583; 2375,3578; 2380,3580; 2367,3576)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-matthias"
+claim_hash = "fd45cd09bb"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/falconry_area/piscatoris_falconry_area.npc-spawns.toml (e235f58, working-tree copy). Line 2: one matthias row at world (2376,3606), which is local 8,22 and matches the claim. Count 1 matches. No level field. Inside the square. Matthias appears in no other Void spawn file. Numbers checked: 1, 8,22, line 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spotted-kebbit"
+claim_hash = "104e0969d7"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/falconry_area/piscatoris_falconry_area.npc-spawns.toml (e235f58, working-tree copy). Lines 3-9: seven spotted_kebbit rows at world (2370,3587) (2370,3591) (2372,3584) (2379,3585) (2382,3584) (2384,3586) (2391,3592). Local coordinates are 2,3 2,7 4,0 11,1 14,0 16,2 23,8, matching lines 3-9 of the claim. Count 7 matches. No level field. All rows are inside the square. Numbers checked: 7, 2,3, 2,7, 4,0, 11,1, 14,0, 16,2, 23,8, lines 3-9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hunting-npc-falconer"
+claim_hash = "34251375f6"
+result = "ok"
+detail = "Void data/area/kandarin/piscatoris/falconry_area/piscatoris_falconry_area.npc-spawns.toml@e235f58 (working-tree copy read; the e235f58 pin was not checked because Bash is unavailable). The file has 17 spawn rows and none is named hunting_npc_falconer. Line 2 is matthias at x=2376, y=3606, which is local [8,22] (2376-2368, 3606-3584). Void's y is treated as z, which fits the bounds. Every row lies in x 2370-2391, z 3584-3606. The square bounds 2368/2431/3584/3647 are not written in the file; they are the frame the claim uses."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-silent"
+claim_hash = "fd88f81814"
+result = "ok"
+detail = "Void piscatoris_falconry_area.npc-spawns.toml@e235f58 (working-tree copy read; pin not checked). No row is named huntingbeast_silent. Rows named dark_kebbit are at lines 10-15: (2375,3591)=[7,7] line 10; (2379,3588)=[11,4] line 11; (2380,3600)=[12,16] line 12; (2383,3595)=[15,11] line 13; (2388,3590)=[20,6] line 14; (2389,3598)=[21,14] line 15. All six match the claim's numbers and lines. Bounds 2368/2431/3584/3647 are the square frame and are not written in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-speedy"
+claim_hash = "80be0ed772"
+result = "ok"
+detail = "Void piscatoris_falconry_area.npc-spawns.toml@e235f58 (working-tree copy read; pin not checked). No row is named huntingbeast_speedy. Rows named spotted_kebbit at lines 3-9: (2370,3587)=[2,3] line 3; (2370,3591)=[2,7] line 4; (2372,3584)=[4,0] line 5; (2379,3585)=[11,1] line 6; (2382,3584)=[14,0] line 7; (2384,3586)=[16,2] line 8; (2391,3592)=[23,8] line 9. All seven match the claim's numbers and lines. Bounds are the square frame and are not written in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-speedy2"
+claim_hash = "5b1e3361f2"
+result = "ok"
+detail = "Void piscatoris_falconry_area.npc-spawns.toml@e235f58 (working-tree copy read; pin not checked). No row is named huntingbeast_speedy2. Rows named dashing_kebbit at lines 16-18: (2375,3589)=[7,5] line 16; (2385,3596)=[17,12] line 17; (2387,3589)=[19,5] line 18. All three match the claim's numbers and lines. Bounds are the square frame and are not written in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

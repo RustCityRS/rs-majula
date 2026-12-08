@@ -40,14 +40,19 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n42_69.jm2"
+
+[[sources]]
+id = "void-npc-iron-pickaxe-abandoned-mine"
 kind = "void"
 ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n42_69.jm2"
+id = "void-npc-possessed-pickaxe-stationary"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-chamber"
@@ -96,18 +101,20 @@ impl = "content/647/maps/l42_69.jm2:1"
 [[facts]]
 id = "npc-iron-pickaxe-abandoned-mine"
 section = "spawns"
-claim = "Spawns of iron_pickaxe_abandoned_mine: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]"
-sources = ["void-npc"]
+claim = "Spawns of iron_pickaxe_abandoned_mine inside this mapsquare (world x 2688-2751, z 4416-4479; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,22 (line 2) 28,27 (line 3) 31,26 (line 4) 36,26 (line 5) 40,29 (line 6) 41,31 (line 7) 47,19 (line 8) 50,23 (line 9)]. The 289 map file for this square has no spawn named iron_pickaxe_abandoned_mine; it has rows named possessed_pickaxe_stationary (not iron_pickaxe_abandoned_mine) at level:x,z [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 0:47,19 0:50,23] (8 rows in the file)"
+sources = ["s289-n", "void-npc-iron-pickaxe-abandoned-mine"]
 status = "gap"
 see = "npcs/iron_pickaxe_abandoned_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-possessed-pickaxe-stationary"
 section = "spawns"
-claim = "Spawns of possessed_pickaxe_stationary: 647 file 8, 289 8. Tiles (level:x,z): 647 [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]; 289 [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]"
-sources = ["s289-n"]
+claim = "Spawns of possessed_pickaxe_stationary inside this mapsquare (world x 2688-2751, z 4416-4479; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]"
+sources = ["s289-n", "void-npc-possessed-pickaxe-stationary"]
 status = "gap"
 see = "npcs/possessed_pickaxe_stationary"
 impl = "content/647/maps/n42_69.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:25,22 0:28,27 0:31,26 0:36,26 0:40,29 0:41,31 +2]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

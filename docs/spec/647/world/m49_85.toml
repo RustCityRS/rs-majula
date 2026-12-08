@@ -45,18 +45,99 @@ kind = "cache"
 ref = "loc:randomsound_cave_ambience"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-animated-spade"
 kind = "void"
-ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 241-248 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-chaosmonk3"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-trollf"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fris-trollm"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gargoyle"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-female-neitiznot"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ice-troll-male-neitiznot"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-possessed-pickaxe"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-possessed-spade"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-zombie1-lvl-53"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monk-of-zamorak"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-2"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-female"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-female-2"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-possessed-pickaxe"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-5-on-fire"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-chaos-tunnels"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zombie-tarns-lair-red-boots"
+kind = "void"
+ref = "data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-the-route-of-all-evil"
@@ -105,182 +186,197 @@ impl = "content/647/maps/l49_85.jm2:1"
 [[facts]]
 id = "npc-animated-spade"
 section = "spawns"
-claim = "Spawns of animated_spade: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:40,14 0:40,17 0:43,8 0:47,7 0:49,8 0:51,12 +1]"
-sources = ["void-npc"]
+claim = "Spawns of animated_spade inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,14 (line 335) 40,17 (line 336) 43,8 (line 337) 47,7 (line 338) 49,8 (line 339) 51,12 (line 340) 51,18 (line 341)]"
+sources = ["void-npc-animated-spade"]
 status = "gap"
 see = "npcs/animated_spade"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-chaosmonk3"
 section = "spawns"
-claim = "Spawns of chaosmonk3: 647 file 22. Tiles (level:x,z): 647 [0:3,55 0:4,52 0:6,52 0:6,55 0:7,53 0:7,57 +16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named chaosmonk3; it has rows named monk_of_zamorak (not chaosmonk3) at Void local x,z (level: prefix only where the Void row has a level field) [3,55 (line 168) 4,52 (line 169) 6,52 (line 170) 6,55 (line 171) 7,53 (line 172) 7,57 (line 173) 8,55 (line 174) 10,53 (line 175) 10,55 (line 176) 11,50 (line 177) 15,48 (line 178) 15,49 (line 179) 15,57 (line 180) 19,51 (line 181) 19,57 (line 182) 20,55 (line 183) 20,59 (line 184) 21,53 (line 185) 22,57 (line 186) 22,60 (line 187) +2 more]"
+sources = ["void-npc-chaosmonk3"]
+status = "gap"
 see = "npcs/chaosmonk3"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 22 at [0:3,55 0:4,52 0:6,52 0:6,55 0:7,53 0:7,57 +16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-trollf"
 section = "spawns"
-claim = "Spawns of fris_trollf: 647 file 9. Tiles (level:x,z): 647 [0:6,6 0:12,10 0:14,15 0:16,14 0:16,17 0:20,21 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named fris_trollf; it has rows named ice_troll_female_neitiznot (not fris_trollf) at Void local x,z (level: prefix only where the Void row has a level field) [6,6 (line 349) 12,10 (line 350) 14,15 (line 351) 16,14 (line 352) 16,17 (line 353) 20,21 (line 354) 25,10 (line 355) 31,8 (line 356) 32,5 (line 357)]"
+sources = ["void-npc-fris-trollf"]
+status = "gap"
 see = "npcs/fris_trollf"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:6,6 0:12,10 0:14,15 0:16,14 0:16,17 0:20,21 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fris-trollm"
 section = "spawns"
-claim = "Spawns of fris_trollm: 647 file 6. Tiles (level:x,z): 647 [0:8,5 0:9,10 0:20,10 0:23,8 0:23,12 0:30,10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named fris_trollm; it has rows named ice_troll_male_neitiznot (not fris_trollm) at Void local x,z (level: prefix only where the Void row has a level field) [8,5 (line 343) 9,10 (line 344) 20,10 (line 345) 23,8 (line 346) 23,12 (line 347) 30,10 (line 348)]"
+sources = ["void-npc-fris-trollm"]
+status = "gap"
 see = "npcs/fris_trollm"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:8,5 0:9,10 0:20,10 0:23,8 0:23,12 0:30,10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gargoyle"
 section = "spawns"
-claim = "Spawns of gargoyle: 647 file 4, Void 4. Tiles (level:x,z): 647 [0:37,36 0:42,28 0:43,39 0:46,30]; Void [0:37,36 0:42,28 0:43,39 0:46,30]"
-sources = ["void-npc"]
+claim = "Spawns of gargoyle inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,36 (line 105) 42,28 (line 106) 43,39 (line 107) 46,30 (line 108)]"
+sources = ["void-npc-gargoyle"]
 status = "gap"
 see = "npcs/gargoyle"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:37,36 0:42,28 0:43,39 0:46,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-female-neitiznot"
 section = "spawns"
-claim = "Spawns of ice_troll_female_neitiznot: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:6,6 0:12,10 0:14,15 0:16,14 0:16,17 0:20,21 +3]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_female_neitiznot inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,6 (line 349) 12,10 (line 350) 14,15 (line 351) 16,14 (line 352) 16,17 (line 353) 20,21 (line 354) 25,10 (line 355) 31,8 (line 356) 32,5 (line 357)]"
+sources = ["void-npc-ice-troll-female-neitiznot"]
 status = "gap"
 see = "npcs/ice_troll_female_neitiznot"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ice-troll-male-neitiznot"
 section = "spawns"
-claim = "Spawns of ice_troll_male_neitiznot: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:8,5 0:9,10 0:20,10 0:23,8 0:23,12 0:30,10]"
-sources = ["void-npc"]
+claim = "Spawns of ice_troll_male_neitiznot inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,5 (line 343) 9,10 (line 344) 20,10 (line 345) 23,8 (line 346) 23,12 (line 347) 30,10 (line 348)]"
+sources = ["void-npc-ice-troll-male-neitiznot"]
 status = "gap"
 see = "npcs/ice_troll_male_neitiznot"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lotr-possessed-pickaxe"
 section = "spawns"
-claim = "Spawns of lotr_possessed_pickaxe: 647 file 7. Tiles (level:x,z): 647 [0:38,14 0:41,12 0:41,16 0:42,10 0:50,10 0:50,16 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named lotr_possessed_pickaxe; it has rows named possessed_pickaxe (not lotr_possessed_pickaxe) at Void local x,z (level: prefix only where the Void row has a level field) [38,14 (line 328) 41,12 (line 329) 41,16 (line 330) 42,10 (line 331) 50,10 (line 332) 50,16 (line 333) 51,17 (line 334)]"
+sources = ["void-npc-lotr-possessed-pickaxe"]
+status = "gap"
 see = "npcs/lotr_possessed_pickaxe"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:38,14 0:41,12 0:41,16 0:42,10 0:50,10 0:50,16 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lotr-possessed-spade"
 section = "spawns"
-claim = "Spawns of lotr_possessed_spade: 647 file 7. Tiles (level:x,z): 647 [0:40,14 0:40,17 0:43,8 0:47,7 0:49,8 0:51,12 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named lotr_possessed_spade; it has rows named animated_spade (not lotr_possessed_spade) at Void local x,z (level: prefix only where the Void row has a level field) [40,14 (line 335) 40,17 (line 336) 43,8 (line 337) 47,7 (line 338) 49,8 (line 339) 51,12 (line 340) 51,18 (line 341)]"
+sources = ["void-npc-lotr-possessed-spade"]
+status = "gap"
 see = "npcs/lotr_possessed_spade"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:40,14 0:40,17 0:43,8 0:47,7 0:49,8 0:51,12 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lotr-zombie1-lvl-53"
 section = "spawns"
-claim = "Spawns of lotr_zombie1_lvl_53: 647 file 9. Tiles (level:x,z): 647 [0:34,55 0:36,51 0:51,45 0:56,26 0:56,30 0:57,7 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named lotr_zombie1_lvl_53; it has rows named zombie_tarns_lair_red_boots (not lotr_zombie1_lvl_53) at Void local x,z (level: prefix only where the Void row has a level field) [34,55 (line 157) 36,51 (line 158) 51,45 (line 159) 56,26 (line 161) 56,30 (line 160) 57,7 (line 165) 59,11 (line 164) 59,16 (line 163) 59,20 (line 162)]"
+sources = ["void-npc-lotr-zombie1-lvl-53"]
+status = "gap"
 see = "npcs/lotr_zombie1_lvl_53"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:34,55 0:36,51 0:51,45 0:56,26 0:56,30 0:57,7 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-monk-of-zamorak"
 section = "spawns"
-claim = "Spawns of monk_of_zamorak: 647 file 0, Void 22. Tiles (level:x,z): 647 none; Void [0:3,55 0:4,52 0:6,52 0:6,55 0:7,53 0:7,57 +16]"
-sources = ["void-npc"]
+claim = "Spawns of monk_of_zamorak inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3,55 (line 168) 4,52 (line 169) 6,52 (line 170) 6,55 (line 171) 7,53 (line 172) 7,57 (line 173) 8,55 (line 174) 10,53 (line 175) 10,55 (line 176) 11,50 (line 177) 15,48 (line 178) 15,49 (line 179) 15,57 (line 180) 19,51 (line 181) 19,57 (line 182) 20,55 (line 183) 20,59 (line 184) 21,53 (line 185) 22,57 (line 186) 22,60 (line 187) +2 more]"
+sources = ["void-npc-monk-of-zamorak"]
 status = "gap"
 see = "npcs/monk_of_zamorak"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy"
 section = "spawns"
-claim = "Spawns of mummy: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:10,36 0:26,38 0:31,19]"
-sources = ["void-npc"]
+claim = "Spawns of mummy inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,36 (line 190) 26,38 (line 191) 31,19 (line 192)]"
+sources = ["void-npc-mummy"]
 status = "gap"
 see = "npcs/mummy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-2"
 section = "spawns"
-claim = "Spawns of mummy_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,29 0:19,36 0:25,42 0:31,30]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_2 inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,29 (line 193) 19,36 (line 194) 25,42 (line 195) 31,30 (line 196)]"
+sources = ["void-npc-mummy-2"]
 status = "gap"
 see = "npcs/mummy_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,29 0:19,36 0:25,42 0:31,30"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:10,29 0:19,36 0:25,42 0:31,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-female"
 section = "spawns"
-claim = "Spawns of mummy_female: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:11,33 0:11,39 0:25,39 0:33,23]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_female inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,33 (line 197) 11,39 (line 198) 25,39 (line 199) 33,23 (line 200)]"
+sources = ["void-npc-mummy-female"]
 status = "gap"
 see = "npcs/mummy_female"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,33 0:11,39 0:25,39 0:33,23"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:11,33 0:11,39 0:25,39 0:33,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-female-2"
 section = "spawns"
-claim = "Spawns of mummy_female_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:8,39 0:9,25 0:9,35 0:15,35]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_female_2 inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,39 (line 201) 9,25 (line 202) 9,35 (line 203) 15,35 (line 204)]"
+sources = ["void-npc-mummy-female-2"]
 status = "gap"
 see = "npcs/mummy_female_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:8,39 0:9,25 0:9,35 0:15,35"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:8,39 0:9,25 0:9,35 0:15,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-possessed-pickaxe"
 section = "spawns"
-claim = "Spawns of possessed_pickaxe: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:38,14 0:41,12 0:41,16 0:42,10 0:50,10 0:50,16 +1]"
-sources = ["void-npc"]
+claim = "Spawns of possessed_pickaxe inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,14 (line 328) 41,12 (line 329) 41,16 (line 330) 42,10 (line 331) 50,10 (line 332) 50,16 (line 333) 51,17 (line 334)]"
+sources = ["void-npc-possessed-pickaxe"]
 status = "gap"
 see = "npcs/possessed_pickaxe"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scab-mummy-5-on-fire"
 section = "spawns"
-claim = "Spawns of scab_mummy_5_on_fire: 647 file 3. Tiles (level:x,z): 647 [0:10,36 0:26,38 0:31,19]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares) have no row named scab_mummy_5_on_fire; it has rows named mummy (not scab_mummy_5_on_fire) at Void local x,z (level: prefix only where the Void row has a level field) [10,36 (line 190) 26,38 (line 191) 31,19 (line 192)]"
+sources = ["void-npc-scab-mummy-5-on-fire"]
+status = "gap"
 see = "npcs/scab_mummy_5_on_fire"
 impl = "content/647/maps/n49_85.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:10,36 0:26,38 0:31,19]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-skeleton-chaos-tunnels"
 section = "spawns"
-claim = "Spawns of skeleton_chaos_tunnels: 647 file 0, Void 21. Tiles (level:x,z): 647 none; Void [0:32,53 0:34,50 0:34,53 0:35,56 0:37,54 0:39,51 +15]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_chaos_tunnels inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 21. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,53 (line 307) 34,50 (line 308) 34,53 (line 309) 35,56 (line 310) 37,54 (line 311) 39,51 (line 312) 41,53 (line 313) 43,50 (line 314) 48,49 (line 315) 49,46 (line 316) 51,46 (line 317) 52,43 (line 318) 53,44 (line 319) 55,29 (line 320) 55,41 (line 321) 58,4 (line 322) 58,13 (line 323) 58,22 (line 324) 58,26 (line 325) 59,8 (line 326) +1 more]"
+sources = ["void-npc-skeleton-chaos-tunnels"]
 status = "gap"
 see = "npcs/skeleton_chaos_tunnels"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,53 0:34,50 0:34,53 0:35,56 0:37,54 0:39,51 +15"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:32,53 0:34,50 0:34,53 0:35,56 0:37,54 0:39,51 +15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zombie-tarns-lair-red-boots"
 section = "spawns"
-claim = "Spawns of zombie_tarns_lair_red_boots: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:34,55 0:36,51 0:51,45 0:56,26 0:56,30 0:57,7 +3]"
-sources = ["void-npc"]
+claim = "Spawns of zombie_tarns_lair_red_boots inside this mapsquare (world x 3136-3199, z 5440-5503; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,55 (line 157) 36,51 (line 158) 51,45 (line 159) 56,26 (line 161) 56,30 (line 160) 57,7 (line 165) 59,11 (line 164) 59,16 (line 163) 59,20 (line 162)]"
+sources = ["void-npc-zombie-tarns-lair-red-boots"]
 status = "gap"
 see = "npcs/zombie_tarns_lair_red_boots"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -55,14 +55,54 @@ kind = "cache"
 ref = "loc:dugupsoil2_sandfloor"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n53_150.jm2"
+
+[[sources]]
+id = "void-npc-animated-spade"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-possessed-pickaxe"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-possessed-spade"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotr-skeleton-miner1"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-possessed-pickaxe"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeleton-haunted-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-spooky2"
@@ -120,86 +160,94 @@ impl = "content/647/maps/l53_150.jm2:1"
 [[facts]]
 id = "npc-animated-spade"
 section = "spawns"
-claim = "Spawns of animated_spade: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:28,57 0:37,48]"
-sources = ["void-npc"]
+claim = "Spawns of animated_spade inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,57 (line 29) 37,48 (line 30)]. The 289 map file for this square has no spawn named animated_spade"
+sources = ["s289-n", "void-npc-animated-spade"]
 status = "gap"
 see = "npcs/animated_spade"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 4, 289 4, Void 12. Tiles (level:x,z): 647 [0:18,32 0:19,20 0:24,20 0:33,37]; 289 [0:18,32 0:19,20 0:24,20 0:33,37]; Void [0:17,37 0:18,40 0:19,44 0:22,43 0:26,42 0:27,46 +6]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of bat inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): 289 4, Void 12. Tiles: 289 level:x,z [0:18,32 0:19,20 0:24,20 0:33,37]; Void local x,z (level: prefix only where the Void row has a level field) [17,37 (line 39) 18,40 (line 40) 19,44 (line 41) 22,43 (line 42) 26,42 (line 43) 27,46 (line 44) 28,31 (line 45) 29,29 (line 46) 31,25 (line 47) 41,38 (line 48) 42,36 (line 49) 44,36 (line 50)]"
+sources = ["s289-n", "void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
 impl = "content/647/maps/n53_150.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 4 at [0:18,32 0:19,20 0:24,20 0:33,37]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-bat"
 section = "spawns"
-claim = "Spawns of giant_bat: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:18,32 0:19,20 0:24,20 0:33,37]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,32 (line 147) 19,20 (line 148) 24,20 (line 149) 33,37 (line 150)]. The 289 map file for this square has no spawn named giant_bat; it has rows named bat (not giant_bat) at level:x,z [0:18,32 0:19,20 0:24,20 0:33,37] (4 rows in the file)"
+sources = ["s289-n", "void-npc-giant-bat"]
 status = "gap"
 see = "npcs/giant_bat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lotr-possessed-pickaxe"
 section = "spawns"
-claim = "Spawns of lotr_possessed_pickaxe: 647 file 1. Tiles (level:x,z): 647 [0:31,58]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lotr_possessed_pickaxe. Void's spawn rows for this square have no row named lotr_possessed_pickaxe; it has rows named possessed_pickaxe (not lotr_possessed_pickaxe) at Void local x,z (level: prefix only where the Void row has a level field) [31,58 (line 28)]"
+sources = ["s289-n", "void-npc-lotr-possessed-pickaxe"]
 status = "gap"
 see = "npcs/lotr_possessed_pickaxe"
 impl = "content/647/maps/n53_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lotr-possessed-spade"
 section = "spawns"
-claim = "Spawns of lotr_possessed_spade: 647 file 2. Tiles (level:x,z): 647 [0:28,57 0:37,48]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lotr_possessed_spade. Void's spawn rows for this square have no row named lotr_possessed_spade; it has rows named animated_spade (not lotr_possessed_spade) at Void local x,z (level: prefix only where the Void row has a level field) [28,57 (line 29) 37,48 (line 30)]"
+sources = ["s289-n", "void-npc-lotr-possessed-spade"]
 status = "gap"
 see = "npcs/lotr_possessed_spade"
 impl = "content/647/maps/n53_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:28,57 0:37,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lotr-skeleton-miner1"
 section = "spawns"
-claim = "Spawns of lotr_skeleton_miner1: 647 file 2. Tiles (level:x,z): 647 [0:35,44 0:36,58]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named lotr_skeleton_miner1. Void's spawn rows for this square have no row named lotr_skeleton_miner1; it has rows named skeleton_haunted_mine (not lotr_skeleton_miner1) at Void local x,z (level: prefix only where the Void row has a level field) [35,44 (line 26) 36,58 (line 27)]"
+sources = ["s289-n", "void-npc-lotr-skeleton-miner1"]
 status = "gap"
 see = "npcs/lotr_skeleton_miner1"
 impl = "content/647/maps/n53_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:35,44 0:36,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-possessed-pickaxe"
 section = "spawns"
-claim = "Spawns of possessed_pickaxe: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,58]"
-sources = ["void-npc"]
+claim = "Spawns of possessed_pickaxe inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,58 (line 28)]. The 289 map file for this square has no spawn named possessed_pickaxe"
+sources = ["s289-n", "void-npc-possessed-pickaxe"]
 status = "gap"
 see = "npcs/possessed_pickaxe"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeleton-haunted-mine"
 section = "spawns"
-claim = "Spawns of skeleton_haunted_mine: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:35,44 0:36,58]"
-sources = ["void-npc"]
+claim = "Spawns of skeleton_haunted_mine inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,44 (line 26) 36,58 (line 27)]. The 289 map file for this square has no spawn named skeleton_haunted_mine"
+sources = ["s289-n", "void-npc-skeleton-haunted-mine"]
 status = "gap"
 see = "npcs/skeleton_haunted_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-small-bat"
 section = "spawns"
-claim = "Spawns of small_bat: 647 file 12, 289 12. Tiles (level:x,z): 647 [0:17,37 0:18,40 0:19,44 0:22,43 0:26,42 0:27,46 +6]; 289 [0:17,37 0:18,40 0:19,44 0:22,43 0:26,42 0:27,46 +6]"
-sources = ["s289-n"]
+claim = "Spawns of small_bat inside this mapsquare (world x 3392-3455, z 9600-9663; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:17,37 0:18,40 0:19,44 0:22,43 0:26,42 0:27,46 +6]"
+sources = ["s289-n", "void-npc-small-bat"]
 status = "gap"
 see = "npcs/small_bat"
 impl = "content/647/maps/n53_150.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:17,37 0:18,40 0:19,44 0:22,43 0:26,42 0:27,46 +6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

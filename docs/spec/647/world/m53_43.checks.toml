@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-crocodile-ullek"
+claim_hash = "6199a2f001"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 lines 42-47 (working-tree copy; commit not re-checked): crocodile_ullek rows (3392,2759) (3408,2763) (3410,2786) (3420,2778) (3427,2792) (3429,2802) are inside x 3392-3455, z 2752-2815. Local (x-3392, z-2752) = 0,7 / 16,11 / 18,34 / 28,26 / 35,40 / 37,50. Count 6 matches. Rows at lines 31-41 are x 3337-3375, outside the square. Rows have no level field, so no prefix, as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kerner"
+claim_hash = "5c756cdb33"
+result = "ok"
+detail = "void ullek.npc-spawns.toml@e235f58 line 49 (working-tree copy): kerner x=3408 y=2813 level=1 -> local 16,61; level 1 gives the 1: prefix. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lead-archaeologist-abigail"
+claim_hash = "0a01ec873e"
+result = "ok"
+detail = "void ullek.npc-spawns.toml@e235f58 line 48 (working-tree copy): lead_archaeologist_abigail x=3409 y=2812 level=1 -> local 17,60; level 1 gives the 1: prefix. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locust-lancer-ullek"
+claim_hash = "2587f5ca63"
+result = "ok"
+detail = "void ullek.npc-spawns.toml@e235f58 line 29 (working-tree copy): locust_lancer_ullek x=3432 y=2810 -> local 40,58; no level field, so no prefix. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locust-ranger-ullek"
+claim_hash = "5177076ec9"
+result = "ok"
+detail = "void ullek.npc-spawns.toml@e235f58 line 30 (working-tree copy): locust_ranger_ullek x=3440 y=2806 -> local 48,54; no level field, so no prefix. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-lancer"
+claim_hash = "692e00efcf"
+result = "ok"
+detail = "Cited Void file data/area/kharidian_desert/ullek/ullek.npc-spawns.toml (working-tree copy read; @e235f58 not checked, git unavailable here) line 26: { id = 'scabaras_lancer', x = 3435, y = 2808 } -> local [43,56]. It is the only scabaras_lancer row, so the count is 1. The square bounds 3392-3455 / 2752-2815 are not written in the source, but the row's coordinates fall inside them. Numbers checked: 1, 43, 56, 26 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-locust-ullek"
+claim_hash = "0b217f1a5e"
+result = "ok"
+detail = "Cited Void file data/area/kharidian_desert/ullek/ullek.npc-spawns.toml (working-tree copy read; @e235f58 not checked, git unavailable here) line 27: { id = 'scabaras_locust_ullek', x = 3441, y = 2810 } -> local [49,58]; line 28: x = 3445, y = 2813 -> local [53,61]. These are the only two scabaras_locust_ullek rows, so the count is 2. The square bounds are not written in the source, but both rows fall inside them. Numbers checked: 2, 49, 58, 27, 53, 61, 28 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scabaras-ranger"
+claim_hash = "38ce681482"
+result = "ok"
+detail = "Cited Void file data/area/kharidian_desert/ullek/ullek.npc-spawns.toml (working-tree copy read; @e235f58 not checked, git unavailable here) line 25: { id = 'scabaras_ranger', x = 3439, y = 2808 } -> local [47,56]. It is the only scabaras_ranger row, so the count is 1. The square bounds are not written in the source, but the row falls inside them. Numbers checked: 1, 47, 56, 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-crocodile-6779"
+claim_hash = "0c33095bb1"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named crocodile_6779 in void (grep: none). Rows crocodile_ullek at lines 42-47: (3392,2759)=local 0,7; (3408,2763)=16,11; (3410,2786)=18,34; (3420,2778)=28,26; (3427,2792)=35,40; (3429,2802)=37,50. No level field, so no prefix. All six match the claim. Numbers checked: 3392, 2752, 3455, 2815, lines 42-47, local coords 0,7 / 16,11 / 18,34 / 28,26 / 35,40 / 37,50. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-archaeo-1"
+claim_hash = "e4999a0783"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_archaeo_1 in void. Row lead_archaeologist_abigail at line 48: (3409,2812), local 17,60, level = 1, so prefix 1:. Claim gives 1:17,60 (line 48). Numbers checked: line 48, local 17,60, level 1. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-archaeo-2"
+claim_hash = "02cf09a3f1"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_archaeo_2 in void. Row kerner at line 49: (3408,2813), local 16,61, level = 1, so prefix 1:. Claim gives 1:16,61 (line 49). Numbers checked: line 49, local 16,61, level 1. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-archer"
+claim_hash = "cfff57e721"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_insectoid_archer in void (grep: none). Row scabaras_ranger at line 25: (3439,2808), local 47,56, no level field, so no prefix. Claim gives 47,56 (line 25). Numbers checked: line 25, local 47,56. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-insectoid-lancer"
+claim_hash = "5bc9087ed5"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_insectoid_lancer in void (grep: none). Row scabaras_lancer at line 26: (3435,2808), local 43,56, no level field. Claim gives 43,56 (line 26). Numbers checked: line 26, local 43,56. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-locust"
+claim_hash = "c7fed37c0b"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_locust in void. Rows scabaras_locust_ullek at lines 27-28: (3441,2810)=local 49,58; (3445,2813)=local 53,61. No level field. Claim gives 49,58 (line 27) and 53,61 (line 28). Numbers checked: lines 27, 28, local 49,58 / 53,61. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-locust-bow"
+claim_hash = "ae667b32ac"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_locust_bow in void. Row locust_ranger_ullek at line 30: (3440,2806), local 48,54, no level field. Claim gives 48,54 (line 30). Numbers checked: line 30, local 48,54. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-locust-lance"
+claim_hash = "cef5d2ad2c"
+result = "ok"
+detail = "void data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58 (working-tree read; Bash unavailable so the commit was not diffed). No row named scab_locust_lance in void. Row locust_lancer_ullek at line 29: (3432,2810), local 40,58, no level field. Claim gives 40,58 (line 29). Numbers checked: line 29, local 40,58. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

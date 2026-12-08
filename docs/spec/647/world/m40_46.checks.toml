@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-ogre"
+claim_hash = "bf69d4b7e6"
+result = "ok"
+detail = "289 content/289/maps/n40_46.jm2 has 8 'ogre' rows (lines 1-5, 17, 18, 22) at 0 8,47; 0 14,44; 0 24,23; 0 25,33; 0 32,21; 0 48,36; 0 49,46; 0 54,54. Claim's count (8) and first six tiles match; the +2 are 49,46 and 54,54."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-chieftan"
+claim_hash = "c5fac644ec"
+result = "ok"
+detail = "289 n40_46.jm2 line 23: '0 55 43: ogre_chieftan' is the only ogre_chieftan row, giving 1 spawn at 0 55,43."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-toad"
+claim_hash = "2c48e92729"
+result = "ok"
+detail = "289 n40_46.jm2 'toad' rows (lines 6-11, 13, 14) = 8 spawns at 0 35,20; 0 35,24; 0 36,18; 0 36,26; 0 39,18; 0 39,26; 0 42,25; 0 43,22. Claim's count (8) and first six tiles match; the +2 are 42,25 and 43,22."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-doogleleaves"
+claim_hash = "dbf3513ca5"
+result = "ok"
+detail = "Numbers: bounds from file names as above. 289 count 4: content/289/maps/o40_46.jm2 lines 1-4 'doogleleaves 1' at 0 0 27, 0 2 29, 0 3 27, 0 5 28 (level 0). Line 4 (0 5 28) was not among the best-match lines shown; it was checked in the full file. 289 judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ogre-chef-feldip-hills"
+claim_hash = "b3d38b904e"
+result = "ok"
+detail = "289 n40_46.jm2 has no spawn named ogre_chef_feldip_hills (its ogre_chef-type name is absent; only ogre, ogre_chieftan, toad, wolf appear). Void feldip_hills.npc-spawns.toml has one ogre_chef_feldip_hills row in the square: line 86 = 2583,2967 (local 23,23). No other rows of that name exist in the file. Caveat: working-tree copy read; commit e235f58 not confirmed (Bash unavailable). Numbers checked: 23,23; line 86; count 1; bounds 2560-2623 / 2944-3007 (2583,2967 is inside)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wolf"
+claim_hash = "799289b1d3"
+result = "ok"
+detail = "Void feldip_hills.npc-spawns.toml@e235f58 lines 58-63 are the 6 wolf rows in region 10286: 47,23 (l58), 50,21 (l59), 45,19 (l60), 50,17 (l61), 50,14 (l62), 42,11 (l63). Count 6 matches. 289 n40_46.jm2 grep finds exactly 6 wolf spawns at level 0: 42,11 (l12), 45,19 (l15), 47,23 (l16), 50,14 (l19), 50,17 (l20), 50,21 (l21). Tiles and count agree across both sources. The 'ours' note is a 647 implementation claim, not a cited source, and was not checked. Numbers checked: 289, 6, 2560, 2623, 2944, 3007, 42, 11, 45, 19, 47, 23, 50, 14, 17, 21, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "0f9f837cfd"
+result = "ok"
+detail = "Void feldip_hills.item-spawns.toml@e235f58 lines 14-17 are the 4 bones rows in region 10286: 47,20 (l14), 43,20 (l15), 43,24 (l16), 41,15 (l17), each delay = 100. 289 o40_46.jm2 lines 6-9 are 4 'bones 1' ground spawns at level 0: 41,15 / 43,20 / 43,24 / 47,20. Tile sets and counts match across both sources. Numbers checked: 289, 4, 100, 1, 2560, 2623, 2944, 3007, 41, 15, 43, 20, 24, 47, 20, 14, 15, 16, 17, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-doogle-leaves"
+claim_hash = "9a1518dda8"
+result = "ok"
+detail = "Void feldip_hills.item-spawns.toml@e235f58 lines 19-22 are the 4 doogle_leaves rows in region 10286: 5,28 (l19), 2,29 (l20), 0,27 (l21), 3,27 (l22) in local coordinates, each delay = 100. The claim matches these. Omission: 289 o40_46.jm2 lines 1-4 also hold 4 'doogleleaves 1' spawns at level 0 on the same tiles (0,27 / 2,29 / 3,27 / 5,28), which the claim does not count; the claim only says Void 4. Numbers checked: 4, 100, 2560, 2623, 2944, 3007, 0, 27, 2, 29, 3, 27, 5, 28, 19-22."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tomato"
+claim_hash = "58d10a761f"
+result = "unresolved"
+detail = "Conflict on tile. 289 o40_46.jm2 line 5 places 1 tomato at level 0, 24,22. Void feldip_hills.item-spawns.toml@e235f58 line 18 places 1 tomato in region 10286 at world 2581,2965, which is local 21,21 (delay = 100). Both counts are 1, but the tiles differ. No third source is cited, so neither side is settled. Numbers checked: 289, 1, 100, 24, 22, 21, 21, 2581, 2965, 2560, 2944, line 5, line 18."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ogre2"
+claim_hash = "9801cd49ed"
+result = "ok"
+detail = "289 content/289/maps/n40_46.jm2 has 23 rows, none named ogre2; ogre rows at 0:14,44 (line 2), 0:32,21 (line 5), 0:49,46 (line 18) and 5 others. Void data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml has no ogre2 row; ogre_feldip_hills rows at world 2574,2988 (line 83), 2592,2965 (line 84), 2609,2990 (line 85) = local 14,44 / 32,21 / 49,46. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre3"
+claim_hash = "910cc90640"
+result = "ok"
+detail = "289 content/289/maps/n40_46.jm2 has no ogre3; ogre rows at 0:25,33 (line 4) and 0:48,36 (line 17) among 8 ogre rows. Void npc-spawns.toml has no ogre3; ogre_feldip_hills_2 rows at world 2585,2977 (line 94) and 2608,2980 (line 95) = local 25,33 and 48,36. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre4"
+claim_hash = "5a840de43c"
+result = "ok"
+detail = "289 content/289/maps/n40_46.jm2 has no ogre4; ogre row at 0:54,54 (line 22). Void npc-spawns.toml has no ogre4; ogre_underground_pass_2 row at world 2614,2998 (line 217) = local 54,54. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-chieftain"
+claim_hash = "e99bd85804"
+result = "ok"
+detail = "Void npc-spawns.toml: 1 ogre_chieftain row in square at world 2615,2987 (line 214) = local 55,43; the square's bounds (2560-2623, 2944-3007) are correct for mapsquare 40,46. 289 n40_46.jm2 has no ogre_chieftain; one row ogre_chieftan at 0:55,43 (line 23), 1 row total. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills"
+claim_hash = "cb706df2aa"
+result = "ok"
+detail = "Void npc-spawns.toml: 3 ogre_feldip_hills rows in square at world 2574,2988 (line 83), 2592,2965 (line 84), 2609,2990 (line 85) = local 14,44 / 32,21 / 49,46; the other two rows (2520,2973 and 2536,2975) are outside x 2560-2623. 289 n40_46.jm2 has no ogre_feldip_hills; 8 ogre rows incl. 0:14,44, 0:32,21, 0:49,46. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills-2"
+claim_hash = "7c41bebab7"
+result = "ok"
+detail = "Void npc-spawns.toml: 2 ogre_feldip_hills_2 rows in square at world 2585,2977 (line 94) = local 25,33 and 2608,2980 (line 95) = local 48,36; the rows at x 2504 and 2538 (lines 92-93) are outside the square. 289 n40_46.jm2 has no ogre_feldip_hills_2; ogre rows at 0:25,33 and 0:48,36 exist. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass"
+claim_hash = "b93d8e2ae1"
+result = "ok"
+detail = "Void npc-spawns.toml: 1 ogre_underground_pass row in square at world 2568,2991 (line 91) = local 8,47; lines 87-90 are at x 2504-2551 and outside the square. 289 n40_46.jm2 has no ogre_underground_pass; ogre row at 0:8,47 (line 1) among 8 ogre rows. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass-2"
+claim_hash = "16fc4527b9"
+result = "ok"
+detail = "Void npc-spawns.toml: 1 ogre_underground_pass_2 row in square at world 2614,2998 (line 217) = local 54,54; lines 215-216 are at x 2525 and 2552 (outside the square). 289 n40_46.jm2 has no ogre_underground_pass_2; ogre row at 0:54,54 (line 22). Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spitroast-ogre2-dummy"
+claim_hash = "3b29b9ee9f"
+result = "ok"
+detail = "289 n40_46.jm2 has no spitroast_ogre2_dummy. Void npc-spawns.toml has no such row; ogre_chef_feldip_hills at world 2583,2967 (line 86) = local 23,23. Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-toad-feldip-hills"
+claim_hash = "934f960e12"
+result = "ok"
+detail = "Void npc-spawns.toml: 8 swamp_toad_feldip_hills rows in square at world 2595,2964 (line 73) = 35,20; 2595,2968 (74) = 35,24; 2596,2962 (75) = 36,18; 2596,2970 (76) = 36,26; 2599,2962 (77) = 39,18; 2599,2970 (78) = 39,26; 2602,2969 (79) = 42,25; 2603,2966 (80) = 43,22. Lines 64-72 are at x 2523-2551, outside the square. 289 n40_46.jm2 has no swamp_toad_feldip_hills; 8 toad rows at 0:35,20 (line 6), 0:35,24 (7), 0:36,18 (8), 0:36,26 (9), 0:39,18 (10), 0:39,26 (11), 0:42,25 (13), 0:43,22 (14). Checked against working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

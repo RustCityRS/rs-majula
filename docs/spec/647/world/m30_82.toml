@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:ame_update_certers_office_wall_top_for_5piece"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-muncher-8868"
+kind = "void"
+ref = "data/activity/event/halloween/deaths_office/deaths_office.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-muncher-deaths-office"
 kind = "void"
 ref = "data/activity/event/halloween/deaths_office/deaths_office.npc-spawns.toml@e235f58"
 
@@ -58,18 +63,20 @@ impl = "content/647/maps/l30_82.jm2:1"
 [[facts]]
 id = "npc-muncher-8868"
 section = "spawns"
-claim = "Spawns of muncher_8868: 647 file 1. Tiles (level:x,z): 647 [0:56,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1920-1983, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named muncher_8868; it has rows named muncher_deaths_office (not muncher_8868) at Void local x,z (level: prefix only where the Void row has a level field) [56,59 (line 2)]"
+sources = ["void-npc-muncher-8868"]
+status = "gap"
 see = "npcs/muncher_8868"
 impl = "content/647/maps/n30_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-muncher-deaths-office"
 section = "spawns"
-claim = "Spawns of muncher_deaths_office: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,59]"
-sources = ["void-npc"]
+claim = "Spawns of muncher_deaths_office inside this mapsquare (world x 1920-1983, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,59 (line 2)]"
+sources = ["void-npc-muncher-deaths-office"]
 status = "gap"
 see = "npcs/muncher_deaths_office"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,58 @@
+[[checks]]
+fact = "npc-gnomepilot"
+claim_hash = "515b3eaee8"
+result = "ok"
+detail = "content/289/maps/n46_46.jm2 line 6: '0 26 29: gnomepilot'. One spawn, level 0, tile 26,29. This is the only 289 gnomepilot row in this square. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "06f9731678"
+result = "ok"
+detail = "content/289/maps/n46_46.jm2 lines 1-5 are 'monkey' rows at 0 4 26, 0 4 57, 0 6 53, 0 8 29, 0 9 21. That is 5 spawns, matching the claimed count and tiles. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-premade-blurberry-special"
+claim_hash = "f099df0cbe"
+result = "ok"
+detail = "289 o46_46.jm2 line 3: '0 28 28: premade_blurberry_special 1' (count 1). void karamja.item-spawns.toml line 28: premade_blurberry_special x=2972 y=2972 delay=100, local 28,28 (2972-2944). Only premade row in the file, so Void 1. Numbers checked: 28, 28, 100, 1, 1, line 28. Void source read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "768cc0bc36"
+result = "ok"
+detail = "289 o46_46.jm2 line 1: '0 8 7: seaweed 1'; line 2: '0 16 15: seaweed 1' (count 2). void karamja.item-spawns.toml line 26: seaweed x=2952 y=2951 delay=100 = local 8,7; line 27: seaweed x=2960 y=2959 delay=100 = local 16,15. No other seaweed row falls in bounds, so Void 2. Numbers checked: 2, 8, 7, 16, 15, 100, lines 26/27. Void source read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-klemfoodle"
+claim_hash = "c42ccffcda"
+result = "ok"
+detail = "Void data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml line 4: { id = \"captain_klemfoodle\", x = 2970, y = 2973, members = true }. Square base is 2944,2944, so local (26,29), matching the claim. One captain_klemfoodle row in the file (count 1). Numbers checked: 1, 26, 29, line 4. Caveat: I read the working tree of ~/src/void (HEAD = main). I could not confirm that the file matches commit e235f58, because Bash is disabled and I could not run git show. 289 n46_46.jm2 line 6 (gnomepilot, 0 26 29) was not used for this result."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "8e58143e13"
+result = "ok"
+detail = "Void data/entity/npc/animal/monkey/monkey.npc-spawns.toml: monkey_brown rows whose x in 2944-3007 and y in 2944-3007 are at line 3 (2948,3001 -> local 4,57), line 4 (2950,2997 -> local 6,53), line 5 (2948,2970 -> local 4,26), line 6 (2952,2973 -> local 8,29), line 7 (2953,2965 -> local 9,21). That is 5 rows, matching the claim's count of 5 and its line numbers 3-7. All other rows fall outside the square. The claim has no level prefix, and the Void row has no level field. Numbers checked: 5, 4,26 / 4,57 / 6,53 / 8,29 / 9,21, lines 3, 4, 5, 6, 7. Same caveat as above: working tree at HEAD main, e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pilot-karamja"
+claim_hash = "ac5e65ad24"
+result = "ok"
+detail = "Void data/area/karamja/ship_yard/karamja_ship_yard.npc-spawns.toml contains no pilot_karamja row. Its only in-square row is captain_klemfoodle at line 4 (2970,2973 -> local 26,29). 289 content/289/maps/n46_46.jm2 contains no pilot_karamja; its only row is line 6, gnomepilot at 0 26 29, which is the single row in the file. Numbers checked: 26, 29, line 4, 1 row. The claim's 'ours' note (647 spawn file: 1 at [0:26,29]) was not verified, since it is not a cited source. Same caveat as above: working tree at HEAD main, e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

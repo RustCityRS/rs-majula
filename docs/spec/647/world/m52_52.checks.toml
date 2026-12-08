@@ -1,0 +1,136 @@
+[[checks]]
+fact = "npc-archaeological-expert"
+claim_hash = "15d1d51eda"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 line 1: '0 27 5: archaeological_expert'. It is the only archaeological_expert in content/289/maps. Matches 289 1 at 0:27,5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-digworkman1"
+claim_hash = "e5193b107f"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 line 2: '0 28 57: digworkman1' and line 6: '0 42 59: digworkman1'. Two spawns, matching 289 2 at 0:28,57 0:42,59."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner"
+claim_hash = "3a97bd2c03"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 lines 3, 4, 5: '0 32 15: examiner', '0 36 11: examiner', '0 36 14: examiner'. Three spawns, matching 289 3 at 0:32,15 0:36,11 0:36,14."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-panning-guide"
+claim_hash = "113c7de7c9"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 line 7: '0 48 49: panning_guide'. Count 1, matching 289 1 at 0:48,49."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tray-empty"
+claim_hash = "9b0e4d0f7b"
+result = "ok"
+detail = "289 content/289/maps/o52_52.jm2 line 1: \"0 41 50: tray_empty 1\" = level 0, x 41, z 50, count 1. One spawn, matching the claim. 289 source (later code, not source-late)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dr-nabanik-exam-centre"
+claim_hash = "0a6b3435ba"
+result = "ok"
+detail = "void e235f58 data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml line 7: { id = \"dr_nabanik_exam_centre\", x = 3354, y = 3353, members = true }; only one row with this id; local 3354-3328=26, 3353-3328=25 -> [26,25]. 289 content/289/maps/n52_52.jm2: no spawn named dr_nabanik_exam_centre (NPC lines are type names only: digworkman1, examiner, panning_guide). Bounds 3328-3391 are the 52_52 square extent (52*64=3328, +63); not literal in either source, and all void spawns fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner-exam-centre"
+claim_hash = "cd8216603e"
+result = "ok"
+detail = "void e235f58 exam_centre.npc-spawns.toml line 2: { id = \"examiner_exam_centre\", x = 3354, y = 3346 } -> local [26,18]; only one row with this id (Void 1). 289 n52_52.jm2: no spawn named examiner_exam_centre."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner-exam-centre-2"
+claim_hash = "3c664f6bb5"
+result = "ok"
+detail = "void e235f58 exam_centre.npc-spawns.toml line 3: { id = \"examiner_exam_centre_2\", x = 3357, y = 3345 } -> local [29,17]; only one row with this id (Void 1). 289 n52_52.jm2: no spawn named examiner_exam_centre_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner-exam-centre-3"
+claim_hash = "90a0c615bf"
+result = "ok"
+detail = "void e235f58 exam_centre.npc-spawns.toml line 5: { id = \"examiner_exam_centre_3\", x = 3351, y = 3345 } -> local [23,17]; only one row with this id (Void 1). 289 n52_52.jm2: no spawn named examiner_exam_centre_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-panning-guide-exam-centre"
+claim_hash = "99c1d3070c"
+result = "ok"
+detail = "void e235f58 exam_centre.npc-spawns.toml line 6: { id = \"panning_guide_exam_centre\", x = 3376, y = 3373 } -> local [48,45]; only one row with this id (Void 1). 289 n52_52.jm2 line 7 has type name panning_guide at 0 48 49, not the id panning_guide_exam_centre; no spawn named panning_guide_exam_centre."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-researcher-exam-centre"
+claim_hash = "1a3e881b4d"
+result = "ok"
+detail = "void e235f58 exam_centre.npc-spawns.toml line 4: { id = \"researcher_exam_centre\", x = 3361, y = 3357 } -> local [33,29]; only one row with this id (Void 1). 289 n52_52.jm2: no spawn named researcher_exam_centre."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terry-balando"
+claim_hash = "6f1643c2ec"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml line 8: { id = \"terry_balando\", x = 3353, y = 3336, members = true }. Local x 3353-3328 = 25, z 3336-3328 = 8; no level field, so no prefix. It is the only terry_balando spawn in the Void digsite data. 289 content/289/maps/n52_52.jm2: no match for 'terry' (the same file has 3 'examiner' matches, consistent with the claim's '289 3'). Numbers checked: 25, 8, line 8, 1 (count) all match. 3328/3391 are the square bounds (52 x 64 = 3328), not source numbers. Read from the working tree, not confirmed at e235f58 (git unavailable this session). No wiki or cache source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-panning-tray"
+claim_hash = "f50628c16b"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/digsite.item-spawns.toml line 3: { id = \"panning_tray\", x = 3369, y = 3378, delay = 100, members = true }. Local x 3369-3328 = 41, z 3378-3328 = 50; delay = 100. It is the only panning_tray ground spawn in this square. Numbers checked: 41, 50, line 3, delay 100, 1 (count) all match. 3328/3391 are the square bounds (52 x 64 = 3328), not source numbers. Read from the working tree, not confirmed at e235f58 (git unavailable this session). No wiki or cache source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner-4566"
+claim_hash = "72a8ae5dce"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 has no 'examiner_4566' (case-insensitive grep; only 'examiner' type entries at lines 3-5, no spawn names). Void data/area/misthalin/varrock/digsite/exam_centre/exam_centre.npc-spawns.toml line 2: { id = \"examiner_exam_centre\", x = 3354, y = 3346 }; no 'examiner_4566' row. Local x,z = 3354-3328=26, 3346-3328=18, matches [26,18]. Void read from working tree, not commit e235f58 (Bash unavailable to verify pin)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-examiner-4567"
+claim_hash = "0cc5ebc3d5"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 has no 'examiner_4567' (case-insensitive grep). Void exam_centre.npc-spawns.toml line 3: { id = \"examiner_exam_centre_2\", x = 3357, y = 3345 }; no 'examiner_4567' row. Local x,z = 3357-3328=29, 3345-3328=17, matches [29,17]. Void read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah4-azzanadra-digsite-top"
+claim_hash = "d264f9fd2b"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 has no 'mah4_azzanadra_digsite_top' (case-insensitive grep for 'azzanadra' finds nothing). Void exam_centre.npc-spawns.toml has no 'mah4_azzanadra_digsite_top' row; line 7: { id = \"dr_nabanik_exam_centre\", x = 3354, y = 3353, members = true }. Local x,z = 3354-3328=26, 3353-3328=25, matches [26,25] at line 7. Void read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-researcher"
+claim_hash = "a9ea64c8f1"
+result = "ok"
+detail = "289 content/289/maps/n52_52.jm2 has no 'researcher' spawn (case-insensitive grep for 'researcher' finds nothing). Void exam_centre.npc-spawns.toml line 4: { id = \"researcher_exam_centre\", x = 3361, y = 3357 }; no bare 'researcher' row. Local x,z = 3361-3328=33, 3357-3328=29, matches [33,29]. Void read from working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

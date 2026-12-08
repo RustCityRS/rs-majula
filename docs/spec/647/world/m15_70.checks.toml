@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-blue-dragon"
+claim_hash = "e243155b94"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 43: blue_dragon at x 979 y 4506 = local 19,26; line 47: blue_dragon at x 1009 y 4531 = local 49,51. Local = world minus 960,4480. Line 51 blue_dragon (2899,9802) is outside the square. Count 2, tiles 19,26 and 49,51 all match. Void rows have no level field. Numbers checked: 2, 19, 26, 49, 51."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-ocean"
+claim_hash = "73425a99d6"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 48: blue_dragon_ocean at x 1013 y 4518 = local 53,38. Count 1 in square, tile matches. Other blue_dragon_ocean rows (heroes_guild, kuradals, gu_tanoth) are outside this square. Numbers checked: 1, 53, 38, 1013, 4518."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-purple"
+claim_hash = "a491c7e2b4"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 41: blue_dragon_purple at x 967 y 4498 = local 7,18; line 46: blue_dragon_purple at x 995 y 4503 = local 35,23. Line 50 (2897,9797) is outside the square. Count 2, tiles match. Numbers checked: 2, 7, 18, 35, 23, 967, 4498, 995, 4503."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-sky"
+claim_hash = "015e657a6c"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 44: blue_dragon_sky at x 987 y 4489 = local 27,9. Count 1, tile matches. Numbers checked: 1, 27, 9, 987, 4489."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-turquoise"
+claim_hash = "89e8776caa"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 42: blue_dragon_turquoise at x 975 y 4494 = local 15,14; line 45: blue_dragon_turquoise at x 994 y 4494 = local 34,14. Line 52 (2904,9802) is outside the square. Count 2, tiles match. Numbers checked: 2, 15, 14, 34, 14, 975, 994, 4494."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-blue-dragon-scale"
+claim_hash = "77bec8b0a9"
+result = "ok"
+detail = "void data/area/asgarnia/taverley/dungeon/resource_dungeon/taverley_blue_dragons_resource_dungeon.item-spawns.toml lines 2-12: 11 blue_dragon_scale rows, all inside the square, each with delay = 25. Local tiles match the claim line by line: L2 26,15; L3 24,13; L4 23,12; L5 20,13; L6 21,16; L7 20,19; L8 17,21; L9 18,24; L10 21,25; L11 26,22; L12 27,20. Count 11, delay 25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blue-dragon2"
+claim_hash = "9897a4e456"
+result = "ok"
+detail = "Void void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 48: { id = \"blue_dragon_ocean\", x = 1013, y = 4518 }; 1013-960=53, 4518-4480=38 gives local [53,38]. No blue_dragon2 row anywhere in the file (grep blue_dragon[0-9] = 0 matches). Bounds 960/1023/4480/4543 are the square definition, not in the file; the row falls inside them. No level field on the row. Read from the working tree at ~/src/void, not the pinned commit e235f58 (no git access in this session to confirm the commit matches)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon3"
+claim_hash = "df35b4964d"
+result = "ok"
+detail = "Void npc-spawns.toml line 41: { id = \"blue_dragon_purple\", x = 967, y = 4498 } gives local [7,18]; line 46: { id = \"blue_dragon_purple\", x = 995, y = 4503 } gives local [35,23]. No blue_dragon3 row in the file (grep blue_dragon[0-9] = 0 matches). Bounds are the square definition, not in the file. No level fields. Working-tree copy read; pinned commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon4"
+claim_hash = "741ca61092"
+result = "ok"
+detail = "Void npc-spawns.toml line 42: { id = \"blue_dragon_turquoise\", x = 975, y = 4494 } gives local [15,14]; line 45: { id = \"blue_dragon_turquoise\", x = 994, y = 4494 } gives local [34,14]. No blue_dragon4 row in the file (grep blue_dragon[0-9] = 0 matches). Bounds are the square definition, not in the file. No level fields. Working-tree copy read; pinned commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon5"
+claim_hash = "4bbc27d03d"
+result = "ok"
+detail = "Void npc-spawns.toml line 44: { id = \"blue_dragon_sky\", x = 987, y = 4489 } gives local [27,9]. No blue_dragon5 row in the file (grep blue_dragon[0-9] = 0 matches). Bounds are the square definition, not in the file. No level field. Working-tree copy read; pinned commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

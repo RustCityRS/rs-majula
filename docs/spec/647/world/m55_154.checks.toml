@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-agility-boss"
+claim_hash = "33dc72e641"
+result = "ok"
+detail = "void-npc-agility-boss, werewolf_agility_course.npc-spawns.toml@e235f58 line 3: agility_boss at x=3540,y=9873 gives local 20,17 (3540-3520, 9873-9856). 1 row for this id. Claim numbers 1, 20, 17, line 3 all match. Bounds 3520/3583/9856/9919 are not in the Void file; they come from the square name (55x64, 154x64). All 13 rows fall inside the square (x 3527-3577, z 9865-9912)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-agility-trainer"
+claim_hash = "5cbfe168f0"
+result = "ok"
+detail = "void-npc-agility-trainer, werewolf_agility_course.npc-spawns.toml@e235f58 lines 10-13: agility_trainer at 3527,9909 (7,53); 3533,9912 (13,56); 3540,9892 (20,36); 3540,9902 (20,46). 4 rows for this id. Claim numbers 4, 7, 53, 10, 13, 56, 11, 20, 36, 12, 20, 46, 13 all match. Bounds not in the Void file; derived from square name as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-agility-trainer-2"
+claim_hash = "59caee581a"
+result = "ok"
+detail = "void-npc-agility-trainer-2, werewolf_agility_course.npc-spawns.toml@e235f58 line 14: agility_trainer_2 at 3528,9865 gives local 8,9. 1 row. Claim numbers 1, 8, 9, line 14 all match. Bounds not in the Void file; derived from square name as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skullball-boss"
+claim_hash = "0eb4366fa3"
+result = "ok"
+detail = "void-npc-skullball-boss, werewolf_agility_course.npc-spawns.toml@e235f58 line 2: skullball_boss at 3549,9867 gives local 29,11. 1 row. Claim numbers 1, 29, 11, line 2 all match. Bounds not in the Void file; derived from square name as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skullball-trainer"
+claim_hash = "b1c50b4b82"
+result = "ok"
+detail = "void-npc-skullball-trainer, werewolf_agility_course.npc-spawns.toml@e235f58 lines 4-9: skullball_trainer at 3554,9886 (34,30); 3560,9908 (40,52); 3565,9865 (45,9); 3572,9908 (52,52); 3573,9891 (53,35); 3577,9875 (57,19). 6 rows. Claim numbers 6, 34, 30, 40, 52, 45, 9, 52, 52, 53, 35, 57, 19, lines 4-9 all match. Bounds not in the Void file; derived from square name as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-werewolf-skullballboss"
+claim_hash = "674249c340"
+result = "ok"
+detail = "Void werewolf_agility_course.npc-spawns.toml@e235f58 (read from the working tree; git show was unavailable). Line 2: { id = \"skullball_boss\", x = 3549, y = 9867 }. Local = 3549-3520 = 29, 9867-9856 = 11, matching [29,11 (line 2)]. Grep of the folder finds no row named werewolf_skullballboss. No level field on the row. Numbers: 3520, 3583, 9856, 9919 are the square bounds from the mapsquare definition, not stated in the Void file; the Void rows fall inside them. 29, 11, 2 all match. Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-trainer-1"
+claim_hash = "d326305551"
+result = "ok"
+detail = "Void werewolf_agility_course.npc-spawns.toml@e235f58 (working tree). skullball_trainer rows: line 4 (3554,9886)=34,30; line 5 (3560,9908)=40,52; line 6 (3565,9865)=45,9; line 7 (3572,9908)=52,52; line 8 (3573,9891)=53,35; line 9 (3577,9875)=57,19. All six match the claim's local coordinates and line numbers. Grep finds no row named werewolf_trainer_1. No level fields. Numbers: 3520, 3583, 9856, 9919 are the square bounds (not in the file; rows fall inside them). Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-trainer-2"
+claim_hash = "69e767524d"
+result = "ok"
+detail = "Void werewolf_agility_course.npc-spawns.toml@e235f58 (working tree). agility_trainer rows: line 10 (3527,9909)=7,53; line 11 (3533,9912)=13,56; line 12 (3540,9892)=20,36; line 13 (3540,9902)=20,46. All four match. Grep finds no row named werewolf_trainer_2. No level fields. Numbers: 3520, 3583, 9856, 9919 are the square bounds (not in the file; rows fall inside them). Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-trainer-start"
+claim_hash = "7301902b3e"
+result = "ok"
+detail = "Void werewolf_agility_course.npc-spawns.toml@e235f58 (working tree). Line 3: { id = \"agility_boss\", x = 3540, y = 9873 }. Local = 3540-3520 = 20, 9873-9856 = 17, matching [20,17 (line 3)]. Grep finds no row named werewolf_trainer_start. No level field. Numbers: 3520, 3583, 9856, 9919 are the square bounds (not in the file; row falls inside them). Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-werewolf-trainer-stick"
+claim_hash = "afd3eb99d1"
+result = "ok"
+detail = "Void werewolf_agility_course.npc-spawns.toml@e235f58 (working tree). Line 14: { id = \"agility_trainer_2\", x = 3528, y = 9865 }. Local = 3528-3520 = 8, 9865-9856 = 9, matching [8,9 (line 14)]. Grep finds no row named werewolf_trainer_stick. No level field. Numbers: 3520, 3583, 9856, 9919 are the square bounds (not in the file; row falls inside them). Void is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

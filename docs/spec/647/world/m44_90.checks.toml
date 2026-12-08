@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-snow-angel-statue-xmas-2010"
+claim_hash = "867245278c"
+result = "ok"
+detail = "Void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml line 2: { id = \"snow_angel_statue_xmas_2010\", x = 2847, y = 5808 }, no level field. Local coords: 2847-2816 = 31, 5808-5760 = 48. A grep of ~/src/void finds only this one row for the id. Numbers: the bounds 2816/2879/5760/5823 are not in the source, but 2847 and 5808 fall inside them; count 1 matches; 31 and 48 are the derived local values and match; line 2 matches. Void is later code, so this is not 2011 evidence. Checked in the working tree, not at the pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-xmas10-snow-angel"
+claim_hash = "1e860c21df"
+result = "ok"
+detail = "Void data/activity/event/christmas/xmas_2010/xmas_2010.npc-spawns.toml (working tree; could not confirm the e235f58 commit, Bash is disabled): line 2 is { id = \"snow_angel_statue_xmas_2010\", x = 2847, y = 5808 }, no level field. Local = 2847-2816 = 31, 5808-5760 = 48, so [31,48] matches. Grep of ~/src/void finds no xmas10_snow_angel anywhere, so the 'no row named xmas10_snow_angel' part holds. Numbers: 31, 48, line 2 found in source. 2816, 2879, 5760, 5823 are the mapsquare bounds from the square definition and do not appear in the cited file; they are used only to test membership (2847 and 5808 fall inside them). Void is later code, so not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-small-scarab-uzer-mastaba"
+claim_hash = "57c9fd7726"
+result = "ok"
+detail = "Cited void file lines 4-62 give 59 rows, all id small_scarab_uzer_mastaba. Coordinates span x 1550-1591 and z 4810-4846, all inside the square bounds. The first 20 tiles in the claim match lines 4-23 as local x = x-1536 and z = z-4800 (e.g. line 4 is 1550,4834 -> 14,34; line 23 is 1564,4823 -> 28,23). The remaining 39 tiles are lines 24-62. No level fields, so no level prefixes. The 1536/1599/4800/4863 bounds are the square's own definition and do not appear in the file. Read from the working tree; git show e235f58 could not be run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-small-scarab"
+claim_hash = "fd910341ef"
+result = "ok"
+detail = "Cited Void file data/area/kharidian_desert/uzer/mastaba/uzer_mastaba.npc-spawns.toml, read from the working tree because the e235f58 commit could not be checked out here. Lines 4-62 hold 59 rows, all id small_scarab_uzer_mastaba. A search for small_scarab finds no row with that exact id. Coordinates span x 1550-1591 and z 4810-4847, all inside the square (x 1536-1599, z 4800-4863). Local coordinates are x-1536, z-4800. The 20 tiles named in the claim match lines 4-23: line 4 1550,4834 -> 14,34; line 5 1551,4827 -> 15,27; line 6 1552,4823 -> 16,23; line 7 1553,4837 -> 17,37; line 8 1554,4818 -> 18,18; line 9 1554,4822 -> 18,22; line 10 1555,4827 -> 19,27; line 11 1556,4837 -> 20,37; line 12 1558,4828 -> 22,28; line 13 1559,4818 -> 23,18; line 14 1560,4822 -> 24,22; line 15 1560,4825 -> 24,25; line 16 1560,4837 -> 24,37; line 17 1561,4817 -> 25,17; line 18 1561,4846 -> 25,46; line 19 1563,4814 -> 27,14; line 20 1563,4828 -> 27,28; line 21 1563,4838 -> 27,38; line 22 1564,4816 -> 28,16; line 23 1564,4823 -> 28,23. The remaining 39 are lines 24-62 (20 + 39 = 59). The file has no level fields, so no level prefixes appear. Numbers checked: 59 rows, the 20 listed coordinates, and the +39 count. This is Void code, so it is not judged for 2011 date."
+checked = "2026-12-08"
+by = "haiku-5.5"

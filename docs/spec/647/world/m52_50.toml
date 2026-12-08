@@ -50,14 +50,79 @@ kind = "cache"
 ref = "loc:sand_detail3"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n52_50.jm2"
+
+[[sources]]
+id = "void-npc-afrah"
 kind = "void"
 ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n52_50.jm2"
+id = "void-npc-aluft-pilot-daerkin"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-daerkin"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dalal"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdfemale1"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdfemale2"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdfemale3"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdmale1"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdmale2"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-duel-crowdmale3"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ima"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jadid"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jeed"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sabeil"
+kind = "void"
+ref = "data/minigame/duel_arena/duel_arena.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-duel-arena"
@@ -106,132 +171,146 @@ impl = "content/647/maps/l52_50.jm2:1"
 [[facts]]
 id = "npc-afrah"
 section = "spawns"
-claim = "Spawns of afrah: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,4]"
-sources = ["void-npc"]
+claim = "Spawns of afrah inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,4 (line 7)]. The 289 map file for this square has no spawn named afrah; it has rows named duel_crowdfemale2 (not afrah) at level:x,z [0:57,4] (1 rows in the file)"
+sources = ["s289-n", "void-npc-afrah"]
 status = "gap"
 see = "npcs/afrah"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-aluft-pilot-daerkin"
 section = "spawns"
-claim = "Spawns of aluft_pilot_daerkin: 647 file 1. Tiles (level:x,z): 647 [0:34,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named aluft_pilot_daerkin. Void's spawn rows for this square have no row named aluft_pilot_daerkin; it has rows named captain_daerkin (not aluft_pilot_daerkin) at Void local x,z (level: prefix only where the Void row has a level field) [34,22 (line 9)]"
+sources = ["s289-n", "void-npc-aluft-pilot-daerkin"]
 status = "gap"
 see = "npcs/aluft_pilot_daerkin"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-daerkin"
 section = "spawns"
-claim = "Spawns of captain_daerkin: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,22]"
-sources = ["void-npc"]
+claim = "Spawns of captain_daerkin inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,22 (line 9)]. The 289 map file for this square has no spawn named captain_daerkin"
+sources = ["s289-n", "void-npc-captain-daerkin"]
 status = "gap"
 see = "npcs/captain_daerkin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dalal"
 section = "spawns"
-claim = "Spawns of dalal: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:1,33]"
-sources = ["void-npc"]
+claim = "Spawns of dalal inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,33 (line 6)]. The 289 map file for this square has no spawn named dalal; it has rows named duel_crowdfemale1 (not dalal) at level:x,z [0:1,33] (1 rows in the file)"
+sources = ["s289-n", "void-npc-dalal"]
 status = "gap"
 see = "npcs/dalal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdfemale1"
 section = "spawns"
-claim = "Spawns of duel_crowdfemale1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:1,33]; 289 [0:1,33]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdfemale1 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:1,33]"
+sources = ["s289-n", "void-npc-duel-crowdfemale1"]
 status = "gap"
 see = "npcs/duel_crowdfemale1"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:1,33]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdfemale2"
 section = "spawns"
-claim = "Spawns of duel_crowdfemale2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:57,4]; 289 [0:57,4]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdfemale2 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:57,4]"
+sources = ["s289-n", "void-npc-duel-crowdfemale2"]
 status = "gap"
 see = "npcs/duel_crowdfemale2"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdfemale3"
 section = "spawns"
-claim = "Spawns of duel_crowdfemale3: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:33,42]; 289 [0:33,42]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdfemale3 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:33,42]"
+sources = ["s289-n", "void-npc-duel-crowdfemale3"]
 status = "gap"
 see = "npcs/duel_crowdfemale3"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdmale1"
 section = "spawns"
-claim = "Spawns of duel_crowdmale1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:1,34]; 289 [0:1,34]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdmale1 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:1,34]"
+sources = ["s289-n", "void-npc-duel-crowdmale1"]
 status = "gap"
 see = "npcs/duel_crowdmale1"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:1,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdmale2"
 section = "spawns"
-claim = "Spawns of duel_crowdmale2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:32,42]; 289 [0:32,42]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdmale2 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:32,42]"
+sources = ["s289-n", "void-npc-duel-crowdmale2"]
 status = "gap"
 see = "npcs/duel_crowdmale2"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-duel-crowdmale3"
 section = "spawns"
-claim = "Spawns of duel_crowdmale3: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:31,22]; 289 [0:31,22]"
-sources = ["s289-n"]
+claim = "Spawns of duel_crowdmale3 inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,22]"
+sources = ["s289-n", "void-npc-duel-crowdmale3"]
 status = "gap"
 see = "npcs/duel_crowdmale3"
 impl = "content/647/maps/n52_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ima"
 section = "spawns"
-claim = "Spawns of ima: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:1,34]"
-sources = ["void-npc"]
+claim = "Spawns of ima inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,34 (line 3)]. The 289 map file for this square has no spawn named ima; it has rows named duel_crowdmale1 (not ima) at level:x,z [0:1,34] (1 rows in the file)"
+sources = ["s289-n", "void-npc-ima"]
 status = "gap"
 see = "npcs/ima"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jadid"
 section = "spawns"
-claim = "Spawns of jadid: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,22]"
-sources = ["void-npc"]
+claim = "Spawns of jadid inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,22 (line 5)]. The 289 map file for this square has no spawn named jadid; it has rows named duel_crowdmale3 (not jadid) at level:x,z [0:31,22] (1 rows in the file)"
+sources = ["s289-n", "void-npc-jadid"]
 status = "gap"
 see = "npcs/jadid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jeed"
 section = "spawns"
-claim = "Spawns of jeed: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,42]"
-sources = ["void-npc"]
+claim = "Spawns of jeed inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,42 (line 8)]. The 289 map file for this square has no spawn named jeed; it has rows named duel_crowdfemale3 (not jeed) at level:x,z [0:33,42] (1 rows in the file)"
+sources = ["s289-n", "void-npc-jeed"]
 status = "gap"
 see = "npcs/jeed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sabeil"
 section = "spawns"
-claim = "Spawns of sabeil: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,42]"
-sources = ["void-npc"]
+claim = "Spawns of sabeil inside this mapsquare (world x 3328-3391, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,42 (line 4)]. The 289 map file for this square has no spawn named sabeil; it has rows named duel_crowdmale2 (not sabeil) at level:x,z [0:32,42] (1 rows in the file)"
+sources = ["s289-n", "void-npc-sabeil"]
 status = "gap"
 see = "npcs/sabeil"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

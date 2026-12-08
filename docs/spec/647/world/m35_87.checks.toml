@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-luminescent-icefiend-dungeoneering"
+claim_hash = "0f520af73e"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 522: { id = \"luminescent_icefiend_dungeoneering\", x = 2248, y = 5607, members = true }. Local = (2248-2240, 5607-5568) = (8, 39), matching the claim's [8,39]. The row has no level field. Read from the working tree; the commit e235f58 was not verified because no shell was available."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering"
+claim_hash = "dd8b80855c"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 225: { id = \"pondskater_dungeoneering\", x = 2263, y = 5624 }. Local = (23, 56), matching [23,56]. Count of 1 matches the single in-square row. Working tree read; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-2"
+claim_hash = "885e6607b6"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 261: { id = \"pondskater_dungeoneering_2\", x = 2264, y = 5624 }. Local = (24, 56), matching [24,56]. Working tree read; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-3"
+claim_hash = "eff9d9aa7c"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 297: { id = \"pondskater_dungeoneering_3\", x = 2263, y = 5623, members = true }. Local = (23, 55), matching [23,55]. Working tree read; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pondskater-dungeoneering-4"
+claim_hash = "2372cb6f19"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 333: { id = \"pondskater_dungeoneering_4\", x = 2264, y = 5623, members = true }. Local = (24, 55), matching [24,55]. Working tree read; e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-1"
+claim_hash = "b09e03a4a5"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 225: { id = \"pondskater_dungeoneering\", x = 2263, y = 5624 }. Local = (2263-2240, 5624-5568) = [23,56]. Row is inside the square bounds. No row named rand_fishing_keys_pondskater_1 exists in that file, or anywhere under void/data. No level field on the row. Numbers: 2240/2303/5568/5631 are the square bounds from the task, not stated in the Void file; 2263, 5624, 23, 56, 225 match the source. Source is the working tree of ~/src/void; the pinned revision e235f58 could not be checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-2"
+claim_hash = "2c717d7c1b"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 261: { id = \"pondskater_dungeoneering_2\", x = 2264, y = 5624 }. Local = [24,56]. Inside the square bounds. No row named rand_fishing_keys_pondskater_2 in that file or under void/data. Numbers: 2264, 5624, 24, 56, 261 match; bounds 2240/2303/5568/5631 come from the task square definition. Working tree read; revision e235f58 not verified (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-3"
+claim_hash = "de7c7997a4"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 297: { id = \"pondskater_dungeoneering_3\", x = 2263, y = 5623, members = true }. Local = [23,55]. Inside the square bounds. No row named rand_fishing_keys_pondskater_3 in that file or under void/data. Numbers: 2263, 5623, 23, 55, 297 match; bounds from the task square definition. Working tree read; revision e235f58 not verified (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-fishing-keys-pondskater-4"
+claim_hash = "6faaa2de6e"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 333: { id = \"pondskater_dungeoneering_4\", x = 2264, y = 5623, members = true }. Local = [24,55]. Inside the square bounds. No row named rand_fishing_keys_pondskater_4 in that file or under void/data. Numbers: 2264, 5623, 24, 55, 333 match; bounds from the task square definition. Working tree read; revision e235f58 not verified (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-froz-icefiend-boss-0"
+claim_hash = "83f614eb0f"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 522: { id = \"luminescent_icefiend_dungeoneering\", x = 2248, y = 5607, members = true }. Local = (2248-2240, 5607-5568) = [8,39]. Inside the square bounds. No row named rand_froz_icefiend_boss_0 in the spawns file or as an exact name under void/data (dungeon_boss.npcs.toml has only _00, _1 and up, which are definitions, not spawn rows). Numbers: 2248, 5607, 8, 39, 522 match; bounds from the task square definition. Working tree read; revision e235f58 not verified (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

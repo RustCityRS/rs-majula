@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-baby-tanglefoot"
+claim_hash = "455c994990"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_i/fairy_tale_i.npc-spawns.toml lines 2-6 list 5 baby_tanglefoot spawns: (2325,4394), (2325,4398), (2329,4383), (2329,4393), (2344,4386). Minus origin (2304,4352) gives local (21,42), (21,46), (25,31), (25,41), (40,34), matching the claim. Numbers checked: 5, 21,42, 21,46, 25,31, 25,41, 40,34, 2304, 4352. Read from the working-tree copy of the Void file; the pinned commit e235f58 could not be checked because Bash is disabled. Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-tanglefoot-bush"
+claim_hash = "6a9fb3ef0b"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_i/fairy_tale_i.npc-spawns.toml lines 7-9 list 3 baby_tanglefoot_bush spawns: (2327,4388), (2346,4385), (2349,4365). Minus origin (2304,4352) gives local (23,36), (42,33), (45,13), matching the claim. Numbers checked: 3, 23,36, 42,33, 45,13, 2304, 4352. Read from the working-tree copy of the Void file; the pinned commit e235f58 could not be checked because Bash is disabled. Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fairy-tanglefoot-sml1"
+claim_hash = "be7f7ee42b"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_i/fairy_tale_i.npc-spawns.toml (working tree; commit e235f58 not verified): lines 2-6 are baby_tanglefoot at world (2325,4394), (2325,4398), (2329,4383), (2329,4393), (2344,4386), i.e. local (21,42), (21,46), (25,31), (25,41), (40,34). No row named fairy_tanglefoot_sml1 exists in the void repo (grep 'tanglefoot' finds none). Rows have no level field, so no level prefix. Numbers checked: line numbers 2, 3, 4, 5, 6; local x/z 21,42 21,46 25,31 25,41 40,34 all match after subtracting 2304/4352; no other numbers in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairy-tanglefoot-sml2"
+claim_hash = "58080e53d3"
+result = "ok"
+detail = "void data/quest/members/fairy_tale_i/fairy_tale_i.npc-spawns.toml (working tree; commit e235f58 not verified): lines 7-9 are baby_tanglefoot_bush at world (2327,4388), (2346,4385), (2349,4365), i.e. local (23,36), (42,33), (45,13). No row named fairy_tanglefoot_sml2 exists in the void repo. Rows have no level field, so no level prefix. Numbers checked: line numbers 7, 8, 9; local x/z 23,36 42,33 45,13 all match after subtracting 2304/4352; no other numbers in the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

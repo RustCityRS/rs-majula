@@ -20,12 +20,17 @@ kind = "cache"
 ref = "loc:anvil"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-iron-dragon"
 kind = "void"
 ref = "data/area/karamja/brimhaven/dungeon/resource_dungeon/brimhaven_resource_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-steel-dragon"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/resource_dungeon/brimhaven_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-hammer"
 kind = "void"
 ref = "data/area/karamja/brimhaven/dungeon/resource_dungeon/brimhaven_resource_dungeon.item-spawns.toml@e235f58"
 
@@ -58,39 +63,42 @@ impl = "content/647/maps/l17_70.jm2:1"
 [[facts]]
 id = "npc-brut-mithril-dragon"
 section = "spawns"
-claim = "Spawns of brut_mithril_dragon: 647 file 4. Tiles (level:x,z): 647 [0:3,48 0:5,57 0:15,50 0:15,61]"
+claim = "Spawns of brut_mithril_dragon: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/brut_mithril_dragon"
 impl = "content/647/maps/n17_70.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:3,48 0:5,57 0:15,50 0:15,61]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-iron-dragon"
 section = "spawns"
-claim = "Spawns of iron_dragon: 647 file 6, Void 6. Tiles (level:x,z): 647 [0:33,47 0:33,55 0:39,37 0:46,53 0:48,35 0:48,45]; Void [0:33,47 0:33,55 0:39,37 0:46,53 0:48,35 0:48,45]"
-sources = ["void-npc"]
+claim = "Spawns of iron_dragon inside this mapsquare (world x 1088-1151, z 4480-4543; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,47 (line 2) 33,55 (line 3) 39,37 (line 4) 46,53 (line 5) 48,35 (line 6) 48,45 (line 7)]"
+sources = ["void-npc-iron-dragon"]
 status = "gap"
 see = "npcs/iron_dragon"
 impl = "content/647/maps/n17_70.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:33,47 0:33,55 0:39,37 0:46,53 0:48,35 0:48,45]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-steel-dragon"
 section = "spawns"
-claim = "Spawns of steel_dragon: 647 file 6, Void 6. Tiles (level:x,z): 647 [0:7,26 0:12,18 0:15,32 0:21,22 0:22,11 0:31,14]; Void [0:7,26 0:12,18 0:15,32 0:21,22 0:22,11 0:31,14]"
-sources = ["void-npc"]
+claim = "Spawns of steel_dragon inside this mapsquare (world x 1088-1151, z 4480-4543; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,26 (line 8) 12,18 (line 9) 15,32 (line 10) 21,22 (line 11) 22,11 (line 12) 31,14 (line 13)]"
+sources = ["void-npc-steel-dragon"]
 status = "gap"
 see = "npcs/steel_dragon"
 impl = "content/647/maps/n17_70.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:7,26 0:12,18 0:15,32 0:21,22 0:22,11 0:31,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-hammer"
 section = "spawns"
-claim = "Ground spawns of hammer: 647 0, Void 1. 647 has none; Void [0:26,39] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of hammer inside this mapsquare (world x 1088-1151, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,39 (line 2)]; Void rows give delay = 100"
+sources = ["void-item-hammer"]
 status = "gap"
 see = "items/hammer"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:26,39"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:26,39"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

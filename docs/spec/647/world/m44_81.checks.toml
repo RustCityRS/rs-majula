@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-ancient-mage-god-wars-dungeon"
+claim_hash = "9a6cb41e9d"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml lines 402-404: ancient_mage_god_wars_dungeon at (2864,5210), (2869,5202), (2876,5223). Local (minus 2816,5184): 48,26 / 53,18 / 60,39, all inside the square. Count 3. Rows have no level field, so no prefix. Numbers checked: 3, 48,26, 53,18, 60,39, lines 402/403/404. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ancient-ranger"
+claim_hash = "e6b6ffb221"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml lines 393-397: ancient_ranger at (2856,5205), (2856,5209), (2861,5203), (2861,5208), (2863,5199). Local: 40,21 / 40,25 / 45,19 / 45,24 / 47,15. Rows at lines 379-383 have x>=2880, outside the square. Count 5. Numbers checked: 5, 40,21, 40,25, 45,19, 45,24, 47,15, lines 393-397. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ancient-warrior"
+claim_hash = "75bb9fa4e7"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml lines 387-392: ancient_warrior at (2853,5207), (2865,5215), (2867,5217), (2869,5212), (2869,5221), (2873,5204). Local: 37,23 / 49,31 / 51,33 / 53,28 / 53,37 / 57,20. Rows at lines 376-378 have x>=2885, outside the square. Count 6. Numbers checked: 6, 37,23, 49,31, 51,33, 53,28, 53,37, 57,20, lines 387-392. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blood-reaver"
+claim_hash = "60da92d2c8"
+result = "ok"
+detail = "void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml lines 398-401: blood_reaver at (2869,5204), (2873,5206), (2876,5201), (2878,5209). Local: 53,20 / 57,22 / 60,17 / 62,25. Rows at lines 385-386 have x>=2882, outside the square. Count 4. Numbers checked: 4, 53,20, 57,22, 60,17, 62,25, lines 398/399/400/401. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-godwars2-ancient-zaros-mage"
+claim_hash = "6a3b36a741"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml at e235f58 (main HEAD). No row named godwars2_* anywhere in the file. Lines 402-404 are ancient_mage_god_wars_dungeon at absolute x,y 2864,5210 / 2869,5202 / 2876,5223, which subtract to local 48,26 / 53,18 / 60,39 against the square origin 2816,5184. Rows have no level field, so no prefix. Numbers checked: line 402, 403, 404; local 48,26; 53,18; 60,39. The square bounds 2816-2879 and 5184-5247 come from the task, not from the file; the file gives only absolute coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars2-zaros-melee-fighter"
+claim_hash = "0850c639b6"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml at e235f58. No godwars2_* row in the file. Lines 387-392 are ancient_warrior at absolute 2853,5207 / 2865,5215 / 2867,5217 / 2869,5212 / 2869,5221 / 2873,5204, which give local 37,23 / 49,31 / 51,33 / 53,28 / 53,37 / 57,20 against origin 2816,5184. No level field, so no prefix. Numbers checked: lines 387, 388, 389, 390, 391, 392; locals 37,23; 49,31; 51,33; 53,28; 53,37; 57,20. Square bounds are from the task, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-godwars2-zaros-ranged-fighter"
+claim_hash = "1f2e2b78e4"
+result = "ok"
+detail = "Void data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml at e235f58. No godwars2_* row in the file. Lines 393-397 are ancient_ranger at absolute 2856,5205 / 2856,5209 / 2861,5203 / 2861,5208 / 2863,5199, which give local 40,21 / 40,25 / 45,19 / 45,24 / 47,15 against origin 2816,5184. No level field, so no prefix. Numbers checked: lines 393, 394, 395, 396, 397; locals 40,21; 40,25; 45,19; 45,24; 47,15. Square bounds are from the task, not the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

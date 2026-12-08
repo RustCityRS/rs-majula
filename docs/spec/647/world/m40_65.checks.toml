@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-goblin-zaniks-lab"
+claim_hash = "9617cc8c6b"
+result = "ok"
+detail = "void data/quest/members/chosen_commander/zaniks_lab/zaniks_lab.npc-spawns.toml@e235f58 lines 3-6 are the 4 goblin_zaniks_lab rows, at absolute (2590,4202), (2591,4199), (2594,4199), (2599,4195). Subtracting the square origin (2560,4160) gives local (30,42), (31,39), (34,39), (39,35), matching the claim's lines 3-6. The rows have no level field, so no prefix. All rows fall inside the square. Numbers: count 4 matches; line numbers 3,4,5,6 match; local coordinates are derived by origin subtraction, not literal in the source; bounds 2560/2623/4160/4223 come from the square definition, not the source. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-zaniks-lab-2"
+claim_hash = "0ab4904bf9"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml@e235f58 line 7: goblin_zaniks_lab_2 at absolute (2596,4195) = local (36,35). Exactly one row with that id, so count 1 matches. Line 7 matches. Local coordinates are derived by subtracting the origin (2560,4160). Bounds are the square definition. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-zaniks-lab-3"
+claim_hash = "dc15194465"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml@e235f58 line 8: goblin_zaniks_lab_3 at absolute (2601,4192) = local (41,32). One row, count 1 matches. Line 8 matches. Local coordinates derived by origin subtraction (2560,4160). Bounds are the square definition. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-zaniks-lab-4"
+claim_hash = "7457b678b5"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml@e235f58 line 9: goblin_zaniks_lab_4 at absolute (2599,4193) = local (39,33). One row, count 1 matches. Line 9 matches. Local coordinates derived by origin subtraction (2560,4160). Bounds are the square definition. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-zaniks-lab-5"
+claim_hash = "2f5d77f762"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml@e235f58 lines 10-11: goblin_zaniks_lab_5 at absolute (2589,4207) = local (29,47) and (2601,4196) = local (41,36). Two rows, count 2 matches. Lines 10 and 11 match. Local coordinates derived by origin subtraction (2560,4160). Bounds are the square definition. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-zaniks-lab-6"
+claim_hash = "65de33e97f"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml@e235f58 line 12: goblin_zaniks_lab_6 at absolute (2596,4192) = local (36,32). One row, count 1 matches. Line 12 matches. Local coordinates derived by origin subtraction (2560,4160). Bounds are the square definition. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zanik-zaniks-lab"
+claim_hash = "71dfb675a0"
+result = "ok"
+detail = "void data/quest/members/chosen_commander/zaniks_lab/zaniks_lab.npc-spawns.toml@e235f58 line 2: { id = 'zanik_zaniks_lab', x = 2587, y = 4206, members = true }, the only zanik_zaniks_lab row in the file, so Void 1 matches. Local tile x = 2587 - 2560 = 27 and z = 4206 - 4160 = 46, matching [27,46 (line 2)]. The row has no level field, so no level prefix. Numbers: 1, 27, 46, 2 (line) match; 2560, 2623, 4160 and 4223 are the square bounds from the feature header (mapsquare 40,65 at 64 tiles), not values in the Void file, and they match the claim's own scope. Read from the working tree; git show could not be run here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lotg-goblin-1-noop"
+claim_hash = "7aecc50a5a"
+result = "ok"
+detail = "void data/quest/members/chosen_commander/zaniks_lab/zaniks_lab.npc-spawns.toml (working tree; commit e235f58 not checked, no shell). No row id lotg_goblin_1_noop, and a grep of ~/src/void finds no lotg_goblin or lotg_zanik rows. goblin_zaniks_lab rows: line 3 (2590,4202) = local 30,42; line 4 (2591,4199) = 31,39; line 5 (2594,4199) = 34,39; line 6 (2599,4195) = 39,35. Local = world minus 2560/4160. All rows fall inside x 2560-2623, z 4160-4223. Rows have no level field, so no prefix. Numbers checked: 2560, 2623, 4160, 4223, 30,42, 31,39, 34,39, 39,35, lines 3, 4, 5, 6: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-goblin-2-noop"
+claim_hash = "5cc413e150"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_goblin_2_noop. goblin_zaniks_lab_2 at line 7 (2596,4195) = local 36,35. Numbers checked: 36, 35, line 7, bounds: all match, no level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-goblin-3-noop"
+claim_hash = "a3ae3e251e"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_goblin_3_noop. goblin_zaniks_lab_3 at line 8 (2601,4192) = local 41,32. Numbers checked: 41, 32, line 8: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-goblin-4-noop"
+claim_hash = "a02db4e2f9"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_goblin_4_noop. goblin_zaniks_lab_4 at line 9 (2599,4193) = local 39,33. Numbers checked: 39, 33, line 9: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-goblin-5-noop"
+claim_hash = "25a6606ebc"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_goblin_5_noop. goblin_zaniks_lab_5 at line 10 (2589,4207) = local 29,47 and line 11 (2601,4196) = local 41,36. Numbers checked: 29, 47, 41, 36, lines 10, 11: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-goblin-6-noop"
+claim_hash = "cfaa14734b"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_goblin_6_noop. goblin_zaniks_lab_6 at line 12 (2596,4192) = local 36,32. Numbers checked: 36, 32, line 12: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotg-zanik-cutscene"
+claim_hash = "2091ace9b1"
+result = "ok"
+detail = "void zaniks_lab.npc-spawns.toml (working tree; @e235f58 not checked). No row id lotg_zanik_cutscene. zanik_zaniks_lab at line 2 (2587,4206) = local 27,46. Numbers checked: 27, 46, line 2: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

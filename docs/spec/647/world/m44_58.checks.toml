@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-ice-troll-troll-country"
+claim_hash = "f9bf8d179c"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml line 3: ice_troll_troll_country x=2841 y=3738 -> local 25,26 (2841-2816=25, 3738-3712=26; y is the z axis). Only one row with this id, so count 1 matches. Tiles [25,26 (line 3)] match. Numbers: 1 (count), 25, 26 (line 3), 2816/2879/3712/3775 (square bounds). The bounds are not in the Void file; they are the 44,58 square (44*64=2816, 58*64=3712, +63), and all 26 rows fall inside them. No level field, so no level prefix. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-2"
+claim_hash = "d47a574d52"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 4-6, ice_troll_troll_country_2: (2852,3735)->36,23; (2855,3729)->39,17; (2861,3725)->45,13. Count 3 matches. Numbers: 3 (count), 36,23 / 39,17 / 45,13 (lines 4-6), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-3"
+claim_hash = "af09d55fbd"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 7-9, ice_troll_troll_country_3: (2850,3732)->34,20; (2857,3726)->41,14; (2865,3729)->49,17. Count 3 matches. Numbers: 3 (count), 34,20 / 41,14 / 49,17 (lines 7-9), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-4"
+claim_hash = "4f1da64a84"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 10-12, ice_troll_troll_country_4: (2849,3735)->33,23; (2853,3731)->37,19; (2859,3728)->43,16. Count 3 matches. Numbers: 3 (count), 33,23 / 37,19 / 43,16 (lines 10-12), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-5"
+claim_hash = "a5617e412d"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 13-15, ice_troll_troll_country_5: (2856,3728)->40,16; (2862,3722)->46,10; (2864,3723)->48,11. Count 3 matches. Numbers: 3 (count), 40,16 / 46,10 / 48,11 (lines 13-15), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-6"
+claim_hash = "da6b0e0575"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 16-18, ice_troll_troll_country_6: (2853,3728)->37,16; (2856,3732)->40,20; (2863,3720)->47,8. Count 3 matches. Numbers: 3 (count), 37,16 / 40,20 / 47,8 (lines 16-18), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-7"
+claim_hash = "9d525e40bd"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 19-21, ice_troll_troll_country_7: (2854,3725)->38,13; (2862,3728)->46,16; (2862,3731)->46,19. Count 3 matches. Numbers: 3 (count), 38,13 / 46,16 / 46,19 (lines 19-21), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-country-8"
+claim_hash = "dc4f9e11d9"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml lines 22-24, ice_troll_troll_country_8: (2855,3735)->39,23; (2858,3730)->42,18; (2865,3726)->49,14. Count 3 matches. Numbers: 3 (count), 39,23 / 42,18 / 49,14 (lines 22-24), bounds 2816/2879/3712/3775 (square bounds, not in the Void file; all rows inside them). No level field. Ref e235f58 not verified against the working tree (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-child-troll-country"
+claim_hash = "b519570013"
+result = "ok"
+detail = "void data/area/troll_country/troll_country.npc-spawns.toml@e235f58 (read from the working-tree copy; the commit itself was not checked with git): line 2 is { id = 'troll_child_troll_country', x = 2835, y = 3740 }. Local x = 2835-2816 = 19; local z = 3740-3712 = 28 (y read as z). Count of rows for this id = 1. No level field, so no prefix. Claim numbers 1, 19, 28 and line 2 all match. Bounds 2816-2879 and 3712-3775 come from the feature header, not the Void file; both the x and y values fall inside them. Void-only source, no 289 source cited; later code judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-father-troll-country"
+claim_hash = "10f565304f"
+result = "ok"
+detail = "void data/area/troll_country/troll_country.npc-spawns.toml@e235f58 (working-tree copy; commit not checked with git): line 25 is { id = 'troll_father_troll_country', x = 2833, y = 3740 }. Local x = 2833-2816 = 17; local z = 3740-3712 = 28. Count of rows for this id = 1. No level field, so no prefix. Claim numbers 1, 17, 28 and line 25 all match. Bounds 2816-2879 and 3712-3775 come from the feature header; the row falls inside them. Void-only source; later code judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mother-troll-country"
+claim_hash = "878b74e95b"
+result = "ok"
+detail = "void data/area/troll_country/troll_country.npc-spawns.toml@e235f58 (working-tree copy; commit not checked with git): line 26 is { id = 'troll_mother_troll_country', x = 2836, y = 3740 }. Local x = 2836-2816 = 20; local z = 3740-3712 = 28. Count of rows for this id = 1. No level field, so no prefix. Claim numbers 1, 20, 28 and line 26 all match. Bounds 2816-2879 and 3712-3775 come from the feature header; the row falls inside them. Void-only source; later code judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fourdiamonds-troll-child"
+claim_hash = "54e21ab5b3"
+result = "ok"
+detail = "Void data/area/troll_country/troll_country.npc-spawns.toml (working-tree copy, read in full; commit e235f58 not re-verified because Bash is unavailable). No row named fourdiamonds_troll_child in the file. Row troll_child_troll_country at line 2, abs x=2835 y=3740, local (x-2816, y-3712) = [19,28], matches claim [19,28 (line 2)]. Rows have no level field, so no prefix. All rows lie within x 2816-2879, z 3712-3775. Numbers: 2816, 2879, 3712, 3775, 19, 28, 2, 2835, 3740, all match the file or the subtraction."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-i-troll-guard"
+claim_hash = "6f1b22ffe1"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named i_troll_guard. Row ice_troll_troll_country at line 3, abs x=2841 y=3738, local [25,26], matches claim [25,26 (line 3)]. No level field. Numbers: 2816, 2879, 3712, 3775, 25, 26, 3, 2841, 3738, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-frozen-1"
+claim_hash = "d5f5b89d81"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named troll_frozen_1. Row troll_father_troll_country at line 25, abs x=2833 y=3740, local [17,28], matches claim [17,28 (line 25)]. No level field. Numbers: 2816, 2879, 3712, 3775, 17, 28, 25, 2833, 3740, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-frozen-2"
+claim_hash = "0cc66c0acb"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named troll_frozen_2. Row troll_mother_troll_country at line 26, abs x=2836 y=3740, local [20,28], matches claim [20,28 (line 26)]. No level field. Numbers: 2816, 2879, 3712, 3775, 20, 28, 26, 2836, 3740, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee1"
+claim_hash = "8b9f409198"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee1. Rows ice_troll_troll_country_2 at lines 4, 5, 6: abs (2852,3735)=local [36,23]; (2855,3729)=[39,17]; (2861,3725)=[45,13]. These match claim [36,23 (line 4) 39,17 (line 5) 45,13 (line 6)]. No level field. Numbers: 2816, 2879, 3712, 3775, 4, 5, 6, 36, 23, 39, 17, 45, 13, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee2"
+claim_hash = "5236213bae"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee2. Rows ice_troll_troll_country_3 at lines 7, 8, 9: abs (2850,3732)=local [34,20]; (2857,3726)=[41,14]; (2865,3729)=[49,17]. These match claim [34,20 (line 7) 41,14 (line 8) 49,17 (line 9)]. No level field. Numbers: 2816, 2879, 3712, 3775, 7, 8, 9, 34, 20, 41, 14, 49, 17, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee3"
+claim_hash = "d758d4bc57"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee3. Rows ice_troll_troll_country_4 at lines 10, 11, 12: abs (2849,3735)=local [33,23]; (2853,3731)=[37,19]; (2859,3728)=[43,16]. These match claim [33,23 (line 10) 37,19 (line 11) 43,16 (line 12)]. No level field. Numbers: 2816, 2879, 3712, 3775, 10, 11, 12, 33, 23, 37, 19, 43, 16, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee4"
+claim_hash = "5d96e55f25"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee4. Rows ice_troll_troll_country_5 at lines 13, 14, 15: abs (2856,3728)=local [40,16]; (2862,3722)=[46,10]; (2864,3723)=[48,11]. These match claim [40,16 (line 13) 46,10 (line 14) 48,11 (line 15)]. No level field. Numbers: 2816, 2879, 3712, 3775, 13, 14, 15, 40, 16, 46, 10, 48, 11, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee5"
+claim_hash = "24809b7f2a"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee5. Rows ice_troll_troll_country_6 at lines 16, 17, 18: abs (2853,3728)=local [37,16]; (2856,3732)=[40,20]; (2863,3720)=[47,8]. These match claim [37,16 (line 16) 40,20 (line 17) 47,8 (line 18)]. No level field. Numbers: 2816, 2879, 3712, 3775, 16, 17, 18, 37, 16, 40, 20, 47, 8, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee6"
+claim_hash = "8ac220dd51"
+result = "ok"
+detail = "Void troll_country.npc-spawns.toml (working-tree copy; e235f58 not re-verified). No row named trollrescue_icetroll_melee6. Rows ice_troll_troll_country_7 at lines 19, 20, 21: abs (2854,3725)=local [38,13]; (2862,3728)=[46,16]; (2862,3731)=[46,19]. These match claim [38,13 (line 19) 46,16 (line 20) 46,19 (line 21)]. No level field. Numbers: 2816, 2879, 3712, 3775, 19, 20, 21, 38, 13, 46, 16, 46, 19, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollrescue-icetroll-melee7"
+claim_hash = "7459f1646e"
+result = "ok"
+detail = "Void data/area/troll_country/troll_country.npc-spawns.toml (working tree, not the pinned e235f58; Bash was unavailable to check the commit): lines 22-24 are ice_troll_troll_country_8 at absolute (2855,3735), (2858,3730), (2865,3726), i.e. local (39,23), (42,18), (49,14) from origin (2816,3712). All rows lie inside x 2816-2879, z 3712-3775. Grep of ~/src/void for trollrescue_icetroll_melee7 returns no matches, so no such row exists. Numbers checked: 2816, 2879, 3712, 3775, 39, 23, 42, 18, 49, 14, 22, 23, 24 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

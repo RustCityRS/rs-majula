@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-guardian-sphere-dungeoneering"
+claim_hash = "5db91f0cdf"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree in ~/src/void; the e235f58 ref was not re-checked): lines 38, 39, 40 are guardian_sphere_dungeoneering at x=247, y=4298 / 4314 / 4330. Local coords (x-192, y-4288) are 55,10 / 55,26 / 55,42, all inside world x 192-255, z 4288-4351. Lines 41-52 (y=4426 and above) fall outside z 4288-4351. These rows have no level field. Numbers checked: count 3, lines 38/39/40, local 55/10/26/42, bounds 192-255 and 4288-4351 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-sphere-guardian"
+claim_hash = "35e6630ad1"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 38-40 are guardian_sphere_dungeoneering at x=247, y=4298 / 4314 / 4330, which is local [55,10] [55,26] [55,42] for the square origin 192,4288. Those three rows are the only in-bounds guardian rows; the next one is y=4426, outside z 4288-4351. The rows carry no level field, so no level prefix. A grep of the whole ~/src/void working tree finds no 'rand_sphere_guardian' anywhere. Caveat: I read the working tree, not commit e235f58 (no shell access to run git show), so the absence of rand_sphere_guardian is verified for the working tree only. Numbers checked: 192, 255, 4288, 4351 (bounds); 247 (x), 55 (local x), 4298/4314/4330 (y), 10/26/42 (local z), lines 38/39/40. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

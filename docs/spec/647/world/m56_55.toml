@@ -85,7 +85,62 @@ kind = "cache"
 ref = "loc:water_source_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ahoy-oldman"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ahoy-undead-chicken"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ahoy-undead-cow"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-alice"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-alices-husband"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-anma-ghost-farmer-multi"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-shopkeeper-4"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-tools-leprechaun-goth"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lyra"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-alices-farm"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-chicken"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-cow"
 kind = "void"
 ref = "data/area/morytania/port_phasmatys/alices_farm/alices_farm.npc-spawns.toml@e235f58"
 
@@ -181,114 +236,126 @@ impl = "content/647/maps/l56_55.jm2:1"
 [[facts]]
 id = "npc-ahoy-oldman"
 section = "spawns"
-claim = "Spawns of ahoy_oldman: 647 file 1, Void 1. Tiles (level:x,z): 647 [1:33,24]; Void [1:33,24]"
-sources = ["void-npc"]
+claim = "Spawns of ahoy_oldman inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:33,24 (line 12)]"
+sources = ["void-npc-ahoy-oldman"]
 status = "gap"
 see = "npcs/ahoy_oldman"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:33,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ahoy-undead-chicken"
 section = "spawns"
-claim = "Spawns of ahoy_undead_chicken: 647 file 6. Tiles (level:x,z): 647 [0:43,11 0:45,10 0:47,9 0:47,11 0:48,6 0:49,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named ahoy_undead_chicken; it has rows named undead_chicken (not ahoy_undead_chicken) at Void local x,z (level: prefix only where the Void row has a level field) [43,11 (line 6) 45,10 (line 7) 47,9 (line 8) 47,11 (line 9) 48,6 (line 10) 49,5 (line 11)]"
+sources = ["void-npc-ahoy-undead-chicken"]
+status = "gap"
 see = "npcs/ahoy_undead_chicken"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:43,11 0:45,10 0:47,9 0:47,11 0:48,6 0:49,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ahoy-undead-cow"
 section = "spawns"
-claim = "Spawns of ahoy_undead_cow: 647 file 4. Tiles (level:x,z): 647 [0:27,7 0:32,5 0:36,4 0:38,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named ahoy_undead_cow; it has rows named undead_cow (not ahoy_undead_cow) at Void local x,z (level: prefix only where the Void row has a level field) [27,7 (line 2) 32,5 (line 3) 36,4 (line 4) 38,7 (line 5)]"
+sources = ["void-npc-ahoy-undead-cow"]
+status = "gap"
 see = "npcs/ahoy_undead_cow"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:27,7 0:32,5 0:36,4 0:38,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-alice"
 section = "spawns"
-claim = "Spawns of alice: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,6]"
-sources = ["void-npc"]
+claim = "Spawns of alice inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,6 (line 13)]"
+sources = ["void-npc-alice"]
 status = "gap"
 see = "npcs/alice"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-alices-husband"
 section = "spawns"
-claim = "Spawns of alices_husband: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,8]"
-sources = ["void-npc"]
+claim = "Spawns of alices_husband inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,8 (line 15)]"
+sources = ["void-npc-alices-husband"]
 status = "gap"
 see = "npcs/alices_husband"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-anma-ghost-farmer-multi"
 section = "spawns"
-claim = "Spawns of anma_ghost_farmer_multi: 647 file 1. Tiles (level:x,z): 647 [0:33,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named anma_ghost_farmer_multi; it has rows named alices_husband (not anma_ghost_farmer_multi) at Void local x,z (level: prefix only where the Void row has a level field) [33,8 (line 15)]"
+sources = ["void-npc-anma-ghost-farmer-multi"]
+status = "gap"
 see = "npcs/anma_ghost_farmer_multi"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-farming-shopkeeper-4"
 section = "spawns"
-claim = "Spawns of farming_shopkeeper_4: 647 file 1. Tiles (level:x,z): 647 [0:43,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named farming_shopkeeper_4; it has rows named alice (not farming_shopkeeper_4) at Void local x,z (level: prefix only where the Void row has a level field) [43,6 (line 13)]"
+sources = ["void-npc-farming-shopkeeper-4"]
+status = "gap"
 see = "npcs/farming_shopkeeper_4"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-farming-tools-leprechaun-goth"
 section = "spawns"
-claim = "Spawns of farming_tools_leprechaun_goth: 647 file 1. Tiles (level:x,z): 647 [0:20,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named farming_tools_leprechaun_goth; it has rows named tool_leprechaun_alices_farm (not farming_tools_leprechaun_goth) at Void local x,z (level: prefix only where the Void row has a level field) [20,8 (line 16)]"
+sources = ["void-npc-farming-tools-leprechaun-goth"]
+status = "gap"
 see = "npcs/farming_tools_leprechaun_goth"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:20,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lyra"
 section = "spawns"
-claim = "Spawns of lyra: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:17,7]; Void [0:17,7]"
-sources = ["void-npc"]
+claim = "Spawns of lyra inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,7 (line 14)]"
+sources = ["void-npc-lyra"]
 status = "gap"
 see = "npcs/lyra"
 impl = "content/647/maps/n56_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-alices-farm"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_alices_farm: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:20,8]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_alices_farm inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,8 (line 16)]"
+sources = ["void-npc-tool-leprechaun-alices-farm"]
 status = "gap"
 see = "npcs/tool_leprechaun_alices_farm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-chicken"
 section = "spawns"
-claim = "Spawns of undead_chicken: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:43,11 0:45,10 0:47,9 0:47,11 0:48,6 0:49,5]"
-sources = ["void-npc"]
+claim = "Spawns of undead_chicken inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,11 (line 6) 45,10 (line 7) 47,9 (line 8) 47,11 (line 9) 48,6 (line 10) 49,5 (line 11)]"
+sources = ["void-npc-undead-chicken"]
 status = "gap"
 see = "npcs/undead_chicken"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-cow"
 section = "spawns"
-claim = "Spawns of undead_cow: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:27,7 0:32,5 0:36,4 0:38,7]"
-sources = ["void-npc"]
+claim = "Spawns of undead_cow inside this mapsquare (world x 3584-3647, z 3520-3583; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,7 (line 2) 32,5 (line 3) 36,4 (line 4) 38,7 (line 5)]"
+sources = ["void-npc-undead-cow"]
 status = "gap"
 see = "npcs/undead_cow"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-rabbit-air-rune-temple"
+claim_hash = "0e5b1e3559"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/air_rune_temple/air_rune_temple.npc-spawns.toml, lines 2-5 (working tree; commit e235f58 not readable here): four rabbit_air_rune_temple rows at (2823,4827), (2847,4814), (2847,4849), (2858,4831). Relative to the square origin (2816,4800) these are local (7,27), (31,14), (31,49), (42,31), all inside x 2816-2879 / z 4800-4863. Numbers checked: count 4 matches; tiles 7,27 / 31,14 / 31,49 / 42,31 match; lines 2,3,4,5 match; square origin 2816 = 44*64 and 4800 = 75*64 match. The rows have no level field, so no level prefix is needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-regicide-rabbit"
+claim_hash = "44c6b397c0"
+result = "ok"
+detail = "void data/area/misthalin/varrock/air_rune_temple/air_rune_temple.npc-spawns.toml (working tree; commit e235f58 not verified, git unavailable): spawns on lines 2-5 are rabbit_air_rune_temple at (2823,4827), (2847,4814), (2847,4849), (2858,4831), i.e. local (7,27), (31,14), (31,49), (42,31) for origin (2816,4800). No row has id regicide_rabbit; a grep of the Void tree finds none. Numbers checked: 2816, 4800, 7, 27, 31, 14, 49, 42, 31, lines 2, 3, 4, 5; all match. Void source, so not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

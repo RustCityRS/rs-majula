@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-divine-skinweaver-dungeoneering"
+claim_hash = "c53959627f"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 2: { id = \"divine_skinweaver_dungeoneering\", x = 245, y = 5122 }. Local x = 245-192 = 53, local z = 5122-5120 = 2, inside x 192-255 and z 5120-5183. This is the only row for this id in the file, so the count of 1 matches. The row has no level field, so no level prefix applies. Numbers checked: 1, 53, 2, line 2, 192-255, 5120-5183, all match. Source read from working tree; main is at e235f58 per .git/logs/HEAD clone entry, git show not run."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-antiboss"
+claim_hash = "9f5d663aa3"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml line 2: { id = \"divine_skinweaver_dungeoneering\", x = 245, y = 5122 }. Local coords: 245-192 = 53, 5122-5120 = 2, so [53,2] matches the claim. The row has no level field, so no level prefix applies. A Grep of ~/src/void for rand_antiboss returned no files, so no rand_antiboss row exists anywhere in Void. Caveat: I read the Void working tree, not commit e235f58 itself; Bash is disabled in this session, so I could not check the cited commit with git show. Numbers checked: 192, 255, 5120, 5183 (bounds), 245, 5122 (Void coords), 53, 2 (local coords), line 2. All agree with the claim. No wiki source is cited for this fact."
+checked = "2026-12-08"
+by = "haiku-5.5"

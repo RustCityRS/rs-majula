@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-cerulean-twitch"
+claim_hash = "d31ab26950"
+result = "ok"
+detail = "Void spawn file (e235f58) lines 2-6: 5 cerulean_twitch rows at (2702,3829), (2717,3804), (2719,3816), (2722,3833), (2723,3836), all with level = 1. Inside x 2688-2751, z 3776-3839. Local x,z: (14,53), (29,28), (31,40), (34,57), (35,60). Numbers checked: 5; level 1; 14,53; 29,28; 31,40; 34,57; 35,60; lines 2-6. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-erjolf-base"
+claim_hash = "a7a62edd83"
+result = "ok"
+detail = "Void spawn file (e235f58) line 66: erjolf_base at (2695,3794), no level field, members = true. Local x,z = (7,18). Numbers checked: 1; 7,18; line 66. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-expert-rellekka"
+claim_hash = "8e784470bd"
+result = "ok"
+detail = "Void spawn file (e235f58) line 45: hunting_expert_rellekka at (2710,3830), level = 1, members = true. Local x,z = (22,54). Numbers checked: 1; 22,54; line 45. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-natural-historian-rellekka"
+claim_hash = "b80be6d6b1"
+result = "ok"
+detail = "Void file (working tree, not checked against e235f58) line 67: { id = 'natural_historian_rellekka', x = 2735, y = 3824, level = 1, members = true }. Local = 2735-2688=47, 3824-3776=48, level 1 gives 1:47,48. Only one such row, so Void 1. Numbers checked: count 1, line 67, local 47,48, level 1, bounds 2688-2751 and 3776-3839 (point is inside). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sabre-toothed-kebbit"
+claim_hash = "d2cd5190bc"
+result = "ok"
+detail = "Void file lines 35-38: sabre_toothed_kebbit at (2705,3780)=local 17,4; (2711,3778)=23,2; (2715,3779)=27,3; (2717,3776)=29,0. Four rows, no level field. Numbers checked: count 4, lines 35/36/37/38, all four local coordinates, bounds. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sabre-toothed-kyatt"
+claim_hash = "d5e3a204a4"
+result = "ok"
+detail = "Void file lines 39-44: sabre_toothed_kyatt at (2696,3790)=8,14; (2702,3790)=14,14; (2708,3796)=20,20; (2725,3791)=37,15; (2734,3780)=46,4; (2741,3790)=53,14. Six rows, members=true, no level field. Numbers checked: count 6, lines 39-44, all six local coordinates. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sapphire-glacialis"
+claim_hash = "30d4949e25"
+result = "ok"
+detail = "Void file lines 19-34. Lines 19-28 (no level): (2698,3795)=10,19; (2699,3787)=11,11; (2700,3782)=12,6; (2700,3801)=12,25; (2704,3797)=16,21; (2709,3790)=21,14; (2713,3783)=25,7; (2714,3794)=26,18; (2735,3788)=47,12; (2741,3783)=53,7. Lines 29-34 (level 1): (2703,3822)=1:15,46; (2708,3822)=1:20,46; (2715,3808)=1:27,32; (2720,3805)=1:32,29; (2720,3834)=1:32,58; (2734,3823)=1:46,47. Total 16. All match, including the level prefixes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snowy-knight"
+claim_hash = "e8975a24c5"
+result = "ok"
+detail = "Void file lines 7-18. Lines 7-15 (no level): (2700,3791)=12,15; (2707,3793)=19,17; (2717,3792)=29,16; (2725,3786)=37,10; (2729,3779)=41,3; (2729,3793)=41,17; (2732,3786)=44,10; (2737,3778)=49,2; (2737,3792)=49,16. Lines 16-18 (level 1): (2708,3815)=1:20,39; (2725,3833)=1:37,57; (2730,3806)=1:42,30. Total 12. All match, including the level prefixes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-glacialis"
+claim_hash = "ae12ee3a16"
+result = "ok"
+detail = "Void file data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml (working tree; e235f58 not verified by git): no butterfly_glacialis row in the file or anywhere in the Void tree. Lines 19-34 are sapphire_glacialis (16 rows). Local = (x-2688, y-3776). Line 19 (2698,3795)=10,19; 20 (2699,3787)=11,11; 21 (2700,3782)=12,6; 22 (2700,3801)=12,25; 23 (2704,3797)=16,21; 24 (2709,3790)=21,14; 25 (2713,3783)=25,7; 26 (2714,3794)=26,18; 27 (2735,3788)=47,12; 28 (2741,3783)=53,7; 29 (2703,3822 level 1)=15,46; 30 (2708,3822 level 1)=20,46; 31 (2715,3808 level 1)=27,32; 32 (2720,3805 level 1)=32,29; 33 (2720,3834 level 1)=32,58; 34 (2734,3823 level 1)=46,47. Numbers checked: all line numbers 19-34 and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly-snowy"
+claim_hash = "31214bf24a"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no butterfly_snowy row anywhere in the Void tree. Lines 7-18 are snowy_knight (12 rows). Local = (x-2688, y-3776). Line 7 (2700,3791)=12,15; 8 (2707,3793)=19,17; 9 (2717,3792)=29,16; 10 (2725,3786)=37,10; 11 (2729,3779)=41,3; 12 (2729,3793)=41,17; 13 (2732,3786)=44,10; 14 (2737,3778)=49,2; 15 (2737,3792)=49,16; 16 (2708,3815 level 1)=20,39; 17 (2725,3833 level 1)=37,57; 18 (2730,3806 level 1)=42,30. Numbers checked: all line numbers 7-18 and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-bird-polar"
+claim_hash = "30efa91532"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no hunting_bird_polar row anywhere in the Void tree. Lines 2-6 are cerulean_twitch, all level 1. Local = (x-2688, y-3776). Line 2 (2702,3829)=1:14,53; 3 (2717,3804)=1:29,28; 4 (2719,3816)=1:31,40; 5 (2722,3833)=1:34,57; 6 (2723,3836)=1:35,60. Numbers checked: all line numbers 2-6 and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-polar-information"
+claim_hash = "7e712b06fc"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no hunting_polar_information row anywhere in the Void tree. Line 45 is { id = hunting_expert_rellekka, x = 2710, y = 3830, level = 1, members = true } = local 1:22,54 (2710-2688=22, 3830-3776=54). Numbers checked: line 45 and coordinates 22,54 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-snow-tiger"
+claim_hash = "6b87f4ed23"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no hunting_snow_tiger row anywhere in the Void tree. Lines 39-44 are sabre_toothed_kyatt (no level field). Local = (x-2688, y-3776). Line 39 (2696,3790)=8,14; 40 (2702,3790)=14,14; 41 (2708,3796)=20,20; 42 (2725,3791)=37,15; 43 (2734,3780)=46,4; 44 (2741,3790)=53,14. Numbers checked: all line numbers 39-44 and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-sabreteeth"
+claim_hash = "3f75ef977b"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no huntingbeast_sabreteeth row anywhere in the Void tree. Lines 35-38 are sabre_toothed_kebbit (no level field). Local = (x-2688, y-3776). Line 35 (2705,3780)=17,4; 36 (2711,3778)=23,2; 37 (2715,3779)=27,3; 38 (2717,3776)=29,0. Numbers checked: all line numbers 35-38 and all coordinates match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah1-erjolf-canoe-multi"
+claim_hash = "41313f6f6c"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no mah1_erjolf_canoe_multi row anywhere in the Void tree. Line 66 is { id = erjolf_base, x = 2695, y = 3794, members = true } (no level) = local 7,18 (2695-2688=7, 3794-3776=18). Numbers checked: line 66 and coordinates 7,18 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mah1-natural-historian-multi"
+claim_hash = "dd299f6b7b"
+result = "ok"
+detail = "Void file rellekka_hunter_area.npc-spawns.toml (working tree): no mah1_natural_historian_multi row anywhere in the Void tree. Line 67 is { id = natural_historian_rellekka, x = 2735, y = 3824, level = 1, members = true } = local 1:47,48 (2735-2688=47, 3824-3776=48). Numbers checked: line 67 and coordinates 47,48 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

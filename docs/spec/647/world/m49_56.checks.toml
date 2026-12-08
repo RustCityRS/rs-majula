@@ -1,0 +1,31 @@
+[[checks]]
+fact = "npc-goblin-musician"
+claim_hash = "f6f25d7a78"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 90: goblin_musician x=3143 y=3642, which is local 7,58 in the square (3143-3136, 3642-3584). Only one goblin_musician row in the file, so Void count 1 matches. 289 content/289/maps/n49_56.jm2 has no goblin_musician line, matching the claim. Both sources are later code, not May 2011 evidence, so this confirms the code only; the gap status stands. Read from the working tree copy, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mystic-2"
+claim_hash = "cf4fb55ad9"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 79: mystic_2 x=3137 y=3626, which is local 1,42. Only one mystic_2 row, so Void count 1 matches. 289 n49_56.jm2 has no mystic_2 line, matching the claim. Later code, not 2011 evidence; gap stands. Read from the working tree copy, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "fc7afbc6fd"
+result = "ok"
+detail = "289 n49_56.jm2 has three rat lines: 0 20 50, 0 23 51, 0 24 55, so 289 count 3 and the tiles match. Void wilderness.npc-spawns.toml lines 91-93: rat at 3160,3639 (line 91, local 24,55), 3156,3634 (line 92, local 20,50), 3159,3635 (line 93, local 23,51), so Void count 3 and the line references match. No other rat rows fall inside the square. Later code, not 2011 evidence; gap stands. Read from the working tree copy, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rewards-mystic"
+claim_hash = "2d4211d3fa"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 94: rewards_mystic x=3142 y=3636, which is local 6,52. Only one rewards_mystic row, so Void count 1 matches. 289 n49_56.jm2 has no rewards_mystic line, matching the claim. Later code, not 2011 evidence; gap stands. Read from the working tree copy, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"

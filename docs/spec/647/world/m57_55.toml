@@ -45,7 +45,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ahoy-tortured-soul"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-deal-pete"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pirate-pete"
+kind = "void"
+ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tortured-soul"
 kind = "void"
 ref = "data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml@e235f58"
 
@@ -105,37 +120,41 @@ impl = "content/647/maps/l57_55.jm2:1"
 [[facts]]
 id = "npc-ahoy-tortured-soul"
 section = "spawns"
-claim = "Spawns of ahoy_tortured_soul: 647 file 6. Tiles (level:x,z): 647 [0:6,16 0:9,14 0:18,9 0:20,17 0:24,0 0:25,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named ahoy_tortured_soul; it has rows named tortured_soul (not ahoy_tortured_soul) at Void local x,z (level: prefix only where the Void row has a level field) [6,16 (line 29) 9,14 (line 30) 18,9 (line 31) 20,17 (line 32) 24,0 (line 33) 25,8 (line 34)]"
+sources = ["void-npc-ahoy-tortured-soul"]
+status = "gap"
 see = "npcs/ahoy_tortured_soul"
 impl = "content/647/maps/n57_55.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:6,16 0:9,14 0:18,9 0:20,17 0:24,0 0:25,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-deal-pete"
 section = "spawns"
-claim = "Spawns of deal_pete: 647 file 1. Tiles (level:x,z): 647 [0:32,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3648-3711, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named deal_pete; it has rows named pirate_pete (not deal_pete) at Void local x,z (level: prefix only where the Void row has a level field) [32,17 (line 55)]"
+sources = ["void-npc-deal-pete"]
+status = "gap"
 see = "npcs/deal_pete"
 impl = "content/647/maps/n57_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pirate-pete"
 section = "spawns"
-claim = "Spawns of pirate_pete: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,17]"
-sources = ["void-npc"]
+claim = "Spawns of pirate_pete inside this mapsquare (world x 3648-3711, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,17 (line 55)]"
+sources = ["void-npc-pirate-pete"]
 status = "gap"
 see = "npcs/pirate_pete"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tortured-soul"
 section = "spawns"
-claim = "Spawns of tortured_soul: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:6,16 0:9,14 0:18,9 0:20,17 0:24,0 0:25,8]"
-sources = ["void-npc"]
+claim = "Spawns of tortured_soul inside this mapsquare (world x 3648-3711, z 3520-3583; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,16 (line 29) 9,14 (line 30) 18,9 (line 31) 20,17 (line 32) 24,0 (line 33) 25,8 (line 34)]"
+sources = ["void-npc-tortured-soul"]
 status = "gap"
 see = "npcs/tortured_soul"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

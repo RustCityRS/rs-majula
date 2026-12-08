@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-0-42-42-memberfish"
+claim_hash = "683d9e7fae"
+result = "ok"
+detail = "289 content/289/maps/n42_42.jm2 line 1: '0 6 18: 0_42_42_memberfish' (1 spawn, level 0 x6 z18). Later 289 code, not 2011; the claim is supported as code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-bird-blue"
+claim_hash = "2c828a316f"
+result = "ok"
+detail = "289 content/289/maps/n42_42.jm2 lines 2, 3, 11: 0 8 21, 0 25 9, 0 49 7 mm_jungle_bird_blue. Count 3 matches. Later 289 code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-bird-green"
+claim_hash = "7e3d16f20a"
+result = "ok"
+detail = "289 content/289/maps/n42_42.jm2 lines 6 and 14: 0 30 38 and 0 53 24 mm_jungle_bird_green. Count 2 matches. Later 289 code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-snake"
+claim_hash = "c78e05375f"
+result = "ok"
+detail = "289 content/289/maps/n42_42.jm2 lines 4, 8, 9, 13, 16: 0 28 31, 0 38 24, 0 43 36, 0 52 33, 0 54 19 mm_jungle_snake. Count 5 matches. Later 289 code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-jungle-spider"
+claim_hash = "67a4bef067"
+result = "ok"
+detail = "289 content/289/maps/n42_42.jm2 lines 5, 7, 10, 12, 15, 17, 18: 0 28 34, 0 33 41, 0 44 26, 0 50 34, 0 54 16, 0 54 23, 0 61 22 mm_jungle_spider. Count 7 matches; the +1 is 0 61 22. Later 289 code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-woodplank"
+claim_hash = "fa2b647a85"
+result = "ok"
+detail = "289 content/289/maps/o42_42.jm2 lines 1-2: \"0 13 29: woodplank 1\" and \"0 16 30: woodplank 1\". Format is level x z: name count, so these are level 0 at (13,29) and (16,30), two spawns. Matches the claim's 289 2 and 0:13,29 0:16,30. 289 code is cited on purpose, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "5a5ae54b1e"
+result = "ok"
+detail = "Void ape_atoll.item-spawns.toml line 3 is plank at (2704,2718) and line 4 is plank at (2701,2717), both delay = 100. Local gives 16,30 (line 3) and 13,29 (line 4). Both fall inside the square; count is 2. Checked numbers: 2688, 2751, 2 (count), lines 3 and 4, 16,30, 13,29, delay 100. The note about the all.obj item name and the 647 gap is not a checked claim here and was not verified. Caveat: Void was read from the working tree, not the cited commit e235f58 (no git access this session)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bird-black"
+claim_hash = "62dceff264"
+result = "ok"
+detail = "Void ~/src/void/data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml (working copy, not the pinned e235f58, which I could not read without git): bird_black lines 154 (2718,2726 = local 30,38) and 155 (2741,2712 = local 53,24) fall in the square; lines 156-158 are outside (x 72, 85, 95 local). Count 2. 289 content/289/maps/n42_42.jm2 (full file, 18 rows): no bird_black; mm_jungle_bird_green at line 6 (0 30 38) and line 14 (0 53 24), count 2. Numbers: 2 (Void count), 2 (289 rows), 154, 155, 30, 38, 53, 24, level 0 all match. 2688 and 2751 are not printed in either source; they are the square bounds, and local = world - 2688 maps the Void rows onto the 289 coordinates. Both sources are later code, so this confirms only the code, not a May 2011 spawn."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bird-green"
+claim_hash = "80348ac37a"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml (working copy): bird_green lines 159 (2696,2709 = local 8,21), 160 (2713,2697 = local 25,9), 161 (2737,2695 = local 49,7) are in the square; lines 162-180 are all outside (x or y beyond 2751). Count 3. 289 n42_42.jm2 (full file): no bird_green; mm_jungle_bird_blue at lines 2 (0 8 21), 3 (0 25 9), 11 (0 49 7), count 3. Numbers: 3, 3, 159, 160, 161, 8, 21, 25, 9, 49, 7, level 0 all match. 2688 and 2751 are square bounds not printed in the sources (used as the local offset). Later code only; not a May 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-ape-atoll-2"
+claim_hash = "b71eca4a0c"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml (working copy): fishing_spot_ape_atoll_2 appears only at line 26 (2694,2706 = local 6,18), in the square. Count 1. 289 n42_42.jm2 (full file): no fishing_spot_ape_atoll_2; line 1 is 0 6 18: 0_42_42_memberfish, count 1. Numbers: 1, 1, 26, 6, 18, level 0 all match. 2688 and 2751 are square bounds not printed in the sources. Later code only; not a May 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-ape-atoll"
+claim_hash = "2ec0dc8235"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml (working copy): jungle_spider_ape_atoll lines 182 (28,34), 183 (33,41), 184 (44,26), 185 (50,34), 186 (54,16), 187 (54,23), 188 (61,22) are in the square (local = world - 2688). Lines 189-199 are outside. Count 7. 289 n42_42.jm2 (full file): no jungle_spider_ape_atoll; mm_jungle_spider at lines 5, 7, 10, 12, 15, 17, 18 with tiles 0 28 34, 0 33 41, 0 44 26, 0 50 34, 0 54 16, 0 54 23, 0 61 22, count 7. Numbers: 7, 7, 182-188, 28, 34, 33, 41, 44, 26, 50, 54, 16, 23, 61, 22 all match. 2688 and 2751 are square bounds not printed in the sources. Later code only; not a May 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-ape-atoll"
+claim_hash = "83f81c7751"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml (working copy): snake_ape_atoll lines 200 (28,31), 201 (38,24), 202 (43,36), 203 (52,33), 204 (54,19) are in the square. Lines 205-216 are outside. Count 5. 289 n42_42.jm2 (full file): no snake_ape_atoll; mm_jungle_snake at lines 4, 8, 9, 13, 16 with tiles 0 28 31, 0 38 24, 0 43 36, 0 52 33, 0 54 19, count 5. Numbers: 5, 5, 200-204, 28, 31, 38, 24, 43, 36, 52, 33, 54, 19 all match. 2688 and 2751 are square bounds not printed in the sources. Later code only; not a May 2011 source."
+checked = "2026-12-08"
+by = "haiku-5.5"

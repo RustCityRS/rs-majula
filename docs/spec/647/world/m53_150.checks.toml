@@ -1,0 +1,73 @@
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "cf05dcda07"
+result = "ok"
+detail = "289 content/289/maps/n53_150.jm2 small_bat lines 1, 3, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16: 0 17 37, 0 18 40, 0 19 44, 0 22 43, 0 26 42, 0 27 46, 0 28 31, 0 29 29, 0 31 25, 0 41 38, 0 42 36, 0 44 36 (12 entries, matching the claimed list)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-animated-spade"
+claim_hash = "72659ff935"
+result = "ok"
+detail = "Void haunted_mine.npc-spawns.toml@e235f58 lines 29 (animated_spade x=3420 y=9657 -> local 28,57) and 30 (x=3429 y=9648 -> local 37,48); 2 rows, matching 'Void 2'. 289 n53_150.jm2 (16 lines, all bat/small_bat) has no animated_spade. Numbers: 2, 28, 57, 37, 48, lines 29, 30 all match. Void and 289 are not source-late checks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "4ecc4b9186"
+result = "ok"
+detail = "289 n53_150.jm2 lines 2, 4, 7, 13 are 'bat' (0:18,32 0:19,20 0:24,20 0:33,37): count 4, matching '289 4'. Void data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 lines 39-50 are 12 bat rows in the square (x 3409-3436, z 9625-9646), local values 17,37 18,40 19,44 22,43 26,42 27,46 28,31 29,29 31,25 41,38 42,36 44,36 all match; count 12 matches 'Void 12'. Numbers: 4, 12, 0, 18, 32, 19, 20, 24, 33, 37, lines 39-50 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-possessed-pickaxe"
+claim_hash = "d63c5b2fc4"
+result = "ok"
+detail = "Void haunted_mine.npc-spawns.toml@e235f58 has one possessed_pickaxe row, line 28, x=3423 y=9658 -> local 31,58, matching 'Void 1' and the tile. 289 n53_150.jm2 has no possessed_pickaxe. Numbers: 1, line 28, 31, 58 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-haunted-mine"
+claim_hash = "ccfbb78d3a"
+result = "ok"
+detail = "Void haunted_mine.npc-spawns.toml@e235f58 has two skeleton_haunted_mine rows: line 26 x=3427 y=9644 -> local 35,44, and line 27 x=3428 y=9658 -> local 36,58, matching 'Void 2' and the tiles. 289 n53_150.jm2 has no skeleton_haunted_mine. Numbers: 2, lines 26, 27, 35, 44, 36, 58 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "ed7c509826"
+result = "unresolved"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 lines 147-150 are giant_bat at (3410,9632), (3411,9620), (3416,9620), (3425,9637), which is local (18,32), (19,20), (24,20), (33,37) with origin 3392,9600; that matches the claim's 4 tiles. Conflict: s289-n content/289/maps/n53_150.jm2 lines 2, 4, 7, 13 list the same four tiles as 'bat', not 'giant_bat', and the file has no giant_bat row. No third source settles which NPC id is correct."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-possessed-pickaxe"
+claim_hash = "352a5b4123"
+result = "ok"
+detail = "s289-n content/289/maps/n53_150.jm2 has no lotr_possessed_pickaxe row (names are only bat and small_bat). Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58 line 28 is possessed_pickaxe at (3423,9658), which is local (31,58) with origin 3392,9600. The source does not itself use the lotr_ name; the naming mapping comes from the claim. Numbers checked: 31, 58, line 28, matched."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-possessed-spade"
+claim_hash = "c94530b534"
+result = "ok"
+detail = "s289-n content/289/maps/n53_150.jm2 has no lotr_possessed_spade row. Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58 line 29 is animated_spade at (3420,9657), local (28,57), and line 30 is animated_spade at (3429,9648), local (37,48), with origin 3392,9600. The source does not itself use the lotr_ name; the naming mapping comes from the claim. Numbers checked: 28, 57, 37, 48, lines 29 and 30, matched."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lotr-skeleton-miner1"
+claim_hash = "b0daa52a85"
+result = "ok"
+detail = "s289-n content/289/maps/n53_150.jm2 has no lotr_skeleton_miner1 row. Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58 line 26 is skeleton_haunted_mine at (3427,9644), local (35,44), and line 27 is skeleton_haunted_mine at (3428,9658), local (36,58), with origin 3392,9600. The source does not itself use the lotr_ name; the naming mapping comes from the claim. Numbers checked: 35, 44, 36, 58, lines 26 and 27, matched."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "c62e9fb17e"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 162-165 are poltergeist_dungeoneering at x=423 with y=4358, 4374, 4390, 4406. Subtracting the mapsquare origin (384, 4352) gives local (39,6), (39,22), (39,38), (39,54), which matches the claim. Entries on lines 155-161 and 166+ fall outside z 4352-4415. Caveat: I read the working tree of ~/src/void, not commit e235f58, because Bash is disabled here and I could not run git show on that commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "c76d42578f"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree at ~/src/void (not confirmed at commit e235f58, since git could not be run here). A grep of the whole ~/src/void tree finds no 'rand_ghost_with_key_ghost' anywhere. Lines 162-165 are poltergeist_dungeoneering at x=423: y=4358 (local 39,6), y=4374 (39,22), y=4390 (39,38), y=4406 (39,54), so 423-384=39 and 4358/4374/4390/4406 minus 4352 give 6/22/38/54. Those rows have no level field (the file has zero 'level' matches), so no level prefix applies. Numbers 384, 447, 4352 and 4415 are the square bounds from the task header and do not appear in the Void file; 423 and the four y values fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -30,14 +30,49 @@ kind = "cache"
 ref = "loc:gnome_glidercrashed"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n45_42.jm2"
+
+[[sources]]
+id = "void-npc-bird-green"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-daero"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-bird-blue"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-scorpion"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-snake"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scorpion-ape-atoll"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waydar"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_island/crash_island.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-marooned"
@@ -77,96 +112,104 @@ impl = "content/647/maps/l45_42.jm2:1"
 [[facts]]
 id = "npc-bird-green"
 section = "spawns"
-claim = "Spawns of bird_green: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30]"
-sources = ["void-npc"]
+claim = "Spawns of bird_green inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,35 (line 2) 20,51 (line 3) 22,13 (line 4) 26,21 (line 5) 59,30 (line 6)]. The 289 map file for this square has no spawn named bird_green; it has rows named mm_jungle_bird_blue (not bird_green) at level:x,z [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30] (5 rows in the file)"
+sources = ["s289-n", "void-npc-bird-green"]
 status = "gap"
 see = "npcs/bird_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-daero"
 section = "spawns"
-claim = "Spawns of daero: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:17,39]; Void [0:17,39]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of daero inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,39 (line 13)]. The 289 map file for this square has no spawn named daero; it has rows named mm_waydar (not daero) at level:x,z [0:17,39] (1 rows in the file)"
+sources = ["s289-n", "void-npc-daero"]
 status = "gap"
 see = "npcs/daero"
 impl = "content/647/maps/n45_42.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-bird-blue"
 section = "spawns"
-claim = "Spawns of mm_jungle_bird_blue: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30]; 289 [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_bird_blue inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30]"
+sources = ["s289-n", "void-npc-mm-jungle-bird-blue"]
 status = "gap"
 see = "npcs/mm_jungle_bird_blue"
 impl = "content/647/maps/n45_42.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:11,35 0:20,51 0:22,13 0:26,21 0:59,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-scorpion"
 section = "spawns"
-claim = "Spawns of mm_jungle_scorpion: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:14,27 0:19,46 0:21,33 0:22,39]; 289 [0:14,27 0:19,46 0:21,33 0:22,39]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_scorpion inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:14,27 0:19,46 0:21,33 0:22,39]"
+sources = ["s289-n", "void-npc-mm-jungle-scorpion"]
 status = "gap"
 see = "npcs/mm_jungle_scorpion"
 impl = "content/647/maps/n45_42.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:14,27 0:19,46 0:21,33 0:22,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-snake"
 section = "spawns"
-claim = "Spawns of mm_jungle_snake: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31]; 289 [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_snake inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31]"
+sources = ["s289-n", "void-npc-mm-jungle-snake"]
 status = "gap"
 see = "npcs/mm_jungle_snake"
 impl = "content/647/maps/n45_42.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-lumdo"
 section = "spawns"
-claim = "Spawns of mm_lumdo: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:11,36]"
+claim = "Spawns of mm_lumdo inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,36]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mm_lumdo"
-note = "IMPL GAP: 289 spawns not in 647: 0:11,36; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:11,36; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-waydar"
 section = "spawns"
-claim = "Spawns of mm_waydar: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:17,39]"
+claim = "Spawns of mm_waydar inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:17,39]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mm_waydar"
-note = "IMPL GAP: 289 spawns not in 647: 0:17,39; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:17,39; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scorpion-ape-atoll"
 section = "spawns"
-claim = "Spawns of scorpion_ape_atoll: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:14,27 0:19,46 0:21,33 0:22,39]"
-sources = ["void-npc"]
+claim = "Spawns of scorpion_ape_atoll inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,27 (line 24) 19,46 (line 25) 21,33 (line 26) 22,39 (line 27)]. The 289 map file for this square has no spawn named scorpion_ape_atoll; it has rows named mm_jungle_scorpion (not scorpion_ape_atoll) at level:x,z [0:14,27 0:19,46 0:21,33 0:22,39] (4 rows in the file)"
+sources = ["s289-n", "void-npc-scorpion-ape-atoll"]
 status = "gap"
 see = "npcs/scorpion_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake-ape-atoll"
 section = "spawns"
-claim = "Spawns of snake_ape_atoll: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31]"
-sources = ["void-npc"]
+claim = "Spawns of snake_ape_atoll inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 7) 33,38 (line 8) 41,25 (line 9) 41,39 (line 10) 47,31 (line 11)]. The 289 map file for this square has no spawn named snake_ape_atoll; it has rows named mm_jungle_snake (not snake_ape_atoll) at level:x,z [0:31,30 0:33,38 0:41,25 0:41,39 0:47,31] (5 rows in the file)"
+sources = ["s289-n", "void-npc-snake-ape-atoll"]
 status = "gap"
 see = "npcs/snake_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waydar"
 section = "spawns"
-claim = "Spawns of waydar: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:11,36]; Void [0:11,36]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of waydar inside this mapsquare (world x 2880-2943, z 2688-2751; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,36 (line 12)]. The 289 map file for this square has no spawn named waydar; it has rows named mm_lumdo (not waydar) at level:x,z [0:11,36] (1 rows in the file)"
+sources = ["s289-n", "void-npc-waydar"]
 status = "gap"
 see = "npcs/waydar"
 impl = "content/647/maps/n45_42.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

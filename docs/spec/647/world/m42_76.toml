@@ -35,12 +35,72 @@ kind = "cache"
 ref = "loc:golem_insidestairs_base"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-agrith-dave-at-portal"
 kind = "void"
-ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-agrith-dave-in-passage"
+kind = "void"
+ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evil-dave-ruins-of-uzer"
+kind = "void"
+ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evil-dave-ruins-of-uzer-2"
+kind = "void"
+ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost2"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost3"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost5"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost7"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost-2"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost-3"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost-5"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghost-7"
+kind = "void"
+ref = "data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-strange-implement"
 kind = "void"
 ref = "data/area/kharidian_desert/ruins_of_uzer/ruins_of_uzer.item-spawns.toml@e235f58"
 
@@ -91,133 +151,146 @@ impl = "content/647/maps/l42_76.jm2:1"
 [[facts]]
 id = "npc-agrith-dave-at-portal"
 section = "spawns"
-claim = "Spawns of agrith_dave_at_portal: 647 file 1. Tiles (level:x,z): 647 [0:33,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named agrith_dave_at_portal; it has rows named evil_dave_ruins_of_uzer (not agrith_dave_at_portal) at Void local x,z (level: prefix only where the Void row has a level field) [33,46 (line 7)]"
+sources = ["void-npc-agrith-dave-at-portal"]
+status = "gap"
 see = "npcs/agrith_dave_at_portal"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-agrith-dave-in-passage"
 section = "spawns"
-claim = "Spawns of agrith_dave_in_passage: 647 file 1. Tiles (level:x,z): 647 [0:35,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named agrith_dave_in_passage; it has rows named evil_dave_ruins_of_uzer_2 (not agrith_dave_in_passage) at Void local x,z (level: prefix only where the Void row has a level field) [35,33 (line 12)]"
+sources = ["void-npc-agrith-dave-in-passage"]
+status = "gap"
 see = "npcs/agrith_dave_in_passage"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-evil-dave-ruins-of-uzer"
 section = "spawns"
-claim = "Spawns of evil_dave_ruins_of_uzer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,46]"
-sources = ["void-npc"]
+claim = "Spawns of evil_dave_ruins_of_uzer inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,46 (line 7)]"
+sources = ["void-npc-evil-dave-ruins-of-uzer"]
 status = "gap"
 see = "npcs/evil_dave_ruins_of_uzer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evil-dave-ruins-of-uzer-2"
 section = "spawns"
-claim = "Spawns of evil_dave_ruins_of_uzer_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,33]"
-sources = ["void-npc"]
+claim = "Spawns of evil_dave_ruins_of_uzer_2 inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,33 (line 12)]"
+sources = ["void-npc-evil-dave-ruins-of-uzer-2"]
 status = "gap"
 see = "npcs/evil_dave_ruins_of_uzer_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghost"
 section = "spawns"
-claim = "Spawns of ghost: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:26,28]; Void [0:26,28]"
-sources = ["void-npc"]
+claim = "Spawns of ghost inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,28 (line 24)]"
+sources = ["void-npc-ghost"]
 status = "gap"
 see = "npcs/ghost"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghost2"
 section = "spawns"
-claim = "Spawns of ghost2: 647 file 1. Tiles (level:x,z): 647 [0:43,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named ghost2; it has rows named ghost_2 (not ghost2) at Void local x,z (level: prefix only where the Void row has a level field) [43,29 (line 25)]"
+sources = ["void-npc-ghost2"]
+status = "gap"
 see = "npcs/ghost2"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ghost3"
 section = "spawns"
-claim = "Spawns of ghost3: 647 file 1. Tiles (level:x,z): 647 [0:24,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named ghost3; it has rows named ghost_3 (not ghost3) at Void local x,z (level: prefix only where the Void row has a level field) [24,34 (line 26)]"
+sources = ["void-npc-ghost3"]
+status = "gap"
 see = "npcs/ghost3"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ghost5"
 section = "spawns"
-claim = "Spawns of ghost5: 647 file 1. Tiles (level:x,z): 647 [0:24,44]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named ghost5; it has rows named ghost_5 (not ghost5) at Void local x,z (level: prefix only where the Void row has a level field) [24,44 (line 27)]"
+sources = ["void-npc-ghost5"]
+status = "gap"
 see = "npcs/ghost5"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,44]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ghost7"
 section = "spawns"
-claim = "Spawns of ghost7: 647 file 1. Tiles (level:x,z): 647 [0:42,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named ghost7; it has rows named ghost_7 (not ghost7) at Void local x,z (level: prefix only where the Void row has a level field) [42,43 (line 28)]"
+sources = ["void-npc-ghost7"]
+status = "gap"
 see = "npcs/ghost7"
 impl = "content/647/maps/n42_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ghost-2"
 section = "spawns"
-claim = "Spawns of ghost_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,29]"
-sources = ["void-npc"]
+claim = "Spawns of ghost_2 inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,29 (line 25)]"
+sources = ["void-npc-ghost-2"]
 status = "gap"
 see = "npcs/ghost_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghost-3"
 section = "spawns"
-claim = "Spawns of ghost_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,34]"
-sources = ["void-npc"]
+claim = "Spawns of ghost_3 inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,34 (line 26)]"
+sources = ["void-npc-ghost-3"]
 status = "gap"
 see = "npcs/ghost_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghost-5"
 section = "spawns"
-claim = "Spawns of ghost_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:24,44]"
-sources = ["void-npc"]
+claim = "Spawns of ghost_5 inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,44 (line 27)]"
+sources = ["void-npc-ghost-5"]
 status = "gap"
 see = "npcs/ghost_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghost-7"
 section = "spawns"
-claim = "Spawns of ghost_7: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,43]"
-sources = ["void-npc"]
+claim = "Spawns of ghost_7 inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,43 (line 28)]"
+sources = ["void-npc-ghost-7"]
 status = "gap"
 see = "npcs/ghost_7"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-strange-implement"
 section = "spawns"
-claim = "Ground spawns of strange_implement: 647 0, Void 1. 647 has none; Void [0:25,49] respawn delay 10 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of strange_implement inside this mapsquare (world x 2688-2751, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,49 (line 3)]; Void rows give delay = 10"
+sources = ["void-item-strange-implement"]
 status = "gap"
 see = "items/strange_implement"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:25,49; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:25,49; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

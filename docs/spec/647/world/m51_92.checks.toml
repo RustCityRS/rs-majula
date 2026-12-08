@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-knight-nomads-temple"
+claim_hash = "3f9f593a98"
+result = "ok"
+detail = "void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58 line 13: { id = \"knight_nomads_temple\", x = 3323, y = 5920 }. Local = (3323-3264, 5920-5888) = 59,32. This is the only knight_nomads_temple spawn row, so count 1. The row has no level field. Numbers checked: 1, 59, 32, 13 all match. Source is Void (later code), judged on content only. Read from the working tree at ~/src/void; the e235f58 blob was not separately checked because the shell tool was unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spectral-worshipper-nomads-temple"
+claim_hash = "05d119da7d"
+result = "ok"
+detail = "void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml@e235f58 lines 14-29 hold 16 spectral_worshipper_nomads_temple rows. Each converts to the local coordinate in the claim by subtracting (3264, 5888): line 14 3270,5938 -> 6,50; line 15 3273,5910 -> 9,22; line 16 3273,5919 -> 9,31; line 17 3275,5929 -> 11,41; line 18 3278,5902 -> 14,14; line 19 3283,5890 -> 19,2; line 20 3286,5940 -> 22,52; line 21 3295,5901 -> 31,13; line 22 3295,5944 -> 31,56; line 23 3305,5940 -> 41,52; line 24 3307,5890 -> 43,2; line 25 3312,5902 -> 48,14; line 26 3315,5929 -> 51,41; line 27 3317,5911 -> 53,23; line 28 3317,5919 -> 53,31; line 29 3321,5937 -> 57,49. Numbers checked: 16, the 16 coordinates, and lines 14-29 all match. No row has a level field. Source is Void (later code), judged on content only. Read from the working tree; the e235f58 blob was not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-nom-injured-warning-guy-multi"
+claim_hash = "c79669aee2"
+result = "ok"
+detail = "void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml (read from the working tree at ~/src/void, not confirmed at commit e235f58 because Bash was unavailable): grep finds no row named nom_injured_warning_guy_multi. Line 13 is { id = \"knight_nomads_temple\", x = 3323, y = 5920 }. Local coords: 3323-3264 = 59, 5920-5888 = 32, so 59,32 matches. Numbers checked: 59, 32 (match). Bounds 3264-3327 / 5888-5951 contain all rows (x 3270-3323, z 5890-5944). Void is later code, so no source-late test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-spectral-worshipper"
+claim_hash = "84884aefb8"
+result = "ok"
+detail = "void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml (read from the working tree at ~/src/void, not confirmed at commit e235f58 because Bash was unavailable): grep finds no row named nom_spectral_worshipper. Lines 14-29 hold 16 rows named spectral_worshipper_nomads_temple. Each local coord is x-3264, z-5888: line 14 3270,5938 -> 6,50; line 15 3273,5910 -> 9,22; line 16 3273,5919 -> 9,31; line 17 3275,5929 -> 11,41; line 18 3278,5902 -> 14,14; line 19 3283,5890 -> 19,2; line 20 3286,5940 -> 22,52; line 21 3295,5901 -> 31,13; line 22 3295,5944 -> 31,56; line 23 3305,5940 -> 41,52; line 24 3307,5890 -> 43,2; line 25 3312,5902 -> 48,14; line 26 3315,5929 -> 51,41; line 27 3317,5911 -> 53,23; line 28 3317,5919 -> 53,31; line 29 3321,5937 -> 57,49. All 16 claimed coords match, and the claimed count of 16 matches. Numbers checked: 16 entries and all coordinate pairs (match). Void is later code, so no source-late test applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

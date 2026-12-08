@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-banker-sophanem-dungeon"
+claim_hash = "59d71b869d"
+result = "ok"
+detail = "sophanem_dungeon.npc-spawns.toml (working-tree copy, e235f58 not confirmed) lines 3-4: banker_sophanem_dungeon at x=2798,y=5171 (local 46,51, line 3) and x=2801,y=5171 (local 49,51, line 4). Count 2 and local tiles match. Mapsquare bounds 2752-2815 / 5120-5183 from the task header. No level field on these rows, so no level prefix. Void is later code; source-late not applicable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-sophanem-dungeon-2"
+claim_hash = "b2e85100fb"
+result = "ok"
+detail = "sophanem_dungeon.npc-spawns.toml (working-tree copy, e235f58 not confirmed) lines 5-6: banker_sophanem_dungeon_2 at x=2799,y=5171 (local 47,51, line 5) and x=2800,y=5171 (local 48,51, line 6). Count 2 and local tiles match. No level field. Void is later code; source-late not applicable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard-dungeon"
+claim_hash = "ffd44011cb"
+result = "ok"
+detail = "sophanem_dungeon.npc-spawns.toml (working-tree copy, e235f58 not confirmed) lines 7-8: sophanem_guard_dungeon at x=2767,y=5133 (local 15,13, line 7) and x=2801,y=5162 (local 49,42, line 8). Count 2 and local tiles match. No level field. Void is later code; source-late not applicable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard-dungeon-2"
+claim_hash = "c285aa9e9b"
+result = "ok"
+detail = "sophanem_dungeon.npc-spawns.toml (working-tree copy, e235f58 not confirmed) lines 9-10: sophanem_guard_dungeon_2 at x=2764,y=5133 (local 12,13, line 9) and x=2798,y=5162 (local 46,42, line 10). Count 2 and local tiles match. No level field. Void is later code; source-late not applicable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-5258"
+claim_hash = "bb2f6e5b7d"
+result = "ok"
+detail = "Void void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml (read from working tree, not checked out at e235f58; no git access): no row named banker_5258 in this square. Rows in bounds: line 3 banker_sophanem_dungeon 2798,5171 -> local 46,51; line 4 banker_sophanem_dungeon 2801,5171 -> local 49,51. Neither row has a level field. Numbers: 46, 51, 49, 51, lines 3 and 4 all match. Grep of data/ finds banker_5258 nowhere. No revid or timestamp (code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-5260"
+claim_hash = "4c3752383c"
+result = "ok"
+detail = "Void void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml (working tree, not e235f58): no row named banker_5260. Rows in bounds: line 5 banker_sophanem_dungeon_2 2799,5171 -> local 47,51; line 6 banker_sophanem_dungeon_2 2800,5171 -> local 48,51. No level field. Numbers: 47, 51, 48, 51, lines 5 and 6 all match. Grep of data/ finds banker_5260 nowhere."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-sophanem-guard-male-01"
+claim_hash = "84ad3d4877"
+result = "ok"
+detail = "Void void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml (working tree, not e235f58): no row named contact_sophanem_guard_male_01. Rows in bounds: line 9 sophanem_guard_dungeon_2 2764,5133 -> local 12,13; line 10 sophanem_guard_dungeon_2 2798,5162 -> local 46,42. No level field. Numbers: 12, 13, 46, 42, lines 9 and 10 all match. Grep of data/ finds contact_sophanem_guard_male_01 nowhere."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard"
+claim_hash = "07b385353d"
+result = "ok"
+detail = "Void void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml (working tree, not e235f58): no row named sophanem_guard in bounds. Rows in bounds: line 7 sophanem_guard_dungeon 2767,5133 -> local 15,13; line 8 sophanem_guard_dungeon 2801,5162 -> local 49,42. No level field. Numbers: 15, 13, 49, 42, lines 7 and 8 all match. The only data/ row named sophanem_guard is area/kharidian_desert/sophanem/sophanem.npc-spawns.toml:62 at 3304,2778, outside this square."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,7 +25,22 @@ kind = "cache"
 ref = "loc:dugupsoil4_sandfloor"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bandit-bandit-camp-6"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-feud-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fourdiamonds-sword-bandit-free"
 kind = "void"
 ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
 
@@ -67,37 +82,41 @@ impl = "content/647/maps/l51_46.jm2:1"
 [[facts]]
 id = "npc-bandit-bandit-camp-6"
 section = "spawns"
-claim = "Spawns of bandit_bandit_camp_6: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:8,33 0:16,13 0:17,25 0:29,15 0:38,33]"
-sources = ["void-npc"]
+claim = "Spawns of bandit_bandit_camp_6 inside this mapsquare (world x 3264-3327, z 2944-3007; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,33 (line 34) 16,13 (line 35) 17,25 (line 36) 29,15 (line 37) 38,33 (line 38)]"
+sources = ["void-npc-bandit-bandit-camp-6"]
 status = "gap"
 see = "npcs/bandit_bandit_camp_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-snake"
 section = "spawns"
-claim = "Spawns of desert_snake: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:2,11 0:7,23 0:15,13 0:16,21 0:16,31 0:20,15 +4]"
-sources = ["void-npc"]
+claim = "Spawns of desert_snake inside this mapsquare (world x 3264-3327, z 2944-3007; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,11 (line 17) 7,23 (line 18) 15,13 (line 19) 16,21 (line 20) 16,31 (line 21) 20,15 (line 22) 24,28 (line 23) 30,20 (line 24) 31,11 (line 25) 31,34 (line 26)]"
+sources = ["void-npc-desert-snake"]
 status = "gap"
 see = "npcs/desert_snake"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-feud-desert-snake"
 section = "spawns"
-claim = "Spawns of feud_desert_snake: 647 file 10. Tiles (level:x,z): 647 [0:2,11 0:7,23 0:15,13 0:16,21 0:16,31 0:20,15 +4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named feud_desert_snake; it has rows named desert_snake (not feud_desert_snake) at Void local x,z (level: prefix only where the Void row has a level field) [2,11 (line 17) 7,23 (line 18) 15,13 (line 19) 16,21 (line 20) 16,31 (line 21) 20,15 (line 22) 24,28 (line 23) 30,20 (line 24) 31,11 (line 25) 31,34 (line 26)]"
+sources = ["void-npc-feud-desert-snake"]
+status = "gap"
 see = "npcs/feud_desert_snake"
 impl = "content/647/maps/n51_46.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:2,11 0:7,23 0:15,13 0:16,21 0:16,31 0:20,15 +4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fourdiamonds-sword-bandit-free"
 section = "spawns"
-claim = "Spawns of fourdiamonds_sword_bandit_free: 647 file 5. Tiles (level:x,z): 647 [0:8,33 0:16,13 0:17,25 0:29,15 0:38,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2944-3007; Void rows outside these bounds belong to other squares) have no row named fourdiamonds_sword_bandit_free; it has rows named bandit_bandit_camp_6 (not fourdiamonds_sword_bandit_free) at Void local x,z (level: prefix only where the Void row has a level field) [8,33 (line 34) 16,13 (line 35) 17,25 (line 36) 29,15 (line 37) 38,33 (line 38)]"
+sources = ["void-npc-fourdiamonds-sword-bandit-free"]
+status = "gap"
 see = "npcs/fourdiamonds_sword_bandit_free"
 impl = "content/647/maps/n51_46.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:8,33 0:16,13 0:17,25 0:29,15 0:38,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

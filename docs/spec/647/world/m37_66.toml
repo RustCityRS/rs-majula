@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:swampbubbles_swamp"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-chosen-invisible-zanik-npc"
+kind = "void"
+ref = "data/quest/members/chosen_commander/zanik_cave/zanik_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zanik-zanik-cave"
 kind = "void"
 ref = "data/quest/members/chosen_commander/zanik_cave/zanik_cave.npc-spawns.toml@e235f58"
 
@@ -58,18 +63,20 @@ impl = "content/647/maps/l37_66.jm2:1"
 [[facts]]
 id = "npc-chosen-invisible-zanik-npc"
 section = "spawns"
-claim = "Spawns of chosen_invisible_zanik_npc: 647 file 1. Tiles (level:x,z): 647 [0:58,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named chosen_invisible_zanik_npc; it has rows named zanik_zanik_cave (not chosen_invisible_zanik_npc) at Void local x,z (level: prefix only where the Void row has a level field) [58,33 (line 2)]"
+sources = ["void-npc-chosen-invisible-zanik-npc"]
+status = "gap"
 see = "npcs/chosen_invisible_zanik_npc"
 impl = "content/647/maps/n37_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zanik-zanik-cave"
 section = "spawns"
-claim = "Spawns of zanik_zanik_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,33]"
-sources = ["void-npc"]
+claim = "Spawns of zanik_zanik_cave inside this mapsquare (world x 2368-2431, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,33 (line 2)]"
+sources = ["void-npc-zanik-zanik-cave"]
 status = "gap"
 see = "npcs/zanik_zanik_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

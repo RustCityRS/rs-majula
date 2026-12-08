@@ -35,7 +35,72 @@ kind = "cache"
 ref = "loc:smki_smoke_wall_hole"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-elemental-fire"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-elemental"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-club-small"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-spikes"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant2"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-1634"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-1635"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-1636"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-large"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-medium"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-small"
+kind = "void"
+ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pyrefiend-tiny"
 kind = "void"
 ref = "data/area/kharidian_desert/pollnivneach/smoke_dungeon/smoke_dungeon.npc-spawns.toml@e235f58"
 
@@ -77,132 +142,146 @@ impl = "content/647/maps/l51_146.jm2:1"
 [[facts]]
 id = "npc-elemental-fire"
 section = "spawns"
-claim = "Spawns of elemental_fire: 647 file 13. Tiles (level:x,z): 647 [0:6,12 0:6,20 0:6,39 0:17,6 0:21,57 0:23,15 +7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named elemental_fire; it has rows named fire_elemental (not elemental_fire) at Void local x,z (level: prefix only where the Void row has a level field) [6,12 (line 15) 6,20 (line 16) 6,39 (line 17) 17,6 (line 18) 21,57 (line 19) 23,15 (line 20) 24,16 (line 21) 38,56 (line 22) 42,59 (line 23) 55,8 (line 24) 56,57 (line 25) 57,10 (line 26) 58,54 (line 27)]"
+sources = ["void-npc-elemental-fire"]
+status = "gap"
 see = "npcs/elemental_fire"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:6,12 0:6,20 0:6,39 0:17,6 0:21,57 0:23,15 +7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fire-elemental"
 section = "spawns"
-claim = "Spawns of fire_elemental: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:6,12 0:6,20 0:6,39 0:17,6 0:21,57 0:23,15 +7]"
-sources = ["void-npc"]
+claim = "Spawns of fire_elemental inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,12 (line 15) 6,20 (line 16) 6,39 (line 17) 17,6 (line 18) 21,57 (line 19) 23,15 (line 20) 24,16 (line 21) 38,56 (line 22) 42,59 (line 23) 55,8 (line 24) 56,57 (line 25) 57,10 (line 26) 58,54 (line 27)]"
+sources = ["void-npc-fire-elemental"]
 status = "gap"
 see = "npcs/fire_elemental"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-club-small"
 section = "spawns"
-claim = "Spawns of fire_giant_club_small: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,56]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_club_small inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,56 (line 32)]"
+sources = ["void-npc-fire-giant-club-small"]
 status = "gap"
 see = "npcs/fire_giant_club_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-spikes"
 section = "spawns"
-claim = "Spawns of fire_giant_spikes: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,31]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_spikes inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,31 (line 30)]"
+sources = ["void-npc-fire-giant-spikes"]
 status = "gap"
 see = "npcs/fire_giant_spikes"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant"
 section = "spawns"
-claim = "Spawns of firegiant: 647 file 1. Tiles (level:x,z): 647 [0:30,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named firegiant; it has rows named fire_giant_spikes (not firegiant) at Void local x,z (level: prefix only where the Void row has a level field) [30,31 (line 30)]"
+sources = ["void-npc-firegiant"]
+status = "gap"
 see = "npcs/firegiant"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-firegiant2"
 section = "spawns"
-claim = "Spawns of firegiant2: 647 file 1. Tiles (level:x,z): 647 [0:42,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named firegiant2; it has rows named fire_giant_club_small (not firegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [42,56 (line 32)]"
+sources = ["void-npc-firegiant2"]
+status = "gap"
 see = "npcs/firegiant2"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend"
 section = "spawns"
-claim = "Spawns of pyrefiend: 647 file 3. Tiles (level:x,z): 647 [0:2,55 0:6,36 0:7,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named pyrefiend; it has rows named pyrefiend_large (not pyrefiend) at Void local x,z (level: prefix only where the Void row has a level field) [2,55 (line 56) 6,36 (line 57) 7,43 (line 58)]"
+sources = ["void-npc-pyrefiend"]
+status = "gap"
 see = "npcs/pyrefiend"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:2,55 0:6,36 0:7,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend-1634"
 section = "spawns"
-claim = "Spawns of pyrefiend_1634: 647 file 6. Tiles (level:x,z): 647 [0:10,53 0:11,45 0:15,33 0:19,57 0:21,37 0:24,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named pyrefiend_1634; it has rows named pyrefiend_medium (not pyrefiend_1634) at Void local x,z (level: prefix only where the Void row has a level field) [10,53 (line 60) 11,45 (line 61) 15,33 (line 62) 19,57 (line 63) 21,37 (line 64) 24,49 (line 65)]"
+sources = ["void-npc-pyrefiend-1634"]
+status = "gap"
 see = "npcs/pyrefiend_1634"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:10,53 0:11,45 0:15,33 0:19,57 0:21,37 0:24,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend-1635"
 section = "spawns"
-claim = "Spawns of pyrefiend_1635: 647 file 4. Tiles (level:x,z): 647 [0:7,14 0:9,22 0:13,8 0:16,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named pyrefiend_1635; it has rows named pyrefiend_tiny (not pyrefiend_1635) at Void local x,z (level: prefix only where the Void row has a level field) [7,14 (line 66) 9,22 (line 67) 13,8 (line 68) 16,24 (line 69)]"
+sources = ["void-npc-pyrefiend-1635"]
+status = "gap"
 see = "npcs/pyrefiend_1635"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:7,14 0:9,22 0:13,8 0:16,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend-1636"
 section = "spawns"
-claim = "Spawns of pyrefiend_1636: 647 file 6. Tiles (level:x,z): 647 [0:25,18 0:34,35 0:38,6 0:38,54 0:52,8 0:54,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares) have no row named pyrefiend_1636; it has rows named pyrefiend_small (not pyrefiend_1636) at Void local x,z (level: prefix only where the Void row has a level field) [25,18 (line 70) 34,35 (line 71) 38,6 (line 72) 38,54 (line 73) 52,8 (line 74) 54,59 (line 75)]"
+sources = ["void-npc-pyrefiend-1636"]
+status = "gap"
 see = "npcs/pyrefiend_1636"
 impl = "content/647/maps/n51_146.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:25,18 0:34,35 0:38,6 0:38,54 0:52,8 0:54,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pyrefiend-large"
 section = "spawns"
-claim = "Spawns of pyrefiend_large: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:2,55 0:6,36 0:7,43]"
-sources = ["void-npc"]
+claim = "Spawns of pyrefiend_large inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,55 (line 56) 6,36 (line 57) 7,43 (line 58)]"
+sources = ["void-npc-pyrefiend-large"]
 status = "gap"
 see = "npcs/pyrefiend_large"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pyrefiend-medium"
 section = "spawns"
-claim = "Spawns of pyrefiend_medium: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:10,53 0:11,45 0:15,33 0:19,57 0:21,37 0:24,49]"
-sources = ["void-npc"]
+claim = "Spawns of pyrefiend_medium inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,53 (line 60) 11,45 (line 61) 15,33 (line 62) 19,57 (line 63) 21,37 (line 64) 24,49 (line 65)]"
+sources = ["void-npc-pyrefiend-medium"]
 status = "gap"
 see = "npcs/pyrefiend_medium"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pyrefiend-small"
 section = "spawns"
-claim = "Spawns of pyrefiend_small: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:25,18 0:34,35 0:38,6 0:38,54 0:52,8 0:54,59]"
-sources = ["void-npc"]
+claim = "Spawns of pyrefiend_small inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,18 (line 70) 34,35 (line 71) 38,6 (line 72) 38,54 (line 73) 52,8 (line 74) 54,59 (line 75)]"
+sources = ["void-npc-pyrefiend-small"]
 status = "gap"
 see = "npcs/pyrefiend_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pyrefiend-tiny"
 section = "spawns"
-claim = "Spawns of pyrefiend_tiny: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:7,14 0:9,22 0:13,8 0:16,24]"
-sources = ["void-npc"]
+claim = "Spawns of pyrefiend_tiny inside this mapsquare (world x 3264-3327, z 9344-9407; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,14 (line 66) 9,22 (line 67) 13,8 (line 68) 16,24 (line 69)]"
+sources = ["void-npc-pyrefiend-tiny"]
 status = "gap"
 see = "npcs/pyrefiend_tiny"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

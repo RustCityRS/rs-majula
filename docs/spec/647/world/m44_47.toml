@@ -40,14 +40,99 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58 (+2 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n44_47.jm2"
+
+[[sources]]
+id = "void-npc-baby-gecko-karamja-4"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-baby-monkey-karamja"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-baby-monkey-karamja-8"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gecko-4"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-gecko-5"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-monkey-1"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-baby-monkey-9"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hunting-gecko-5"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider-hazelmeres-island"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/monkey/monkey.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-monkey-brown"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/monkey/monkey.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-scout-karamja"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shadow-maj-multi-scout1"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58 (+1 more: data/area/karamja/shilo_village/shilo_village.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-tamayu-karamja"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tbwt-tamayu-multinpc-jungle"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tribesman"
+kind = "void"
+ref = "data/area/karamja/karamja.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-tribal"
@@ -96,184 +181,199 @@ impl = "content/647/maps/l44_47.jm2:1"
 [[facts]]
 id = "npc-baby-gecko-karamja-4"
 section = "spawns"
-claim = "Spawns of baby_gecko_karamja_4: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:1,42 0:5,38 0:8,40 0:9,34 0:15,38]"
-sources = ["void-npc"]
+claim = "Spawns of baby_gecko_karamja_4 inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,42 (line 266) 5,38 (line 267) 8,40 (line 268) 9,34 (line 269) 15,38 (line 270)]. The 289 map file for this square has no spawn named baby_gecko_karamja_4"
+sources = ["s289-n", "void-npc-baby-gecko-karamja-4"]
 status = "gap"
 see = "npcs/baby_gecko_karamja_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-monkey-karamja"
 section = "spawns"
-claim = "Spawns of baby_monkey_karamja: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:20,5 0:24,28 0:25,13 0:26,21 0:36,19]"
-sources = ["void-npc"]
+claim = "Spawns of baby_monkey_karamja inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,5 (line 208) 24,28 (line 209) 25,13 (line 210) 26,21 (line 211) 36,19 (line 212)]. The 289 map file for this square has no spawn named baby_monkey_karamja"
+sources = ["s289-n", "void-npc-baby-monkey-karamja"]
 status = "gap"
 see = "npcs/baby_monkey_karamja"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-baby-monkey-karamja-8"
 section = "spawns"
-claim = "Spawns of baby_monkey_karamja_8: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:5,44 0:6,55 0:7,50 0:8,43 0:13,50]"
-sources = ["void-npc"]
+claim = "Spawns of baby_monkey_karamja_8 inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,44 (line 243) 6,55 (line 244) 7,50 (line 245) 8,43 (line 246) 13,50 (line 247)]. The 289 map file for this square has no spawn named baby_monkey_karamja_8"
+sources = ["s289-n", "void-npc-baby-monkey-karamja-8"]
 status = "gap"
 see = "npcs/baby_monkey_karamja_8"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gecko-4"
 section = "spawns"
-claim = "Spawns of gecko_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:45,37 0:49,31]"
-sources = ["void-npc"]
+claim = "Spawns of gecko_4 inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,37 (line 275) 49,31 (line 276)]. The 289 map file for this square has no spawn named gecko_4"
+sources = ["s289-n", "void-npc-gecko-4"]
 status = "gap"
 see = "npcs/gecko_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-gecko-5"
 section = "spawns"
-claim = "Spawns of hunting_baby_gecko_5: 647 file 5. Tiles (level:x,z): 647 [0:1,42 0:5,38 0:8,40 0:9,34 0:15,38]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_gecko_5. Void's spawn rows for this square have no row named hunting_baby_gecko_5; it has rows named baby_gecko_karamja_4 (not hunting_baby_gecko_5) at Void local x,z (level: prefix only where the Void row has a level field) [1,42 (line 266) 5,38 (line 267) 8,40 (line 268) 9,34 (line 269) 15,38 (line 270)]"
+sources = ["s289-n", "void-npc-hunting-baby-gecko-5"]
 status = "gap"
 see = "npcs/hunting_baby_gecko_5"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:1,42 0:5,38 0:8,40 0:9,34 0:15,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-monkey-1"
 section = "spawns"
-claim = "Spawns of hunting_baby_monkey_1: 647 file 5. Tiles (level:x,z): 647 [0:20,5 0:24,28 0:25,13 0:26,21 0:36,19]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_monkey_1. Void's spawn rows for this square have no row named hunting_baby_monkey_1; it has rows named baby_monkey_karamja (not hunting_baby_monkey_1) at Void local x,z (level: prefix only where the Void row has a level field) [20,5 (line 208) 24,28 (line 209) 25,13 (line 210) 26,21 (line 211) 36,19 (line 212)]"
+sources = ["s289-n", "void-npc-hunting-baby-monkey-1"]
 status = "gap"
 see = "npcs/hunting_baby_monkey_1"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:20,5 0:24,28 0:25,13 0:26,21 0:36,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-baby-monkey-9"
 section = "spawns"
-claim = "Spawns of hunting_baby_monkey_9: 647 file 5. Tiles (level:x,z): 647 [0:5,44 0:6,55 0:7,50 0:8,43 0:13,50]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_baby_monkey_9. Void's spawn rows for this square have no row named hunting_baby_monkey_9; it has rows named baby_monkey_karamja_8 (not hunting_baby_monkey_9) at Void local x,z (level: prefix only where the Void row has a level field) [5,44 (line 243) 6,55 (line 244) 7,50 (line 245) 8,43 (line 246) 13,50 (line 247)]"
+sources = ["s289-n", "void-npc-hunting-baby-monkey-9"]
 status = "gap"
 see = "npcs/hunting_baby_monkey_9"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:5,44 0:6,55 0:7,50 0:8,43 0:13,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hunting-gecko-5"
 section = "spawns"
-claim = "Spawns of hunting_gecko_5: 647 file 2. Tiles (level:x,z): 647 [0:45,37 0:49,31]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hunting_gecko_5. Void's spawn rows for this square have no row named hunting_gecko_5; it has rows named gecko_4 (not hunting_gecko_5) at Void local x,z (level: prefix only where the Void row has a level field) [45,37 (line 275) 49,31 (line 276)]"
+sources = ["s289-n", "void-npc-hunting-gecko-5"]
 status = "gap"
 see = "npcs/hunting_gecko_5"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:45,37 0:49,31]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider"
 section = "spawns"
-claim = "Spawns of jungle_spider: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:28,53 0:34,55 0:37,46]; 289 [0:28,53 0:34,55 0:37,46]"
-sources = ["s289-n"]
+claim = "Spawns of jungle_spider inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:28,53 0:34,55 0:37,46]"
+sources = ["s289-n", "void-npc-jungle-spider"]
 status = "gap"
 see = "npcs/jungle_spider"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:28,53 0:34,55 0:37,46]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of jungle_spider_hazelmeres_island: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:28,53 0:34,55 0:37,46]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_spider_hazelmeres_island inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,53 (line 92) 34,55 (line 93) 37,46 (line 94)]. The 289 map file for this square has no spawn named jungle_spider_hazelmeres_island; it has rows named jungle_spider (not jungle_spider_hazelmeres_island) at level:x,z [0:28,53 0:34,55 0:37,46] (3 rows in the file)"
+sources = ["s289-n", "void-npc-jungle-spider-hazelmeres-island"]
 status = "gap"
 see = "npcs/jungle_spider_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey"
 section = "spawns"
-claim = "Spawns of monkey: 647 file 13, 289 12. Tiles (level:x,z): 647 [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 +7]; 289 [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 +6]"
-sources = ["s289-n"]
+claim = "Spawns of monkey inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 +6]"
+sources = ["s289-n", "void-npc-monkey"]
 status = "gap"
 see = "npcs/monkey"
 impl = "content/647/maps/n44_47.jm2:1"
-note = "647 spawns not in 289: 0:52,7"
+note = "ours (647 spawn file, impl): 13 at [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 +7]; 647 spawns not in 289: 0:52,7"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-brown"
 section = "spawns"
-claim = "Spawns of monkey_brown: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 +7]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_brown inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,21 (monkey.npc-spawns.toml:42) 16,21 (monkey.npc-spawns.toml:43) 17,19 (monkey.npc-spawns.toml:44) 18,27 (monkey.npc-spawns.toml:45) 21,21 (monkey.npc-spawns.toml:46) 21,26 (monkey.npc-spawns.toml:47) 52,7 (monkey.npc-spawns.toml:15) 52,9 (monkey.npc-spawns.toml:13) 52,13 (monkey.npc-spawns.toml:14) 53,7 (karamja.npc-spawns.toml:31) 55,10 (monkey.npc-spawns.toml:16) 55,15 (monkey.npc-spawns.toml:17) 57,13 (monkey.npc-spawns.toml:18)]. The 289 map file for this square has no spawn named monkey_brown; it has rows named monkey (not monkey_brown) at level:x,z [0:13,21 0:16,21 0:17,19 0:18,27 0:21,21 0:21,26 0:52,9 0:52,13 0:53,7 0:55,10 0:55,15 0:57,13] (12 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-brown"]
 status = "gap"
 see = "npcs/monkey_brown"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scout-karamja"
 section = "spawns"
-claim = "Spawns of scout_karamja: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,45]"
-sources = ["void-npc"]
+claim = "Spawns of scout_karamja inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,45 (line 87)]. The 289 map file for this square has no spawn named scout_karamja"
+sources = ["s289-n", "void-npc-scout-karamja"]
 status = "gap"
 see = "npcs/scout_karamja"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shadow-maj-multi-scout1"
 section = "spawns"
-claim = "Spawns of shadow_maj_multi_scout1: 647 file 1. Tiles (level:x,z): 647 [0:19,45]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named shadow_maj_multi_scout1. Void's spawn rows for this square have no row named shadow_maj_multi_scout1; it has rows named scout_karamja (not shadow_maj_multi_scout1) at Void local x,z (level: prefix only where the Void row has a level field) [19,45 (line 87)]"
+sources = ["s289-n", "void-npc-shadow-maj-multi-scout1"]
 status = "gap"
 see = "npcs/shadow_maj_multi_scout1"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,45]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake"
 section = "spawns"
-claim = "Spawns of snake: 647 file 10, 289 8, Void 10. Tiles (level:x,z): 647 [0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,18 +4]; 289 [0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,31 +2]; Void [0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,18 +4]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of snake inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): 289 8, Void 10. Tiles: 289 level:x,z [0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,31 +2]; Void local x,z (level: prefix only where the Void row has a level field) [9,22 (shilo_village.npc-spawns.toml:10) 11,5 (shilo_village.npc-spawns.toml:13) 16,9 (shilo_village.npc-spawns.toml:12) 16,11 (shilo_village.npc-spawns.toml:11) 20,35 (shilo_village.npc-spawns.toml:7) 22,18 (karamja.npc-spawns.toml:28) 22,31 (shilo_village.npc-spawns.toml:9) 22,39 (shilo_village.npc-spawns.toml:6) 31,34 (shilo_village.npc-spawns.toml:8) 44,18 (karamja.npc-spawns.toml:29)]"
+sources = ["s289-n", "void-npc-snake"]
 status = "gap"
 see = "npcs/snake"
 impl = "content/647/maps/n44_47.jm2:1"
-note = "647 spawns not in 289: 0:22,18 0:44,18"
+note = "ours (647 spawn file, impl): 10 at [0:9,22 0:11,5 0:16,9 0:16,11 0:20,35 0:22,18 +4]; 647 spawns not in 289: 0:22,18 0:44,18"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tamayu-karamja"
 section = "spawns"
-claim = "Spawns of tamayu_karamja: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:28,34]"
-sources = ["void-npc"]
+claim = "Spawns of tamayu_karamja inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,34 (line 47)]. The 289 map file for this square has no spawn named tamayu_karamja; it has rows named tbwt_tamayu (not tamayu_karamja) at level:x,z [0:28,34] (1 rows in the file)"
+sources = ["s289-n", "void-npc-tamayu-karamja"]
 status = "gap"
 see = "npcs/tamayu_karamja"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tbwt-tamayu"
 section = "spawns"
-claim = "Spawns of tbwt_tamayu: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:28,34]"
+claim = "Spawns of tbwt_tamayu inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:28,34]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/tbwt_tamayu"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,34"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:28,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tbwt-tamayu-multinpc-jungle"
 section = "spawns"
-claim = "Spawns of tbwt_tamayu_multinpc_jungle: 647 file 1. Tiles (level:x,z): 647 [0:28,34]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tbwt_tamayu_multinpc_jungle; it has rows named tbwt_tamayu (not tbwt_tamayu_multinpc_jungle) at level:x,z [0:28,34] (1 rows in the file). Void's spawn rows for this square have no row named tbwt_tamayu_multinpc_jungle; it has rows named tamayu_karamja (not tbwt_tamayu_multinpc_jungle) at Void local x,z (level: prefix only where the Void row has a level field) [28,34 (line 47)]"
+sources = ["s289-n", "void-npc-tbwt-tamayu-multinpc-jungle"]
 status = "gap"
 see = "npcs/tbwt_tamayu_multinpc_jungle"
 impl = "content/647/maps/n44_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:28,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tribesman"
 section = "spawns"
-claim = "Spawns of tribesman: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:26,9 0:34,49 0:36,45]; 289 [0:26,9 0:50,53 0:52,46]; Void [0:26,9 0:34,49 0:36,45]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of tribesman inside this mapsquare (world x 2816-2879, z 3008-3071; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:26,9 0:50,53 0:52,46]; Void local x,z (level: prefix only where the Void row has a level field) [26,9 (line 290) 34,49 (line 291) 36,45 (line 292)]"
+sources = ["s289-n", "void-npc-tribesman"]
 status = "gap"
 see = "npcs/tribesman"
 impl = "content/647/maps/n44_47.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:50,53 0:52,46; 647 spawns not in 289: 0:34,49 0:36,45"
+note = "ours (647 spawn file, impl): 3 at [0:26,9 0:34,49 0:36,45]; IMPL GAP: 289 spawns not in 647: 0:50,53 0:52,46; 647 spawns not in 289: 0:34,49 0:36,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

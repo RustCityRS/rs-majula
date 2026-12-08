@@ -20,9 +20,44 @@ kind = "cache"
 ref = "loc:bgsound_blustery_wind_1_15"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-flying-female-vampire"
 kind = "void"
-ref = "data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-flying-female-vampire-7613"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myq3-multi-sarius-castle"
+kind = "void"
+ref = "data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myreque-pt3-multi-safalaan-castle"
+kind = "void"
+ref = "data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-safalaan-darkmeyer"
+kind = "void"
+ref = "data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sarius-guile-darkmeyer"
+kind = "void"
+ref = "data/area/morytania/darkmeyer/darkmeyer.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-7622"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vyrewatch-meiyerditch-12"
+kind = "void"
+ref = "data/area/morytania/meiyerditch/meiyerditch.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-trees"
@@ -44,75 +79,83 @@ impl = "content/647/maps/l56_52.jm2:1"
 [[facts]]
 id = "npc-flying-female-vampire"
 section = "spawns"
-claim = "Spawns of flying_female_vampire: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:52,21 0:57,16 0:62,23]"
-sources = ["void-npc"]
+claim = "Spawns of flying_female_vampire inside this mapsquare (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,21 (line 191) 57,16 (line 190) 62,23 (line 192)]"
+sources = ["void-npc-flying-female-vampire"]
 status = "gap"
 see = "npcs/flying_female_vampire"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-flying-female-vampire-7613"
 section = "spawns"
-claim = "Spawns of flying_female_vampire_7613: 647 file 3. Tiles (level:x,z): 647 [0:52,21 0:57,16 0:62,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares) have no row named flying_female_vampire_7613; it has rows named flying_female_vampire (not flying_female_vampire_7613) at Void local x,z (level: prefix only where the Void row has a level field) [52,21 (line 191) 57,16 (line 190) 62,23 (line 192)]"
+sources = ["void-npc-flying-female-vampire-7613"]
+status = "gap"
 see = "npcs/flying_female_vampire_7613"
 impl = "content/647/maps/n56_52.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:52,21 0:57,16 0:62,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myq3-multi-sarius-castle"
 section = "spawns"
-claim = "Spawns of myq3_multi_sarius_castle: 647 file 1. Tiles (level:x,z): 647 [0:6,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares) have no row named myq3_multi_sarius_castle; it has rows named sarius_guile_darkmeyer (not myq3_multi_sarius_castle) at Void local x,z (level: prefix only where the Void row has a level field) [6,9 (line 3)]"
+sources = ["void-npc-myq3-multi-sarius-castle"]
+status = "gap"
 see = "npcs/myq3_multi_sarius_castle"
 impl = "content/647/maps/n56_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-myreque-pt3-multi-safalaan-castle"
 section = "spawns"
-claim = "Spawns of myreque_pt3_multi_safalaan_castle: 647 file 1. Tiles (level:x,z): 647 [0:5,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares) have no row named myreque_pt3_multi_safalaan_castle; it has rows named safalaan_darkmeyer (not myreque_pt3_multi_safalaan_castle) at Void local x,z (level: prefix only where the Void row has a level field) [5,7 (line 2)]"
+sources = ["void-npc-myreque-pt3-multi-safalaan-castle"]
+status = "gap"
 see = "npcs/myreque_pt3_multi_safalaan_castle"
 impl = "content/647/maps/n56_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-safalaan-darkmeyer"
 section = "spawns"
-claim = "Spawns of safalaan_darkmeyer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,7]"
-sources = ["void-npc"]
+claim = "Spawns of safalaan_darkmeyer inside this mapsquare (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,7 (line 2)]"
+sources = ["void-npc-safalaan-darkmeyer"]
 status = "gap"
 see = "npcs/safalaan_darkmeyer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sarius-guile-darkmeyer"
 section = "spawns"
-claim = "Spawns of sarius_guile_darkmeyer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,9]"
-sources = ["void-npc"]
+claim = "Spawns of sarius_guile_darkmeyer inside this mapsquare (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,9 (line 3)]"
+sources = ["void-npc-sarius-guile-darkmeyer"]
 status = "gap"
 see = "npcs/sarius_guile_darkmeyer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vyrewatch-7622"
 section = "spawns"
-claim = "Spawns of vyrewatch_7622: 647 file 1. Tiles (level:x,z): 647 [0:50,16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares) have no row named vyrewatch_7622; it has rows named vyrewatch_meiyerditch_12 (not vyrewatch_7622) at Void local x,z (level: prefix only where the Void row has a level field) [50,16 (line 193)]"
+sources = ["void-npc-vyrewatch-7622"]
+status = "gap"
 see = "npcs/vyrewatch_7622"
 impl = "content/647/maps/n56_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vyrewatch-meiyerditch-12"
 section = "spawns"
-claim = "Spawns of vyrewatch_meiyerditch_12: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,16]"
-sources = ["void-npc"]
+claim = "Spawns of vyrewatch_meiyerditch_12 inside this mapsquare (world x 3584-3647, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,16 (line 193)]"
+sources = ["void-npc-vyrewatch-meiyerditch-12"]
 status = "gap"
 see = "npcs/vyrewatch_meiyerditch_12"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

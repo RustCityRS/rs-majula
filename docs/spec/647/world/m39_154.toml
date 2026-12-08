@@ -20,7 +20,7 @@ kind = "289"
 ref = "content/289/maps/n39_154.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rat"
 kind = "void"
 ref = "data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml@e235f58"
 
@@ -35,9 +35,10 @@ impl = "content/647/maps/l39_154.jm2:1"
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:46,41]; 289 [0:46,41]; Void [0:46,41]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2496-2559, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:46,41]; Void local x,z (level: prefix only where the Void row has a level field) [46,41 (line 3)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n39_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

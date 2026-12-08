@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "6b0586c393"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working-tree copy; e235f58 commit not checked, Bash unavailable) lines 109-112: id=smuggler_dungeoneering at (73,5317), (87,5317), (103,5317), (119,5317) = local (9,5), (23,5), (39,5), (55,5) in x 64-127, z 5312-5375. Lines 93-108 (z 5253-5301) and 113+ (z 5381+) fall outside the square. Rows have no level field. Numbers checked: 4, 9/5, 23/5, 39/5, 55/5, lines 109-112 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "f604cffc8c"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml at e235f58 (refs/heads/main in ~/src/void). Lines 109-112 are { id = \"smuggler_dungeoneering\", x = 73/87/103/119, y = 5317 }. Local x,z for mapsquare x 64-127, z 5312-5375 is 9,5 / 23,5 / 39,5 / 55,5, matching the claim. No level field on these rows. Grep for \"rand_smuggler\" across ~/src/void returns no matches. Numbers checked: 9, 5, 23, 39, 55, 64-127, 5312-5375, lines 109, 110, 111, 112, count 4. All match. Note: read from the working tree, not via git show, since Bash was unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

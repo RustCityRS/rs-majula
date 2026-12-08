@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-queen-of-snow-xmas-2007"
+claim_hash = "b440b3ba49"
+result = "ok"
+detail = "void data/activity/event/christmas/xmas_2007/xmas_2007.npc-spawns.toml line 2: queen_of_snow_xmas_2007 x=2655 y=5614 -> local 31,46 (2655-2624, 5614-5568). Count 1. Numbers checked: 1, 31, 46, line 2; bounds 2624-2687 / 5568-5631 are the square's own definition, and every row in the file lies within them (x 2640-2671, z 5583-5615). Void code, not dated; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snow-2-xmas-2007"
+claim_hash = "ab79171b8a"
+result = "ok"
+detail = "void xmas_2007.npc-spawns.toml line 35: snow_2_xmas_2007 x=2650 y=5589 -> local 26,21; line 36: x=2667 y=5613 -> local 43,45. Count 2. Numbers checked: 2, 26, 21, 43, 45, lines 35 and 36; all rows in file within bounds. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snow-imp-xmas-2007"
+claim_hash = "c5cb3d56e7"
+result = "ok"
+detail = "void xmas_2007.npc-spawns.toml lines 3-16, snow_imp_xmas_2007 (absolute -> local): L3 2640,5599->16,31; L4 2641,5592->17,24; L5 2642,5605->18,37; L6 2642,5615->18,47; L7 2647,5599->23,31; L8 2648,5584->24,16; L9 2654,5592->30,24; L10 2655,5602->31,34; L11 2657,5585->33,17; L12 2664,5600->40,32; L13 2665,5583->41,15; L14 2669,5589->45,21; L15 2670,5598->46,30; L16 2670,5614->46,46. Count 14. Numbers checked: 14 and all 28 coordinates in the claim match the converted values; bounds as above. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snow-xmas-2007"
+claim_hash = "e478078009"
+result = "ok"
+detail = "void xmas_2007.npc-spawns.toml lines 17-34, snow_xmas_2007 (absolute -> local): L17 2640,5602->16,34; L18 2640,5609->16,41; L19 2643,5587->19,19; L20 2643,5596->19,28; L21 2645,5607->21,39; L22 2648,5602->24,34; L23 2649,5595->25,27; L24 2655,5583->31,15; L25 2655,5598->31,30; L26 2656,5590->32,22; L27 2661,5595->37,27; L28 2662,5603->38,35; L29 2664,5586->40,18; L30 2666,5597->42,29; L31 2667,5607->43,39; L32 2668,5583->44,15; L33 2669,5591->45,23; L34 2671,5602->47,34. Count 18. Numbers checked: 18 and all 36 coordinates match; bounds as above. Void code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-xmas07-imp-snow-land-of-snow"
+claim_hash = "4fb85f58d5"
+result = "unsupported"
+detail = "Void data/activity/event/christmas/xmas_2007/xmas_2007.npc-spawns.toml@e235f58 has no row named xmas07_imp_snow_land_of_snow. It has 14 rows named snow_imp_xmas_2007 at exactly the claimed local tiles (lines 3-16: 16,31 17,24 18,37 18,47 23,31 24,16 30,24 31,34 33,17 40,32 41,15 45,21 46,30 46,46; world 2640,5599 through 2670,5614). The count of 14 matches. The source does not say the two ids are the same NPC, so the name claim is not supported. No level fields, so no level prefix applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas07-snow-in-wind"
+claim_hash = "2e2e27d7ef"
+result = "unsupported"
+detail = "Void data/activity/event/christmas/xmas_2007/xmas_2007.npc-spawns.toml@e235f58 has no row named xmas07_snow_in_wind. It has 18 rows named snow_xmas_2007 at exactly the claimed local tiles (lines 17-34: 16,34 16,41 19,19 19,28 21,39 24,34 25,27 31,15 31,30 32,22 37,27 38,35 40,18 42,29 43,39 44,15 45,23 47,34; world 2640,5602 through 2671,5602). The count of 18 matches. The source does not say the two ids are the same NPC, so the name claim is not supported. No level fields, so no level prefix applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas07-snow-invisible"
+claim_hash = "cdde716694"
+result = "unsupported"
+detail = "Void data/activity/event/christmas/xmas_2007/xmas_2007.npc-spawns.toml@e235f58 has no row named xmas07_snow_invisible. It has 2 rows named snow_2_xmas_2007 at exactly the claimed local tiles (line 35: 26,21 = world 2650,5589; line 36: 43,45 = world 2667,5613). The count of 2 matches. The source does not say the two ids are the same NPC, so the name claim is not supported. No level fields, so no level prefix applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-xmas07-snowqueen"
+claim_hash = "0405e29136"
+result = "unsupported"
+detail = "Void data/activity/event/christmas/xmas_2007/xmas_2007.npc-spawns.toml@e235f58 has no row named xmas07_snowqueen. It has 1 row named queen_of_snow_xmas_2007 at exactly the claimed local tile (line 2: 31,46 = world 2655,5614). The count of 1 matches. The source does not say the two ids are the same NPC, so the name claim is not supported. No level field, so no level prefix applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

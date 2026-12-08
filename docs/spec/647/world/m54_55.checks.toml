@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-ahoy-crone"
+claim_hash = "87d2b1eaad"
+result = "ok"
+detail = "void data/area/morytania/canifis/canifis.npc-spawns.toml@e235f58 line 58: { id = \"ahoy_crone\", x = 3461, y = 3558, members = true }. Only ahoy_crone row in the file, so Void count 1. Local = world - origin: 3461-3456 = 5, 3558-3520 = 38, giving 5,38 (line 58). No level field on the row, so no level prefix. Numbers: 3456/3519/3520/3583 are the mapsquare bounds from the claim (the source contains no bounds; they set the local conversion). Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-old-crone"
+claim_hash = "05f512bf6f"
+result = "ok"
+detail = "Void working-tree file data/area/morytania/canifis/canifis.npc-spawns.toml (read with Grep; not confirmed against e235f58 because Bash is disabled). Grep for 'crone' returns one spawn row, line 58: { id = \"ahoy_crone\", x = 3461, y = 3558, members = true }. The row has no level field, so no level prefix applies. No old_crone row exists in this file. Grep for old_crone across ~/src/void only hits ghosts_ahoy quest code and varbits, not spawn data. Local coords: 3461-3456 = 5, 3558-3520 = 38. The square bounds (3456-3519, 3520-3583) are the square definition and do not appear in the Void file; they are consistent with the row. Void is judged on content only, with no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"

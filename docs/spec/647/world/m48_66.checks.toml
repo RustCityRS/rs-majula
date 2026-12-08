@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-guard-stronghold-of-player-safety"
+claim_hash = "89724b3df5"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml line 2: guard_stronghold_of_player_safety x=3083 y=4246, no level field. Local = (3083-3072, 4246-4224) = (11,22). Only one row with this id in the file. In bounds. Read from working tree; e235f58 is on main, not checked against the tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinch-jailmate-stronghold-of-player-safety"
+claim_hash = "7ca5be282d"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 3: gublinch_jailmate_stronghold_of_player_safety x=3085 y=4230 direction WEST, no level field. Local = (13,6). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinch-jailmate-stronghold-of-player-safety-2"
+claim_hash = "59775dd4b1"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 6: gublinch_jailmate_stronghold_of_player_safety_2 x=3079 y=4245 direction EAST, no level field. Local = (7,21). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinch-jailmate-stronghold-of-player-safety-3"
+claim_hash = "97ceabf986"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 7: gublinch_jailmate_stronghold_of_player_safety_3 x=3077 y=4229 direction EAST, no level field. Local = (5,5). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinch-jailmate-stronghold-of-player-safety-4"
+claim_hash = "d8fdb13caf"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 8: gublinch_jailmate_stronghold_of_player_safety_4 x=3085 y=4235 direction EAST, no level field. Local = (13,11). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinch-jailmate-stronghold-of-player-safety-5"
+claim_hash = "44a6e55348"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 9: gublinch_jailmate_stronghold_of_player_safety_5 x=3085 y=4240 direction WEST, no level field. Local = (13,16). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinchette-jailmate-stronghold-of-player-safety"
+claim_hash = "0004317ba7"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 4: gublinchette_jailmate_stronghold_of_player_safety x=3081 y=4252 direction SOUTH_EAST, no level field. Local = (9,28). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gublinchette-jailmate-stronghold-of-player-safety-2"
+claim_hash = "0913f3801b"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 5: gublinchette_jailmate_stronghold_of_player_safety_2 x=3078 y=4240 direction EAST, no level field. Local = (6,16). One row in file. In bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-sops-guardian"
+claim_hash = "0139d83381"
+result = "ok"
+detail = "Void data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml line 2: { id = \"guard_stronghold_of_player_safety\", x = 3083, y = 4246 }, no level field. Local = [3083-3072, 4246-4224] = [11,22]. Grep for \"sops_\" in ~/src/void returns no matches. Checked the working-tree copy; commit e235f58 was not checked (no shell access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-1-working-out"
+claim_hash = "9f4cbfb75f"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 3: { id = \"gublinch_jailmate_stronghold_of_player_safety\", x = 3085, y = 4230, direction = \"WEST\" }, no level field. Local = [13,6]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-2-scared"
+claim_hash = "fcd39e7a40"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 4: { id = \"gublinchette_jailmate_stronghold_of_player_safety\", x = 3081, y = 4252, direction = \"SOUTH_EAST\" }, no level field. Local = [9,28]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-3-clinking-cup"
+claim_hash = "b457f411b7"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 5: { id = \"gublinchette_jailmate_stronghold_of_player_safety_2\", x = 3078, y = 4240, direction = \"EAST\" }, no level field. Local = [6,16]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-4-trying-to-break-bars"
+claim_hash = "6f87bf35f7"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 6: { id = \"gublinch_jailmate_stronghold_of_player_safety_2\", x = 3079, y = 4245, direction = \"EAST\" }, no level field. Local = [7,21]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-5-charging-at-bars"
+claim_hash = "5815c2790d"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 7: { id = \"gublinch_jailmate_stronghold_of_player_safety_3\", x = 3077, y = 4229, direction = \"EAST\" }, no level field. Local = [5,5]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-6-digging-with-a-spoon"
+claim_hash = "ba55750d67"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 8: { id = \"gublinch_jailmate_stronghold_of_player_safety_4\", x = 3085, y = 4235, direction = \"EAST\" }, no level field. Local = [13,11]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-prisoner-7-steve-mcqueen"
+claim_hash = "55297b4f23"
+result = "ok"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml line 9: { id = \"gublinch_jailmate_stronghold_of_player_safety_5\", x = 3085, y = 4240, direction = \"WEST\" }, no level field. Local = [13,16]. Grep for \"sops_\" in ~/src/void returns no matches. Working-tree copy; commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

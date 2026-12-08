@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-thormac"
+claim_hash = "85f15609fb"
+result = "ok"
+detail = "289 content/289/maps/n42_53.jm2 line 3: '3 14 13: thormac' = level 3, x 14, z 13. Matches the claimed 1 spawn at 3:14,13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-raccoon-brown"
+claim_hash = "eb6df99ea0"
+result = "ok"
+detail = "289 content/289/maps/n42_53.jm2 lines 1-3 are unicorn (0 12 31), unicorn (0 12 50), thormac (3 14 13): no baby_raccoon_brown. Void data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml@e235f58 lines 4 and 5 are baby_raccoon_brown at 2719,3443 and 2724,3440, which are local 31,51 and 36,48 with origin 2688,3392. Both inside bounds, count 2 matches, no level field. Numbers checked: 2688, 2751, 3392, 3455, 2, 31, 51, 36, 48, lines 4, 5. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-raccoon-red"
+claim_hash = "5857446d64"
+result = "ok"
+detail = "289 n42_53.jm2 has no baby_raccoon_red (lines 1-3 are unicorn, unicorn, thormac). Void sorcerers_tower.npc-spawns.toml@e235f58 line 6 is baby_raccoon_red at 2721,3449, which is local 33,57. Inside bounds, count 1 matches, no level field. Numbers checked: 33, 57, 1, line 6, bounds. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-grey"
+claim_hash = "b246522f94"
+result = "ok"
+detail = "289 n42_53.jm2 has no baby_squirrel_grey (lines 1-3 are unicorn, unicorn, thormac). Void sorcerers_tower.npc-spawns.toml@e235f58 lines 8 and 9 are baby_squirrel_grey at 2720,3420 and 2731,3419, which are local 32,28 and 43,27. Inside bounds, count 2 matches, no level field. Numbers checked: 32, 28, 43, 27, 2, lines 8, 9. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-orange"
+claim_hash = "5c9c177878"
+result = "ok"
+detail = "289 n42_53.jm2 has no baby_squirrel_orange (lines 1-3 are unicorn, unicorn, thormac). Void sorcerers_tower.npc-spawns.toml@e235f58 lines 10 and 11 are baby_squirrel_orange at 2725,3426 and 2728,3424, which are local 37,34 and 40,32. Inside bounds, count 2 matches, no level field. Numbers checked: 37, 34, 40, 32, 2, lines 10, 11. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-squirrel-white"
+claim_hash = "83097fe33c"
+result = "ok"
+detail = "289 n42_53.jm2 has no baby_squirrel_white (lines 1-3 are unicorn, unicorn, thormac). Void sorcerers_tower.npc-spawns.toml@e235f58 line 7 is baby_squirrel_white at 2728,3415, which is local 40,23. Inside bounds, count 1 matches, no level field. Numbers checked: 40, 23, 1, line 7. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-geoffrey-sorcerers-tower"
+claim_hash = "1c9a4e4985"
+result = "ok"
+detail = "289 n42_53.jm2 has no geoffrey_sorcerers_tower (lines 1-3 are unicorn, unicorn, thormac). Void sorcerers_tower.npc-spawns.toml@e235f58 line 12 is geoffrey_sorcerers_tower at 2744,3443, which is local 56,51. Inside bounds, count 1 matches, no level field. Numbers checked: 56, 51, 1, line 12. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ignatius"
+claim_hash = "3f7c96ea4a"
+result = "ok"
+detail = "Void sorcerers_tower.npc-spawns.toml line 3: ignatius x=2719,y=3431 -> local 31,39 (2719-2688, 3431-3392); the only ignatius row, so count 1. Line 3 matches. 289 n42_53.jm2 has no ignatius; its only entry at 31 is line 1 (0 12 31: unicorn), which is a different tile and a different NPC. Numbers 1, 31, 39, line 3 match; bounds 2688/3392 come from the claim header, not the source lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "22dac0e4a1"
+result = "ok"
+detail = "289 n42_53.jm2 line 1 (0 12 31: unicorn) and line 2 (0 12 50: unicorn) give 2 unicorns. Void sorcerers_tower.npc-spawns.toml line 13 unicorn x=2700,y=3423 -> local 12,31 and line 14 unicorn x=2700,y=3442 -> local 12,50 give 2. Numbers 2, 12, 31, 50, 0, lines 13 and 14 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "6fbb645378"
+result = "ok"
+detail = "289 o42_53.jm2 line 1 (0 12 15: knife 1) gives one knife at level 0, x 12, z 15. Void sorcerers_tower.item-spawns.toml line 3 knife x=2700,y=3407 -> local 12,15, delay = 100, count 1. Numbers 1, 12, 15, 0, 100, line 3 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-geoffrey"
+claim_hash = "0db365abdd"
+result = "ok"
+detail = "289 content/289/maps/n42_53.jm2 lines 1-3 are '0 12 31: unicorn', '0 12 50: unicorn', '3 14 13: thormac'; no geoffrey row. Void data/area/kandarin/seers_village/sorcerers_tower/sorcerers_tower.npc-spawns.toml line 12 is geoffrey_sorcerers_tower at 2744,3443 = local 56,51 (no level field); no row named geoffrey. Grep of void data finds no bare 'geoffrey' id. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-2"
+claim_hash = "2e3b8311c1"
+result = "ok"
+detail = "289 n42_53.jm2 has no hunting_baby_raccoon_2 row (only unicorn x2, thormac). Void sorcerers_tower.npc-spawns.toml line 4 baby_raccoon_brown 2719,3443 = 31,51; line 5 baby_raccoon_brown 2724,3440 = 36,48; no hunting_baby_raccoon_2 anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-raccoon-3"
+claim_hash = "e35d811db7"
+result = "ok"
+detail = "289 n42_53.jm2 has no hunting_baby_raccoon_3 row. Void sorcerers_tower.npc-spawns.toml line 6 baby_raccoon_red 2721,3449 = 33,57; no hunting_baby_raccoon_3 anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-3"
+claim_hash = "3715ea4083"
+result = "ok"
+detail = "289 n42_53.jm2 has no hunting_baby_squirrel_3 row. Void sorcerers_tower.npc-spawns.toml line 7 baby_squirrel_white 2728,3415 = 40,23; no hunting_baby_squirrel_3 anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-4"
+claim_hash = "2ed63402a8"
+result = "ok"
+detail = "289 n42_53.jm2 has no hunting_baby_squirrel_4 row. Void sorcerers_tower.npc-spawns.toml line 8 baby_squirrel_grey 2720,3420 = 32,28 and line 9 baby_squirrel_grey 2731,3419 = 43,27; no hunting_baby_squirrel_4 anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-squirrel-5"
+claim_hash = "251458b07a"
+result = "ok"
+detail = "289 n42_53.jm2 has no hunting_baby_squirrel_5 row. Void sorcerers_tower.npc-spawns.toml line 10 baby_squirrel_orange 2725,3426 = 37,34 and line 11 baby_squirrel_orange 2728,3424 = 40,32; no hunting_baby_squirrel_5 anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skillcapes-firemaster"
+claim_hash = "5d2d240560"
+result = "ok"
+detail = "289 n42_53.jm2 has no skillcapes_firemaster row. Void sorcerers_tower.npc-spawns.toml line 3 ignatius 2719,3431 = 31,39; no skillcapes_firemaster anywhere in void data. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thormac-sorcerers-tower"
+claim_hash = "84dfada809"
+result = "ok"
+detail = "289 n42_53.jm2 line 3 '3 14 13: thormac' is the only thormac row (1 row, level 3, 14,13); no thormac_sorcerers_tower row. Void sorcerers_tower.npc-spawns.toml line 2 thormac_sorcerers_tower 2702,3405 level = 3 = 14,13, the only Void row with that id in this square; all Void rows in this file lie within x 2688-2751, z 3392-3455. Read from the working tree; pinned e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

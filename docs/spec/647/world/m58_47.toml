@@ -15,7 +15,52 @@ kind = "cache"
 ref = "loc:dugupsoil4_sandfloor"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crab-mos-le-harmless"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-mosquito"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-crab"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-jungle-horror-guard"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-monkey"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-mosquito"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-harmless-island-snake"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-horror"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-mos-le-harmless"
+kind = "void"
+ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake-mos-le-harmless"
 kind = "void"
 ref = "data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml@e235f58"
 
@@ -30,94 +75,104 @@ impl = "content/647/maps/l58_47.jm2:1"
 [[facts]]
 id = "npc-crab-mos-le-harmless"
 section = "spawns"
-claim = "Spawns of crab_mos_le_harmless: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:6,46 0:14,55 0:16,51 0:23,50 0:25,44 0:25,54 +10]"
-sources = ["void-npc"]
+claim = "Spawns of crab_mos_le_harmless inside this mapsquare (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,46 (line 109) 14,55 (line 110) 16,51 (line 111) 23,50 (line 112) 25,44 (line 113) 25,54 (line 114) 29,48 (line 115) 30,58 (line 116) 43,39 (line 117) 44,48 (line 118) 46,54 (line 119) 52,34 (line 120) 52,45 (line 121) 52,51 (line 122) 57,39 (line 123) 60,53 (line 124)]"
+sources = ["void-npc-crab-mos-le-harmless"]
 status = "gap"
 see = "npcs/crab_mos_le_harmless"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-mosquito"
 section = "spawns"
-claim = "Spawns of giant_mosquito: 647 file 0, Void 21. Tiles (level:x,z): 647 none; Void [0:17,37 0:18,36 0:18,39 0:22,37 0:23,37 0:24,42 +15]"
-sources = ["void-npc"]
+claim = "Spawns of giant_mosquito inside this mapsquare (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares): Void 21. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,37 (line 143) 18,36 (line 144) 18,39 (line 145) 22,37 (line 146) 23,37 (line 147) 24,42 (line 148) 28,25 (line 149) 29,27 (line 150) 29,45 (line 151) 30,11 (line 152) 30,27 (line 153) 30,45 (line 154) 33,18 (line 155) 34,17 (line 156) 35,19 (line 157) 43,21 (line 158) 47,18 (line 159) 48,19 (line 160) 54,28 (line 161) 54,29 (line 162) +1 more]"
+sources = ["void-npc-giant-mosquito"]
 status = "gap"
 see = "npcs/giant_mosquito"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-harmless-island-crab"
 section = "spawns"
-claim = "Spawns of harmless_island_crab: 647 file 16. Tiles (level:x,z): 647 [0:6,46 0:14,55 0:16,51 0:23,50 0:25,44 0:25,54 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named harmless_island_crab; it has rows named crab_mos_le_harmless (not harmless_island_crab) at Void local x,z (level: prefix only where the Void row has a level field) [6,46 (line 109) 14,55 (line 110) 16,51 (line 111) 23,50 (line 112) 25,44 (line 113) 25,54 (line 114) 29,48 (line 115) 30,58 (line 116) 43,39 (line 117) 44,48 (line 118) 46,54 (line 119) 52,34 (line 120) 52,45 (line 121) 52,51 (line 122) 57,39 (line 123) 60,53 (line 124)]"
+sources = ["void-npc-harmless-island-crab"]
+status = "gap"
 see = "npcs/harmless_island_crab"
 impl = "content/647/maps/n58_47.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:6,46 0:14,55 0:16,51 0:23,50 0:25,44 0:25,54 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-harmless-island-jungle-horror-guard"
 section = "spawns"
-claim = "Spawns of harmless_island_jungle_horror_guard: 647 file 36. Tiles (level:x,z): 647 [0:1,16 0:2,29 0:5,28 0:6,21 0:10,32 0:14,3 +30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named harmless_island_jungle_horror_guard; it has rows named jungle_horror (not harmless_island_jungle_horror_guard) at Void local x,z (level: prefix only where the Void row has a level field) [1,16 (line 195) 2,29 (line 196) 5,28 (line 197) 6,21 (line 198) 10,32 (line 199) 14,3 (line 200) 16,13 (line 201) 17,24 (line 202) 18,7 (line 203) 18,20 (line 204) 19,15 (line 205) 20,9 (line 206) 20,29 (line 207) 24,11 (line 208) 24,34 (line 209) 27,27 (line 210) 29,29 (line 211) 29,34 (line 212) 37,42 (line 213) 39,16 (line 214) +16 more]"
+sources = ["void-npc-harmless-island-jungle-horror-guard"]
+status = "gap"
 see = "npcs/harmless_island_jungle_horror_guard"
 impl = "content/647/maps/n58_47.jm2:1"
+note = "ours (647 spawn file, impl): 36 at [0:1,16 0:2,29 0:5,28 0:6,21 0:10,32 0:14,3 +30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-harmless-island-monkey"
 section = "spawns"
-claim = "Spawns of harmless_island_monkey: 647 file 7. Tiles (level:x,z): 647 [0:0,35 0:8,21 0:31,6 0:36,40 0:42,25 0:46,13 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named harmless_island_monkey; it has rows named monkey_mos_le_harmless (not harmless_island_monkey) at Void local x,z (level: prefix only where the Void row has a level field) [0,35 (line 88) 8,21 (line 89) 31,6 (line 90) 36,40 (line 91) 42,25 (line 92) 46,13 (line 93) 62,31 (line 94)]"
+sources = ["void-npc-harmless-island-monkey"]
+status = "gap"
 see = "npcs/harmless_island_monkey"
 impl = "content/647/maps/n58_47.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:0,35 0:8,21 0:31,6 0:36,40 0:42,25 0:46,13 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-harmless-island-mosquito"
 section = "spawns"
-claim = "Spawns of harmless_island_mosquito: 647 file 21. Tiles (level:x,z): 647 [0:17,37 0:18,36 0:18,39 0:22,37 0:23,37 0:24,42 +15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named harmless_island_mosquito; it has rows named giant_mosquito (not harmless_island_mosquito) at Void local x,z (level: prefix only where the Void row has a level field) [17,37 (line 143) 18,36 (line 144) 18,39 (line 145) 22,37 (line 146) 23,37 (line 147) 24,42 (line 148) 28,25 (line 149) 29,27 (line 150) 29,45 (line 151) 30,11 (line 152) 30,27 (line 153) 30,45 (line 154) 33,18 (line 155) 34,17 (line 156) 35,19 (line 157) 43,21 (line 158) 47,18 (line 159) 48,19 (line 160) 54,28 (line 161) 54,29 (line 162) +1 more]"
+sources = ["void-npc-harmless-island-mosquito"]
+status = "gap"
 see = "npcs/harmless_island_mosquito"
 impl = "content/647/maps/n58_47.jm2:1"
+note = "ours (647 spawn file, impl): 21 at [0:17,37 0:18,36 0:18,39 0:22,37 0:23,37 0:24,42 +15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-harmless-island-snake"
 section = "spawns"
-claim = "Spawns of harmless_island_snake: 647 file 5. Tiles (level:x,z): 647 [0:10,6 0:10,40 0:32,40 0:41,30 0:43,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named harmless_island_snake; it has rows named snake_mos_le_harmless (not harmless_island_snake) at Void local x,z (level: prefix only where the Void row has a level field) [10,6 (line 75) 10,40 (line 76) 32,40 (line 77) 41,30 (line 78) 43,8 (line 79)]"
+sources = ["void-npc-harmless-island-snake"]
+status = "gap"
 see = "npcs/harmless_island_snake"
 impl = "content/647/maps/n58_47.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:10,6 0:10,40 0:32,40 0:41,30 0:43,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jungle-horror"
 section = "spawns"
-claim = "Spawns of jungle_horror: 647 file 0, Void 36. Tiles (level:x,z): 647 none; Void [0:1,16 0:2,29 0:5,28 0:6,21 0:10,32 0:14,3 +30]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_horror inside this mapsquare (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares): Void 36. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,16 (line 195) 2,29 (line 196) 5,28 (line 197) 6,21 (line 198) 10,32 (line 199) 14,3 (line 200) 16,13 (line 201) 17,24 (line 202) 18,7 (line 203) 18,20 (line 204) 19,15 (line 205) 20,9 (line 206) 20,29 (line 207) 24,11 (line 208) 24,34 (line 209) 27,27 (line 210) 29,29 (line 211) 29,34 (line 212) 37,42 (line 213) 39,16 (line 214) +16 more]"
+sources = ["void-npc-jungle-horror"]
 status = "gap"
 see = "npcs/jungle_horror"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-mos-le-harmless"
 section = "spawns"
-claim = "Spawns of monkey_mos_le_harmless: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:0,35 0:8,21 0:31,6 0:36,40 0:42,25 0:46,13 +1]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_mos_le_harmless inside this mapsquare (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,35 (line 88) 8,21 (line 89) 31,6 (line 90) 36,40 (line 91) 42,25 (line 92) 46,13 (line 93) 62,31 (line 94)]"
+sources = ["void-npc-monkey-mos-le-harmless"]
 status = "gap"
 see = "npcs/monkey_mos_le_harmless"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake-mos-le-harmless"
 section = "spawns"
-claim = "Spawns of snake_mos_le_harmless: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:10,6 0:10,40 0:32,40 0:41,30 0:43,8]"
-sources = ["void-npc"]
+claim = "Spawns of snake_mos_le_harmless inside this mapsquare (world x 3712-3775, z 3008-3071; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,6 (line 75) 10,40 (line 76) 32,40 (line 77) 41,30 (line 78) 43,8 (line 79)]"
+sources = ["void-npc-snake-mos-le-harmless"]
 status = "gap"
 see = "npcs/snake_mos_le_harmless"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

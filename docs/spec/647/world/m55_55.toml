@@ -100,7 +100,62 @@ kind = "cache"
 ref = "loc:fenk_stairs_lv1_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dr-fenkenstrain"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dr-fenkenstrain-hidden"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-creature"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-creature-released"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-fenkenstrain"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-fenkenstrain-in-tower"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenk-gardener-multi-2"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fenkenstrains-monster"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gardener-ghost"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lord-rologarth"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-fenkenstrains-castle"
+kind = "void"
+ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-morytania-north"
 kind = "void"
 ref = "data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml@e235f58"
 
@@ -205,113 +260,125 @@ impl = "content/647/maps/l55_55.jm2:1"
 [[facts]]
 id = "npc-dr-fenkenstrain"
 section = "spawns"
-claim = "Spawns of dr_fenkenstrain: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,30]"
-sources = ["void-npc"]
+claim = "Spawns of dr_fenkenstrain inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 5)]"
+sources = ["void-npc-dr-fenkenstrain"]
 status = "gap"
 see = "npcs/dr_fenkenstrain"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dr-fenkenstrain-hidden"
 section = "spawns"
-claim = "Spawns of dr_fenkenstrain_hidden: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:29,35]"
-sources = ["void-npc"]
+claim = "Spawns of dr_fenkenstrain_hidden inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:29,35 (line 6)]"
+sources = ["void-npc-dr-fenkenstrain-hidden"]
 status = "gap"
 see = "npcs/dr_fenkenstrain_hidden"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fenk-creature"
 section = "spawns"
-claim = "Spawns of fenk_creature: 647 file 1. Tiles (level:x,z): 647 [2:27,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named fenk_creature; it has rows named fenkenstrains_monster (not fenk_creature) at Void local x,z (level: prefix only where the Void row has a level field) [2:27,35 (line 7)]"
+sources = ["void-npc-fenk-creature"]
+status = "gap"
 see = "npcs/fenk_creature"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:27,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-creature-released"
 section = "spawns"
-claim = "Spawns of fenk_creature_released: 647 file 1. Tiles (level:x,z): 647 [0:32,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named fenk_creature_released; it has rows named lord_rologarth (not fenk_creature_released) at Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 8)]"
+sources = ["void-npc-fenk-creature-released"]
+status = "gap"
 see = "npcs/fenk_creature_released"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-fenkenstrain"
 section = "spawns"
-claim = "Spawns of fenk_fenkenstrain: 647 file 1. Tiles (level:x,z): 647 [0:31,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named fenk_fenkenstrain; it has rows named dr_fenkenstrain (not fenk_fenkenstrain) at Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 5)]"
+sources = ["void-npc-fenk-fenkenstrain"]
+status = "gap"
 see = "npcs/fenk_fenkenstrain"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-fenkenstrain-in-tower"
 section = "spawns"
-claim = "Spawns of fenk_fenkenstrain_in_tower: 647 file 1. Tiles (level:x,z): 647 [2:29,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named fenk_fenkenstrain_in_tower; it has rows named dr_fenkenstrain_hidden (not fenk_fenkenstrain_in_tower) at Void local x,z (level: prefix only where the Void row has a level field) [2:29,35 (line 6)]"
+sources = ["void-npc-fenk-fenkenstrain-in-tower"]
+status = "gap"
 see = "npcs/fenk_fenkenstrain_in_tower"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:29,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenk-gardener-multi-2"
 section = "spawns"
-claim = "Spawns of fenk_gardener_multi_2: 647 file 1. Tiles (level:x,z): 647 [0:31,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named fenk_gardener_multi_2; it has rows named gardener_ghost (not fenk_gardener_multi_2) at Void local x,z (level: prefix only where the Void row has a level field) [31,41 (line 4)]"
+sources = ["void-npc-fenk-gardener-multi-2"]
+status = "gap"
 see = "npcs/fenk_gardener_multi_2"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fenkenstrains-monster"
 section = "spawns"
-claim = "Spawns of fenkenstrains_monster: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:27,35]"
-sources = ["void-npc"]
+claim = "Spawns of fenkenstrains_monster inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:27,35 (line 7)]"
+sources = ["void-npc-fenkenstrains-monster"]
 status = "gap"
 see = "npcs/fenkenstrains_monster"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gardener-ghost"
 section = "spawns"
-claim = "Spawns of gardener_ghost: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,41]"
-sources = ["void-npc"]
+claim = "Spawns of gardener_ghost inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,41 (line 4)]"
+sources = ["void-npc-gardener-ghost"]
 status = "gap"
 see = "npcs/gardener_ghost"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lord-rologarth"
 section = "spawns"
-claim = "Spawns of lord_rologarth: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,30]"
-sources = ["void-npc"]
+claim = "Spawns of lord_rologarth inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,30 (line 8)]"
+sources = ["void-npc-lord-rologarth"]
 status = "gap"
 see = "npcs/lord_rologarth"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-musician-fenkenstrains-castle"
 section = "spawns"
-claim = "Spawns of musician_fenkenstrains_castle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:62,4]"
-sources = ["void-npc"]
+claim = "Spawns of musician_fenkenstrains_castle inside this mapsquare (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [62,4 (line 3)]"
+sources = ["void-npc-musician-fenkenstrains-castle"]
 status = "gap"
 see = "npcs/musician_fenkenstrains_castle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-morytania-north"
 section = "spawns"
-claim = "Spawns of rest_musician_morytania_north: 647 file 1. Tiles (level:x,z): 647 [0:62,4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named rest_musician_morytania_north; it has rows named musician_fenkenstrains_castle (not rest_musician_morytania_north) at Void local x,z (level: prefix only where the Void row has a level field) [62,4 (line 3)]"
+sources = ["void-npc-rest-musician-morytania-north"]
+status = "gap"
 see = "npcs/rest_musician_morytania_north"
 impl = "content/647/maps/n55_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:62,4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

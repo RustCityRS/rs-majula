@@ -1,0 +1,170 @@
+[[checks]]
+fact = "npc-mort-myre-gate-guard"
+claim_hash = "36119a474b"
+result = "ok"
+detail = "289 content/289/maps/n53_54.jm2 line 28: 0 52 3: mort_myre_gate_guard; only mort_myre_gate_guard line in the file, so 1 spawn at level 0 (52,3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperiltrappedmonk"
+claim_hash = "ca38405e6f"
+result = "ok"
+detail = "s289-n content/289/maps/n53_54.jm2 line 34 '2 25 33: priestperiltrappedmonk' (level 2, local x 25, z 33). Matches claim: 289 count 1 at 2:25,33. The 289 map is a later-code source, judged on its content only. The spawn is inside the mapsquare."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-leech"
+claim_hash = "545a921d16"
+result = "ok"
+detail = "s289-n content/289/maps/n53_54.jm2 line 6 '0 21 58: vampire_leech' (level 0, local x 21, z 58). Matches claim: 289 count 1 at 0:21,58. The spawn is inside the mapsquare. The claim cites no Void source, and no vampire_leech spawn turned up in the Void spawn data searched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-blaze-sharpeye-paterdomus-temple"
+claim_hash = "4042b24f74"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml line 8: blaze_sharpeye_paterdomus_temple at x=3394,y=3469 -> local 2,13; 1 row in square. 289 n53_54.jm2 has no spawn with this name (its entries are unnamed-by-id monsters such as ghoul). Numbers 1, line 8, 2, 13 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dead-monk-paterdomus-temple"
+claim_hash = "308ba663f8"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml line 6: dead_monk_paterdomus_temple at x=3401,y=3492 -> local 9,36; 1 row in square. 289 n53_54.jm2 has no spawn with this name. Numbers 1, line 6, 9, 36 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghoul"
+claim_hash = "1055bdc9fa"
+result = "ok"
+detail = "289 n53_54.jm2: 21 ghoul lines (lines 4,5,7,10-27), first six tiles 0:20,56 0:20,59 0:22,56 0:23,62 0:24,53 0:24,55, remaining 15 as claimed. Void canifis.npc-spawns.toml: 22 ghoul rows (lines 35-44 and 46-57), all inside the square; local tiles match the claim for lines 46-57, 35-42, and the two extra rows are lines 43 (41,12) and 44 (42,8). Counts 21, 22, +15, +2 match. The two sources differ at local 21,58: 289 has vampire_leech there, Void has a ghoul (line 48). The claim does not assert this difference. Implementation gap note is not a claim about the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hiylik-myna"
+claim_hash = "e776e7fc26"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml line 4: hiylik_myna at x=3440,y=3486 -> local 48,30; 1 row in square. 289 n53_54.jm2 has no spawn named hiylik_myna. Numbers 1, 48, 30, line 4 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mercenary-adventurer"
+claim_hash = "c9a7d5fb48"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml line 2: mercenary_adventurer at x=3439,y=3486 -> local 47,30; 1 row in square. 289 n53_54.jm2 has no spawn named mercenary_adventurer. Numbers 1, 47, 30, line 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-paterdomus-temple"
+claim_hash = "0b7fd8d323"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml line 5: monk_paterdomus_temple at x=3402,y=3492 -> local 10,36; 1 row in square. 289 n53_54.jm2 has no spawn named monk_paterdomus_temple. Numbers 1, 10, 36, line 5 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperilevilmonk1"
+claim_hash = "55edab7bf3"
+result = "ok"
+detail = "289 n53_54.jm2 lines 1,2,30,31 name priestperilevilmonk1 (4 spawns) at 0:18,28 0:18,37 1:20,33 1:22,31. Void data/quest/members/priest_in_peril/priest_in_peril.npc-spawns.toml@e235f58 lines 4-7 are 4 rows: line 4 (3409,3484) = 17,28 level 0; line 5 (3409,3493) = 17,37 level 0; line 6 (3414,3487 level=1) = 1:22,31; line 7 (3412,3489 level=1) = 1:20,33. Counts 4 and 4, all coordinates and line numbers match. Local = world minus (3392,3456)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperilevilmonk2"
+claim_hash = "1995fff646"
+result = "ok"
+detail = "289 n53_54.jm2 lines 9,29,32 name priestperilevilmonk2 (3 spawns) at 0:23,33 1:19,29 1:23,33. Void priest_in_peril.npc-spawns.toml@e235f58 lines 8,9,10: line 8 (3415,3489) = 23,33 level 0; line 9 (3411,3485 level=1) = 1:19,29; line 10 (3414,3489 level=1) = 1:22,33. Counts 3 and 3, all coordinates and line numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperilevilmonk3"
+claim_hash = "b4aac04482"
+result = "ok"
+detail = "289 n53_54.jm2 lines 3,8,33 name priestperilevilmonk3 (3 spawns) at 0:19,33 0:23,29 1:24,35. Void priest_in_peril.npc-spawns.toml@e235f58 lines 11,12,13: line 11 (3411,3489) = 19,33 level 0; line 12 (3415,3485) = 23,29 level 0; line 13 (3416,3491 level=1) = 1:24,35. Counts 3 and 3, all coordinates and line numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priestperiltrappedmonk-vis"
+claim_hash = "00094a560f"
+result = "ok"
+detail = "Void priest_in_peril.npc-spawns.toml@e235f58 line 14: priestperiltrappedmonk_vis at 3416,3488 level=2 = local 24,32 level 2; it is the only Void row with that name, count 1. 289 n53_54.jm2 has no priestperiltrappedmonk_vis; the only trapped-monk line is line 34, priestperiltrappedmonk (no _vis) at 2:25,33. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-ardougne"
+claim_hash = "eb33282f51"
+result = "ok"
+detail = "289 n53_54.jm2: no line named tool_leprechaun_ardougne. Void paterdomus_temple.npc-spawns.toml@e235f58 line 7: tool_leprechaun_ardougne at 3449,3474 = local 57,18, count 1 inside the square. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-devious-monk-dead"
+claim_hash = "48e9295d11"
+result = "ok"
+detail = "289 content/289/maps/n53_54.jm2 has 34 spawn lines and none is named devious_monk_dead. Void paterdomus_temple.npc-spawns.toml line 6 is dead_monk_paterdomus_temple at x=3401, y=3492, which is local 9,36 (3401-3392, 3492-3456). Void has no devious_monk_* row. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-devious-monk-hooded"
+claim_hash = "eadab2abb2"
+result = "ok"
+detail = "289 n53_54.jm2 has no spawn named devious_monk_hooded. Void paterdomus_temple.npc-spawns.toml line 5 is monk_paterdomus_temple at x=3402, y=3492, which is local 10,36. Void has no devious_monk_* row. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-swamp"
+claim_hash = "967e7dbd9d"
+result = "ok"
+detail = "289 n53_54.jm2 has no spawn named farming_tools_leprechaun_swamp. Void paterdomus_temple.npc-spawns.toml line 7 is tool_leprechaun_ardougne at x=3449, y=3474, which is local 57,18. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firedup-tender1"
+claim_hash = "f8b601f66c"
+result = "ok"
+detail = "289 n53_54.jm2 has no spawn named firedup_tender1. Void paterdomus_temple.npc-spawns.toml line 8 is blaze_sharpeye_paterdomus_temple at x=3394, y=3469, which is local 2,13. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-multi-ivan-hidden"
+claim_hash = "d88e4013b9"
+result = "ok"
+detail = "289 n53_54.jm2 has no spawn named myq4_multi_ivan_hidden. Void paterdomus_temple.npc-spawns.toml line 2 is mercenary_adventurer at x=3439, y=3486, which is local 47,30. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ramble-priest"
+claim_hash = "0977cfd56f"
+result = "ok"
+detail = "289 n53_54.jm2 has no spawn named ramble_priest. Void paterdomus_temple.npc-spawns.toml line 4 is hiylik_myna at x=3440, y=3486, which is local 48,30. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ulizius"
+claim_hash = "1051b344cc"
+result = "ok"
+detail = "Void paterdomus_temple.npc-spawns.toml has 7 rows, all inside this square; ulizius is 1 row at line 3, x=3444, y=3459, which is local 52,3. The 289 n53_54.jm2 line 28 is 0 52 3: mort_myre_gate_guard, the only row at that tile, and has no ulizius spawn. Void commit e235f58 not checked (Bash disabled); working-tree copy read."
+checked = "2026-12-08"
+by = "haiku-5.5"

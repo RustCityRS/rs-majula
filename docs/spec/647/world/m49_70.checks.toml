@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-gus-swept-away"
+claim_hash = "be9c267a6f"
+result = "ok"
+detail = "Void data/quest/free/swept_away/swept_away.npc-spawns.toml line 10: { id = \"gus_swept_away\", x = 3167, y = 4516 }. Only one gus_swept_away row in the file. Local tile: 3167-3136 = 31, 4516-4480 = 36, so [31,36] matches the claim. Void row has no level field, so no level prefix. Numbers checked: count 1 (one row), local x 31, local z 36, line 10 (all match). Working tree of ~/src/void, not commit e235f58 (Bash unavailable to check the commit)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-swept-gus"
+claim_hash = "4e979d9ac0"
+result = "ok"
+detail = "Void file data/quest/free/swept_away/swept_away.npc-spawns.toml, line 10: { id = \"gus_swept_away\", x = 3167, y = 4516 }. No row named swept_gus exists in the file (the only gus row is gus_swept_away). Local coords: 3167-3136 = 31, 4516-4480 = 36, which lies inside the square (x 3136-3199, z 4480-4543). The file has no level field, so no level prefix applies. Caveat: this was read from the working tree, not the pinned commit e235f58, because Bash is disabled and I could not run git show on that commit. No revid or upload date applies (void code source)."
+checked = "2026-12-08"
+by = "haiku-5.5"

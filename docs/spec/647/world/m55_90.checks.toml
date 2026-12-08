@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-captain-marlin-red-raktuber"
+claim_hash = "974ac6c2b6"
+result = "ok"
+detail = "void data/quest/members/hunt_for_red_raktuber/red_raktuber.npc-spawns.toml line 2: { id = 'captain_marlin_red_raktuber', x = 3570, y = 5802, level = 1 }; one row only. Local x = 3570-3520 = 50, local z = 5802-5760 = 42, level 1. Numbers checked: count 1, x 50, z 42, level 1, line 2, bounds 3520/3583/5760/5823. Not checked: commit e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-peng-rak-penguin-sub-captain"
+claim_hash = "e9c5c9371a"
+result = "ok"
+detail = "void data/quest/members/hunt_for_red_raktuber/red_raktuber.npc-spawns.toml line 2: { id = \"captain_marlin_red_raktuber\", x = 3570, y = 5802, level = 1 }. The file has one row (lines 1-3). Local coords: 3570-3520 = 50, 5802-5760 = 42, so [1:50,42] matches; level = 1 gives the '1:' prefix. Grep of ~/src/void finds no peng_rak_penguin_sub_captain anywhere. Caveat: Bash was disabled, so I read the working-tree file, not the e235f58 blob; the content at e235f58 is unverified. The square bounds (3520-3583, 5760-5823) are not stated in the source; they follow from mapsquare 55,90 arithmetic, not from a source line."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,73 @@
+[[checks]]
+fact = "npc-doug-deeping"
+claim_hash = "b6fb8287fa"
+result = "ok"
+detail = "void dig_site_caves.npc-spawns.toml (working tree; e235f58 not checked) line 25: doug_deeping 3479,10076 -> local 23,28 (3479-3456, 10076-10048). Lines 23-24 (3351, x) are outside the square. Count 1, no level field. Numbers checked: 1, 23, 28, 25, 3456, 10048."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "733d8a7552"
+result = "ok"
+detail = "void dig_site_caves.npc-spawns.toml (working tree; e235f58 not checked): line 8 3496,10068 -> 40,20; line 9 3506,10077 -> 50,29; line 10 3511,10066 -> 55,18. Lines 2-7 are outside the square. Count 3, no level field. Numbers checked: 3, 40, 20, 50, 29, 55, 18, 8, 9, 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "9d3538e994"
+result = "ok"
+detail = "void dig_site_caves.npc-spawns.toml (working tree; e235f58 not checked): line 21 3505,10063 -> 49,15; line 22 3505,10074 -> 49,26. Lines 17-20 (x 3377) are outside the square. Count 2, no level field. Numbers checked: 2, 49, 15, 26, 21, 22."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "e370790fd6"
+result = "ok"
+detail = "void dig_site_caves.npc-spawns.toml (working tree; e235f58 not checked): line 32 3501,10068 -> 45,20; line 33 3506,10068 -> 50,20; line 34 3510,10073 -> 54,25. Lines 26-31 are outside the square. Count 3, no level field. Numbers checked: 3, 45, 20, 50, 20, 54, 25, 32, 33, 34."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "5605d220cd"
+result = "ok"
+detail = "void dig_site_caves.npc-spawns.toml (working tree; e235f58 not checked): line 15 3504,10071 -> 48,23; line 16 3508,10076 -> 52,28. Lines 11-14 (x 3376/3380) are outside the square. Count 2, no level field. Numbers checked: 2, 48, 23, 52, 28, 15, 16."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-digworkman2"
+claim_hash = "547b669a97"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: no row named digworkman2 anywhere in the file or in the Void repo (grep found no match). In-bounds rows (x 3456-3519, z 10048-10111) are only doug_deeping at x=3479, z=10076 (line 25), local 23,28. Other doug_deeping rows (lines 23-24, x=3351) fall outside the square. Numbers checked: 23, 28, line 25, bounds 3456/3519/10048/10111 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "2aca183f58"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: no row named skeleton_unagressive2 anywhere in the Void repo (grep found no match). In-bounds rows are skeleton_helmet at x=3496,z=10068 (line 8, local 40,20), x=3506,z=10077 (line 9, local 50,29), x=3511,z=10066 (line 10, local 55,18). Numbers checked: 40, 20, 50, 29, 55, 18, lines 8/9/10 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "3f7b2edc51"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: no row named skeleton_unarmed3 anywhere in the Void repo (grep found no match). In-bounds rows are skeleton_unarmed at x=3504,z=10071 (line 15, local 48,23) and x=3508,z=10076 (line 16, local 52,28). Numbers checked: 48, 23, 52, 28, lines 15/16 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "7c1e2ad188"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: no row named skeleton_unarmed4 anywhere in the Void repo (grep found no match). In-bounds rows are skeleton_shield at x=3505,z=10063 (line 21, local 49,15) and x=3505,z=10074 (line 22, local 49,26). Numbers checked: 49, 15, 49, 26, lines 21/22 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

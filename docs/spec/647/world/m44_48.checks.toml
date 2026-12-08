@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "75565656be"
+result = "ok"
+detail = "289 content/289/maps/n44_48.jm2 lines 9-21 are 13 jungle_spider lines, format level x z: 0 39 13, 0 39 17, 0 41 13, 0 42 11, 0 42 20, 0 45 10, 0 45 16, 0 46 9, 0 48 12, 0 48 16, 0 50 9, 0 51 14, 0 52 12. Count 13. The first six and the +7 match the claim's tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird1"
+claim_hash = "7a78016c5a"
+result = "ok"
+detail = "289 content/289/maps/n44_48.jm2 seabird1 lines are 1 (0 2 61), 4 (0 8 61), 6 (0 13 59), 7 (0 17 62). Count 4, matching the claim's tiles 0:2,61 0:8,61 0:13,59 0:17,62. Note: the claim's cited lines 6, 7 and 1 do not include line 4 (0 8 61), which the full file does contain."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-gecko-karamja-2"
+claim_hash = "a1c28ed2a2"
+result = "ok"
+detail = "Void data/area/karamja/karamja.npc-spawns.toml@e235f58 lines 253-257: baby_gecko_karamja_2 at world (2833,3106), (2833,3111), (2837,3103), (2839,3109), (2842,3105) = local (17,34), (17,39), (21,31), (23,37), (26,33), matching the claim. Lines 258-260 (x 2882, 2886, 2888) are outside x 2816-2879, so the in-square count of 5 holds. No level field on these rows. 289 content/289/maps/n44_48.jm2 has no line naming baby_gecko_karamja_2. Local = world minus (2816, 3072)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-monkey-karamja-2"
+claim_hash = "2b6b61b1eb"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml@e235f58 lines 213-214: baby_monkey_karamja_2 at world (2866,3100) and (2873,3094) = local (50,28) and (57,22). Lines 215-217 (x 2882, 2883, 2886) are outside the square. Count 2 matches. 289 n44_48.jm2 has no line naming baby_monkey_karamja_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-monkey-karamja-3"
+claim_hash = "87aaefaccd"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml@e235f58 lines 218-222: baby_monkey_karamja_3 at world (2832,3088), (2834,3089), (2838,3077), (2838,3081), (2842,3091) = local (16,16), (18,17), (22,5), (22,9), (26,19), matching the claim. All 5 are inside the square. 289 n44_48.jm2 has no line naming baby_monkey_karamja_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gecko-3"
+claim_hash = "89fe624e86"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml@e235f58 lines 273-274: gecko_3 at world (2845,3086) and (2851,3083) = local (29,14) and (35,11). Count 2 matches. 289 n44_48.jm2 has no line naming gecko_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harpie-bug-swarm"
+claim_hash = "3f951c557d"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml@e235f58 lines 49-57: harpie_bug_swarm at world (2854,3106), (2859,3106), (2863,3109), (2863,3115), (2867,3105), (2870,3112), (2872,3117), (2873,3108), (2878,3114) = local (38,34), (43,34), (47,37), (47,43), (51,33), (54,40), (56,45), (57,36), (62,42), matching the claim. Lines 58-61 (x 2880-2889) are outside the square. Count 9 matches. 289 n44_48.jm2 has no line naming harpie_bug_swarm."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-murcaily"
+claim_hash = "e043e45e8e"
+result = "ok"
+detail = "Void data/area/karamja/karamja.npc-spawns.toml line 48: murcaily at x=2816, y=3083, which is local 0,11 inside the square. It is the only murcaily row, with no level field. 289 content/289/maps/n44_48.jm2 (lines 1-21) has no murcaily spawn. Numbers checked: 1 Void spawn, line 48, 0,11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "3464fcd583"
+result = "ok"
+detail = "289 content/289/maps/n44_48.jm2 lines 2, 3, 5, 8 list snake at level 0 on 4,10 / 8,5 / 10,9 / 19,2 (4 spawns). Void data/area/karamja/shilo_village/shilo_village.npc-spawns.toml lines 15-18 are snake at 2820,3082 (local 4,10, line 15), 2826,3081 (10,9, line 16), 2824,3077 (8,5, line 17), 2835,3074 (19,2, line 18). The claim's line references match. Other snake rows (e.g. shilo lines 6-13, karamja.npc-spawns.toml lines 5-12, 28-29) have z<3072 and fall outside the square. Numbers checked: 289 count 4, Void count 4, coordinates, lines 15-18."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-hatchet"
+claim_hash = "1d95eae04a"
+result = "ok"
+detail = "Void data/area/karamja/karamja.item-spawns.toml line 15: bronze_hatchet at 2825,3088 (local 9,16), delay 100. Line 16: bronze_hatchet at 2826,3083 (local 10,11), delay 100. These are the only bronze_hatchet rows, both inside the square. Numbers checked: 2 spawns, lines 15-16, tiles 9,16 and 10,11, delay 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-hatchet"
+claim_hash = "f15b4e5e13"
+result = "ok"
+detail = "Void data/area/karamja/karamja.item-spawns.toml line 17: iron_hatchet at 2821,3086 (local 5,14), delay 500. Line 18: iron_hatchet at 2822,3079 (local 6,7), delay 500. These are the only iron_hatchet rows, both inside the square. Numbers checked: 2 spawns, lines 17-18, tiles 5,14 and 6,7, delay 500."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-gull-karamja-2"
+claim_hash = "ee794f9f07"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 41-44: gull_karamja_2 at 2818,3133 / 2824,3133 / 2829,3131 / 2833,3134 = local 2,61 / 8,61 / 13,59 / 17,62 (origin 2816,3072); 4 rows in square. 289 n44_48.jm2 lines 1,4,6,7: seabird1 at 0 2 61 / 0 8 61 / 0 13 59 / 0 17 62; 4 rows; no gull_karamja_2 row. Numbers 4, 61, 8, 13, 59, 17, 62, 2, 2816, 3072 all found. Void read from working copy (commit e235f58 not separately checked; line numbers match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-gecko-2"
+claim_hash = "9d7cc563bf"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 253-257: baby_gecko_karamja_2 at 2833,3106 / 2833,3111 / 2837,3103 / 2839,3109 / 2842,3105 = local 17,34 / 17,39 / 21,31 / 23,37 / 26,33; 5 rows in square; no hunting_baby_gecko_2 row in file. 289 n44_48.jm2 has no hunting_baby_gecko_2 row. Numbers 5, 17, 34, 39, 21, 31, 23, 37, 26, 33, 253-257 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-2"
+claim_hash = "ce1caf5318"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 213-214: baby_monkey_karamja_2 at 2866,3100 / 2873,3094 = local 50,28 / 57,22; 2 rows in square (lines 215-217 fall at x 66+, outside). No hunting_baby_monkey_2 row in file. 289 n44_48.jm2 has no hunting_baby_monkey_2 row. Numbers 2, 50, 28, 57, 22, 213, 214 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-3"
+claim_hash = "0fe4937d5f"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 218-222: baby_monkey_karamja_3 at 2832,3088 / 2834,3089 / 2838,3077 / 2838,3081 / 2842,3091 = local 16,16 / 18,17 / 22,5 / 22,9 / 26,19; 5 rows in square; no hunting_baby_monkey_3 row in file. 289 n44_48.jm2 has no hunting_baby_monkey_3 row. Numbers 5, 16, 18, 17, 22, 5, 9, 26, 19, 218-222 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-gecko-3"
+claim_hash = "0c4256d7cb"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 273-274: gecko_3 at 2845,3086 / 2851,3083 = local 29,14 / 35,11; 2 rows in square; no hunting_gecko_3 row in file. 289 n44_48.jm2 has no hunting_gecko_3 row. Numbers 2, 29, 14, 35, 11, 273, 274 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "ac4a4dd850"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 95-107: jungle_spider_hazelmeres_island at 2855,3085 / 2855,3089 / 2857,3085 / 2858,3083 / 2858,3092 / 2861,3082 / 2861,3088 / 2862,3081 / 2864,3084 / 2864,3088 / 2866,3081 / 2867,3086 / 2868,3084 = local 39,13 / 39,17 / 41,13 / 42,11 / 42,20 / 45,10 / 45,16 / 46,9 / 48,12 / 48,16 / 50,9 / 51,14 / 52,12; 13 rows in square (lines 88-94 and 108-124 fall outside). 289 n44_48.jm2 lines 9-21: jungle_spider at the same 13 tiles; no jungle_spider_hazelmeres_island row. Numbers 13, 39, 17, 41, 42, 11, 20, 45, 10, 16, 46, 9, 48, 12, 50, 51, 14, 52, lines 95-107 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-harpiebugswarm"
+claim_hash = "745e42ac21"
+result = "ok"
+detail = "void karamja.npc-spawns.toml lines 49-57: harpie_bug_swarm at 2854,3106 / 2859,3106 / 2863,3109 / 2863,3115 / 2867,3105 / 2870,3112 / 2872,3117 / 2873,3108 / 2878,3114 = local 38,34 / 43,34 / 47,37 / 47,43 / 51,33 / 54,40 / 56,45 / 57,36 / 62,42; 9 rows in square (lines 58-61 fall at x 64+, outside). No slayer_harpiebugswarm row in file. 289 n44_48.jm2 has no slayer_harpiebugswarm row. Numbers 9, 38, 34, 43, 47, 37, 51, 33, 54, 40, 56, 45, 57, 36, 62, 42, lines 49-57 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwcu-murcaily-multinpc"
+claim_hash = "aa309a1a76"
+result = "ok"
+detail = "void karamja.npc-spawns.toml line 48: murcaily at 2816,3083 = local 0,11; 1 row in square. No tbwcu_murcaily_multinpc row in file. 289 n44_48.jm2 has no tbwcu_murcaily_multinpc row. Numbers 1, 0, 11, 48 all found. Void read from working copy (commit e235f58 not separately checked)."
+checked = "2026-12-08"
+by = "haiku-5.5"

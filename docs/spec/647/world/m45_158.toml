@@ -35,7 +35,22 @@ kind = "cache"
 ref = "loc:lfm_lava_pipes_floor_end_double"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cart-conductor-2183"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cart-conductor-2409"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cart-conductor-keldagrim-4"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cart-conductor-keldagrim-6"
 kind = "void"
 ref = "data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml@e235f58"
 
@@ -86,37 +101,41 @@ impl = "content/647/maps/l45_158.jm2:1"
 [[facts]]
 id = "npc-cart-conductor-2183"
 section = "spawns"
-claim = "Spawns of cart_conductor_2183: 647 file 1. Tiles (level:x,z): 647 [0:26,59]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named cart_conductor_2183; it has rows named cart_conductor_keldagrim_4 (not cart_conductor_2183) at Void local x,z (level: prefix only where the Void row has a level field) [26,59 (line 132)]"
+sources = ["void-npc-cart-conductor-2183"]
+status = "gap"
 see = "npcs/cart_conductor_2183"
 impl = "content/647/maps/n45_158.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,59]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cart-conductor-2409"
 section = "spawns"
-claim = "Spawns of cart_conductor_2409: 647 file 1. Tiles (level:x,z): 647 [0:42,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named cart_conductor_2409; it has rows named cart_conductor_keldagrim_6 (not cart_conductor_2409) at Void local x,z (level: prefix only where the Void row has a level field) [42,54 (line 162)]"
+sources = ["void-npc-cart-conductor-2409"]
+status = "gap"
 see = "npcs/cart_conductor_2409"
 impl = "content/647/maps/n45_158.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cart-conductor-keldagrim-4"
 section = "spawns"
-claim = "Spawns of cart_conductor_keldagrim_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,59]"
-sources = ["void-npc"]
+claim = "Spawns of cart_conductor_keldagrim_4 inside this mapsquare (world x 2880-2943, z 10112-10175; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,59 (line 132)]"
+sources = ["void-npc-cart-conductor-keldagrim-4"]
 status = "gap"
 see = "npcs/cart_conductor_keldagrim_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cart-conductor-keldagrim-6"
 section = "spawns"
-claim = "Spawns of cart_conductor_keldagrim_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,54]"
-sources = ["void-npc"]
+claim = "Spawns of cart_conductor_keldagrim_6 inside this mapsquare (world x 2880-2943, z 10112-10175; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,54 (line 162)]"
+sources = ["void-npc-cart-conductor-keldagrim-6"]
 status = "gap"
 see = "npcs/cart_conductor_keldagrim_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

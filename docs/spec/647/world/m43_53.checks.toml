@@ -1,0 +1,185 @@
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "28e22ebe45"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 lines 11-12: '0 55 51: banker1' and '0 56 52: banker1'. Count 2 at [0:55,51 0:56,52] matches. No banker1 id in Void catherby.npc-spawns.toml, consistent with no Void count claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "2980ccf252"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 lines 13-14: '0 57 51: banker2' and '0 59 52: banker2'. Count 2 at [0:57,51 0:59,52] matches. No banker2 id in Void catherby.npc-spawns.toml."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "1c8504b4ce"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 lines 1-3: '0 0 17: bat', '0 1 4: bat', '0 7 9: bat'. Count 3 at [0:0,17 0:1,4 0:7,9] matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "9c8450839a"
+result = "ok"
+detail = "289 content/289/maps/o43_53.jm2 line 1: '0 14 49: bucket_empty 1' -> level 0, [14,49], count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-wine"
+claim_hash = "ef49d325e4"
+result = "ok"
+detail = "289 content/289/maps/o43_53.jm2 line 3: '1 54 57: jug_wine 1' -> level 1, [54,57], count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-piedish"
+claim_hash = "43ef324234"
+result = "ok"
+detail = "289 content/289/maps/o43_53.jm2 line 4: '1 61 57: piedish 1' -> level 1, [61,57], count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-arhein"
+claim_hash = "7c2d99425f"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 line 8 '0 51 38: arhein' is the only arhein row, so 289 count 1 at 0:51,38 matches. Void data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58 line 10 has arhein at x=2803 y=3430, which is local 51,38 (2803-2752, 3430-3392); it is the only arhein row in the square, so Void count 1 matches. Numbers checked: 1, 1, 0, 51, 38, line 10. Source is 289/Void code only, not 2011 evidence, so this confirms the code, not a May 2011 spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-candle-maker"
+claim_hash = "3d682f50f4"
+result = "ok"
+detail = "289 n43_53.jm2 line 7 '0 48 47: candle_maker' is the only candle_maker row: count 1 at 0:48,47. Void catherby.npc-spawns.toml@e235f58 line 9 has candle_maker at 2799,3438, which is local 47,46; it is the only candle_maker row in the square: count 1. Numbers checked: 1, 1, 0, 48, 47, 47, 46, line 9. The 289 and Void tiles differ, and the claim reports both correctly. Source is 289/Void code only, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "c772acdf6b"
+result = "ok"
+detail = "289 n43_53.jm2 lines 9-10 have man at 0 51 39 and 0 53 36: count 2. Void catherby.npc-spawns.toml@e235f58 lines 3-4 have man at 2803,3431 (local 51,39) and 2805,3428 (local 53,36): count 2, and the claim's Void line numbers match. Numbers checked: 2, 2, 0, 51, 39, 53, 36, lines 3 and 4. Source is 289/Void code only, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-renegade-knight"
+claim_hash = "a24a8dda65"
+result = "ok"
+detail = "289 n43_53.jm2 renegade_knight rows are lines 4-6 and 15-19, 8 in total: 289 count 8. Tiles 0:14,5 0:15,7 0:21,7 1:14,14 1:15,8 1:18,4 1:19,10 1:22,13 match; the claim's '+2' stands for 1:19,10 and 1:22,13. Void catherby.npc-spawns.toml@e235f58 lines 15-22 are 8 renegade_knight rows, Void count 8, with local tiles and line numbers matching the claim. Numbers checked: 8, 8, levels 0 and 1, all tiles, lines 15-22. Source is 289/Void code only, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-mordred"
+claim_hash = "1de0ec1e9f"
+result = "ok"
+detail = "289 n43_53.jm2 line 20 '2 17 11: sir_mordred' (only sir_mordred row in the square, 1 spawn, level 2 x17 z11). Void catherby.npc-spawns.toml line 14 sir_mordred x=2769 y=3403 level=2 -> local 17,11, 1 spawn in bounds; line 13 (1695,4258) is outside the square. Numbers checked: 289 count 1, Void count 1, level 2, tile 17,11, Void line 14. Working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-blue"
+claim_hash = "70ca9fdfa0"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 12 trader_crewmember_blue x=2795 y=3414 -> local 43,22, no level field, 1 spawn in bounds. 289 n43_53.jm2 has no trader_crewmember_blue row (names present: bat, renegade_knight, candle_maker, arhein, man, banker1, banker2, sir_mordred). Numbers checked: Void count 1, line 12, tile 43,22. Working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-hat"
+claim_hash = "105233d327"
+result = "ok"
+detail = "Void catherby.npc-spawns.toml line 11 trader_crewmember_hat x=2794 y=3414 -> local 42,22, no level field, 1 spawn in bounds. 289 n43_53.jm2 has no trader_crewmember_hat row. Numbers checked: Void count 1, line 11, tile 42,22. Working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "8123c0bc53"
+result = "ok"
+detail = "Void catherby.item-spawns.toml line 3 bucket x=2766 y=3441 -> local 14,49, delay=100, 1 spawn in bounds. No other in-square bucket row in the Void catherby file or other Void item-spawn files. Numbers checked: Void count 1, line 3, tile 14,49, delay 100. Working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-insect-repellent"
+claim_hash = "ed82f06ba4"
+result = "ok"
+detail = "289 o43_53.jm2 line 2 '0 55 58: insect_repellent 1' -> 0:55,58, count 1. Void catherby.item-spawns.toml line 5 insect_repellent x=2807 y=3450 -> local 55,58, delay=100, count 1. Numbers checked: 289 count 1, Void count 1, tile 55,58, Void line 5, delay 100. Working-tree copy, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-of-wine"
+claim_hash = "205f80d5c2"
+result = "ok"
+detail = "Void catherby.item-spawns.toml line 6 jug_of_wine x=2806 y=3449 level=1 -> local 54,57, delay=100, count 1 in bounds. Numbers checked: Void count 1, line 6, level 1, tile 54,57, delay 100. Working-tree copy, not e235f58. Note: 289 o43_53.jm2 line 3 has '1 54 57: jug_wine 1' at the same tile under a different id; not cited by this claim and not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-pie-dish"
+claim_hash = "a7ea79d48c"
+result = "ok"
+detail = "Void catherby.item-spawns.toml line 4 pie_dish x=2813 y=3449 level=1 -> local 61,57, delay=100, in bounds. Void line 12 pie_dish at (2820,3455) is outside the square (x 2820 > 2815), so excluded. Numbers checked: Void count 1, line 4, level 1, tile 61,57, delay 100. Working-tree copy, not e235f58. Note: 289 o43_53.jm2 line 4 has '1 61 57: piedish 1' under a different id; not cited by this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "fc645569be"
+result = "ok"
+detail = "Void data/area/kandarin/catherby/catherby.npc-spawns.toml lines 5-6: banker_3 at (2807,3443) and (2810,3443), i.e. local (55,51) and (58,51) with origin (2752,3392); count 2, no level field so no prefix. 289 content/289/maps/n43_53.jm2 lines 11-12: '0 55 51: banker1' and '0 56 52: banker1'. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "b6d85ade3e"
+result = "ok"
+detail = "Void data/area/kandarin/catherby/catherby.npc-spawns.toml lines 7-8: banker_4 at (2809,3443) and (2811,3443), i.e. local (57,51) and (59,51); count 2, no level field. 289 content/289/maps/n43_53.jm2 lines 13-14: '0 57 51: banker2' and '0 59 52: banker2'. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "c437d4116e"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 90-92 ('# 11061 Outside Keep Le Faye'): giant_bat at (2752,3409), (2753,3396), (2759,3401), i.e. local (0,17), (1,4), (7,9); count 3. A grep of all Void data for giant_bat in this square found no other rows. 289 content/289/maps/n43_53.jm2 lines 1-3: '0 0 17: bat', '0 1 4: bat', '0 7 9: bat'. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-keep-knight"
+claim_hash = "31abe905e2"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 has no kr_keep_knight; it has 8 renegade_knight rows at lines 4,5,6 (level 0: 14,5 15,7 21,7) and 15-19 (level 1: 14,14 15,8 18,4 19,10 22,13). Void catherby.npc-spawns.toml lines 15-22 have renegade_knight at local 14,5 15,7 21,7 (level 0) and 14,14 15,8 18,4 19,10 22,13 (level 1). Grep of Void data finds no kr_keep_knight in this square. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man3"
+claim_hash = "2b4eebe79a"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 has no sailing_transport_trader_stan_crew_man3. Void catherby.npc-spawns.toml line 11: trader_crewmember_hat at (2794,3414), local (42,22); no row with the crew_man3 name. The sources do not state that trader_crewmember_hat is the same spawn as crew_man3; the claim only states the name and tile. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman3"
+claim_hash = "b89119570e"
+result = "ok"
+detail = "289 content/289/maps/n43_53.jm2 has no sailing_transport_trader_stan_crew_woman3. Void catherby.npc-spawns.toml line 12: trader_crewmember_blue at (2795,3414), local (43,22); no row with the crew_woman3 name. The sources do not state that trader_crewmember_blue is the same spawn as crew_woman3; the claim only states the name and tile. Read from the working tree, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

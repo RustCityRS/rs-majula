@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-captain-korasi-vallutas-den"
+claim_hash = "fce3c03a2e"
+result = "ok"
+detail = "void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58 line 2: { id = captain_korasi_vallutas_den, x = 4577, y = 5600 }. One captain row, inside the square. Local x = 4577-4544 = 33, local z = 5600-5568 = 32. Numbers: 1 (count), 33, 32, line 2 all match. Square bounds 4544/4607/5568/5631 are the mapsquare definition (71x64, 87x64, +63), not source text; the source coordinate lies within them. No level field on the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-commodore-tyr-vallutas-den"
+claim_hash = "e65d6b52c9"
+result = "ok"
+detail = "void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58 line 3: { id = commodore_tyr_vallutas_den, x = 4575, y = 5600 }. One row, inside the square. Local x = 4575-4544 = 31, local z = 5600-5568 = 32. Numbers: 1 (count), 31, 32, line 3 all match. Bounds are the mapsquare definition as above. Corroborated by VoidKnightOutpostNpcsTest.kt:41 (commodore_tyr_vallutas_den at 4575,5600). No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-valluta"
+claim_hash = "1421c52533"
+result = "ok"
+detail = "void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58 lines 4-5: valluta at x=4501,y=5588 (outside the square, x < 4544) and x=4565,y=5588 (inside). Count inside = 1. Local x = 4565-4544 = 21, local z = 5588-5568 = 20. Numbers: 1, 21, 20, line 5 all match. Bounds are the mapsquare definition as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq3-guardian"
+claim_hash = "f97e1943b9"
+result = "ok"
+detail = "Void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): no row named vkq3_guardian. Rows inside the square are valluta at x=4565,y=5588 (line 5), which is local [21,20] (4565-4544, 5588-5568). Line 4 (valluta x=4501) is outside the square. Numbers: 21, 20, line 5 match; 4544/4607/5568/5631 are the square frame, not in the source, and the source rows fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-survivor-chamber"
+claim_hash = "8537b27acf"
+result = "ok"
+detail = "Void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): no row named vkq3_survivor_chamber. The row at line 2 is captain_korasi_vallutas_den x=4577,y=5600, which is local [33,32] (4577-4544, 5600-5568). Numbers: 33, 32, line 2 match; 4544/4607/5568/5631 are the square frame, not in the source, and the source row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-tyr-chamber-multi"
+claim_hash = "e975d1314c"
+result = "ok"
+detail = "Void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): no row named vkq3_tyr_chamber_multi. The row at line 3 is commodore_tyr_vallutas_den x=4575,y=5600, which is local [31,32] (4575-4544, 5600-5568). Numbers: 31, 32, line 3 match; 4544/4607/5568/5631 are the square frame, not in the source, and the source row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

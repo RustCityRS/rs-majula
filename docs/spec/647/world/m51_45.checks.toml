@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-crocodile-kharidian-desert"
+claim_hash = "e1ae74fcdd"
+result = "ok"
+detail = "Source void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml, working-tree copy (not verified at commit e235f58, since Bash is unavailable). Lines 58-68 are the 11 crocodile_kharidian_desert rows inside x 3264-3327, z 2880-2943. Local coords (x-3264, z-2880): line 58 (3279,2881)=15,1; 59 (3284,2884)=20,4; 60 (3296,2920)=32,40; 61 (3300,2922)=36,42; 62 (3300,2930)=36,50; 63 (3301,2899)=37,19; 64 (3305,2926)=41,46; 65 (3308,2898)=44,18; 66 (3311,2929)=47,49; 67 (3322,2905)=58,25; 68 (3325,2904)=61,24. Crocodile rows at lines 41-57 fall outside the bounds. Numbers checked: bounds 3264/3327/2880/2943, count 11, line numbers 58-68, all tile coords match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "4618c51405"
+result = "ok"
+detail = "Source void data/entity/npc/animal/dog/dog.npc-spawns.toml, working-tree copy (not verified at commit e235f58, since Bash is unavailable). Lines 61-64 and 17-20 are the 8 jackal rows inside x 3264-3327, z 2880-2943. Local coords: line 61 (3265,2931)=1,51; 62 (3265,2935)=1,55; 63 (3268,2932)=4,52; 64 (3268,2935)=4,55; 17 (3316,2900)=52,20; 18 (3319,2897)=55,17; 19 (3320,2901)=56,21; 20 (3321,2899)=57,19. Other jackal rows fall outside the bounds (for example line 21 x=3343, line 25 z=2861, line 70 x=3376). Numbers checked: bounds 3264/3327/2880/2943, count 8, line numbers 61-64 and 17-20, all tile coords match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-crocodile"
+claim_hash = "2b9064de53"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree, not commit e235f58; Bash disabled so commit unverified). Rows with 3264<=x<=3327 and 2880<=z<=2943 are exactly lines 58-68, all id = crocodile_kharidian_desert, no level field: (3279,2881)=local 15,1 L58; (3284,2884)=20,4 L59; (3296,2920)=32,40 L60; (3300,2922)=36,42 L61; (3300,2930)=36,50 L62; (3301,2899)=37,19 L63; (3305,2926)=41,46 L64; (3308,2898)=44,18 L65; (3311,2929)=47,49 L66; (3322,2905)=58,25 L67; (3325,2904)=61,24 L68. Other crocodile rows (lines 41-57) have x<3264 or z<2880. No id 'crocodile' exists in the Void tree (grep). Numbers checked: 11 rows; line numbers 58-68; local coords above; all match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "0e614b69c9"
+result = "ok"
+detail = "void data/entity/npc/animal/dog/dog.npc-spawns.toml (working tree, not commit e235f58; Bash disabled so commit unverified). Rows in the square are id = jackal, no level field: (3316,2900)=52,20 L17; (3319,2897)=55,17 L18; (3320,2901)=56,21 L19; (3321,2899)=57,19 L20; (3265,2931)=1,51 L61; (3265,2935)=1,55 L62; (3268,2932)=4,52 L63; (3268,2935)=4,55 L64. Other jackal rows fall outside x 3264-3327 or z 2880-2943. No id 'ics_little_jackal' exists in the Void tree (grep). Numbers checked: 8 rows; line numbers 17-20 and 61-64; local coords above; all match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

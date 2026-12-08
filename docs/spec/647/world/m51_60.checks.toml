@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "34b9d72b7d"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 lines 5-6 are lesser_demon at 0 47 5 and 0 60 16 (2 spawns, matching the claim). Void npc-spawns.toml has no plain lesser_demon entry inside the square, consistent with the claim's count of 289 2 only. The IMPL GAP/ours notes were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bloodrune"
+claim_hash = "97535aaccc"
+result = "ok"
+detail = "289 content/289/maps/o51_60.jm2 line 6: '0 33 50: bloodrune 1' is the only bloodrune line in the full file, giving 1 ground spawn at 0:33,50. The IMPL GAP/ours note was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones-burnt"
+claim_hash = "c8986f59ed"
+result = "ok"
+detail = "289 content/289/maps/o51_60.jm2 full file has 8 bones_burnt lines: 0 23 47, 0 24 51, 0 26 50, 0 27 48, 0 28 47, 0 49 50, 0 52 48, 0 57 52 (the claim's 6 listed tiles plus '+2' give the same 8). The IMPL GAP/ours note was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-naturerune"
+claim_hash = "58b4bd0d34"
+result = "ok"
+detail = "content/289/maps/o51_60.jm2 lines 7-8: '0 43 19: naturerune 4' and '0 47 13: naturerune 3'. These are the only naturerune lines in the file, so 2 spawns at 0:43,19 and 0:47,13, matching the claim. 289 is later code, so judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "db8a0d1194"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 lines 1-4 are greater_demon at 0 18 40, 0 23 54, 0 32 32, 0 40 46 (4 spawns, all match the claimed tiles). Void wilderness.npc-spawns.toml line 366 is greater_demon at x=3286,y=3882, which is local 22,42. No other exact 'greater_demon' row is in the square. Numbers: count 4 and 1, levels 0, tiles 18,40 / 23,54 / 32,32 / 40,46 / 22,42, line 366 all found. World bounds 3264-3327 / 3840-3903 are the scope for mapsquare 51,60 (64-tile squares) and do not appear in the sources. Checked the Void working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "6cd2a77a51"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 154 is lesser_demon_2 at x=3293,y=3854, local 29,14. Only lesser_demon_2 row in the square (lines 56, 83 are outside the bounds). 289 n51_60.jm2 has no lesser_demon_2; lesser_demon entries are at 0 47 5 and 0 60 16, unsuffixed. Numbers 1, 29, 14, line 154 found. Checked the Void working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-burnt-bones"
+claim_hash = "a7df572357"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml lines 190-197 hold 8 burnt_bones rows with delay = 100, all inside the square. Local tiles: 57,52 (line 190), 52,48 (191), 49,50 (192), 24,51 (193), 26,50 (194), 27,48 (195), 28,47 (196), 23,47 (197). Numbers checked: count 8, delay 100, every local coordinate, and lines 190-197 all match. Void was read from the working tree, not pinned to e235f58; that commit was not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-nature-rune"
+claim_hash = "0ada90524d"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml lines 188-189 hold 2 nature_rune rows with delay = 200, inside the square. Local tiles: 45,18 (line 188) and 47,16 (line 189). Numbers checked: count 2, delay 200, local coordinates 45,18 and 47,16, lines 188-189, all match. Void was read from the working tree, not pinned to e235f58; that commit was not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-greater-demon-2"
+claim_hash = "d03c6c70d8"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 287: greater_demon_2 at x=3304, y=3886. Local = (3304-3264, 3886-3840) = (40,46). It is the only greater_demon_2 row in the file, so the count of 1 holds. 289 content/289/maps/n51_60.jm2 has no greater_demon_2 and only greater_demon rows at 0 18 40, 0 23 54, 0 32 32, 0 40 46. Caveat: I read the Void working-tree copy; I could not run git show e235f58 to confirm the pinned commit."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-3"
+claim_hash = "f5be19e03a"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 288: greater_demon_3 at x=3296, y=3872 (members=true). Local = (32,32). Line 289 is also greater_demon_3 but at x=3035, y=10245, outside this square, so the count of 1 holds. 289 n51_60.jm2 has no greater_demon_3; it has greater_demon at 0 32 32. Caveat: working-tree copy of the Void file, not verified against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "53b9df3e7a"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 291: greater_demon_4 at x=3282, y=3880 (members=true). Local = (18,40). Line 290 is greater_demon_4 at x=3030, y=10259, outside this square. 289 n51_60.jm2 has no greater_demon_4; it has greater_demon at 0 18 40. Caveat: working-tree copy of the Void file, not verified against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4698"
+claim_hash = "902f43993c"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 has six spawn rows (greater_demon x4, lesser_demon x2) and none is named greater_demon_4698. Void wilderness.npc-spawns.toml contains no greater_demon_4698 id. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4699"
+claim_hash = "9c56dce90d"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 has no spawn named greater_demon_4699; its rows are greater_demon at 0 18 40, 0 23 54, 0 32 32, 0 40 46 and lesser_demon at 0 47 5, 0 60 16. Void wilderness.npc-spawns.toml contains no greater_demon_4699 id. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "6b27e1a17b"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 has no spawn named greater_demon_4700 (rows as listed in npc-greater-demon-4699). Void wilderness.npc-spawns.toml contains no greater_demon_4700 id. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4701"
+claim_hash = "b4f2401771"
+result = "ok"
+detail = "289 content/289/maps/n51_60.jm2 has no spawn named greater_demon_4701 (rows as listed in npc-greater-demon-4699). Void wilderness.npc-spawns.toml contains no greater_demon_4701 id. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-5"
+claim_hash = "293335e75a"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 292: greater_demon_5 at x=3287, y=3894. Local = (23,54). Line 293 is greater_demon_5 at x=3028, y=10250, outside this square, so the count of 1 holds. 289 n51_60.jm2 has no greater_demon_5; it has greater_demon at 0 23 54. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "dd7895f3fc"
+result = "ok"
+detail = "289 n51_60.jm2 has no spawn named lesser_demon_4697; its lesser_demon rows are at 0 47 5 and 0 60 16 (2 rows, matching the claim). Void wilderness.npc-spawns.toml has no lesser_demon_4697 id. It does have lesser_demon_5 at line 153: x=3324, y=3856, local (60,16), matching the claim. The claim omits that Void also has lesser_demon_2 at line 154 (x=3293, y=3854, local (29,14)) inside this square; that does not affect the 4697 absence claim. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "a0a6d83583"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 153: lesser_demon_5 at x=3324, y=3856. Local = (60,16). The only other lesser_demon_5 row is line 59 at x=3016, y=3845, outside this square, so the count of 1 holds. 289 n51_60.jm2 has no lesser_demon_5; it has lesser_demon at 0 47 5 and 0 60 16. Caveat: working-tree copy of the Void file."
+checked = "2026-12-08"
+by = "haiku-5.5"

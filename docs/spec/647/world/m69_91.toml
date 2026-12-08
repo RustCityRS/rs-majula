@@ -55,7 +55,22 @@ kind = "cache"
 ref = "loc:lunar_dream_point_light1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-baba-yaga-silass-dream"
+kind = "void"
+ref = "data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evq-dream-fight-baba"
+kind = "void"
+ref = "data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evq-dream-fight-silas"
+kind = "void"
+ref = "data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-silas-silass-dream"
 kind = "void"
 ref = "data/area/realm/dream_world/silass_dream/silass_dream.npc-spawns.toml@e235f58"
 
@@ -115,37 +130,41 @@ impl = "content/647/maps/l69_91.jm2:1"
 [[facts]]
 id = "npc-baba-yaga-silass-dream"
 section = "spawns"
-claim = "Spawns of baba_yaga_silass_dream: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:15,54]"
-sources = ["void-npc"]
+claim = "Spawns of baba_yaga_silass_dream inside this mapsquare (world x 4416-4479, z 5824-5887; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:15,54 (line 2)]"
+sources = ["void-npc-baba-yaga-silass-dream"]
 status = "gap"
 see = "npcs/baba_yaga_silass_dream"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evq-dream-fight-baba"
 section = "spawns"
-claim = "Spawns of evq_dream_fight_baba: 647 file 1. Tiles (level:x,z): 647 [1:15,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4416-4479, z 5824-5887; Void rows outside these bounds belong to other squares) have no row named evq_dream_fight_baba; it has rows named baba_yaga_silass_dream (not evq_dream_fight_baba) at Void local x,z (level: prefix only where the Void row has a level field) [1:15,54 (line 2)]"
+sources = ["void-npc-evq-dream-fight-baba"]
+status = "gap"
 see = "npcs/evq_dream_fight_baba"
 impl = "content/647/maps/n69_91.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:15,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-evq-dream-fight-silas"
 section = "spawns"
-claim = "Spawns of evq_dream_fight_silas: 647 file 1. Tiles (level:x,z): 647 [1:16,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4416-4479, z 5824-5887; Void rows outside these bounds belong to other squares) have no row named evq_dream_fight_silas; it has rows named silas_silass_dream (not evq_dream_fight_silas) at Void local x,z (level: prefix only where the Void row has a level field) [1:16,49 (line 3)]"
+sources = ["void-npc-evq-dream-fight-silas"]
+status = "gap"
 see = "npcs/evq_dream_fight_silas"
 impl = "content/647/maps/n69_91.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:16,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-silas-silass-dream"
 section = "spawns"
-claim = "Spawns of silas_silass_dream: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:16,49]"
-sources = ["void-npc"]
+claim = "Spawns of silas_silass_dream inside this mapsquare (world x 4416-4479, z 5824-5887; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:16,49 (line 3)]"
+sources = ["void-npc-silas-silass-dream"]
 status = "gap"
 see = "npcs/silas_silass_dream"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

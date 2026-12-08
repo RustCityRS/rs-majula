@@ -85,7 +85,12 @@ kind = "cache"
 ref = "loc:myq4_decor_base"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-armoured-zombie-8159"
+kind = "void"
+ref = "data/area/wilderness/chaos_temple_dungeon/chaos_temple_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-armoured-zombie-defender-of-varrock"
 kind = "void"
 ref = "data/area/wilderness/chaos_temple_dungeon/chaos_temple_dungeon.npc-spawns.toml@e235f58"
 
@@ -181,18 +186,20 @@ impl = "content/647/maps/l51_156.jm2:1"
 [[facts]]
 id = "npc-armoured-zombie-8159"
 section = "spawns"
-claim = "Spawns of armoured_zombie_8159: 647 file 1. Tiles (level:x,z): 647 [0:12,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9984-10047; Void rows outside these bounds belong to other squares) have no row named armoured_zombie_8159; it has rows named armoured_zombie_defender_of_varrock (not armoured_zombie_8159) at Void local x,z (level: prefix only where the Void row has a level field) [12,46 (line 57)]"
+sources = ["void-npc-armoured-zombie-8159"]
+status = "gap"
 see = "npcs/armoured_zombie_8159"
 impl = "content/647/maps/n51_156.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-armoured-zombie-defender-of-varrock"
 section = "spawns"
-claim = "Spawns of armoured_zombie_defender_of_varrock: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,46]"
-sources = ["void-npc"]
+claim = "Spawns of armoured_zombie_defender_of_varrock inside this mapsquare (world x 3264-3327, z 9984-10047; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,46 (line 57)]"
+sources = ["void-npc-armoured-zombie-defender-of-varrock"]
 status = "gap"
 see = "npcs/armoured_zombie_defender_of_varrock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,99 @@
+[[checks]]
+fact = "npc-cavewitch"
+claim_hash = "b9c5be9cdb"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 6: '1 43 22: cavewitch' (level 1, x 43, z 22). Matches the claimed tile 1:43,22."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cavewitchcat"
+claim_hash = "b300cea7fb"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 2: '1 19 58: cavewitchcat' (level 1, x 19, z 58). Matches the claimed tile 1:19,58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doomion"
+claim_hash = "3958a1fb69"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 4: '1 22 21: doomion' (level 1, x 22, z 21). Matches the claimed tile 1:22,21."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holthion"
+claim_hash = "92c18272fd"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 3: '1 20 10: holthion' (level 1, x 20, z 10). Matches the claimed tile 1:20,10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-non-combat-bat"
+claim_hash = "916881e09b"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 5: '1 38 47: non_combat_bat' (level 1, x 38, z 47). Matches the claimed tile 1:38,47."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-othainian"
+claim_hash = "aecb69b867"
+result = "ok"
+detail = "289 content/289/maps/n33_71.jm2 row 1: '1 10 18: othainian' (level 1, x 10, z 18). Matches the claimed tile 1:10,18."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-doomion-ibans-lair"
+claim_hash = "b17a57ebc5"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 65: doomion_ibans_lair x=2134 y=4565 level=1 -> local 22,21 (2134-2112, 4565-4544); only in-bounds doomion spawn; count 1. 289 n33_71.jm2 line 4 '1 22 21: doomion' also matches. Numbers checked: count 1, level 1, 22, 21, line 65, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat-ibans-lair"
+claim_hash = "4df73836f3"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 30: giant_bat_ibans_lair x=2150 y=4591 level=1 members=true -> local 38,47; the other giant_bat rows (lines 31-37) have z >= 4676, outside the square; count 1. 289 n33_71.jm2 line 5 '1 38 47: non_combat_bat' also matches the tile. Numbers checked: count 1, level 1, 38, 47, line 30, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holthion-ibans-lair"
+claim_hash = "6e7550d2d2"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 2: holthion_ibans_lair x=2132 y=4554 level=1 -> local 20,10; only in-bounds holthion spawn; count 1. 289 n33_71.jm2 line 3 '1 20 10: holthion' also matches. Numbers checked: count 1, level 1, 20, 10, line 2, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kardia-ibans-lair"
+claim_hash = "e4ea952996"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 62: kardia_ibans_lair x=2155 y=4566 level=1 -> local 43,22; only in-bounds kardia spawn; count 1. 289 n33_71.jm2 line 6 '1 43 22: cavewitch' also matches the tile. Numbers checked: count 1, level 1, 43, 22, line 62, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-othainian-ibans-lair"
+claim_hash = "0286f3ea17"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 64: othainian_ibans_lair x=2122 y=4562 level=1 -> local 10,18; only in-bounds othainian spawn; count 1. 289 n33_71.jm2 line 1 '1 10 18: othainian' also matches. Numbers checked: count 1, level 1, 10, 18, line 64, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witchs-cat-ibans-lair"
+claim_hash = "4f2ac4623c"
+result = "ok"
+detail = "Void e235f58 ibans_lair.npc-spawns.toml line 63: witchs_cat_ibans_lair x=2131 y=4602 level=1 members=true -> local 19,58; only in-bounds witchs_cat spawn; count 1. 289 n33_71.jm2 line 2 '1 19 58: cavewitchcat' also matches the tile. Numbers checked: count 1, level 1, 19, 58, line 63, 1 row in 289 file."
+checked = "2026-12-08"
+by = "haiku-5.5"

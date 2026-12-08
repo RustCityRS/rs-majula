@@ -1,0 +1,130 @@
+[[checks]]
+fact = "take-bucket-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' This supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) says only that the default action on a ground item is 'Take the most expensive (in shop value) item from the pile' and does not mention the backpack. Both are before the 2011-05-23 build date. The respawn and full-inventory text is a 'no 2011 source yet' note, not a claim, so it is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-cabbage"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) gives only the ground-item default action ('Take the most expensive (in shop value) item from the pile') and no backpack text. Both are before the 2011-05-23 build date. The respawn and full-inventory text is a 'no 2011 source yet' note, not a claim, so it is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-jug-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) gives only the ground-item default action ('Take the most expensive (in shop value) item from the pile') and no backpack text. Both are before the 2011-05-23 build date. The respawn and full-inventory text is a 'no 2011 source yet' note, not a claim, so it is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-knife"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) gives only the ground-item default action ('Take the most expensive (in shop value) item from the pile') and no backpack text. Both are before the 2011-05-23 build date. The respawn and full-inventory text is a 'no 2011 source yet' note, not a claim, so it is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-leather-boots"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback capture 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports the backpack claim. Wiki Game controls revid 533770 (2011-04-29) gives only the ground-item default action ('Take the most expensive (in shop value) item from the pile') and no backpack text. Both are before the 2011-05-23 build date. The respawn and full-inventory text is a 'no 2011 source yet' note, not a claim, so it is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "f733ace3bd"
+result = "ok"
+detail = "289 content/289/maps/o50_150.jm2 line 5: '0 16 25: bucket_empty 1'. That is one spawn at level 0, local (16,25). Matches '289 1 ... [0:16,25]'. The Void lumbridge cellar file has no bucket_empty line; the claim does not mention Void for this item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug-empty"
+claim_hash = "be25cb4d3c"
+result = "ok"
+detail = "289 content/289/maps/o50_150.jm2 line 3: '0 11 25: jug_empty 1' (level 0, local (11,25)). Matches '289 1 ... [0:11,25]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "76f2a2bfc8"
+result = "ok"
+detail = "Numbers checked: 289 count 4 and Void count 4 (both match); tiles 9,18 / 11,21 / 16,16 / 16,24 at level 0 (both match); bounds 3200-3263 x 9600-9663; Void lines 76-79. 289 n50_150.jm2 rows 1-4: '0 9 18', '0 11 21', '0 16 16', '0 16 24' spider. Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 76-79 (Lumbridge Castle Cellar) at 3209,9618 / 3211,9621 / 3216,9616 / 3216,9624 gives local 9,18 / 11,21 / 16,16 / 16,24. No other Void spider row falls inside the bounds. Working-tree copy, not @e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "baeb5eb75b"
+result = "ok"
+detail = "Numbers checked: Void count 1 (matches); tile 16,25 (matches); line 5 (matches); delay 100 (matches). Void data/area/misthalin/lumbridge/cellar/lumbridge_cellar.item-spawns.toml line 5: bucket at x=3216 y=9625 delay=100 gives local 16,25. Working-tree copy. 289 o50_150.jm2 line 5 has bucket_empty at 0 16 25, a different id, not counted by this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cabbage"
+claim_hash = "418392524a"
+result = "ok"
+detail = "Numbers checked: 289 count 1 and Void count 1 (both match); tile 17,22 (matches); Void line 6 (matches); delay 100 (matches). 289 content/289/maps/o50_150.jm2 line 6: '0 17 22: cabbage 1'. Void lumbridge_cellar.item-spawns.toml line 6: cabbage at x=3217 y=9622 delay=100 gives local 17,22. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jug"
+claim_hash = "f56cd6a023"
+result = "ok"
+detail = "Numbers checked: Void count 1 (matches); tile 11,25 (matches); line 3 (matches); delay 100 (matches). Void lumbridge_cellar.item-spawns.toml line 3: jug at x=3211 y=9625 delay=100 gives local 11,25. Working-tree copy. 289 o50_150.jm2 line 3 has jug_empty at 0 11 25, a different id, not counted by this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "75da159ca7"
+result = "ok"
+detail = "Numbers checked: 289 count 1 and Void count 1 (both match); tile 15,25 (matches); Void line 4 (matches); delay 100 (matches). 289 o50_150.jm2 line 4: '0 15 25: knife 1'. Void lumbridge_cellar.item-spawns.toml line 4: knife at x=3215 y=9625 delay=100 gives local 15,25. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-boots"
+claim_hash = "ada71d099e"
+result = "ok"
+detail = "Numbers checked: 289 count 2 and Void count 2 (both match); tiles 8,20 and 10,15 (both match); Void lines 7 and 8 (match); delay 100 (matches). 289 o50_150.jm2 lines 1-2: '0 8 20: leather_boots 1' and '0 10 15: leather_boots 1'. Void lumbridge_cellar.item-spawns.toml line 7: x=3208 y=9620 gives 8,20; line 8: x=3210 y=9615 gives 10,15; both delay=100. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dttd-maze-guide"
+claim_hash = "509eecff2e"
+result = "ok"
+detail = "content/289/maps/n50_150.jm2 (whole file read) has four spawn lines, all named spider: 0 9 18, 0 11 21, 0 16 16, 0 16 24. A grep for dttd_maze_guide returns no match, so the claim that no spawn of that name exists on this square holds. No numbers in the claim to compare."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-zanik-cellar"
+claim_hash = "c6928597f4"
+result = "ok"
+detail = "content/289/maps/n50_150.jm2 (whole file read) has four spawn lines, all named spider: 0 9 18, 0 11 21, 0 16 16, 0 16 24. A grep for dttd_zanik_cellar returns no match, so the claim that no spawn of that name exists on this square holds. No numbers in the claim to compare."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lost-tribe-guide"
+claim_hash = "c933e48807"
+result = "ok"
+detail = "content/289/maps/n50_150.jm2 (whole file read) has four spawn lines, all named spider: 0 9 18, 0 11 21, 0 16 16, 0 16 24. A grep for lost_tribe_guide returns no match, so the claim that no spawn of that name exists on this square holds. No numbers in the claim to compare."
+checked = "2026-12-08"
+by = "haiku-5.5"

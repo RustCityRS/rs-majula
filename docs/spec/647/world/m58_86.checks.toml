@@ -1,0 +1,385 @@
+[[checks]]
+fact = "npc-albino-rat-spirit-plane"
+claim_hash = "83e86133dc"
+result = "ok"
+detail = "void e235f58 spirit_plane.npc-spawns.toml line 20: albino_rat_spirit_plane x=3715 y=5520 -> local (3,16), inside 3712-3775 x 5504-5567. Other albino rows: line 18 (3669,5563) and line 19 (3668,5572) are west of the square, line 21 (3729,5595) is north of it. Count 1, no level field. Members flag is true in source; the claim does not mention it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barker-toad-spirit-plane"
+claim_hash = "820a7de14c"
+result = "ok"
+detail = "void e235f58 line 56: barker_toad_spirit_plane x=3742 y=5548 -> local (30,44). Other barker rows: lines 54, 55 west of the square, line 57 (3726,5588) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-beaver-spirit-plane"
+claim_hash = "e130dc3a9d"
+result = "ok"
+detail = "void e235f58 line 28: beaver_spirit_plane x=3729 y=5561 -> local (17,57). Other beaver rows: lines 26, 27 west of the square, line 29 (3750,5577) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-compost-mound-spirit-plane"
+claim_hash = "c7c3df74f0"
+result = "ok"
+detail = "void e235f58 line 24: compost_mound_spirit_plane x=3755 y=5524 -> local (43,20). Other compost rows: lines 22, 23 west of the square, line 25 (3734,5606) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wyrm-spirit-plane"
+claim_hash = "72e0dc8f1f"
+result = "ok"
+detail = "void e235f58 line 12: desert_wyrm_spirit_plane x=3745 y=5560 -> local (33,56). Other desert rows: lines 10, 11 west of the square, line 13 (3760,5581) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-titan-spirit-plane"
+claim_hash = "696d38e822"
+result = "ok"
+detail = "void e235f58 line 76: fire_titan_spirit_plane x=3762 y=5541 -> local (50,37). Other fire titan rows: lines 74, 75 west of the square, line 77 (3729,5619) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-forge-regent-spirit-plane"
+claim_hash = "885eec25a2"
+result = "ok"
+detail = "void e235f58 line 72: forge_regent_spirit_plane x=3753 y=5515 -> local (41,11). Other forge regent rows: lines 70, 71 west of the square, line 73 (3767,5599) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-geyser-titan-spirit-plane"
+claim_hash = "a38159224f"
+result = "ok"
+detail = "void e235f58 line 88: geyser_titan_spirit_plane x=3737 y=5542 -> local (25,38). Other geyser rows: lines 86, 87 west of the square, line 89 (3747,5604) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hydra-spirit-plane"
+claim_hash = "562e028ad3"
+result = "ok"
+detail = "void e235f58 line 80: hydra_spirit_plane x=3737 y=5525 -> local (25,21). Other hydra rows: lines 78, 79 west of the square, line 81 (3718,5613) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karamthulhu-overlord-spirit-plane"
+claim_hash = "d247ba99dc"
+result = "ok"
+detail = "void e235f58 line 48: karamthulhu_overlord_spirit_plane x=3751 y=5533 -> local (39,29). Other karamthulhu rows: lines 46, 47 west of the square, line 49 (3761,5595) north of it. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lava-titan-spirit-plane"
+claim_hash = "b0866f382d"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml@e235f58 (refs/heads/main = e235f58), line 84: { id = 'lava_titan_spirit_plane', x = 3755, y = 5548 } (y is z). Only in-bounds row for this species; rows at 3703/5511, 3656/5592 and 3753/5612 fall outside x 3712-3775 / z 5504-5567. Local = 3755-3712 = 43, 5548-5504 = 44. Count 1, no level field. Numbers: 1, 43, 44, 84 match; 3712/3775/5504/5567 are the mapsquare (58,86) bounds (58*64, 86*64, +63), not stated in the Void file. Void is later code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-obsidian-golem-spirit-plane"
+claim_hash = "ae729d9830"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 68: { id = 'obsidian_golem_spirit_plane', x = 3748, y = 5565 }. Only in-bounds row; others at 3704/5532, 3706/5593, 3737/5576 fall outside bounds. Local = 3748-3712 = 36, 5565-5504 = 61. Count 1. Numbers 1, 36, 61, 68 match; bounds derived from mapsquare (58,86) as above. Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pack-yak-spirit-plane"
+claim_hash = "294ea472e1"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 92: { id = 'pack_yak_spirit_plane', x = 3757, y = 5561 }. Only in-bounds row; others at 3658/5544, 3677/5609, 3756/5589 fall outside bounds. Local = 3757-3712 = 45, 5561-5504 = 57. Count 1. Numbers 1, 45, 57, 92 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrelord-spirit-plane"
+claim_hash = "46dff7c19a"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 36: { id = 'pyrelord_spirit_plane', x = 3734, y = 5515 }. Only in-bounds row; others at 3659/5554, 3657/5572, 3764/5609 fall outside bounds. Local = 3734-3712 = 22, 5515-5504 = 11. Count 1. Numbers 1, 22, 11, 36 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ravenous-locust-spirit-plane"
+claim_hash = "c7bd52c469"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 64: { id = 'ravenous_locust_spirit_plane', x = 3723, y = 5557 }. Only in-bounds row; others at 3707/5522 (x below 3712), 3692/5575, 3731/5601 fall outside bounds. Local = 3723-3712 = 11, 5557-5504 = 53. Count 1. Numbers 1, 11, 53, 64 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-cobra-spirit-plane"
+claim_hash = "d9020c6611"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 52: { id = 'spirit_cobra_spirit_plane', x = 3745, y = 5519 }. Only in-bounds row; others at 3663/5522, 3666/5610, 3733/5569 (z above 5567) fall outside bounds. Local = 3745-3712 = 33, 5519-5504 = 15. Count 1. Numbers 1, 33, 15, 52 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-kyatt-spirit-plane"
+claim_hash = "429afe6aa2"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 40: { id = 'spirit_kyatt_spirit_plane', x = 3725, y = 5548 }. Only in-bounds row; others at 3695/5531, 3690/5614, 3747/5585 fall outside bounds. Local = 3725-3712 = 13, 5548-5504 = 44. Count 1. Numbers 1, 13, 44, 40 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-larupia-spirit-plane"
+claim_hash = "31d937db57"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 44: { id = 'spirit_larupia_spirit_plane', x = 3726, y = 5518 }. Only in-bounds row; others at 3693/5553, 3669/5599, 3720/5600 fall outside bounds. Local = 3726-3712 = 14, 5518-5504 = 14. Count 1. Numbers 1, 14, 14, 44 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-tz-kih-spirit-plane"
+claim_hash = "511cb862cc"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 16: { id = 'spirit_tz_kih_spirit_plane', x = 3735, y = 5564 }. Only in-bounds row; others at 3656/5524, 3661/5584, 3714/5621 fall outside bounds. Local = 3735-3712 = 23, 5564-5504 = 60. Count 1. Numbers 1, 23, 60, 16 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spirit-wolf-spirit-plane"
+claim_hash = "0c97206114"
+result = "ok"
+detail = "void spirit_plane.npc-spawns.toml@e235f58, line 4: { id = 'spirit_wolf_spirit_plane', x = 3727, y = 5527 }. Only in-bounds row; others at 3689/5560, 3684/5619, 3758/5572 fall outside bounds. Local = 3727-3712 = 15, 5527-5504 = 23. Count 1. Numbers 1, 15, 23, 4 match; bounds derived from mapsquare (58,86). Void code; no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thorny-snail-spirit-plane"
+claim_hash = "e675f45764"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml line 8: { id = 'thorny_snail_spirit_plane', x = 3720, y = 5546 }. Local x = 3720-3712 = 8, local z = 5546-5504 = 42, so [8,42]. Count inside the square = 1 (rows at lines 6, 7 and 9 fall outside x 3712-3775 / z 5504-5567). No level field. Working-tree copy read via Grep; the @e235f58 pin was not checked (no shell). The 3712/5504 origin comes from the square header, not from this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-bat-spirit-plane"
+claim_hash = "fe7b48b9ae"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml line 96: { id = 'vampire_bat_spirit_plane', x = 3760, y = 5529 }. Local x = 3760-3712 = 48, local z = 5529-5504 = 25, so [48,25]. Count inside the square = 1 (rows at lines 94, 95 and 97 fall outside the bounds). No level field. Working-tree copy read via Grep; the @e235f58 pin was not checked (no shell). The 3712/5504 origin comes from the square header, not from this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-void-ravager-spirit-plane"
+claim_hash = "5bb6691f8f"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml line 32: { id = 'void_ravager_spirit_plane', x = 3722, y = 5529 }. Local x = 3722-3712 = 10, local z = 5529-5504 = 25, so [10,25]. Count inside the square = 1 (rows at lines 30, 31 and 33 fall outside the bounds). No level field. Working-tree copy read via Grep; the @e235f58 pin was not checked (no shell). The 3712/5504 origin comes from the square header, not from this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-war-tortoise-spirit-plane"
+claim_hash = "4ea899dd94"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml line 60: { id = 'war_tortoise_spirit_plane', x = 3714, y = 5550 }. Local x = 3714-3712 = 2, local z = 5550-5504 = 46, so [2,46]. Count inside the square = 1 (rows at lines 58, 59 and 61 fall outside the bounds). No level field. Working-tree copy read via Grep; the @e235f58 pin was not checked (no shell). The 3712/5504 origin comes from the square header, not from this file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-pack-yak-9491"
+claim_hash = "d1f4932919"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 92: { id = \"pack_yak_spirit_plane\", x = 3757, y = 5561 }. Local = 3757-3712=45, 5561-5504=57, matching [45,57]. No row named pack_yak_9491. Claim numbers 45, 57, line 92 all match; 45 and 57 are derived from the absolute coordinates. Void file has no level field, so no level prefix. Read from the working tree, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrelord-9477"
+claim_hash = "70213b6eaa"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 36: { id = \"pyrelord_spirit_plane\", x = 3734, y = 5515 }. Local = 3734-3712=22, 5515-5504=11, matching [22,11]. No row named pyrelord_9477. Claim numbers 22, 11, line 36 match; 22 and 11 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-barker-toad"
+claim_hash = "a2c53926ae"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 56: { id = \"barker_toad_spirit_plane\", x = 3742, y = 5548 }. Local = 3742-3712=30, 5548-5504=44, matching [30,44]. No row named sfa_lore_barker_toad. Claim numbers 30, 44, line 56 match; 30 and 44 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-beaver"
+claim_hash = "df1d322ab5"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 28: { id = \"beaver_spirit_plane\", x = 3729, y = 5561 }. Local = 3729-3712=17, 5561-5504=57, matching [17,57]. No row named sfa_lore_beaver. Claim numbers 17, 57, line 28 match; 17 and 57 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-compost-mound"
+claim_hash = "9367c7df17"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 24: { id = \"compost_mound_spirit_plane\", x = 3755, y = 5524 }. Local = 3755-3712=43, 5524-5504=20, matching [43,20]. No row named sfa_lore_compost_mound. Claim numbers 43, 20, line 24 match; 43 and 20 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-desert-worm"
+claim_hash = "d81a3f2a0c"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 12: { id = \"desert_wyrm_spirit_plane\", x = 3745, y = 5560 }. Local = 3745-3712=33, 5560-5504=56, matching [33,56]. No row named sfa_lore_desert_worm. Claim numbers 33, 56, line 12 match; 33 and 56 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-fire-titan"
+claim_hash = "a758da85d2"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 76: { id = \"fire_titan_spirit_plane\", x = 3762, y = 5541 }. Local = 3762-3712=50, 5541-5504=37, matching [50,37]. No row named sfa_lore_fire_titan. Claim numbers 50, 37, line 76 match; 50 and 37 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-flaming-prince"
+claim_hash = "d8cf8101ef"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 72: { id = \"forge_regent_spirit_plane\", x = 3753, y = 5515 }. Local = 3753-3712=41, 5515-5504=11, matching [41,11]. No row named sfa_lore_flaming_prince. Claim numbers 41, 11, line 72 match; 41 and 11 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-geyser-titan"
+claim_hash = "6ba9652754"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 88: { id = \"geyser_titan_spirit_plane\", x = 3737, y = 5542 }. Local = 3737-3712=25, 5542-5504=38, matching [25,38]. No row named sfa_lore_geyser_titan. Claim numbers 25, 38, line 88 match; 25 and 38 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-giant-rat"
+claim_hash = "12b5c245ca"
+result = "ok"
+detail = "Void spirit_plane.npc-spawns.toml line 20: { id = \"albino_rat_spirit_plane\", x = 3715, y = 5520 }. Local = 3715-3712=3, 5520-5504=16, matching [3,16]. No row named sfa_lore_giant_rat. Claim numbers 3, 16, line 20 match; 3 and 16 are derived. No level field. Working-tree read, not pinned to e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-hydra"
+claim_hash = "8d1ce82461"
+result = "ok"
+detail = "Void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml line 80: { id = \"hydra_spirit_plane\", x = 3737, y = 5525 }; local (3737-3712, 5525-5504) = (25,21), in bounds. grep for sfa_lore in the file: 0 matches. Read from working tree; ref e235f58 not verified (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-karamthulhu"
+claim_hash = "86ebec6e47"
+result = "ok"
+detail = "Void spawn file line 48: { id = \"karamthulhu_overlord_spirit_plane\", x = 3751, y = 5533 }; local (39,29), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-kyatt"
+claim_hash = "3f882a3ba0"
+result = "ok"
+detail = "Void spawn file line 40: { id = \"spirit_kyatt_spirit_plane\", x = 3725, y = 5548 }; local (13,44), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-larupita"
+claim_hash = "e1d7995bf2"
+result = "ok"
+detail = "Void spawn file line 44: { id = \"spirit_larupia_spirit_plane\", x = 3726, y = 5518 }; local (14,14), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-lava-titan"
+claim_hash = "851ebf3722"
+result = "ok"
+detail = "Void spawn file line 84: { id = \"lava_titan_spirit_plane\", x = 3755, y = 5548 }; local (43,44), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-locust"
+claim_hash = "48961acc7f"
+result = "ok"
+detail = "Void spawn file line 64: { id = \"ravenous_locust_spirit_plane\", x = 3723, y = 5557 }; local (11,53), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-obsidian-golem"
+claim_hash = "c333186c88"
+result = "ok"
+detail = "Void spawn file line 68: { id = \"obsidian_golem_spirit_plane\", x = 3748, y = 5565 }; local (36,61), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-ravager"
+claim_hash = "ff60b9bcf3"
+result = "ok"
+detail = "Void spawn file line 32: { id = \"void_ravager_spirit_plane\", x = 3722, y = 5529 }; local (10,25), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-snail"
+claim_hash = "c505f5edf7"
+result = "ok"
+detail = "Void spawn file line 8: { id = \"thorny_snail_spirit_plane\", x = 3720, y = 5546 }; local (8,42), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-snake"
+claim_hash = "4ddbdb11be"
+result = "ok"
+detail = "Void spawn file line 52: { id = \"spirit_cobra_spirit_plane\", x = 3745, y = 5519 }; local (33,15), in bounds. grep for sfa_lore: 0 matches. Working tree, ref e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-tz-kih"
+claim_hash = "c35841c81c"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml@e235f58: no sfa_lore_* rows anywhere in the file or the void repo. Row line 16 is { id = \"spirit_tz_kih_spirit_plane\", x = 3735, y = 5564 }, in bounds (3712-3775, 5504-5567), local 23,60. The only other spirit_tz_kih rows are outside the square. Numbers checked: 23 (3735-3712), 60 (5564-5504), line 16. No level field, so no prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sfa-lore-wolf"
+claim_hash = "2d3ba5d124"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml@e235f58: no sfa_lore_* rows in the file or the void repo. Row line 4 is { id = \"spirit_wolf_spirit_plane\", x = 3727, y = 5527 }, in bounds, local 15,23. The other spirit_wolf rows (lines 2, 3, 5) are outside the square. Numbers checked: 15 (3727-3712), 23 (5527-5504), line 4. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-bat-9474"
+claim_hash = "47968f0399"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml@e235f58: no vampire_bat_9474 anywhere in the void repo. Row line 96 is { id = \"vampire_bat_spirit_plane\", x = 3760, y = 5529 }, in bounds, local 48,25. The other vampire_bat_spirit_plane rows (lines 94, 95, 97) are outside the square. Numbers checked: 48 (3760-3712), 25 (5529-5504), line 96. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-war-tortoise-9483"
+claim_hash = "b53458d302"
+result = "ok"
+detail = "void data/area/realm/spirit_plane/spirit_plane.npc-spawns.toml@e235f58: no war_tortoise_9483 anywhere in the void repo. Row line 60 is { id = \"war_tortoise_spirit_plane\", x = 3714, y = 5550 }, in bounds, local 2,46. The other war_tortoise_spirit_plane rows (lines 58, 59, 61) are outside the square. Numbers checked: 2 (3714-3712), 46 (5550-5504), line 60. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

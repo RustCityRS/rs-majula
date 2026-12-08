@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-captain-barnaby-captain-barnabys-ship"
+claim_hash = "8e2bdc9ecc"
+result = "ok"
+detail = "Void data/quest/members/my_arms_big_adventure/captain_barnabys_ship/captain_barnabys_ship.npc-spawns.toml line 3: { id = \"captain_barnaby_captain_barnabys_ship\", x = 1886, y = 4870, level = 1 }. Local x = 1886-1856 = 30, local z = 4870-4864 = 6, level 1, so [1:30,6] matches. Only one row with this id in the file (count 1). Position is inside 1856-1919 / 4864-4927. Working-tree copy read; git show e235f58 not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-my-arm-captain-barnabys-ship"
+claim_hash = "937c55e810"
+result = "ok"
+detail = "Void data/quest/members/my_arms_big_adventure/captain_barnabys_ship/captain_barnabys_ship.npc-spawns.toml line 2: { id = \"my_arm_captain_barnabys_ship\", x = 1895, y = 4869, level = 1, members = true }. Local x = 1895-1856 = 39, local z = 4869-4864 = 5, level 1, so [1:39,5] matches. Only one row with this id in the file (count 1). Position is inside 1856-1919 / 4864-4927. Working-tree copy read; git show e235f58 not run (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-myarm-barnaby-ship"
+claim_hash = "adb181f279"
+result = "ok"
+detail = "void data/quest/members/my_arms_big_adventure/captain_barnabys_ship/captain_barnabys_ship.npc-spawns.toml line 3: { id = \"captain_barnaby_captain_barnabys_ship\", x = 1886, y = 4870, level = 1 } -> local 1886-1856=30, 4870-4864=6, level 1 (line 3, matches cited [1:30,6]). Whole-tree grep of ~/src/void finds no row named myarm_barnaby_ship. Checked the working-tree copy; commit e235f58 not verified (Bash disabled). Void code, not dated; judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm-fixed"
+claim_hash = "7a4f28ab19"
+result = "ok"
+detail = "void data/quest/members/my_arms_big_adventure/captain_barnabys_ship/captain_barnabys_ship.npc-spawns.toml line 2: { id = \"my_arm_captain_barnabys_ship\", x = 1895, y = 4869, level = 1, members = true } -> local 1895-1856=39, 4869-4864=5, level 1 (line 2, matches cited [1:39,5]). Whole-tree grep of ~/src/void finds no row named myarm_fixed. Checked the working-tree copy; commit e235f58 not verified (Bash disabled). Void code, not dated; judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

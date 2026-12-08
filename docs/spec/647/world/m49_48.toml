@@ -65,14 +65,29 @@ kind = "cache"
 ref = "loc:newbietree"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n49_48.jm2"
+
+[[sources]]
+id = "void-npc-chicken-tutorial-island"
 kind = "void"
 ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n49_48.jm2"
+id = "void-npc-magic-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbie-magic-instructor"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-newbiechicken"
+kind = "void"
+ref = "data/area/misthalin/tutorial_island/tutorial_island.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-newbie-melody"
@@ -148,37 +163,41 @@ impl = "content/647/maps/l49_48.jm2:1"
 [[facts]]
 id = "npc-chicken-tutorial-island"
 section = "spawns"
-claim = "Spawns of chicken_tutorial_island: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24]"
-sources = ["void-npc"]
+claim = "Spawns of chicken_tutorial_island inside this mapsquare (world x 3136-3199, z 3072-3135; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,21 (line 41) 2,23 (line 42) 4,21 (line 43) 4,22 (line 44) 4,24 (line 45)]. The 289 map file for this square has no spawn named chicken_tutorial_island; it has rows named newbiechicken (not chicken_tutorial_island) at level:x,z [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24] (5 rows in the file)"
+sources = ["s289-n", "void-npc-chicken-tutorial-island"]
 status = "gap"
 see = "npcs/chicken_tutorial_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-magic-instructor"
 section = "spawns"
-claim = "Spawns of magic_instructor: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:5,16]"
-sources = ["void-npc"]
+claim = "Spawns of magic_instructor inside this mapsquare (world x 3136-3199, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,16 (line 40)]. The 289 map file for this square has no spawn named magic_instructor; it has rows named newbie_magic_instructor (not magic_instructor) at level:x,z [0:5,16] (1 rows in the file)"
+sources = ["s289-n", "void-npc-magic-instructor"]
 status = "gap"
 see = "npcs/magic_instructor"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbie-magic-instructor"
 section = "spawns"
-claim = "Spawns of newbie_magic_instructor: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:5,16]; 289 [0:5,16]"
-sources = ["s289-n"]
+claim = "Spawns of newbie_magic_instructor inside this mapsquare (world x 3136-3199, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:5,16]"
+sources = ["s289-n", "void-npc-newbie-magic-instructor"]
 status = "gap"
 see = "npcs/newbie_magic_instructor"
 impl = "content/647/maps/n49_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:5,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-newbiechicken"
 section = "spawns"
-claim = "Spawns of newbiechicken: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24]; 289 [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24]"
-sources = ["s289-n"]
+claim = "Spawns of newbiechicken inside this mapsquare (world x 3136-3199, z 3072-3135; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24]"
+sources = ["s289-n", "void-npc-newbiechicken"]
 status = "gap"
 see = "npcs/newbiechicken"
 impl = "content/647/maps/n49_48.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:2,21 0:2,23 0:4,21 0:4,22 0:4,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

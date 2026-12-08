@@ -65,9 +65,84 @@ kind = "cache"
 ref = "loc:kr_underground_jail_bunk_bed"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-arthur-black-knights-fortress-basement"
 kind = "void"
-ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-black-knights-fortress-basement"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-gawain-jail"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-kay-jail"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-cam-pelleas-jail"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-keep-guard-hair"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-keep-knight"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-multi-king-arthur"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kr-multi-merlin-jail"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-merlin-black-knights-fortress-basement"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-black-knights-fortress"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat-indoors"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-renegade-knight-keep-le-faye"
+kind = "void"
+ref = "data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-gawain-black-knights-fortress-basement"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-kay-black-knights-fortress-basement"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sir-pelleas-black-knights-fortress-basement"
+kind = "void"
+ref = "data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-knightmare"
@@ -134,151 +209,167 @@ impl = "content/647/maps/l29_66.jm2:1"
 [[facts]]
 id = "npc-arthur-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of arthur_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,9]"
-sources = ["void-npc"]
+claim = "Spawns of arthur_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,9 (line 23)]"
+sources = ["void-npc-arthur-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/arthur_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of guard_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,46]"
-sources = ["void-npc"]
+claim = "Spawns of guard_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,46 (line 28)]"
+sources = ["void-npc-guard-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/guard_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kr-cam-gawain-jail"
 section = "spawns"
-claim = "Spawns of kr_cam_gawain_jail: 647 file 1. Tiles (level:x,z): 647 [0:50,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_gawain_jail; it has rows named sir_gawain_black_knights_fortress_basement (not kr_cam_gawain_jail) at Void local x,z (level: prefix only where the Void row has a level field) [50,53 (line 26)]"
+sources = ["void-npc-kr-cam-gawain-jail"]
+status = "gap"
 see = "npcs/kr_cam_gawain_jail"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-kay-jail"
 section = "spawns"
-claim = "Spawns of kr_cam_kay_jail: 647 file 1. Tiles (level:x,z): 647 [0:48,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_kay_jail; it has rows named sir_kay_black_knights_fortress_basement (not kr_cam_kay_jail) at Void local x,z (level: prefix only where the Void row has a level field) [48,50 (line 27)]"
+sources = ["void-npc-kr-cam-kay-jail"]
+status = "gap"
 see = "npcs/kr_cam_kay_jail"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-cam-pelleas-jail"
 section = "spawns"
-claim = "Spawns of kr_cam_pelleas_jail: 647 file 1. Tiles (level:x,z): 647 [0:48,55]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_cam_pelleas_jail; it has rows named sir_pelleas_black_knights_fortress_basement (not kr_cam_pelleas_jail) at Void local x,z (level: prefix only where the Void row has a level field) [48,55 (line 25)]"
+sources = ["void-npc-kr-cam-pelleas-jail"]
+status = "gap"
 see = "npcs/kr_cam_pelleas_jail"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,55]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-keep-guard-hair"
 section = "spawns"
-claim = "Spawns of kr_keep_guard_hair: 647 file 1. Tiles (level:x,z): 647 [0:50,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_keep_guard_hair; it has rows named guard_black_knights_fortress_basement (not kr_keep_guard_hair) at Void local x,z (level: prefix only where the Void row has a level field) [50,46 (line 28)]"
+sources = ["void-npc-kr-keep-guard-hair"]
+status = "gap"
 see = "npcs/kr_keep_guard_hair"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-keep-knight"
 section = "spawns"
-claim = "Spawns of kr_keep_knight: 647 file 2. Tiles (level:x,z): 647 [0:45,47 0:53,47]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_keep_knight; it has rows named renegade_knight_keep_le_faye (not kr_keep_knight) at Void local x,z (level: prefix only where the Void row has a level field) [0:45,47 (line 47) 0:53,47 (line 48)]"
+sources = ["void-npc-kr-keep-knight"]
+status = "gap"
 see = "npcs/kr_keep_knight"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:45,47 0:53,47]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-multi-king-arthur"
 section = "spawns"
-claim = "Spawns of kr_multi_king_arthur: 647 file 1. Tiles (level:x,z): 647 [0:11,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_multi_king_arthur; it has rows named arthur_black_knights_fortress_basement (not kr_multi_king_arthur) at Void local x,z (level: prefix only where the Void row has a level field) [11,9 (line 23)]"
+sources = ["void-npc-kr-multi-king-arthur"]
+status = "gap"
 see = "npcs/kr_multi_king_arthur"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-kr-multi-merlin-jail"
 section = "spawns"
-claim = "Spawns of kr_multi_merlin_jail: 647 file 1. Tiles (level:x,z): 647 [0:50,57]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named kr_multi_merlin_jail; it has rows named merlin_black_knights_fortress_basement (not kr_multi_merlin_jail) at Void local x,z (level: prefix only where the Void row has a level field) [50,57 (line 24)]"
+sources = ["void-npc-kr-multi-merlin-jail"]
+status = "gap"
 see = "npcs/kr_multi_merlin_jail"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,57]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-merlin-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of merlin_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,57]"
-sources = ["void-npc"]
+claim = "Spawns of merlin_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,57 (line 24)]"
+sources = ["void-npc-merlin-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/merlin_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-black-knights-fortress"
 section = "spawns"
-claim = "Spawns of rat_black_knights_fortress: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:10,13 0:10,16 0:11,19]"
-sources = ["void-npc"]
+claim = "Spawns of rat_black_knights_fortress inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,13 (line 20) 10,16 (line 21) 11,19 (line 22)]"
+sources = ["void-npc-rat-black-knights-fortress"]
 status = "gap"
 see = "npcs/rat_black_knights_fortress"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat-indoors"
 section = "spawns"
-claim = "Spawns of rat_indoors: 647 file 3. Tiles (level:x,z): 647 [0:10,13 0:10,16 0:11,19]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named rat_indoors; it has rows named rat_black_knights_fortress (not rat_indoors) at Void local x,z (level: prefix only where the Void row has a level field) [10,13 (line 20) 10,16 (line 21) 11,19 (line 22)]"
+sources = ["void-npc-rat-indoors"]
+status = "gap"
 see = "npcs/rat_indoors"
 impl = "content/647/maps/n29_66.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:10,13 0:10,16 0:11,19]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-renegade-knight-keep-le-faye"
 section = "spawns"
-claim = "Spawns of renegade_knight_keep_le_faye: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:45,47 0:53,47]"
-sources = ["void-npc"]
+claim = "Spawns of renegade_knight_keep_le_faye inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0:45,47 (line 47) 0:53,47 (line 48)]"
+sources = ["void-npc-renegade-knight-keep-le-faye"]
 status = "gap"
 see = "npcs/renegade_knight_keep_le_faye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-gawain-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of sir_gawain_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,53]"
-sources = ["void-npc"]
+claim = "Spawns of sir_gawain_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,53 (line 26)]"
+sources = ["void-npc-sir-gawain-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/sir_gawain_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-kay-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of sir_kay_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,50]"
-sources = ["void-npc"]
+claim = "Spawns of sir_kay_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,50 (line 27)]"
+sources = ["void-npc-sir-kay-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/sir_kay_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sir-pelleas-black-knights-fortress-basement"
 section = "spawns"
-claim = "Spawns of sir_pelleas_black_knights_fortress_basement: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,55]"
-sources = ["void-npc"]
+claim = "Spawns of sir_pelleas_black_knights_fortress_basement inside this mapsquare (world x 1856-1919, z 4224-4287; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,55 (line 25)]"
+sources = ["void-npc-sir-pelleas-black-knights-fortress-basement"]
 status = "gap"
 see = "npcs/sir_pelleas_black_knights_fortress_basement"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

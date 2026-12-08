@@ -1,0 +1,266 @@
+[[checks]]
+fact = "npc-0-44-46-freshfish"
+claim_hash = "1a3fef226c"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 lines 6-8 list 0_44_46_freshfish at 0 39 29, 0 39 33 and 0 40 29, which is 3 spawns at level 0 (39,29 39,33 40,29) as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shiloantiques"
+claim_hash = "fd9f95a25b"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 3 lists 0 19 41: shiloantiques, which is 1 spawn at level 0 (19,41) as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilobanker"
+claim_hash = "2b008d1873"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 lines 4-5 list 0 35 10: shilobanker and 0 37 11: shilobanker, which is 2 spawns at level 0 (35,10 37,11) as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilocartdriver"
+claim_hash = "b757e8839e"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 2 is '0 18 10 shilocartdriver'; it is the only shilocartdriver line, so 1 spawn at [0:18,10]. 289 is later code, not 2011, so this only confirms the code says the claim and the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilofishowner"
+claim_hash = "d09dc73903"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 11 is '0 54 28 shilofishowner'; it is the only shilofishowner line, so 1 spawn at [0:54,28]. 289 is later code, not 2011; the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilofurnaceowner"
+claim_hash = "202907aa88"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 9 is '0 41 19 shilofurnaceowner'; it is the only shilofurnaceowner line, so 1 spawn at [0:41,19]. 289 is later code, not 2011; the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shilogeneralstore"
+claim_hash = "d75d6439a3"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 1 is '0 8 15 shilogeneralstore'; it is the only shilogeneralstore line, so 1 spawn at [0:8,15]. 289 is later code, not 2011; the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shiloinnowner"
+claim_hash = "71c08b6fb7"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 20 is '1 47 53 shiloinnowner'; it is the only shiloinnowner line, so 1 spawn at [1:47,53]. 289 is later code, not 2011; the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shiloshiptickets"
+claim_hash = "0086a3624c"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 line 21 is '1 54 30 shiloshiptickets'; it is the only shiloshiptickets line, so 1 spawn at [1:54,30]. 289 is later code, not 2011; the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed"
+claim_hash = "7b79ee1bc2"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 grep for zqzombie_armed|zqzombie_unarmed: zqzombie_armed on lines 10 (0 54 10), 14 (0 57 7), 15 (0 60 3), 19 (0 61 15) = 4 spawns, level 0, matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed"
+claim_hash = "d04b7e2bab"
+result = "ok"
+detail = "289 content/289/maps/n44_46.jm2 grep: zqzombie_unarmed on lines 12 (0 55 7), 13 (0 56 10), 16 (0 60 7), 17 (0 60 11), 18 (0 60 13) = 5 spawns, level 0, matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-duradel-shilo-village"
+claim_hash = "2b3a898f99"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml@e235f58 line 38: duradel_shilo_village at 2869,2982 level 1, local 53,38. Count 1 inside the square. 289 n44_46.jm2 has no duradel_shilo_village row (grep for the name returns nothing)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "6b2d14c100"
+result = "ok"
+detail = "289 content/289/maps/o44_46.jm2: three seaweed spawns, lines 1-3: '0 37 33: seaweed 1', '0 38 33: seaweed 1', '0 50 32: seaweed 1'. Matches the claim's count of 3 and tiles 0:37,33 0:38,33 0:50,32. Void data/area/karamja/shilo_village/shilo_village.item-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable): two seaweed rows, both with delay = 100. Line 3 is x=2867, y=2976, local 51,32. Line 4 is x=2845, y=2975, local 29,31. Both fall inside x 2816-2879 and z 2944-3007. Matches the claim's count of 2, the line numbers, and the local tiles. Numbers checked: 3, 2, 100, 37, 33, 38, 50, 32, 29, 31, 51, 32, 2816, 2879, 2944, 3007, 2867, 2976, 2845, 2975, lines 1-4. All match. The claim's note about the 647 o-file and IMPL GAP is not a source claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-shilo-village"
+claim_hash = "e897080334"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml lines 3-4: banker_shilo_village at world (2851,2954) and (2853,2955), i.e. local (35,10) and (37,11), no level field; count 2. 289 n44_46.jm2 lines 4-5 hold shilobanker at 0 35 10 and 0 37 11 (no row named banker_shilo_village). Numbers checked: 2816, 2944, 2879, 3007, 2, 35, 10, 37, 11, lines 3, 4. Void and 289 sources are undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fernahei-shilo-village"
+claim_hash = "12273684ff"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml line 32: fernahei_shilo_village at world (2870,2972), i.e. local (54,28), no level field; count 1. 289 n44_46.jm2 line 11 holds shilofishowner at 0 54 28. Numbers checked: 2816, 2944, 1, 54, 28, line 32. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-shilo-village"
+claim_hash = "7e5d4cf158"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml lines 19-21: fishing_spot_shilo_village at world (2855,2974), (2855,2977), (2856,2974), i.e. local (39,30), (39,33), (40,30), no level field; count 3. 289 n44_46.jm2 lines 6-8 hold 0_44_46_freshfish at 0 39 29, 0 39 33, 0 40 29 (the 289 tile for the first row differs by one in z from Void, which the claim does not assert). Numbers checked: 2816, 2944, 3, 39, 30, 33, 40, lines 19, 20, 21. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kaleb-paramaya-shilo-village"
+claim_hash = "21d537267f"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml line 27: kaleb_paramaya_shilo_village at world (2863,2997), i.e. local (47,53), level = 1; count 1. 289 n44_46.jm2 line 20 holds shiloinnowner at 1 47 53. Numbers checked: 2816, 2944, 1, 47, 53, line 27. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-obli-shilo-village"
+claim_hash = "cbfbf118bb"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml line 31: obli_shilo_village at world (2824,2959), i.e. local (8,15), no level field; count 1. 289 n44_46.jm2 line 1 holds shilogeneralstore at 0 8 15. Numbers checked: 2816, 2944, 1, 8, 15, line 31. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seravel-shilo-village"
+claim_hash = "ec59ed0934"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml line 29: seravel_shilo_village at world (2870,2974), i.e. local (54,30), level = 1; count 1. 289 n44_46.jm2 line 21 holds shiloshiptickets at 1 54 30. Numbers checked: 2816, 2944, 1, 54, 30, line 29. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-master-5-multi"
+claim_hash = "7e3dc79fb4"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml (all 39 lines read) has no slayer_master_5_multi row; a grep of the Void data/ directory finds no occurrence. Line 38 is duradel_shilo_village at world (2869,2982), i.e. local (53,38), level = 1, members = true. 289 n44_46.jm2 has no slayer_master_5_multi row. Numbers checked: 2816, 2944, 1, 53, 38, line 38. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village"
+claim_hash = "b1908f6dd1"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml lines 22-23: undead_one_shilo_village at world (2871,2951) and (2876,2957), i.e. local (55,7) and (60,13), no level field; count 2. 289 n44_46.jm2 lines 12 and 18 hold zqzombie_unarmed at 0 55 7 and 0 60 13. Numbers checked: 2816, 2944, 2, 55, 7, 60, 13, lines 22, 23. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-2"
+claim_hash = "cb5afe49f4"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml lines 24-25: undead_one_shilo_village_2 at world (2870,2954) and (2876,2947), i.e. local (54,10) and (60,3), no level field; count 2. 289 n44_46.jm2 lines 10 and 15 hold zqzombie_armed at 0 54 10 and 0 60 3. Numbers checked: 2816, 2944, 2, 54, 10, 60, 3, lines 24, 25. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-3"
+claim_hash = "ff0842da28"
+result = "ok"
+detail = "Void shilo_village.npc-spawns.toml lines 33-34: undead_one_shilo_village_3 at world (2872,2954) and (2876,2951), i.e. local (56,10) and (60,7), no level field; count 2. 289 n44_46.jm2 lines 13 and 16 hold zqzombie_unarmed at 0 56 10 and 0 60 7. Numbers checked: 2816, 2944, 2, 56, 10, 60, 7, lines 33, 34. Undated code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-4"
+claim_hash = "756c1754ae"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 35: { id = \"undead_one_shilo_village_4\", x = 2876, y = 2955 }, no level field. Local = (2876-2816, 2955-2944) = 60,11; count 1. 289 n44_46.jm2: no undead_* rows; zqzombie_unarmed rows at 0 55 7, 0 56 10, 0 60 7, 0 60 11, 0 60 13 (5 rows). Numbers checked: Void 1, line 35, 60,11, 5 rows, level 0, tiles listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-5"
+claim_hash = "807d75b276"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 36: undead_one_shilo_village_5 at x=2877, y=2959, no level field. Local = 61,15; count 1. 289 n44_46.jm2: no undead_* rows; zqzombie_armed rows at 0 54 10, 0 57 7, 0 60 3, 0 61 15 (4 rows). Numbers checked: Void 1, line 36, 61,15, 4 rows, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-one-shilo-village-6"
+claim_hash = "e29186ef0e"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 37: undead_one_shilo_village_6 at x=2873, y=2951, no level field. Local = 57,7; count 1. 289 n44_46.jm2: no undead_* rows; zqzombie_armed rows at 0 54 10, 0 57 7, 0 60 3, 0 61 15 (4 rows). Numbers checked: Void 1, line 37, 57,7, 4 rows, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vigroy-shilo-village"
+claim_hash = "b0137b7c95"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 26: vigroy_shilo_village at x=2834, y=2954, no level field. Local = 18,10; count 1. 289 n44_46.jm2 line 2: 0 18 10 shilocartdriver (1 row, no vigroy row). Numbers checked: Void 1, line 26, 18,10, 1 row, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yanni-salika-shilo-village"
+claim_hash = "4f405bbb6f"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 30: yanni_salika_shilo_village at x=2835, y=2985, no level field. Local = 19,41; count 1. 289 n44_46.jm2 line 3: 0 19 41 shiloantiques (1 row, no yanni row). Numbers checked: Void 1, line 30, 19,41, 1 row, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yohnus-shilo-village"
+claim_hash = "108e63868e"
+result = "ok"
+detail = "Void working-tree file (cited @e235f58, blob not checked; git unavailable) line 28: yohnus_shilo_village at x=2857, y=2963, no level field. Local = 41,19; count 1. 289 n44_46.jm2 line 9: 0 41 19 shilofurnaceowner (1 row, no yohnus row). Numbers checked: Void 1, line 28, 41,19, 1 row, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed2"
+claim_hash = "cf3692ee83"
+result = "ok"
+detail = "289 n44_46.jm2: no zqzombie_armed2; zqzombie_armed rows at 0 54 10, 0 57 7, 0 60 3, 0 61 15 (4 rows). Void working-tree file (cited @e235f58, blob not checked; git unavailable): no zqzombie_* rows at all; line 36 is undead_one_shilo_village_5 at local 61,15. Numbers checked: 4 rows, tiles 54,10 57,7 60,3 61,15, line 36, 61,15."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-armed3"
+claim_hash = "d2685790d9"
+result = "ok"
+detail = "289 n44_46.jm2: no zqzombie_armed3; zqzombie_armed rows at 0 54 10, 0 57 7, 0 60 3, 0 61 15 (4 rows). Void working-tree file (cited @e235f58, blob not checked; git unavailable): no zqzombie_* rows at all; line 37 is undead_one_shilo_village_6 at local 57,7. Numbers checked: 4 rows, tiles 54,10 57,7 60,3 61,15, line 37, 57,7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed2"
+claim_hash = "23aa467305"
+result = "ok"
+detail = "289 n44_46.jm2: no zqzombie_unarmed2; zqzombie_unarmed rows at 0 55 7, 0 56 10, 0 60 7, 0 60 11, 0 60 13 (5 rows). Void working-tree file (cited @e235f58, blob not checked; git unavailable): no zqzombie_* rows; line 33 is undead_one_shilo_village_3 at local 56,10 and line 34 at local 60,7 (both at x,y 2872,2954 and 2876,2951 respectively). Numbers checked: 5 rows, tiles 55,7 56,10 60,7 60,11 60,13, lines 33 and 34, 56,10 and 60,7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zqzombie-unarmed3"
+claim_hash = "d9e625a9f4"
+result = "ok"
+detail = "289 n44_46.jm2: no zqzombie_unarmed3; zqzombie_unarmed rows at 0 55 7, 0 56 10, 0 60 7, 0 60 11, 0 60 13 (5 rows). Void working-tree file (cited @e235f58, blob not checked; git unavailable): no zqzombie_* rows; line 35 is undead_one_shilo_village_4 at local 60,11. Numbers checked: 5 rows, tiles 55,7 56,10 60,7 60,11 60,13, line 35, 60,11."
+checked = "2026-12-08"
+by = "haiku-5.5"

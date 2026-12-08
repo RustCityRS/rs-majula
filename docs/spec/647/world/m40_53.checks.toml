@@ -1,0 +1,417 @@
+[[checks]]
+fact = "npc-0-40-53-memberfish"
+claim_hash = "69bbe5cc13"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read, 110 lines): 0_40_53_memberfish appears on 6 lines: 49 (0 41 30), 51 (0 42 20), 52 (0 42 23), 61 (0 45 28), 62 (0 45 32), 63 (0 45 33). Count 6 and the six local tiles match the claim exactly. Source is 289 (later code, cited on purpose), so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-0-40-53-rarefish"
+claim_hash = "052b9ff467"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read): 0_40_53_rarefish appears on 11 lines: 44 (0 39 27), 53 (0 42 34), 55 (0 43 27), 57 (0 44 25), 58 (0 44 34), 66 (0 46 24), 67 (0 47 18), 69 (0 48 24), 71 (0 52 19), 72 (0 52 22), 73 (0 52 23). Count 11 and all listed tiles match. 289 is later code, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "a71efb2d5a"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read): banker1 appears on 3 lines: 21 (0 24 26), 22 (0 24 27), 24 (0 24 30). Count 3 and tiles match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "971c53580c"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read): banker2 appears on 1 line: 23 (0 24 29). Count 1 and tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "8312676c65"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read): exact name 'duck' appears on 20 lines: 30, 33, 37, 41, 42, 46, 65, 78, 81, 83, 84, 86, 88, 93, 94, 96, 101, 102, 103, 108. Count 20; first six tiles (34,54 35,57 36,61 38,48 38,52 40,43) match the claim's listed tiles. Not a substring match on duck_female, which is a separate name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "be85372677"
+result = "ok"
+detail = "s289-n content/289/maps/n40_53.jm2 (full file read): exact name 'duck_female' appears on 39 lines (28, 29, 31, 32, 34, 36, 38, 39, 40, 43, 45, 47, 48, 50, 54, 59, 60, 64, 68, 74, 75, 76, 77, 79, 80, 82, 85, 87, 89, 90, 91, 92, 95, 97, 98, 100, 105, 106, 107). Count 39; first six tiles (33,53 33,62 34,60 35,55 35,62 36,47) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishguildshop"
+claim_hash = "bb1e2714fa"
+result = "ok"
+detail = "289 content/289/maps/n40_53.jm2 line 35: '0 36 8: fishguildshop'. It is the only fishguildshop line, so the count is 1 at level 0, (36,8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin"
+claim_hash = "43545aa20d"
+result = "ok"
+detail = "289 content/289/maps/n40_53.jm2 (read at ~/src/rs-majula): lines ': goblin' at level 0 (x,z) = (3,6), (3,24), (6,61), (7,36), (8,11), (9,50), (11,50), (14,17), (18,8), (19,21), (26,33), (60,2), (61,1). That is 13, matching the claim. The first six tiles and the +7 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "4e51b7618c"
+result = "ok"
+detail = "289 content/289/maps/n40_53.jm2 (read at ~/src/rs-majula): lines ': goblin_armed' at level 0 (x,z) = (3,47), (4,15), (8,41), (9,18), (12,4), (12,28), (16,44), (21,3), (23,43), (24,20), (24,36), (63,4), (63,5). That is 13, matching the claim. The first six tiles and the +7 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-big-net"
+claim_hash = "e66ec83010"
+result = "ok"
+detail = "289 content/289/maps/o40_53.jm2 line 1 '0 45 3: big_net 1' is the only big_net line (count 1, tile 0:45,3). The full o40_53.jm2 has 4 lines in total."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mcannonremains"
+claim_hash = "7cda1da27d"
+result = "ok"
+detail = "289 o40_53.jm2 line 4 '2 7 52: mcannonremains 1' is the only mcannonremains line (count 1, level 2, tile 7,52)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "f7715ae909"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml line 4: { id = \"banker_3\", x = 2583, y = 3422 } = local 23,30 (origin 2560,3392); only one banker_3 row. 289 n40_53.jm2: no banker_3 entry anywhere in the file. Numbers checked: count 1, tile 23,30, line 4. Read from the working tree of ~/src/void; the pinned commit e235f58 was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "50a9a87603"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml line 5: { id = \"banker_4\", x = 2583, y = 3423 } = local 23,31; only one banker_4 row. 289 n40_53.jm2: no banker_4 entry. Numbers checked: count 1, tile 23,31, line 5. Working tree only, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ducklings"
+claim_hash = "649efffb35"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml lines 106-110: 5 ducklings rows = local 33,54 / 41,45 / 44,39 / 53,31 / 56,32 (matches the claim). 289 n40_53.jm2: no ducklings entry. Numbers checked: count 5, the 5 tiles, lines 106-110. Working tree only, e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-metal-hat-brown"
+claim_hash = "7da468ca71"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml line 80: goblin_metal_hat_brown x=2578 y=3413, which is local 18,21 (2578-2560, 3413-3392); exactly one row. Numbers 18, 21, 80, 1 match. No goblin_metal_hat_brown name in 289 n40_53.jm2 (grep). Bounds 2560-2623 / 3392-3455 are from the task frame."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-mohawk-dark"
+claim_hash = "34789d0071"
+result = "ok"
+detail = "Void line 81: goblin_mohawk_dark x=2585 y=3432, which is local 25,40; exactly one row. Numbers 25, 40, 81, 1 match. No goblin_mohawk_dark name in 289 n40_53.jm2 (grep)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "235005a25b"
+result = "ok"
+detail = "289 n40_53.jm2 line 56 is '0 43 29: man' and is the only 'man' line (count 1). Void npc-spawns.toml line 3 is man at x 2603, y 3421, which is local 43,29 and inside the square; it is the only man row (count 1). Numbers checked: 1 (count, 289), 1 (count, Void), 43, 29, line 3, level 0. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-fisher"
+claim_hash = "71862ba884"
+result = "ok"
+detail = "289 n40_53.jm2 line 70 is '0 51 1: master_fisher' (only master_fisher line, count 1). Void npc-spawns.toml line 85 is master_fisher at x 2613, y 3394, which is local 53,2 (only row, count 1). Numbers checked: 1 (count, 289), 1 (count, Void), 51, 1, 53, 2, 85, level 0. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "7cac67c051"
+result = "ok"
+detail = "289 n40_53.jm2 line 27 is '0 32 24: rat' (only rat line, count 1). Void npc-spawns.toml line 6 is rat at x 2592, y 3416, which is local 32,24 (only rat row, count 1). Numbers checked: 1 (count, 289), 1 (count, Void), 32, 24, 6, level 0. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-roachey"
+claim_hash = "9f3cd2a02a"
+result = "ok"
+detail = "289 n40_53.jm2 has no roachey spawn name. Void npc-spawns.toml line 105 is roachey at x 2588, y 3405, which is local 28,13 and inside the square (only roachey row, count 1). Numbers checked: 1 (Void count), 28, 13, 105. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-big-fishing-net"
+claim_hash = "913eb9e012"
+result = "ok"
+detail = "Void item-spawns.toml line 4 is big_fishing_net at x 2607, y 3394, which is local 47,2 and inside the square (only big_fishing_net row, count 1); delay = 100. Numbers checked: 1 (Void count), 47, 2, 4, 100. The claim does not state a 289 count. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-harpoon"
+claim_hash = "a75fb50cad"
+result = "ok"
+detail = "289 content/289/maps/o40_53.jm2 line 2 is '0 45 4: harpoon 1' (only harpoon line, count 1; the trailing 1 is the file's own field, not a count of spawns). Void item-spawns.toml line 3 is harpoon at x 2606, y 3394, which is local 46,2 (only harpoon row, count 1); delay = 100. Numbers checked: 1 (289 count), 1 (Void count), 45, 4, 46, 2, 100, line 3, level 0. Working tree of ~/src/void, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-lobster-pot"
+claim_hash = "a23daec691"
+result = "ok"
+detail = "289 content/289/maps/o40_53.jm2 has one lobster_pot line: '3: 0 48 5: lobster_pot 1' (level 0, local 48,5; count 1). Void data/area/kandarin/fishing_guild/fishing_guild.item-spawns.toml has one lobster_pot row at line 5: x=2605, y=3401, delay=100. Local coords are 2605-2560=45 and 3401-3392=9, giving 45,9 with no level field. Mapsquare bounds check: 40*64=2560 to +63=2623, and 53*64=3392 to +63=3455. Numbers checked: 2560, 2623, 3392, 3455, 289 count 1, Void count 1, level 0, 48, 5, 45, 9, line 5, delay 100. All match. Caveat: Bash is unavailable in this session, so I read the Void file's working-tree version and could not confirm it is identical to pinned commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "d8c0fcbb43"
+result = "ok"
+detail = "Void data/area/kandarin/fishing_guild/fishing_guild.npc-spawns.toml (working tree, not checked against pinned e235f58): 39 duck_grey_swim rows (lines 27-62 and 82-84), no level field, all inside the square. Converting world x,z minus (2560,3392) gives the 39 local tiles in the claim; spot checks: line 37 = 33,53, line 54 = 53,30, line 82 = 57,53. 289 content/289/maps/n40_53.jm2 has no duck_grey_swim; it has 39 duck_female rows (lines 28-107) matching the claim's list. Numbers: 39 (Void count) and 39 (289 rows) match. Mapsquare bounds 2560-2623 / 3392-3455 are not stated in the sources; they follow from square n40_53 (64 tiles each), so they are header context only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "2751b145f2"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree): 20 duck_swim rows at lines 7-26, all in bounds; converted local tiles match all 20 in the claim (e.g. line 7 = 36,61, line 9 = 34,54, line 26 = 60,13). 289 n40_53.jm2 has no duck_swim; it has 20 duck rows at the same tiles (lines 30-108 range, e.g. line 30 = 34,54, line 108 = 61,54). Numbers: 20 matches (Void count and 289 row count). Bounds are header context only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-ducklings"
+claim_hash = "e1e7e2d650"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 106-110: 5 ducklings rows, converted to local tiles 33,54 / 41,45 / 44,39 / 53,31 / 56,32, matching the claim. Void has no duck_update_ducklings row. 289 n40_53.jm2 has no duck_update_ducklings. Numbers: 5 matches 5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-cage-harpoon-fishing-guild"
+claim_hash = "53e23858e6"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 63-70: 8 fishing_spot_cage_harpoon_fishing_guild rows; converted tiles 44,34 / 45,29 / 43,27 / 46,24 / 42,23 / 52,22 / 52,19 / 47,18 match the claim's lines 63-70. 289 n40_53.jm2 has no such spawn; it has 6 0_40_53_memberfish rows and 11 0_40_53_rarefish rows matching the claim's coordinates. Numbers: 8 (Void), 6 and 11 (289 rows) match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-fishing-guild"
+claim_hash = "8c56cea5d8"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 86-93: 8 fishing_spot_fishing_guild rows; converted tiles 39,27 / 41,30 / 42,20 / 42,34 / 43,25 / 45,28 / 45,33 / 52,20 match the claim. 289 n40_53.jm2 has no such spawn; the same 6 memberfish and 11 rarefish rows are present. Numbers: 8 matches 8; 6 and 11 match the 289 row counts."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed-mcannon-1"
+claim_hash = "b41ebb2b39"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 94-95: 2 goblin_fishing_guild rows, converted tiles 17,12 and 23,43, matching the claim. Void has no goblin_armed_mcannon_1 row. 289 n40_53.jm2 has no goblin_armed_mcannon_1 and has 13 goblin_armed rows at the coordinates the claim lists. Numbers: 2 matches 2; 13 matches 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed-mcannon-2"
+claim_hash = "05b1495eaf"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 96-97: 2 goblin_fishing_guild_2 rows, converted tiles 9,18 and 16,44, matching the claim. Void has no goblin_armed_mcannon_2 row. 289 n40_53.jm2 has no goblin_armed_mcannon_2 and has 13 goblin_armed rows. Numbers: 2 matches 2; 13 matches 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed-mcannon-3"
+claim_hash = "62d6b5f1d5"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 98-99: 2 goblin_fishing_guild_3 rows, converted tiles 3,47 and 21,3, matching the claim. Void has no goblin_armed_mcannon_3 row. 289 n40_53.jm2 has no goblin_armed_mcannon_3 and has 13 goblin_armed rows. Numbers: 2 matches 2; 13 matches 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed-mcannon-4"
+claim_hash = "e8d376c8fe"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 100-102: 3 goblin_fishing_guild_4 rows, converted tiles 8,41 / 12,4 / 23,38, matching the claim. Void has no goblin_armed_mcannon_4 row. 289 n40_53.jm2 has no goblin_armed_mcannon_4 and has 13 goblin_armed rows. Numbers: 3 matches 3; 13 matches 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed-mcannon-5"
+claim_hash = "7c6c667269"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree) lines 103-104: 2 goblin_fishing_guild_5 rows, converted tiles 4,15 and 12,28, matching the claim. Void has no goblin_armed_mcannon_5 row. 289 n40_53.jm2 has no goblin_armed_mcannon_5 and has 13 goblin_armed rows. Numbers: 2 matches 2; 13 matches 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-bald-green"
+claim_hash = "8c56a2531e"
+result = "ok"
+detail = "Void data/area/kandarin/fishing_guild/fishing_guild.npc-spawns.toml (working tree ~/src/void, not checked at e235f58): line 73 goblin_bald_green at (2567,3428) -> local (7,36); line 74 at (2568,3403) -> local (8,11); count 2; no level field, so no prefix. Numbers 2, 7, 36, 8, 11, 73, 74 all found; square origin 2560/3392 used for local conversion. 289 n40_53.jm2 has no goblin_bald_green; its 13 goblin rows match the claim list (lines 1,2,5,6,7,10,11,14,16,17,26,99,104). Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-fishing-guild"
+claim_hash = "df4857a971"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 94 goblin_fishing_guild at (2577,3404) -> local (17,12); line 95 at (2583,3435) -> local (23,43); count 2; no level field. Numbers 2, 17, 12, 23, 43, 94, 95 all found. 289 n40_53.jm2 has no goblin_fishing_guild; its 13 goblin_armed rows match the claim list (lines 3,4,8,9,12,13,15,18,19,20,25,109,110)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-fishing-guild-2"
+claim_hash = "f6541b3e70"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 96 goblin_fishing_guild_2 at (2569,3410) -> local (9,18); line 97 at (2576,3436) -> local (16,44); count 2; no level field. Numbers 2, 9, 18, 16, 44, 96, 97 all found. 289 n40_53.jm2 has no goblin_fishing_guild_2; its 13 goblin_armed rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-fishing-guild-3"
+claim_hash = "1bedf7da0d"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 98 goblin_fishing_guild_3 at (2563,3439) -> local (3,47); line 99 at (2581,3395) -> local (21,3); count 2; no level field. Numbers 2, 3, 47, 21, 3, 98, 99 all found. 289 n40_53.jm2 has no goblin_fishing_guild_3; its 13 goblin_armed rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-fishing-guild-4"
+claim_hash = "db569ccb37"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 100 goblin_fishing_guild_4 at (2568,3433) -> local (8,41); line 101 at (2572,3396) -> local (12,4); line 102 at (2583,3430) -> local (23,38); count 3; no level field. Numbers 3, 8, 41, 12, 4, 23, 38, 100, 101, 102 all found. 289 n40_53.jm2 has no goblin_fishing_guild_4; its 13 goblin_armed rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-fishing-guild-5"
+claim_hash = "636701ee70"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 103 goblin_fishing_guild_5 at (2564,3407) -> local (4,15); line 104 at (2572,3420) -> local (12,28); count 2; no level field. Numbers 2, 4, 15, 12, 28, 103, 104 all found. 289 n40_53.jm2 has no goblin_fishing_guild_5; its 13 goblin_armed rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-hat-grey"
+claim_hash = "e0c1b29985"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 77 goblin_hat_grey at (2571,3442) -> local (11,50); count 1; no level field. Numbers 1, 11, 50, 77 all found. 289 n40_53.jm2 has no goblin_hat_grey; its 13 goblin rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-mohawk-grey"
+claim_hash = "a6279bd770"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 71 goblin_mohawk_grey at (2566,3453) -> local (6,61); line 72 at (2578,3400) -> local (18,8); count 2; no level field. Numbers 2, 6, 61, 18, 8, 71, 72 all found. 289 n40_53.jm2 has no goblin_mohawk_grey; its 13 goblin rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-ponytail-brown"
+claim_hash = "7b3f68cd8c"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 75 goblin_ponytail_brown at (2569,3442) -> local (9,50); line 76 at (2563,3398) -> local (3,6); count 2; no level field. Numbers 2, 9, 50, 3, 6, 75, 76 all found. 289 n40_53.jm2 has no goblin_ponytail_brown; its 13 goblin rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-spiked-green"
+claim_hash = "f6300de624"
+result = "ok"
+detail = "Void fishing_guild.npc-spawns.toml (working tree, not checked at e235f58): line 78 goblin_spiked_green at (2563,3416) -> local (3,24); count 1; no level field. Numbers 1, 3, 24, 78 all found. 289 n40_53.jm2 has no goblin_spiked_green; its 13 goblin rows match the claim list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-spiked-grey"
+claim_hash = "6c7bbc1cc6"
+result = "ok"
+detail = "Void working-tree copy (commit e235f58 not checked, git unavailable) data/area/kandarin/fishing_guild/fishing_guild.npc-spawns.toml line 79: goblin_spiked_grey x=2574 y=3409 = local 14,17; only goblin_spiked_grey row in file, so Void count 1. 289 content/289/maps/n40_53.jm2 grep: no goblin_spiked_grey; goblin rows at 13 positions (lines 1,2,5,6,7,8,10,11,14,16,17,26,99,104 are exact goblin; 13 rows matching the claim list). Numbers 1, 14, 17, 79, 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-1"
+claim_hash = "61444b19f1"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml lines 71-72: goblin_mohawk_grey at 2566,3453 = local 6,61 (line 71) and 2578,3400 = local 18,8 (line 72). No goblin_unarmed_mcannon_1 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_1; exact goblin rows = 13 (matches claim list). Numbers 6,61 18,8 lines 71 72 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-2"
+claim_hash = "857daff701"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml lines 73-74: goblin_bald_green at 2567,3428 = local 7,36 (line 73) and 2568,3403 = local 8,11 (line 74). No goblin_unarmed_mcannon_2 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_2; 13 exact goblin rows match claim list. Numbers 7,36 8,11 lines 73 74 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-3"
+claim_hash = "d28be404c8"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml lines 75-76: goblin_ponytail_brown at 2569,3442 = local 9,50 (line 75) and 2563,3398 = local 3,6 (line 76). No goblin_unarmed_mcannon_3 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_3; 13 exact goblin rows match claim list. Numbers 9,50 3,6 lines 75 76 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-5"
+claim_hash = "7b45de26ac"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml line 77: goblin_hat_grey at 2571,3442 = local 11,50. No goblin_unarmed_mcannon_5 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_5; 13 exact goblin rows match claim list. Numbers 11,50 line 77 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-6"
+claim_hash = "82d82346bb"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml line 78: goblin_spiked_green at 2563,3416 = local 3,24. No goblin_unarmed_mcannon_6 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_6; 13 exact goblin rows match claim list. Numbers 3,24 line 78 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-7"
+claim_hash = "c792955693"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml line 79: goblin_spiked_grey at 2574,3409 = local 14,17. No goblin_unarmed_mcannon_7 in file. 289 n40_53.jm2: no goblin_unarmed_mcannon_7; 13 exact goblin rows match claim list. Numbers 14,17 line 79 13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-8"
+claim_hash = "27b381543a"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml line 80: goblin_metal_hat_brown at 2578,3413 = local 18,21. No goblin_unarmed_mcannon_8 in file. 289 n40_53.jm2 (full-file grep): no goblin_unarmed_mcannon_8. Numbers 18,21 line 80 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-unarmed-mcannon-9"
+claim_hash = "90b5f78b51"
+result = "ok"
+detail = "Void working-tree copy (e235f58 not checked) npc-spawns.toml line 81: goblin_mohawk_dark at 2585,3432 = local 25,40. No goblin_unarmed_mcannon_9 in file. 289 n40_53.jm2 (full-file grep): no goblin_unarmed_mcannon_9. Numbers 25,40 line 81 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

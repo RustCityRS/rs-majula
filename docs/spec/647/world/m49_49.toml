@@ -55,7 +55,32 @@ kind = "cache"
 ref = "loc:boulder4"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-candle-seller"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sergeant-mossfists"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sergeant-slimetoes"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slice-sergeant-mossfists-swamp"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slice-sergeant-slimetoes-swamp"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-swamp-candle-guy"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml@e235f58"
 
@@ -65,7 +90,7 @@ kind = "289"
 ref = "content/289/maps/o49_49.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-swamp-tar"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/lumbridge_swamp.item-spawns.toml@e235f58"
 
@@ -139,128 +164,130 @@ impl = "content/647/maps/l49_49.jm2:1"
 [[facts]]
 id = "npc-1st4h-giantspider1"
 section = "spawns"
-claim = "Spawns of 1st4h_giantspider1: 647 file 2. Tiles (level:x,z): 647 [0:50,54 0:54,53]"
+claim = "Spawns of 1st4h_giantspider1: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/1st4h_giantspider1"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:50,54 0:54,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-candle-seller"
 section = "spawns"
-claim = "Spawns of candle_seller: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,40]"
-sources = ["void-npc"]
+claim = "Spawns of candle_seller inside this mapsquare (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,40 (line 3)]"
+sources = ["void-npc-candle-seller"]
 status = "gap"
 see = "npcs/candle_seller"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-rat-8829"
 section = "spawns"
-claim = "Spawns of giant_rat_8829: 647 file 2. Tiles (level:x,z): 647 [0:33,60 0:42,40]"
+claim = "Spawns of giant_rat_8829: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/giant_rat_8829"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:33,60 0:42,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-giantrat"
 section = "spawns"
-claim = "Spawns of giantrat: 647 file 9. Tiles (level:x,z): 647 [0:18,50 0:21,62 0:25,52 0:27,37 0:32,29 0:40,25 +3]"
+claim = "Spawns of giantrat: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/giantrat"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:18,50 0:21,62 0:25,52 0:27,37 0:32,29 0:40,25 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-giantspider1"
 section = "spawns"
-claim = "Spawns of giantspider1: 647 file 4. Tiles (level:x,z): 647 [0:48,54 0:51,48 0:57,57 0:59,51]"
+claim = "Spawns of giantspider1: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/giantspider1"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:48,54 0:51,48 0:57,57 0:59,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-sergeant-mossfists"
 section = "spawns"
-claim = "Spawns of sergeant_mossfists: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,25]"
-sources = ["void-npc"]
+claim = "Spawns of sergeant_mossfists inside this mapsquare (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,25 (line 17)]"
+sources = ["void-npc-sergeant-mossfists"]
 status = "gap"
 see = "npcs/sergeant_mossfists"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sergeant-slimetoes"
 section = "spawns"
-claim = "Spawns of sergeant_slimetoes: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,25]"
-sources = ["void-npc"]
+claim = "Spawns of sergeant_slimetoes inside this mapsquare (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,25 (line 18)]"
+sources = ["void-npc-sergeant-slimetoes"]
 status = "gap"
 see = "npcs/sergeant_slimetoes"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slice-sergeant-mossfists-swamp"
 section = "spawns"
-claim = "Spawns of slice_sergeant_mossfists_swamp: 647 file 1. Tiles (level:x,z): 647 [0:47,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named slice_sergeant_mossfists_swamp; it has rows named sergeant_mossfists (not slice_sergeant_mossfists_swamp) at Void local x,z (level: prefix only where the Void row has a level field) [47,25 (line 17)]"
+sources = ["void-npc-slice-sergeant-mossfists-swamp"]
+status = "gap"
 see = "npcs/slice_sergeant_mossfists_swamp"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slice-sergeant-slimetoes-swamp"
 section = "spawns"
-claim = "Spawns of slice_sergeant_slimetoes_swamp: 647 file 1. Tiles (level:x,z): 647 [0:45,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named slice_sergeant_slimetoes_swamp; it has rows named sergeant_slimetoes (not slice_sergeant_slimetoes_swamp) at Void local x,z (level: prefix only where the Void row has a level field) [45,25 (line 18)]"
+sources = ["void-npc-slice-sergeant-slimetoes-swamp"]
+status = "gap"
 see = "npcs/slice_sergeant_slimetoes_swamp"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:45,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-spider"
 section = "spawns"
-claim = "Spawns of spider: 647 file 6. Tiles (level:x,z): 647 [0:46,52 0:46,57 0:51,59 0:54,46 0:56,59 0:60,55]"
+claim = "Spawns of spider: no 289 or Void source on this square"
 status = "unknown"
 see = "npcs/spider"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:46,52 0:46,57 0:51,59 0:54,46 0:56,59 0:60,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 sources = []
 
 [[facts]]
 id = "npc-swamp-candle-guy"
 section = "spawns"
-claim = "Spawns of swamp_candle_guy: 647 file 1. Tiles (level:x,z): 647 [0:34,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares) have no row named swamp_candle_guy; it has rows named candle_seller (not swamp_candle_guy) at Void local x,z (level: prefix only where the Void row has a level field) [34,40 (line 3)]"
+sources = ["void-npc-swamp-candle-guy"]
+status = "gap"
 see = "npcs/swamp_candle_guy"
 impl = "content/647/maps/n49_49.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Global ground-item (obj) spawns for mapsquare (49,49). Ported from void-server (rev 634) by tools/item-spawn-porter — authentic spawn locations. Format: level lx lz: obj_id count  # name (delay)."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o49_49.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-swamp-tar"
 section = "spawns"
-claim = "Ground spawns of swamp_tar: 647 17, 289 17, Void 17. Tiles (level:x,z): 647 [0:28,33 0:28,44 0:28,51 0:34,31 0:35,41 0:35,42 +11]; 289 [0:28,33 0:28,44 0:28,51 0:34,31 0:35,41 0:35,55 +11]; Void [0:28,33 0:28,51 0:29,42 0:34,31 0:35,41 0:35,55 +11] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of swamp_tar inside this mapsquare (world x 3136-3199, z 3136-3199; Void rows outside these bounds belong to other squares): 289 17, Void 17. Tiles: 289 level:x,z [0:28,33 0:28,44 0:28,51 0:34,31 0:35,41 0:35,55 +11]; Void local x,z (level: prefix only where the Void row has a level field) [28,33 (line 10) 28,51 (line 14) 29,42 (line 13) 34,31 (line 9) 35,41 (line 11) 35,55 (line 15) 37,30 (line 8) 37,42 (line 12) 43,54 (line 16) 44,57 (line 17) 46,29 (line 7) 49,25 (line 6) 49,44 (line 18) 53,24 (line 5) 55,26 (line 4) 57,45 (line 19) 58,31 (line 3)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-swamp-tar"]
 status = "gap"
 see = "items/swamp_tar"
 impl = "content/647/maps/o49_49.jm2:1"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,42 0:37,42 0:44,57 0:49,44 0:53,24 0:55,26 +1"
+note = "ours (647 o-file, impl): 17 at [0:28,33 0:28,44 0:28,51 0:34,31 0:35,41 0:35,42 +11]; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:29,42 0:37,42 0:44,57 0:49,44 0:53,24 0:55,26 +1"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

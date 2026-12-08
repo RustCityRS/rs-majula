@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-ferret-dungeoneering"
+claim_hash = "9f8de12d7c"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, e235f58 not re-checked): ferret_dungeoneering rows at lines 364 (x=629,y=4564), 365 (x=632,y=4578), 366 (x=633,y=4548) are the only rows in x 576-639 / z 4544-4607; lines 363 (y=4507) and 367 (y=4618) are outside. Local = world minus 576 / 4544 gives 53,20 / 56,34 / 57,4; count 3. The file has no level field. Void is later code, judged on content only. Mapsquare bounds come from the square's name (9*64=576..639, 71*64=4544..4607), not from the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-2"
+claim_hash = "e7fec34610"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, e235f58 not re-checked): ferret_dungeoneering_2 rows at lines 399 (x=627,y=4582), 400 (x=631,y=4552), 401 (x=631,y=4568) are the only rows in the square; lines 398 (y=4500) and 402 (y=4652) are outside. Local gives 51,38 / 55,8 / 55,24; count 3. No level field. Void is later code, judged on content only. Bounds are from the square's name (576..639, 4544..4607), not the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-3"
+claim_hash = "e12e26bc87"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, e235f58 not re-checked): ferret_dungeoneering_3 rows at lines 434 (x=628,y=4551), 435 (x=631,y=4588), 436 (x=635,y=4567) are the only rows in the square; lines 433 (y=4483) and 437 (y=4644) are outside. Local gives 52,7 / 55,44 / 59,23; count 3. No level field. Void is later code, judged on content only. Bounds are from the square's name (576..639, 4544..4607), not the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-4"
+claim_hash = "28b8ab4e5c"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, e235f58 not re-checked): ferret_dungeoneering_4 rows at lines 469 (x=627,y=4586), 470 (x=633,y=4556), 471 (x=634,y=4570) are the only rows in the square; lines 468 (y=4492) and 472 (y=4630) are outside. Local gives 51,42 / 57,12 / 58,26; count 3. No level field. Void is later code, judged on content only. Bounds are from the square's name (576..639, 4544..4607), not the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret-dungeoneering-5"
+claim_hash = "f42b34c2ff"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree, e235f58 not re-checked): ferret_dungeoneering_5 rows at lines 504 (x=628,y=4571), 505 (x=636,y=4552), 506 (x=637,y=4584) are the only rows in the square; lines 503 (y=4485) and 507 (y=4661) are outside. Local gives 52,27 / 60,8 / 61,40; count 3. No level field. Void is later code, judged on content only. Bounds are from the square's name (576..639, 4544..4607), not the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-blue"
+claim_hash = "f9114ee105"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; I could not run git show e235f58 because Bash is disabled, so the commit itself is unchecked). Grep for rand_pressure_pads across ~/src/void: no matches. Rows ferret_dungeoneering_2 at line 399 (x=627,y=4582 -> local 51,38), line 400 (x=631,y=4552 -> 55,8), line 401 (x=631,y=4568 -> 55,24). Local = x-576, y-4544. Rows have no level field. Numbers checked: 576, 639, 4544, 4607, 51, 38, 399, 55, 8, 400, 24, 401 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-green"
+claim_hash = "b51fd8d851"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 unchecked, Bash disabled). Grep for rand_pressure_pads: no matches. Rows ferret_dungeoneering_4 at line 469 (x=627,y=4586 -> 51,42), line 470 (x=633,y=4556 -> 57,12), line 471 (x=634,y=4570 -> 58,26). No level field. Numbers checked: 576, 639, 4544, 4607, 51, 42, 469, 57, 12, 470, 58, 26, 471 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-orange"
+claim_hash = "b338db0906"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 unchecked, Bash disabled). Grep for rand_pressure_pads: no matches. Rows ferret_dungeoneering_5 at line 504 (x=628,y=4571 -> 52,27), line 505 (x=636,y=4552 -> 60,8), line 506 (x=637,y=4584 -> 61,40). No level field. Numbers checked: 576, 639, 4544, 4607, 52, 27, 504, 60, 8, 505, 61, 40, 506 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-red"
+claim_hash = "4200cd45a6"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 unchecked, Bash disabled). Grep for rand_pressure_pads: no matches. Rows ferret_dungeoneering (no suffix) at line 364 (x=629,y=4564 -> 53,20), line 365 (x=632,y=4578 -> 56,34), line 366 (x=633,y=4548 -> 57,4). No level field. Numbers checked: 576, 639, 4544, 4607, 53, 20, 364, 56, 34, 365, 57, 4, 366 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-pressure-pads-critter-yellow"
+claim_hash = "6f4d86bf2f"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; e235f58 unchecked, Bash disabled). Grep for rand_pressure_pads: no matches. Rows ferret_dungeoneering_3 at line 434 (x=628,y=4551 -> 52,7), line 435 (x=631,y=4588 -> 55,44), line 436 (x=635,y=4567 -> 59,23). No level field. Numbers checked: 576, 639, 4544, 4607, 52, 7, 434, 55, 44, 435, 59, 23, 436 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

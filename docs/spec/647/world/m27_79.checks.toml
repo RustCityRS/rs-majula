@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-ethereal-expert-dream-world"
+claim_hash = "f3457cd5fe"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 5: ethereal_expert_dream_world x=1787 y=5079 level=2. Local = world - (27*64=1728, 79*64=5056): x 1787-1728=59, z 5079-5056=23, giving 2:59,23. Count 1 row. Read the working-tree copy; Bash was unavailable so @e235f58 was not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-fluke-dream-world"
+claim_hash = "09a7a6ae96"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 8: ethereal_fluke_dream_world x=1737 y=5068 level=2. Local: 1737-1728=9, 5068-5056=12, giving 2:9,12. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-guide-dream-world"
+claim_hash = "79bbbd8e73"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 7: ethereal_guide_dream_world x=1734 y=5111 level=2. Local: 1734-1728=6, 5111-5056=55, giving 2:6,55. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-lady-dream-world"
+claim_hash = "6a20f29439"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 3: ethereal_lady_dream_world x=1761 y=5087 level=2. Local: 1761-1728=33, 5087-5056=31, giving 2:33,31. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-man-dream-world"
+claim_hash = "24c1178fa3"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 2: ethereal_man_dream_world x=1761 y=5088 level=2. Local: 1761-1728=33, 5088-5056=32, giving 2:33,32. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-mimic-dream-world"
+claim_hash = "cb938a7aa1"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 9: ethereal_mimic_dream_world x=1770 y=5070 level=2. Local: 1770-1728=42, 5070-5056=14, giving 2:42,14. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-numerator-dream-world"
+claim_hash = "2a51378f35"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 4: ethereal_numerator_dream_world x=1786 y=5066 level=2. Local: 1786-1728=58, 5066-5056=10, giving 2:58,10. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ethereal-perceptive-dream-world"
+claim_hash = "4a88636adf"
+result = "ok"
+detail = "Void dream_world.npc-spawns.toml line 6: ethereal_perceptive_dream_world x=1765 y=5112 level=2. Local: 1765-1728=37, 5112-5056=56, giving 2:37,56. Count 1 row. Read the working-tree copy; @e235f58 not checked against git."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-lunar-moon-dream-dice-game-man"
+claim_hash = "b1e48e33af"
+result = "ok"
+detail = "void data/area/realm/dream_world/dream_world.npc-spawns.toml line 8: { id = \"ethereal_fluke_dream_world\", x = 1737, y = 5068, level = 2 }. Local = (1737-1728, 5068-5056) = (9,12), level 2. Grep for lunar_moon_dream finds nothing in the working tree. Numbers checked: 1728/1791/5056/5119 (bounds, consistent with the square), 2 (level), 9, 12, line 8. All match. Working-tree file read; e235f58 is the main ref in .git, not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-jumping-game-man"
+claim_hash = "328ee168ce"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 7: { id = \"ethereal_guide_dream_world\", x = 1734, y = 5111, level = 2 }. Local = (6,55), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 6, 55, 2, line 7, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-lady"
+claim_hash = "f03ecb8279"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 3: { id = \"ethereal_lady_dream_world\", x = 1761, y = 5087, level = 2 }. Local = (33,31), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 33, 31, 2, line 3, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-man"
+claim_hash = "5dbc16a05d"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 2: { id = \"ethereal_man_dream_world\", x = 1761, y = 5088, level = 2 }. Local = (33,32), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 33, 32, 2, line 2, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-music-game-man"
+claim_hash = "c87a4487b1"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 9: { id = \"ethereal_mimic_dream_world\", x = 1770, y = 5070, level = 2 }. Local = (42,14), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 42, 14, 2, line 9, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-numbers-game-man"
+claim_hash = "8c38822181"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 4: { id = \"ethereal_numerator_dream_world\", x = 1786, y = 5066, level = 2 }. Local = (58,10), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 58, 10, 2, line 4, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-power-game-man"
+claim_hash = "cc9fce5023"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 5: { id = \"ethereal_expert_dream_world\", x = 1787, y = 5079, level = 2 }. Local = (59,23), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 59, 23, 2, line 5, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-moon-dream-trees-game-man"
+claim_hash = "7347cbda97"
+result = "ok"
+detail = "void dream_world.npc-spawns.toml line 6: { id = \"ethereal_perceptive_dream_world\", x = 1765, y = 5112, level = 2 }. Local = (37,56), level 2. Grep for lunar_moon_dream finds nothing. Numbers checked: 37, 56, 2, line 6, bounds. All match. Working-tree file read; e235f58 not checked out here."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-crocodile-kharidian-desert"
+claim_hash = "1ca2ca357b"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (read from working tree; @e235f58 not checked out, Bash disabled). Rows matching crocodile_kharidian_desert are lines 41-68. Only lines 47 (x=3253, y=2885 → local 53,5) and 48 (x=3257, y=2892 → local 57,12) fall in world x 3200-3263, z 2880-2943; the other 24 rows are outside those bounds. Count 2 confirmed. Rows have no level field, so no level prefix is needed. Origin 3200/2880 is from the spec header, not the Void file. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-crocodile"
+claim_hash = "588add8c55"
+result = "ok"
+detail = "Read void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; could not read the pinned commit e235f58 because Bash is disabled). No row has id = \"crocodile\" (count 0). The only crocodile rows in the square's bounds (x 3200-3263, z 2880-2943) are line 47 { id = \"crocodile_kharidian_desert\", x = 3253, y = 2885 } and line 48 { id = \"crocodile_kharidian_desert\", x = 3257, y = 2892 }. Local coordinates are 3253-3200=53, 2885-2880=5 and 3257-3200=57, 2892-2880=12. The file has no level fields, so no level prefix applies. Numbers: 53, 5, 47, 57, 12, 48 match. The square bounds 3200, 3263, 2880, 2943 come from the square definition, not the source file."
+checked = "2026-12-08"
+by = "haiku-5.5"

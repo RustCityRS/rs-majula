@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-valluta"
+claim_hash = "a2f8c8be66"
+result = "ok"
+detail = "void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml (working tree; e235f58 not checked, no git in this session). Line 4 is { id = \"valluta\", x = 4501, y = 5588 }, which is inside the square and gives local 4501-4480=21, 5588-5568=20 = [21,20]. Line 5 (valluta, x = 4565, y = 5588) is outside x 4480-4543 and is correctly excluded. Count inside the square = 1. The row has no level field, so no level prefix. Numbers: 1 (count) ok; 21, 20 ok; line 4 ok; 4480, 4543, 5568, 5631 are the square bounds from the task header and do not appear in the source (the coordinates are consistent with them by the arithmetic above). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq3-guardian"
+claim_hash = "f4eb9d9d0c"
+result = "ok"
+detail = "void data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58 has four spawn rows. Rows 2 and 3 are captain_korasi_vallutas_den (4577,5600) and commodore_tyr_vallutas_den (4575,5600), both outside the square's x range. Row 5 is valluta (4565,5588), also outside it (x > 4543). Row 4 is valluta (4501,5588), inside the square, with no level field. Local x,z = 4501-4480=21, 5588-5568=20, matching [21,20 (line 4)]. No spawn row is named vkq3_guardian. A Grep of ~/src/void finds vkq3_guardian only at data/entity/npc/chat_expressions.anims.toml:277 as an expression entry ([expression_vkq3_guardian_idle]), not a spawn row. Numbers: 4480, 4543, 5568, 5631 are the square bounds (64×70, 64×87, +63) and are not in the source file; the source's own numbers 4501, 5588, 21, 20, and line 4 match. Void is later code, so no source-late applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

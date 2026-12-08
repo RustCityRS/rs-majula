@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-orry-wilderness"
+claim_hash = "3052b4bf36"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 361: { id = \"orry_wilderness\", x = 3280, y = 3524, members = true }. Local x = 3280-3264 = 16, local z = 3524-3520 = 4, so 16,4 matches. Only one orry_wilderness row in the spawn file, so the count is 1. The row has no level field, so no level prefix, as the claim says. Checked the working-tree copy of the file in ~/src/void, not the pinned commit e235f58, because Bash is disabled in this session; line 361 and the count of 1 match there."
+checked = "2026-12-07"
+by = "haiku-5.5"

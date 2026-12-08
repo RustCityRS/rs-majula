@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-locust-rider-sophanem-dungeon"
+claim_hash = "467ffdf032"
+result = "ok"
+detail = "void e235f58 sophanem_dungeon.npc-spawns.toml lines 39-49: 11 rows with id locust_rider_sophanem_dungeon (claim: Void 11). Raw x,y to local x,z, matched to the claim's lines: 39 3270,9264 -> 6,48; 40 3272,9246 -> 8,30; 41 3276,9235 -> 12,19; 42 3283,9243 -> 19,27; 43 3284,9252 -> 20,36; 44 3287,9268 -> 23,52; 45 3294,9233 -> 30,17; 46 3296,9261 -> 32,45; 47 3299,9254 -> 35,38; 48 3303,9266 -> 39,50; 49 3305,9234 -> 41,18. No level fields, so no level prefixes. Numbers checked: 11, lines 39-49, all tile coordinates. The bounds 3264-3327 / 9216-9279 are not in the Void file. They equal 51x64 and 144x64 plus 63, and every row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locust-rider-sophanem-dungeon-2"
+claim_hash = "8136923e3b"
+result = "ok"
+detail = "void e235f58 sophanem_dungeon.npc-spawns.toml lines 50-67: 18 rows with id locust_rider_sophanem_dungeon_2 (claim: Void 18). Raw x,y to local x,z: 50 3273,9251 -> 9,35; 51 3274,9223 -> 10,7; 52 3274,9262 -> 10,46; 53 3280,9240 -> 16,24; 54 3280,9251 -> 16,35; 55 3284,9247 -> 20,31; 56 3290,9232 -> 26,16; 57 3291,9262 -> 27,46; 58 3295,9251 -> 31,35; 59 3296,9229 -> 32,13; 60 3299,9244 -> 35,28; 61 3302,9232 -> 38,16; 62 3304,9252 -> 40,36; 63 3306,9223 -> 42,7; 64 3308,9262 -> 44,46; 65 3310,9237 -> 46,21; 66 3292,9256 level=2 -> 2:28,40; 67 3299,9220 level=2 -> 2:35,4. Numbers checked: 18, lines 50-67, all tile coordinates and level prefixes. The bounds 3264-3327 / 9216-9279 are not in the Void file. They equal 51x64 and 144x64 plus 63, and every row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scarab-mage-sophanem-dungeon"
+claim_hash = "4660cf8d8f"
+result = "ok"
+detail = "void e235f58 sophanem_dungeon.npc-spawns.toml lines 11-38: 28 rows with id scarab_mage_sophanem_dungeon (claim: Void 28). Raw x,y to local x,z: 11 3273,9263 -> 9,47; 12 3275,9226 -> 11,10; 13 3276,9248 -> 12,32; 14 3279,9222 -> 15,6; 15 3282,9244 -> 18,28; 16 3282,9273 -> 18,57; 17 3286,9227 -> 22,11; 18 3288,9265 -> 24,49; 19 3296,9248 -> 32,32; 20 3297,9232 -> 33,16; 21 3298,9225 -> 34,9; 22 3300,9241 -> 36,25; 23 3301,9252 -> 37,36; 24 3303,9235 -> 39,19; 25 3309,9224 -> 45,8; 26 3309,9265 -> 45,49; 27 3316,9255 -> 52,39; 28 3317,9240 -> 53,24; 29 3276,9268 level=2 -> 2:12,52; 30 3277,9252 level=2 -> 2:13,36. The remaining 8 rows (lines 31-38) are not listed in the claim ('+8 more'). Numbers checked: 28, lines 11-28 and 29-30, all listed tile coordinates and level prefixes. The bounds 3264-3327 / 9216-9279 are not in the Void file. They equal 51x64 and 144x64 plus 63, and every row lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-contact-insectoid-mage"
+claim_hash = "d2a933108d"
+result = "ok"
+detail = "Void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml, working-tree copy (the pinned commit e235f58 could not be checked: no git access, .git/HEAD is refs/heads/main). Grep finds no row named contact_insectoid_mage. Rows named scarab_mage_sophanem_dungeon are at lines 11-38 (28 rows, all inside the square; lines 29-38 carry level = 2). Local = absolute x-3264, y-9216: line 11 (3273,9263) 9,47; line 12 11,10; line 13 12,32; line 14 15,6; line 15 18,28; line 16 18,57; line 17 22,11; line 18 24,49; line 19 32,32; line 20 33,16; line 21 34,9; line 22 36,25; line 23 37,36; line 24 39,19; line 25 45,8; line 26 45,49; line 27 52,39; line 28 53,24; line 29 (lvl 2) 12,52; line 30 (lvl 2) 13,36; lines 31-38 (lvl 2) are the +8 more. Numbers: all tile coordinates and line numbers match. The bounds 3264, 3327, 9216, 9279 are the square's definition (51*64, 144*64); the Void file does not state them, and all rows used fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-locust-bow"
+claim_hash = "2110a0712a"
+result = "ok"
+detail = "Void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml, working-tree copy (pinned e235f58 not checked: no git access). Grep finds no row named contact_locust_bow. Rows named locust_rider_sophanem_dungeon_2 are at lines 50-67 (18 rows, all inside the square; lines 66-67 carry level = 2). Local = absolute x-3264, y-9216: line 50 (3273,9251) 9,35; line 51 10,7; line 52 10,46; line 53 16,24; line 54 16,35; line 55 20,31; line 56 26,16; line 57 27,46; line 58 31,35; line 59 32,13; line 60 35,28; line 61 38,16; line 62 40,36; line 63 42,7; line 64 44,46; line 65 46,21; line 66 (lvl 2) 28,40; line 67 (lvl 2) 35,4. Numbers: all tile coordinates, line numbers and the count of 18 match. The bounds 3264, 3327, 9216, 9279 are the square's definition (51*64, 144*64); the Void file does not state them, and all rows used fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-locust-lance"
+claim_hash = "ea5ebf5192"
+result = "ok"
+detail = "Void data/area/kharidian_desert/sophanem/sophanem_dungeon/sophanem_dungeon.npc-spawns.toml, working-tree copy (pinned e235f58 not checked: no git access). Grep finds no row named contact_locust_lance. Rows named locust_rider_sophanem_dungeon (no level field) are at lines 39-49 (11 rows, all inside the square). Local = absolute x-3264, y-9216: line 39 (3270,9264) 6,48; line 40 8,30; line 41 12,19; line 42 19,27; line 43 20,36; line 44 23,52; line 45 30,17; line 46 32,45; line 47 35,38; line 48 39,50; line 49 41,18. Numbers: all tile coordinates and line numbers match. The bounds 3264, 3327, 9216, 9279 are the square's definition (51*64, 144*64); the Void file does not state them, and all rows used fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

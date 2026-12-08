@@ -1,0 +1,35 @@
+[[checks]]
+fact = "npc-boardgames-barmaid"
+claim_hash = "f563f2fc67"
+result = "ok"
+detail = "289 content/289/maps/n34_77.jm2 line 1: '0 25 14: boardgames_barmaid' (level 0, x 25, z 14). Mapsquare origin is (2176,4928), so local (25,14) is world (2201,4942). The 289 code states the claim; 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-boardgames-barmaid2"
+claim_hash = "15de7b17a7"
+result = "ok"
+detail = "289 content/289/maps/n34_77.jm2 line 2: '0 31 30: boardgames_barmaid2' (level 0, x 31, z 30). Local (31,30) is world (2207,4958). The 289 code states the claim; 289 is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-rachael-burthorpe-games-room"
+claim_hash = "18eec67568"
+result = "ok"
+detail = "Void data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml line 3: { id = \"rachael_burthorpe_games_room\", x = 2207, y = 4958 }, no level field. Local = 2207-2176 = 31, 4958-4928 = 30, matching [31,30 (line 3)] and the 1 spawn; 2207 and 4958 lie inside x 2176-2239, z 4928-4991. 289 content/289/maps/n34_77.jm2 line 2: '0 31 30: boardgames_barmaid2' (level 0, x 31, z 30; 1 row), and no line names rachael, matching the claim's 289 statement. Numbers checked: 2176, 2239, 4928, 4991 (bounds, 34*64 and 77*64); 31, 30 (local tile); 3 (Void line); 1 (count); 0, 31, 30 (289 level/x/z); 1 (289 row count). All match. Caveat: the Void file was read from the working tree at ~/src/void, not at commit e235f58 (git was unavailable here), so the commit match is not confirmed. Void and 289 are later code, so this checks the code only, not a May 2011 source; the spec's gap status stands."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sam-burthorpe-games-room"
+claim_hash = "ac87576741"
+result = "ok"
+detail = "Void data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml line 2: { id = \"sam_burthorpe_games_room\", x = 2201, y = 4942 }, no level field. Local = 2201-2176 = 25, 4942-4928 = 14, matching [25,14 (line 2)] and the 1 spawn; 2201 and 4942 lie inside x 2176-2239, z 4928-4991. 289 content/289/maps/n34_77.jm2 line 1: '0 25 14: boardgames_barmaid' (level 0, x 25, z 14; 1 row), and no line names sam, matching the claim's 289 statement. Numbers checked: 2176, 2239, 4928, 4991 (bounds, 34*64 and 77*64); 25, 14 (local tile); 2 (Void line); 1 (count); 0, 25, 14 (289 level/x/z); 1 (289 row count). All match. Caveat: the Void file was read from the working tree at ~/src/void, not at commit e235f58 (git was unavailable here), so the commit match is not confirmed. Void and 289 are later code, so this checks the code only, not a May 2011 source; the spec's gap status stands."
+checked = "2026-12-08"
+by = "haiku-5.5"

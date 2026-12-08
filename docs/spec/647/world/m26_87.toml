@@ -30,7 +30,57 @@ kind = "cache"
 ref = "loc:bank_store_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-alran"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-banker-fist-of-guthix"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fiara"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-getorix"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hvh-banker"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hvh-druid1"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hvh-druid2"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hvh-druid3"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hvh-shopkeeper"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pontimer"
+kind = "void"
+ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-reggie"
 kind = "void"
 ref = "data/minigame/fist_of_guthix/fist_of_guthix.npc-spawns.toml@e235f58"
 
@@ -63,104 +113,115 @@ impl = "content/647/maps/l26_87.jm2:1"
 [[facts]]
 id = "npc-alran"
 section = "spawns"
-claim = "Spawns of alran: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,31]"
-sources = ["void-npc"]
+claim = "Spawns of alran inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,31 (line 7)]"
+sources = ["void-npc-alran"]
 status = "gap"
 see = "npcs/alran"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-banker-fist-of-guthix"
 section = "spawns"
-claim = "Spawns of banker_fist_of_guthix: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,31]"
-sources = ["void-npc"]
+claim = "Spawns of banker_fist_of_guthix inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,31 (line 3)]"
+sources = ["void-npc-banker-fist-of-guthix"]
 status = "gap"
 see = "npcs/banker_fist_of_guthix"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fiara"
 section = "spawns"
-claim = "Spawns of fiara: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:50,34]; Void [0:50,34]"
-sources = ["void-npc"]
+claim = "Spawns of fiara inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,34 (line 8)]"
+sources = ["void-npc-fiara"]
 status = "gap"
 see = "npcs/fiara"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-getorix"
 section = "spawns"
-claim = "Spawns of getorix: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,30]"
-sources = ["void-npc"]
+claim = "Spawns of getorix inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 5)]"
+sources = ["void-npc-getorix"]
 status = "gap"
 see = "npcs/getorix"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hvh-banker"
 section = "spawns"
-claim = "Spawns of hvh_banker: 647 file 1. Tiles (level:x,z): 647 [0:41,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named hvh_banker; it has rows named banker_fist_of_guthix (not hvh_banker) at Void local x,z (level: prefix only where the Void row has a level field) [41,31 (line 3)]"
+sources = ["void-npc-hvh-banker"]
+status = "gap"
 see = "npcs/hvh_banker"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hvh-druid1"
 section = "spawns"
-claim = "Spawns of hvh_druid1: 647 file 1. Tiles (level:x,z): 647 [0:29,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named hvh_druid1; it has rows named getorix (not hvh_druid1) at Void local x,z (level: prefix only where the Void row has a level field) [29,30 (line 5)]"
+sources = ["void-npc-hvh-druid1"]
+status = "gap"
 see = "npcs/hvh_druid1"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:29,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hvh-druid2"
 section = "spawns"
-claim = "Spawns of hvh_druid2: 647 file 1. Tiles (level:x,z): 647 [0:32,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named hvh_druid2; it has rows named pontimer (not hvh_druid2) at Void local x,z (level: prefix only where the Void row has a level field) [32,32 (line 6)]"
+sources = ["void-npc-hvh-druid2"]
+status = "gap"
 see = "npcs/hvh_druid2"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hvh-druid3"
 section = "spawns"
-claim = "Spawns of hvh_druid3: 647 file 1. Tiles (level:x,z): 647 [0:35,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named hvh_druid3; it has rows named alran (not hvh_druid3) at Void local x,z (level: prefix only where the Void row has a level field) [35,31 (line 7)]"
+sources = ["void-npc-hvh-druid3"]
+status = "gap"
 see = "npcs/hvh_druid3"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hvh-shopkeeper"
 section = "spawns"
-claim = "Spawns of hvh_shopkeeper: 647 file 1. Tiles (level:x,z): 647 [0:33,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named hvh_shopkeeper; it has rows named reggie (not hvh_shopkeeper) at Void local x,z (level: prefix only where the Void row has a level field) [33,37 (line 4)]"
+sources = ["void-npc-hvh-shopkeeper"]
+status = "gap"
 see = "npcs/hvh_shopkeeper"
 impl = "content/647/maps/n26_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-pontimer"
 section = "spawns"
-claim = "Spawns of pontimer: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:32,32]"
-sources = ["void-npc"]
+claim = "Spawns of pontimer inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,32 (line 6)]"
+sources = ["void-npc-pontimer"]
 status = "gap"
 see = "npcs/pontimer"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-reggie"
 section = "spawns"
-claim = "Spawns of reggie: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,37]"
-sources = ["void-npc"]
+claim = "Spawns of reggie inside this mapsquare (world x 1664-1727, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,37 (line 4)]"
+sources = ["void-npc-reggie"]
 status = "gap"
 see = "npcs/reggie"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

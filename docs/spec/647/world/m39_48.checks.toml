@@ -1,0 +1,266 @@
+[[checks]]
+fact = "npc-dragon-bartender"
+claim_hash = "d4be1ad908"
+result = "ok"
+detail = "289 n39_48.jm2 line 29: '0 60 6: dragon_bartender' (1 spawn, level 0). Later code, judged only on the claim; no 2011 source cited. Void has bartender_dragon_inn at this tile, not dragon_bartender, and the claim cites only 289."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre"
+claim_hash = "e37456d39c"
+result = "ok"
+detail = "289 n39_48.jm2 lines 1, 2, 3, 4, 6, 7 are ogre at 0 0 20, 0 1 17, 0 4 20, 0 4 25, 0 7 23, 0 8 61: 6 spawns, matching the claim's count and tiles. Later code, judged only on the claim; no 2011 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre2"
+claim_hash = "6fd686c045"
+result = "ok"
+detail = "289 n39_48.jm2 lines 5, 8, 10, 11, 12, 13, 15, 16 are ogre2 at 0 6 42, 0 9 39, 0 11 36, 0 12 47, 0 13 15, 0 14 12, 0 17 15, 0 18 9: 8 spawns, matching the claim (first six tiles plus '+2'). Later code, judged only on the claim; no 2011 source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yanille-soldier"
+claim_hash = "3324e061b0"
+result = "ok"
+detail = "289 content/289/maps/n39_48.jm2 lines 19-26 (level 0: 0 44 30, 0 46 22, 0 47 16, 0 49 22, 0 50 13, 0 51 19) plus lines 30-36 and 41-43 (level 1, 10 entries) = 16 yanille_soldier. The six listed tiles match exactly; the +10 are the remaining lines. 289 is not dated; judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yanille-watchman"
+claim_hash = "e550b2be8b"
+result = "ok"
+detail = "289 content/289/maps/n39_48.jm2 lines 37-40: 1 48 40, 1 49 44, 1 53 40, 1 53 44 = 4 yanille_watchman, matching the claim's tiles and count. 289 is not dated; judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-bert"
+claim_hash = "a1f65fc58d"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 33: bert at x=2550, y=3100, which is local (54,28); count 1. 289 n39_48.jm2 has no line named bert. Numbers checked: 1, 54, 28, line 33."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-colonel-radick"
+claim_hash = "6de1b4e3e4"
+result = "ok"
+detail = "289 n39_48.jm2 line 17: '0 39 19: colonel_radick' (count 1, level 0, 39, 19). Void yanille.npc-spawns.toml line 102: colonel_radick at x=2535, y=3091, which is local (39,19); count 1. Numbers checked: 1, 39, 19, 0, line 102."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grew"
+claim_hash = "1596d3ed77"
+result = "ok"
+detail = "289 n39_48.jm2 line 14: '0 17 12: grew' (count 1). Void yanille.npc-spawns.toml line 93: grew at x=2513, y=3084, which is local (17,12); count 1. Numbers checked: 1, 17, 12, 0, line 93."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-captain"
+claim_hash = "52cffd8025"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 34: guard_captain at x=2551, y=3078, which is local (55,6); count 1. 289 n39_48.jm2 has no line named guard_captain. Numbers checked: 1, 55, 6, line 34."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-yanille"
+claim_hash = "0e5ca823e3"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 3: musician_yanille at x=2526, y=3096, which is local (30,24); count 1. 289 n39_48.jm2 has no line named musician_yanille. Numbers checked: 1, 30, 24, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-og"
+claim_hash = "f450e78664"
+result = "ok"
+detail = "289 n39_48.jm2 line 9: '0 10 44: og' (count 1). Void yanille.npc-spawns.toml line 92: og at x=2506, y=3116, which is local (10,44); count 1. Numbers checked: 1, 10, 44, 0, line 92."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tower-guard"
+claim_hash = "e4c3b882f7"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml (working-tree copy) lines 97-101: tower_guard at world 2540,3090 / 2545,3113 / 2546,3116 / 2549,3112 / 2554,3117 = local (44,18) (49,41) (50,44) (53,40) (58,45), no level field, count 5. 289 n39_48.jm2 lines 18, 23, 25, 27, 28 = 0 44 18, 0 49 41, 0 50 44, 0 53 40, 0 58 45, count 5. Numbers checked: 5, 5, 44, 18, 49, 41, 50, 44, 53, 40, 58, 45, lines 97-101, 18, 23, 25, 27, 28, level 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-watchtower-wizard"
+claim_hash = "a5bc2a1d9b"
+result = "ok"
+detail = "289 content/289/maps/n39_48.jm2 lines 44-47: watchtower_wizard at 2 48 40, 2 48 45, 2 53 40, 2 53 44 (count 4, matches '289 4'). Void yanille.npc-spawns.toml line 96: watchtower_wizard at 2549,3116 level 2 = local 53,44; the only such row (count 1, matches 'Void 1')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "e387ad1f34"
+result = "ok"
+detail = "289 content/289/maps/o39_48.jm2 has 10 bones rows (lines 1-7, 9, 11, 12): 0 7 46, 0 9 42, 0 11 44, 0 12 14, 0 13 12, 0 14 8, 0 14 16, 0 15 42, 0 17 13, 0 20 12 (count 10, matches '289 10'). Void yanille.item-spawns.toml lines 7-16 are 10 bones rows, all delay = 100, at local 14,16 (l7), 12,14 (l8), 13,12 (l9), 17,13 (l10), 20,12 (l11), 14,8 (l12), 15,42 (l13), 9,42 (l14), 11,44 (l15), 7,46 (l16); count 10 matches 'Void 10'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-jangerberries"
+claim_hash = "6a791a9d94"
+result = "ok"
+detail = "289 content/289/maps/o39_48.jm2 lines 8, 10, 13, 14: jangerberries at 0 14 18, 0 16 8, 0 20 14, 0 21 10 (count 4, matches '289 4'). Void yanille.item-spawns.toml lines 3-6: jangerberries at 2512,3080 (16,8, l3), 2517,3082 (21,10, l4), 2516,3086 (20,14, l5), 2510,3090 (14,18, l6); all delay = 100; count 4 matches 'Void 4'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-lit-candle"
+claim_hash = "bd4c6cc5b7"
+result = "ok"
+detail = "289 content/289/maps/o39_48.jm2 line 15: lit_candle at 0 51 42, the only lit_candle row (count 1, matches '289 1'). Void yanille.item-spawns.toml line 17: lit_candle at 2547,3114 = local 51,42, delay = 100 (count 1, matches 'Void 1')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bartender-dragon-inn"
+claim_hash = "2a34a35ac1"
+result = "ok"
+detail = "Void data/area/kandarin/yanille/yanille.npc-spawns.toml line 4: bartender_dragon_inn x=2556 y=3078 (local 60,6, in bounds). Only bartender_dragon_inn row in the file, so count 1 matches. Claim numbers 1, 60, 6, line 4 all match. 289 n39_48.jm2 line 29 has dragon_bartender at 0 60 6, which the claim notes but does not rely on. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-handsand-guard-captain"
+claim_hash = "ff6644a789"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml: no handsand_guard_captain row (grep empty). guard_captain at line 34, x=2551 y=3078 (local 55,6). Claim numbers 55,6 and line 34 match. 289 n39_48.jm2 has no handsand_guard_captain. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre3"
+claim_hash = "785ae24b71"
+result = "ok"
+detail = "289 n39_48.jm2 lines 1-16 and 30-47 have no ogre3 row (grep empty). Six ogre rows at 0 0 20, 0 1 17, 0 4 20, 0 4 25, 0 7 23, 0 8 61 (claim: 6). Eight ogre2 rows (claim: 8), matching the listed coords. Void has no ogre3 row. ogre_feldip_hills_2 at lines 42-45 gives local 4,20 / 4,25 / 6,42 / 11,36 (x=2500,y=3092 / 2500,3097 / 2502,3114 / 2507,3108), matching the claim. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre4"
+claim_hash = "e2a9b187df"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml: no ogre4 row (grep empty). ogre_underground_pass_2 at line 94 (x=2497,y=3089, local 1,17) and line 95 (x=2508,y=3119, local 12,47), matching the claim. 289 n39_48.jm2 has no ogre4 row; ogre (6 rows) and ogre2 (8 rows) counts match the claim. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills"
+claim_hash = "319a869b52"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 16-20: ogre_feldip_hills at (2505,3111), (2509,3087), (2510,3084), (2513,3087), (2514,3081), local 9,39 / 13,15 / 14,12 / 17,15 / 18,9. All in bounds, count 5 matches the claim. 289 n39_48.jm2 has no ogre_feldip_hills row; ogre2 rows listed (8) match. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-feldip-hills-2"
+claim_hash = "a10cdf9207"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 42-45: ogre_feldip_hills_2 at (2500,3092), (2500,3097), (2502,3114), (2507,3108), local 4,20 / 4,25 / 6,42 / 11,36. All in bounds, count 4 matches. 289 n39_48.jm2 has no ogre_feldip_hills_2 row; ogre (6) and ogre2 (8) rows match. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass"
+claim_hash = "48c91c8ab5"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 39-41: ogre_underground_pass at (2496,3092), (2503,3095), (2504,3133), local 0,20 / 7,23 / 8,61. All in bounds, count 3 matches. 289 n39_48.jm2 has no ogre_underground_pass row; 6 ogre rows match the claim. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-underground-pass-2"
+claim_hash = "d5e4487756"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 94-95: ogre_underground_pass_2 at (2497,3089), (2508,3119), local 1,17 / 12,47. In bounds, count 2 matches. 289 n39_48.jm2 has no ogre_underground_pass_2 row; ogre (6) and ogre2 (8) rows match. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-wizard-02"
+claim_hash = "23209e1edc"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 76: wizard_yanille at x=2544 y=3117 level=2 (local 48,45, level 2). Claim's line 76 and coords match. No qip_watchtower_wizard_02 row in Void (grep empty). 289 n39_48.jm2 lines 44-47 have 4 watchtower_wizard rows at 2:48,40 / 2:48,45 / 2:53,40 / 2:53,44, matching the claim. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-wizard-03"
+claim_hash = "d7677fe58d"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 77: wizard_yanille_2 at x=2544 y=3112 level=2 (local 48,40, level 2). Claim's line 77 and coords match. No qip_watchtower_wizard_03 row in Void (grep empty). 289 n39_48.jm2 lines 44-47 match the 4 watchtower_wizard rows as in the claim. Commit e235f58 not checked (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-qip-watchtower-wizard-04"
+claim_hash = "a59b45a33f"
+result = "ok"
+detail = "289 content/289/maps/n39_48.jm2: no qip_watchtower_wizard_04 row; watchtower_wizard rows at lines 44-47 (2 48 40, 2 48 45, 2 53 40, 2 53 44), 4 rows. Void data/area/kandarin/yanille/yanille.npc-spawns.toml (working tree): no qip_watchtower_wizard_04; wizard_yanille_3 at line 78, x=2549 y=3112 level=2 -> local 2:53,40. Numbers checked: 4 rows, 2:48,40, 2:48,45, 2:53,40, 2:53,44, line 78, 2:53,40 all match. 289 and Void are later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-khazard-tgv"
+claim_hash = "cb9f5d48f5"
+result = "ok"
+detail = "289 n39_48.jm2: no rest_musician_khazard_tgv row (grep). Void yanille.npc-spawns.toml line 3: musician_yanille x=2526 y=3096, no level field -> local 30,24. Numbers checked: line 3, 30,24 match. 289 and Void are later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-soldier-yanille"
+claim_hash = "547bc4aaf5"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 46-61 are the soldier_yanille rows inside x 2496-2559, z 3072-3135: 16 rows. Local tiles match the claim exactly: 44,30 (l46), 46,22 (l47), 47,16 (l48), 49,22 (l49), 50,13 (l50), 51,19 (l51), 1:37,14 (l52), 1:37,22 (l53), 1:38,25 (l54), 1:39,16 (l55), 1:41,6 (l56), 1:41,30 (l57), 1:43,35 (l58), 1:55,37 (l59), 1:57,1 (l60), 1:62,1 (l61). Lines 62-71 fall outside the square. 289 n39_48.jm2: no soldier_yanille name; 16 yanille_soldier rows (grep count 16) at 0:44,30 0:46,22 0:47,16 0:49,22 0:50,13 0:51,19 and 1:37,14 1:37,22 1:38,25 1:39,16 1:41,6 1:41,30 1:43,35 1:55,37 1:57,1 1:62,1. Numbers checked: 16, all tile coordinates, line numbers. Later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-watchman"
+claim_hash = "05172b97c7"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml lines 35-38: 4 watchman rows, all level=1, inside the square: 1:48,40 (l35), 1:49,44 (l36), 1:53,40 (l37), 1:53,44 (l38). 289 n39_48.jm2 lines 37-40: yanille_watchman at 1:48,40 1:49,44 1:53,40 1:53,44; no bare watchman name. Numbers checked: 4 rows, lines 35-38, 37-40 and all coordinates match. Later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-yanille"
+claim_hash = "9276a027a3"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 76: wizard_yanille x=2544 y=3117 level=2 -> local 2:48,45 (only exact wizard_yanille row in the square). 289 n39_48.jm2 lines 44-47: watchtower_wizard rows (2:48,40 2:48,45 2:53,40 2:53,44), 4 rows; no wizard_yanille name. Numbers checked: line 76, 2:48,45, 4 rows match. Later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-yanille-2"
+claim_hash = "68940cf6e2"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 77: wizard_yanille_2 x=2544 y=3112 level=2 -> local 2:48,40. 289 n39_48.jm2 lines 44-47: watchtower_wizard rows, no wizard_yanille_2 name. Numbers checked: line 77, 2:48,40 match. Later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-yanille-3"
+claim_hash = "bd20d4f53c"
+result = "ok"
+detail = "Void yanille.npc-spawns.toml line 78: wizard_yanille_3 x=2549 y=3112 level=2 -> local 2:53,40. 289 n39_48.jm2 lines 44-47: watchtower_wizard rows, no wizard_yanille_3 name. Numbers checked: line 78, 2:53,40 match. Later code sources; not judged for date."
+checked = "2026-12-08"
+by = "haiku-5.5"

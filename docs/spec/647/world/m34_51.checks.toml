@@ -1,0 +1,23 @@
+[[checks]]
+fact = "npc-regicide-bunny1"
+claim_hash = "6dde2096a2"
+result = "ok"
+detail = "content/289/maps/n34_51.jm2 line 2: '0 7 13: regicide_bunny1'. One regicide_bunny1 spawn at level 0, (7,13). Coordinates are mapsquare-local (0-63), same convention as n34_50.jm2, so the spawn is inside this square. Claim count 1 and tile 0:7,13 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-bunny2"
+claim_hash = "bde9f61121"
+result = "ok"
+detail = "content/289/maps/n34_51.jm2 line 5: '0 8 16: regicide_bunny2' and line 7: '0 10 16: regicide_bunny2'. Two regicide_bunny2 spawns at level 0, (8,16) and (10,16), mapsquare-local coordinates. Claim count 2 and tiles 0:8,16 and 0:10,16 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-rabbit"
+claim_hash = "8fc034c364"
+result = "ok"
+detail = "content/289/maps/n34_51.jm2 regicide_rabbit lines: 1 '0 6 17', 3 '0 7 15', 4 '0 8 12', 6 '0 9 15', 8 '0 10 17', 9 '0 12 13'. Six spawns at level 0, mapsquare-local coordinates. Claim count 6 and all six tiles match. The file has no other regicide_rabbit lines."
+checked = "2026-12-07"
+by = "haiku-5.5"

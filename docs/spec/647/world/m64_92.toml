@@ -25,7 +25,7 @@ kind = "cache"
 ref = "loc:di2_cave_wall_top_black"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-junior-cadet-mina"
 kind = "void"
 ref = "data/minigame/mobilising_armies/mobilising_armies.npc-spawns.toml@e235f58"
 
@@ -58,9 +58,10 @@ impl = "content/647/maps/l64_92.jm2:1"
 [[facts]]
 id = "npc-junior-cadet-mina"
 section = "spawns"
-claim = "Spawns of junior_cadet_mina: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:32,29]; Void [0:32,29]"
-sources = ["void-npc"]
+claim = "Spawns of junior_cadet_mina inside this mapsquare (world x 4096-4159, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,29 (line 23)]"
+sources = ["void-npc-junior-cadet-mina"]
 status = "gap"
 see = "npcs/junior_cadet_mina"
 impl = "content/647/maps/n64_92.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:32,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -25,7 +25,42 @@ kind = "cache"
 ref = "loc:dugupsoil5_light"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-auguste-crash-site"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-crash-site"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-crash-site-2"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-crash-site-3"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-piccard-crash"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-shark-1"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-shark-2"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-shark-3"
 kind = "void"
 ref = "data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml@e235f58"
 
@@ -58,75 +93,83 @@ impl = "content/647/maps/l28_76.jm2:1"
 [[facts]]
 id = "npc-auguste-crash-site"
 section = "spawns"
-claim = "Spawns of auguste_crash_site: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,29]"
-sources = ["void-npc"]
+claim = "Spawns of auguste_crash_site inside this mapsquare (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,29 (line 2)]"
+sources = ["void-npc-auguste-crash-site"]
 status = "gap"
 see = "npcs/auguste_crash_site"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-crash-site"
 section = "spawns"
-claim = "Spawns of shark_crash_site: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,31]"
-sources = ["void-npc"]
+claim = "Spawns of shark_crash_site inside this mapsquare (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,31 (line 3)]"
+sources = ["void-npc-shark-crash-site"]
 status = "gap"
 see = "npcs/shark_crash_site"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-crash-site-2"
 section = "spawns"
-claim = "Spawns of shark_crash_site_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,31]"
-sources = ["void-npc"]
+claim = "Spawns of shark_crash_site_2 inside this mapsquare (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,31 (line 4)]"
+sources = ["void-npc-shark-crash-site-2"]
 status = "gap"
 see = "npcs/shark_crash_site_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-shark-crash-site-3"
 section = "spawns"
-claim = "Spawns of shark_crash_site_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:13,31]"
-sources = ["void-npc"]
+claim = "Spawns of shark_crash_site_3 inside this mapsquare (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,31 (line 5)]"
+sources = ["void-npc-shark-crash-site-3"]
 status = "gap"
 see = "npcs/shark_crash_site_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zep-piccard-crash"
 section = "spawns"
-claim = "Spawns of zep_piccard_crash: 647 file 1. Tiles (level:x,z): 647 [0:8,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named zep_piccard_crash; it has rows named auguste_crash_site (not zep_piccard_crash) at Void local x,z (level: prefix only where the Void row has a level field) [8,29 (line 2)]"
+sources = ["void-npc-zep-piccard-crash"]
+status = "gap"
 see = "npcs/zep_piccard_crash"
 impl = "content/647/maps/n28_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zep-shark-1"
 section = "spawns"
-claim = "Spawns of zep_shark_1: 647 file 1. Tiles (level:x,z): 647 [0:11,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named zep_shark_1; it has rows named shark_crash_site (not zep_shark_1) at Void local x,z (level: prefix only where the Void row has a level field) [11,31 (line 3)]"
+sources = ["void-npc-zep-shark-1"]
+status = "gap"
 see = "npcs/zep_shark_1"
 impl = "content/647/maps/n28_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zep-shark-2"
 section = "spawns"
-claim = "Spawns of zep_shark_2: 647 file 1. Tiles (level:x,z): 647 [0:12,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named zep_shark_2; it has rows named shark_crash_site_2 (not zep_shark_2) at Void local x,z (level: prefix only where the Void row has a level field) [12,31 (line 4)]"
+sources = ["void-npc-zep-shark-2"]
+status = "gap"
 see = "npcs/zep_shark_2"
 impl = "content/647/maps/n28_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-zep-shark-3"
 section = "spawns"
-claim = "Spawns of zep_shark_3: 647 file 1. Tiles (level:x,z): 647 [0:13,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1792-1855, z 4864-4927; Void rows outside these bounds belong to other squares) have no row named zep_shark_3; it has rows named shark_crash_site_3 (not zep_shark_3) at Void local x,z (level: prefix only where the Void row has a level field) [13,31 (line 5)]"
+sources = ["void-npc-zep-shark-3"]
+status = "gap"
 see = "npcs/zep_shark_3"
 impl = "content/647/maps/n28_76.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:13,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

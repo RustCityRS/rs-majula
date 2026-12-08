@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-billy"
+claim_hash = "781e606f0c"
+result = "ok"
+detail = "Void data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml, read from the working tree (Bash is disabled, so I could not run git show e235f58 to confirm the pinned commit matches). Billy rows: line 8 x=2814 z=3563, line 9 x=2820 z=3563, line 10 x=2821 z=3558, line 11 x=2814 z=3558. Inside x 2752-2815 and z 3520-3583: lines 8 and 11 only, so 2 spawns. Local tiles (x-2752, z-3520): line 11 gives 62,38 and line 8 gives 62,43, matching the claim. Lines 9 and 10 fall outside x 2815 and are excluded, as the claim says. The rows have no level field, so no level prefix. Numbers checked: 2 (count), 62,38, 62,43, line 11, line 8, all found. The mapsquare bounds 2752, 2815, 3520, 3583 are not in the Void file; they follow from the square id (43*64=2752, 55*64=3520, +63). Void is later code, so no source-late check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-death-mountain-goat"
+claim_hash = "ca7983d2e0"
+result = "ok"
+detail = "Void data/area/troll_country/death_plateau/death_plateau.npc-spawns.toml, working-tree copy (not checked against pinned e235f58; git show was unavailable). No row has id death_mountain_goat in the file. Billy rows in bounds: line 8 x=2814 y=3563 (local 62,43) and line 11 x=2814 y=3558 (local 62,38), neither with a level field. Rows at lines 9 (x=2820) and 10 (x=2821) fall outside x 2752-2815 and are excluded. Grep of void data for mountain_goat finds no row in this square; the other mountain_goat rows are at other squares (mountain_camp y 3684-3687, trollweiss y 3841-3843, tree gnome y 10055-10059). Numbers: 62,38 and 62,43 match local coords of lines 11 and 8; 2752, 2815, 3520, 3583 are the square bounds, not in the file (2752 = 43*64, 3520 = 55*64) and are not contradicted; lines 8 and 11 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

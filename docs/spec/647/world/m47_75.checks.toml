@@ -1,0 +1,50 @@
+[[checks]]
+fact = "npc-abyssal-guardian"
+claim_hash = "3b58fe3cc8"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; could not confirm it matches @e235f58 because Bash is disabled). Numbers: Void 18 = 18 abyssal_guardian rows in the file (lines 36-53) with z in 4800-4863; all 18 local tiles match (e.g. line 53 3014,4826 -> 6,26; line 36 3040,4857 -> 32,57; line 52 3027,4808 -> 19,8). The square bounds 3008/3071/4800/4863 are the square definition (47x64, 75x64), not literal numbers in the Void file; used only as the in-square filter. Rows at z 4884+ (lines 115-120) are outside the square and correctly excluded. Void code is not dated, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-leech"
+claim_hash = "5b84a5b2b7"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; could not confirm it matches @e235f58 because Bash is disabled). Numbers: Void 32 = 32 abyssal_leech rows in lines 4-35, all with x 3008-3071 and z 4800-4863. Shown tiles match: line 4 3014,4838 -> 6,38; line 5 -> 7,28; line 23 3033,4854 -> 25,54; the 12 unshown tiles (lines 24-35) are also in the square. Rows at lines 102-113 (z 4870+) are outside and excluded. Bounds are the square definition, as above. Void code is not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-abyssal-walker"
+claim_hash = "3e53f4dd98"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; could not confirm it matches @e235f58 because Bash is disabled). Numbers: Void 34 = 34 abyssal_walker rows in lines 54-87 with x 3008-3071 and z 4800-4863; all in square. Shown tiles match: line 54 3016,4832 -> 8,32; line 55 3017,4823 -> 9,23; line 86 3022,4849 -> 14,49; line 87 3030,4856 -> 22,56. The 14 unshown tiles are also in the square. Rows at lines 121-127 (z 4872+) are outside and excluded. Bounds are the square definition, as above. Void code is not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-mage"
+claim_hash = "b808f4c240"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; could not confirm it matches @e235f58 because Bash is disabled). Numbers: Void 1 = one dark_mage row (line 3, x 3039, y 4834), which is local 31,34 (3039-3008=31, 4834-4800=34). It is the only dark_mage row. Bounds are the square definition, as above. Void code is not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-abyssal-pyramid"
+claim_hash = "fd062d3e85"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; Bash is disabled, so commit e235f58 was not checked out and compared). grep finds no abyssal_pyramid row. In-bounds abyssal_guardian rows are at lines 36-53: 18 rows, all with x 3008-3071 and y 4800-4863. Each local coordinate matches the claim, e.g. line 53 x=3014 y=4826 -> 6,26; line 36 x=3040 y=4857 -> 32,57; line 40 x=3057 y=4846 -> 49,46; line 52 x=3027 y=4808 -> 19,8. The other in-bounds rows are abyssal_leech and abyssal_walker (lines 4-35 and 54-86). Rows at lines 89-127 have y >= 4870 and are out of bounds. Numbers: 3008, 3071, 4800 and 4863 are the square bounds from the task header, not values in the file. 18 matches the count of lines 36-53. Every local coordinate and line number in the claim (53, 51, 52, 36-50) matches the file. No source date applies (void code, not source-late)."
+claim_hash_check = "all numbers matched"
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rcu-zammy-mage2"
+claim_hash = "146c12cc9e"
+result = "ok"
+detail = "void data/area/wilderness/abyss/abyss.npc-spawns.toml (working tree; commit e235f58 not checked out, Bash disabled). grep finds no rcu_zammy_mage2 row anywhere in the file. The only dark_mage row is line 3: x=3039 y=4834, which is in bounds and maps to local 31,34. The row has no level field, so no level prefix applies. Numbers: 3008, 3071, 4800 and 4863 are the square bounds from the task header, not values in the file. 31, 34 and line 3 match the file. No source date applies (void code, not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,15 @@
+[[checks]]
+fact = "take-chaosrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Supports 'the item goes into the backpack'. Wiki Game controls revid 533770 (2011-04-29): primary-button default action on an item on the ground is 'Take the most expensive (in shop value) item from the pile', which supports the pickup action but does not name the backpack. The respawn and full-inventory parts are not in the claim as checked and are not sourced."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chaosrune"
+claim_hash = "f085993c4c"
+result = "ok"
+detail = "content/289/maps/o43_58.jm2 line 1 is '0 54 58: chaosrune 1' (one chaosrune spawn at level 0, local x 54, z 58, which is world 2806,3770, inside the bounds x 2752-2815, z 3712-3775). The file has no other chaosrune line. Matches the claim: 289 count 1, tile [0:54,58]."
+checked = "2026-12-07"
+by = "haiku-5.5"

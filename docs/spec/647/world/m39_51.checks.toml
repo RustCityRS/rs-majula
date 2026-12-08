@@ -1,0 +1,642 @@
+[[checks]]
+fact = "npc-bionurse"
+claim_hash = "139f6dd8f3"
+result = "ok"
+detail = "s289-n content/289/maps/n39_51.jm2 line 18 '0 20 10: bionurse' is the only bionurse row, so 289 count 1 at [0:20,10] matches. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-clerk"
+claim_hash = "56c97017c7"
+result = "ok"
+detail = "s289-n n39_51.jm2 line 38 '0 32 53: clerk' is the only clerk row (289 1 at [0:32,53])."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungechild1"
+claim_hash = "d535d05caa"
+result = "ok"
+detail = "s289-n n39_51.jm2 line 19 '0 22 11: dskin_w_ardoungechild1' and line 27 '0 27 43: dskin_w_ardoungechild1' give 289 2 at [0:22,11 0:27,43]. Line 75 is dskin_w_ardoungecitizenlady3, not this name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungecitizen1"
+claim_hash = "f4283f526c"
+result = "ok"
+detail = "s289-n n39_51.jm2 lines 11 '0 13 61', 24 '0 24 15' and 28 '0 28 6: dskin_w_ardoungecitizen1' give 289 3 at [0:13,61 0:24,15 0:28,6]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungecitizen2"
+claim_hash = "1bfb1af80f"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 has dskin_w_ardoungecitizen2 at 0 15 58 (line 14), 0 23 3 (line 22) and 0 44 15 (line 55): 3 spawns, matching the claimed count and tiles. No other line names this spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungecitizenlady1"
+claim_hash = "a3839df61d"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 has dskin_w_ardoungecitizenlady1 at 0 14 54 (line 12), 0 28 7 (line 29) and 0 33 44 (line 40): 3 spawns, matching the claimed count and tiles. Void has no dskin_w_ardoungecitizen* rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungecitizenlady3"
+claim_hash = "b10182892c"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 has dskin_w_ardoungecitizenlady3 at 0 24 44 (line 25), 0 57 11 (line 75), 0 58 43 (line 78) and 0 58 50 (line 79): 4 spawns, matching the claimed count and tiles. Void has no dskin_w_ardoungecitizen* rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungecitizenlady4"
+claim_hash = "66e83186d7"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 has dskin_w_ardoungecitizenlady4 at 0 23 13 (line 23), 0 28 39 (line 31), 0 32 41 (line 37) and 0 52 45 (line 70): 4 spawns, matching the claimed count and tiles. Void has no dskin_w_ardoungecitizen* rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-headmourner"
+claim_hash = "4011c7c220"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 line 59 has 0 46 22: headmourner, the only headmourner line: 1 spawn at 0 46 22, matching the claim. Void has no headmourner rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kilron"
+claim_hash = "577631f39e"
+result = "ok"
+detail = "content/289/maps/n39_51.jm2 line 82 has 0 60 2: kilron, the only kilron line: 1 spawn at 0 60 2, matching the claim. Void has no kilron rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner1"
+claim_hash = "d486fc4766"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 mourner1 rows: line 15 '0 17 30', line 21 '0 22 56', line 41 '0 34 10', line 46 '0 39 32'. Four rows, matching the claimed count and tiles. Full-file grep, not only the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner2"
+claim_hash = "eb9ba6e7ae"
+result = "ok"
+detail = "289 n39_51.jm2 mourner2 rows: line 30 '0 28 28', line 47 '0 40 30', line 53 '0 42 57'. Three rows, matching the claimed count and tiles. Full-file grep."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner3"
+claim_hash = "d30b108d34"
+result = "ok"
+detail = "289 n39_51.jm2 mourner3 rows: line 6 '0 5 51', line 17 '0 17 61', line 33 '0 30 15', line 36 '0 32 33', line 45 '0 39 24', line 69 '0 52 23'. Six rows, matching the claimed count and tiles. Full-file grep; the 0 5 51 row is only in the full file, not in the shown lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-armed"
+claim_hash = "5e826ec690"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 lines 20 (0 22 45), 34 (0 30 39), 63 (0 47 45), 71 (0 54 55), 73 (0 56 55): 5 mourner_armed spawns, all level 0, matching the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerstew1"
+claim_hash = "7780006bb9"
+result = "ok"
+detail = "289 n39_51.jm2 lines 65 (0 49 62), 72 (0 55 58), 80 (0 59 60), 81 (0 59 62): 4 mournerstew1 spawns, matching the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerstew2"
+claim_hash = "16ee9c88b5"
+result = "ok"
+detail = "289 n39_51.jm2 lines 86 (1 55 60) and 87 (1 55 63): 2 mournerstew2 spawns at level 1, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerstew3"
+claim_hash = "5d08b9ce2a"
+result = "ok"
+detail = "289 n39_51.jm2 lines 62 (0 46 62), 64 (0 49 60), 66 (0 49 63), 74 (0 56 62), 76 (0 57 58), 77 (0 57 60): 6 mournerstew3 spawns, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournertwb"
+claim_hash = "1c2a0846ba"
+result = "ok"
+detail = "289 n39_51.jm2 lines 42 (0 35 8), 44 (0 38 9), 54 (0 43 9), 58 (0 45 9): 4 mournertwb spawns, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournerwatchtower"
+claim_hash = "bdb5a245b1"
+result = "ok"
+detail = "289 n39_51.jm2 lines 84 (0 63 39) and 85 (0 63 41): 2 mournerwatchtower spawns on level 0, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-omart"
+claim_hash = "b5e434b450"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2:83 '0 63 2: omart' is the only omart line in the file (level 0, x 63, z 2). The claim is 1 spawn at 0:63,2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungechild1"
+claim_hash = "de0fa9f3bd"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2:7 '0 8 54' and :68 '0 51 13' are the only exact w_ardoungechild1 lines (2 spawns, level 0). The dskin_w_ardoungechild1 lines are a different name and are excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungecitizenlady1"
+claim_hash = "8693a33d91"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 exact w_ardoungecitizenlady1 lines: :8 '0 8 62', :10 '0 13 50', :35 '0 32 5', :43 '0 36 40', :67 '0 50 13' (5 spawns, level 0). The dskin_ variants are excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungecitizenlady2"
+claim_hash = "e0ef96abf3"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 exact w_ardoungecitizenlady2 lines: :26 '0 27 12', :32 '0 29 45', :51 '0 41 60' (3 spawns, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungecitizenlady4"
+claim_hash = "bd5ace124a"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 line 16 '0 17 51: w_ardoungecitizenlady4' and line 60 '0 46 40: w_ardoungecitizenlady4'. These are the only rows with this exact name, so the count of 2 and both tiles match. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungepriest"
+claim_hash = "78f0a5cee2"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 line 39 '0 33 21: w_ardoungepriest'. This is the only row with this name, so the count of 1 and the tile [0:33,21] match. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "99dfcc1119"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 line 1 '0 1 28: zombie_armed' and line 13 '0 15 23: zombie_armed'. These are the only exact-name rows, so the count of 2 and both tiles match. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed"
+claim_hash = "2888668f51"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 has exactly three zombie_unarmed rows: line 2 '0 3 22', line 3 '0 4 19', line 9 '0 10 20', i.e. level:x,z 0:3,22 0:4,19 0:10,20. Count 3 matches. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-bravek"
+claim_hash = "6ca054c258"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2:49 '0 40 50: bravek' is the only bravek line (count 1, level 0, local 40,50). Void data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml:13 { id = bravek, x = 2536, y = 3314, level = 1 } gives local 40,50 (2536-2496, 3314-3264), level 1, the only bravek row (count 1). Numbers: 289 1, Void 1, 40,50, level 1, line 13 all match. Bounds 2496-2559 / 3264-3327 are 39x64 and 51x64 from the file name n39_51; they are derived, not stated in the files."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-clerk-west-ardougne"
+claim_hash = "efdc083be9"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml:3 { id = clerk_west_ardougne, x = 2526, y = 3319, direction = EAST, members = true } gives local 30,55 (2526-2496, 3319-3264), the only such row (count 1). 289 content/289/maps/n39_51.jm2 has a line named 'clerk' at 0 32 53 (line 38) but none named clerk_west_ardougne, which matches the claim. Numbers: Void 1, 30,55, line 3 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "bb48f780c9"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2 has exactly two ghost lines: line 4 '0 5 25: ghost' and line 5 '0 5 30: ghost' (count 2, level 0, local 5,25 and 5,30), matching the claim. Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml:21 { id = ghost, x = 2501, y = 3289 } gives local 5,25 (2501-2496, 3289-3264), the only ghost row in these bounds (count 1). Numbers: 289 2, Void 1, 5,25, 5,30, line 21 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-head-mourner-west-ardougne"
+claim_hash = "7d661ff5c4"
+result = "ok"
+detail = "Void west/west_ardougne.npc-spawns.toml: exactly 1 row named head_mourner_west_ardougne inside x 2496-2559, z 3264-3327, at line 26 (2540,3286 = local 44,22). 289 n39_51.jm2 full-file grep: no head_mourner_west_ardougne. Numbers 1, 44, 22, line 26 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jethick"
+claim_hash = "ae6da6ce7d"
+result = "ok"
+detail = "289 n39_51.jm2 full-file grep: exactly 1 jethick, at 0 44 41 (only line 56). Void data/area/kandarin/ardougne/west_ardougne.npc-spawns.toml line 10: jethick at 2540,3305 = local 44,41, exactly 1 row. Numbers 1, 1, 0, 44, 41, line 10 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-underground-pass"
+claim_hash = "f33c366738"
+result = "ok"
+detail = "Void west/west_ardougne.npc-spawns.toml line 8: man_underground_pass at 2507,3325 = local 11,61, exactly 1 row in bounds (other man_underground_pass rows are in underground_pass/ at x 2453-2481, outside bounds). 289 n39_51.jm2 full-file grep: no man_underground_pass. Numbers 1, 11, 61, line 8 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-3"
+claim_hash = "7c6cac6302"
+result = "ok"
+detail = "Void west/west_ardougne.npc-spawns.toml lines 43-46: 4 mourner_3 rows in bounds at 2547,3326 / 2549,3322 / 2550,3326 / 2552,3323 = local 51,62 / 53,58 / 54,62 / 56,59 (matches claim). 289 n39_51.jm2 has no mourner_3 by name (mourner3 is unrelated). Numbers 4, 51, 62, 53, 58, 54, 56, 59, lines 43-46 all matched."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-recruiter"
+claim_hash = "3396d5655a"
+result = "ok"
+detail = "289 n39_51.jm2 line 61 '0 46 42: recruiter' is the only recruiter row (count 1, tile 0:46,42). Void west_ardougne.npc-spawns.toml line 4 recruiter x=2542,y=3306 gives local 46,42 (2542-2496, 3306-3264), no level field, count 1. Numbers checked: 39_51 bounds 2496-2559/3264-3327, 1, 0, 46, 42, line 4 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardougnecitizen3"
+claim_hash = "bb5b97778c"
+result = "ok"
+detail = "289 n39_51.jm2 has two w_ardougnecitizen3 rows: line 50 '0 41 42' and line 57 '0 44 44' (count 2). Void west_ardougne.npc-spawns.toml line 5 w_ardougnecitizen3 x=2540,y=3308 gives local 44,44, count 1. Numbers checked: 2, 1, 0, 41, 42, 44, 44, line 5 all match. The 289 jethick row at line 56 is not part of this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardougnecitizen4"
+claim_hash = "15bbce26f3"
+result = "ok"
+detail = "289 n39_51.jm2 has two w_ardougnecitizen4 rows: line 48 '0 40 44' and line 52 '0 42 38' (count 2). Void west_ardougne.npc-spawns.toml line 6 w_ardougnecitizen4 x=2536,y=3308 gives local 40,44, count 1. Numbers checked: 2, 1, 0, 40, 44, 42, 38, line 6 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-4"
+claim_hash = "0a72d2ba94"
+result = "ok"
+detail = "289 n39_51.jm2 has no woman_underground_pass_4 row. Void west/west_ardougne.npc-spawns.toml line 19 woman_underground_pass_4 x=2550,y=3272 gives local 54,8 (2550-2496, 3272-3264); no other pass_4 row in the square. Count 1. Numbers checked: 1, 54, 8, line 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-chisel"
+claim_hash = "b3ccc0413c"
+result = "ok"
+detail = "289 content/289/maps/o39_51.jm2 line 1 is '0 47 23: chisel 1'. It is the only chisel row in the file (count 1). Void data/area/kandarin/ardougne/west/west_ardougne.item-spawns.toml line 4 is { id = 'chisel', x = 2543, y = 3286, delay = 100 }, which is local 47,22 (2543-2496, 3286-3264) with delay 100. It is the only chisel row in the file (count 1). Numbers checked: 289 tile 47,23; Void tile 47,22; line 4; delay 100; counts 1 and 1; square bounds 2496-2559 and 3264-3327. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-knife"
+claim_hash = "4029c4cd04"
+result = "ok"
+detail = "289 content/289/maps/o39_51.jm2 line 2 is '0 47 24: knife 1'. It is the only knife row in the file (count 1). Void data/area/kandarin/ardougne/west/west_ardougne.item-spawns.toml line 3 is { id = 'knife', x = 2542, y = 3286, delay = 100 }, which is local 46,22 (2542-2496, 3286-3264) with delay 100. It is the only knife row in the file (count 1). Numbers checked: 289 tile 47,24; Void tile 46,22; line 3; delay 100; counts 1 and 1. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-child-underground-pass"
+claim_hash = "23a269f9ce"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml line 16: child_underground_pass at x=2504,y=3318 = local 8,54 (inside 2496-2559 / 3264-3327); the only in-square row with that name. 289 n39_51.jm2 full file: no row named child_underground_pass; line 7 '0 8 54: w_ardoungechild1' and line 68 '0 51 13: w_ardoungechild1' (2 rows, level 0). Numbers checked: 8,54; 51,13; line 16; level 0; count 1; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-child-underground-pass-2"
+claim_hash = "019ef2f5b8"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml line 17: child_underground_pass_2 at x=2523,y=3307 = local 27,43 (in bounds); the only in-square row with that name. 289 n39_51.jm2 full file: no row named child_underground_pass_2; line 19 '0 22 11: dskin_w_ardoungechild1' and line 27 '0 27 43: dskin_w_ardoungechild1' (2 rows, level 0). Numbers checked: 27,43; 22,11; line 17; level 0; count 1; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-child-underground-pass-8"
+claim_hash = "e095ac9170"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml line 24: child_underground_pass_8 at x=2547,y=3277 = local 51,13 (in bounds); the only in-square row with that name. 289 n39_51.jm2 full file: no row named child_underground_pass_8; line 7 '0 8 54: w_ardoungechild1' and line 68 '0 51 13: w_ardoungechild1' (2 rows, level 0). Numbers checked: 51,13; 8,54; line 24; level 0; count 1; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-child-west-ardougne"
+claim_hash = "d0c85737a2"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml line 25: child_west_ardougne at x=2518,y=3275 = local 22,11 (in bounds); the only in-square row with that name. 289 n39_51.jm2 full file: no row named child_west_ardougne; line 19 '0 22 11: dskin_w_ardoungechild1' and line 27 '0 27 43: dskin_w_ardoungechild1' (2 rows, level 0). Numbers checked: 22,11; line 25; level 0; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dskin-w-ardoungechild7"
+claim_hash = "67a8291014"
+result = "ok"
+detail = "289 n39_51.jm2 full file: no row named dskin_w_ardoungechild7; the only child rows are line 19 '0 22 11: dskin_w_ardoungechild1' and line 27 '0 27 43: dskin_w_ardoungechild1' (2 rows, level 0). Void west_ardougne.npc-spawns.toml: no row named dskin_w_ardoungechild7 (the file has no dskin_ names); the in-square row at local 22,11 (line 25) is child_west_ardougne. Numbers checked: 22,11; 27,43; line 25; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost5"
+claim_hash = "a88aed357b"
+result = "ok"
+detail = "289 n39_51.jm2 full file: no row named ghost5; line 4 '0 5 25: ghost' and line 5 '0 5 30: ghost' (2 rows, level 0). Void ghost.npc-spawns.toml line 22: ghost_5 at x=2501,y=3294 = local 5,30 (in bounds); no row named ghost5 in the square. Numbers checked: 5,25; 5,30; line 22; level 0; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-5"
+claim_hash = "8faeaf46c9"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml line 22: ghost_5 at x=2501,y=3294 = local 5,30 (in bounds). Other ghost_5 rows (lines 12, 13, 27, 38, 39, 53) are outside 2496-2559 / 3264-3327, so the in-square count is 1. 289 n39_51.jm2 full file: no row named ghost_5; line 4 '0 5 25: ghost' and line 5 '0 5 30: ghost' (2 rows, level 0). Numbers checked: 5,30; line 22; count 1; 5,25; count 2. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-head-mourner"
+claim_hash = "b5a93f779d"
+result = "ok"
+detail = "289 n39_51.jm2 full file: no row named head_mourner (line 59 is headmourner at 46,22, a different name). Void west_ardougne.npc-spawns.toml: no in-square row named head_mourner; the only head_mourner row (line 72, x=2044,y=4628) is outside the square. Line 26 head_mourner_west_ardougne at x=2540,y=3286 = local 44,22 (in bounds). Numbers checked: 44,22; line 26; x=2044,y=4628 is outside the bounds. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kilron-west-ardougne"
+claim_hash = "3340b35798"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml line 6: kilron_west_ardougne at x=2556,y=3266 = local 60,2 (in bounds); the only row with that name. 289 n39_51.jm2 full file: no row named kilron_west_ardougne; line 82 '0 60 2: kilron' (1 row, level 0). Numbers checked: 60,2; line 6; count 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner"
+claim_hash = "fcbbf14ad2"
+result = "ok"
+detail = "289 n39_51.jm2 full file: no row named mourner; the mourner-prefixed names are mourner1/2/3, mourner_armed, mournertwb, mournerstew1/2/3, mournerwatchtower and headmourner. Rows named mourner2 are line 30 '0 28 28', line 47 '0 40 30' and line 53 '0 42 57' (3 rows, level 0). Void west_ardougne.npc-spawns.toml: no in-square row named mourner (the rows named mourner are outside the square); in-square mourner_4 rows are line 52 x=2523,y=3292 = local 27,28, line 53 x=2536,y=3294 = local 40,30, and line 54 x=2538,y=3321 = local 42,57. Numbers checked: 28,28; 40,30; 42,57; lines 52-54; count 3. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-1"
+claim_hash = "af6c1c89f4"
+result = "ok"
+detail = "289 n39_51.jm2 lines 62,64,66,74,76,77: six level-0 mournerstew3 rows at 46,62 49,60 49,63 56,62 57,58 57,60; no mourner_1 row in file; 6 mournerstew3 rows total. Void west/west_ardougne.npc-spawns.toml lines 35-40: six mourner_1 rows at world 2542,3326 2545,3324 2545,3327 2552,3326 2553,3322 2553,3324 = local 46,62 49,60 49,63 56,62 57,58 57,60, all inside the square. Void copy is the working tree; e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-2"
+claim_hash = "299e349fc8"
+result = "ok"
+detail = "289 n39_51.jm2 lines 86,87: mournerstew2 at level 1, 55,60 and 55,63; 2 mournerstew2 rows total. Void west/west_ardougne.npc-spawns.toml lines 41-42: mourner_2 level=1 at world 2551,3324 and 2551,3327 = local 55,60 and 55,63. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-3216"
+claim_hash = "bde9be7b77"
+result = "ok"
+detail = "289 n39_51.jm2 lines 42,44,54,58: mournertwb at 35,8 38,9 43,9 45,9; 4 rows total; no mourner_3216 row. Void west_ardougne.npc-spawns.toml (top-level) lines 11-12: mourner_elena_guard_vis at world 2534,3273 and 2539,3273 = local 38,9 and 43,9; no mourner_3216 anywhere under void data/area/kandarin/ardougne. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-4"
+claim_hash = "2b567d1179"
+result = "ok"
+detail = "289 n39_51.jm2 lines 30,47,53: mourner2 at 28,28 40,30 42,57; 3 rows total. Void west/west_ardougne.npc-spawns.toml lines 52-54 in square: mourner_4 at world 2523,3292 2536,3294 2538,3321 = local 27,28 40,30 42,57. Line 55 (world 2543,3329) has z outside 3264-3327 so it is excluded. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-5"
+claim_hash = "594e88660f"
+result = "ok"
+detail = "289 n39_51.jm2 lines 6,17,33,36,45,69: mourner3 at 5,51 17,61 30,15 32,33 39,24 52,23; 6 rows total. Void west/west_ardougne.npc-spawns.toml lines 56-61 in square: local 5,51 17,61 30,15 32,33 39,24 52,23. Lines 62-64 have z above 3327 and are excluded. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-armed-vis"
+claim_hash = "a614775ae5"
+result = "ok"
+detail = "289 n39_51.jm2 lines 20,34,63,71,73: mourner_armed at 22,45 30,39 47,45 54,55 56,55; 5 rows total. Void top-level west_ardougne.npc-spawns.toml lines 7,8,9: local 47,45 30,39 22,45. Void west/west_ardougne.npc-spawns.toml lines 66,67: local 54,55 56,55. 5 in square. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-elena-guard-vis"
+claim_hash = "cc42c743aa"
+result = "ok"
+detail = "289 n39_51.jm2 lines 42,44 (mournertwb at 35,8 and 38,9 level 0; the 38,9 row is the one the claim cites). Void top-level west_ardougne.npc-spawns.toml lines 11-12: mourner_elena_guard_vis at world 2534,3273 and 2539,3273 = local 38,9 and 43,9; 2 in square. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-vial-1"
+claim_hash = "6320121c95"
+result = "ok"
+detail = "289 n39_51.jm2 lines 15,21,41,46: mourner1 at 17,30 22,56 34,10 39,32; 4 rows total. Void west/west_ardougne.npc-spawns.toml lines 27-30 in square: mourner_vial_1 at world 2513,3294 2518,3320 2530,3274 2535,3296 = local 17,30 22,56 34,10 39,32. Line 31 (world 2546,3330) has z above 3327 and is excluded. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-vial-4"
+claim_hash = "a214135bf4"
+result = "ok"
+detail = "289 n39_51.jm2 lines 84,85: mournerwatchtower at 63,39 and 63,41; 2 rows total. Void west/west_ardougne.npc-spawns.toml lines 47-48: mourner_vial_4 at world 2559,3303 and 2559,3305 = local 63,39 and 63,41. Lines 49-50 at world x 2561 (local 65) are outside x 2496-2559 and are excluded. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nurse-sarah"
+claim_hash = "65e21473ac"
+result = "ok"
+detail = "289 n39_51.jm2 line 18: bionurse at 20,10; the only bionurse row in the file. Void west/west_ardougne.npc-spawns.toml line 23: nurse_sarah_west_ardougne at world 2516,3274 = local 20,10; the only nurse_sarah row in the ardougne data. Void working tree; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nurse-sarah-west-ardougne"
+claim_hash = "206272d31f"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 23: nurse_sarah_west_ardougne x=2516 y=3274 gives local 20,10 (2516-2496, 3274-3264); no level field; only row with that name. 289 n39_51.jm2 line 18: '0 20 10: bionurse' (1 row). Numbers checked: 20, 10, 1, line 23 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-omart-west-ardougne"
+claim_hash = "e7e7755f8a"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 7: omart_west_ardougne x=2559 y=3266 gives local 63,2 (2559-2496, 3266-3264); only row with that name. 289 n39_51.jm2 line 83: '0 63 2: omart' (1 row). Numbers checked: 63, 2, 1, line 7 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-priest-west-ardougne"
+claim_hash = "4e248abe9c"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 18: priest_west_ardougne x=2529 y=3285 gives local 33,21 (2529-2496, 3285-3264); only row with that name. 289 n39_51.jm2 line 39: '0 33 21: w_ardoungepriest' (1 row). Numbers checked: 33, 21, 1, line 18 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-w-ardoungechild7"
+claim_hash = "4694b28f2b"
+result = "ok"
+detail = "Absence confirmed: grep finds no w_ardoungechild7 in the Void west_ardougne.npc-spawns.toml@e235f58 or in 289 n39_51.jm2. Void line 24: child_underground_pass_8 x=2547 y=3277 gives local 51,13 (matches claim). 289 n39_51.jm2 rows w_ardoungechild1 at '0 8 54' (line 7) and '0 51 13' (line 68): 2 rows, matches claim. The note '647 spawn file: 1 at [0:51,13]' is not a cited source and was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass"
+claim_hash = "27206e88c6"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 9: woman_underground_pass x=2511 y=3322 gives local 15,58; line 10: x=2540 y=3279 gives local 44,15. Only 2 rows with that name. 289 n39_51.jm2 dskin_w_ardoungecitizen2 at '0 15 58' (line 14), '0 23 3' (line 22), '0 44 15' (line 55): 3 rows, matches claim. Numbers checked: 15, 58, 44, 15, 2, 3, lines 9, 10 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-2"
+claim_hash = "1b0a6c3889"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 lines 11-13: woman_underground_pass_2 at x=2504 y=3326 (local 8,62), x=2509 y=3314 (local 13,50), x=2545 y=3278 (local 49,14). 3 rows, matches claim. 289 n39_51.jm2 w_ardoungecitizenlady1 at '0 8 62' (line 8), '0 13 50' (line 10), '0 32 5' (line 35), '0 36 40' (line 43), '0 50 13' (line 67): 5 rows, matches claim. Numbers checked: 8, 62, 13, 50, 49, 14, 3, 5, lines 8-13 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-3"
+claim_hash = "e31d56b005"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 lines 14-15: woman_underground_pass_3 at x=2510 y=3318 (local 14,54) and x=2524 y=3271 (local 28,7). 2 rows, matches claim. 289 n39_51.jm2 dskin_w_ardoungecitizenlady1 at '0 14 54' (line 12), '0 28 7' (line 29), '0 33 44' (line 40): 3 rows, matches claim. Numbers checked: 14, 54, 28, 7, 2, 3, lines 14, 15 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-5"
+claim_hash = "5c004aa386"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 20: woman_underground_pass_5 x=2519 y=3277 gives local 23,13; only row with that name. 289 n39_51.jm2 dskin_w_ardoungecitizenlady4 at '0 23 13' (line 23), '0 28 39' (line 31), '0 32 41' (line 37), '0 52 45' (line 70): 4 rows, matches claim. Numbers checked: 23, 13, 1, 4, line 20 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-6"
+claim_hash = "6f84cf9a3d"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 21: woman_underground_pass_6 x=2537 y=3324 gives local 41,60; only row with that name. 289 n39_51.jm2 w_ardoungecitizenlady2 at '0 27 12' (line 26), '0 29 45' (line 32), '0 41 60' (line 51): 3 rows, matches claim. Numbers checked: 41, 60, 1, 3, line 21 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-underground-pass-7"
+claim_hash = "886e7eb8b7"
+result = "ok"
+detail = "Void west_ardougne.npc-spawns.toml@e235f58 line 22: woman_underground_pass_7 x=2513 y=3315 gives local 17,51; only row with that name. 289 n39_51.jm2 w_ardoungecitizenlady4 at '0 17 51' (line 16), '0 46 40' (line 60): 2 rows, matches claim. Numbers checked: 17, 51, 1, 2, line 22 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-city1"
+claim_hash = "77831865c4"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2: no row named zombie_armed_city1; zombie_armed rows at 0 1 28 (line 1) and 0 15 23 (line 13), 2 rows. Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml line 89: zombie_red_suit_sword at x=2497, y=3292 = local 1,28 (no level field). No Void row named zombie_armed_city1 in this square (only lines 89-93 fall in bounds). Read from working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-city3"
+claim_hash = "dbc4558341"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2: no row named zombie_armed_city3; zombie_armed rows at 0 1 28 (line 1) and 0 15 23 (line 13). Void zombie.npc-spawns.toml line 93: zombie_grey_suit_sword at x=2511, y=3287 = local 15,23 (no level field). No Void row named zombie_armed_city3 in this square. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-black-dress"
+claim_hash = "c35a930429"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 92: zombie_black_dress at x=2506, y=3284 = local 10,20; 1 spawn in this square. 289 content/289/maps/n39_51.jm2: no zombie_black_dress row; zombie_unarmed rows at 0 3 22 (line 2), 0 4 19 (line 3), 0 10 20 (line 9), 3 rows. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-suit"
+claim_hash = "6f4b1107b8"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 91: zombie_green_suit at x=2500, y=3283 = local 4,19; 1 spawn in this square. 289 content/289/maps/n39_51.jm2: no zombie_green_suit row; zombie_unarmed rows at 0 3 22, 0 4 19, 0 10 20 (3 rows). Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-suit"
+claim_hash = "bca33c9c3d"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 90: zombie_grey_suit at x=2499, y=3286 = local 3,22; 1 spawn in this square. 289 content/289/maps/n39_51.jm2: no zombie_grey_suit row; zombie_unarmed rows at 0 3 22 (line 2), 0 4 19 (line 3), 0 10 20 (line 9), 3 rows. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-suit-sword"
+claim_hash = "1347224bde"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 93: zombie_grey_suit_sword at x=2511, y=3287 = local 15,23; 1 spawn in this square. 289 content/289/maps/n39_51.jm2: no zombie_grey_suit_sword row; zombie_armed rows at 0 1 28 (line 1) and 0 15 23 (line 13), 2 rows. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-suit-sword"
+claim_hash = "609b175fb0"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 89: zombie_red_suit_sword at x=2497, y=3292 = local 1,28; 1 spawn in this square. 289 content/289/maps/n39_51.jm2: no zombie_red_suit_sword row; zombie_armed rows at 0 1 28 (line 1) and 0 15 23 (line 13), 2 rows. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-city1"
+claim_hash = "5b214a9f16"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2: no zombie_unarmed_city1 row; zombie_unarmed rows at 0 3 22 (line 2), 0 4 19 (line 3), 0 10 20 (line 9), 3 rows. Void zombie.npc-spawns.toml line 90: zombie_grey_suit at x=2499, y=3286 = local 3,22 (no level field). No Void row named zombie_unarmed_city1 in this square. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-city3"
+claim_hash = "6ff532de1f"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2: no zombie_unarmed_city3 row; zombie_unarmed rows at 0 3 22, 0 4 19 (line 3), 0 10 20, 3 rows. Void zombie.npc-spawns.toml line 91: zombie_green_suit at x=2500, y=3283 = local 4,19 (no level field). No Void row named zombie_unarmed_city3 in this square. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-city6"
+claim_hash = "a0f5026f2f"
+result = "ok"
+detail = "289 content/289/maps/n39_51.jm2: no zombie_unarmed_city6 row; zombie_unarmed rows at 0 3 22, 0 4 19, 0 10 20 (line 9), 3 rows. Void zombie.npc-spawns.toml line 92: zombie_black_dress at x=2506, y=3284 = local 10,20 (no level field). No Void row named zombie_unarmed_city6 in this square. Working tree of ~/src/void; commit e235f58 not verified (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"

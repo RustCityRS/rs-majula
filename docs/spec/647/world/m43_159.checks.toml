@@ -1,0 +1,114 @@
+[[checks]]
+fact = "npc-trollromance-icetroll-melee1"
+claim_hash = "cebf7ef20a"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 full grep for ice_troll|icetroll: melee1 lines 4 (0 23 48), 6 (0 31 23), 8 (0 32 57). Three spawns, level 0, tiles match claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee2"
+claim_hash = "ed8d7ee319"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 full grep: melee2 lines 5 (0 25 48), 7 (0 32 55), 17 (0 40 46). Three spawns, level 0, tiles match claim. The 647-vs-289 gap in the claim's note is not part of the fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee3"
+claim_hash = "f134245232"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 full grep: melee3 lines 2 (0 20 45), 9 (0 33 25), 11 (0 35 56). Three spawns, level 0, tiles match claim. The 647-vs-289 gap in the claim's note is not part of the fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee4"
+claim_hash = "ed60daf2f1"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 lines 3 (0 21 44), 12 (0 36 22), 15 (0 38 44), 20 (0 48 42), all trollromance_icetroll_melee4. Four spawns, level 0, tiles match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee5"
+claim_hash = "f273fa9a6c"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 lines 1 (0 18 43), 14 (0 36 54), 18 (0 46 40), all trollromance_icetroll_melee5. Three spawns, level 0, tiles match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee6"
+claim_hash = "509c28ec66"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 lines 13 (0 36 45), 21 (0 49 40), both trollromance_icetroll_melee6. Two spawns, level 0, tiles match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trollromance-icetroll-melee7"
+claim_hash = "48a91e67ac"
+result = "ok"
+detail = "289 content/289/maps/n43_159.jm2 lines 10 (0 34 23), 16 (0 38 46), 19 (0 47 38), all trollromance_icetroll_melee7. Three spawns, level 0, tiles match the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels"
+claim_hash = "9c959de650"
+result = "ok"
+detail = "Void data/area/troll_country/troll_tunnels/troll_tunnels.npc-spawns.toml lines 2-4: ice_troll_troll_tunnels at (2775,10224), (2783,10199), (2784,10233) -> local (23,48), (31,23), (32,57) after subtracting 2752/10176. Count 3 matches. All inside the square. 289 n43_159.jm2 has 21 rows, all named trollromance_icetroll_melee*, none named ice_troll_troll_tunnels; melee1 rows at 23,48 / 31,23 / 32,57 (3 rows) match. Read from the working tree; commit e235f58 was not compared (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-2"
+claim_hash = "f8b0814d6f"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 5-7: ice_troll_troll_tunnels_2 at (2777,10224), (2784,10231), (2791,10222) -> local (25,48), (32,55), (39,46). Count 3 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_2 name; melee2 rows at 25,48 / 32,55 / 40,46 (3 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-3"
+claim_hash = "84ff9df89f"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 8-10: ice_troll_troll_tunnels_3 at (2771,10221), (2785,10201), (2787,10232) -> local (19,45), (33,25), (35,56). Count 3 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_3 name; melee3 rows at 20,45 / 33,25 / 35,56 (3 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-4"
+claim_hash = "24b86347b8"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 11-14: ice_troll_troll_tunnels_4 at (2773,10220), (2788,10198), (2789,10220), (2800,10218) -> local (21,44), (36,22), (37,44), (48,42). Count 4 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_4 name; melee4 rows at 21,44 / 36,22 / 38,44 / 48,42 (4 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-5"
+claim_hash = "e3477cc155"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 15-17: ice_troll_troll_tunnels_5 at (2770,10219), (2789,10231), (2798,10216) -> local (18,43), (37,55), (46,40). Count 3 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_5 name; melee5 rows at 18,43 / 36,54 / 46,40 (3 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-6"
+claim_hash = "d59b8d4ca1"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 18-19: ice_troll_troll_tunnels_6 at (2787,10221), (2801,10216) -> local (35,45), (49,40). Count 2 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_6 name; melee6 rows at 36,45 / 49,40 (2 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-troll-troll-tunnels-7"
+claim_hash = "49dd8b3b77"
+result = "ok"
+detail = "Void troll_tunnels.npc-spawns.toml lines 20-22: ice_troll_troll_tunnels_7 at (2786,10199), (2789,10222), (2799,10214) -> local (34,23), (37,46), (47,38). Count 3 matches. 289 n43_159.jm2 has no ice_troll_troll_tunnels_7 name; melee7 rows at 34,23 / 38,46 / 47,38 (3 rows) match. Working-tree read; e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -25,9 +25,24 @@ kind = "cache"
 ref = "loc:dugupsoil1_desert"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crocodile"
 kind = "void"
-ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-crocodile-kharidian-desert"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ics-little-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-ladders"
@@ -58,37 +73,41 @@ impl = "content/647/maps/l51_45.jm2:1"
 [[facts]]
 id = "npc-crocodile"
 section = "spawns"
-claim = "Spawns of crocodile: 647 file 11. Tiles (level:x,z): 647 [0:15,1 0:20,4 0:32,40 0:36,42 0:36,50 0:37,19 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named crocodile; it has rows named crocodile_kharidian_desert (not crocodile) at Void local x,z (level: prefix only where the Void row has a level field) [15,1 (line 58) 20,4 (line 59) 32,40 (line 60) 36,42 (line 61) 36,50 (line 62) 37,19 (line 63) 41,46 (line 64) 44,18 (line 65) 47,49 (line 66) 58,25 (line 67) 61,24 (line 68)]"
+sources = ["void-npc-crocodile"]
+status = "gap"
 see = "npcs/crocodile"
 impl = "content/647/maps/n51_45.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:15,1 0:20,4 0:32,40 0:36,42 0:36,50 0:37,19 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-crocodile-kharidian-desert"
 section = "spawns"
-claim = "Spawns of crocodile_kharidian_desert: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:15,1 0:20,4 0:32,40 0:36,42 0:36,50 0:37,19 +5]"
-sources = ["void-npc"]
+claim = "Spawns of crocodile_kharidian_desert inside this mapsquare (world x 3264-3327, z 2880-2943; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,1 (line 58) 20,4 (line 59) 32,40 (line 60) 36,42 (line 61) 36,50 (line 62) 37,19 (line 63) 41,46 (line 64) 44,18 (line 65) 47,49 (line 66) 58,25 (line 67) 61,24 (line 68)]"
+sources = ["void-npc-crocodile-kharidian-desert"]
 status = "gap"
 see = "npcs/crocodile_kharidian_desert"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ics-little-jackal"
 section = "spawns"
-claim = "Spawns of ics_little_jackal: 647 file 8. Tiles (level:x,z): 647 [0:1,51 0:1,55 0:4,52 0:4,55 0:52,20 0:55,17 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named ics_little_jackal; it has rows named jackal (not ics_little_jackal) at Void local x,z (level: prefix only where the Void row has a level field) [1,51 (line 61) 1,55 (line 62) 4,52 (line 63) 4,55 (line 64) 52,20 (line 17) 55,17 (line 18) 56,21 (line 19) 57,19 (line 20)]"
+sources = ["void-npc-ics-little-jackal"]
+status = "gap"
 see = "npcs/ics_little_jackal"
 impl = "content/647/maps/n51_45.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [0:1,51 0:1,55 0:4,52 0:4,55 0:52,20 0:55,17 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jackal"
 section = "spawns"
-claim = "Spawns of jackal: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [0:1,51 0:1,55 0:4,52 0:4,55 0:52,20 0:55,17 +2]"
-sources = ["void-npc"]
+claim = "Spawns of jackal inside this mapsquare (world x 3264-3327, z 2880-2943; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,51 (line 61) 1,55 (line 62) 4,52 (line 63) 4,55 (line 64) 52,20 (line 17) 55,17 (line 18) 56,21 (line 19) 57,19 (line 20)]"
+sources = ["void-npc-jackal"]
 status = "gap"
 see = "npcs/jackal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

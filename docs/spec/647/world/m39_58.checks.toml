@@ -1,0 +1,105 @@
+[[checks]]
+fact = "npc-akeladden"
+claim_hash = "f2b36227f5"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml line 41: akeladden x=2539 y=3739 -> local 43,27 (2539-2496, 3739-3712). Only akeladden row in the square; no level field, so no prefix. Numbers checked: count 1, tile 43,27, line 41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bardur-waterbirth-island"
+claim_hash = "efc1e7ccb4"
+result = "ok"
+detail = "void waterbirth_island.npc-spawns.toml line 42: bardur_waterbirth_island x=2528 y=3743 -> local 32,31. Only row in the square; no level field. Numbers checked: count 1, tile 32,31, line 42."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "41f29c767f"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 2: hobgoblin_unarmed x=2503 y=3730 -> local 7,18; line 3: x=2526 y=3739 -> local 30,27. Both in the square; no level fields. Numbers checked: count 2, tiles 7,18 and 30,27, lines 2 and 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jarvald-waterbirth-island"
+claim_hash = "009a32047d"
+result = "ok"
+detail = "waterbirth_island.npc-spawns.toml line 40: jarvald_waterbirth_island x=2544 y=3761 -> local 48,49. Only row in the square; no level field. Numbers checked: count 1, tile 48,49, line 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock"
+claim_hash = "03450c5379"
+result = "ok"
+detail = "crab.npc-spawns.toml lines 27-33 (Waterbirth Island section, rock): 2502,3754->6,42; 2514,3766->18,54; 2522,3716->26,4; 2523,3723->27,11; 2534,3719->38,7; 2537,3765->41,53; 2553,3746->57,34. Other rock rows are outside the square (Brine Rat Cavern, dungeon z~10150, Rellekka x~2666+). Numbers checked: count 7, all 14 coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-1"
+claim_hash = "323e608775"
+result = "ok"
+detail = "crab.npc-spawns.toml lines 34-45 (Waterbirth Island section, rock_1): 2501,3755->5,43; 2512,3765->16,53; 2512,3766->16,54; 2521,3756->25,44; 2524,3724->28,12; 2529,3740->33,28; 2530,3762->34,50; 2531,3721->35,9; 2532,3760->36,48; 2541,3757->45,45; 2543,3754->47,42; 2548,3734->52,22. Numbers checked: count 12, all 24 coordinates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-snape-grass"
+claim_hash = "00d8b816d5"
+result = "ok"
+detail = "Void data/area/fremennik_province/waterbirth_island/waterbirth_island.item-spawns.toml (working tree, not confirmed against e235f58; git unavailable) lists 24 snape_grass rows, lines 3-26, each delay = 30 and no level field. All 24 fall inside x 2496-2559, z 3712-3775 (mapsquare bounds applied as a filter; the bounds are not in the file). Converting to local (x-2496, z-3712) matches every tile the claim lists: line 7 29,39; line 8 31,34; line 9 8,41; line 10 6,41; line 11 6,44; line 12 6,45; line 13 7,46; line 14 7,47; line 15 35,23; line 16 33,23; line 17 5,15; line 18 6,14; line 19 5,17; line 20 4,18; line 21 4,19; line 22 5,20; line 23 7,21; line 24 8,20; line 25 10,19; line 26 32,4. The 4 truncated rows (lines 3-6) are 50,51; 46,53; 44,53; 36,50. Numbers checked: 24 rows, delay 30, line numbers 7-26, '+4 more'. The 647 side ('ours: none') is not a source claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-evq-bardur-multi"
+claim_hash = "5fcc6ae05c"
+result = "ok"
+detail = "Void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml line 42: { id = 'bardur_waterbirth_island', x = 2528, y = 3743 }, no level field. Local = (2528-2496, 3743-3712) = (32,31). No row named evq_bardur_multi in the file or elsewhere in void/data. Numbers: 2496-2559 and 3712-3775 are the square bounds given in the task, not in the source. Local 32,31 is arithmetic from source 2528,3743. Line 42 is literal. Caveat: read the working-tree file, not commit e235f58 (Bash is disabled, so git show could not be run)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "a1e9d035fe"
+result = "ok"
+detail = "Void waterbirth_island.npc-spawns.toml line 2: { id = 'hobgoblin_unarmed', x = 2503, y = 3730 } gives local (7,18). Line 3: { id = 'hobgoblin_unarmed', x = 2526, y = 3739 } gives local (30,27). No in-bounds row with id hobgoblin. Grep of void/data finds 'hobgoblin' only as drop_table/category values in hobgoblin.npcs.toml, not spawn rows. Numbers: local values are arithmetic from source world coords; line numbers 2 and 3 are literal. Caveat: working-tree file, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-inactive"
+claim_hash = "2532b9a301"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml lines 27-33, all { id = 'rock' } with no level field: line 27 (2502,3754) gives local (6,42); line 28 (2514,3766) gives (18,54); line 29 (2522,3716) gives (26,4); line 30 (2523,3723) gives (27,11); line 31 (2534,3719) gives (38,7); line 32 (2537,3765) gives (41,53); line 33 (2553,3746) gives (57,34). Those are all 7 in-bounds rows, and none is named horror_rockcrab_inactive. Numbers: line numbers literal, local values arithmetic from source world coords. Caveat: working-tree file, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-horror-rockcrab-small-inactive"
+claim_hash = "b12dfffb8a"
+result = "ok"
+detail = "Void data/entity/npc/animal/crab/crab.npc-spawns.toml lines 34-45, all { id = 'rock_1' } with no level field, local = (x-2496, y-3712): line 34 (2501,3755) gives (5,43); 35 (2512,3765) gives (16,53); 36 (2512,3766) gives (16,54); 37 (2521,3756) gives (25,44); 38 (2524,3724) gives (28,12); 39 (2529,3740) gives (33,28); 40 (2530,3762) gives (34,50); 41 (2531,3721) gives (35,9); 42 (2532,3760) gives (36,48); 43 (2541,3757) gives (45,45); 44 (2543,3754) gives (47,42); 45 (2548,3734) gives (52,22). All 12 match the claim, and none is named horror_rockcrab_small_inactive. Numbers: line numbers literal, local values arithmetic. Caveat: working-tree file, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-askelapen-dagganoth-mountain"
+claim_hash = "8f3c584279"
+result = "ok"
+detail = "Void waterbirth_island.npc-spawns.toml line 41: { id = 'akeladden', x = 2539, y = 3739, members = true }, no level field. Local = (2539-2496, 3739-3712) = (43,27). It is the only in-bounds row of that area, and no row is named viking_askelapen_dagganoth_mountain. Numbers: line 41 literal, local values arithmetic. Caveat: working-tree file, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-dagganoth-cave-ferryman-island"
+claim_hash = "8977c18233"
+result = "ok"
+detail = "Void waterbirth_island.npc-spawns.toml line 40: { id = 'jarvald_waterbirth_island', x = 2544, y = 3761 }, no level field. Local = (2544-2496, 3761-3712) = (48,49). No row is named viking_dagganoth_cave_ferryman_island. Numbers: line 40 literal, local values arithmetic. Caveat: working-tree file, commit e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

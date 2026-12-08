@@ -1,0 +1,114 @@
+[[checks]]
+fact = "npc-black-dragon"
+claim_hash = "b2395f2dd0"
+result = "ok"
+detail = "289 content/289/maps/n47_160.jm2 line 7 '0 40 26: black_dragon' and line 9 '0 46 29: black_dragon'. These are the only black_dragon lines in the file, so 2 spawns at 0:40,26 and 0:46,29 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "dd5f1cc097"
+result = "ok"
+detail = "289 content/289/maps/n47_160.jm2 line 1 '0 20 10: greater_demon', line 2 '0 22 19: greater_demon', line 3 '0 27 5: greater_demon'. Exactly 3 greater_demon spawns at 0:20,10 0:22,19 0:27,5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "62c8fc236f"
+result = "ok"
+detail = "289 content/289/maps/n47_160.jm2 poisonspider lines: 4 '0 29 23', 5 '0 35 22', 6 '0 36 12', 8 '0 43 17', 10 '0 47 13', 11 '0 59 15', 12 '0 59 17', 13 '0 60 13', 14 '0 61 17', 15 '0 61 19'. That is 10 spawns, matching '289 10' with tiles 0:29,23 0:35,22 0:36,12 0:43,17 0:47,13 0:59,15 +4. The members-npc note is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-black-dragon4"
+claim_hash = "b033897993"
+result = "ok"
+detail = "289 content/289/maps/n47_160.jm2 lines 1-15 (full file, 15 rows): no black_dragon4; black_dragon at 0 40 26 (line 7) and 0 46 29 (line 9), 2 rows. Void data/area/wilderness/wilderness.npc-spawns.toml (main, e235f58): no black_dragon4 row; black_dragon_evil_chicken_lair_2 at x=3048,y=10266 (line 271) = local [40,26]. Numbers checked: 0, 40, 26, 46, 29, 2, 271 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon5"
+claim_hash = "c9ca49e484"
+result = "ok"
+detail = "289 n47_160.jm2 lines 1-15: no black_dragon5; black_dragon at 0 40 26 (line 7) and 0 46 29 (line 9), 2 rows. Void wilderness.npc-spawns.toml (e235f58): no black_dragon5 row; black_dragon_evil_chicken_lair_3 at x=3054,y=10269 (line 272) = local [46,29]. Numbers checked: 0, 40, 26, 46, 29, 2, 272 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-evil-chicken-lair-2"
+claim_hash = "8be763b8cb"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (e235f58): black_dragon_evil_chicken_lair_2 appears once in the file, line 271, x=3048,y=10266 -> local [40,26], inside the square (x 3008-3071, z 10240-10303). Count 1 matches. 289 n47_160.jm2: no black_dragon_evil_chicken_lair_2; black_dragon at 0 40 26 and 0 46 29 (2 rows). Numbers checked: 1, 40, 26, 271, 2, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-dragon-evil-chicken-lair-3"
+claim_hash = "2087cd47b3"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (e235f58): black_dragon_evil_chicken_lair_3 appears once, line 272, x=3054,y=10269 -> local [46,29], inside the square. Count 1 matches. 289 n47_160.jm2: no black_dragon_evil_chicken_lair_3; black_dragon at 0 40 26 and 0 46 29 (2 rows). Numbers checked: 1, 46, 29, 272, 2, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-3"
+claim_hash = "11e782834d"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (e235f58): greater_demon_3 at x=3035,y=10245 (line 289) -> local [27,5], inside the square; the other greater_demon_3 row (line 288, x=3296,y=3872) is outside it. Count 1 matches. 289 n47_160.jm2 lines 1-3: no greater_demon_3; greater_demon at 0 20 10, 0 22 19, 0 27 5 (3 rows). Numbers checked: 1, 27, 5, 289, 3, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "b7a3ac7ec7"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (e235f58): greater_demon_4 at x=3030,y=10259 (line 290) -> local [22,19], inside the square; the other greater_demon_4 row (line 291, x=3282,y=3880) is outside it. Count 1 matches. 289 n47_160.jm2: no greater_demon_4; greater_demon rows at 0 20 10, 0 22 19, 0 27 5 (3 rows). Numbers checked: 1, 22, 19, 290, 3, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4699"
+claim_hash = "2ff0ab2b3e"
+result = "ok"
+detail = "289 n47_160.jm2: no greater_demon_4699; greater_demon at 0 20 10, 0 22 19, 0 27 5 (3 rows). Void wilderness.npc-spawns.toml (e235f58): no greater_demon_4699 row; greater_demon_3 at x=3035,y=10245 (line 289) = local [27,5]. Numbers checked: 3, 27, 5, 289, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "ec50562467"
+result = "ok"
+detail = "289 n47_160.jm2: no greater_demon_4700; greater_demon at 0 20 10, 0 22 19, 0 27 5 (3 rows). Void wilderness.npc-spawns.toml (e235f58): no greater_demon_4700 row; greater_demon_4 at x=3030,y=10259 (line 290) = local [22,19]. Numbers checked: 3, 22, 19, 290, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4701"
+claim_hash = "8f7de828df"
+result = "ok"
+detail = "289 n47_160.jm2: no greater_demon_4701; greater_demon at 0 20 10, 0 22 19, 0 27 5 (3 rows). Void wilderness.npc-spawns.toml (e235f58): no greater_demon_4701 row; greater_demon_5 at x=3028,y=10250 (line 293) = local [20,10]. Numbers checked: 3, 20, 10, 293, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-5"
+claim_hash = "e0c05c29f9"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml (e235f58): greater_demon_5 at x=3028,y=10250 (line 293) -> local [20,10], inside the square; the other greater_demon_5 row (line 292, x=3287,y=3894) is outside it. Count 1 matches. 289 n47_160.jm2: no greater_demon_5; greater_demon at 0 20 10, 0 22 19, 0 27 5 (3 rows). Numbers checked: 1, 20, 10, 293, 3, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "dff58c9b36"
+result = "ok"
+detail = "s289-n (content/289/maps/n47_160.jm2, lines 4-15): 10 rows named poisonspider and none named poison_spider. Level 0 at 0:29,23 (line 4), 0:35,22 (5), 0:36,12 (6), 0:43,17 (8), 0:47,13 (10), 0:59,15 (11), 0:59,17 (12), 0:60,13 (13), 0:61,17 (14), 0:61,19 (15). Lines 7 and 9 are black_dragon. void-npc-poison-spider (data/area/wilderness/wilderness.npc-spawns.toml, lines 222-230): 9 rows with id poison_spider, world coords converted to local (world minus 3008, 10240) as 35,22 (line 222), 36,12 (223), 43,17 (224), 47,13 (225), 59,15 (226), 59,17 (227), 60,13 (228), 61,17 (229), 61,19 (230). No level field on these rows. Caveat: I read the working-tree copy in ~/src/void, not the pinned commit e235f58; Bash is disabled in this session, so I could not run git show to confirm the working tree matches e235f58. Numbers checked: 9 Void rows; 10 289 rows; mapsquare bounds 3008-3071 and 10240-10303 (47*64 and 160*64, +63); local tiles and world coords above; lines 222-230; level 0. All match. Void and 289 are not 2011 sources, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

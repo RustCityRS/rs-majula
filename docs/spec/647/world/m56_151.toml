@@ -35,12 +35,12 @@ kind = "cache"
 ref = "loc:barrows_mountain_cavewall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rat"
 kind = "void"
 ref = "data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-item-haemalchemy-vol-1"
 kind = "void"
 ref = "data/area/morytania/meiyerditch/meiyerditch_tunnels.item-spawns.toml@e235f58"
 
@@ -91,19 +91,20 @@ impl = "content/647/maps/l56_151.jm2:1"
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 4, Void 4. Tiles (level:x,z): 647 [0:45,19 0:45,26 0:48,32 0:52,20]; Void [0:45,19 0:45,26 0:48,32 0:52,20]"
-sources = ["void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 3584-3647, z 9664-9727; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,19 (line 32) 45,26 (line 31) 48,32 (line 30) 52,20 (line 33)]"
+sources = ["void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n56_151.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:45,19 0:45,26 0:48,32 0:52,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-haemalchemy-vol-1"
 section = "spawns"
-claim = "Ground spawns of haemalchemy_vol_1: 647 0, Void 1. 647 has none; Void [0:40,26] respawn delay 15 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of haemalchemy_vol_1 inside this mapsquare (world x 3584-3647, z 9664-9727; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,26 (line 3)]; Void rows give delay = 15"
+sources = ["void-item-haemalchemy-vol-1"]
 status = "gap"
 see = "items/haemalchemy_vol_1"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:40,26; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:40,26; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -1,0 +1,970 @@
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "422f5bbfa6"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 lines 2, 3, 7, 8: \"0 1 38: banker1\", \"0 2 38: banker1\", \"0 4 38: banker1\", \"0 5 38: banker1\". Four spawns, level 0, local (1,38) (2,38) (4,38) (5,38), matching the claim. Source is the 289 file (later code, judged on content only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "4de761bdce"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 line 6: \"0 3 38: banker2\". One spawn, level 0, local (3,38), matching the claim. Source is the 289 file (later code, judged on content only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-gardener"
+claim_hash = "b218fe1381"
+result = "ok"
+detail = "289 n46_52.jm2 line 36: '0 52 53: falador_gardener' = level 0, local (52,53), the only falador_gardener line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalassistant4"
+claim_hash = "99f63382d5"
+result = "ok"
+detail = "289 n46_52.jm2 line 13: '0 11 61: generalassistant4' = level 0, (11,61), the only generalassistant4 line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalshopkeeper4"
+claim_hash = "8456493314"
+result = "ok"
+detail = "289 n46_52.jm2 line 16: '0 13 58: generalshopkeeper4' = level 0, (13,58), the only generalshopkeeper4 line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard1"
+claim_hash = "491752028d"
+result = "ok"
+detail = "289 n46_52.jm2 guard1 lines: line 9 '0 6 51', line 12 '0 9 54', line 18 '0 18 53', line 19 '0 21 56', line 22 '0 24 51' = 5 spawns at level 0 with the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "60c597e850"
+result = "ok"
+detail = "289 n46_52.jm2 line 21 '0 23 45: man' is the only 'man' spawn in the square. Lines 37 and 39 are risingsun_barmaid and white_knight. Void falador.npc-spawns.toml has no bare 'man' id (man_falador at line 131 is a different id)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "b56afd7957"
+result = "ok"
+detail = "289 n46_52.jm2 line 30 '0 37 50: man3' is the only man3 spawn in the square (line 55 is white_knight). Void falador.npc-spawns.toml has no man3 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-risingsun-barmaid"
+claim_hash = "a885d3b98a"
+result = "ok"
+detail = "289 n46_52.jm2 line 15 '0 13 42: risingsun_barmaid' and line 37 '1 12 45: risingsun_barmaid' (2 spawns, matching 0:13,42 and 1:12,45). Void falador.npc-spawns.toml has no risingsun_barmaid entry (its barmaid rows are barmaid_emily, barmaid_kaylee, barmaid_tina)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-amik-varze"
+claim_hash = "efb0879e5f"
+result = "ok"
+detail = "289 n46_52.jm2 line 50: '2 16 8: sir_amik_varze' = one spawn, level 2, local [16,8]. No other sir_amik_varze line in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squire"
+claim_hash = "225800a83e"
+result = "ok"
+detail = "289 n46_52.jm2 line 27: '0 33 14: squire' = one spawn, level 0, local [33,14]. The other grep hits for the squire pattern are not 'squire' spawns (squire_asrol is absent from 289)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman3"
+claim_hash = "dbb453493e"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 line 23: '0 26 61: woman3' (level 0, local 26,61). One woman3 line in the file. 289 source has no revid or upload date; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-axe"
+claim_hash = "321be43277"
+result = "ok"
+detail = "289 content/289/maps/o46_52.jm2 line 3: '1 26 48: bronze_axe 1' (level 1, local 26,48). It is the only bronze_axe line in the file. 289 source has no revid or upload date; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-akrisae"
+claim_hash = "39e760f9a1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 65: akrisae x=2989 y=3342 -> local 45,14 (origin 2944,3328); one akrisae row in bounds. 289 n46_52.jm2 (full file, 63 lines) has no akrisae. Numbers checked: 1, 45, 14, 65. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ambassador-spanfipple-falador"
+claim_hash = "c751b54a33"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 193: ambassador_spanfipple_falador x=2984 y=3342 level=1 -> local 40,14 level 1; only row in bounds. 289 n46_52.jm2 (full file) has no ambassador_spanfipple_falador. Numbers checked: 1, 40, 14, 193. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apprentice-workman"
+claim_hash = "519af79190"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 150: apprentice_workman x=2970 y=3369 level=1 -> local 26,41 level 1; only row in bounds. 289 n46_52.jm2 (full file) has no apprentice_workman. Numbers checked: 1, 26, 41, 150. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barmaid-emily"
+claim_hash = "6d4d25334f"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 62: barmaid_emily x=2954 y=3373 -> local 10,45 (only row in bounds). 289 n46_52.jm2 (full file) has no barmaid_emily. Numbers checked: 1, 10, 45, 62. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-falador"
+claim_hash = "daad488ae1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 98: captain_korasi_falador x=2998 y=3374 -> local 54,46 (only row in bounds; line 101 is the _2 row). 289 n46_52.jm2 (full file) has no captain_korasi_falador. Numbers checked: 1, 54, 46, 98. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-falador-2"
+claim_hash = "e6f278fe6d"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 101: captain_korasi_falador_2 x=2999 y=3374 -> local 55,46 (only row in bounds). 289 n46_52.jm2 (full file) has no captain_korasi_falador_2. Numbers checked: 1, 55, 46, 101. Read from the working tree of ~/src/void; the e235f58 blob was not checked (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cassie"
+claim_hash = "5ecdcd1527"
+result = "ok"
+detail = "289 n46_52.jm2 line 29 '0 35 55: cassie' (1 spawn). Void falador.npc-spawns.toml line 198 { id = \"cassie\", x = 2979, y = 3383 } = local 35,55 (2979-2944, 3383-3328), 1 spawn in bounds. Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "20382ff743"
+result = "ok"
+detail = "289 n46_52.jm2 line 20 '0 22 18: chicken' (1 spawn). Void line 57 { id = \"chicken\", x = 2966, y = 3346 } = local 22,18, 1 spawn in bounds. Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cyrisus-falador"
+claim_hash = "cc4f464b8f"
+result = "ok"
+detail = "Void line 246 { id = \"cyrisus_falador\", x = 2997, y = 3340, members = true } = local 53,12, 1 spawn in bounds. 289 n46_52.jm2 has no cyrisus_falador line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drake"
+claim_hash = "3a9fc27703"
+result = "ok"
+detail = "Void line 53 { id = \"drake\", x = 2993, y = 3386 } = local 49,58, 1 spawn in bounds. 289 n46_52.jm2 has no drake line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-drunken-man-falador"
+claim_hash = "f2fd58e4cf"
+result = "ok"
+detail = "Void line 130 { id = \"drunken_man_falador\", x = 2956, y = 3369, level = 1 } = level 1, local 12,41, 1 spawn in bounds. 289 n46_52.jm2 has no drunken_man_falador line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "83c921aee6"
+result = "ok"
+detail = "Void duck_grey_swim in-bounds rows: line 54 (local 45,56), line 55 (48,56), line 123 (24,31), line 124 (32,31) = 4 spawns, matching the claim. Lines 56 (3982,3357) and 83 (3016,3284) are outside x 2944-3007 and excluded. 289 n46_52.jm2 has no duck_grey_swim line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-walk"
+claim_hash = "1cb1238589"
+result = "ok"
+detail = "Void line 52 { id = \"duck_grey_walk\", x = 2990, y = 3379 } = local 46,51, 1 spawn in bounds. 289 n46_52.jm2 has no duck_grey_walk line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "3b200f41b9"
+result = "ok"
+detail = "Void duck_swim in-bounds rows: line 49 (local 48,55), line 50 (37,30), line 51 (28,32) = 3 spawns, matching the claim. Line 82 (3015,3284) is outside x 2944-3007 and excluded. 289 n46_52.jm2 has no duck_swim line (grep). Commit e235f58 not verified (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ducklings"
+claim_hash = "6da887fc5e"
+result = "ok"
+detail = "289 n46_52.jm2: no ducklings spawn; cited lines 54-62 match (54 '2 31 0: white_knight' through 62 '3 38 24: white_knight'). Void working tree: the only ducklings row is line 204 { id = \"ducklings\", x = 2975, y = 3359 } = local 31,31, inside the square bounds x 2944-3007, z 3328-3391. Numbers checked: count 1, 31, 31, 204 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duradel-falador"
+claim_hash = "aa7f5db6f4"
+result = "ok"
+detail = "289 n46_52.jm2: no duradel_falador spawn; cited lines 13-44 all match the file lines (e.g. 13 '0 11 61: generalassistant4', 20 '0 22 18: chicken', 36 '0 52 53: falador_gardener', 44 '1 34 1: white_knight'). Void working tree: only duradel_falador row is line 244 { x = 2994, y = 3339 } = local 50,11 (2994-2944, 3339-3328). Numbers checked: count 1, 50, 11, 244 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-estate-agent"
+claim_hash = "501573025d"
+result = "ok"
+detail = "289 n46_52.jm2: no estate_agent spawn; cited lines 31-60 all match the file lines (e.g. 50 '2 16 8: sir_amik_varze', 56 '2 39 7: sir_vyvin'). Void working tree: only estate_agent row is line 190 { x = 2983, y = 3369 } = local 39,41 (2983-2944, 3369-3328). Numbers checked: count 1, 39, 41, 190 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flynn"
+claim_hash = "7fa8aaeda1"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 line 11: '0 7 58: flynn' (one flynn in square). Void falador.npc-spawns.toml@e235f58 line 199: flynn x=2951 y=3386 -> local 7,58; no other flynn row in the file. Counts 1 and 1 and tiles 0:7,58 and 7,58 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghommal-falador"
+claim_hash = "3daebb440f"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 (full file): no ghommal_falador. Void falador.npc-spawns.toml@e235f58 line 237: ghommal_falador x=2994 y=3343 -> local 50,15 (in square, count 1). Numbers 1, 50, 15, 237 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador"
+claim_hash = "74286d6cd6"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed): guard_falador rows at line 133 (2948,3353) and line 134 (2966,3377) are inside x 2944-3007, z 3328-3391; local = world minus (2944,3328) gives 4,25 and 22,49. Line 135 (3036,3355) is outside. Count 2. 289 n46_52.jm2 has no guard_falador (grep, no match). Numbers checked: 2, 4, 25, 22, 49, 133, 134, 2944, 3328."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-2"
+claim_hash = "fa60124ed1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed): guard_falador_2 rows at line 136 (2944,3376) -> 0,48 and line 137 (2973,3379) -> 29,51 are inside the square. Line 138 (3041,3355) is outside. Count 2. 289 n46_52.jm2 has no guard_falador_2 (grep, no match). Numbers checked: 2, 0, 48, 29, 51, 136, 137."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-3"
+claim_hash = "6caa4effed"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed): guard_falador_3 rows at line 139 (2956,3382) -> 12,54 and line 140 (2988,3371) -> 44,43 are inside the square. Count 2. 289 n46_52.jm2 has no guard_falador_3 (grep, no match). Numbers checked: 2, 12, 54, 44, 43, 139, 140."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-4"
+claim_hash = "e8d1915564"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed): guard_falador_4 row at line 141 (2950,3376) -> 6,48 is the only guard_falador_4 row inside the square. Count 1. 289 n46_52.jm2 has no guard_falador_4 (grep, no match). Numbers checked: 1, 6, 48, 141."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-falador-8"
+claim_hash = "a035be472f"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed): guard_falador_8 rows at line 262 (2964,3391) -> 20,63 and line 263 (2966,3391) -> 22,63 are inside the square. Lines 259-261 (z 3321-3323) are below the square and lines 264-266 (z 3396-3398) are above it. Count 2. 289 n46_52.jm2 has no guard_falador_8 (grep, no match). Numbers checked: 2, 20, 22, 63, 262, 263."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hairdresser"
+claim_hash = "161fa4e218"
+result = "ok"
+detail = "289 n46_52.jm2 line 4: '0 2 51: hairdresser' (only hairdresser row in the file; level 0, x 2, z 51). Void falador.npc-spawns.toml (working tree, e235f58 not confirmed) line 43: hairdresser at (2946,3379) -> local 2,51; only hairdresser row in the file. Counts: 289 1, Void 1. Numbers checked: 289 1, Void 1, 0, 2, 51, line 43."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harrallak-menarous-falador"
+claim_hash = "d326597043"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed) line 238: harrallak_menarous_falador at (2995,3343) -> local 51,15; only row in the file. Count 1. 289 n46_52.jm2 has no harrallak_menarous_falador (grep, no match). Numbers checked: 1, 51, 15, 238."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hazelmere-falador"
+claim_hash = "d7d17ac5d2"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed) line 236: hazelmere_falador at (2997,3341) -> local 53,13; only row in the file. Count 1. 289 n46_52.jm2 has no hazelmere_falador (grep, no match). Numbers checked: 1, 53, 13, 236."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herquin"
+claim_hash = "f57f558f86"
+result = "ok"
+detail = "289 n46_52.jm2 line 1: '0 0 6: herquin' (level 0, x 0, z 6; only herquin row). Void falador.npc-spawns.toml (working tree, e235f58 not confirmed) line 201: herquin at (2944,3334) -> local 0,6; only row in the file. Counts: 289 1, Void 1. Numbers checked: 289 1, Void 1, 0, 6, 201."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-heskel"
+claim_hash = "c982a82bb1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree, e235f58 not confirmed) line 120: heskel at (3001,3373) -> local 57,45; only row in the file. Count 1. 289 n46_52.jm2 has no heskel (grep, no match). Numbers checked: 1, 57, 45, 120."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-idria"
+claim_hash = "878c6d35e1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 103: { id = \"idria\", x = 2990, y = 3340 }. Local (2990-2944, 3340-3328) = (46,12). Numbers 1, 46, 12, line 103 all match. The only Void idria row. 289 content/289/maps/n46_52.jm2: no line contains 'idria' (grep). The shown lines (14, 37, 59) are not idria."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "7935569d37"
+result = "ok"
+detail = "289 n46_52.jm2: '0 7 32: imp' and '0 3 1: imp' (2 imp lines, level 0). Void falador.npc-spawns.toml: line 217 { x = 2947, y = 3329 } gives local (3,1); line 218 { x = 2951, y = 3360 } gives local (7,32). Lines 219-221 (x 3035, 3037, 3044) are outside the x 2944-3007 bounds. Numbers 2 (289), 2 (Void), 3,1, 7,32, lines 217/218 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-falador"
+claim_hash = "deb2bf775b"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 99: { id = \"jessika_falador\", x = 2996, y = 3374 } gives local (52,46). Only Void row with that name. Numbers 1, 52, 46, line 99 match. 289 n46_52.jm2: no line contains 'jessika_falador' (grep)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-falador-2"
+claim_hash = "d8690a3e10"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 102: { id = \"jessika_falador_2\", x = 2999, y = 3373 } gives local (55,45). Numbers 1, 55, 45, line 102 match. 289 n46_52.jm2: no line contains 'jessika_falador_2' (grep)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-falador"
+claim_hash = "227444e236"
+result = "ok"
+detail = "289 n46_52.jm2: no match for man_falador. Void falador.npc-spawns.toml: exactly one row with id man_falador, line 131: { id = man_falador, x = 2990, y = 3365 } (man_falador_2 at line 93 is a different id and lies outside the bounds). Count 1 matches 'Void 1'. Local 2990-2944=46, 3365-3328=37 (matches [46,37]). Line 131 matches. No level field. Bounds caveat as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mazchna-falador"
+claim_hash = "051f83f74f"
+result = "ok"
+detail = "289 n46_52.jm2: no match for mazchna_falador. Void falador.npc-spawns.toml: exactly one row, line 243: { id = mazchna_falador, x = 2995, y = 3339 }. Count 1 matches 'Void 1'. Local [51,11] matches. Line 243 matches. No level field. Bounds caveat as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-silif-falador"
+claim_hash = "69d941efed"
+result = "ok"
+detail = "Void line 241 is the only silif_falador row: x=2989 y=3341, which is local 45,13 and inside the bounds. No silif_falador in 289. Numbers 1, 45, 13, 241 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-renitee"
+claim_hash = "624acf538f"
+result = "ok"
+detail = "Void line 191 is the only sir_renitee row: x=2981 y=3341 level=1, which is local 37,13 and inside the bounds. No sir_renitee in 289. Numbers 1, 37, 13, 191 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-tiffy-cashien"
+claim_hash = "0e1a958f4a"
+result = "ok"
+detail = "Void line 105 is the only sir_tiffy_cashien row: x=2997 y=3373, which is local 53,45 and inside the bounds. No sir_tiffy_cashien in 289. Numbers 1, 53, 45, 105 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-vant-falador"
+claim_hash = "677ea97b49"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 248: sir_vant_falador x=2960 y=3350 members=true, one row, world to local (2960-2944, 3350-3328) = 16,22. 289 n46_52.jm2 grep for sir_vant_falador: no match. Void file read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-vyvin"
+claim_hash = "2a3b9fba2d"
+result = "ok"
+detail = "289 n46_52.jm2 line 56 '2 39 7: sir_vyvin' (one match, level 2 x 39 z 7). Void line 58: sir_vyvin x=2983 y=3335 level=2, one row, local 39,7. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sloane-falador"
+claim_hash = "667a8bd445"
+result = "ok"
+detail = "Void line 245: sloane_falador x=2996 y=3343, one row, local 52,15. 289 n46_52.jm2: no sloane_falador match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-squire-asrol"
+claim_hash = "1a92039b45"
+result = "ok"
+detail = "Void line 42: squire_asrol x=2975 y=3343, one row, local 31,15. 289 n46_52.jm2: no squire_asrol match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-magis-falador"
+claim_hash = "9f8479dc29"
+result = "ok"
+detail = "Void line 239: surok_magis_falador x=2989 y=3344, one row, local 45,16. 289 n46_52.jm2: no surok_magis_falador match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-falador"
+claim_hash = "6d4a29fe97"
+result = "ok"
+detail = "Void lines 179-185: swan_falador at 2958,3358 / 2961,3360 / 2967,3361 / 2970,3359 / 2975,3358 / 2978,3358 / 2989,3383 = local 14,30 / 17,32 / 23,33 / 26,31 / 31,30 / 34,30 / 45,55, count 7, no level fields. 289 n46_52.jm2: no swan_falador match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thaerisk-cemphier-falador"
+claim_hash = "384cb30040"
+result = "ok"
+detail = "Void line 240: thaerisk_cemphier_falador x=2988 y=3342, one row, local 44,14. 289 n46_52.jm2: no thaerisk_cemphier_falador match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-rimmington"
+claim_hash = "6c90d86560"
+result = "ok"
+detail = "Void line 233: tool_leprechaun_rimmington x=3004 y=3376 members=true, one row, local 60,48. 289 n46_52.jm2: no tool_leprechaun_rimmington match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-town-crier-falador"
+claim_hash = "efbe86b6e8"
+result = "ok"
+detail = "Void line 205: town_crier_falador x=2952 y=3380 members=true, one row, local 8,52. 289 n46_52.jm2: no town_crier_falador match. Void read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turael-falador"
+claim_hash = "fc63fdbe90"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/falador.npc-spawns.toml line 242: { id = \"turael_falador\", x = 2996, y = 3339, members = true }. Only row with that id; no level field. Local = (2996-2944, 3339-3328) = 52,11. Claimed count 1 and tile 52,11 match. 289 content/289/maps/n46_52.jm2 (62 lines) has no turael_falador. Square bounds in the claim (2944-3007, 3328-3391) come from the square header, not from these sources. Read from the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-knight"
+claim_hash = "57ae0ce9c6"
+result = "ok"
+detail = "289 n46_52.jm2 white_knight lines: level 0 = 11, level 1 = 11, level 2 = 9, level 3 = 3, total 34 (claim 34). All 34 match the claim's listed level:x,z, with the first six and the '+28' tail covering the rest. Void falador.npc-spawns.toml white_knight rows: lines 274-283 (10) and 286-292 (7), total 17 (claim 17). Local tiles match each line: 274=12,9; 275=18,10; 276=25,13; 277=28,17; 278=34,20; 279=39,2; 280=39,6; 281=39,15; 282=52,12; 283=43,4; 286=1:14,13; 287=1:17,23; 288=1:25,1; 289=1:25,10; 290=1:30,9; 291=1:34,1; 292=2:37,11. Grep count of all white_knight(_2|_3|_4) rows is 33, consistent. Working tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-woman-falador"
+claim_hash = "01cf3409c3"
+result = "ok"
+detail = "void falador.npc-spawns.toml@e235f58 line 132: woman_falador x=2990 y=3384, no level field. Local x,z = 2990-2944, 3384-3328 = 46,56. It is the only woman_falador row, so Void count 1. s289-n n46_52.jm2: full-file grep for woman_falador finds no match. All numbers match (1, 46, 56, line 132)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-workman-falador"
+claim_hash = "e725caae8e"
+result = "ok"
+detail = "void falador.npc-spawns.toml@e235f58 line 151: workman_falador x=2973 y=3369 level=1. Local = 2973-2944, 3369-3328 = 29,41 on level 1. It is the only workman_falador row, so Void count 1. s289-n n46_52.jm2: full-file grep for workman_falador finds no match. All numbers match (1, 1:29,41, line 151)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-arrow"
+claim_hash = "add931038e"
+result = "ok"
+detail = "s289-o o46_52.jm2 line 1: level 0, x 0, z 4, bronze_arrow (quantity 2); the only bronze_arrow line, so 289 count 1. void falador.item-spawns.toml@e235f58 line 12: x=2944 y=3332, no level, so local 0,4; delay=50; the only bronze_arrow row, so Void count 1. All numbers match (289 1, Void 1, level 0, 0, 4, line 12, delay 50)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-hatchet"
+claim_hash = "b247fb382c"
+result = "ok"
+detail = "void falador.item-spawns.toml@e235f58 line 16: bronze_hatchet x=2970 y=3376 level=1. Local = 2970-2944, 3376-3328 = 26,48 on level 1; delay=100; the only bronze_hatchet row, so Void count 1. s289-o o46_52.jm2: no bronze_hatchet line, so no 289 spawn is claimed. All numbers match (1, 1:26,48, line 16, delay 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cooked-chicken"
+claim_hash = "a3c94970ab"
+result = "ok"
+detail = "s289-o o46_52.jm2 line 5: level 1, x 31, z 53, cooked_chicken (quantity 1), so 289 count 1. void falador.item-spawns.toml@e235f58 line 17: cooked_chicken x=2971 y=3382 level=1. Local = 27,54 on level 1; delay=200; the only cooked_chicken row, so Void count 1. All numbers match (289 1, 1:31,53, Void 1, 1:27,54, line 17, delay 200)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "96a9cdb2e5"
+result = "ok"
+detail = "s289-o o46_52.jm2 line 4: level 1, x 31, z 40, hammer (quantity 1), so 289 count 1. void falador.item-spawns.toml@e235f58 line 15: hammer x=2976 y=3368 level=1. Local = 32,40 on level 1; delay=100. The other hammer row (line 5, x=2934 y=3286) lies outside this square, so Void count 1. All numbers match (289 1, 1:31,40, Void 1, 1:32,40, line 15, delay 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "bbd87797d3"
+result = "ok"
+detail = "s289-o o46_52.jm2 line 2: level 0, x 37, z 41, spade (quantity 1), so 289 count 1. void falador.item-spawns.toml@e235f58 line 14: spade x=2981 y=3370, no level. Local = 37,42; delay=100; the only spade row, so Void count 1. All numbers match (289 1, 0:37,41, Void 1, 37,42, line 14, delay 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-aluft-gnome-diplomat-falador"
+claim_hash = "78094507bb"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 has no aluft/gnome row (grep, whole file). Void data/area/asgarnia/falador/falador.npc-spawns.toml@e235f58 has no aluft_gnome_diplomat_falador anywhere in data/. Line 193 is ambassador_spanfipple_falador level=1 at 2984,3342 which is local 40,14 (square origin 2944,3328). Numbers: 40, 14, level 1, line 193 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-falador"
+claim_hash = "2091a4f4b9"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 lines 44-48: banker_falador at 2945..2949,3366 = local 1..5,38 (count 5). Lines 87-92 (3010..3015,3353) fall outside x<=3007 so are excluded. 289 n46_52.jm2 has no banker_falador; banker1 rows at 0:1,38 0:2,38 0:4,38 0:5,38 (4 rows) and banker2 at 0:3,38 (1 row). Numbers: 5, 1-5, 38, lines 44-48, 4 rows, 1 row all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barmaid-kaylee"
+claim_hash = "aeee56b7c2"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 63: barmaid_kaylee at 2957,3370 = local 13,42, no level field (count 1 in bounds). 289 n46_52.jm2 has no barmaid_kaylee; risingsun_barmaid rows at 0:13,42 (line 15) and 1:12,45 (line 37), 2 rows. Numbers: 13, 42, line 63, 2 rows match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barmaid-tina"
+claim_hash = "cdddc8adad"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 64: barmaid_tina at 2956,3373 level=1 = local 12,45 (count 1 in bounds). 289 n46_52.jm2 has no barmaid_tina; risingsun_barmaid rows at 0:13,42 and 1:12,45 (2 rows). Numbers: 1, 12, 45, line 64, 2 rows match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "77262f2338"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 has no id = duck row (exact match search). duck_swim rows in bounds: line 49 at 2992,3383 = 48,55; line 50 at 2981,3358 = 37,30; line 51 at 2972,3360 = 28,32 (count 3). Line 82 (3015,3284) is outside the square. 289 n46_52.jm2 has no duck row. Numbers: 28,32 / 37,30 / 48,55, lines 49-51, count 3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "e418a2a2d2"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 has no duck_female. duck_grey_swim rows in bounds: line 123 at 2968,3359 = 24,31; line 124 at 2976,3359 = 32,31; line 54 at 2989,3384 = 45,56; line 55 at 2992,3384 = 48,56 (count 4). Lines 56 and 83 are outside the square. 289 n46_52.jm2 has no duck_female. Numbers: 24,31 / 32,31 / 45,56 / 48,56, lines 123/124/54/55 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-ducklings"
+claim_hash = "8b64c3e8e9"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 204: ducklings at 2975,3359 = local 31,31 (count 1). No duck_update_ducklings in Void data/. 289 n46_52.jm2 has no duck_update_ducklings. Numbers: 31,31, line 204 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-drake"
+claim_hash = "4398cc70d6"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 53: drake at 2993,3386 = local 49,58 (only drake row). No duck_update_on_land_drake in Void data/. 289 n46_52.jm2 has no such row. Numbers: 49,58, line 53 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-on-land-duck"
+claim_hash = "b6840288f1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml@e235f58 line 52: duck_grey_walk at 2990,3379 = local 46,51. No duck_update_on_land_duck in Void data/. 289 n46_52.jm2 has no such row. Numbers: 46,51, line 52 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-banker"
+claim_hash = "18accc44c2"
+result = "ok"
+detail = "289 n46_52.jm2 has no falador_banker; banker1 at 0:1,38 0:2,38 0:4,38 0:5,38 (4 rows, lines 2/3/7/8) and banker2 at 0:3,38 (1 row, line 6). Void falador.npc-spawns.toml@e235f58 lines 44-48: banker_falador at local 1,38 2,38 3,38 4,38 5,38. No falador_banker in Void data/. Numbers: 4 rows, 1 row, 1-5, 38, lines 44-48 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-man1"
+claim_hash = "3a33ae1335"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 (full file, 62 spawn lines): no falador_man1 line. Void data/area/asgarnia/falador/falador.npc-spawns.toml line 130: { id = 'drunken_man_falador', x = 2956, y = 3369, level = 1 } = level 1, local (12,41) (2956-2944, 3369-3328); the only drunken_man_falador row. No falador_man1 row in Void. Numbers: 1, 12, 41, 130 all match. Read from the ~/src/void working tree, commit e235f58 not verified (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-man2"
+claim_hash = "bffae8aba9"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no falador_man2 line. Void falador.npc-spawns.toml line 131: { id = 'man_falador', x = 2990, y = 3365 } (no level) = local (46,37); the only man_falador row in the square (line 93 man_falador_2 is a different id at 2966,3267, outside the square). Numbers: 2, 46, 37, 131 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-woman"
+claim_hash = "9fa262f186"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no falador_woman line. Void falador.npc-spawns.toml line 132: { id = 'woman_falador', x = 2990, y = 3384 } (no level) = local (46,56) (2990-2944, 3384-3328); the only woman_falador row. Numbers: 46, 56, 132 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-workman-fat"
+claim_hash = "e3900d37d4"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no falador_workman_fat line. Void falador.npc-spawns.toml line 151: { id = 'workman_falador', x = 2973, y = 3369, level = 1 } = level 1, local (29,41) (2973-2944, 3369-3328); the only workman_falador row. Numbers: 1, 29, 41, 151 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-falador-workman-young"
+claim_hash = "09a4a6cff2"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no falador_workman_young line. Void falador.npc-spawns.toml line 150: { id = 'apprentice_workman', x = 2970, y = 3369, level = 1 } = level 1, local (26,41) (2970-2944, 3369-3328); the only apprentice_workman row in the square. Numbers: 1, 26, 41, 150 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-rainbow"
+claim_hash = "929d11d7fd"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no farming_tools_leprechaun_rainbow line. Void falador.npc-spawns.toml line 233: { id = 'tool_leprechaun_rimmington', x = 3004, y = 3376, members = true } (no level) = local (60,48) (3004-2944, 3376-3328); the only tool_leprechaun row in the square. No farming_tools_leprechaun_rainbow in Void. Numbers: 60, 48, 233 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gardener-level-4"
+claim_hash = "e5308113cb"
+result = "ok"
+detail = "289 n46_52.jm2 line 36: '0 52 53: falador_gardener' = level 0, local (52,53); the only falador_gardener line, so '1 rows in the file' matches. No gardener_level_4 line in the 289 file. Void falador.npc-spawns.toml line 59: { id = 'gardener_level_4', x = 2996, y = 3381 } (no level) = local (52,53) (2996-2944, 3381-3328), inside x 2944-3007, z 3328-3391. Line 60 gardener_level_4 at x 3019 is outside the square, so Void count 1. Numbers: 1, 52, 53, 59, level 0, 1 row all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-3228"
+claim_hash = "623ab92e32"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no guard_3228 line. Void falador.npc-spawns.toml line 133: { id = 'guard_falador', x = 2948, y = 3353, members = true } = local (4,25) (2948-2944, 3353-3328); line 134: { id = 'guard_falador', x = 2966, y = 3377, members = true } = local (22,49) (2966-2944, 3377-3328). Both are the only in-square guard_falador rows; line 135 (x 3036) is outside. No level fields. Numbers: 4, 25, 22, 49, 133, 134 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-3229"
+claim_hash = "1eb8b3ef30"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no guard_3229 line. Void falador.npc-spawns.toml line 136: { id = 'guard_falador_2', x = 2944, y = 3376 } = local (0,48); line 137: { id = 'guard_falador_2', x = 2973, y = 3379 } = local (29,51). Line 138 (x 3041) is outside the square. No level fields. Numbers: 0, 48, 29, 51, 136, 137 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-3230"
+claim_hash = "43e19a5aef"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no guard_3230 line. Void falador.npc-spawns.toml line 139: { id = 'guard_falador_3', x = 2956, y = 3382 } = local (12,54); line 140: { id = 'guard_falador_3', x = 2988, y = 3371 } = local (44,43). Both are the only guard_falador_3 rows, all in square. No level fields. Numbers: 12, 54, 44, 43, 139, 140 all match. Working tree read, e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-3231"
+claim_hash = "cf0df026a2"
+result = "ok"
+detail = "289 content/289/maps/n46_52.jm2 (full file, 62 spawn lines of 'level x z: type'): no spawn named guard_3231. Void data/area/asgarnia/falador/falador.npc-spawns.toml: no row named guard_3231; line 141 is { id = \"guard_falador_4\", x = 2950, y = 3376 }, local [2950-2944, 3376-3328] = [6,48]. No level field on that row. Square bounds 46,52 = x 2944-3007, z 3328-3391, consistent. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-cyrisus-recruit-melee"
+claim_hash = "d846a99d6f"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_cyrisus_recruit_melee (lines are 'level x z: type' only). Void falador.npc-spawns.toml: no row named luc2_cyrisus_recruit_melee (grep for luc2_ empty); line 246 is { id = \"cyrisus_falador\", x = 2997, y = 3340 }, local [53,12]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-duradel-multi"
+claim_hash = "006a90a9b4"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_duradel_multi. Void falador.npc-spawns.toml: no row named luc2_duradel_multi; line 244 is { id = \"duradel_falador\", x = 2994, y = 3339 }, local [50,11]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-ghommal-multi"
+claim_hash = "96d5297210"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_ghommal_multi. Void falador.npc-spawns.toml: no row named luc2_ghommal_multi; line 237 is { id = \"ghommal_falador\", x = 2994, y = 3343 }, local [50,15]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-harrallak-multi"
+claim_hash = "2b87162b57"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_harrallak_multi. Void falador.npc-spawns.toml: no row named luc2_harrallak_multi; line 238 is { id = \"harrallak_menarous_falador\", x = 2995, y = 3343 }, local [51,15]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-hazelmere-multi"
+claim_hash = "01364a31eb"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_hazelmere_multi. Void falador.npc-spawns.toml: no row named luc2_hazelmere_multi; line 236 is { id = \"hazelmere_falador\", x = 2997, y = 3341 }, local [53,13]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-idria-multinpc2"
+claim_hash = "67620f0f40"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_idria_multinpc2. Void falador.npc-spawns.toml: no row named luc2_idria_multinpc2; line 103 is { id = \"idria\", x = 2990, y = 3340 }, local [46,12]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-mazchna-multi"
+claim_hash = "d48e16d701"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_mazchna_multi. Void falador.npc-spawns.toml: no row named luc2_mazchna_multi; line 243 is { id = \"mazchna_falador\", x = 2995, y = 3339 }, local [51,11]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-silif-falador-multi"
+claim_hash = "0b8c4f3906"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_silif_falador_multi. Void falador.npc-spawns.toml: no row named luc2_silif_falador_multi; line 241 is { id = \"silif_falador\", x = 2989, y = 3341 }, local [45,13]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-sloane-multi"
+claim_hash = "1c16ac398a"
+result = "ok"
+detail = "289 n46_52.jm2 (full file): no spawn named luc2_sloane_multi. Void falador.npc-spawns.toml: no row named luc2_sloane_multi; line 245 is { id = \"sloane_falador\", x = 2996, y = 3343 }, local [52,15]. No level field. Void read from working tree, not verified at @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-spy-multinpc"
+claim_hash = "da95d9c24d"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 (62 rows, names herquin/banker1/.../white_knight/sir_vyvin) has no luc2_spy_multinpc. void-npc-luc2-spy-multinpc data/area/asgarnia/falador/falador.npc-spawns.toml (Void working tree; e235f58 not checked) has no luc2_spy_multinpc row; line 239 is surok_magis_falador x=2989 y=3344 with no level field, which is local 45,16. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-thaerisk-cemphier-multinpc2"
+claim_hash = "98f840b8af"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no luc2_thaerisk_cemphier_multinpc2. void-npc-luc2-thaerisk-cemphier-multinpc2 (Void working tree; e235f58 not checked) has no such row; line 240 is thaerisk_cemphier_falador x=2988 y=3342 with no level field, which is local 44,14. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-tureal-multi"
+claim_hash = "a0b482661c"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no luc2_tureal_multi. void-npc-luc2-tureal-multi (Void working tree; e235f58 not checked) has no such row; line 242 is turael_falador x=2996 y=3339 with no level field, which is local 52,11. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pmod-town-crier-falador"
+claim_hash = "60682b73d0"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no pmod_town_crier_falador. void-npc-pmod-town-crier-falador (Void working tree; e235f58 not checked) has no such row; line 205 is town_crier_falador x=2952 y=3380 with no level field, which is local 8,52. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-estate-agent"
+claim_hash = "3c83823274"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no poh_estate_agent. void-npc-poh-estate-agent (Void working tree; e235f58 not checked) has no such row; line 190 is estate_agent x=2983 y=3369 with no level field, which is local 39,41. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-herald-of-falador"
+claim_hash = "40cf045ff9"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no poh_herald_of_falador. void-npc-poh-herald-of-falador (Void working tree; e235f58 not checked) has no such row; line 191 is sir_renitee x=2981 y=3341 level=1, which is local 1:37,13. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rd-teleporter-guy"
+claim_hash = "b8d9e05526"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no rd_teleporter_guy. void-npc-rd-teleporter-guy (Void working tree; e235f58 not checked) has no such row; line 105 is sir_tiffy_cashien x=2997 y=3373 with no level field, which is local 53,45. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-risingsun-barmaid2"
+claim_hash = "1b050a804d"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no risingsun_barmaid2; it has risingsun_barmaid at 0:13,42 (line 15) and 1:12,45 (line 37), 2 rows. void-npc-risingsun-barmaid2 (Void working tree; e235f58 not checked) has no such row; line 63 is barmaid_kaylee x=2957 y=3370 with no level field, which is local 13,42. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-risingsun-barmaid3"
+claim_hash = "cf02881a7c"
+result = "ok"
+detail = "s289-n content/289/maps/n46_52.jm2 has no risingsun_barmaid3; it has risingsun_barmaid at 0:13,42 (line 15) and 1:12,45 (line 37), 2 rows. void-npc-risingsun-barmaid3 (Void working tree; e235f58 not checked) has no such row; line 64 is barmaid_tina x=2956 y=3373 level=1, which is local 1:12,45. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shop-assistant-falador"
+claim_hash = "4076a156bd"
+result = "ok"
+detail = "void-npc-shop-assistant-falador (Void working tree; e235f58 not checked): shop_assistant_falador appears once, line 41 x=2955 y=3389 with no level field, which is local 11,61 and inside the square bounds; count 1 matches 'Void 1'. s289-n content/289/maps/n46_52.jm2 has no shop_assistant_falador; line 13 is generalassistant4 at 0:11,61, 1 row. Not source-late: 289 and Void are later code."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-falador"
+claim_hash = "3d4604a619"
+result = "ok"
+detail = "Void data/area/asgarnia/falador/falador.npc-spawns.toml line 40 (e235f58, main HEAD): shopkeeper_falador x=2957 y=3386 = local 13,58 (2957-2944, 3386-3328), no level; only shopkeeper_falador row in the square, so Void 1 matches. 289 content/289/maps/n46_52.jm2: grep finds no shopkeeper_falador; line 16 '0 13 58: generalshopkeeper4' is the only row at that tile (1 row). Numbers checked: 1, 13,58, line 40, line 16, level 0."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-amik-varze-falador"
+claim_hash = "eb620dd03c"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 203 (e235f58): sir_amik_varze_falador x=2960 y=3336 level=2 = local 16,8; only such row in the square, so Void 1 matches. 289 n46_52.jm2: grep finds no sir_amik_varze_falador; line 50 '2 16 8: sir_amik_varze' is the only row (1 row). Numbers checked: 1, 16,8, line 203, line 50, level 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan"
+claim_hash = "9730bb4c04"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 179-185 (e235f58): swan_falador at local 14,30 (179), 17,32 (180), 23,33 (181), 26,31 (182), 31,30 (183), 34,30 (184), 45,55 (185), all without level; no Void row named swan. 289 n46_52.jm2: grep finds no swan. Numbers checked: 7 rows, all 7 coordinate pairs, lines 179-185."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tutorial3-knight-postquest"
+claim_hash = "d72306986d"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 248 (e235f58): sir_vant_falador x=2960 y=3350 = local 16,22; only row in the square, no tutorial3_knight_postquest in Void. 289 n46_52.jm2: grep finds no tutorial3_knight_postquest. Numbers checked: 1, 16,22, line 248, level 0 (no level field)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-jessika-falador"
+claim_hash = "4dafa69b59"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 99 (e235f58): jessika_falador x=2996 y=3374 = local 52,46; the square's Void row named jessika_falador. 289 n46_52.jm2: grep finds no vkq2_ names. Numbers checked: 52,46 and line 99. Line 102 (jessika_falador_2, 55,45) belongs to a different fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-korasi-falador"
+claim_hash = "567ddfeefb"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 98 (e235f58): captain_korasi_falador x=2998 y=3374 = local 54,46; the only captain_korasi_falador row in the square. 289 n46_52.jm2: grep finds no vkq2_ names. Numbers checked: 54,46 and line 98."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-jessika-falador-multi"
+claim_hash = "3dea44e2a7"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 102 (e235f58): jessika_falador_2 x=2999 y=3373 = local 55,45; the only jessika_falador_2 row in the square. 289 n46_52.jm2: grep finds no vkq3_ names. Numbers checked: 55,45 and line 102."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-korasi-falador-multi"
+claim_hash = "7f1417b4b1"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 101 (e235f58): captain_korasi_falador_2 x=2999 y=3374 = local 55,46; the only such row in the square. 289 n46_52.jm2: grep finds no vkq3_ names. Numbers checked: 55,46 and line 101."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-knight-2"
+claim_hash = "6cde0c74c7"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (e235f58): 9 white_knight_2 rows in the square at local 32,11 (line 284, no level), 29,19 (285, no level), 19,8 (293, lvl1), 38,17 (294, lvl1), 39,7 (295, lvl1), 45,10 (296, lvl1), 41,15 (297, lvl2), 28,2 (298, lvl2), 40,22 (299, lvl2). 289 n46_52.jm2: grep finds no white_knight_2; ': white_knight$' matches 34 rows (lines 14-62), and the 34 level:x,z entries in the claim match those rows one-for-one. Numbers checked: 9, 34, and each coordinate and level. The IMPL GAP note (2:28,2 with no 647 or 289 spawn) is not a claim in this fact and was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-knight-3"
+claim_hash = "a849582bc8"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (e235f58): 5 white_knight_3 rows in the square at local 43,17 (line 300, lvl1), 22,0 (301, lvl2), 31,0 (302, lvl2), 46,18 (303, lvl2), 20,24 (304, lvl2). 289 n46_52.jm2: grep finds no white_knight_3; ': white_knight$' matches 34 rows, the same 34 level:x,z entries as the claim. Numbers checked: 5, 34, and each coordinate and level."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-knight-4"
+claim_hash = "f4916cc966"
+result = "ok"
+detail = "void data/area/asgarnia/falador/falador.npc-spawns.toml@e235f58 lines 305-306 are the only white_knight_4 rows: {x=2957, y=3341, level=2} and {x=2982, y=3352, level=3}. Local coords (x-2944, y-3328) give 13,13 at level 2 and 38,24 at level 3, so 2 tiles matching the claim. Count of 2 matches. Square bounds 2944-3007 / 3328-3391 match. The 289 file content/289/maps/n46_52.jm2 has no white_knight_4 (grep: no matches) and has white_knight rows only, 34 rows, matching the claim's listed count."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wyson"
+claim_hash = "40c0cc3efc"
+result = "ok"
+detail = "content/289/maps/n46_52.jm2 read in full (62 lines). Grep for 'wyson' returns no matches, so no spawn named wyson exists in the 289 map file for this square."
+checked = "2026-12-08"
+by = "haiku-5.5"

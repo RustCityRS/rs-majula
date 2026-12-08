@@ -25,18 +25,14 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-sir-vant-unstable-foundations"
 kind = "void"
 ref = "data/quest/free/unstable_foundations/unstable_foundations.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 177-184 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-tutorial2-knight-sitting"
+kind = "void"
+ref = "data/quest/free/unstable_foundations/unstable_foundations.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-cooking"
@@ -67,18 +63,20 @@ impl = "content/647/maps/l51_77.jm2:1"
 [[facts]]
 id = "npc-sir-vant-unstable-foundations"
 section = "spawns"
-claim = "Spawns of sir_vant_unstable_foundations: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,9]"
-sources = ["void-npc"]
+claim = "Spawns of sir_vant_unstable_foundations inside this mapsquare (world x 3264-3327, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,9 (line 2)]"
+sources = ["void-npc-sir-vant-unstable-foundations"]
 status = "gap"
 see = "npcs/sir_vant_unstable_foundations"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tutorial2-knight-sitting"
 section = "spawns"
-claim = "Spawns of tutorial2_knight_sitting: 647 file 1. Tiles (level:x,z): 647 [0:30,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named tutorial2_knight_sitting; it has rows named sir_vant_unstable_foundations (not tutorial2_knight_sitting) at Void local x,z (level: prefix only where the Void row has a level field) [30,9 (line 2)]"
+sources = ["void-npc-tutorial2-knight-sitting"]
+status = "gap"
 see = "npcs/tutorial2_knight_sitting"
 impl = "content/647/maps/n51_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

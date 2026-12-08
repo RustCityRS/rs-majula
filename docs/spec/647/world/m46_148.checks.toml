@@ -1,0 +1,480 @@
+[[checks]]
+fact = "npc-crab-underwater"
+claim_hash = "c68cd9198c"
+result = "ok"
+detail = "Numbers checked against void mogre_camp.npc-spawns.toml@e235f58 and underwater_cave.npc-spawns.toml@e235f58. Count 8: underwater_cave lines 7-12 (6 rows) plus mogre_camp lines 11-12 (2 rows) = 8. Tiles, local = world minus (2944,9472): 1:28,47 = (2972,9519) line 7; 1:31,46 = (2975,9518) line 8; 1:32,44 = (2976,9516) line 9; 1:37,45 = (2981,9517) line 10; 1:39,47 = (2983,9519) line 11; 1:40,44 = (2984,9516) line 12; 1:33,48 = (2977,9520) mogre_camp line 11; 1:33,50 = (2977,9522) mogre_camp line 12. All match. Level 1 prefix matches the level = 1 field on each row. Bounds 2944-3007 / 9472-9535 come from the feature title (mapsquare arithmetic), not from the Void files. Dragontooth_shipwreck crab rows are not in this file, and its fish_underwater_cave rows are at x 3794+, outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crab-underwater-cave"
+claim_hash = "67cf276cf2"
+result = "ok"
+detail = "Numbers checked against void underwater_cave.npc-spawns.toml@e235f58. Count 2: crab_underwater_cave at (2972,9516) = local 1:28,44, line 5; (2978,9518) = local 1:34,46, line 6. Both match. Level 1 prefix matches the row field. Bounds are from the feature title."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave"
+claim_hash = "2c7ee39594"
+result = "ok"
+detail = "Numbers checked against void underwater_cave.npc-spawns.toml@e235f58. Count 2: fish_underwater_cave at (2972,9497) = local 1:28,25, line 13; (2983,9494) = local 1:39,22, line 14. Both match. Level 1 prefix matches the row field. Bounds are from the feature title."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-10"
+claim_hash = "ecf49f2c1b"
+result = "ok"
+detail = "Numbers checked against void underwater_cave.npc-spawns.toml@e235f58. Count 1: fish_underwater_cave_10 at (2986,9494) = local 1:42,22, line 30. Matches. Level 1 prefix matches the row field. Bounds are from the feature title."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-11"
+claim_hash = "af6b6b79e6"
+result = "ok"
+detail = "void data/area/kandarin/port_khazard/morge_camp/underwater_cave/underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 31 world (2963,9498) -> local 19,26; line 32 world (2974,9492) -> local 30,20; both level = 1; 2 rows for this id. Local values are world minus origin (2944,9472) from the header bounds, which are not literal in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-12"
+claim_hash = "61bdbe259a"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 33 world (2975,9498) -> local 31,26; line 34 world (2986,9487) -> local 42,15; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-13"
+claim_hash = "dc1dc44fcb"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 35 world (2969,9494) -> local 25,22; level = 1; 1 row. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-14"
+claim_hash = "29a4c2ab94"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 36 world (2958,9500) -> local 14,28; line 37 world (2962,9503) -> local 18,31; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-15"
+claim_hash = "5ccf7a01eb"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 38 world (2960,9500) -> local 16,28; line 39 world (2972,9494) -> local 28,22; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-16"
+claim_hash = "aac97af071"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 40 world (2963,9488) -> local 19,16; line 41 world (2975,9495) -> local 31,23; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-17"
+claim_hash = "f1c2bbe6ba"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 42 world (2964,9496) -> local 20,24; line 43 world (2964,9502) -> local 20,30; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-18"
+claim_hash = "e73c7dc7d6"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 44 world (2978,9498) -> local 34,26; line 45 world (2992,9485) -> local 48,13; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-19"
+claim_hash = "67caac3a62"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 46 world (2971,9486) -> local 27,14; line 47 world (2983,9490) -> local 39,18; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-2"
+claim_hash = "f3df8d50c4"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml (working-tree copy, @e235f58 not confirmed): line 15 world (2970,9492) -> local 26,20; line 16 world (2978,9495) -> local 34,23; both level = 1; 2 rows. Origin (2944,9472) from header bounds, not literal in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-20"
+claim_hash = "557b290f51"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 48-49 (working tree; commit e235f58 not re-checked, Bash unavailable): fish_underwater_cave_20 at world (2962,9480) and (2988,9492), level 1, both inside the mapsquare. Local (minus 2944,9472): (18,8) and (44,20). Claim numbers: Void 2, level 1, locals 18,8,44,20, lines 48,49 all match. Bounds 2944/3007/9472/9535 are the mapsquare header's, used for the conversion."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-21"
+claim_hash = "5006397499"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 50-51 (working tree; e235f58 not re-checked): fish_underwater_cave_21 at world (2958,9490) and (2981,9482), level 1. Local: (14,18) and (37,10). Claim numbers: Void 2, level 1, locals 14,18,37,10, lines 50,51 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-22"
+claim_hash = "1ea0274581"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 52-53 (working tree; e235f58 not re-checked): fish_underwater_cave_22 at world (2967,9498) and (2972,9500), level 1. Local: (23,26) and (28,28). Claim numbers: Void 2, level 1, locals 23,26,28,28, lines 52,53 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-23"
+claim_hash = "da408a930a"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 54-55 (working tree; e235f58 not re-checked): fish_underwater_cave_23 at world (2973,9490) and (2993,9498), level 1. Local: (29,18) and (49,26). Claim numbers: Void 2, level 1, locals 29,18,49,26, lines 54,55 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-24"
+claim_hash = "ba5acca8cc"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 56-57 (working tree; e235f58 not re-checked): fish_underwater_cave_24 at world (2957,9503) and (2984,9496), level 1. Local: (13,31) and (40,24). Claim numbers: Void 2, level 1, locals 13,31,40,24, lines 56,57 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-3"
+claim_hash = "6625d5e2ff"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 17-18 (working tree; e235f58 not re-checked): fish_underwater_cave_3 at world (2968,9487) and (2984,9499), level 1. Local: (24,15) and (40,27). Claim numbers: Void 2, level 1, locals 24,15,40,27, lines 17,18 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-4"
+claim_hash = "310dd1e4ee"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml line 19 (working tree; e235f58 not re-checked): fish_underwater_cave_4 at world (2963,9492), level 1. Local: (19,20). Claim numbers: Void 1, level 1, local 19,20, line 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-5"
+claim_hash = "0a522478d3"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 20-21 (working tree; e235f58 not re-checked): fish_underwater_cave_5 at world (2976,9490) and (2980,9485), level 1. Local: (32,18) and (36,13). Claim numbers: Void 2, level 1, locals 32,18,36,13, lines 20,21 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-6"
+claim_hash = "78aeb10364"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 22-23 (working tree; e235f58 not re-checked): fish_underwater_cave_6 at world (2964,9485) and (2988,9497), level 1. Local: (20,13) and (44,25). Claim numbers: Void 2, level 1, locals 20,13,44,25, lines 22,23 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-7"
+claim_hash = "2cce7de26d"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml lines 24-25 (working tree; e235f58 not re-checked): fish_underwater_cave_7 at world (2976,9485) and (2983,9487), level 1. Local: (32,13) and (39,15). Claim numbers: Void 2, level 1, locals 32,13,39,15, lines 24,25 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-8"
+claim_hash = "eea12da92c"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml lines 26-27: fish_underwater_cave_8 at (2959,9485) and (2978,9481), level 1 = local 1:15,13 and 1:34,9. Count 2 matches. All in bounds 2944-3007 x 9472-9535. Numbers checked: 2 (count), 1 (level), 15, 13, 34, 9, 26, 27 (lines), all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fish-underwater-cave-9"
+claim_hash = "18783731b6"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml lines 28-29: fish_underwater_cave_9 at (2959,9495) and (2981,9493), level 1 = local 1:15,23 and 1:37,21. Count 2 matches. All in bounds. Numbers checked: 2, 1, 15, 23, 37, 21, 28, 29, all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mogre-guard"
+claim_hash = "eebe94ee7a"
+result = "ok"
+detail = "void mogre_camp.npc-spawns.toml line 2: mogre_guard (2968,9523) = 1:24,51. underwater_cave.npc-spawns.toml lines 2-4: mogre_guard (2969,9512) = 1:25,40; (2980,9511) = 1:36,39; (2990,9519) = 1:46,47. Count 4 matches (1 + 3). All in bounds, level 1. Numbers checked: 4, 1, 24, 51, 25, 40, 36, 39, 46, 47, lines 2, 3, 4, all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mudskipper"
+claim_hash = "63cafd60c6"
+result = "ok"
+detail = "void mogre_camp.npc-spawns.toml lines 3-8: mudskipper at (2948,9522) (2949,9525) (2951,9522) (2952,9528) (2953,9523) (2954,9530) = 1:4,50 1:5,53 1:7,50 1:8,56 1:9,51 1:10,58. Count 6 matches. All in bounds, level 1. Numbers checked: 6, 1, 4, 50, 5, 53, 7, 8, 56, 9, 51, 10, 58, lines 3-8, all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mudskipper-2"
+claim_hash = "0d95f32af9"
+result = "ok"
+detail = "void mogre_camp.npc-spawns.toml lines 9-10: mudskipper_2 at (2949,9528) and (2952,9525) = 1:5,56 and 1:8,53. Count 2 matches. All in bounds, level 1. Numbers checked: 2, 1, 5, 56, 8, 53, 9, 10, all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nung-underwater-cave"
+claim_hash = "72eba8d81b"
+result = "ok"
+detail = "void underwater_cave.npc-spawns.toml line 58: nung_underwater_cave at (2975,9512) = 1:31,40. Count 1 matches. In bounds, level 1. Numbers checked: 1, 1, 31, 40, 58, all match. Working tree read, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-100-pirate-fish-angel"
+claim_hash = "fdafc93b5f"
+result = "ok"
+detail = "Working-tree copy of void data/area/kandarin/port_khazard/morge_camp/underwater_cave/underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish row exists (full file read; grep of void data/ finds none). fish_underwater_cave_7 at line 24 (2976,9485 -> local 32,13) and line 25 (2983,9487 -> local 39,15). Numbers: 32,13,39,15, lines 24,25, level 1 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-angel-higher"
+claim_hash = "9c410ac1e6"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_angel_higher row exists. fish_underwater_cave_9 at line 28 (2959,9495 -> local 15,23) and line 29 (2981,9493 -> local 37,21). Numbers: 15,23,37,21, lines 28,29 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-angel-lower"
+claim_hash = "367b0ddce0"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_angel_lower row exists. fish_underwater_cave_8 at line 26 (2959,9485 -> local 15,13) and line 27 (2978,9481 -> local 34,9). Numbers: 15,13,34,9, lines 26,27 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-danio-shoal"
+claim_hash = "f1508ddbf6"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_danio_shoal row exists. fish_underwater_cave_22 at line 52 (2967,9498 -> local 23,26) and line 53 (2972,9500 -> local 28,28). Numbers: 23,26,28,28, lines 52,53 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-danio-shoal-higher"
+claim_hash = "0e7ce738a0"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_danio_shoal_higher row exists. fish_underwater_cave_24 at line 56 (2957,9503 -> local 13,31) and line 57 (2984,9496 -> local 40,24). Numbers: 13,31,40,24, lines 56,57 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-danio-shoal-lower"
+claim_hash = "949889a4df"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_danio_shoal_lower row exists. fish_underwater_cave_23 at line 54 (2973,9490 -> local 29,18) and line 55 (2993,9498 -> local 49,26). Numbers: 29,18,49,26, lines 54,55 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-discus"
+claim_hash = "592771c22a"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_discus row exists. fish_underwater_cave_13 at line 35 (2969,9494 -> local 25,22). Numbers: 25,22, line 35 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-discus-higher"
+claim_hash = "84c540054b"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_discus_higher row exists. fish_underwater_cave_15 at line 38 (2960,9500 -> local 16,28) and line 39 (2972,9494 -> local 28,22). Numbers: 16,28,28,22, lines 38,39 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-discus-lower"
+claim_hash = "f4fcc74088"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_discus_lower row exists. fish_underwater_cave_14 at line 36 (2958,9500 -> local 14,28) and line 37 (2962,9503 -> local 18,31). Numbers: 14,28,18,31, lines 36,37 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail"
+claim_hash = "15291afff5"
+result = "ok"
+detail = "Working-tree copy of void underwater_cave.npc-spawns.toml (commit e235f58 not verified). No 100_pirate_fish_fantail row exists. fish_underwater_cave (no suffix) at line 13 (2972,9497 -> local 28,25) and line 14 (2983,9494 -> local 39,22). Numbers: 28,25,39,22, lines 13,14 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail-black"
+claim_hash = "1b1153a951"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_fantail_black; line 19 is fish_underwater_cave_4 at x=2963,y=9492 = local 19,20. Numbers: 19,20, line 19, 1 row, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail-black-higher"
+claim_hash = "9921830b77"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_fantail_black_higher; line 22 is fish_underwater_cave_6 at x=2964,y=9485 = local 20,13; line 23 is fish_underwater_cave_6 at x=2988,y=9497 = local 44,25. Numbers: 20,13, 44,25, lines 22/23, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail-black-lower"
+claim_hash = "1b6069befe"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_fantail_black_lower; line 20 is fish_underwater_cave_5 at x=2976,y=9490 = local 32,18; line 21 is fish_underwater_cave_5 at x=2980,y=9485 = local 36,13. Numbers: 32,18, 36,13, lines 20/21, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail-higher"
+claim_hash = "cea32b80d7"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_fantail_higher; line 17 is fish_underwater_cave_3 at x=2968,y=9487 = local 24,15; line 18 is fish_underwater_cave_3 at x=2984,y=9499 = local 40,27. Numbers: 24,15, 40,27, lines 17/18, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-fantail-lower"
+claim_hash = "d93f9482f8"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_fantail_lower; line 15 is fish_underwater_cave_2 at x=2970,y=9492 = local 26,20; line 16 is fish_underwater_cave_2 at x=2978,y=9495 = local 34,23. Numbers: 26,20, 34,23, lines 15/16, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-harlequin"
+claim_hash = "2ab9b6ede4"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_harlequin; line 30 is fish_underwater_cave_10 at x=2986,y=9494 = local 42,22. Numbers: 42,22, line 30, 1 row, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-harlequin-higher"
+claim_hash = "33e1b3781f"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_harlequin_higher; line 33 is fish_underwater_cave_12 at x=2975,y=9498 = local 31,26; line 34 is fish_underwater_cave_12 at x=2986,y=9487 = local 42,15. Numbers: 31,26, 42,15, lines 33/34, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-harlequin-lower"
+claim_hash = "1c6ffa884b"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_harlequin_lower; line 31 is fish_underwater_cave_11 at x=2963,y=9498 = local 19,26; line 32 is fish_underwater_cave_11 at x=2974,y=9492 = local 30,20. Numbers: 19,26, 30,20, lines 31/32, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-paradise"
+claim_hash = "48dcef456e"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_paradise; line 40 is fish_underwater_cave_16 at x=2963,y=9488 = local 19,16; line 41 is fish_underwater_cave_16 at x=2975,y=9495 = local 31,23. Numbers: 19,16, 31,23, lines 40/41, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-paradise-higher"
+claim_hash = "29b6369618"
+result = "ok"
+detail = "Void underwater_cave.npc-spawns.toml (working tree; e235f58 not checked): no row named 100_pirate_fish_paradise_higher; line 44 is fish_underwater_cave_18 at x=2978,y=9498 = local 34,26; line 45 is fish_underwater_cave_18 at x=2992,y=9485 = local 48,13. Numbers: 34,26, 48,13, lines 44/45, 2 rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-paradise-lower"
+claim_hash = "da491c916f"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml lines 42-43 are fish_underwater_cave_17 at 2964,9496 and 2964,9502, which is local 1:20,24 and 1:20,30 (square origin 2944,9472). No 100_pirate_fish_paradise_lower row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-tetra-shoal"
+claim_hash = "74f8dfd315"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml lines 46-47 are fish_underwater_cave_19 at 2971,9486 and 2983,9490, which is local 1:27,14 and 1:39,18. No 100_pirate_fish_tetra_shoal row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-tetra-shoal-higher"
+claim_hash = "cfd4e2fcc9"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml lines 50-51 are fish_underwater_cave_21 at 2958,9490 and 2981,9482, which is local 1:14,18 and 1:37,10. No 100_pirate_fish_tetra_shoal_higher row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-fish-tetra-shoal-lower"
+claim_hash = "8927047b48"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml lines 48-49 are fish_underwater_cave_20 at 2962,9480 and 2988,9492, which is local 1:18,8 and 1:44,20. No 100_pirate_fish_tetra_shoal_lower row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-mogre-guard"
+claim_hash = "22fd1b0332"
+result = "ok"
+detail = "mogre_camp.npc-spawns.toml line 2 is mogre_guard at 2968,9523 (local 1:24,51). underwater_cave.npc-spawns.toml lines 2-4 are mogre_guard at 2969,9512 (1:25,40), 2980,9511 (1:36,39) and 2990,9519 (1:46,47). No 100_pirate_mogre_guard row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-100-pirate-mogre-nung"
+claim_hash = "ac99481bb7"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml line 58 is nung_underwater_cave at 2975,9512 (local 1:31,40). No 100_pirate_mogre_nung row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-pirate-giant-crab"
+claim_hash = "86c9e4d26e"
+result = "ok"
+detail = "crab_underwater rows: underwater_cave.npc-spawns.toml lines 7 (1:28,47), 8 (1:31,46), 9 (1:32,44), 10 (1:37,45), 11 (1:39,47), 12 (1:40,44); mogre_camp.npc-spawns.toml lines 11 (1:33,48) and 12 (1:33,50). All 8 match. No hundred_pirate_giant_crab row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-pirate-giant-crab-2"
+claim_hash = "bbf2011797"
+result = "ok"
+detail = "underwater_cave.npc-spawns.toml line 5 is crab_underwater_cave at 2972,9516 (local 1:28,44); line 6 is crab_underwater_cave at 2978,9518 (1:34,46). No hundred_pirate_giant_crab_2 row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-pirate-giant-mudskipper"
+claim_hash = "f3e1832b00"
+result = "ok"
+detail = "mogre_camp.npc-spawns.toml lines 3-8 are mudskipper at 2948,9522 (1:4,50), 2949,9525 (1:5,53), 2951,9522 (1:7,50), 2952,9528 (1:8,56), 2953,9523 (1:9,51), 2954,9530 (1:10,58). All 6 match. No hundred_pirate_giant_mudskipper row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-pirate-giant-mudskipper-2"
+claim_hash = "cfc1298b47"
+result = "ok"
+detail = "mogre_camp.npc-spawns.toml line 9 is mudskipper_2 at 2949,9528 (local 1:5,56) and line 10 is mudskipper_2 at 2952,9525 (1:8,53). No hundred_pirate_giant_mudskipper_2 row in any Void data file. Working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

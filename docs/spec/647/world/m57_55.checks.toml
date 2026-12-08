@@ -1,0 +1,31 @@
+[[checks]]
+fact = "npc-pirate-pete"
+claim_hash = "f638a3abfd"
+result = "ok"
+detail = "Void port_phasmatys.npc-spawns.toml (working tree; e235f58 not checked out), line 55: { id = \"pirate_pete\", x = 3680, y = 3537 } -> local 32,17. It is the only pirate_pete row in this file; the other pirate_pete rows are in other areas (braindeath_island, recipe_for_disaster). Numbers checked: count 1, 32, 17, line 55 match. Void is later code; content match only, not 2011 evidence."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tortured-soul"
+claim_hash = "1caa8eb384"
+result = "ok"
+detail = "Void port_phasmatys.npc-spawns.toml (working tree; e235f58 not checked out): tortured_soul rows inside x 3648-3711, z 3520-3583 are lines 29-34 (six rows): (3654,3536)->6,16; (3657,3534)->9,14; (3666,3529)->18,9; (3668,3537)->20,17; (3672,3520)->24,0; (3673,3528)->25,8. Lines 27-28 are outside the square. Numbers checked: count 6, lines 29-34, all local coordinates match. Void is later code; content match only, not 2011 evidence."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ahoy-tortured-soul"
+claim_hash = "e07c77688e"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml (working-tree copy; pinned commit e235f58 not verified, Bash disabled). Lines 27-34 are tortured_soul rows (no ahoy_ name anywhere in the port_phasmatys dir). Rows inside the square x 3648-3711, z 3520-3583: line 29 (3654,3536)->local 6,16; line 30 (3657,3534)->9,14; line 31 (3666,3529)->18,9; line 32 (3668,3537)->20,17; line 33 (3672,3520)->24,0; line 34 (3673,3528)->25,8. Rows at lines 27-28 (z 3472, 3503) are outside the square. Rows have no level field. Numbers checked: 6,16 9,14 18,9 20,17 24,0 25,8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-deal-pete"
+claim_hash = "32bd5c2f55"
+result = "ok"
+detail = "void data/area/morytania/port_phasmatys/port_phasmatys.npc-spawns.toml (working-tree copy; pinned commit e235f58 not verified, Bash disabled). Line 55: { id = \"pirate_pete\", x = 3680, y = 3537 } -> local 32,17 inside the square; no deal_pete row in the port_phasmatys dir. No level field. Numbers checked: 32,17 match."
+checked = "2026-12-08"
+by = "haiku-5.5"

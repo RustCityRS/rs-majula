@@ -125,12 +125,77 @@ kind = "289"
 ref = "content/289/maps/n40_54.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-bat"
 kind = "void"
-ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-brother-galahad"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-captain-lawgof"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-galahad"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-goblin-dwarven-outpost"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-dwarven-outpost"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-dwarven-outpost-2"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lawgof2"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mcannon-goblin1"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mcannonguard1"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mcannonguard2"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-stankers"
+kind = "void"
+ref = "data/quest/members/dwarf_cannon/dwarven_outpost.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-hammer"
 kind = "void"
 ref = "data/quest/members/dwarf_cannon/dwarven_outpost.item-spawns.toml@e235f58"
 
@@ -244,155 +309,167 @@ impl = "content/647/maps/l40_54.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 +1]; 289 [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 +1]"
-sources = ["s289-n"]
+claim = "Spawns of bat inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 +1]"
+sources = ["s289-n", "void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
 impl = "content/647/maps/n40_54.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 7 at [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 +1]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-brother-galahad"
 section = "spawns"
-claim = "Spawns of brother_galahad: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:52,18]; 289 [0:52,18]"
-sources = ["s289-n"]
+claim = "Spawns of brother_galahad inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:52,18]"
+sources = ["s289-n", "void-npc-brother-galahad"]
 status = "gap"
 see = "npcs/brother_galahad"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-captain-lawgof"
 section = "spawns"
-claim = "Spawns of captain_lawgof: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,4]"
-sources = ["void-npc"]
+claim = "Spawns of captain_lawgof inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,4 (line 6)]. The 289 map file for this square has no spawn named captain_lawgof"
+sources = ["s289-n", "void-npc-captain-lawgof"]
 status = "gap"
 see = "npcs/captain_lawgof"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-galahad"
 section = "spawns"
-claim = "Spawns of galahad: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,18]"
-sources = ["void-npc"]
+claim = "Spawns of galahad inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,18 (line 7)]. The 289 map file for this square has no spawn named galahad; it has rows named brother_galahad (not galahad) at level:x,z [0:52,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-galahad"]
 status = "gap"
 see = "npcs/galahad"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-giant-bat"
 section = "spawns"
-claim = "Spawns of giant_bat: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 +1]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,25 (line 82) 12,16 (line 83) 18,20 (line 84) 26,17 (line 85) 31,23 (line 86) 32,28 (line 87) 34,18 (line 88)]. The 289 map file for this square has no spawn named giant_bat; it has rows named bat (not giant_bat) at level:x,z [0:11,25 0:12,16 0:18,20 0:26,17 0:31,23 0:32,28 0:34,18] (7 rows in the file)"
+sources = ["s289-n", "void-npc-giant-bat"]
 status = "gap"
 see = "npcs/giant_bat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-goblin-dwarven-outpost"
 section = "spawns"
-claim = "Spawns of goblin_dwarven_outpost: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:4,0]"
-sources = ["void-npc"]
+claim = "Spawns of goblin_dwarven_outpost inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,0 (line 11)]. The 289 map file for this square has no spawn named goblin_dwarven_outpost; it has rows named mcannonguard (not goblin_dwarven_outpost) at level:x,z [0:4,0 0:12,0] (2 rows in the file)"
+sources = ["s289-n", "void-npc-goblin-dwarven-outpost"]
 status = "gap"
 see = "npcs/goblin_dwarven_outpost"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-dwarven-outpost"
 section = "spawns"
-claim = "Spawns of guard_dwarven_outpost: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,0]"
-sources = ["void-npc"]
+claim = "Spawns of guard_dwarven_outpost inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,0 (line 9)]. The 289 map file for this square has no spawn named guard_dwarven_outpost; it has rows named mcannonguard (not guard_dwarven_outpost) at level:x,z [0:4,0 0:12,0] (2 rows in the file)"
+sources = ["s289-n", "void-npc-guard-dwarven-outpost"]
 status = "gap"
 see = "npcs/guard_dwarven_outpost"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-dwarven-outpost-2"
 section = "spawns"
-claim = "Spawns of guard_dwarven_outpost_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:0,0]"
-sources = ["void-npc"]
+claim = "Spawns of guard_dwarven_outpost_2 inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,0 (line 10)]. The 289 map file for this square has no spawn named guard_dwarven_outpost_2"
+sources = ["s289-n", "void-npc-guard-dwarven-outpost-2"]
 status = "gap"
 see = "npcs/guard_dwarven_outpost_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lawgof2"
 section = "spawns"
-claim = "Spawns of lawgof2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:7,4]; 289 [0:11,7]"
-sources = ["s289-n"]
+claim = "Spawns of lawgof2 inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,7]"
+sources = ["s289-n", "void-npc-lawgof2"]
 status = "gap"
 see = "npcs/lawgof2"
 impl = "content/647/maps/n40_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:11,7; 647 spawns not in 289: 0:7,4"
+note = "ours (647 spawn file, impl): 1 at [0:7,4]; IMPL GAP: 289 spawns not in 647: 0:11,7; 647 spawns not in 289: 0:7,4"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannon-goblin1"
 section = "spawns"
-claim = "Spawns of mcannon_goblin1: 647 file 1. Tiles (level:x,z): 647 [0:4,0]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mcannon_goblin1; it has rows named mcannonguard (not mcannon_goblin1) at level:x,z [0:4,0 0:12,0] (2 rows in the file). Void's spawn rows for this square have no row named mcannon_goblin1; it has rows named goblin_dwarven_outpost (not mcannon_goblin1) at Void local x,z (level: prefix only where the Void row has a level field) [4,0 (line 11)]"
+sources = ["s289-n", "void-npc-mcannon-goblin1"]
 status = "gap"
 see = "npcs/mcannon_goblin1"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:4,0]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard"
 section = "spawns"
-claim = "Spawns of mcannonguard: 647 file 0, 289 2. Tiles (level:x,z): 647 none; 289 [0:4,0 0:12,0]"
+claim = "Spawns of mcannonguard inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:4,0 0:12,0]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mcannonguard"
-note = "IMPL GAP: 289 spawns not in 647: 0:4,0 0:12,0"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:4,0 0:12,0"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard1"
 section = "spawns"
-claim = "Spawns of mcannonguard1: 647 file 1. Tiles (level:x,z): 647 [0:12,0]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mcannonguard1; it has rows named mcannonguard (not mcannonguard1) at level:x,z [0:4,0 0:12,0] (2 rows in the file). Void's spawn rows for this square have no row named mcannonguard1; it has rows named guard_dwarven_outpost (not mcannonguard1) at Void local x,z (level: prefix only where the Void row has a level field) [12,0 (line 9)]"
+sources = ["s289-n", "void-npc-mcannonguard1"]
 status = "gap"
 see = "npcs/mcannonguard1"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,0]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcannonguard2"
 section = "spawns"
-claim = "Spawns of mcannonguard2: 647 file 1. Tiles (level:x,z): 647 [0:0,0]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mcannonguard2. Void's spawn rows for this square have no row named mcannonguard2; it has rows named guard_dwarven_outpost_2 (not mcannonguard2) at Void local x,z (level: prefix only where the Void row has a level field) [0,0 (line 10)]"
+sources = ["s289-n", "void-npc-mcannonguard2"]
 status = "gap"
 see = "npcs/mcannonguard2"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:0,0]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:50,23 0:51,19 0:54,22]; 289 [0:50,23 0:51,19 0:54,22]; Void [0:50,23 0:51,19 0:54,22]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:50,23 0:51,19 0:54,22]; Void local x,z (level: prefix only where the Void row has a level field) [50,23 (line 3) 51,19 (line 5) 54,22 (line 4)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:50,23 0:51,19 0:54,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-stankers"
 section = "spawns"
-claim = "Spawns of stankers: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:15,30]; 289 [0:15,30]; Void [0:15,30]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of stankers inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:15,30]; Void local x,z (level: prefix only where the Void row has a level field) [15,30 (line 8)]"
+sources = ["s289-n", "void-npc-stankers"]
 status = "gap"
 see = "npcs/stankers"
 impl = "content/647/maps/n40_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-hammer"
 section = "spawns"
-claim = "Ground spawns of hammer: 647 0, Void 1. 647 has none; Void [0:19,7] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of hammer inside this mapsquare (world x 2560-2623, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,7 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-hammer"]
 status = "gap"
 see = "items/hammer"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:19,7"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:19,7"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

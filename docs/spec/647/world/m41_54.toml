@@ -85,14 +85,39 @@ kind = "cache"
 ref = "loc:oaktree"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n41_54.jm2"
+
+[[sources]]
+id = "void-npc-forester-mcgrubors-wood"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-guard-dog"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-guarddog"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-mcgruborforester"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pillory-tramp-thrower-seers"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tramp-mcgrubors-wood"
+kind = "void"
+ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -100,7 +125,7 @@ kind = "289"
 ref = "content/289/maps/o41_54.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-dwellberries"
 kind = "void"
 ref = "data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.item-spawns.toml@e235f58"
 
@@ -196,68 +221,72 @@ impl = "content/647/maps/l41_54.jm2:1"
 [[facts]]
 id = "npc-forester-mcgrubors-wood"
 section = "spawns"
-claim = "Spawns of forester_mcgrubors_wood: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,12]"
-sources = ["void-npc"]
+claim = "Spawns of forester_mcgrubors_wood inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,12 (line 2)]. The 289 map file for this square has no spawn named forester_mcgrubors_wood; it has rows named mcgruborforester (not forester_mcgrubors_wood) at level:x,z [0:24,13 0:25,12 0:26,12 0:27,13] (4 rows in the file)"
+sources = ["s289-n", "void-npc-forester-mcgrubors-wood"]
 status = "gap"
 see = "npcs/forester_mcgrubors_wood"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guard-dog"
 section = "spawns"
-claim = "Spawns of guard_dog: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:1,46 0:4,28 0:5,19 0:7,16 0:12,47 0:21,32 +5]"
-sources = ["void-npc"]
+claim = "Spawns of guard_dog inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,46 (dog.npc-spawns.toml:80) 4,28 (dog.npc-spawns.toml:78) 5,19 (mcgrubors_wood.npc-spawns.toml:4) 7,16 (dog.npc-spawns.toml:79) 12,47 (dog.npc-spawns.toml:81) 21,32 (dog.npc-spawns.toml:87) 35,22 (dog.npc-spawns.toml:82) 41,15 (dog.npc-spawns.toml:83) 42,50 (dog.npc-spawns.toml:85) 45,32 (dog.npc-spawns.toml:84) 50,48 (dog.npc-spawns.toml:86)]. The 289 map file for this square has no spawn named guard_dog; it has rows named guarddog (not guard_dog) at level:x,z [0:1,46 0:4,28 0:7,16 0:12,47 0:21,32 0:35,22 0:41,15 0:42,50 0:45,32 0:50,48] (10 rows in the file)"
+sources = ["s289-n", "void-npc-guard-dog"]
 status = "gap"
 see = "npcs/guard_dog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-guarddog"
 section = "spawns"
-claim = "Spawns of guarddog: 647 file 11, 289 10. Tiles (level:x,z): 647 [0:1,46 0:4,28 0:5,19 0:7,16 0:12,47 0:21,32 +5]; 289 [0:1,46 0:4,28 0:7,16 0:12,47 0:21,32 0:35,22 +4]"
-sources = ["s289-n"]
+claim = "Spawns of guarddog inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): 289 10. Tiles: 289 level:x,z [0:1,46 0:4,28 0:7,16 0:12,47 0:21,32 0:35,22 +4]"
+sources = ["s289-n", "void-npc-guarddog"]
 status = "gap"
 see = "npcs/guarddog"
 impl = "content/647/maps/n41_54.jm2:1"
-note = "647 spawns not in 289: 0:5,19"
+note = "ours (647 spawn file, impl): 11 at [0:1,46 0:4,28 0:5,19 0:7,16 0:12,47 0:21,32 +5]; 647 spawns not in 289: 0:5,19"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mcgruborforester"
 section = "spawns"
-claim = "Spawns of mcgruborforester: 647 file 1, 289 4. Tiles (level:x,z): 647 [0:26,12]; 289 [0:24,13 0:25,12 0:26,12 0:27,13]"
-sources = ["s289-n"]
+claim = "Spawns of mcgruborforester inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:24,13 0:25,12 0:26,12 0:27,13]"
+sources = ["s289-n", "void-npc-mcgruborforester"]
 status = "gap"
 see = "npcs/mcgruborforester"
 impl = "content/647/maps/n41_54.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:24,13 0:25,12 0:27,13"
+note = "ours (647 spawn file, impl): 1 at [0:26,12]; IMPL GAP: 289 spawns not in 647: 0:24,13 0:25,12 0:27,13"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pillory-tramp-thrower-seers"
 section = "spawns"
-claim = "Spawns of pillory_tramp_thrower_seers: 647 file 1. Tiles (level:x,z): 647 [0:59,28]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named pillory_tramp_thrower_seers. Void's spawn rows for this square have no row named pillory_tramp_thrower_seers; it has rows named tramp_mcgrubors_wood (not pillory_tramp_thrower_seers) at Void local x,z (level: prefix only where the Void row has a level field) [59,28 (line 3)]"
+sources = ["s289-n", "void-npc-pillory-tramp-thrower-seers"]
 status = "gap"
 see = "npcs/pillory_tramp_thrower_seers"
 impl = "content/647/maps/n41_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:59,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tramp-mcgrubors-wood"
 section = "spawns"
-claim = "Spawns of tramp_mcgrubors_wood: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:59,28]"
-sources = ["void-npc"]
+claim = "Spawns of tramp_mcgrubors_wood inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [59,28 (line 3)]. The 289 map file for this square has no spawn named tramp_mcgrubors_wood"
+sources = ["s289-n", "void-npc-tramp-mcgrubors-wood"]
 status = "gap"
 see = "npcs/tramp_mcgrubors_wood"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-dwellberries"
 section = "spawns"
-claim = "Ground spawns of dwellberries: 647 0, 289 5, Void 5. 647 has none; 289 [0:9,40 0:14,23 0:21,42 0:40,20 0:43,38]; Void [0:9,40 0:14,23 0:21,42 0:40,20 0:43,38] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of dwellberries inside this mapsquare (world x 2624-2687, z 3456-3519; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:9,40 0:14,23 0:21,42 0:40,20 0:43,38]; Void local x,z (level: prefix only where the Void row has a level field) [9,40 (line 6) 14,23 (line 5) 21,42 (line 7) 40,20 (line 3) 43,38 (line 4)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-dwellberries"]
 status = "gap"
 see = "items/dwellberries"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,40 0:14,23 0:21,42 0:40,20 0:43,38"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:9,40 0:14,23 0:21,42 0:40,20 0:43,38"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

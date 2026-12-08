@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-simon-wilderness"
+claim_hash = "8bf8f2bee6"
+result = "ok"
+detail = "Void wilderness.npc-spawns.toml line 250: { id = \"simon_wilderness\", x = 3236, y = 3600 }, the only simon_wilderness row in the file. Local x,z = 36,16 (3236-3200, 3600-3584). The row has no level field. Numbers: 1 spawn, tile 36,16, line 250, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "8fee08e713"
+result = "ok"
+detail = "289 content/289/maps/o50_56.jm2 lines 1-15 are all 'level x z: bones 1' with level 0: 0 32 21, 0 33 21, 0 34 24, 0 35 19, 0 35 21, 0 35 23, 0 36 20, 0 37 19, 0 37 20, 0 37 27, 0 38 19, 0 39 20, 0 39 22, 0 44 27, 0 46 31. That is 15 spawns, matching '289 15' and the listed tiles. Void item-spawns.toml lines 103-117 are bones rows with delay = 100 and world coordinates; minus 3200/3584 they give local 36,20 (105), 37,19 (106), 37,20 (104), 39,20 (103), 39,22 (108), 32,21 (111), 33,21 (110), 34,24 (114), 35,19 (109), 35,21 (112), 35,23 (113), 37,27 (115), 38,19 (107), 44,27 (116), 46,31 (117). That is 15 spawns, all matching the claim's line numbers and tiles, with delay 100 on every row. Numbers checked: 289 15, Void 15, delay 100, all 15 tiles, all line numbers. All in bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"

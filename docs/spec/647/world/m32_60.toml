@@ -65,7 +65,92 @@ kind = "cache"
 ref = "loc:snow1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-enchanted-bucket"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-enchanted-bucket-2"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-moonclan-monk2"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka2"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka3"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka4"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka5"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lunar-suqka6"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-meteora"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-quest-lunar-magic-bucket1"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-quest-lunar-magic-bucket2"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah-2"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah-3"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah-4"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah-5"
+kind = "void"
+ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-suqah-6"
 kind = "void"
 ref = "data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml@e235f58"
 
@@ -143,170 +228,188 @@ impl = "content/647/maps/l32_60.jm2:1"
 [[facts]]
 id = "npc-enchanted-bucket"
 section = "spawns"
-claim = "Spawns of enchanted_bucket: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:37,50]"
-sources = ["void-npc"]
+claim = "Spawns of enchanted_bucket inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,50 (line 19)]"
+sources = ["void-npc-enchanted-bucket"]
 status = "gap"
 see = "npcs/enchanted_bucket"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-enchanted-bucket-2"
 section = "spawns"
-claim = "Spawns of enchanted_bucket_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,49]"
-sources = ["void-npc"]
+claim = "Spawns of enchanted_bucket_2 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,49 (line 20)]"
+sources = ["void-npc-enchanted-bucket-2"]
 status = "gap"
 see = "npcs/enchanted_bucket_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lunar-moonclan-monk2"
 section = "spawns"
-claim = "Spawns of lunar_moonclan_monk2: 647 file 1. Tiles (level:x,z): 647 [0:34,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_moonclan_monk2; it has rows named meteora (not lunar_moonclan_monk2) at Void local x,z (level: prefix only where the Void row has a level field) [34,54 (line 10)]"
+sources = ["void-npc-lunar-moonclan-monk2"]
+status = "gap"
 see = "npcs/lunar_moonclan_monk2"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka"
 section = "spawns"
-claim = "Spawns of lunar_suqka: 647 file 1. Tiles (level:x,z): 647 [0:31,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka; it has rows named suqah (not lunar_suqka) at Void local x,z (level: prefix only where the Void row has a level field) [31,42 (line 22)]"
+sources = ["void-npc-lunar-suqka"]
+status = "gap"
 see = "npcs/lunar_suqka"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka2"
 section = "spawns"
-claim = "Spawns of lunar_suqka2: 647 file 1. Tiles (level:x,z): 647 [0:22,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka2; it has rows named suqah_2 (not lunar_suqka2) at Void local x,z (level: prefix only where the Void row has a level field) [22,38 (line 31)]"
+sources = ["void-npc-lunar-suqka2"]
+status = "gap"
 see = "npcs/lunar_suqka2"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka3"
 section = "spawns"
-claim = "Spawns of lunar_suqka3: 647 file 1. Tiles (level:x,z): 647 [0:58,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka3; it has rows named suqah_3 (not lunar_suqka3) at Void local x,z (level: prefix only where the Void row has a level field) [58,26 (line 34)]"
+sources = ["void-npc-lunar-suqka3"]
+status = "gap"
 see = "npcs/lunar_suqka3"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:58,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka4"
 section = "spawns"
-claim = "Spawns of lunar_suqka4: 647 file 1. Tiles (level:x,z): 647 [0:16,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka4; it has rows named suqah_4 (not lunar_suqka4) at Void local x,z (level: prefix only where the Void row has a level field) [16,40 (line 37)]"
+sources = ["void-npc-lunar-suqka4"]
+status = "gap"
 see = "npcs/lunar_suqka4"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka5"
 section = "spawns"
-claim = "Spawns of lunar_suqka5: 647 file 1. Tiles (level:x,z): 647 [0:27,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka5; it has rows named suqah_5 (not lunar_suqka5) at Void local x,z (level: prefix only where the Void row has a level field) [27,46 (line 41)]"
+sources = ["void-npc-lunar-suqka5"]
+status = "gap"
 see = "npcs/lunar_suqka5"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lunar-suqka6"
 section = "spawns"
-claim = "Spawns of lunar_suqka6: 647 file 1. Tiles (level:x,z): 647 [0:53,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named lunar_suqka6; it has rows named suqah_6 (not lunar_suqka6) at Void local x,z (level: prefix only where the Void row has a level field) [53,31 (line 44)]"
+sources = ["void-npc-lunar-suqka6"]
+status = "gap"
 see = "npcs/lunar_suqka6"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-meteora"
 section = "spawns"
-claim = "Spawns of meteora: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,54]"
-sources = ["void-npc"]
+claim = "Spawns of meteora inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,54 (line 10)]"
+sources = ["void-npc-meteora"]
 status = "gap"
 see = "npcs/meteora"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-quest-lunar-magic-bucket1"
 section = "spawns"
-claim = "Spawns of quest_lunar_magic_bucket1: 647 file 1. Tiles (level:x,z): 647 [0:37,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named quest_lunar_magic_bucket1; it has rows named enchanted_bucket (not quest_lunar_magic_bucket1) at Void local x,z (level: prefix only where the Void row has a level field) [37,50 (line 19)]"
+sources = ["void-npc-quest-lunar-magic-bucket1"]
+status = "gap"
 see = "npcs/quest_lunar_magic_bucket1"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:37,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-quest-lunar-magic-bucket2"
 section = "spawns"
-claim = "Spawns of quest_lunar_magic_bucket2: 647 file 1. Tiles (level:x,z): 647 [0:42,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares) have no row named quest_lunar_magic_bucket2; it has rows named enchanted_bucket_2 (not quest_lunar_magic_bucket2) at Void local x,z (level: prefix only where the Void row has a level field) [42,49 (line 20)]"
+sources = ["void-npc-quest-lunar-magic-bucket2"]
+status = "gap"
 see = "npcs/quest_lunar_magic_bucket2"
 impl = "content/647/maps/n32_60.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-suqah"
 section = "spawns"
-claim = "Spawns of suqah: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,42]"
-sources = ["void-npc"]
+claim = "Spawns of suqah inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,42 (line 22)]"
+sources = ["void-npc-suqah"]
 status = "gap"
 see = "npcs/suqah"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-suqah-2"
 section = "spawns"
-claim = "Spawns of suqah_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,38]"
-sources = ["void-npc"]
+claim = "Spawns of suqah_2 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,38 (line 31)]"
+sources = ["void-npc-suqah-2"]
 status = "gap"
 see = "npcs/suqah_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-suqah-3"
 section = "spawns"
-claim = "Spawns of suqah_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:58,26]"
-sources = ["void-npc"]
+claim = "Spawns of suqah_3 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [58,26 (line 34)]"
+sources = ["void-npc-suqah-3"]
 status = "gap"
 see = "npcs/suqah_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-suqah-4"
 section = "spawns"
-claim = "Spawns of suqah_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,40]"
-sources = ["void-npc"]
+claim = "Spawns of suqah_4 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,40 (line 37)]"
+sources = ["void-npc-suqah-4"]
 status = "gap"
 see = "npcs/suqah_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-suqah-5"
 section = "spawns"
-claim = "Spawns of suqah_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,46]"
-sources = ["void-npc"]
+claim = "Spawns of suqah_5 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,46 (line 41)]"
+sources = ["void-npc-suqah-5"]
 status = "gap"
 see = "npcs/suqah_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-suqah-6"
 section = "spawns"
-claim = "Spawns of suqah_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,31]"
-sources = ["void-npc"]
+claim = "Spawns of suqah_6 inside this mapsquare (world x 2048-2111, z 3840-3903; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,31 (line 44)]"
+sources = ["void-npc-suqah-6"]
 status = "gap"
 see = "npcs/suqah_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

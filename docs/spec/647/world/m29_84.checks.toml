@@ -1,0 +1,39 @@
+[[checks]]
+fact = "npc-egg-launcher-barbarian-assault"
+claim_hash = "465bd2e6d3"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml line 2: { id = 'egg_launcher_barbarian_assault', x = 1877, y = 5410 }. Local x 1877-1856 = 21, z 5410-5376 = 34. Only in-bounds egg row: line 3 (y 5474) and line 4 (y 5474) are outside z 5376-5439. Numbers checked: count 1, 21, 34, line 2. Read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-attack-barbarian-assault"
+claim_hash = "f2f38eb1e6"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml line 5: { id = 'major_attack_barbarian_assault', x = 1889, y = 5401 }. Local 1889-1856 = 33, 5401-5376 = 25. Line 6 (y 5477) is outside. Numbers checked: count 1, 33, 25, line 5. Read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-collect-barbarian-assault"
+claim_hash = "2ca156255b"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml line 7: { id = 'major_collect_barbarian_assault', x = 1883, y = 5401 }. Local 1883-1856 = 27, 5401-5376 = 25. Line 8 (y 5477) is outside. Numbers checked: count 1, 27, 25, line 7. Read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-defend-barbarian-assault"
+claim_hash = "aa46ce3758"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml line 9: { id = 'major_defend_barbarian_assault', x = 1892, y = 5401 }. Local 1892-1856 = 36, 5401-5376 = 25. Line 10 (y 5466) is outside. Numbers checked: count 1, 36, 25, line 9. Read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-major-heal-barbarian-assault"
+claim_hash = "ec74a71eae"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault.npc-spawns.toml line 11: { id = 'major_heal_barbarian_assault', x = 1886, y = 5401 }. Local 1886-1856 = 30, 5401-5376 = 25. Line 12 (y 5466) is outside. Numbers checked: count 1, 30, 25, line 11. Read from working tree, not confirmed at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"

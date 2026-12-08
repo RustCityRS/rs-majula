@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-sergeant-damien"
+claim_hash = "9c04175993"
+result = "ok"
+detail = "Void data/activity/event/random/drill_demon/drill_demon.npc-spawns.toml (e235f58): exactly one sergeant_damien row, line 2, { id = \"sergeant_damien\", x = 3163, y = 4818 }. Square origin is 3136,4800, so local x = 3163-3136 = 27 and local z = 4818-4800 = 18, giving [27,18]. Count 1 matches. The row has no level field, so no level prefix is needed. Numbers checked: 1, 27, 18, line 2, all matching. Void code is not wiki or dated media, so no source-late test applies. Caveat: read from the working-tree copy, since Bash was unavailable to check the pinned e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-macro-drilldemon"
+claim_hash = "aa7b830945"
+result = "ok"
+detail = "void data/activity/event/random/drill_demon/drill_demon.npc-spawns.toml@e235f58 (read from the working tree; the void clone's main ref is still at e235f58): the file has one row, line 2: { id = \"sergeant_damien\", x = 3163, y = 4818 }. No row is named macro_drilldemon. Local x = 3163-3136 = 27 and local z = 4818-4800 = 18, where 3136 = 49*64 and 4800 = 75*64 are the square origin, not values from the source. The row has no level field, so no level prefix. Numbers checked: 3136, 3199, 4800, 4863 (square bounds, not in the source), 27, 18, line 2. Void source is later code, judged on the code only."
+checked = "2026-12-08"
+by = "haiku-5.5"

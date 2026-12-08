@@ -1,0 +1,233 @@
+[[checks]]
+fact = "npc-black-demon"
+claim_hash = "84741753fc"
+result = "ok"
+detail = "void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml lines 471-474 (black_demon): (3157,5522) (3157,5529) (3166,5524) (3170,5527) = local (21,18) (21,25) (30,20) (34,23); 4 rows in square, no level field. Claim numbers: 4, 21,18, 21,25, 30,20, 34,23, lines 471-474 all match. Void code, not 2011; judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bronze-dragon"
+claim_hash = "26669abbfd"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 102-104 (bronze_dragon): (3141,5513) (3147,5513) (3181,5556) = local (5,9) (11,9) (45,52); 3 rows in square. Claim numbers: 3, 102, 103, 104, 5,9, 11,9, 45,52 all match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88"
+claim_hash = "fabd579f3b"
+result = "ok"
+detail = "void data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml lines 3,5,6,11,14,16,17,18 (dagannoth_waterbirth_range_88) are in square: local (9,53) (11,53) (11,55) (18,58) (20,56) (21,45) (22,42) (24,43); count 8. Other rows of this id are at x 1812-2550, outside the square. Claim numbers: 8, lines 3,11,14,16,17,18,5,6 and all tiles match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dagannoth-waterbirth-range-88-2"
+claim_hash = "a36b8bfc34"
+result = "ok"
+detail = "void dagannoth.npc-spawns.toml lines 4,7,8,9,10,12,13,15 (dagannoth_waterbirth_range_88_2) are in square: local (10,55) (11,58) (17,50) (17,54) (18,50) (19,57) (19,58) (21,43); count 8. Claim numbers: 8, lines 4,7,8,9,10,12,13,15 and all tiles match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dust-devil"
+claim_hash = "7e6d754897"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 116-123 (dust_devil): (3166,5513) (3167,5517) (3170,5512) (3175,5514) (3177,5523) (3178,5521) (3179,5528) (3180,5517) = local (30,9) (31,13) (34,8) (39,10) (41,19) (42,17) (43,24) (44,13); count 8. Claim numbers: 8, lines 116-123, all tiles match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earth-warrior"
+claim_hash = "1f22a5b266"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 61-68 (earth_warrior): (3139,5529) (3141,5526) (3141,5531) (3143,5524) (3145,5534) (3149,5531) (3150,5520) (3150,5526) = local (3,25) (5,22) (5,27) (7,20) (9,30) (13,27) (14,16) (14,22); count 8. Claim numbers: 8, lines 61-68, all tiles match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-elemental"
+claim_hash = "a94897ea7e"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml lines 29-36 (fire_elemental): (3182,5555) (3185,5561) (3187,5556) (3188,5563) (3190,5555) (3191,5562) (3192,5555) (3192,5558) = local (46,51) (49,57) (51,52) (52,59) (54,51) (55,58) (56,51) (56,54); count 8. Claim numbers: 8, lines 29-36, all tiles match. Void code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-crypt-rat-chaos-tunnels"
+claim_hash = "e8be9ad341"
+result = "ok"
+detail = "Void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml@e235f58 lines 249 (x=3186,y=5514 -> local 50,10) and 250 (x=3190,y=5510 -> local 54,6). Count 2. Lines 251-255 are at x>=3269, outside the square. Numbers checked: 2, 50, 10, 54, 6, lines 249/250, bounds 3136-3199 / 5504-5567 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-crypt-rat-chaos-tunnels-2"
+claim_hash = "88bbc64391"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 line 289 (x=3191,y=5513 -> local 55,9) and line 290 (x=3193,y=5510 -> local 57,6). Count 2. Lines 291-292 are at x>=3274, outside the square. Numbers checked: 2, 55, 9, 57, 6, lines 289/290 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-crypt-rat-chaos-tunnels-3"
+claim_hash = "ef8c1d584e"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 line 293 (x=3187,y=5510 -> local 51,6). Count 1. Line 294 (x=3268) and later are outside the square. Numbers checked: 1, 51, 6, line 293 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-infernal-mage-white"
+claim_hash = "b965d9007e"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 159 (x=3189,y=5523 -> local 53,19), 160 (x=3191,y=5532 -> 55,28), 161 (x=3193,y=5530 -> 57,26), 162 (x=3196,y=5525 -> 60,21). Count 4. Line 163 (x=3239) is outside the square. Numbers checked: 4, 53, 19, 55, 28, 57, 26, 60, 21, lines 159-162 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nechryael"
+claim_hash = "7b0deccdb0"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml@e235f58 lines 109-114: (3165,5557 -> 29,53), (3167,5554 -> 31,50), (3168,5557 -> 32,53), (3171,5558 -> 35,54), (3171,5561 -> 35,57), (3173,5556 -> 37,52). Count 6, all inside the square. Numbers checked: 6, all twelve coordinates, lines 109-114 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth"
+claim_hash = "2171b3e4b3"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 line 115: { id = 'turoth', x = 3154, y = 5538 } gives local 18,34 (y is z; 3154-3136=18, 5538-5504=34). It is the only turoth row, so Void 1 matches. No level field, so no prefix. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds from mapsquare 49,86 = 49*64, 86*64; not stated in the file, and the row lies inside them), 1, 18, 34, 115. All match except the bounds, which are the square definition, not a source statement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-chaos-tunnels"
+claim_hash = "5d59ac6d83"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 line 130: x=3157,y=5537 gives 21,33; line 131: x=3161,y=5539 gives 25,35. Both rows are inside the square, so Void 2 matches. No level field. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds from 49*64, 86*64, not stated in the file), 2, 21, 33, 130, 25, 35, 131. All match except the bounds, which are the square definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-83"
+claim_hash = "3ec26aacf1"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 lines 125-129: 125 x=3153,y=5536 gives 17,32; 126 x=3159,y=5539 gives 23,35; 127 x=3164,y=5537 gives 28,33; 128 x=3166,y=5540 gives 30,36; 129 x=3167,y=5537 gives 31,33. All five are inside the square, so Void 5 matches. No level field. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds, not stated in the file), 5, 17, 32, 125, 23, 35, 126, 28, 33, 127, 30, 36, 128, 31, 129. All match except the bounds, which are the square definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-87"
+claim_hash = "5aee1400a9"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 line 124: { id = 'turoth_level_87', x = 3165, y = 5538 } gives 29,34. It is the only turoth_level_87 row, so Void 1 matches. No level field. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds, not stated in the file), 1, 29, 34, 124. All match except the bounds, which are the square definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend"
+claim_hash = "64b16e7127"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 lines 297-306, all inside the square: 297 3173,5543 gives 37,39; 298 3176,5542 gives 40,38; 299 3177,5545 gives 41,41; 300 3178,5541 gives 42,37; 301 3185,5547 gives 49,43; 302 3186,5541 gives 50,37; 303 3189,5547 gives 53,43; 304 3190,5542 gives 54,38; 305 3191,5544 gives 55,40; 306 3193,5546 gives 57,42. Count 10 matches Void 10. No level field. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds, not stated in the file), 10, and the ten tile pairs, all match. The bounds are the square definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-warrior-kite"
+claim_hash = "795c4987e4"
+result = "ok"
+detail = "void chaos_tunnels.npc-spawns.toml@e235f58 lines 380-382 are inside the square: 380 3188,5530 gives 52,26; 381 3193,5522 gives 57,18; 382 3196,5531 gives 60,27. Lines 383-393 are outside it (x 3211 or more, or z 5471-5510, or x 3216-3236 with x above 3199), so Void 3 matches. No level field. Numbers in claim: 3136, 3199, 5504, 5567 (square bounds, not stated in the file), 3, 52, 26, 380, 57, 18, 381, 60, 27, 382. All match except the bounds, which are the square definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter"
+claim_hash = "218e321aac"
+result = "ok"
+detail = "dagannoth.npc-spawns.toml lines 3,5,6,11,14,16,17,18 are dagannoth_waterbirth_range_88 at world 3145/5557, 3147/5557, 3147/5559, 3154/5562, 3156/5560, 3157/5549, 3158/5546, 3160/5547, which are local 9,53 11,53 11,55 18,58 20,56 21,45 22,42 24,43. No dungeon_dagganoth_lighter row in the file. No level fields. Only 8 in-bounds rows of that id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dungeon-dagganoth-lighter-deeper"
+claim_hash = "26c8a92de5"
+result = "ok"
+detail = "dagannoth.npc-spawns.toml lines 4,7,8,9,10,12,13,15 are dagannoth_waterbirth_range_88_2 at world 3146/5559, 3147/5562, 3153/5554, 3153/5558, 3154/5554, 3155/5561, 3155/5562, 3157/5547, which are local 10,55 11,58 17,50 17,54 18,50 19,57 19,58 21,43. No dungeon_dagganoth_lighter_deeper row in the file. No level fields. Only 8 in-bounds rows of that id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earthwarrior"
+claim_hash = "c54c8ad0e2"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 61-68 are earth_warrior at world 3139/5529, 3141/5526, 3141/5531, 3143/5524, 3145/5534, 3149/5531, 3150/5520, 3150/5526, which are local 3,25 5,22 5,27 7,20 9,30 13,27 14,16 14,22. No earthwarrior row in the file. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elemental-fire"
+claim_hash = "d1f6f27e90"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 29-36 are fire_elemental at world 3182/5555, 3185/5561, 3187/5556, 3188/5563, 3190/5555, 3191/5562, 3192/5555, 3192/5558, which are local 46,51 49,57 51,52 52,59 54,51 55,58 56,51 56,54. No elemental_fire row in the file. No level fields."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-melee"
+claim_hash = "35c5a31a50"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 380-382 are zamorak_warrior_kite at world 3188/5530, 3193/5522, 3196/5531, which are local 52,26 57,18 60,27. The other zamorak_warrior_kite rows (lines 383-393) are at x>=3211, outside the square. No rc_zmi_melee row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-infernal-mage-3"
+claim_hash = "0f7ffcb2ea"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 159-162 are infernal_mage_white at world 3189/5523, 3191/5532, 3193/5530, 3196/5525, which are local 53,19 55,28 57,26 60,21. Line 163 (3239/5451) is outside the square. No slayer_infernal_mage_3 row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-nechryael"
+claim_hash = "03cadefd6b"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 109-114 are nechryael at world 3165/5557, 3167/5554, 3168/5557, 3171/5558, 3171/5561, 3173/5556, which are local 29,53 31,50 32,53 35,54 35,57 37,52. No slayer_nechryael row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-baby"
+claim_hash = "2f4baaffcf"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml lines 125-129 are turoth_level_83 at world 3153/5536, 3159/5539, 3164/5537, 3166/5540, 3167/5537, which are local 17,32 23,35 28,33 30,36 31,33. No slayer_turoth_baby row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-dad"
+claim_hash = "66d4223ea2"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml line 115 is turoth at world 3154/5538, which is local 18,34. It is the only turoth row in the square. No slayer_turoth_dad row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-mum"
+claim_hash = "889a18ebf2"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml line 124 is turoth_level_87 at world 3165/5538, which is local 29,34. No slayer_turoth_mum row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend-9078"
+claim_hash = "2b9ed23333"
+result = "ok"
+detail = "Read the Void working-tree file data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml, not the cited commit e235f58 (git show was unavailable in this session, so the commit was not checked). A grep for 'waterfiend' returns only lines 297-306, all with id = \"waterfiend\" and no level field; there is no waterfiend_9078 row. Numbers checked: bounds 3136/3199/5504/5567 (from the header, applied as local = world - 3136 / world - 5504); 10 rows; local tiles 37,39 40,38 41,41 42,37 49,43 50,37 53,43 54,38 55,40 57,42 all match (x 3173,3176,3177,3178,3185,3186,3189,3190,3191,3193 and z 5543,5542,5545,5541,5547,5541,5547,5542,5544,5546 minus 3136/5504). Name 9078 matches no row. Source is Void (later code), so no build-date check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

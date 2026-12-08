@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-death-troll-melee1"
+claim_hash = "90b0f4ff5c"
+result = "ok"
+detail = "289 content/289/maps/n44_57.jm2 line 9 is '0 40 35: death_troll_melee1'; grep finds no other death_troll_melee1 line, so count 1 and tile 0:40,35 match (local 40,35 = world 2856,3683, inside the square). 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee2"
+claim_hash = "be9aa74ec9"
+result = "ok"
+detail = "289 n44_57.jm2 line 1 '0 27 27: death_troll_melee2' and line 6 '0 34 34: death_troll_melee2'; count 2, tiles 0:27,27 and 0:34,34 match. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee3"
+claim_hash = "352f07a73e"
+result = "ok"
+detail = "289 n44_57.jm2 line 7 '0 36 29: death_troll_melee3'; only death_troll_melee3 line, count 1, tile 0:36,29 matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee4"
+claim_hash = "48573e8410"
+result = "ok"
+detail = "289 n44_57.jm2 line 4 '0 31 28: death_troll_melee4'; only death_troll_melee4 line, count 1, tile 0:31,28 matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee5"
+claim_hash = "544500998f"
+result = "ok"
+detail = "289 n44_57.jm2 line 5 '0 34 25: death_troll_melee5'; only death_troll_melee5 line, count 1, tile 0:34,25 matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee6"
+claim_hash = "3913c7469d"
+result = "ok"
+detail = "289 n44_57.jm2 line 3 '0 29 36: death_troll_melee6'; only death_troll_melee6 line, count 1, tile 0:29,36 matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee7"
+claim_hash = "f55565148d"
+result = "ok"
+detail = "289 n44_57.jm2 line 2 '0 27 34: death_troll_melee7'; only death_troll_melee7 line, count 1, tile 0:27,34 matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-stronghold-camp-guard"
+claim_hash = "eb466a1ccd"
+result = "ok"
+detail = "289 content/289/maps/n44_57.jm2 line 8: level 0, x 38, z 41, troll_stronghold_camp_guard; the only in-square entry with this name, so count 1 at [0:38,41] matches the claim. Later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-drunken-dwarfs-leg"
+claim_hash = "711c1522c3"
+result = "ok"
+detail = "void trollheim.npc-spawns.toml (working tree, not pinned to e235f58): line 8 drunken_dwarfs_leg x=2825 y=3681 -> local 9,33; count 1 in bounds. 289 n44_57.jm2 has no drunken_dwarfs_leg (grep: 9 spawn lines, none with that name). Frame origin 2816/3648 is not in the sources; conversion checked against Void world coords."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-my-arm-mountain-camp"
+claim_hash = "ae96e51e65"
+result = "ok"
+detail = "void mountain_camp.npc-spawns.toml: line 19 my_arm_mountain_camp x=2830 y=3697 -> 14,49; count 1 in bounds. 289 n44_57.jm2 has no my_arm_mountain_camp name. Frame origin 2816/3648 not in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-mountain-camp"
+claim_hash = "29a5d706c1"
+result = "ok"
+detail = "Void data/area/troll_country/mountain_camp/mountain_camp.npc-spawns.toml line 20: { id = \"tool_leprechaun_mountain_camp\", x = 2825, y = 3685 }. Local coords relative to the square origin (2816, 3648) are (9, 37). Only one tool_leprechaun_mountain_camp row exists in the file (count 1). Read from the working tree of ~/src/void; git was unavailable, so e235f58 was not checked directly. 289 content/289/maps/n44_57.jm2: grep for tool_leprechaun_mountain_camp returns no matches, which matches the claim's gap note. Void and 289 sources are exempt from the source-late rule."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels"
+claim_hash = "3b0ef7a214"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) lines 10, 14, 15 place mountain_troll_troll_stronghold_tunnels at 2843,3675 / 2850,3673 / 2850,3682 = local 27,27 / 34,25 / 34,34 (base 2816,3648): 3 spawns, matches. 289 n44_57.jm2 has no row with this name; death_troll_melee2 at 0 27 27 and 0 34 34 (2 rows), death_troll_melee5 at 0 34 25 (1 row), matches. Numbers checked: 3, 27, 27, 34, 25, 34, 34, 2, 1. 289 and Void are later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-2"
+claim_hash = "6eb65b0f98"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) lines 11, 12 place mountain_troll_troll_stronghold_tunnels_2 at 2843,3682 / 2845,3685 = local 27,34 / 29,37: 2 spawns, matches. 289 n44_57.jm2 has no row with this name; death_troll_melee7 at 0 27 34 (1 row), matches. Numbers checked: 2, 27, 34, 29, 37, 1. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-4"
+claim_hash = "816d8c63d0"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) line 16 places mountain_troll_troll_stronghold_tunnels_4 at 2852,3677 = local 36,29: 1 spawn, matches. 289 n44_57.jm2 has no row with this name; death_troll_melee3 at 0 36 29 (1 row), matches. Numbers checked: 1, 36, 29. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-5"
+claim_hash = "c4397b2c9c"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) line 13 places mountain_troll_troll_stronghold_tunnels_5 at 2847,3676 = local 31,28: 1 spawn, matches. 289 n44_57.jm2 has no row with this name; death_troll_melee4 at 0 31 28 (1 row), matches. Numbers checked: 1, 31, 28. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-6"
+claim_hash = "0b83cd5535"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) line 17 places mountain_troll_troll_stronghold_tunnels_6 at 2856,3683 = local 40,35: 1 spawn, matches. 289 n44_57.jm2 has no row with this name; death_troll_melee1 at 0 40 35 (1 row), matches. Numbers checked: 1, 40, 35. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm"
+claim_hash = "0176f8701a"
+result = "ok"
+detail = "289 n44_57.jm2 has no row named myarm (full file read, 9 rows, none named myarm). Void mountain_camp.npc-spawns.toml (working tree, not confirmed at e235f58) line 19 has my_arm_mountain_camp at 2830,3697 = local 14,49, the only row for this square with a similar name; no row named myarm. Numbers checked: 14, 49, line 19. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm-leprechaun"
+claim_hash = "63407dce04"
+result = "ok"
+detail = "289 n44_57.jm2 has no row named myarm_leprechaun (full file read). Void mountain_camp.npc-spawns.toml (working tree, not confirmed at e235f58) line 20 has tool_leprechaun_mountain_camp at 2825,3685 = local 9,37, matches. Numbers checked: 9, 37, line 20. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myarm-troll-deaddwarf-multi"
+claim_hash = "bd872eba28"
+result = "ok"
+detail = "289 n44_57.jm2 has no row named myarm_troll_deaddwarf_multi (full file read). Void trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) line 8 has drunken_dwarfs_leg at 2825,3681 = local 9,33, matches. Numbers checked: 9, 33, line 8. Later code, not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

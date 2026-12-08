@@ -1,0 +1,665 @@
+[[checks]]
+fact = "take-iron-mace"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) supports the take-from-ground default action but does not mention the backpack. Respawn time and full-inventory message are not judged: the claim says no source yet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-leather-gloves"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) supports the take-from-ground default action but does not mention the backpack. Respawn time and full-inventory message are not judged: the claim says no source yet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "92889574f6"
+result = "ok"
+detail = "289 n48_54.jm2 line 10 '0 24 33: banker1' and line 15 '0 26 36: banker1'. Count 2, tiles 0:24,33 and 0:26,36 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "608554f1b4"
+result = "ok"
+detail = "289 n48_54.jm2 line 11 '0 24 35: banker2' and line 12 '0 24 36: banker2'. Count 2, tiles 0:24,35 and 0:24,36 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalassistant5"
+claim_hash = "768d1eaf8a"
+result = "ok"
+detail = "289 n48_54.jm2 line 5 '0 9 55: generalassistant5'. Count 1, tile 0:9,55 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-generalshopkeeper5"
+claim_hash = "5c8477b9df"
+result = "ok"
+detail = "289 n48_54.jm2 line 4 '0 8 55: generalshopkeeper5'. Count 1, tile 0:8,55 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard1"
+claim_hash = "9d882a0f46"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 lines 6, 9, 19, 20, 21, 22 are guard1 at 0 13 62, 0 21 62, 0 37 57, 0 38 59, 0 42 56, 0 42 61. That is 6 spawns, matching the claimed count and tiles exactly. The file has 23 spawn lines in total (full file read). The 'ours: none' note is an implementation gap, not part of this claim, and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man2"
+claim_hash = "f114e0a200"
+result = "ok"
+detail = "289 n48_54.jm2 line 17: 0 28 55 man2 (1 spawn, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man3"
+claim_hash = "18d94ac04e"
+result = "ok"
+detail = "289 n48_54.jm2 lines 7, 13, 18: 0 20 54, 0 25 52, 0 29 53 (3 man3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-mace"
+claim_hash = "2bd0ba1939"
+result = "ok"
+detail = "289 content/289/maps/o48_54.jm2 line 2: '0 39 61: iron_mace 1' = level 0, local 39,61 (in-square), amount 1. Only 289 has it; Void edgeville.item-spawns.toml has no iron_mace."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-banker-2"
+claim_hash = "2bcaf178d2"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (working copy, not e235f58): two banker_2 rows in the square, line 16 at x3096,y3493 = local 24,37 and line 17 at x3097,y3494 = local 25,38; count 2 matches. 289 content/289/maps/n48_54.jm2 (full file): no spawn named banker_2 (289 uses banker1/banker2 with no underscore)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cockroach-drone"
+claim_hash = "4640c1cbb2"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (working copy, not e235f58): two cockroach_drone rows in the square, line 67 at x3077,y3461 = local 5,5 and line 68 at x3078,y3464 = local 6,8; count 2 matches. 289 content/289/maps/n48_54.jm2 (full file): no cockroach_drone spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doris-edgeville"
+claim_hash = "2954c467e9"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (working copy, not e235f58): one doris_edgeville row in the square, line 40 at x3079,y3492 = local 7,36 (3079-3072=7, 3492-3456=36); count 1 matches. 289 content/289/maps/n48_54.jm2 (full file): no spawn named doris_edgeville."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "00a292e537"
+result = "ok"
+detail = "Void: 2 giant_spider rows in square bounds: line 18 at 3135,3487 = local 63,31; line 19 at 3134,3483 = local 62,27. Count 2 matches. 289 n48_54.jm2: no spawn named giant_spider. Read from working tree; e235f58 not confirmed (git blocked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gjalp"
+claim_hash = "3607ab57b3"
+result = "ok"
+detail = "Void line 80 gjalp at 3089,3515 = local 17,59. Count 1 in square bounds matches. 289 n48_54.jm2: no spawn named gjalp. Read from working tree; e235f58 not confirmed (git blocked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville"
+claim_hash = "42dc98cc81"
+result = "ok"
+detail = "Void line 36 guard_edgeville at 3084,3518 = local 12,62. Only exact-name row in the file, count 1 matches. 289 n48_54.jm2: no spawn named guard_edgeville. Read from working tree; e235f58 not confirmed (git blocked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville-3"
+claim_hash = "e98b1b8fc9"
+result = "ok"
+detail = "void e235f58 edgeville.npc-spawns.toml line 38: guard_edgeville_3 at x=3114,y=3515 -> local 42,59; one row; no level field. 289 n48_54.jm2: no spawn named guard_edgeville_3. Numbers checked: 42, 59, 38, 1 (count), square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville-4"
+claim_hash = "d586519166"
+result = "ok"
+detail = "void e235f58 edgeville.npc-spawns.toml line 39: guard_edgeville_4 at x=3114,y=3510 -> local 42,54; one row; no level field. 289 n48_54.jm2: no spawn named guard_edgeville_4. Numbers checked: 42, 54, 39, 1 (count), square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hari"
+claim_hash = "2b83c53203"
+result = "ok"
+detail = "void e235f58 edgeville.npc-spawns.toml line 23: hari at x=3133,y=3509 -> local 61,53; one row; no level field. 289 n48_54.jm2: no spawn named hari. Numbers checked: 61, 53, 23, 1 (count), square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "2200583e99"
+result = "ok"
+detail = "289 n48_54.jm2 lines 1, 2, 3, 23: '0 1 42', '0 6 5', '0 6 43', '0 62 31' imp = 4 spawns, levels 0. Void e235f58 edgeville.npc-spawns.toml line 62: imp at x=3073,y=3498 -> local 1,42; line 63: imp at x=3078,y=3499 -> local 6,43; 2 rows, no level field. Numbers checked: 289 count 4, Void count 2, tiles 1,42 / 6,5 / 6,43 / 62,31, level 0, lines 62 and 63, square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jeffery"
+claim_hash = "08e0bded1d"
+result = "ok"
+detail = "void e235f58 edgeville.npc-spawns.toml line 24: jeffery at x=3108,y=3500 -> local 36,44; one row; no level field. 289 n48_54.jm2: no spawn named jeffery. Numbers checked: 36, 44, 24, 1 (count), square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-local-mage-edgeville"
+claim_hash = "84c37ec475"
+result = "ok"
+detail = "void e235f58 edgeville.npc-spawns.toml line 82: local_mage_edgeville at x=3127,y=3485 -> local 55,29; one row; no level field. 289 n48_54.jm2: no spawn named local_mage_edgeville. Numbers checked: 55, 29, 82, 1 (count), square bounds 3072/3135/3456/3519 (task-given origin)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-local-thug-ardougne"
+claim_hash = "ec8e70e088"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 22: local_thug_ardougne x=3128 y=3485, which is local 56,29 (3128-3072, 3485-3456). It is the only Void row with that id. 289 content/289/maps/n48_54.jm2 (lines 1-23, full file): no spawn named local_thug_ardougne. Numbers checked: 1, 56, 29, line 22, bounds 3072-3135 / 3456-3519 (from mapsquare 48,54)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "25a7115fdd"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 lines 7-9: man at 3093,3512 (21,56); man at 3097,3512 (25,56); man at 3100,3509 (28,53). These are the only three Void rows named man. 289 n48_54.jm2 full file: man at 0 21 56 (line 8), 0 25 56 (line 14), 0 28 53 (line 16), so 3 spawns. Numbers checked: 3, 21, 56, 25, 28, 53, lines 7-9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mandrith"
+claim_hash = "39bc95d212"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 61: mandrith x=3091 y=3495, which is local 19,39. It is the only Void row named mandrith. 289 n48_54.jm2 full file: no spawn named mandrith. Numbers checked: 1, 19, 39, line 61."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger"
+claim_hash = "f2cfc5b61d"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 32: mugger x=3072 y=3501, which is local 0,45. It is the only Void row named mugger. 289 n48_54.jm2 full file: no spawn named mugger. Numbers checked: 1, 0, 45, line 32."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville"
+claim_hash = "81465524c2"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 51: outlaw_edgeville x=3111 y=3471, which is local 39,15. It is the only Void row with that exact id (lines 52-60 are outlaw_edgeville_2 to _10). 289 n48_54.jm2 full file: no spawn named outlaw_edgeville. Numbers checked: 1, 39, 15, line 51."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-10"
+claim_hash = "5c04cd2fd7"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 60: outlaw_edgeville_10 x=3118 y=3474, which is local 46,18. It is the only Void row with that id. 289 n48_54.jm2 full file: no spawn named outlaw_edgeville_10. Numbers checked: 1, 46, 18, line 60."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-2"
+claim_hash = "d8b0425c4d"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 52: { id = \"outlaw_edgeville_2\", x = 3115, y = 3474 }. Local x,z = 3115-3072 = 43, 3474-3456 = 18. Only row for this id; no level field, so no prefix. Count 1 matches. 289 content/289/maps/n48_54.jm2 has 23 NPC lines (types imp, man, guard1, banker1, etc.), none named outlaw_edgeville_2. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-3"
+claim_hash = "e3648aa840"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 53: { id = \"outlaw_edgeville_3\", x = 3115, y = 3476 }. Local = 43, 20. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_3 entry (no names in the file at all)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-4"
+claim_hash = "1dc188f47f"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 54: { id = \"outlaw_edgeville_4\", x = 3118, y = 3476 }. Local = 3118-3072 = 46, 3476-3456 = 20. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_4 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-5"
+claim_hash = "539009b1d5"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 55: { id = \"outlaw_edgeville_5\", x = 3114, y = 3472 }. Local = 3114-3072 = 42, 3472-3456 = 16. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_5 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-6"
+claim_hash = "9f1025fece"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 56: { id = \"outlaw_edgeville_6\", x = 3119, y = 3473 }. Local = 3119-3072 = 47, 3473-3456 = 17. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_6 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-7"
+claim_hash = "f48b3b1151"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 57: { id = \"outlaw_edgeville_7\", x = 3111, y = 3477 }. Local = 3111-3072 = 39, 3477-3456 = 21. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_7 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-8"
+claim_hash = "9c5bc300d8"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 58: { id = \"outlaw_edgeville_8\", x = 3113, y = 3468 }. Local = 3113-3072 = 41, 3468-3456 = 12. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_8 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-outlaw-edgeville-9"
+claim_hash = "a463a2e92e"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 59: { id = \"outlaw_edgeville_9\", x = 3122, y = 3475 }. Local = 3122-3072 = 50, 3475-3456 = 19. Count 1 matches. No level field. 289 n48_54.jm2 has no outlaw_edgeville_9 entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-professor-henry"
+claim_hash = "bfa7a4cef8"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 64: { id = \"professor_henry\", x = 3084, y = 3458 }. Local = 3084-3072 = 12, 3458-3456 = 2. Count 1 matches. No level field. 289 n48_54.jm2 has no professor_henry entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "b87227fa49"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58, rows in square 3072-3135 x 3456-3519: line 20 (3127,3489)->55,33; line 21 (3123,3487)->51,31; line 44 (3126,3486)->54,30; line 45 (3127,3488)->55,32; line 46 (3130,3487)->58,31. Five rows, count 5 matches; all five coordinate pairs and line numbers match the claim. Rows at lines 26-29 (y 9687-9701, members) are outside the square. No level fields. 289 n48_54.jm2 has no rat entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-richard-edgeville"
+claim_hash = "5d69f0a491"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 33: richard_edgeville x=3099 y=3519 -> local 27,63 (3099-3072, 3519-3456); the only richard_edgeville row in void/data. 289 n48_54.jm2 (23 lines) has no richard_edgeville. Numbers: 3072-3135 and 3456-3519 (square bounds) are not literal in the sources; they follow from mapsquare (48,54) (48x64=3072, 54x64=3456), and the row lies inside them. Void count 1, 27, 63, line 33, 289 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-edgeville"
+claim_hash = "c2ed41cd17"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 65: student_edgeville x=3079 y=3457 -> local 7,1; the only student_edgeville spawn row in void/data (wander_ranges table entries are not spawns). 289 n48_54.jm2 has no student_edgeville. Numbers: count 1, 7,1, line 65 match; bounds derived from square (48,54), not literal in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-student-edgeville-2"
+claim_hash = "afecdd59af"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 66: student_edgeville_2 x=3077 y=3457 -> local 5,1; the only student_edgeville_2 spawn row in void/data. 289 n48_54.jm2 has no student_edgeville_2. Numbers: count 1, 5,1, line 66 match; bounds derived from square (48,54), not literal in sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "a6bb29eae7"
+result = "ok"
+detail = "289 n48_54.jm2: no 'unicorn' name. Void barbarian_village.npc-spawns.toml line 67: { id = 'unicorn', x = 3097, y = 3458 }; local 25,2 (3097-3072, 3458-3456). Line 66 (x = 3090, y = 3450) has z = 3450, outside this square, so Void count 1 is right. Numbers checked: 1, 25, 2, line 67. Void checked at working tree; e235f58 not checked (git unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-leather-gloves"
+claim_hash = "2ca74bf21f"
+result = "ok"
+detail = "content/289/maps/o48_54.jm2 line 1 is '0 25 30: leather_gloves 1'; it is the only leather_gloves line, so the count is 1. Level 0, tile 25,30. Void edgeville.item-spawns.toml@e235f58 line 3 is { id = \"leather_gloves\\\", x = 3097, y = 3486, delay = 100 }, which is local 25,30 (3097-3072, 3486-3456), the only leather_gloves row in that directory, so the count is 1 and delay is 100. Numbers checked: 1 (289) ok, 1 (Void) ok, 0 ok, 25 ok, 30 ok, 100 ok, line 3 ok, 3072-3135 and 3456-3519 bounds from the task header."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "22d7bd9011"
+result = "wrong"
+detail = "wiki-530372 (Edgeville, revid 530372, 2011-05-18; date taken from the source listing, the dump has no header). Line 133 '[[Leather gloves]] spawn just outside the bank.' matches the 'just outside the bank' quote. Line 130 reads 'The jail also has a [[spawning|spawn]] point for an [[iron mace]].' The displayed text is 'spawn point', not the quoted 'spawning point' (the word 'spawning' appears only as the link target), so the quote is wrong in wording. The wiki gives no mapsquare or coordinates, so the tie to (48,54) is not in this source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-atvar-cookguild-banker01"
+claim_hash = "31f7175cb0"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 lines 10, 11, 12, 15: banker1 0 24 33, banker2 0 24 35, banker2 0 24 36, banker1 0 26 36 (2 rows each). No atvar_cookguild_banker01 row in the file. Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml (working tree, not e235f58) lines 14 (x 3096 y 3491 = local 24,35) and 15 (x 3096 y 3489 = local 24,33) are named banker; no atvar_cookguild_banker01 row. Numbers checked: 24,33 / 24,35 / 24,36 / 26,36 / lines 14, 15 / counts 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-atvar-smithy-multi"
+claim_hash = "7f216a184a"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no atvar_smithy_multi row (lines 10-23 read). Void edgeville.npc-spawns.toml (working tree, not e235f58) line 24 jeffery x 3108 y 3500 = local 36,44, the only row in the square; no atvar_smithy_multi row in the file. Numbers checked: 36,44 / line 24."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker"
+claim_hash = "d64ed32f46"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (working tree, not e235f58): the only rows named banker are lines 14 (x 3096 y 3491 = local 24,35) and 15 (x 3096 y 3489 = local 24,33), both inside x 3072-3135, z 3456-3519; count 2. content/289/maps/n48_54.jm2: no banker row; banker1 at 0 24 33 (line 10) and 0 26 36 (line 15); banker2 at 0 24 35 (line 11) and 0 24 36 (line 12). Numbers checked: 24,33 / 24,35 / 26,36 / 24,36 / lines 14, 15 / counts 2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-45"
+claim_hash = "516445037b"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no banker_45 row (cited lines 10-12 are banker1/banker2). Void edgeville.npc-spawns.toml (working tree, not e235f58) lines 16 (x 3096 y 3493 = local 24,37) and 17 (x 3097 y 3494 = local 25,38) are named banker_2; no banker_45 row. Numbers checked: 24,37 / 25,38 / lines 16, 17."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bounty-mandrith"
+claim_hash = "c19f7c6e69"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no bounty_mandrith row (cited line 22 is guard1 0 42 61). Void edgeville.npc-spawns.toml (working tree, not e235f58) line 61 mandrith x 3091 y 3495 = local 19,39; no bounty_mandrith row. Numbers checked: 19,39 / line 61."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-canoeing-hari"
+claim_hash = "4b5ad28a01"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no canoeing_hari row (cited lines 16, 18, 22 are man/man3/guard1). Void edgeville.npc-spawns.toml (working tree, not e235f58) line 23 hari x 3133 y 3509 = local 61,53, the only hari row; no canoeing_hari row. x 3133 is inside the square's x 3072-3135 bounds. Numbers checked: 61,53 / line 23."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard1"
+claim_hash = "a188ad5d4d"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no edge_guard1 row (cited lines 6, 9, 12 are guard1/guard1/banker2). Void edgeville.npc-spawns.toml (working tree, not e235f58) line 36 guard_edgeville x 3084 y 3518 = local 12,62; no edge_guard1 row. Numbers checked: 12,62 / line 36."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard2"
+claim_hash = "22b281489b"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no edge_guard2 row. guard1 rows: 0 13 62 (line 6), 0 21 62 (line 9), 0 37 57 (line 19), 0 38 59 (line 20), 0 42 56 (line 21), 0 42 61 (line 22): 6 rows, as claimed. Void edgeville.npc-spawns.toml (working tree, not e235f58) line 37 guard_edgeville_2 x 3093 y 3518 = local 21,62; no edge_guard2 row. Numbers checked: 6 rows / 13,62 / 21,62 / 37,57 / 38,59 / 42,56 / 42,61 / line 37."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard3"
+claim_hash = "2e1031cbd5"
+result = "ok"
+detail = "content/289/maps/n48_54.jm2 has no edge_guard3 row (cited lines 20, 1, 21 are guard1/imp/guard1). Void edgeville.npc-spawns.toml (working tree, not e235f58) line 38 guard_edgeville_3 x 3114 y 3515 = local 42,59; no edge_guard3 row. Numbers checked: 42,59 / line 38."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard4"
+claim_hash = "a54e30f565"
+result = "ok"
+detail = "289 n48_54.jm2 rows are 'level x z: type' with no name field, so no spawn is named edge_guard4. Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml (HEAD e235f58) line 39: guard_edgeville_4 at x=3114, y=3510, which is local 42,54 (3114-3072, 3510-3456), no level field. No edge_guard4 row in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard5"
+claim_hash = "e48a46ece4"
+result = "ok"
+detail = "289 n48_54.jm2 has 6 guard1 rows at 0 13 62 (lines 6), 0 21 62 (9), 0 37 57 (19), 0 38 59 (20), 0 42 56 (21), 0 42 61 (22), matching the claim, and no name field. Void edgeville.npc-spawns.toml (HEAD e235f58) line 41: guard_edgeville_6 at x=3114, y=3517, local 42,61, no level field. No edge_guard5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edge-guard6"
+claim_hash = "f54861d000"
+result = "ok"
+detail = "289 n48_54.jm2 has the same 6 guard1 rows (6 rows total, including 0 42 56 at line 21), and no name field. Void edgeville.npc-spawns.toml (HEAD e235f58) line 42: guard_edgeville_7 at x=3114, y=3512, local 42,56, no level field. No edge_guard6 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firedup-tender6"
+claim_hash = "fae46c3317"
+result = "ok"
+detail = "289 n48_54.jm2 has no name field, so no firedup_tender6 spawn. Void edgeville.npc-spawns.toml (HEAD e235f58) line 80: gjalp at x=3089, y=3515, local 17,59, members=true, no level field. No firedup_tender6 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "568d282d17"
+result = "ok"
+detail = "289 n48_54.jm2 has no name field. Void edgeville.npc-spawns.toml (HEAD e235f58) line 18: giant_spider at x=3135, y=3487, local 63,31; line 19: giant_spider at x=3134, y=3483, local 62,27. Neither has a level field. No giantspider1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville-2"
+claim_hash = "4f3229f6ff"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (HEAD e235f58) has exactly 1 guard_edgeville_2 row, line 37: x=3093, y=3518, local 21,62, which is inside the 3072-3135 / 3456-3519 bounds, with no level field. The 289 n48_54.jm2 has no name field and only guard1 rows at the 6 listed tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville-6"
+claim_hash = "d74acfe82c"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (HEAD e235f58) has exactly 1 guard_edgeville_6 row, line 41: x=3114, y=3517, local 42,61, inside bounds, no level field. The 289 n48_54.jm2 has no name field and only guard1 rows at the 6 listed tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-edgeville-7"
+claim_hash = "f802d40720"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml (HEAD e235f58) has exactly 1 guard_edgeville_7 row, line 42: x=3114, y=3512, local 42,56, inside bounds, no level field. The 289 n48_54.jm2 has no name field and only guard1 rows at the 6 listed tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hundred-dave-mum"
+claim_hash = "0943eeae79"
+result = "ok"
+detail = "289 n48_54.jm2 has no name field, so no hundred_dave_mum spawn. Void edgeville.npc-spawns.toml (HEAD e235f58) line 40: doris_edgeville at x=3079, y=3492, local 7,36, members=true, no level field. No hundred_dave_mum row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-lucien-ikov-2-multi"
+claim_hash = "36a4573ca0"
+result = "ok"
+detail = "289 n48_54.jm2 has no name field, so no luc2_lucien_ikov_2_multi spawn. Void edgeville.npc-spawns.toml (HEAD e235f58) line 82: local_mage_edgeville at x=3127, y=3485, local 55,29, members=true, no level field. No luc2_lucien_ikov_2_multi row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-thug-ikov-1-multi"
+claim_hash = "4451a7f394"
+result = "ok"
+detail = "289 n48_54.jm2 (full file, 24 lines) has no luc2_thug_ikov_1_multi; its rows carry no spawn names. Void edgeville.npc-spawns.toml line 22: { id = \"local_thug_ardougne\", x = 3128, y = 3485 } = local 56,29 (3128-3072, 3485-3456). Numbers checked: 56, 29, line 22, 3128, 3485 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-2"
+claim_hash = "bab42e2cc8"
+result = "ok"
+detail = "Void line 10: { id = \"man_2\", x = 3100, y = 3511 } = local 28,55; the only man_2 row in the file. 289 n48_54.jm2 line 17: '0 28 55: man2' (one row at 0:28,55, no man_2 name). Numbers checked: 1 Void row, 28, 55, line 10, level 0, 1 file row, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man-3"
+claim_hash = "8216699232"
+result = "ok"
+detail = "Void lines 11-13: man_3 at (3092,3510)=local 20,54; (3097,3508)=local 25,52; (3101,3509)=local 29,53; 3 Void rows. 289 n48_54.jm2 lines 7, 13, 18: '0 20 54: man3', '0 25 52: man3', '0 29 53: man3'; 3 rows, level 0. Numbers checked: 3, 3, lines 11/12/13, 20,54, 25,52, 29,53, 3 file rows, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shop-assistant-edgeville"
+claim_hash = "6becaacd96"
+result = "ok"
+detail = "Void line 6: { id = \"shop_assistant_edgeville\", x = 3081, y = 3511 } = local 9,55; the only such row. 289 n48_54.jm2 line 5: '0 9 55: generalassistant5' (1 row, level 0). Numbers checked: 1 Void row, 9, 55, line 6, level 0, 1 file row, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shopkeeper-edgeville"
+claim_hash = "c72a423a75"
+result = "ok"
+detail = "Void line 5: { id = \"shopkeeper_edgeville\", x = 3080, y = 3511 } = local 8,55; the only such row. 289 n48_54.jm2 line 4: '0 8 55: generalshopkeeper5' (1 row, level 0). Numbers checked: 1 Void row, 8, 55, line 5, level 0, 1 file row, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-cockroach-small"
+claim_hash = "5ee57af141"
+result = "ok"
+detail = "Void line 67: { id = \"cockroach_drone\", x = 3077, y = 3461 } = local 5,5; line 68: { id = \"cockroach_drone\", x = 3078, y = 3464 } = local 6,8. 289 n48_54.jm2 has no sops_cockroach_small. Numbers checked: lines 67, 68, 5,5, 6,8, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-examiner"
+claim_hash = "34709174d6"
+result = "ok"
+detail = "Void line 64: { id = \"professor_henry\", x = 3084, y = 3458 } = local 12,2. 289 n48_54.jm2 has no sops_examiner. Numbers checked: line 64, 12,2, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student4"
+claim_hash = "1c700c6b9e"
+result = "ok"
+detail = "Void line 65: { id = \"student_edgeville\", x = 3079, y = 3457 } = local 7,1. 289 n48_54.jm2 has no sops_student4. Numbers checked: line 65, 7,1, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-student6"
+claim_hash = "73d0fc21fb"
+result = "ok"
+detail = "Void line 66: { id = \"student_edgeville_2\", x = 3077, y = 3457 } = local 5,1. 289 n48_54.jm2 has no sops_student6. Numbers checked: line 66, 5,1, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw1"
+claim_hash = "ecf8b4b84b"
+result = "ok"
+detail = "Void line 51: { id = \"outlaw_edgeville\", x = 3111, y = 3471 } = local 39,15 (3111-3072, 3471-3456). 289 n48_54.jm2 has no surok_outlaw1. Numbers checked: line 51, 39,15, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw10"
+claim_hash = "2a4b1308bb"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw10 spawn. Void edgeville.npc-spawns.toml line 60: { id = outlaw_edgeville_10, x = 3118, y = 3474 } -> local [46,18]. No surok row in Void. Row has no level field, so no prefix. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw2"
+claim_hash = "10b5f981bc"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw2 spawn. Void line 52: { id = outlaw_edgeville_2, x = 3115, y = 3474 } -> local [43,18]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw3"
+claim_hash = "c5ea3107f3"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw3 spawn. Void line 53: { id = outlaw_edgeville_3, x = 3115, y = 3476 } -> local [43,20]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw4"
+claim_hash = "6031361af1"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw4 spawn. Void line 54: { id = outlaw_edgeville_4, x = 3118, y = 3476 } -> local [46,20]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw5"
+claim_hash = "a98415b42f"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw5 spawn. Void line 55: { id = outlaw_edgeville_5, x = 3114, y = 3472 } -> local [42,16]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw6"
+claim_hash = "2609bc4ba8"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw6 spawn. Void line 56: { id = outlaw_edgeville_6, x = 3119, y = 3473 } -> local [47,17]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw7"
+claim_hash = "30537a2d95"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw7 spawn. Void line 57: { id = outlaw_edgeville_7, x = 3111, y = 3477 } -> local [39,21]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw8"
+claim_hash = "753632a4c3"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw8 spawn. Void line 58: { id = outlaw_edgeville_8, x = 3113, y = 3468 } -> local [41,12]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-surok-outlaw9"
+claim_hash = "6ccef8b615"
+result = "ok"
+detail = "289 n48_54.jm2 has no surok_outlaw9 spawn. Void line 59: { id = outlaw_edgeville_9, x = 3122, y = 3475 } -> local [50,19]. No surok row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wilderness-capeseller-6"
+claim_hash = "7fa3e68376"
+result = "ok"
+detail = "289 n48_54.jm2 has no wilderness_capeseller_6 spawn. Void line 33: { id = richard_edgeville, x = 3099, y = 3519 } -> local [27,63]. No wilderness_capeseller row in Void. No level field. Working-tree copy, not the e235f58 blob."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-jim-iceberg"
+claim_hash = "8567f3340a"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 54: jim_iceberg x=2670 y=4004 level=1. Local x 2670-2624=46, z 4004-3968=36. One row, so Void 1. Numbers checked: 1, 1, 46, 36, 54. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kgp-agent-iceberg"
+claim_hash = "bca681093d"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 94: kgp_agent_iceberg x=2640 y=4009 level=1. Local x 2640-2624=16, z 4009-3968=41. One row, so Void 1. Numbers checked: 1, 1, 16, 41, 94. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry-iceberg"
+claim_hash = "7d5f06d2d9"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 52: larry_iceberg x=2661 y=3991 level=1. Local x 2661-2624=37, z 3991-3968=23. One row, so Void 1. Numbers checked: 1, 1, 37, 23, 52. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-larry-iceberg-2"
+claim_hash = "e960a332b9"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 93: larry_iceberg_2 x=2661 y=3990 level=1. Local x 2661-2624=37, z 3990-3968=22. One row, so Void 1. Numbers checked: 1, 1, 37, 22, 93. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-noodle-iceberg"
+claim_hash = "2f28e50ecd"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 7: noodle_iceberg x=2645 y=4004 level=1. Local x 2645-2624=21, z 4004-3968=36. One row, so Void 1. Numbers checked: 1, 1, 21, 36, 7. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-noodle-iceberg-2"
+claim_hash = "234c517942"
+result = "ok"
+detail = "void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 line 53: noodle_iceberg_2 x=2646 y=4004 level=1. Local x 2646-2624=22, z 4004-3968=36. One row, so Void 1. Numbers checked: 1, 1, 22, 36, 53. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-penguin-iceberg"
+claim_hash = "db6fa8adb2"
+result = "ok"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 (working-tree copy read; commit not confirmed). Exactly 5 rows with id 'penguin_iceberg' (not penguin_iceberg_N): lines 2-6, levels 1: (2651,4006), (2656,4000), (2663,4005), (2672,3995), (2675,3984). Local x,z = world minus (2624,3968): 27,38 (line 2); 32,32 (line 3); 39,37 (line 4); 48,27 (line 5); 51,16 (line 6). All rows fall inside the square. Numbers checked: 5, 27/38, 32/32, 39/37, 48/27, 51/16, lines 2-6, level 1 (all found). Bounds 2624, 2687, 3968, 4031 are not in the Void file; they follow from mapsquare (41,62) (41x64=2624, 62x64=3968, +63) and are not claims about the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-peng-generic-surface-multi"
+claim_hash = "6c3b0b9e37"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_generic_surface_multi row. In-bounds rows at these tiles are all penguin_iceberg, level 1: (2651,4006)=local 1:27,38 line 2; (2656,4000)=1:32,32 line 3; (2663,4005)=1:39,37 line 4; (2672,3995)=1:48,27 line 5; (2675,3984)=1:51,16 line 6. The source names a different NPC id at each of these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-multi-kgp-avalanche"
+claim_hash = "aa379904b5"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_multi_kgp_avalanche row. The in-bounds row at local 1:16,41 (world 2640,4009) is kgp_agent_iceberg, level 1, line 94."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-multi-larry-ice"
+claim_hash = "1043e2cb60"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_multi_larry_ice row. The in-bounds row at local 1:37,22 (world 2661,3990) is larry_iceberg_2, level 1, line 93."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-noodle-multi"
+claim_hash = "121ea88847"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_noodle_multi row. The in-bounds row at local 1:21,36 (world 2645,4004) is noodle_iceberg, level 1, line 7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-multi-larry-ice"
+claim_hash = "7d18eb8491"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_rak_multi_larry_ice row. The in-bounds row at local 1:37,23 (world 2661,3991) is larry_iceberg, level 1, line 52."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-multi-noodle"
+claim_hash = "fb3d9ffe37"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_rak_multi_noodle row. The in-bounds row at local 1:22,36 (world 2646,4004) is noodle_iceberg_2, level 1, line 53."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peng-rak-multi-polar-bear-in-snow"
+claim_hash = "0214281e6c"
+result = "wrong"
+detail = "Void data/area/fremennik_province/iceberg/iceberg.npc-spawns.toml@e235f58 has no peng_rak_multi_polar_bear_in_snow row. The in-bounds row at local 1:46,36 (world 2670,4004) is jim_iceberg, level 1, line 54."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-apprentice-clerval"
+claim_hash = "afe77b402a"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58 line 2: apprentice_clerval x=3625 y=4817, the only apprentice_clerval row (Void 1). Local = 3625-3584=41, 4817-4800=17, so [41,17]. Square bounds 3584-3647/4800-4863 are the scope from the header, not from the source; 3625,4817 falls inside them. No level field on the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rune-guardian"
+claim_hash = "17787dcdf5"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58 line 5: rune_guardian x=3627 y=4813, the only rune_guardian spawn row (Void 1). Local = 3627-3584=43, 4813-4800=13, so [43,13]. Square bounds are header scope, and 3627,4813 falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rune-guardian-2"
+claim_hash = "26442c9180"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58 line 6: rune_guardian_2 x=3625 y=4814, the only rune_guardian_2 spawn row (Void 1). Local = 3625-3584=41, 4814-4800=14, so [41,14]. Square bounds are header scope, and 3625,4814 falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-dougal"
+claim_hash = "c3bdccd5b2"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58 line 3: wizard_dougal x=3633 y=4815, the only wizard_dougal spawn row (Void 1). Local = 3633-3584=49, 4815-4800=15, so [49,15]. Square bounds are header scope, and 3633,4815 falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wizard-edvin"
+claim_hash = "60f11bcae9"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58 line 4: wizard_edvin x=3637 y=4814, the only wizard_edvin spawn row (Void 1). Local = 3637-3584=53, 4814-4800=14, so [53,14]. Square bounds are header scope, and 3637,4814 falls inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rm-clerval"
+claim_hash = "3a0d1d6bd6"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml, line 2: { id = \"apprentice_clerval\", x = 3625, y = 4817 }. Local 3625-3584=41, 4817-4800=17. No row named rm_clerval (grep for rm_ finds 0 matches). No level field on the row, so no level prefix. Read from working tree; pinned commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rm-dougal"
+claim_hash = "c0252e8002"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml, line 3: { id = \"wizard_dougal\", x = 3633, y = 4815 }. Local 3633-3584=49, 4815-4800=15. No row named rm_dougal (grep for rm_ finds 0 matches). No level field. Read from working tree; pinned commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rm-edvin"
+claim_hash = "5963857fae"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml, line 4: { id = \"wizard_edvin\", x = 3637, y = 4814 }. Local 3637-3584=53, 4814-4800=14. No row named rm_edvin (grep for rm_ finds 0 matches). No level field. Read from working tree; pinned commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rm-guardian-multi"
+claim_hash = "ec3597ff9d"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml, line 5: { id = \"rune_guardian\", x = 3627, y = 4813 }. Local 3627-3584=43, 4813-4800=13. No row named rm_guardian_multi (grep for rm_ finds 0 matches). No level field. Read from working tree; pinned commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rm-guardian-multi-post"
+claim_hash = "352ae891ba"
+result = "ok"
+detail = "void data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml, line 6: { id = \"rune_guardian_2\", x = 3625, y = 4814 }. Local 3625-3584=41, 4814-4800=14. No row named rm_guardian_multi_post (grep for rm_ finds 0 matches). No level field. Read from working tree; pinned commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

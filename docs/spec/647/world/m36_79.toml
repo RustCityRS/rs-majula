@@ -45,7 +45,32 @@ kind = "cache"
 ref = "loc:gravel_brown_2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-giant-lobster-witchaven-dungeon"
+kind = "void"
+ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hobgoblin-2688"
+kind = "void"
+ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rimmington-hobgoblin-armed"
+kind = "void"
+ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sea-slug-witchaven-dungeon"
+kind = "void"
+ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slug2-giant-lobster"
+kind = "void"
+ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slug2-seaslug"
 kind = "void"
 ref = "data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml@e235f58"
 
@@ -105,56 +130,62 @@ impl = "content/647/maps/l36_79.jm2:1"
 [[facts]]
 id = "npc-giant-lobster-witchaven-dungeon"
 section = "spawns"
-claim = "Spawns of giant_lobster_witchaven_dungeon: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:8,30 0:10,12 0:23,9 0:23,37 0:30,30 0:36,20 +1]"
-sources = ["void-npc"]
+claim = "Spawns of giant_lobster_witchaven_dungeon inside this mapsquare (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,30 (line 17) 10,12 (line 18) 23,9 (line 19) 23,37 (line 20) 30,30 (line 21) 36,20 (line 22) 36,52 (line 23)]"
+sources = ["void-npc-giant-lobster-witchaven-dungeon"]
 status = "gap"
 see = "npcs/giant_lobster_witchaven_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hobgoblin-2688"
 section = "spawns"
-claim = "Spawns of hobgoblin_2688: 647 file 4. Tiles (level:x,z): 647 [0:9,47 0:11,49 0:12,53 0:14,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named hobgoblin_2688; it has rows named rimmington_hobgoblin_armed (not hobgoblin_2688) at Void local x,z (level: prefix only where the Void row has a level field) [9,47 (line 6) 11,49 (line 7) 12,53 (line 8) 14,48 (line 9)]"
+sources = ["void-npc-hobgoblin-2688"]
+status = "gap"
 see = "npcs/hobgoblin_2688"
 impl = "content/647/maps/n36_79.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:9,47 0:11,49 0:12,53 0:14,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rimmington-hobgoblin-armed"
 section = "spawns"
-claim = "Spawns of rimmington_hobgoblin_armed: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:9,47 0:11,49 0:12,53 0:14,48]"
-sources = ["void-npc"]
+claim = "Spawns of rimmington_hobgoblin_armed inside this mapsquare (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,47 (line 6) 11,49 (line 7) 12,53 (line 8) 14,48 (line 9)]"
+sources = ["void-npc-rimmington-hobgoblin-armed"]
 status = "gap"
 see = "npcs/rimmington_hobgoblin_armed"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sea-slug-witchaven-dungeon"
 section = "spawns"
-claim = "Spawns of sea_slug_witchaven_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,37]"
-sources = ["void-npc"]
+claim = "Spawns of sea_slug_witchaven_dungeon inside this mapsquare (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,37 (line 24)]"
+sources = ["void-npc-sea-slug-witchaven-dungeon"]
 status = "gap"
 see = "npcs/sea_slug_witchaven_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slug2-giant-lobster"
 section = "spawns"
-claim = "Spawns of slug2_giant_lobster: 647 file 7. Tiles (level:x,z): 647 [0:8,30 0:10,12 0:23,9 0:23,37 0:30,30 0:36,20 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named slug2_giant_lobster; it has rows named giant_lobster_witchaven_dungeon (not slug2_giant_lobster) at Void local x,z (level: prefix only where the Void row has a level field) [8,30 (line 17) 10,12 (line 18) 23,9 (line 19) 23,37 (line 20) 30,30 (line 21) 36,20 (line 22) 36,52 (line 23)]"
+sources = ["void-npc-slug2-giant-lobster"]
+status = "gap"
 see = "npcs/slug2_giant_lobster"
 impl = "content/647/maps/n36_79.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:8,30 0:10,12 0:23,9 0:23,37 0:30,30 0:36,20 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slug2-seaslug"
 section = "spawns"
-claim = "Spawns of slug2_seaslug: 647 file 1. Tiles (level:x,z): 647 [0:47,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 5056-5119; Void rows outside these bounds belong to other squares) have no row named slug2_seaslug; it has rows named sea_slug_witchaven_dungeon (not slug2_seaslug) at Void local x,z (level: prefix only where the Void row has a level field) [47,37 (line 24)]"
+sources = ["void-npc-slug2-seaslug"]
+status = "gap"
 see = "npcs/slug2_seaslug"
 impl = "content/647/maps/n36_79.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

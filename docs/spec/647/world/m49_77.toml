@@ -50,18 +50,24 @@ kind = "cache"
 ref = "loc:blankwall_no_blockwalk"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mining-tutor-lumbridge-swamp-mine"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 177-184 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-smithing-tutor-lumbridge-swamp-mine"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tutorial2-mining"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tutorial2-smithing-master"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/swamp/mine/lumbridge_swamp_mine.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-mining"
@@ -110,37 +116,41 @@ impl = "content/647/maps/l49_77.jm2:1"
 [[facts]]
 id = "npc-mining-tutor-lumbridge-swamp-mine"
 section = "spawns"
-claim = "Spawns of mining_tutor_lumbridge_swamp_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,34]"
-sources = ["void-npc"]
+claim = "Spawns of mining_tutor_lumbridge_swamp_mine inside this mapsquare (world x 3136-3199, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,34 (line 2)]"
+sources = ["void-npc-mining-tutor-lumbridge-swamp-mine"]
 status = "gap"
 see = "npcs/mining_tutor_lumbridge_swamp_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-smithing-tutor-lumbridge-swamp-mine"
 section = "spawns"
-claim = "Spawns of smithing_tutor_lumbridge_swamp_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,19]"
-sources = ["void-npc"]
+claim = "Spawns of smithing_tutor_lumbridge_swamp_mine inside this mapsquare (world x 3136-3199, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,19 (line 3)]"
+sources = ["void-npc-smithing-tutor-lumbridge-swamp-mine"]
 status = "gap"
 see = "npcs/smithing_tutor_lumbridge_swamp_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tutorial2-mining"
 section = "spawns"
-claim = "Spawns of tutorial2_mining: 647 file 1. Tiles (level:x,z): 647 [0:43,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named tutorial2_mining; it has rows named mining_tutor_lumbridge_swamp_mine (not tutorial2_mining) at Void local x,z (level: prefix only where the Void row has a level field) [43,34 (line 2)]"
+sources = ["void-npc-tutorial2-mining"]
+status = "gap"
 see = "npcs/tutorial2_mining"
 impl = "content/647/maps/n49_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tutorial2-smithing-master"
 section = "spawns"
-claim = "Spawns of tutorial2_smithing_master: 647 file 1. Tiles (level:x,z): 647 [0:46,19]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named tutorial2_smithing_master; it has rows named smithing_tutor_lumbridge_swamp_mine (not tutorial2_smithing_master) at Void local x,z (level: prefix only where the Void row has a level field) [46,19 (line 3)]"
+sources = ["void-npc-tutorial2-smithing-master"]
+status = "gap"
 see = "npcs/tutorial2_smithing_master"
 impl = "content/647/maps/n49_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,19]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

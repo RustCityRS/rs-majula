@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "d2c334bf37"
+result = "ok"
+detail = "Void data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml (working tree, not verified at e235f58): 3 fire_giant_club_small rows at lines 31-33: (1239,4567), (1246,4576), (1255,4577). With square base 1216,4544 (19*64, 71*64) these give local (23,23), (30,32), (39,33). Count 3 matches claim 'Void 3'. Rows have no level field, so no prefix. All rows fall inside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "c5f0d3231b"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml (working tree, not verified at e235f58): 4 fire_giant_spikes rows at lines 27-30: (1233,4566), (1240,4579), (1252,4569), (1259,4572). Local with base 1216,4544: (17,22), (24,35), (36,25), (43,28). Count 4 matches claim 'Void 4'. No level field, so no prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-sword-small"
+claim_hash = "a27e323158"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml (working tree, not verified at e235f58): 4 fire_giant_sword_small rows at lines 34-37: (1237,4573), (1247,4571), (1247,4583), (1261,4577). Local with base 1216,4544: (21,29), (31,27), (31,39), (45,33). Count 4 matches claim 'Void 4'. No level field, so no prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "52e7513c28"
+result = "ok"
+detail = "Void data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml lines 27-30, rows fire_giant_spikes at (1233,4566), (1240,4579), (1252,4569), (1259,4572). Local x,z = (17,22), (24,35), (36,25), (43,28), matching the claim. All four are inside x 1216-1279, z 4544-4607. No level fields, so no level prefix. Read from the working-tree copy; the e235f58 blob was not separately checked because Bash is unavailable here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "17cba9b999"
+result = "ok"
+detail = "Void data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml lines 31-33, rows fire_giant_club_small at (1239,4567), (1246,4576), (1255,4577). Local x,z = (23,23), (30,32), (39,33), matching the claim. All three are inside the square bounds. No level fields. Read from the working-tree copy; the e235f58 blob was not separately checked because Bash is unavailable here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant3"
+claim_hash = "87d7b0ff9f"
+result = "ok"
+detail = "Void data/area/kandarin/baxtorian_falls/baxtorian_falls.npc-spawns.toml lines 34-37, rows fire_giant_sword_small at (1237,4573), (1247,4571), (1247,4583), (1261,4577). Local x,z = (21,29), (31,27), (31,39), (45,33), matching the claim. All four are inside the square bounds. No level fields. Read from the working-tree copy; the e235f58 blob was not separately checked because Bash is unavailable here."
+checked = "2026-12-08"
+by = "haiku-5.5"

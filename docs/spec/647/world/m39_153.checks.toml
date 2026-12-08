@@ -1,0 +1,210 @@
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "8c522ddb7e"
+result = "ok"
+detail = "289 content/289/maps/n39_153.jm2 line 12: '0 47 21: butterfly' is the only butterfly row, so 0:47,21 with count 1 matches. Code-only source (289), not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "8849530d9b"
+result = "ok"
+detail = "289 n39_153.jm2 lines 1, 9, 10: '0 32 51', '0 45 53', '0 46 27' mossgiant; count 3 matches. Code-only source (289), not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "ea5c81a086"
+result = "ok"
+detail = "289 n39_153.jm2 skeleton_armed rows at lines 2, 3, 6, 13, 14: '0 33 49', '0 34 54', '0 44 21', '0 47 55', '0 49 30'; count 5 matches the claim's tile list. Code-only source (289), not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "43502f54a7"
+result = "ok"
+detail = "289 content/289/maps/n39_153.jm2 line 5: '0 42 24: skeleton_unarmed'. It is the only skeleton_unarmed line in the 16-line file, so count 1 at level 0, local 42,24 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "83009d9a6c"
+result = "ok"
+detail = "289 n39_153.jm2 lines 11 '0 46 48: zombie_armed', 15 '0 50 23: zombie_armed' and 16 '0 50 50: zombie_armed'. That is 3 spawns at level 0 with those local tiles, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed"
+claim_hash = "7831564767"
+result = "ok"
+detail = "289 n39_153.jm2 lines 4 '0 37 50: zombie_unarmed', 7 '0 44 31: zombie_unarmed' and 8 '0 44 51: zombie_unarmed'. That is 3 spawns at level 0 with those local tiles, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "2518728023"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml (working tree; e235f58 blob not re-checked) lines 3-5: butterfly_1 at world (2540,9820), (2546,9817), (2543,9813) = local (44,28), (47,21), (50,25) after subtracting 2496/9792; 3 rows, no level field. Claim's line mapping matches (line 3=44,28; line 4=50,25; line 5=47,21). 289 content/289/maps/n39_153.jm2 line 12: '0 47 21: butterfly' is the only butterfly row (1 row, level 0); no butterfly_1 row. Numbers: 3, 44, 28, 47, 21, 50, 25, 0, 1 all found. 2496/9792 are the mapsquare origin (39*64, 153*64), not stated in the sources; 2559/9855 are not in the sources either, but the local-coordinate conversion the claim depends on checks out."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-glarials-tomb"
+claim_hash = "30ed1290d5"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml (working tree) lines 6-8: moss_giant_glarials_tomb at world (2528,9843), (2541,9845), (2542,9819) = local (32,51), (45,53), (46,27); 3 rows, no level field. Line mapping matches. 289 n39_153.jm2 lines 1, 9, 10: '0 32 51', '0 45 53', '0 46 27: mossgiant' (3 mossgiant rows, level 0, the only mossgiant rows in the file). Numbers: 3, 32, 51, 45, 53, 46, 27, 0 found; 2496/9792 origin and 2559/9855 bounds as in npc-butterfly-1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "ea6d3b1158"
+result = "ok"
+detail = "289 n39_153.jm2: no skeleton_armed2 row; skeleton_armed rows at lines 2, 3, 6, 13, 14 = 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows, level 0). Void glarials_tomb.npc-spawns.toml: no skeleton_armed2 row; skeleton_axe_shield at lines 9-10 = local (47,55), (49,30). Numbers: 5, 2, 33, 49, 34, 54, 44, 21, 47, 55, 30 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "4fbe4868ff"
+result = "ok"
+detail = "289 n39_153.jm2: no skeleton_armed4 row; skeleton_armed rows at lines 2, 3, 6, 13, 14 = 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows). Void glarials_tomb.npc-spawns.toml: no skeleton_armed4 row; skeleton_longsword at line 11 = world (2540,9813) = local (44,21) (1 row, no level field). Numbers: 5, 4, 44, 21, 1 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "e3d04756ba"
+result = "ok"
+detail = "289 n39_153.jm2: no skeleton_armed5 row; skeleton_armed rows at lines 2, 3, 6, 13, 14 = 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows). Void glarials_tomb.npc-spawns.toml: no skeleton_armed5 row; skeleton_flail at line 12 = world (2530,9846) = local (34,54) (1 row). Numbers: 5, 1, 34, 54 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "4600a75641"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml lines 9-10: skeleton_axe_shield at world (2543,9847), (2545,9822) = local (47,55), (49,30); 2 rows inside the square. 289 n39_153.jm2: no skeleton_axe_shield row; skeleton_armed rows at 0 47 55 and 0 49 30 among its 5 rows. Numbers: 2, 47, 55, 49, 30, 5 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "bf58b262c1"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml line 12: skeleton_flail at world (2530,9846) = local (34,54); 1 row. 289 n39_153.jm2: no skeleton_flail row; skeleton_armed rows at 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows). Numbers: 1, 34, 54, 5 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "0cfbc4e9ac"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml line 11: skeleton_longsword at world (2540,9813) = local (44,21); 1 row. 289 n39_153.jm2: no skeleton_longsword row; skeleton_armed rows at 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows). Numbers: 1, 44, 21, 5 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "2116f6518b"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml line 14: skeleton_mace_shield at world (2529,9841) = local (33,49); 1 row. 289 n39_153.jm2: no skeleton_mace_shield row; skeleton_armed rows at 0 33 49, 0 34 54, 0 44 21, 0 47 55, 0 49 30 (5 rows). Numbers: 1, 33, 49, 5 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "574c27978b"
+result = "ok"
+detail = "Void glarials_tomb.npc-spawns.toml line 13: skeleton_shield_helmet at world (2538,9816) = local (42,24); 1 row. 289 n39_153.jm2 line 5: '0 42 24: skeleton_unarmed' is the only row at that tile (1 row, level 0); no skeleton_shield_helmet row. Numbers: 1, 42, 24, 0 found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie"
+claim_hash = "56ca2590ff"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 31: zombie x=2540 y=9823 → local (44,31), inside the square; it is the only exact 'zombie' row in bounds (Underground Pass 'zombie' rows at x=2405 and x=2452 are outside). 289 n39_153.jm2 has no 'zombie' row; zombie_unarmed rows at lines 4 (0 37 50), 7 (0 44 31), 8 (0 44 51) = 3 rows. Numbers checked: 1, 44, 31, 31, 3, 37, 50, 44, 51. Void working tree read; the pinned commit e235f58 was not compared (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed2"
+claim_hash = "c57102ff31"
+result = "ok"
+detail = "289 n39_153.jm2: no zombie_armed2 row; zombie_armed rows at lines 11 (0 46 48), 15 (0 50 23), 16 (0 50 50) = 3 rows. Void zombie.npc-spawns.toml line 33: zombie_armour_green_shorts_sword at local (46,48); no zombie_armed2 row in the square. Numbers checked: 3, 46, 48, 50, 23, 50, 50, 33. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed3"
+claim_hash = "f75d053f7d"
+result = "ok"
+detail = "289 n39_153.jm2: no zombie_armed3 row; zombie_armed rows at lines 11 (0 46 48), 15 (0 50 23), 16 (0 50 50) = 3 rows. Void zombie.npc-spawns.toml line 35: zombie_armour_grey_shorts_sword at local (50,50); no zombie_armed3 row in the square. Numbers checked: 3, 46, 48, 50, 23, 50, 50, 35. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts-sword"
+claim_hash = "de4e411318"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 33: zombie_armour_green_shorts_sword x=2542 y=9840 → local (46,48); the only such row in the square (Ardougne/Underground Pass rows are outside x 2496-2559). 289 n39_153.jm2: no such row; zombie_armed rows at lines 11, 15, 16 = 3 rows at (46,48), (50,23), (50,50). Numbers checked: 1, 46, 48, 33, 3, 50, 23, 50, 50. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-grey-shorts-sword"
+claim_hash = "19394b20f5"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 35: zombie_armour_grey_shorts_sword x=2546 y=9842 → local (50,50); the only such row in the square. 289 n39_153.jm2: no such row; zombie_armed rows at lines 11, 15, 16 = 3 rows. Numbers checked: 1, 50, 50, 35, 3. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "b72cb7e18d"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 34: zombie_green_shorts_sword x=2546 y=9815 → local (50,23); the only such row in the square (Gnome/Underground Pass rows are outside). 289 n39_153.jm2: no such row; zombie_armed rows at lines 11, 15, 16 = 3 rows. Numbers checked: 1, 50, 23, 34, 3. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-armour"
+claim_hash = "87380f296e"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 32: zombie_grey_armour x=2540 y=9843 → local (44,51); the only such row in the square. 289 n39_153.jm2: no such row; zombie_unarmed rows at lines 4 (0 37 50), 7 (0 44 31), 8 (0 44 51) = 3 rows. Numbers checked: 1, 44, 51, 32, 3, 37, 50, 44, 31, 44, 51. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-skirt"
+claim_hash = "1b365c9e13"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 30: zombie_grey_skirt x=2533 y=9842 → local (37,50); the only such row in the square. 289 n39_153.jm2: no such row; zombie_unarmed rows at lines 4 (0 37 50), 7 (0 44 31), 8 (0 44 51) = 3 rows. Numbers checked: 1, 37, 50, 30, 3, 37, 50, 44, 31, 44, 51. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed4"
+claim_hash = "052fb34f49"
+result = "ok"
+detail = "289 n39_153.jm2: no zombie_unarmed4 row; zombie_unarmed rows at lines 4 (0 37 50), 7 (0 44 31), 8 (0 44 51) = 3 rows. Void zombie.npc-spawns.toml line 30: zombie_grey_skirt at local (37,50); no zombie_unarmed4 row in the square. Numbers checked: 3, 37, 50, 44, 31, 44, 51, 30. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed5"
+claim_hash = "0683288f03"
+result = "ok"
+detail = "289 n39_153.jm2: no zombie_unarmed5 row; zombie_unarmed rows at lines 4 (0 37 50), 7 (0 44 31), 8 (0 44 51) = 3 rows. Void zombie.npc-spawns.toml line 32: zombie_grey_armour at local (44,51); no zombie_unarmed5 row in the square. Numbers checked: 3, 37, 50, 44, 31, 44, 51, 32. Void working tree read; commit e235f58 not compared."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-camel"
+claim_hash = "609aa13c0b"
+result = "ok"
+detail = "289 content/289/maps/n51_48.jm2 line 11: '0 40 37: camel' is the only camel entry (289 1, level 0, local 40,37). Later code, judged on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irena"
+claim_hash = "b87b33a612"
+result = "ok"
+detail = "289 content/289/maps/n51_48.jm2 line 9: '0 39 41: irena' is the only irena entry (289 1 at 0:39,41). Later code, judged on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ana-shantay-pass"
+claim_hash = "3fa343b1e1"
+result = "ok"
+detail = "Void shantay_pass.npc-spawns.toml line 8 is ana_shantay_pass at x3305 y3112, which is local 41,40 (square origin 3264,3072). It is the only in-square row, so Void 1 matches. grep of content/289/maps/n51_48.jm2 finds no ana_shantay_pass spawn. Void commit e235f58. No wiki or video sources cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf"
+claim_hash = "0957668f00"
+result = "ok"
+detail = "289 n51_48.jm2 has desert_wolf at lines 4 (0 19 12), 5 (0 19 36), 16 (0 46 4) and 19 (0 59 22), so 4 total. Void kharidian_desert.npc-spawns.toml lines 129 (3283,3108 = local 19,36) and 130 (3323,3094 = local 59,22) are the only in-square desert_wolf rows, so Void 2 matches. Void commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irena-shantay-pass-2"
+claim_hash = "2ee5f9bb98"
+result = "ok"
+detail = "Void shantay_pass.npc-spawns.toml line 6 is irena_shantay_pass_2 at x3304 y3113 = local 40,41, the only in-square row, so Void 1 matches. grep of n51_48.jm2 finds no irena_shantay_pass_2. Void commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-monkey"
+claim_hash = "607fcba290"
+result = "ok"
+detail = "Void shantay_pass.npc-spawns.toml line 4 is magic_carpet_monkey at x3311 y3108 = local 47,36, the only in-square row, so Void 1 matches. The other Void magic_carpet_monkey rows (bedabin_camp x3181, nardah x3400, pollnivneach x3350, kharidian_desert x3347) are outside the square. grep of n51_48.jm2 finds no magic_carpet_monkey. Void commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-shantay-pass"
+claim_hash = "c81d571716"
+result = "ok"
+detail = "Void shantay_pass.npc-spawns.toml line 3 is musician_shantay_pass at x3309 y3126 = local 45,54, the only in-square row, so Void 1 matches. grep of n51_48.jm2 finds no musician_shantay_pass. Void commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-shantay-pass"
+claim_hash = "5327de99f3"
+result = "ok"
+detail = "289 content/289/maps/n51_48.jm2 lines 1-19 contain no rug_merchant_shantay_pass. Void data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml line 22: rug_merchant_shantay_pass x=3311 y=3109, which is local 47,37 after subtracting 3264,3072. Numbers checked: count 1 (one Void row in bounds), 47, 37, line 22 all match. Bounds 3264-3327 and 3072-3135 are the 64-tile arithmetic for square (51,48), not a source fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scout-shantay-pass"
+claim_hash = "0923e80f02"
+result = "ok"
+detail = "289 content/289/maps/n51_48.jm2 lines 1-19 contain no scout_shantay_pass. Void shantay_pass.npc-spawns.toml line 7: scout_shantay_pass x=3301 y=3100, which is local 37,28. Numbers checked: count 1, 37, 28, line 7 all match. Bounds as in the header arithmetic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shantay"
+claim_hash = "0c6314a6c6"
+result = "ok"
+detail = "289 n51_48.jm2 line 12: '0 40 51: shantay' (one spawn; count 1, tile level 0, 40,51 match). Void shantay_pass.npc-spawns.toml line 9: shantay x=3304 y=3118, local 40,46 (line 9 match). Numbers checked: 289 count 1, Void count 1, 0, 40, 51, 40, 46, line 9 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shantay-guard"
+claim_hash = "b904644448"
+result = "ok"
+detail = "289 n51_48.jm2 shantay_guard at lines 8 (0 35 52), 14 (0 41 57), 15 (0 43 51): count 3, matching the claimed tiles. Void shantay_pass.npc-spawns.toml line 19: x=3305 y=3129 -> 41,57; line 20: x=3307 y=3123 -> 43,51; count 2. Line 18 (x=3299 y=32124) has y outside the square's z range 3072-3135, so it is excluded per the header scope. Numbers checked: 289 count 3, Void count 2, 35,52, 41,57, 43,51, lines 19 and 20 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shantay-guard-still"
+claim_hash = "770e1eade3"
+result = "ok"
+detail = "289 n51_48.jm2 line 10: '0 39 46: shantay_guard_still' (count 1, 39,46 match). Void shantay_pass.npc-spawns.toml line 21: shantay_guard_still x=3303 y=3118 -> local 39,46. Numbers checked: count 1, 0, 39, 46, line 21 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ugthanki"
+claim_hash = "f75b53d3aa"
+result = "ok"
+detail = "289 n51_48.jm2 ugthanki at lines 1, 2, 3, 6, 7, 13, 17, 18: count 8 with tiles 0 3 5, 0 5 38, 0 11 22, 0 27 6, 0 27 28, 0 41 17, 0 54 6, 0 57 32 (the claim's '+2' is 54,6 and 57,32). Void shantay_pass.npc-spawns.toml lines 10-17 match in order: 3,5 / 5,38 / 11,22 / 27,6 / 27,28 / 41,17 / 54,6 / 57,32. Numbers checked: 289 count 8, Void count 8, 0, all eight coordinate pairs and lines 10-17 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-desert-wolf3"
+claim_hash = "60a9a078f6"
+result = "wrong"
+detail = "Void kharidian_desert.npc-spawns.toml@e235f58 lines 165 and 147 name desert_wolf_brown at local 19,12 and 46,4, not desert_wolf3. 289 content/289/maps/n51_48.jm2 lines 4 and 16 name desert_wolf at the same two tiles. Neither source names desert_wolf3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf-brown"
+claim_hash = "80168f06c5"
+result = "unresolved"
+detail = "Void kharidian_desert.npc-spawns.toml@e235f58 has 2 desert_wolf_brown rows in this square: line 165 (3283,3084 = local 19,12) and line 147 (3310,3076 = local 46,4). Count and tiles match. 289 n51_48.jm2 lines 4 and 16 put desert_wolf at the same tiles, so the two sources disagree on the name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-irena-shantay-pass"
+claim_hash = "f8ec9a3d6d"
+result = "unresolved"
+detail = "Void al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58 line 5 has irena_shantay_pass at 3303,3113 = local 39,41; it is the only such row in the square. Count and tile match. 289 n51_48.jm2 line 9 puts irena at 39,41, so the two sources disagree on the name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller1"
+claim_hash = "d9571aac7c"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 22 has rug_merchant_shantay_pass at 3311,3109 = local 47,37, not magic_carpet_seller1. 289 n51_48.jm2 has no row at 47,37."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-shantay"
+claim_hash = "986c10906c"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 3 has musician_shantay_pass at 3309,3126 = local 45,54, not rest_musician_shantay. 289 n51_48.jm2 has no row at 45,54."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-multi-scout4"
+claim_hash = "fcd92dc9e7"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 7 has scout_shantay_pass at 3301,3100 = local 37,28, not shadow_maj_multi_scout4. 289 n51_48.jm2 has no row at 37,28."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-ana-shanty-multi"
+claim_hash = "147f3bed0d"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 8 has ana_shantay_pass at 3305,3112 = local 41,40, not tourtrap_qip_ana_shanty_multi. 289 n51_48.jm2 has no row at 41,40."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-irena-multi-happy"
+claim_hash = "160a16ef31"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 6 has irena_shantay_pass_2 at 3304,3113 = local 40,41, not tourtrap_qip_irena_multi_happy. 289 n51_48.jm2 has no row at 40,41."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tourtrap-qip-irena-multi-sad"
+claim_hash = "be90e8d4de"
+result = "wrong"
+detail = "Void shantay_pass.npc-spawns.toml@e235f58 line 5 has irena_shantay_pass at 3303,3113 = local 39,41, not tourtrap_qip_irena_multi_sad. 289 n51_48.jm2 line 9 has irena at 39,41. Neither source uses the claimed name."
+checked = "2026-12-08"
+by = "haiku-5.5"

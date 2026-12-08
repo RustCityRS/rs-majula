@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-chuck-desert-island"
+claim_hash = "ff504633e0"
+result = "ok"
+detail = "Void data/quest/members/hunt_for_red_raktuber/desert_island/desert_island.npc-spawns.toml@e235f58 (main tip; read from working tree): line 3 is { id = \"chuck_desert_island\", x = 3633, y = 5718 }, which is local (49,22) in mapsquare origin (3584,5696). Line 2 (x=2865, y=2582) is outside this square. Row has no level field. Numbers checked: 49 -> 3633 (3584+49) ok; 22 -> 5718 (5696+22) ok; line 3 ok; count 1 ok. Void code is later than the 2011 build date; judged on content only, not as source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-peng-rak-polar-bear-palm-tree"
+claim_hash = "c19aaa6efb"
+result = "ok"
+detail = "void data/quest/members/hunt_for_red_raktuber/desert_island/desert_island.npc-spawns.toml@e235f58 has no row named peng_rak_polar_bear_palm_tree anywhere in ~/src/void (Grep, whole repo). It has two chuck_desert_island rows: line 2 at x=2865, y=2582 (outside this square) and line 3 at x=3633, y=5718. Line 3 is inside x 3584-3647, z 5696-5759 and gives local 3633-3584=49, 5718-5696=22. Numbers checked: 49, 22, line 3 all match. The square bounds 3584/3647/5696/5759 are not printed in the source file; they come from the square definition, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

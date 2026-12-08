@@ -1,0 +1,224 @@
+[[checks]]
+fact = "npc-assistant-kharidian-desert"
+claim_hash = "80ca7afb62"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 15: { id = \"assistant_kharidian_desert\", x = 3228, y = 2990 }. Local = (3228-3200, 2990-2944) = 28,46. Only row for this id, so count 1 in the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banana-merchant-kharidian-desert"
+claim_hash = "94873ffb49"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 2: { id = \"banana_merchant_kharidian_desert\", x = 3221, y = 2987 }. Local = (21,43). Only exact-id row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banana-merchant-kharidian-desert-2"
+claim_hash = "e4c213ec27"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 3: { id = \"banana_merchant_kharidian_desert_2\", x = 3222, y = 2990 }. Local = (22,46). Only exact-id row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banana-merchant-kharidian-desert-3"
+claim_hash = "79e55b29de"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 4: { id = \"banana_merchant_kharidian_desert_3\", x = 3228, y = 2993 }. Local = (28,49). Only exact-id row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chimp-ice-chimp-kharidian-desert"
+claim_hash = "90011f48ef"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 10: { id = \"chimp_ice_chimp_kharidian_desert\", x = 3226, y = 2989 }. Local = (26,45). Only row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dead-monkey-kharidian-desert"
+claim_hash = "42e8b55e82"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 14: { id = \"dead_monkey_kharidian_desert\", x = 3224, y = 2989 }. Local = (24,45). Only row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-desert-wolf"
+claim_hash = "ae43cd4ac3"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 114: { id = \"desert_wolf\", x = 3237, y = 2968 }. Local = (37,24). The other desert_wolf rows (lines 110-130) fall outside x 3200-3263 / z 2944-3007. desert_wolf_brown rows are a different id. Count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eblis-kharidian-desert"
+claim_hash = "0ce9b3e158"
+result = "ok"
+detail = "void kharidian_desert.npc-spawns.toml line 33: { id = \"eblis_kharidian_desert\", x = 3213, y = 2957 }. Local = (13,13). Only row, count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-colonist-kharidian-desert"
+claim_hash = "f2234cccc7"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 8 monkey_colonist_kharidian_desert x=3223 y=2987 -> local 23,43; line 9 x=3225 y=2987 -> local 25,43. Both inside 3200-3263 / 2944-3007. Count 2 matches. No level field. Numbers checked: 2, 8, 9, 23, 43, 25, 43, 3200, 3263, 2944, 3007 (the square bounds are from the mapsquare definition, not the source file)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-knife-fighter-kharidian-desert"
+claim_hash = "6b0cf680cd"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 5 x=3221 y=2989 -> local 21,45; line 6 x=3224 y=2992 -> local 24,48; line 7 x=3231 y=2989 -> local 31,45. All inside the square. Count 3 matches. No level field. Numbers checked: 3, 5, 6, 7, 21, 45, 24, 48, 31, 45 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-kharidian-desert"
+claim_hash = "e465313ada"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 11 rock_kharidian_desert x=3223 y=2983 -> local 23,39. Only row with this id in the folder. Count 1 matches. Numbers checked: 1, 11, 23, 39 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-kharidian-desert-2"
+claim_hash = "abcb7ff0a6"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 12 rock_kharidian_desert_2 x=3224 y=2983 -> local 24,39. Only row with this id in the folder. Count 1 matches. Numbers checked: 1, 12, 24, 39 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-kharidian-desert-3"
+claim_hash = "b8f1b85d98"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 13 rock_kharidian_desert_3 x=3225 y=2983 -> local 25,39. Only row with this id in the folder. Count 1 matches. Numbers checked: 1, 13, 25, 39 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-kharidian-desert"
+claim_hash = "63b4745ec5"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 16 rug_merchant_kharidian_desert x=3228 y=2988 -> local 28,44. Only row with this id in the folder. Count 1 matches. Numbers checked: 1, 16, 28, 44 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ugthanki"
+claim_hash = "97746be4c1"
+result = "ok"
+detail = "Void kharidian_desert.npc-spawns.toml (working-tree copy, not checked at e235f58): line 103 ugthanki x=3237 y=3000 -> local 37,56; line 104 x=3245 y=2960 -> local 45,16. Lines 105-108 fall outside the square (y=3032, 3064, 3015, 3063 are beyond 3007 or outside x range). Count 2 matches. Numbers checked: 2, 103, 104, 37, 56, 45, 16 (bounds as above)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-apmeken-carpet-assistant-multi"
+claim_hash = "35030eb81c"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked, git unavailable): no apmeken_* spawn id. line 15 assistant_kharidian_desert x=3228 y=2990 -> local 28,46. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-chimp-ice-monkey-multi"
+claim_hash = "5445080647"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 10 chimp_ice_chimp_kharidian_desert x=3226 y=2989 -> local 26,45. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-monkey"
+claim_hash = "3402f41d1c"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 8 monkey_colonist_kharidian_desert x=3223 y=2987 -> local 23,43; line 9 same id x=3225 y=2987 -> local 25,43. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-monkey-guard"
+claim_hash = "6669d22667"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 5 monkey_knife_fighter_kharidian_desert x=3221 y=2989 -> local 21,45; line 6 x=3224 y=2992 -> local 24,48; line 7 x=3231 y=2989 -> local 31,45. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-monkey-shop-1"
+claim_hash = "75f846e055"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 2 banana_merchant_kharidian_desert x=3221 y=2987 -> local 21,43. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-monkey-shop-2"
+claim_hash = "675850bd77"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 3 banana_merchant_kharidian_desert_2 x=3222 y=2990 -> local 22,46. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-monkey-shop-3"
+claim_hash = "fe57c94ae3"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 4 banana_merchant_kharidian_desert_3 x=3228 y=2993 -> local 28,49. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-wise-monkey1"
+claim_hash = "1369bf537b"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 11 rock_kharidian_desert x=3223 y=2983 -> local 23,39. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-wise-monkey2"
+claim_hash = "9ec8e91e7a"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 12 rock_kharidian_desert_2 x=3224 y=2983 -> local 24,39. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-colony-wise-monkey3"
+claim_hash = "2ffdf23962"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working tree; e235f58 not checked): no apmeken_* spawn id. line 13 rock_kharidian_desert_3 x=3225 y=2983 -> local 25,39. Matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-ghost-monkey"
+claim_hash = "328d4f6ed7"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (HEAD e235f58 checkout, working tree read): line 14 is { id = \"dead_monkey_kharidian_desert\", x = 3224, y = 2989, members = true }. Local = 3224-3200=24, 2989-2944=45, matching [24,45]. No row in the file has id apmeken_ghost_monkey. Grep of data/area/kharidian_desert for apmeken_ghost_monkey returns 0 matches. The row has no level field, so no level prefix. Numbers: 3200, 3263, 2944, 3007 are the square bounds supplied with the task, not present in the Void file; 14, 24, 45, 3224, 2989 match the source. Void is later code, exempt from source-late. Could not run git log, so e235f58's commit date is not checked (not needed for a void source)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-apmeken-monkey-carpet-seller-multi"
+claim_hash = "3ce9f08264"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (HEAD e235f58 checkout): line 16 is { id = \"rug_merchant_kharidian_desert\", x = 3228, y = 2988, members = true }. Local = 3228-3200=28, 2988-2944=44, matching [28,44]. No row named apmeken_monkey_carpet_seller_multi in the file; grep of data/area/kharidian_desert returns 0 matches. The row has no level field. Numbers: 3200, 3263, 2944, 3007 are the square bounds from the task, not in the Void file; 16, 28, 44, 3228, 2988 match the source. Void is later code, exempt from source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fourdiamonds-elder2"
+claim_hash = "cac2d1a3ff"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (HEAD e235f58 checkout): line 33 is { id = \"eblis_kharidian_desert\", x = 3213, y = 2957, members = true }. Local = 3213-3200=13, 2957-2944=13, matching [13,13]. No row named fourdiamonds_elder2 in the file; grep of data/area/kharidian_desert for fourdiamonds_elder returns 0 matches. The row has no level field. Numbers: 3200, 3263, 2944, 3007 are the square bounds from the task, not in the Void file; 33, 13, 13, 3213, 2957 match the source. Void is later code, exempt from source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

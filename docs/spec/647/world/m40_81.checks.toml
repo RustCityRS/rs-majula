@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-guard-ham-store-rooms"
+claim_hash = "c4dd059881"
+result = "ok"
+detail = "Void ham_store_rooms.npc-spawns.toml@e235f58, line 2: { id = \"guard_ham_store_rooms\", x = 2585, y = 5198 }. Local tile 2585-2560=25, 5198-5184=14, so [25,14]. Exactly one row with this id on the square, so Void 1. No level field, so no level prefix. Numbers: 2560/2623/5184/5247 are the mapsquare bounds (40x64, 81x64), not stated in the file; the row falls inside them. 25, 14, line 2, 1 all match. Void is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-ham-store-rooms-2"
+claim_hash = "15f827831b"
+result = "ok"
+detail = "Void ham_store_rooms.npc-spawns.toml@e235f58, line 3: { id = \"guard_ham_store_rooms_2\", x = 2585, y = 5212, members = true }. Local [25,28]; exactly one row, Void 1; no level field. Numbers 25, 28, line 3, 1 match; bounds as in npc-guard-ham-store-rooms."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-ham-store-rooms-3"
+claim_hash = "4f70e10ff8"
+result = "ok"
+detail = "Void ham_store_rooms.npc-spawns.toml@e235f58, line 4: { id = \"guard_ham_store_rooms_3\", x = 2586, y = 5206, members = true }. Local [26,22]; exactly one row, Void 1; no level field. Numbers 26, 22, line 4, 1 match; bounds as in npc-guard-ham-store-rooms."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-ham-store-rooms-4"
+claim_hash = "588fe466b9"
+result = "ok"
+detail = "Void ham_store_rooms.npc-spawns.toml@e235f58, line 5: { id = \"guard_ham_store_rooms_4\", x = 2597, y = 5212, members = true }. Local [37,28]; exactly one row, Void 1; no level field. Numbers 37, 28, line 5, 1 match; bounds as in npc-guard-ham-store-rooms."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-ham-store-rooms-5"
+claim_hash = "7385979832"
+result = "ok"
+detail = "Void ham_store_rooms.npc-spawns.toml@e235f58, line 6: { id = \"guard_ham_store_rooms_5\", x = 2586, y = 5213, members = true }. Local [26,29]; exactly one row, Void 1; no level field. Numbers 26, 29, line 6, 1 match; bounds as in npc-guard-ham-store-rooms."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dttd-ham-guard-1-postquest"
+claim_hash = "25c576c359"
+result = "ok"
+detail = "void data/area/misthalin/ham_hideout/store_rooms/ham_store_rooms.npc-spawns.toml (working tree; commit e235f58 not separately checked): line 2 = { id = \"guard_ham_store_rooms\", x = 2585, y = 5198 }. 2585-2560=25, 5198-5184=14, so local [25,14]. No row has no level field, so no prefix. grep for dttd_ham across ~/src/void returns no matches. Numbers: line 2, local 25 and 14 (derived from 2585/5198 minus 2560/5184); the bounds 2560/2623/5184/5247 come from the task, not the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-ham-guard-2-postquest"
+claim_hash = "b14b2d68d5"
+result = "ok"
+detail = "void data/area/misthalin/ham_hideout/store_rooms/ham_store_rooms.npc-spawns.toml (working tree; commit e235f58 not separately checked): line 3 = { id = \"guard_ham_store_rooms_2\", x = 2585, y = 5212, members = true }. 2585-2560=25, 5212-5184=28, so local [25,28]. grep for dttd_ham across ~/src/void returns no matches. Numbers: line 3, local 25 and 28 (derived); bounds from the task."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-ham-guard-3-postquest"
+claim_hash = "38c006e512"
+result = "ok"
+detail = "void data/area/misthalin/ham_hideout/store_rooms/ham_store_rooms.npc-spawns.toml (working tree; commit e235f58 not separately checked): line 4 = { id = \"guard_ham_store_rooms_3\", x = 2586, y = 5206, members = true }. 2586-2560=26, 5206-5184=22, so local [26,22]. grep for dttd_ham across ~/src/void returns no matches. Numbers: line 4, local 26 and 22 (derived); bounds from the task."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-ham-guard-4-postquest"
+claim_hash = "12a9832bb3"
+result = "ok"
+detail = "void data/area/misthalin/ham_hideout/store_rooms/ham_store_rooms.npc-spawns.toml (working tree; commit e235f58 not separately checked): line 5 = { id = \"guard_ham_store_rooms_4\", x = 2597, y = 5212, members = true }. 2597-2560=37, 5212-5184=28, so local [37,28]. grep for dttd_ham across ~/src/void returns no matches. Numbers: line 5, local 37 and 28 (derived); bounds from the task."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dttd-ham-guard-5-postquest"
+claim_hash = "315ec4ed95"
+result = "ok"
+detail = "void data/area/misthalin/ham_hideout/store_rooms/ham_store_rooms.npc-spawns.toml (working tree; commit e235f58 not separately checked): line 6 = { id = \"guard_ham_store_rooms_5\", x = 2586, y = 5213, members = true }. 2586-2560=26, 5213-5184=29, so local [26,29]. grep for dttd_ham across ~/src/void returns no matches. Numbers: line 6, local 26 and 29 (derived); bounds from the task."
+checked = "2026-12-08"
+by = "haiku-5.5"

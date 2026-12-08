@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:sand_detail1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-enakh-lazim-statue-east-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/quarry/quarry.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lazim-quarry"
 kind = "void"
 ref = "data/area/kharidian_desert/quarry/quarry.npc-spawns.toml@e235f58"
 
@@ -92,18 +97,20 @@ impl = "content/647/maps/l49_45.jm2:1"
 [[facts]]
 id = "npc-enakh-lazim-statue-east-multinpc"
 section = "spawns"
-claim = "Spawns of enakh_lazim_statue_east_multinpc: 647 file 1. Tiles (level:x,z): 647 [0:55,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 2880-2943; Void rows outside these bounds belong to other squares) have no row named enakh_lazim_statue_east_multinpc; it has rows named lazim_quarry (not enakh_lazim_statue_east_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [55,46 (line 2)]"
+sources = ["void-npc-enakh-lazim-statue-east-multinpc"]
+status = "gap"
 see = "npcs/enakh_lazim_statue_east_multinpc"
 impl = "content/647/maps/n49_45.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lazim-quarry"
 section = "spawns"
-claim = "Spawns of lazim_quarry: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,46]"
-sources = ["void-npc"]
+claim = "Spawns of lazim_quarry inside this mapsquare (world x 3136-3199, z 2880-2943; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,46 (line 2)]"
+sources = ["void-npc-lazim-quarry"]
 status = "gap"
 see = "npcs/lazim_quarry"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

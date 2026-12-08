@@ -20,9 +20,84 @@ kind = "cache"
 ref = "loc:dugupsoil1_desert"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-lizard-green"
 kind = "void"
-ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-lizard-orange"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-lizard-yellow"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-feud-desert-snake"
+kind = "void"
+ref = "data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ics-little-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jackal"
+kind = "void"
+ref = "data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lizard"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-large1-green"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-large2-sandy"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-large3-sandy"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-massive"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-small1-green"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-lizard-small2-sandy"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-lizard-green"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-lizard-orange"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/lizard/lizard.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-misc_k"
@@ -44,151 +119,167 @@ impl = "content/647/maps/l53_47.jm2:1"
 [[facts]]
 id = "npc-desert-lizard-green"
 section = "spawns"
-claim = "Spawns of desert_lizard_green: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:46,52]"
-sources = ["void-npc"]
+claim = "Spawns of desert_lizard_green inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,52 (line 54)]"
+sources = ["void-npc-desert-lizard-green"]
 status = "gap"
 see = "npcs/desert_lizard_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-lizard-orange"
 section = "spawns"
-claim = "Spawns of desert_lizard_orange: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:22,24]"
-sources = ["void-npc"]
+claim = "Spawns of desert_lizard_orange inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,24 (line 53)]"
+sources = ["void-npc-desert-lizard-orange"]
 status = "gap"
 see = "npcs/desert_lizard_orange"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-lizard-yellow"
 section = "spawns"
-claim = "Spawns of desert_lizard_yellow: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:13,51 0:19,26 0:53,23]"
-sources = ["void-npc"]
+claim = "Spawns of desert_lizard_yellow inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,51 (line 51) 19,26 (line 52) 53,23 (line 55)]"
+sources = ["void-npc-desert-lizard-yellow"]
 status = "gap"
 see = "npcs/desert_lizard_yellow"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-desert-snake"
 section = "spawns"
-claim = "Spawns of desert_snake: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:4,21 0:5,36 0:6,30]"
-sources = ["void-npc"]
+claim = "Spawns of desert_snake inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,21 (line 29) 5,36 (line 30) 6,30 (line 31)]"
+sources = ["void-npc-desert-snake"]
 status = "gap"
 see = "npcs/desert_snake"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-feud-desert-snake"
 section = "spawns"
-claim = "Spawns of feud_desert_snake: 647 file 3. Tiles (level:x,z): 647 [0:4,21 0:5,36 0:6,30]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named feud_desert_snake; it has rows named desert_snake (not feud_desert_snake) at Void local x,z (level: prefix only where the Void row has a level field) [4,21 (line 29) 5,36 (line 30) 6,30 (line 31)]"
+sources = ["void-npc-feud-desert-snake"]
+status = "gap"
 see = "npcs/feud_desert_snake"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:4,21 0:5,36 0:6,30]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-ics-little-jackal"
 section = "spawns"
-claim = "Spawns of ics_little_jackal: 647 file 4. Tiles (level:x,z): 647 [0:14,6 0:16,5 0:16,8 0:18,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named ics_little_jackal; it has rows named jackal (not ics_little_jackal) at Void local x,z (level: prefix only where the Void row has a level field) [14,6 (line 53) 16,5 (line 54) 16,8 (line 55) 18,7 (line 56)]"
+sources = ["void-npc-ics-little-jackal"]
+status = "gap"
 see = "npcs/ics_little_jackal"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:14,6 0:16,5 0:16,8 0:18,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jackal"
 section = "spawns"
-claim = "Spawns of jackal: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:14,6 0:16,5 0:16,8 0:18,7]"
-sources = ["void-npc"]
+claim = "Spawns of jackal inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,6 (line 53) 16,5 (line 54) 16,8 (line 55) 18,7 (line 56)]"
+sources = ["void-npc-jackal"]
 status = "gap"
 see = "npcs/jackal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lizard"
 section = "spawns"
-claim = "Spawns of lizard: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:12,54 0:49,53 0:53,26]"
-sources = ["void-npc"]
+claim = "Spawns of lizard inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,54 (line 14) 49,53 (line 15) 53,26 (line 16)]"
+sources = ["void-npc-lizard"]
 status = "gap"
 see = "npcs/lizard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slayer-lizard-large1-green"
 section = "spawns"
-claim = "Spawns of slayer_lizard_large1_green: 647 file 1. Tiles (level:x,z): 647 [0:46,52]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_large1_green; it has rows named desert_lizard_green (not slayer_lizard_large1_green) at Void local x,z (level: prefix only where the Void row has a level field) [46,52 (line 54)]"
+sources = ["void-npc-slayer-lizard-large1-green"]
+status = "gap"
 see = "npcs/slayer_lizard_large1_green"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,52]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-lizard-large2-sandy"
 section = "spawns"
-claim = "Spawns of slayer_lizard_large2_sandy: 647 file 3. Tiles (level:x,z): 647 [0:13,51 0:19,26 0:53,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_large2_sandy; it has rows named desert_lizard_yellow (not slayer_lizard_large2_sandy) at Void local x,z (level: prefix only where the Void row has a level field) [13,51 (line 51) 19,26 (line 52) 53,23 (line 55)]"
+sources = ["void-npc-slayer-lizard-large2-sandy"]
+status = "gap"
 see = "npcs/slayer_lizard_large2_sandy"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:13,51 0:19,26 0:53,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-lizard-large3-sandy"
 section = "spawns"
-claim = "Spawns of slayer_lizard_large3_sandy: 647 file 1. Tiles (level:x,z): 647 [0:22,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_large3_sandy; it has rows named desert_lizard_orange (not slayer_lizard_large3_sandy) at Void local x,z (level: prefix only where the Void row has a level field) [22,24 (line 53)]"
+sources = ["void-npc-slayer-lizard-large3-sandy"]
+status = "gap"
 see = "npcs/slayer_lizard_large3_sandy"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:22,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-lizard-massive"
 section = "spawns"
-claim = "Spawns of slayer_lizard_massive: 647 file 3. Tiles (level:x,z): 647 [0:12,54 0:49,53 0:53,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_massive; it has rows named lizard (not slayer_lizard_massive) at Void local x,z (level: prefix only where the Void row has a level field) [12,54 (line 14) 49,53 (line 15) 53,26 (line 16)]"
+sources = ["void-npc-slayer-lizard-massive"]
+status = "gap"
 see = "npcs/slayer_lizard_massive"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:12,54 0:49,53 0:53,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-lizard-small1-green"
 section = "spawns"
-claim = "Spawns of slayer_lizard_small1_green: 647 file 3. Tiles (level:x,z): 647 [0:49,51 0:51,25 0:51,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_small1_green; it has rows named small_lizard_green (not slayer_lizard_small1_green) at Void local x,z (level: prefix only where the Void row has a level field) [49,51 (line 41) 51,25 (line 44) 51,51 (line 47)]"
+sources = ["void-npc-slayer-lizard-small1-green"]
+status = "gap"
 see = "npcs/slayer_lizard_small1_green"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:49,51 0:51,25 0:51,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-slayer-lizard-small2-sandy"
 section = "spawns"
-claim = "Spawns of slayer_lizard_small2_sandy: 647 file 24. Tiles (level:x,z): 647 [0:8,24 0:10,53 0:12,52 0:15,59 0:16,52 0:19,57 +18]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares) have no row named slayer_lizard_small2_sandy; it has rows named small_lizard_orange (not slayer_lizard_small2_sandy) at Void local x,z (level: prefix only where the Void row has a level field) [8,24 (line 22) 10,53 (line 23) 12,52 (line 24) 15,59 (line 25) 16,52 (line 26) 19,57 (line 27) 20,24 (line 28) 20,41 (line 29) 22,21 (line 30) 25,28 (line 31) 26,24 (line 32) 27,26 (line 33) 30,50 (line 34) 32,51 (line 35) 43,49 (line 36) 43,54 (line 37) 47,5 (line 38) 47,57 (line 39) 48,8 (line 40) 51,4 (line 42) +4 more]"
+sources = ["void-npc-slayer-lizard-small2-sandy"]
+status = "gap"
 see = "npcs/slayer_lizard_small2_sandy"
 impl = "content/647/maps/n53_47.jm2:1"
+note = "ours (647 spawn file, impl): 24 at [0:8,24 0:10,53 0:12,52 0:15,59 0:16,52 0:19,57 +18]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-small-lizard-green"
 section = "spawns"
-claim = "Spawns of small_lizard_green: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:49,51 0:51,25 0:51,51]"
-sources = ["void-npc"]
+claim = "Spawns of small_lizard_green inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,51 (line 41) 51,25 (line 44) 51,51 (line 47)]"
+sources = ["void-npc-small-lizard-green"]
 status = "gap"
 see = "npcs/small_lizard_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-small-lizard-orange"
 section = "spawns"
-claim = "Spawns of small_lizard_orange: 647 file 0, Void 24. Tiles (level:x,z): 647 none; Void [0:8,24 0:10,53 0:12,52 0:15,59 0:16,52 0:19,57 +18]"
-sources = ["void-npc"]
+claim = "Spawns of small_lizard_orange inside this mapsquare (world x 3392-3455, z 3008-3071; Void rows outside these bounds belong to other squares): Void 24. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,24 (line 22) 10,53 (line 23) 12,52 (line 24) 15,59 (line 25) 16,52 (line 26) 19,57 (line 27) 20,24 (line 28) 20,41 (line 29) 22,21 (line 30) 25,28 (line 31) 26,24 (line 32) 27,26 (line 33) 30,50 (line 34) 32,51 (line 35) 43,49 (line 36) 43,54 (line 37) 47,5 (line 38) 47,57 (line 39) 48,8 (line 40) 51,4 (line 42) +4 more]"
+sources = ["void-npc-small-lizard-orange"]
 status = "gap"
 see = "npcs/small_lizard_orange"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -25,7 +25,12 @@ kind = "cache"
 ref = "loc:waterlily1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-shark"
+kind = "void"
+ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-shark-karamja-ship-yard"
 kind = "void"
 ref = "data/skill/runecrafting/runecrafting.npc-spawns.toml@e235f58"
 
@@ -58,18 +63,20 @@ impl = "content/647/maps/l54_75.jm2:1"
 [[facts]]
 id = "npc-shark"
 section = "spawns"
-claim = "Spawns of shark: 647 file 2. Tiles (level:x,z): 647 [0:28,8 0:51,52]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3456-3519, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named shark; it has rows named shark_karamja_ship_yard (not shark) at Void local x,z (level: prefix only where the Void row has a level field) [28,8 (line 19) 51,52 (line 20)]"
+sources = ["void-npc-shark"]
+status = "gap"
 see = "npcs/shark"
 impl = "content/647/maps/n54_75.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:28,8 0:51,52]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-shark-karamja-ship-yard"
 section = "spawns"
-claim = "Spawns of shark_karamja_ship_yard: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:28,8 0:51,52]"
-sources = ["void-npc"]
+claim = "Spawns of shark_karamja_ship_yard inside this mapsquare (world x 3456-3519, z 4800-4863; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,8 (line 19) 51,52 (line 20)]"
+sources = ["void-npc-shark-karamja-ship-yard"]
 status = "gap"
 see = "npcs/shark_karamja_ship_yard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

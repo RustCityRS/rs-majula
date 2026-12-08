@@ -15,7 +15,77 @@ kind = "cache"
 ref = "loc:swampbubbles_swamp"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fairy-frog"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-11-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-2-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-4-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-5-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-6-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-7-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-8637"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-8-frogland"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frog-herald"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-393"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-394"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-395"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-396"
+kind = "void"
+ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-npc-403"
 kind = "void"
 ref = "data/activity/event/random/kiss_the_frog/kiss_the_frog.npc-spawns.toml@e235f58"
 
@@ -39,142 +109,157 @@ impl = "content/647/maps/l38_74.jm2:1"
 [[facts]]
 id = "npc-fairy-frog"
 section = "spawns"
-claim = "Spawns of fairy_frog: 647 file 1. Tiles (level:x,z): 647 [0:8,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named fairy_frog; it has rows named frog_2_frogland (not fairy_frog) at Void local x,z (level: prefix only where the Void row has a level field) [8,38 (line 16)]"
+sources = ["void-npc-fairy-frog"]
+status = "gap"
 see = "npcs/fairy_frog"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-frog-11-frogland"
 section = "spawns"
-claim = "Spawns of frog_11_frogland: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:9,30 0:10,34 0:12,38 0:13,35]"
-sources = ["void-npc"]
+claim = "Spawns of frog_11_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,30 (line 14) 10,34 (line 13) 12,38 (line 11) 13,35 (line 12)]"
+sources = ["void-npc-frog-11-frogland"]
 status = "gap"
 see = "npcs/frog_11_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-2-frogland"
 section = "spawns"
-claim = "Spawns of frog_2_frogland: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,38]"
-sources = ["void-npc"]
+claim = "Spawns of frog_2_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,38 (line 16)]"
+sources = ["void-npc-frog-2-frogland"]
 status = "gap"
 see = "npcs/frog_2_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-4-frogland"
 section = "spawns"
-claim = "Spawns of frog_4_frogland: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,38]"
-sources = ["void-npc"]
+claim = "Spawns of frog_4_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,38 (line 6)]"
+sources = ["void-npc-frog-4-frogland"]
 status = "gap"
 see = "npcs/frog_4_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-5-frogland"
 section = "spawns"
-claim = "Spawns of frog_5_frogland: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,38]"
-sources = ["void-npc"]
+claim = "Spawns of frog_5_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,38 (line 7)]"
+sources = ["void-npc-frog-5-frogland"]
 status = "gap"
 see = "npcs/frog_5_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-6-frogland"
 section = "spawns"
-claim = "Spawns of frog_6_frogland: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:24,51 0:32,46]"
-sources = ["void-npc"]
+claim = "Spawns of frog_6_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,51 (line 3) 32,46 (line 8)]"
+sources = ["void-npc-frog-6-frogland"]
 status = "gap"
 see = "npcs/frog_6_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-7-frogland"
 section = "spawns"
-claim = "Spawns of frog_7_frogland: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:22,47 0:38,38]"
-sources = ["void-npc"]
+claim = "Spawns of frog_7_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,47 (line 4) 38,38 (line 9)]"
+sources = ["void-npc-frog-7-frogland"]
 status = "gap"
 see = "npcs/frog_7_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-8637"
 section = "spawns"
-claim = "Spawns of frog_8637: 647 file 4. Tiles (level:x,z): 647 [0:9,30 0:10,34 0:12,38 0:13,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named frog_8637; it has rows named frog_11_frogland (not frog_8637) at Void local x,z (level: prefix only where the Void row has a level field) [9,30 (line 14) 10,34 (line 13) 12,38 (line 11) 13,35 (line 12)]"
+sources = ["void-npc-frog-8637"]
+status = "gap"
 see = "npcs/frog_8637"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:9,30 0:10,34 0:12,38 0:13,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-frog-8-frogland"
 section = "spawns"
-claim = "Spawns of frog_8_frogland: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:23,41 0:42,45]"
-sources = ["void-npc"]
+claim = "Spawns of frog_8_frogland inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,41 (line 5) 42,45 (line 10)]"
+sources = ["void-npc-frog-8-frogland"]
 status = "gap"
 see = "npcs/frog_8_frogland"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frog-herald"
 section = "spawns"
-claim = "Spawns of frog_herald: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:14,34]; Void [0:14,34]"
-sources = ["void-npc"]
+claim = "Spawns of frog_herald inside this mapsquare (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,34 (line 15)]"
+sources = ["void-npc-frog-herald"]
 status = "gap"
 see = "npcs/frog_herald"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,34]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-npc-393"
 section = "spawns"
-claim = "Spawns of npc_393: 647 file 1. Tiles (level:x,z): 647 [0:26,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named npc_393; it has rows named frog_4_frogland (not npc_393) at Void local x,z (level: prefix only where the Void row has a level field) [26,38 (line 6)]"
+sources = ["void-npc-npc-393"]
+status = "gap"
 see = "npcs/npc_393"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-npc-394"
 section = "spawns"
-claim = "Spawns of npc_394: 647 file 1. Tiles (level:x,z): 647 [0:31,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named npc_394; it has rows named frog_5_frogland (not npc_394) at Void local x,z (level: prefix only where the Void row has a level field) [31,38 (line 7)]"
+sources = ["void-npc-npc-394"]
+status = "gap"
 see = "npcs/npc_394"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-npc-395"
 section = "spawns"
-claim = "Spawns of npc_395: 647 file 2. Tiles (level:x,z): 647 [0:24,51 0:32,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named npc_395; it has rows named frog_6_frogland (not npc_395) at Void local x,z (level: prefix only where the Void row has a level field) [24,51 (line 3) 32,46 (line 8)]"
+sources = ["void-npc-npc-395"]
+status = "gap"
 see = "npcs/npc_395"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:24,51 0:32,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-npc-396"
 section = "spawns"
-claim = "Spawns of npc_396: 647 file 2. Tiles (level:x,z): 647 [0:22,47 0:38,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named npc_396; it has rows named frog_7_frogland (not npc_396) at Void local x,z (level: prefix only where the Void row has a level field) [22,47 (line 4) 38,38 (line 9)]"
+sources = ["void-npc-npc-396"]
+status = "gap"
 see = "npcs/npc_396"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:22,47 0:38,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-npc-403"
 section = "spawns"
-claim = "Spawns of npc_403: 647 file 2. Tiles (level:x,z): 647 [0:23,41 0:42,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4736-4799; Void rows outside these bounds belong to other squares) have no row named npc_403; it has rows named frog_8_frogland (not npc_403) at Void local x,z (level: prefix only where the Void row has a level field) [23,41 (line 5) 42,45 (line 10)]"
+sources = ["void-npc-npc-403"]
+status = "gap"
 see = "npcs/npc_403"
 impl = "content/647/maps/n38_74.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,41 0:42,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

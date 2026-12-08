@@ -1,0 +1,73 @@
+[[checks]]
+fact = "npc-black-demon"
+claim_hash = "4f5bdc8d54"
+result = "ok"
+detail = "Void working-tree chaos_tunnels_resource_dungeon.npc-spawns.toml lines 8-10: black_demon (1232,4513) -> local 16,33; (1253,4520) -> 37,40; (1255,4510) -> 39,30. All inside x 1216-1279, z 4480-4543. Count 3. Numbers checked: 1216, 1279, 4480, 4543, 3, 16, 33, 37, 40, 39, 30, lines 8, 9, 10. Void is not dated, so no source-late test. Not checked against pinned e235f58 (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-1"
+claim_hash = "7c2f05ca1c"
+result = "ok"
+detail = "Void working-tree npc-spawns.toml line 2: black_demon_1 (1260,4507) -> local 44,27. Inside the square. Count 1. Numbers checked: 44, 27, 1, line 2. Not checked against pinned e235f58 (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-2"
+claim_hash = "297bf450e5"
+result = "ok"
+detail = "Void working-tree npc-spawns.toml lines 3-4: black_demon_2 (1233,4508) -> local 17,28; (1249,4511) -> 33,31. Inside the square. Count 2. Numbers checked: 17, 28, 33, 31, 2, lines 3, 4. Not checked against pinned e235f58 (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-3"
+claim_hash = "a85331dd63"
+result = "ok"
+detail = "Void working-tree npc-spawns.toml lines 5-6: black_demon_3 (1239,4506) -> local 23,26; (1249,4504) -> 33,24. Inside the square. Count 2. Numbers checked: 23, 26, 33, 24, 2, lines 5, 6. Not checked against pinned e235f58 (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4"
+claim_hash = "f2557cece7"
+result = "ok"
+detail = "Void working-tree npc-spawns.toml line 7: black_demon_4 (1242,4511) -> local 26,31. Inside the square. Count 1. Numbers checked: 26, 31, 1, line 7. Not checked against pinned e235f58 (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-black-demon-4702"
+claim_hash = "a19d0b2795"
+result = "ok"
+detail = "Void file (working tree; pin e235f58 not verified, git unavailable) has no row named black_demon_4702. Its only row in the square's bounds with 'black_demon_1' is line 2: { id = \"black_demon_1\", x = 1260, y = 4507 }, local 44,27 (1260-1216, 4507-4480). No level field on that row. Numbers: 4702 (not in source, expected absent), 1216/1279/4480/4543 (bounds, from task), 44, 27 (match), 2 (line matches)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4703"
+claim_hash = "9f4442e6f0"
+result = "ok"
+detail = "Void file (working tree; pin e235f58 not verified, git unavailable) has no row named black_demon_4703. Rows named black_demon_2 are line 3: { id = \"black_demon_2\", x = 1233, y = 4508 }, local 17,28, and line 4: { id = \"black_demon_2\", x = 1249, y = 4511 }, local 33,31. No level fields. Numbers: 4703 (absent as claimed), 17, 28, 33, 31 (match), lines 3 and 4 (match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4704"
+claim_hash = "9da031fb52"
+result = "ok"
+detail = "Void file (working tree; pin e235f58 not verified, git unavailable) has no row named black_demon_4704. Rows named black_demon_3 are line 5: { id = \"black_demon_3\", x = 1239, y = 4506 }, local 23,26, and line 6: { id = \"black_demon_3\", x = 1249, y = 4504 }, local 33,24. No level fields. Numbers: 4704 (absent as claimed), 23, 26, 33, 24 (match), lines 5 and 6 (match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4705"
+claim_hash = "24b06cde21"
+result = "ok"
+detail = "Void file (working tree; pin e235f58 not verified, git unavailable) has no row named black_demon_4705. The row named black_demon_4 is line 7: { id = \"black_demon_4\", x = 1242, y = 4511 }, local 26,31. No level field. Numbers: 4705 (absent as claimed), 26, 31 (match), line 7 (match)."
+checked = "2026-12-08"
+by = "haiku-5.5"

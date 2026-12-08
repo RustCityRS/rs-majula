@@ -25,18 +25,14 @@ kind = "cache"
 ref = "loc:black_wall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-homunculus-3"
 kind = "void"
 ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 105-112 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-tol-homonculus-nocage"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-mutant-medley"
@@ -76,18 +72,20 @@ impl = "content/647/maps/l47_68.jm2:1"
 [[facts]]
 id = "npc-homunculus-3"
 section = "spawns"
-claim = "Spawns of homunculus_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,43]"
-sources = ["void-npc"]
+claim = "Spawns of homunculus_3 inside this mapsquare (world x 3008-3071, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,43 (line 23)]"
+sources = ["void-npc-homunculus-3"]
 status = "gap"
 see = "npcs/homunculus_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-homonculus-nocage"
 section = "spawns"
-claim = "Spawns of tol_homonculus_nocage: 647 file 1. Tiles (level:x,z): 647 [0:30,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3008-3071, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named tol_homonculus_nocage; it has rows named homunculus_3 (not tol_homonculus_nocage) at Void local x,z (level: prefix only where the Void row has a level field) [30,43 (line 23)]"
+sources = ["void-npc-tol-homonculus-nocage"]
+status = "gap"
 see = "npcs/tol_homonculus_nocage"
 impl = "content/647/maps/n47_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

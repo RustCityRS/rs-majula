@@ -1,0 +1,161 @@
+[[checks]]
+fact = "npc-0-39-53-freshfish"
+claim_hash = "6d5d7f73db"
+result = "ok"
+detail = "content/289/maps/n39_53.jm2 lines 1,3,5,6,7,8 are '0 12 29', '0 31 20', '0 34 20', '0 37 18', '0 38 11', '0 41 14' all named 0_39_53_freshfish: 6 spawns at exactly the claimed tiles. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-butterfly"
+claim_hash = "9703cfccfb"
+result = "ok"
+detail = "content/289/maps/n39_53.jm2 line 13: '0 60 52: butterfly' is the only butterfly spawn. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gerald-waterfall-quest"
+claim_hash = "064196e748"
+result = "ok"
+detail = "content/289/maps/n39_53.jm2 line 4: '0 32 22: gerald_waterfall_quest'; only one such spawn. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hadley-waterfall-quest"
+claim_hash = "ab99172045"
+result = "ok"
+detail = "content/289/maps/n39_53.jm2 line 2: '0 20 36: hadley_waterfall_quest'; only one such spawn. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "c5fa2001fb"
+result = "ok"
+detail = "content/289/maps/n39_53.jm2 lines 9-12 name 'mossgiant' at level x z: 0 53 16 (line 9), 0 58 9 (line 10), 0 58 17 (line 11), 0 60 14 (line 12). Four entries, matching the claimed count of 4 and the claimed tiles [0:53,16 0:58,9 0:58,17 0:60,14]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mysterious-ghost-baxtorian-falls"
+claim_hash = "a81ac992c2"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml line 8: mysterious_ghost_baxtorian_falls at x 2555, y 3444 = local [59,52] (2555-2496, 3444-3392); it is the only row with that name, so the in-square count is 1. 289 n39_53.jm2 has no mysterious_ghost_baxtorian_falls (line 13 is butterfly at 0 60 52). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rasolo-baxtorian-falls"
+claim_hash = "c51ab29d47"
+result = "ok"
+detail = "Void baxtorian_falls.npc-spawns.toml line 7: rasolo_baxtorian_falls at x 2535, y 3432 = local [39,40] (2535-2496, 3432-3392); the only row with that name, so the in-square count is 1. 289 n39_53.jm2 has no rasolo_baxtorian_falls (its entries are freshfish, hadley/gerald_waterfall_quest, mossgiant, butterfly). Working-tree copy read; e235f58 blob not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-butterfly-1"
+claim_hash = "8c0b492914"
+result = "ok"
+detail = "Void butterfly_1 at x=2556,y=3444 (line 2) gives local 60,52 for the square 2496/3392. The 289 n39_53.jm2 has one row, line 13: 0 60 52 butterfly, with no butterfly_1. Numbers checked: 2496, 2559, 3392, 3455, 60, 52, line 2, 1 row, 0:60,52."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-baxtorian-falls-lure"
+claim_hash = "333452f325"
+result = "ok"
+detail = "Void fishing_spot_baxtorian_falls_lure lines 19-24 give local 12,29 / 31,20 / 34,20 / 36,19 / 38,11 / 41,14 (from 2508,3421 / 2527,3412 / 2530,3412 / 2532,3411 / 2534,3403 / 2537,3406). Count 6. The 289 file has 0_39_53_freshfish rows at lines 1,3,5,6,7,8: 0:12,29 / 0:31,20 / 0:34,20 / 0:37,18 / 0:38,11 / 0:41,14. Numbers checked: all 12 coordinates, lines 19-24, 6 rows, the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gerald-baxtorian-falls"
+claim_hash = "6033e64af1"
+result = "ok"
+detail = "Void gerald_baxtorian_falls at 2528,3414 (line 16) gives local 32,22. Count 1. The 289 file line 4 has 0 32 22 gerald_waterfall_quest and no gerald_baxtorian_falls. Numbers checked: 32, 22, line 16, 1 row, 0:32,22."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hadley-baxtorian-falls"
+claim_hash = "fa206146bd"
+result = "ok"
+detail = "Void hadley_baxtorian_falls at 2516,3428 (line 15) gives local 20,36. Count 1. The 289 file line 2 has 0 20 36 hadley_waterfall_quest and no hadley_baxtorian_falls. Numbers checked: 20, 36, line 15, 1 row, 0:20,36."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "9fce7a461b"
+result = "ok"
+detail = "Void moss_giant at 2549,3408 (line 3) gives local 53,16. Count 1. The 289 file has mossgiant rows at lines 9-12: 0:53,16 / 0:58,9 / 0:58,17 / 0:60,14 (4 rows). No moss_giant row. Numbers checked: 53, 16, line 3, 1 row, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-2"
+claim_hash = "69ed24e8d3"
+result = "ok"
+detail = "Void moss_giant_2 at 2554,3409 (line 4) gives local 58,17. Count 1. The 289 file has mossgiant at 0:58,17 (line 11) among the 4 mossgiant rows. No moss_giant_2 row. Numbers checked: 58, 17, line 4, 1 row, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-3"
+claim_hash = "a9891560e4"
+result = "ok"
+detail = "Void moss_giant_3 at 2554,3401 (line 5) gives local 58,9. Count 1. The 289 file has mossgiant at 0:58,9 (line 10) among the 4 mossgiant rows. No moss_giant_3 row. Numbers checked: 58, 9, line 5, 1 row, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-4"
+claim_hash = "1e3c8c9dec"
+result = "ok"
+detail = "Void moss_giant_4 at 2556,3406 (line 6) gives local 60,14. Count 1. The 289 file has mossgiant at 0:60,14 (line 12) among the 4 mossgiant rows. No moss_giant_4 row. Numbers checked: 60, 14, line 6, 1 row, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant2"
+claim_hash = "3f16717978"
+result = "ok"
+detail = "Void has no row named mossgiant2. It has moss_giant_2 at local 58,17 (line 4). The 289 file has no mossgiant2; it has mossgiant rows at 0:53,16 / 0:58,9 / 0:58,17 / 0:60,14. Numbers checked: 58, 17, line 4, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant3"
+claim_hash = "c6214ebd42"
+result = "ok"
+detail = "Void has no row named mossgiant3. It has moss_giant_3 at local 58,9 (line 5). The 289 file has no mossgiant3; it has mossgiant rows at 0:53,16 / 0:58,9 / 0:58,17 / 0:60,14. Numbers checked: 58, 9, line 5, 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant4"
+claim_hash = "c88b7dadd5"
+result = "ok"
+detail = "289 content/289/maps/n39_53.jm2 lines 9-12 are 'mossgiant' at 0:53,16 / 0:58,9 / 0:58,17 / 0:60,14, so there are 4 rows and no 'mossgiant4'. Void baxtorian_falls.npc-spawns.toml (working-tree copy; e235f58 not checked) has no mossgiant4 row; line 6 is { id = \"moss_giant_4\", x = 2556, y = 3406 }, which is local 60,14 (2556-2496, 3406-3392). Numbers checked: 4 rows, line 6, 60,14, 53,16, 58,9, 58,17, 60,14, all found. Void and 289 are not wiki or 2011 sources; they are judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-secret-ghost1"
+claim_hash = "260e86b136"
+result = "ok"
+detail = "289 content/289/maps/n39_53.jm2 has no 'secret_ghost1' row. Void baxtorian_falls.npc-spawns.toml (working-tree copy; e235f58 not checked) has no secret_ghost1 row; line 8 is { id = \"mysterious_ghost_baxtorian_falls\", x = 2555, y = 3444 }, which is local 59,52 (2555-2496, 3444-3392). Numbers checked: 59,52 and line 8, both found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-warrior-rasool"
+claim_hash = "48354d7cb2"
+result = "ok"
+detail = "289 content/289/maps/n39_53.jm2 has no 'shadow_warrior_rasool' row. Void baxtorian_falls.npc-spawns.toml (working-tree copy; e235f58 not checked) has no shadow_warrior_rasool row; line 7 is { id = \"rasolo_baxtorian_falls\", x = 2535, y = 3432 }, which is local 39,40 (2535-2496, 3432-3392). Numbers checked: 39,40 and line 7, both found."
+checked = "2026-12-08"
+by = "haiku-5.5"

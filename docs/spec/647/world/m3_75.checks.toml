@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-guardian-sphere-dungeoneering"
+claim_hash = "fc1a939a21"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npcs.toml and dungeoneering.npc-spawns.toml (working tree, not verified against pinned e235f58, since git could not be run): guardian_sphere_dungeoneering rows at lines 50-52 are x=247 y=4810 (local 55,10), x=247 y=4826 (local 55,26), x=247 y=4842 (local 55,42). All three fall in world x 192-255, z 4800-4863. Rows have only id/x/y, no level field, so no level prefix. Count 3. Other spawn rows (lines 38-49) are outside z 4800-4863. Void is later code, so no source-late judgement; this result only checks the claim against the code. The 2011 gap in the fact is unaffected."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-sphere-guardian"
+claim_hash = "953f75ee6d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree (not verified at commit e235f58; Bash is disabled, so the pinned commit could not be checked). Rows in x 192-255, z 4800-4863: lines 50-52 are { id = \"guardian_sphere_dungeoneering\", x = 247, y = 4810 / 4826 / 4842 }, i.e. local (55,10), (55,26), (55,42). No other row falls in the square. Grep for \"rand_sphere\" across ~/src/void returns no matches, so no rand_sphere_guardian row exists anywhere. Numbers checked: 192, 255, 4800, 4863, 55, 10, 26, 42, lines 50, 51, 52 all match. The row has no level field, so no level prefix. Void is code, so the source-late date rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

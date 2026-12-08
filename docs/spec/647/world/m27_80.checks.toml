@@ -1,0 +1,41 @@
+[[checks]]
+fact = "npc-baby-mole"
+claim_hash = "0060480a2b"
+result = "ok"
+detail = "Void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy; the e235f58 commit could not be checked, git was unavailable) lines 8-12 are baby_mole inside the square: 1739,5177 (11,57, line 8); 1765,5178 (37,58, line 9); 1737,5156 (9,36, line 10); 1756,5164 (28,44, line 11); 1761,5161 (33,41, line 12). Local = world minus 1728 (x) and 5120 (z). Lines 4-7 (z 5241, 5227, 5200, 5188) are outside the square. Count: 5 in square. Numbers checked: 5, 9, 36, 11, 57, 28, 44, 33, 41, 37, 58, lines 8, 9, 10, 11, 12. All match. Void rows have no level field, so no level prefix."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-2"
+claim_hash = "57e54bfda8"
+result = "ok"
+detail = "Void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy, e235f58 not checked) lines 18-22 are baby_mole_2 inside the square: 1756,5181 (28,61, line 18); 1779,5165 (51,45, line 20); 1780,5180 (52,60, line 19); 1760,5152 (32,32, line 21); 1781,5152 (53,32, line 22). Lines 13-17 (z 5221, 5226, 5202, 5199, 5191) are outside the square. Count: 5 in square. Numbers checked: 5, 28, 61, 32, 32, 51, 45, 52, 60, 53, 32, lines 18-22. All match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-3"
+claim_hash = "c0e58739fb"
+result = "ok"
+detail = "Void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml (working-tree copy, e235f58 not checked) lines 28-33 are baby_mole_3 inside the square: 1762,5182 (34,62, line 28); 1746,5171 (18,51, line 29); 1770,5174 (42,54, line 30); 1742,5163 (14,43, line 31); 1764,5164 (36,44, line 32); 1746,5152 (18,32, line 33). Lines 23-27 (z 5232, 5209, 5215, 5210, 5196) are outside the square. Count: 6 in square. Numbers checked: 6, 14, 43, 18, 32, 18, 51, 34, 62, 36, 44, 42, 54, lines 28-33. All match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-mole-3342"
+claim_hash = "e88d99e620"
+result = "ok"
+detail = "Source void-npc-baby-mole-3342 (void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml@e235f58). Read from the Void working tree, not the e235f58 commit: Bash was unavailable, so the commit identity and line numbers are unconfirmed. No row is named baby_mole_3342. In-bounds baby_mole_2 rows (local = x-1728, y-5120; no level field, so no prefix): 1756,5181 -> 28,61 (line 18); 1780,5180 -> 52,60 (line 19); 1779,5165 -> 51,45 (line 20); 1760,5152 -> 32,32 (line 21); 1781,5152 -> 53,32 (line 22). Numbers checked: 3342, 28, 61, 32, 32, 51, 45, 52, 60, 53, 32, lines 18-22. All match. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-mole-3343"
+claim_hash = "ea3734d014"
+result = "ok"
+detail = "Source void-npc-baby-mole-3343 (void data/entity/npc/boss/giant_mole/giant_mole_lair.npc-spawns.toml@e235f58). Read from the Void working tree, not the e235f58 commit: Bash was unavailable, so the commit identity and line numbers are unconfirmed. No row is named baby_mole_3343. In-bounds baby_mole_3 rows (local = x-1728, y-5120; no level field, so no prefix): 1762,5182 -> 34,62 (line 28); 1746,5171 -> 18,51 (line 29); 1770,5174 -> 42,54 (line 30); 1742,5163 -> 14,43 (line 31); 1764,5164 -> 36,44 (line 32); 1746,5152 -> 18,32 (line 33). Numbers checked: 3343, 14, 43, 18, 32, 18, 51, 34, 62, 36, 44, 42, 54, lines 28-33. All match. Void is later code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

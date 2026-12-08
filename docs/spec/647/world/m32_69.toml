@@ -45,7 +45,47 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-balloon-animal"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-11233"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-11234"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-11235"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-cat"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-dog"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-goat"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-balloon-animal-sheep"
+kind = "void"
+ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-prison-pete"
 kind = "void"
 ref = "data/activity/event/random/random_event.npc-spawns.toml@e235f58"
 
@@ -114,85 +154,94 @@ impl = "content/647/maps/l32_69.jm2:1"
 [[facts]]
 id = "npc-balloon-animal"
 section = "spawns"
-claim = "Spawns of balloon_animal: 647 file 5. Tiles (level:x,z): 647 [0:30,46 0:34,50 0:39,54 0:42,48 0:43,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares) have no row named balloon_animal; it has rows named balloon_animal_dog (not balloon_animal) at Void local x,z (level: prefix only where the Void row has a level field) [30,46 (line 4) 34,50 (line 7) 39,54 (line 8) 42,48 (line 5) 43,45 (line 6)]"
+sources = ["void-npc-balloon-animal"]
+status = "gap"
 see = "npcs/balloon_animal"
 impl = "content/647/maps/n32_69.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:30,46 0:34,50 0:39,54 0:42,48 0:43,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-balloon-animal-11233"
 section = "spawns"
-claim = "Spawns of balloon_animal_11233: 647 file 6. Tiles (level:x,z): 647 [0:32,48 0:34,56 0:35,46 0:35,47 0:36,52 0:40,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares) have no row named balloon_animal_11233; it has rows named balloon_animal_cat (not balloon_animal_11233) at Void local x,z (level: prefix only where the Void row has a level field) [32,48 (line 13) 34,56 (line 9) 35,46 (line 10) 35,47 (line 11) 36,52 (line 14) 40,48 (line 12)]"
+sources = ["void-npc-balloon-animal-11233"]
+status = "gap"
 see = "npcs/balloon_animal_11233"
 impl = "content/647/maps/n32_69.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:32,48 0:34,56 0:35,46 0:35,47 0:36,52 0:40,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-balloon-animal-11234"
 section = "spawns"
-claim = "Spawns of balloon_animal_11234: 647 file 5. Tiles (level:x,z): 647 [0:30,50 0:32,54 0:37,47 0:38,51 0:43,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares) have no row named balloon_animal_11234; it has rows named balloon_animal_sheep (not balloon_animal_11234) at Void local x,z (level: prefix only where the Void row has a level field) [30,50 (line 15) 32,54 (line 16) 37,47 (line 17) 38,51 (line 18) 43,54 (line 19)]"
+sources = ["void-npc-balloon-animal-11234"]
+status = "gap"
 see = "npcs/balloon_animal_11234"
 impl = "content/647/maps/n32_69.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:30,50 0:32,54 0:37,47 0:38,51 0:43,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-balloon-animal-11235"
 section = "spawns"
-claim = "Spawns of balloon_animal_11235: 647 file 5. Tiles (level:x,z): 647 [0:32,51 0:36,49 0:36,54 0:39,46 0:41,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares) have no row named balloon_animal_11235; it has rows named balloon_animal_goat (not balloon_animal_11235) at Void local x,z (level: prefix only where the Void row has a level field) [32,51 (line 24) 36,49 (line 22) 36,54 (line 23) 39,46 (line 20) 41,50 (line 21)]"
+sources = ["void-npc-balloon-animal-11235"]
+status = "gap"
 see = "npcs/balloon_animal_11235"
 impl = "content/647/maps/n32_69.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:32,51 0:36,49 0:36,54 0:39,46 0:41,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-balloon-animal-cat"
 section = "spawns"
-claim = "Spawns of balloon_animal_cat: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:32,48 0:34,56 0:35,46 0:35,47 0:36,52 0:40,48]"
-sources = ["void-npc"]
+claim = "Spawns of balloon_animal_cat inside this mapsquare (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,48 (line 13) 34,56 (line 9) 35,46 (line 10) 35,47 (line 11) 36,52 (line 14) 40,48 (line 12)]"
+sources = ["void-npc-balloon-animal-cat"]
 status = "gap"
 see = "npcs/balloon_animal_cat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-balloon-animal-dog"
 section = "spawns"
-claim = "Spawns of balloon_animal_dog: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:30,46 0:34,50 0:39,54 0:42,48 0:43,45]"
-sources = ["void-npc"]
+claim = "Spawns of balloon_animal_dog inside this mapsquare (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,46 (line 4) 34,50 (line 7) 39,54 (line 8) 42,48 (line 5) 43,45 (line 6)]"
+sources = ["void-npc-balloon-animal-dog"]
 status = "gap"
 see = "npcs/balloon_animal_dog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-balloon-animal-goat"
 section = "spawns"
-claim = "Spawns of balloon_animal_goat: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:32,51 0:36,49 0:36,54 0:39,46 0:41,50]"
-sources = ["void-npc"]
+claim = "Spawns of balloon_animal_goat inside this mapsquare (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,51 (line 24) 36,49 (line 22) 36,54 (line 23) 39,46 (line 20) 41,50 (line 21)]"
+sources = ["void-npc-balloon-animal-goat"]
 status = "gap"
 see = "npcs/balloon_animal_goat"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-balloon-animal-sheep"
 section = "spawns"
-claim = "Spawns of balloon_animal_sheep: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:30,50 0:32,54 0:37,47 0:38,51 0:43,54]"
-sources = ["void-npc"]
+claim = "Spawns of balloon_animal_sheep inside this mapsquare (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,50 (line 15) 32,54 (line 16) 37,47 (line 17) 38,51 (line 18) 43,54 (line 19)]"
+sources = ["void-npc-balloon-animal-sheep"]
 status = "gap"
 see = "npcs/balloon_animal_sheep"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-prison-pete"
 section = "spawns"
-claim = "Spawns of prison_pete: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:36,50]; Void [0:36,44]"
-sources = ["void-npc"]
+claim = "Spawns of prison_pete inside this mapsquare (world x 2048-2111, z 4416-4479; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,44 (line 3)]"
+sources = ["void-npc-prison-pete"]
 status = "gap"
 see = "npcs/prison_pete"
 impl = "content/647/maps/n32_69.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

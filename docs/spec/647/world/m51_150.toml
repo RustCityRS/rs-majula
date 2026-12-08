@@ -55,7 +55,107 @@ kind = "cache"
 ref = "loc:sword_store_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cave-goblin-guard"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-guard1"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-guard2"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-guard-2"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner2"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner2-mining"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner3"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner4"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-2"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-3"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-4"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-5"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-6"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cave-goblin-miner-mining"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dttd-bone-dealer"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grubfoot-goblin-mines"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lost-tribe-mistag"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lotg-grubfoot-at-entrance"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mistag"
+kind = "void"
+ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nardok"
 kind = "void"
 ref = "data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npc-spawns.toml@e235f58"
 
@@ -106,199 +206,220 @@ impl = "content/647/maps/l51_150.jm2:1"
 [[facts]]
 id = "npc-cave-goblin-guard"
 section = "spawns"
-claim = "Spawns of cave_goblin_guard: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:54,2 0:59,45]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_guard inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,2 (line 8) 59,45 (line 9)]"
+sources = ["void-npc-cave-goblin-guard"]
 status = "gap"
 see = "npcs/cave_goblin_guard"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-guard1"
 section = "spawns"
-claim = "Spawns of cave_goblin_guard1: 647 file 2. Tiles (level:x,z): 647 [0:54,2 0:59,45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_guard1; it has rows named cave_goblin_guard (not cave_goblin_guard1) at Void local x,z (level: prefix only where the Void row has a level field) [54,2 (line 8) 59,45 (line 9)]"
+sources = ["void-npc-cave-goblin-guard1"]
+status = "gap"
 see = "npcs/cave_goblin_guard1"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:54,2 0:59,45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-guard2"
 section = "spawns"
-claim = "Spawns of cave_goblin_guard2: 647 file 2. Tiles (level:x,z): 647 [0:56,32 0:58,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_guard2; it has rows named cave_goblin_guard_2 (not cave_goblin_guard2) at Void local x,z (level: prefix only where the Void row has a level field) [56,32 (line 10) 58,17 (line 11)]"
+sources = ["void-npc-cave-goblin-guard2"]
+status = "gap"
 see = "npcs/cave_goblin_guard2"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:56,32 0:58,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-guard-2"
 section = "spawns"
-claim = "Spawns of cave_goblin_guard_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:56,32 0:58,17]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_guard_2 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,32 (line 10) 58,17 (line 11)]"
+sources = ["void-npc-cave-goblin-guard-2"]
 status = "gap"
 see = "npcs/cave_goblin_guard_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:52,32]; Void [0:52,32]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,32 (line 2)]"
+sources = ["void-npc-cave-goblin-miner"]
 status = "gap"
 see = "npcs/cave_goblin_miner"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,32]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner2"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner2: 647 file 1. Tiles (level:x,z): 647 [0:50,36]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_miner2; it has rows named cave_goblin_miner_2 (not cave_goblin_miner2) at Void local x,z (level: prefix only where the Void row has a level field) [50,36 (line 3)]"
+sources = ["void-npc-cave-goblin-miner2"]
+status = "gap"
 see = "npcs/cave_goblin_miner2"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,36]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-miner2-mining"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner2_mining: 647 file 1. Tiles (level:x,z): 647 [0:48,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_miner2_mining; it has rows named cave_goblin_miner_6 (not cave_goblin_miner2_mining) at Void local x,z (level: prefix only where the Void row has a level field) [48,46 (line 13)]"
+sources = ["void-npc-cave-goblin-miner2-mining"]
+status = "gap"
 see = "npcs/cave_goblin_miner2_mining"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:48,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-miner3"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner3: 647 file 2. Tiles (level:x,z): 647 [0:51,20 0:60,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_miner3; it has rows named cave_goblin_miner_3 (not cave_goblin_miner3) at Void local x,z (level: prefix only where the Void row has a level field) [51,20 (line 4) 60,21 (line 5)]"
+sources = ["void-npc-cave-goblin-miner3"]
+status = "gap"
 see = "npcs/cave_goblin_miner3"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:51,20 0:60,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-miner4"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner4: 647 file 2. Tiles (level:x,z): 647 [0:50,30 0:57,46]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_miner4; it has rows named cave_goblin_miner_4 (not cave_goblin_miner4) at Void local x,z (level: prefix only where the Void row has a level field) [50,30 (line 6) 57,46 (line 7)]"
+sources = ["void-npc-cave-goblin-miner4"]
+status = "gap"
 see = "npcs/cave_goblin_miner4"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:50,30 0:57,46]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-cave-goblin-miner-2"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,36]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner_2 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,36 (line 3)]"
+sources = ["void-npc-cave-goblin-miner-2"]
 status = "gap"
 see = "npcs/cave_goblin_miner_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner-3"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:51,20 0:60,21]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner_3 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,20 (line 4) 60,21 (line 5)]"
+sources = ["void-npc-cave-goblin-miner-3"]
 status = "gap"
 see = "npcs/cave_goblin_miner_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner-4"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:50,30 0:57,46]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner_4 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,30 (line 6) 57,46 (line 7)]"
+sources = ["void-npc-cave-goblin-miner-4"]
 status = "gap"
 see = "npcs/cave_goblin_miner_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner-5"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_5: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,54]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner_5 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,54 (line 12)]"
+sources = ["void-npc-cave-goblin-miner-5"]
 status = "gap"
 see = "npcs/cave_goblin_miner_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner-6"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_6: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:48,46]"
-sources = ["void-npc"]
+claim = "Spawns of cave_goblin_miner_6 inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,46 (line 13)]"
+sources = ["void-npc-cave-goblin-miner-6"]
 status = "gap"
 see = "npcs/cave_goblin_miner_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cave-goblin-miner-mining"
 section = "spawns"
-claim = "Spawns of cave_goblin_miner_mining: 647 file 1. Tiles (level:x,z): 647 [0:49,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named cave_goblin_miner_mining; it has rows named cave_goblin_miner_5 (not cave_goblin_miner_mining) at Void local x,z (level: prefix only where the Void row has a level field) [49,54 (line 12)]"
+sources = ["void-npc-cave-goblin-miner-mining"]
+status = "gap"
 see = "npcs/cave_goblin_miner_mining"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dttd-bone-dealer"
 section = "spawns"
-claim = "Spawns of dttd_bone_dealer: 647 file 1. Tiles (level:x,z): 647 [0:60,7]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named dttd_bone_dealer; it has rows named nardok (not dttd_bone_dealer) at Void local x,z (level: prefix only where the Void row has a level field) [60,7 (line 15)]"
+sources = ["void-npc-dttd-bone-dealer"]
+status = "gap"
 see = "npcs/dttd_bone_dealer"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:60,7]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-grubfoot-goblin-mines"
 section = "spawns"
-claim = "Spawns of grubfoot_goblin_mines: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:54,14]"
-sources = ["void-npc"]
+claim = "Spawns of grubfoot_goblin_mines inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [54,14 (line 16)]"
+sources = ["void-npc-grubfoot-goblin-mines"]
 status = "gap"
 see = "npcs/grubfoot_goblin_mines"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lost-tribe-mistag"
 section = "spawns"
-claim = "Spawns of lost_tribe_mistag: 647 file 1. Tiles (level:x,z): 647 [0:55,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named lost_tribe_mistag; it has rows named mistag (not lost_tribe_mistag) at Void local x,z (level: prefix only where the Void row has a level field) [55,15 (line 14)]"
+sources = ["void-npc-lost-tribe-mistag"]
+status = "gap"
 see = "npcs/lost_tribe_mistag"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-lotg-grubfoot-at-entrance"
 section = "spawns"
-claim = "Spawns of lotg_grubfoot_at_entrance: 647 file 1. Tiles (level:x,z): 647 [0:54,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares) have no row named lotg_grubfoot_at_entrance; it has rows named grubfoot_goblin_mines (not lotg_grubfoot_at_entrance) at Void local x,z (level: prefix only where the Void row has a level field) [54,14 (line 16)]"
+sources = ["void-npc-lotg-grubfoot-at-entrance"]
+status = "gap"
 see = "npcs/lotg_grubfoot_at_entrance"
 impl = "content/647/maps/n51_150.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:54,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mistag"
 section = "spawns"
-claim = "Spawns of mistag: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,15]"
-sources = ["void-npc"]
+claim = "Spawns of mistag inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,15 (line 14)]"
+sources = ["void-npc-mistag"]
 status = "gap"
 see = "npcs/mistag"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nardok"
 section = "spawns"
-claim = "Spawns of nardok: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,7]"
-sources = ["void-npc"]
+claim = "Spawns of nardok inside this mapsquare (world x 3264-3327, z 9600-9663; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,7 (line 15)]"
+sources = ["void-npc-nardok"]
 status = "gap"
 see = "npcs/nardok"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

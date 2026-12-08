@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-fire-elemental"
+claim_hash = "2636c30f41"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 13 fire_elemental rows inside x 3264-3327, z 9344-9407 (file lines 15-27). Local x,z = x-3264, y-9344: 6,12 (l15); 6,20 (l16); 6,39 (l17); 17,6 (l18); 21,57 (l19); 23,15 (l20); 24,16 (l21); 38,56 (l22); 42,59 (l23); 55,8 (l24); 56,57 (l25); 57,10 (l26); 58,54 (l27). Lines 2-14 are outside x 3264-3327. Rows have no level field, so no prefix. Numbers checked: 13, all 13 coordinate pairs, line numbers 15-27. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "151fc1e6a3"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 1 fire_giant_club_small row inside the bounds, file line 32 (x 3306, y 9400 gives local 42,56). Line 31 (x 3252) is outside. Numbers checked: 1, 42, 56, line 32. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "38eb4a7a3c"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 1 fire_giant_spikes row inside the bounds, file line 30 (x 3294, y 9375 gives local 30,31). Lines 28-29 (x 3244, 3252) are outside. Numbers checked: 1, 30, 31, line 30. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-large"
+claim_hash = "0298029f69"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 3 pyrefiend_large rows inside the bounds, file lines 56-58. Local x,z: 2,55 (l56, x 3266 y 9399); 6,36 (l57, x 3270 y 9380); 7,43 (l58, x 3271 y 9387). Lines 53-55 (x 3248-3253) are outside. Numbers checked: 3, all 3 coordinate pairs, line numbers 56, 57, 58. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-medium"
+claim_hash = "71a837600c"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 6 pyrefiend_medium rows inside the bounds, file lines 60-65. Local x,z: 10,53 (l60); 11,45 (l61); 15,33 (l62); 19,57 (l63); 21,37 (l64); 24,49 (l65). Line 59 (x 3263) is outside. Numbers checked: 6, all 6 coordinate pairs, line numbers 60-65. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-small"
+claim_hash = "dd0ecfe6e2"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 6 pyrefiend_small rows inside the bounds, file lines 70-75. Local x,z: 25,18 (l70); 34,35 (l71); 38,6 (l72); 38,54 (l73); 52,8 (l74); 54,59 (l75). Numbers checked: 6, all 6 coordinate pairs, line numbers 70-75. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-tiny"
+claim_hash = "37d2457a92"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: 4 pyrefiend_tiny rows inside the bounds, file lines 66-69. Local x,z: 7,14 (l66); 9,22 (l67); 13,8 (l68); 16,24 (l69). Numbers checked: 4, all 4 coordinate pairs, line numbers 66-69. Void code, not dated, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-elemental-fire"
+claim_hash = "b1b0375ecd"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named elemental_fire in this file. Rows named fire_elemental in bounds (world x 3264-3327, z 9344-9407) at lines 15-27, 13 rows; local x,z = world minus (3264,9344) gives 6,12 / 6,20 / 6,39 / 17,6 / 21,57 / 23,15 / 24,16 / 38,56 / 42,59 / 55,8 / 56,57 / 57,10 / 58,54, all matching. No level field, so no prefix. Grep of ~/src/void/data finds no other spawn file with in-bounds fire_elemental rows here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "dc753d3b50"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named firegiant. Only in-bounds row is fire_giant_spikes at line 30, x=3294 y=9375, local 30,31 (3294-3264, 9375-9344). Count 1. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "9049ae2588"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named firegiant2. Only in-bounds row is fire_giant_club_small at line 32, x=3306 y=9400, members=true, local 42,56. Line 31 (x=3252) is outside the bounds. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend"
+claim_hash = "98c6862b9d"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named pyrefiend. In-bounds rows are pyrefiend_large at lines 56-58: x=3266 y=9399 (local 2,55), x=3270 y=9380 (6,36), x=3271 y=9387 (7,43). Lines 53-55 (x=3248-3253) are outside the bounds. Count 3. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1634"
+claim_hash = "216188cf4f"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named pyrefiend_1634. In-bounds rows are pyrefiend_medium at lines 60-65: x=3274 y=9397 (local 10,53), 3275/9389 (11,45), 3279/9377 (15,33), 3283/9401 (19,57), 3285/9381 (21,37), 3288/9393 (24,49). Line 59 (x=3263) is outside the bounds. Count 6, members=true, no level field. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1635"
+claim_hash = "78a7f4a873"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named pyrefiend_1635. In-bounds rows are pyrefiend_tiny at lines 66-69: x=3271 y=9358 (local 7,14), 3273/9366 (9,22), 3277/9352 (13,8), 3280/9368 (16,24), members=true. Count 4. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1636"
+claim_hash = "1bede8daa2"
+result = "ok"
+detail = "Void smoke_dungeon.npc-spawns.toml@e235f58: no row named pyrefiend_1636. In-bounds rows are pyrefiend_small at lines 70-75: x=3289 y=9362 (local 25,18), 3298/9379 (34,35), 3302/9350 (38,6), 3302/9398 (38,54), 3316/9352 (52,8), 3318/9403 (54,59), all members=true. Count 6. Grep of ~/src/void/data finds no other in-bounds row here."
+checked = "2026-12-08"
+by = "haiku-5.5"

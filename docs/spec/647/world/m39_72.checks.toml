@@ -1,0 +1,19 @@
+[[checks]]
+fact = "npc-horror-lighthousekeeeper-injured"
+claim_hash = "0be5f5bea4"
+result = "ok"
+detail = "289 content/289/maps/n39_72.jm2 line 1: '1: 0 22 25: horror_lighthousekeeeper_injured' (format is index: level x z: name, so one spawn at level 0, x 22, z 25). Matches the claim. The line was read from the working tree, which is the 289 source the claim cites."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-jossik-dungeon"
+claim_hash = "d881a87425"
+result = "ok"
+detail = "Void data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml line 4: { id = \"jossik_dungeon\", x = 2518, y = 4633 } (no level field). Local coords: 2518-2496 = 22, 4633-4608 = 25, so [22,25] at line 4, inside the square x 2496-2559 / z 4608-4671. The file has no other jossik_dungeon row, so the count is 1. Only one row in the file falls inside this square (jossik at 2509,3639 and larrissa at 2508,3635 are outside z 4608-4671). Checked the working-tree copy of the Void file, not commit e235f58 (Bash is unavailable, so I could not run git show). 289 content/289/maps/n39_72.jm2 line 1 has \"0 22 25: horror_lighthousekeeeper_injured\", which is a different id on the same tile; it is context only and does not bear on the Void claim. Numbers checked: 1 (count), 22, 25 (found in Void arithmetic and in the 289 line), 4 (line), 0 (level prefix, omitted because the Void row has no level field), 2496/2559/4608/4671 (square bounds from the task header, not in the Void file)."
+checked = "2026-12-08"
+by = "haiku-5.5"

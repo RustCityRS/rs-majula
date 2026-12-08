@@ -1,0 +1,170 @@
+[[checks]]
+fact = "npc-0-45-48-karambwan"
+claim_hash = "6a668a23aa"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 3: '0 19 47: 0_45_48_karambwan'. Only one 0_45_48_karambwan row in the file, so 289 1 at [0:19,47] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-karambwan"
+claim_hash = "59e2e3a3ee"
+result = "ok"
+detail = "s289-n n39_71.jm2 line 12: '0 32 47: general_karambwan'. Only one general_karambwan row, so 289 1 at [0:32,47] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "02bfb992b6"
+result = "ok"
+detail = "s289-n n39_71.jm2 monkey rows: lines 1,2,4,5,6,8,10 = 0 13 6, 0 17 9, 0 20 8, 0 22 1, 0 26 12, 0 28 8, 0 29 5. That is 7 at [0:13,6 0:17,9 0:20,8 0:22,1 0:26,12 0:28,8 and 0:29,5 as the +1]. Matches the claim. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird1"
+claim_hash = "da7fde955c"
+result = "ok"
+detail = "s289-n n39_71.jm2 line 18: '0 57 32: seabird1'. Only one seabird1 row, so 289 1 at [0:57,32] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird2"
+claim_hash = "87ab0a350c"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 16: '0 51 36: seabird2'. Only one seabird2 row, so 289 1 at [0:51,36] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-seabird3"
+claim_hash = "3261bbc081"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 13: '0 34 34: seabird3' and line 17: '0 54 33: seabird3'. Two seabird3 rows, so 289 2 at [0:34,34 0:54,33] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-beast-cutscene"
+claim_hash = "4d66adba26"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 9: '0 28 23: tbwt_beast_cutscene' and line 14: '0 44 22: tbwt_beast_cutscene'. Two rows, so 289 2 at [0:28,23 0:44,22] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-tamayu-final-hunter"
+claim_hash = "1610a8ee81"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 15: '0 45 21: tbwt_tamayu_final_hunter'. Only one such row, so 289 1 at [0:45,21] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-tamayu-hunter"
+claim_hash = "d6811e6991"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 7: '0 27 23: tbwt_tamayu_hunter'. Only one such row, so 289 1 at [0:27,23] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tbwt-tiadeche"
+claim_hash = "8c340bd1aa"
+result = "ok"
+detail = "s289-n content/289/maps/n39_71.jm2 line 11: '0 32 45: tbwt_tiadeche'. Only one such row, so 289 1 at [0:32,45] matches. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "963c3d9c4b"
+result = "ok"
+detail = "content/289/maps/o39_71.jm2 lines 1-5 list exactly five seaweed spawns, each count 1 at level 0: 0 16 47, 0 33 39, 0 46 38, 0 59 1, 0 60 30. These match the claimed tiles 0:16,47 0:33,39 0:46,38 0:59,1 0:60,30 and the count of 5. All five tiles fall inside local 0-63 of this mapsquare (world x 2512-2556, z 4591-4605 range). 289 is later code, so this checks only that the code says the claim, not its 2011 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-cormorant"
+claim_hash = "6387087e6a"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 10: { id = 'cormorant', x = 2547, y = 4580 } -> local 51,36 (2547-2496, 4580-4544); only cormorant row, only Void row in this square with that id. 289 n39_71.jm2 line 16: '0 51 36: seabird2' (one row at 51,36, no cormorant). Numbers checked: 51, 36, line 10, Void count 1, 289 line 16, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-karamja-karambwan-east"
+claim_hash = "0e91a8944a"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 8: { id = 'fishing_spot_karamja_karambwan_east', x = 2528, y = 4591 } -> local 32,47. 289 n39_71.jm2 line 12: '0 32 47: general_karambwan' (only row at 32,47). Numbers checked: 32, 47, line 8, count 1, 289 line 12, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-karamja-karambwan-west"
+claim_hash = "87d80538f7"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 7: { id = 'fishing_spot_karamja_karambwan_west', x = 2515, y = 4591 } -> local 19,47. 289 n39_71.jm2 line 3: '0 19 47: 0_45_48_karambwan' (only row at 19,47). Numbers checked: 19, 47, line 7, count 1, 289 line 3, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-karamja-2"
+claim_hash = "56a72dc003"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 9: { id = 'gull_karamja_2', x = 2553, y = 4576 } -> local 57,32. 289 n39_71.jm2 line 18: '0 57 32: seabird1' (only row at 57,32). Numbers checked: 57, 32, line 9, count 1, 289 line 18, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "10974a5694"
+result = "ok"
+detail = "Void monkey.npc-spawns.toml@e235f58 lines 63-69: monkey_brown at (2509,4550), (2513,4553), (2516,4552), (2518,4545), (2522,4556), (2524,4552), (2525,4549) -> local 13,6 / 17,9 / 20,8 / 22,1 / 26,12 / 28,8 / 29,5; all 7 are in this square, no other monkey_brown rows fall in it. 289 n39_71.jm2 lines 1, 2, 4, 5, 6, 8, 10: '0 13 6', '0 17 9', '0 20 8', '0 22 1', '0 26 12', '0 28 8', '0 29 5' all named monkey (7 rows). Numbers checked: 7 Void spawns, lines 63-69, 13,6 / 17,9 / 20,8 / 22,1 / 26,12 / 28,8 / 29,5, 7 289 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pelican-karamja-jungle-instance"
+claim_hash = "a8ef62942a"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 11: { id = 'pelican_karamja_jungle_instance', x = 2530, y = 4578 } -> local 34,34; line 12: same id, x = 2550, y = 4577 -> local 54,33. 289 n39_71.jm2 line 13: '0 34 34: seabird3'; line 17: '0 54 33: seabird3' (one row each). Numbers checked: 34, 34, 54, 33, Void count 2, lines 11 and 12, 289 lines 13 and 17, 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tamayu-karamja-jungle-instance"
+claim_hash = "b467805ef7"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 3: { id = 'tamayu_karamja_jungle_instance', x = 2523, y = 4567 } -> local 27,23. 289 n39_71.jm2 line 7: '0 27 23: tbwt_tamayu_hunter' (only row at 27,23). Numbers checked: 27, 23, line 3, count 1, 289 line 7, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tamayu-karamja-jungle-instance-2"
+claim_hash = "88e3b9ba4e"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 4: { id = 'tamayu_karamja_jungle_instance_2', x = 2541, y = 4565, members = true } -> local 45,21. 289 n39_71.jm2 line 15: '0 45 21: tbwt_tamayu_final_hunter' (only row at 45,21). Numbers checked: 45, 21, line 4, count 1, 289 line 15, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-shaikahan-karamja-jungle-instance"
+claim_hash = "34f65e0f69"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 5: { id = 'the_shaikahan_karamja_jungle_instance', x = 2524, y = 4567 } -> local 28,23; line 6: same id, x = 2540, y = 4566 -> local 44,22. 289 n39_71.jm2 line 9: '0 28 23: tbwt_beast_cutscene'; line 14: '0 44 22: tbwt_beast_cutscene' (one row each). Numbers checked: 28, 23, 44, 22, Void count 2, lines 5 and 6, 289 lines 9 and 14, 2 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tiadeche-karamja-jungle-instance"
+claim_hash = "602c537098"
+result = "ok"
+detail = "Void karamja_jungle_instance.npc-spawns.toml@e235f58 line 2: { id = 'tiadeche_karamja_jungle_instance', x = 2528, y = 4589 } -> local 32,45. 289 n39_71.jm2 line 11: '0 32 45: tbwt_tiadeche' (only row at 32,45). Numbers checked: 32, 45, line 2, count 1, 289 line 11, 1 row."
+checked = "2026-12-08"
+by = "haiku-5.5"

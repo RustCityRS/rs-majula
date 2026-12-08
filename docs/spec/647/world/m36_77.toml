@@ -40,7 +40,12 @@ kind = "cache"
 ref = "loc:goldrock1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-arzinian-being-of-bordanzan"
+kind = "void"
+ref = "data/area/fremennik_province/keldagrim/arzinian_gold_mine/arzinian_gold_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dwarf-rock-actual-demon"
 kind = "void"
 ref = "data/area/fremennik_province/keldagrim/arzinian_gold_mine/arzinian_gold_mine.npc-spawns.toml@e235f58"
 
@@ -82,18 +87,20 @@ impl = "content/647/maps/l36_77.jm2:1"
 [[facts]]
 id = "npc-arzinian-being-of-bordanzan"
 section = "spawns"
-claim = "Spawns of arzinian_being_of_bordanzan: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:63,32]"
-sources = ["void-npc"]
+claim = "Spawns of arzinian_being_of_bordanzan inside this mapsquare (world x 2304-2367, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:63,32 (line 2)]"
+sources = ["void-npc-arzinian-being-of-bordanzan"]
 status = "gap"
 see = "npcs/arzinian_being_of_bordanzan"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dwarf-rock-actual-demon"
 section = "spawns"
-claim = "Spawns of dwarf_rock_actual_demon: 647 file 1. Tiles (level:x,z): 647 [3:63,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2304-2367, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named dwarf_rock_actual_demon; it has rows named arzinian_being_of_bordanzan (not dwarf_rock_actual_demon) at Void local x,z (level: prefix only where the Void row has a level field) [3:63,32 (line 2)]"
+sources = ["void-npc-dwarf-rock-actual-demon"]
+status = "gap"
 see = "npcs/dwarf_rock_actual_demon"
 impl = "content/647/maps/n36_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:63,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

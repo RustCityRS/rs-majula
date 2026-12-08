@@ -1,0 +1,65 @@
+[[checks]]
+fact = "take-swamp-tar"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24, Controls - Inventory, Backpack Inventory section): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29): the primary-button default on an item on the ground is 'Take the most expensive (in shop value) item from the pile', which supports the take action. The respawn time and full-inventory message are not judged; the claim says no 2011 source exists for them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-candle-seller"
+claim_hash = "e040bf2119"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 3: candle_seller x=3170 y=3176, no level field. Local (x-3136, z-3136) = 34,40. Only candle_seller row in the file, so Void count 1 matches. Numbers checked: 1, 34, 40, line 3, 3170, 3176. Void commit e235f58 not verified against git (Bash unavailable); the working-tree file was read."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sergeant-mossfists"
+claim_hash = "52eb74a378"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 17: sergeant_mossfists x=3183 y=3161, members=true. Local = 47,25. Only row for this NPC, so count 1 matches. Numbers checked: 1, 47, 25, line 17, 3183, 3161. Commit e235f58 not verified against git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sergeant-slimetoes"
+claim_hash = "f2087b90ed"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 18: sergeant_slimetoes x=3181 y=3161, members=true. Local = 45,25. Only row for this NPC, so count 1 matches. Numbers checked: 1, 45, 25, line 18, 3181, 3161. Commit e235f58 not verified against git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-swamp-tar"
+claim_hash = "b71e679303"
+result = "ok"
+detail = "289 content/289/maps/o49_49.jm2 has 17 swamp_tar lines (1-17); first six as level x,z: 0 28 33, 0 28 44, 0 28 51, 0 34 31, 0 35 41, 0 35 55, and the remaining 11 are 37 30, 37 42, 43 54, 45 57, 46 29, 47 44, 49 25, 53 27, 55 26, 57 45, 58 32. Void lumbridge_swamp.item-spawns.toml has 17 swamp_tar rows (lines 3-19), all delay=100. Converted to local (world minus 3136), each row matches the claim's line numbers: line 3=58,31; 4=55,26; 5=53,24; 6=49,25; 7=46,29; 8=37,30; 9=34,31; 10=28,33; 11=35,41; 12=37,42; 13=29,42; 14=28,51; 15=35,55; 16=43,54; 17=44,57; 18=49,44; 19=57,45. Numbers checked: 17, 17, 100, level 0, and all 34 coordinates. Note: the 289 and Void tile sets differ (e.g. 289 53,27 and 58,32 vs Void 53,24 and 58,31; 289 47,44 vs Void 49,44), but the claim lists each source's tiles separately and does not assert agreement. Commit e235f58 not verified against git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-slice-sergeant-mossfists-swamp"
+claim_hash = "5e56ac2389"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 17: { id = \"sergeant_mossfists\", x = 3183, y = 3161, members = true }. 3183-3136=47, 3161-3136=25, so local [47,25] matches. No row in the file contains 'slice' (Grep), so no slice_sergeant_mossfists_swamp row. Only in-bounds rows are candle_seller (3170,3176), sergeant_mossfists and sergeant_slimetoes; giant_rat_dark at x=3201 is outside. Numbers checked: 3136 and 3199 (square bounds, from the task header), 47, 25, 17, 3183, 3161 all match. Void code judged on content only. Working tree read; e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-sergeant-slimetoes-swamp"
+claim_hash = "c6a64ccb57"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 18: { id = \"sergeant_slimetoes\", x = 3181, y = 3161, members = true }. 3181-3136=45, 3161-3136=25, so local [45,25] matches. No row in the file contains 'slice' (Grep), so no slice_sergeant_slimetoes_swamp row. Numbers checked: 3136 and 3199 (square bounds, from the task header), 45, 25, 18, 3181, 3161 all match. Void code judged on content only. Working tree read; e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-candle-guy"
+claim_hash = "d4eca62cba"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml line 3: { id = \"candle_seller\", x = 3170, y = 3176 }. 3170-3136=34, 3176-3136=40, so local [34,40] matches. No row in the file contains 'swamp_candle' or 'candle_guy' (Grep), so no swamp_candle_guy row. Numbers checked: 3136 and 3199 (square bounds, from the task header), 34, 40, 3, 3170, 3176 all match. Void code judged on content only. Working tree read; e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"

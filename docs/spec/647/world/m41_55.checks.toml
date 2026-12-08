@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-musician-rellekka"
+claim_hash = "4d3e8ef9b4"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml line 3: { id = \"musician_rellekka\", x = 2657, y = 3570 }. Local = (2657-2624, 3570-3520) = (33,50), matching 'Void local x,z [33,50 (line 3)]'. Count 1: the other musician_rellekka at line 10 (y=3694) is outside z 3520-3583. The square bounds 2624/2687/3520/3583 are not stated in the file; they follow from mapsquare (41,55) x 64 and are not from the source. Working tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rhonen"
+claim_hash = "799953d0fa"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml line 153: { id = \"rhonen\", x = 2666, y = 3530 }. Local = (2666-2624, 3530-3520) = (42,10), matching 'Void local x,z [42,10 (line 153)]'. Count 1: a repo-wide id grep shows one rhonen row. The square bounds are derived from the mapsquare, not stated in the file. Working tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-rellekka"
+claim_hash = "c5b197f393"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml line 184: { id = \"tool_leprechaun_rellekka\", x = 2671, y = 3525 }. Local = (2671-2624, 3525-3520) = (47,5), matching 'Void local x,z [47,5 (line 184)]'. Count 1 (one row in the repo). The square bounds are derived from the mapsquare, not stated in the file. Working tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wheelbarrow-rellekka"
+claim_hash = "8d3f2497c0"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml line 185: { id = \"wheelbarrow_rellekka\", x = 2671, y = 3526 }. Local = (2671-2624, 3526-3520) = (47,6), matching 'Void local x,z [47,6 (line 185)]'. Count 1 (one row in the repo). The square bounds are derived from the mapsquare, not stated in the file. Working tree read, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-farming-gardener-hops-4"
+claim_hash = "eacc620b34"
+result = "ok"
+detail = "Grep of ~/src/void for farming_gardener_hops_4 returns no matches. rellekka.npc-spawns.toml line 153 is { id = rhonen, x = 2666, y = 3530, members = true }. Local x,z = 2666-2624 = 42, 3530-3520 = 10, so [42,10] matches. Row has no level field. Read from the working tree, not confirmed at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-sitting-railway"
+claim_hash = "9c167106fd"
+result = "ok"
+detail = "Grep of ~/src/void for farming_tools_leprechaun_sitting_railway returns no matches. rellekka.npc-spawns.toml line 184 is { id = tool_leprechaun_rellekka, x = 2671, y = 3525, direction = SOUTH, members = true }. Local x,z = 2671-2624 = 47, 3525-3520 = 5, so [47,5] matches. Row has no level field. Read from the working tree, not confirmed at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leprechaun-update-wheelbarrow-wheel-railway"
+claim_hash = "9f4a1892b4"
+result = "ok"
+detail = "Grep of ~/src/void for leprechaun_update_wheelbarrow_wheel_railway returns no matches. rellekka.npc-spawns.toml line 185 is { id = wheelbarrow_rellekka, x = 2671, y = 3526, direction = SOUTH, members = true }. Local x,z = 2671-2624 = 47, 3526-3520 = 6, so [47,6] matches. Row has no level field. Read from the working tree, not confirmed at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-relekka-road"
+claim_hash = "20de0dc689"
+result = "ok"
+detail = "Grep of ~/src/void for rest_musician_relekka_road returns no matches. rellekka.npc-spawns.toml line 3 is { id = musician_rellekka, x = 2657, y = 3570, direction = EAST, members = true }. Local x,z = 2657-2624 = 33, 3570-3520 = 50, so [33,50] matches. Row has no level field. Read from the working tree, not confirmed at commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

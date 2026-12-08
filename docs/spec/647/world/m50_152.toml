@@ -50,16 +50,29 @@ kind = "289"
 ref = "content/289/maps/n50_152.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-straven"
 kind = "void"
 ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "wiki-535215"
-kind = "wiki"
-ref = "Grapes, revid 535215"
-date = "2011-05-20"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=535215"
+id = "void-npc-thief-black-arm-gang"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-black-arm-gang-blonde"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-black-arm-gang-red"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thief-phoenix-gang"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -127,76 +140,73 @@ impl = "content/647/maps/l50_152.jm2:1"
 [[facts]]
 id = "npc-straven"
 section = "spawns"
-claim = "Spawns of straven: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:46,52]; 289 [0:46,52]; Void [0:46,52]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of straven inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:46,52]; Void local x,z (level: prefix only where the Void row has a level field) [46,52 (line 325)]"
+sources = ["s289-n", "void-npc-straven"]
 status = "gap"
 see = "npcs/straven"
 impl = "content/647/maps/n50_152.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:46,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief1"
 section = "spawns"
-claim = "Spawns of thief1: 647 file 0, 289 6. Tiles (level:x,z): 647 none; 289 [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40]"
+claim = "Spawns of thief1 inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/thief1"
-note = "IMPL GAP: 289 spawns not in 647: 0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:37,41 0:47,48]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [37,41 (line 248) 47,48 (line 249)]. The 289 map file for this square has no spawn named thief_black_arm_gang; it has rows named thief1 (not thief_black_arm_gang) at level:x,z [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40] (6 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang"]
 status = "gap"
 see = "npcs/thief_black_arm_gang"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang-blonde"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang_blonde: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:38,36 0:45,44]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang_blonde inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,36 (line 254) 45,44 (line 255)]. The 289 map file for this square has no spawn named thief_black_arm_gang_blonde; it has rows named thief1 (not thief_black_arm_gang_blonde) at level:x,z [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40] (6 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang-blonde"]
 status = "gap"
 see = "npcs/thief_black_arm_gang_blonde"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-black-arm-gang-red"
 section = "spawns"
-claim = "Spawns of thief_black_arm_gang_red: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,40]"
-sources = ["void-npc"]
+claim = "Spawns of thief_black_arm_gang_red inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,40 (line 252)]. The 289 map file for this square has no spawn named thief_black_arm_gang_red; it has rows named thief1 (not thief_black_arm_gang_red) at level:x,z [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40] (6 rows in the file)"
+sources = ["s289-n", "void-npc-thief-black-arm-gang-red"]
 status = "gap"
 see = "npcs/thief_black_arm_gang_red"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thief-phoenix-gang"
 section = "spawns"
-claim = "Spawns of thief_phoenix_gang: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:45,41]"
-sources = ["void-npc"]
+claim = "Spawns of thief_phoenix_gang inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [45,41 (line 250)]. The 289 map file for this square has no spawn named thief_phoenix_gang; it has rows named thief1 (not thief_phoenix_gang) at level:x,z [0:37,41 0:38,36 0:45,41 0:45,44 0:47,48 0:51,40] (6 rows in the file)"
+sources = ["s289-n", "void-npc-thief-phoenix-gang"]
 status = "gap"
 see = "npcs/thief_phoenix_gang"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (50,152), Misthalin, at 2011 (rev 647). Grapes in the Phoenix Gang Hideout (2011 wiki, Grapes, rev 535215). 289's tile."
-sources = ["wiki-535215", "s289-o"]
-status = "single"
-impl = "content/647/maps/o50_152.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-grapes"
 section = "spawns"
-claim = "Ground spawns of grapes: 647 1, 289 1. Tiles (level:x,z): 647 [0:37,33]; 289 [0:37,33]"
+claim = "Ground spawns of grapes inside this mapsquare (world x 3200-3263, z 9728-9791; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:37,33]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/grapes"
 impl = "content/647/maps/o50_152.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:37,33]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

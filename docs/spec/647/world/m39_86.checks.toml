@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-builder-dorgesh-kaan-station-construction-site"
+claim_hash = "603ead6bdc"
+result = "ok"
+detail = "Void dorgesh_kaan_station_construction_site.npc-spawns.toml line 2: builder_dorgesh_kaan_station_construction_site x=2511 y=5536, the only row with this id (Void 1). Local = 2511-2496=15, 5536-5504=32 (arithmetic from the claim's mapsquare bounds; the source gives world coords only). Void row has no level field. Void commit e235f58 not verified (git unavailable); read from working tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-builder-dorgesh-kaan-station-construction-site-2"
+claim_hash = "d21a0290af"
+result = "ok"
+detail = "Void dorgesh_kaan_station_construction_site.npc-spawns.toml line 3: builder_dorgesh_kaan_station_construction_site_2 x=2512 y=5535, the only row with this id (Void 1). Local = 2512-2496=16, 5535-5504=31 (arithmetic from the claim's mapsquare bounds). Void row has no level field. Void commit e235f58 not verified (git unavailable); read from working tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-builder-dorgesh-kaan-station-construction-site-3"
+claim_hash = "5a939a2cb0"
+result = "ok"
+detail = "Void dorgesh_kaan_station_construction_site.npc-spawns.toml line 4: builder_dorgesh_kaan_station_construction_site_3 x=2513 y=5533, the only row with this id (Void 1). Local = 2513-2496=17, 5533-5504=29 (arithmetic from the claim's mapsquare bounds). Void row has no level field. Void commit e235f58 not verified (git unavailable); read from working tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-builder-dorgesh-kaan-station-construction-site-4"
+claim_hash = "0e7bcef491"
+result = "ok"
+detail = "Void dorgesh_kaan_station_construction_site.npc-spawns.toml line 5: builder_dorgesh_kaan_station_construction_site_4 x=2511 y=5532, the only row with this id (Void 1). Local = 2511-2496=15, 5532-5504=28 (arithmetic from the claim's mapsquare bounds). Void row has no level field. Void commit e235f58 not verified (git unavailable); read from working tree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tegdak-dorgesh-kaan-station-construction-site"
+claim_hash = "906dc01054"
+result = "ok"
+detail = "Void working-tree file data/area/misthalin/dorgesh_kaan/station_construction_site/dorgesh_kaan_station_construction_site.npc-spawns.toml line 6: { id = \"tegdak_dorgesh_kaan_station_construction_site\", x = 2511, y = 5563 }. Local = 2511-2496 = 15, 5563-5504 = 59, matching [15,59] on line 6. Only one Void row for tegdak in this mapsquare. Source is absolute world coords; local values derived using the mapsquare origin from the header. Working tree checked; could not check commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zanik-dorgesh-kaan-station-construction-site"
+claim_hash = "6396473fa8"
+result = "ok"
+detail = "Void working-tree file data/area/misthalin/dorgesh_kaan/station_construction_site/dorgesh_kaan_station_construction_site.npc-spawns.toml line 7: { id = \"zanik_dorgesh_kaan_station_construction_site\", x = 2512, y = 5563 }. Local = 2512-2496 = 16, 5563-5504 = 59, matching [16,59] on line 7. Source is absolute world coords; local values derived using the mapsquare origin from the header. Working tree checked; could not check commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-npc-5888"
+claim_hash = "ac1429659b"
+result = "ok"
+detail = "Void file data/area/misthalin/dorgesh_kaan/station_construction_site/dorgesh_kaan_station_construction_site.npc-spawns.toml, line 7: { id = \"zanik_dorgesh_kaan_station_construction_site\", x = 2512, y = 5563 }. Local [2512-2496, 5563-5504] = [16,59]. Grep for npc_5888 in that directory: no matches. Rows have no level field, so no prefix. Read from the working-tree copy, not e235f58 (Bash is disabled, so git show could not be run)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf-miner1"
+claim_hash = "1d981da8d4"
+result = "ok"
+detail = "Void file dorgesh_kaan_station_construction_site.npc-spawns.toml, line 2: { id = \"builder_dorgesh_kaan_station_construction_site\", x = 2511, y = 5536 }. Local [15,32]. Grep for slice_dwarf_miner1: no matches. No level field. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf-miner2"
+claim_hash = "c0e86f917a"
+result = "ok"
+detail = "Void file, line 3: { id = \"builder_dorgesh_kaan_station_construction_site_2\", x = 2512, y = 5535 }. Local [16,31]. Grep for slice_dwarf_miner2: no matches. No level field. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf-miner3"
+claim_hash = "a0f2dd7be5"
+result = "ok"
+detail = "Void file, line 4: { id = \"builder_dorgesh_kaan_station_construction_site_3\", x = 2513, y = 5533 }. Local [17,29]. Grep for slice_dwarf_miner3: no matches. No level field. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-dwarf-miner4"
+claim_hash = "a4ca431258"
+result = "ok"
+detail = "Void file, line 5: { id = \"builder_dorgesh_kaan_station_construction_site_4\", x = 2511, y = 5532 }. Local [15,28]. Grep for slice_dwarf_miner4: no matches. No level field. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slice-goblin-archaeologist"
+claim_hash = "e30e5715b1"
+result = "ok"
+detail = "Void file, line 6: { id = \"tegdak_dorgesh_kaan_station_construction_site\", x = 2511, y = 5563 }. Local [15,59]. Grep for slice_goblin_archaeologist: no matches. No level field. Working-tree copy, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

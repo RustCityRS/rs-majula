@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-giant-lobster-witchaven-dungeon"
+claim_hash = "e04fd644dd"
+result = "ok"
+detail = "Void file data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml lines 17-23 hold 7 giant_lobster_witchaven_dungeon spawns (world 2312,5086; 2314,5068; 2327,5065; 2327,5093; 2334,5086; 2340,5076; 2340,5108). Subtracting base 2304,5056 (mapsquare 36,79 = 36*64, 79*64) gives local 8,30; 10,12; 23,9; 23,37; 30,30; 36,20; 36,52, all matching the claim. All 7 are inside x 2304-2367, z 5056-5119. Count 7 matches. Caveat: Bash was unavailable, so I read the working-tree copy in ~/src/void and did not confirm it is at commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rimmington-hobgoblin-armed"
+claim_hash = "cdc43f578e"
+result = "ok"
+detail = "Void file data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml lines 6-9 hold 4 rimmington_hobgoblin_armed spawns inside the square (world 2313,5103; 2315,5105; 2316,5109; 2318,5104). Local coordinates after subtracting 2304,5056 are 9,47; 11,49; 12,53; 14,48, matching the claim. Count 4 matches. Caveat: Bash was unavailable, so I read the working-tree copy and did not confirm commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sea-slug-witchaven-dungeon"
+claim_hash = "96ddfb5e3f"
+result = "ok"
+detail = "Void file data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml line 24 holds 1 sea_slug_witchaven_dungeon spawn at world 2351,5093. Local coordinates are 47,37, matching the claim. Count 1 matches. Caveat: Bash was unavailable, so I read the working-tree copy and did not confirm commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-hobgoblin-2688"
+claim_hash = "e203ff161f"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/witchaven/witchaven_dungeon/witchaven_dungeon.npc-spawns.toml (working tree; e235f58 not re-read, Bash unavailable). Grep finds no hobgoblin_2688 anywhere under witchaven/. In-square rimmington_hobgoblin_armed rows: line 6 (2313,5103)=local 9,47; line 7 (2315,5105)=11,49; line 8 (2316,5109)=12,53; line 9 (2318,5104)=14,48. Lines 10-13 (y 9687-9693) are outside the square. Numbers checked: lines 6,7,8,9; locals 9,47 11,49 12,53 14,48; bases 2304/5056."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-giant-lobster"
+claim_hash = "9745006fa3"
+result = "ok"
+detail = "Void witchaven_dungeon.npc-spawns.toml (working tree; e235f58 not re-read). Rows named giant_lobster_witchaven_dungeon at lines 17-23: (2312,5086)=8,30; (2314,5068)=10,12; (2327,5065)=23,9; (2327,5093)=23,37; (2334,5086)=30,30; (2340,5076)=36,20; (2340,5108)=36,52. Grep finds no slug2_giant_lobster under witchaven/. Numbers checked: lines 17-23 (7 rows) and all 14 local coordinates match x-2304, z-5056."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slug2-seaslug"
+claim_hash = "3d4970f135"
+result = "ok"
+detail = "Void witchaven_dungeon.npc-spawns.toml (working tree; e235f58 not re-read). Line 24: sea_slug_witchaven_dungeon at (2351,5093)=local 47,37. Grep finds no slug2_seaslug under witchaven/. Numbers checked: line 24; locals 47,37 match 2351-2304 and 5093-5056."
+checked = "2026-12-08"
+by = "haiku-5.5"

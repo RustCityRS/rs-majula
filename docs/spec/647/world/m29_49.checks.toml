@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-nomad-soul-wars"
+claim_hash = "86d172a177"
+result = "ok"
+detail = "void data/minigame/soul_wars/soul_wars.npc-spawns.toml line 14: { id = \"nomad_soul_wars\", x = 1892, y = 3177 }. Local x = 1892-1856 = 36, local z = 3177-3136 = 41. It is the only nomad_soul_wars row in the file, so Void count 1 holds. No level field on the row, so no level prefix. Numbers checked: 1, 36, 41, line 14 all match. Bounds 1856/1919/3136/3199 are mapsquare (29,49) arithmetic. Read from the working tree; could not check out e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zimberfizz"
+claim_hash = "d6df713b92"
+result = "ok"
+detail = "void data/minigame/soul_wars/soul_wars.npc-spawns.toml line 29: { id = \"zimberfizz\", x = 1888, y = 3178 }. Local x = 1888-1856 = 32, local z = 3178-3136 = 42. It is the only zimberfizz row, so Void count 1 holds. No level field, so no level prefix. Numbers checked: 1, 32, 42, line 29 all match. Bounds are mapsquare (29,49) arithmetic. Read from the working tree; could not check out e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-snp-imp-multi-parent"
+claim_hash = "3c8f9f8235"
+result = "ok"
+detail = "Void data/minigame/soul_wars/soul_wars.npc-spawns.toml (working tree, not checked at e235f58): no row named snp_imp_multi_parent (grep over ~/src/void finds no match for it or snp_nomad_multi_parent). Line 29 is { id = \"zimberfizz\", x = 1888, y = 3178 }. Local = (1888-1856, 3178-3136) = (32, 42). Only zimberfizz row in bounds. No level field, so no level prefix. Numbers checked: 1856, 1919, 3136, 3199, 32, 42, 29 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snp-nomad-multi-parent"
+claim_hash = "4f3110dd94"
+result = "ok"
+detail = "Void data/minigame/soul_wars/soul_wars.npc-spawns.toml (working tree, not checked at e235f58): no row named snp_nomad_multi_parent. Line 14 is { id = \"nomad_soul_wars\", x = 1892, y = 3177 }. Local = (1892-1856, 3177-3136) = (36, 41). No level field, so no level prefix. Numbers checked: 1856, 1919, 3136, 3199, 36, 41, 14 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

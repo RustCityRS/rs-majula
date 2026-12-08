@@ -20,7 +20,22 @@ kind = "cache"
 ref = "loc:di2_cave_wall_top_black"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-jelly-7459"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jelly-7460"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jelly-jhallans-resting-place"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jelly-jhallans-resting-place-2"
 kind = "void"
 ref = "data/area/troll_country/ghorrock/jhallans_resting_place/jhallans_resting_place.npc-spawns.toml@e235f58"
 
@@ -44,37 +59,41 @@ impl = "content/647/maps/l44_161.jm2:1"
 [[facts]]
 id = "npc-jelly-7459"
 section = "spawns"
-claim = "Spawns of jelly_7459: 647 file 6. Tiles (level:x,z): 647 [0:17,38 0:21,33 0:25,11 0:27,10 0:50,19 0:54,21]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 10304-10367; Void rows outside these bounds belong to other squares) have no row named jelly_7459; it has rows named jelly_jhallans_resting_place (not jelly_7459) at Void local x,z (level: prefix only where the Void row has a level field) [17,38 (line 2) 21,33 (line 3) 25,11 (line 4) 27,10 (line 5) 50,19 (line 6) 54,21 (line 7)]"
+sources = ["void-npc-jelly-7459"]
+status = "gap"
 see = "npcs/jelly_7459"
 impl = "content/647/maps/n44_161.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:17,38 0:21,33 0:25,11 0:27,10 0:50,19 0:54,21]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jelly-7460"
 section = "spawns"
-claim = "Spawns of jelly_7460: 647 file 3. Tiles (level:x,z): 647 [0:19,34 0:20,37 0:51,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2816-2879, z 10304-10367; Void rows outside these bounds belong to other squares) have no row named jelly_7460; it has rows named jelly_jhallans_resting_place_2 (not jelly_7460) at Void local x,z (level: prefix only where the Void row has a level field) [19,34 (line 8) 20,37 (line 9) 51,17 (line 10)]"
+sources = ["void-npc-jelly-7460"]
+status = "gap"
 see = "npcs/jelly_7460"
 impl = "content/647/maps/n44_161.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:19,34 0:20,37 0:51,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jelly-jhallans-resting-place"
 section = "spawns"
-claim = "Spawns of jelly_jhallans_resting_place: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:17,38 0:21,33 0:25,11 0:27,10 0:50,19 0:54,21]"
-sources = ["void-npc"]
+claim = "Spawns of jelly_jhallans_resting_place inside this mapsquare (world x 2816-2879, z 10304-10367; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,38 (line 2) 21,33 (line 3) 25,11 (line 4) 27,10 (line 5) 50,19 (line 6) 54,21 (line 7)]"
+sources = ["void-npc-jelly-jhallans-resting-place"]
 status = "gap"
 see = "npcs/jelly_jhallans_resting_place"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jelly-jhallans-resting-place-2"
 section = "spawns"
-claim = "Spawns of jelly_jhallans_resting_place_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:19,34 0:20,37 0:51,17]"
-sources = ["void-npc"]
+claim = "Spawns of jelly_jhallans_resting_place_2 inside this mapsquare (world x 2816-2879, z 10304-10367; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,34 (line 8) 20,37 (line 9) 51,17 (line 10)]"
+sources = ["void-npc-jelly-jhallans-resting-place-2"]
 status = "gap"
 see = "npcs/jelly_jhallans_resting_place_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

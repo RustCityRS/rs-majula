@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-statue-nomads-temple-10"
+claim_hash = "d22c13eece"
+result = "ok"
+detail = "Void nomads_temple.npc-spawns.toml@e235f58 line 12: { id = \"statue_nomads_temple_10\", x = 3215, y = 5850 }. Inside the square (x 3200-3263, z 5824-5887), local = (15, 26). This is the only statue_nomads_temple_10 row, so the count is 1, matching 'Void 1'. Tile [15,26 (line 12)] matches. No other source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-statue-nomads-temple-9"
+claim_hash = "7cac453d31"
+result = "ok"
+detail = "Void nomads_temple.npc-spawns.toml@e235f58 line 10: { id = \"statue_nomads_temple_9\", x = 3215, y = 5838 } and line 11: { id = \"statue_nomads_temple_9\", x = 3215, y = 5844 }. Both are inside the square; local tiles are (15, 14) and (15, 20). That is 2 rows, matching 'Void 2'. Tiles [15,14 (line 10) 15,20 (line 11)] match. No other source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-nom-rotate-puzzle-rightangle-piece-npc"
+claim_hash = "7e22f838d2"
+result = "ok"
+detail = "Void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml (read from the working tree, not pinned to e235f58; git was unavailable here). No 'nom_rotate_puzzle' string appears anywhere in ~/src/void. Rows for this square (x 3200-3263, z 5824-5887): line 10 = statue_nomads_temple_9 at x 3215, y 5838 -> local 15,14; line 11 = statue_nomads_temple_9 at x 3215, y 5844 -> local 15,20. Void rows have no level field, so no level prefix. Numbers: 3200, 3263, 5824, 5887 (bounds), 15, 14, 20 (local coords), 10, 11 (lines), 3215, 5838, 5844 (source coords) all match. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nom-rotate-puzzle-straight-piece-npc"
+claim_hash = "498fe38b0d"
+result = "ok"
+detail = "Void data/minigame/soul_wars/nomads_temple/nomads_temple.npc-spawns.toml (read from the working tree, not pinned to e235f58; git was unavailable here). No 'nom_rotate_puzzle' string appears anywhere in ~/src/void. Row line 12 = statue_nomads_temple_10 at x 3215, y 5850 -> local 15,26. No level field, so no level prefix. Numbers: 15, 26 (local coords), 12 (line), 3215, 5850 (source coords) all match. Matches the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

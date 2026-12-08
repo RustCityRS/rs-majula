@@ -70,9 +70,84 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-agility-pyramid-block"
 kind = "void"
-ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-pyramid-block-2"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-pyramid-penny-waterfall-npc-east"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-pyramid-penny-waterfall-npc-north"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-agility-pyramid-simon"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-agility-pyramid"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-agility-pyramid-2"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-agility-pyramid-3"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mummy-agility-pyramid-4"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-2"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-3"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-4"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-scab-mummy-5"
+kind = "void"
+ref = "data/area/kharidian_desert/ullek/ullek.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-simon-templeton"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vulture-agility-pyramid"
+kind = "void"
+ref = "data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-pharaohs-tomb"
@@ -139,151 +214,167 @@ impl = "content/647/maps/l52_44.jm2:1"
 [[facts]]
 id = "npc-agility-pyramid-block"
 section = "spawns"
-claim = "Spawns of agility_pyramid_block: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:38,29]"
-sources = ["void-npc"]
+claim = "Spawns of agility_pyramid_block inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:38,29 (line 14)]"
+sources = ["void-npc-agility-pyramid-block"]
 status = "gap"
 see = "npcs/agility_pyramid_block"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-agility-pyramid-block-2"
 section = "spawns"
-claim = "Spawns of agility_pyramid_block_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:44,31]"
-sources = ["void-npc"]
+claim = "Spawns of agility_pyramid_block_2 inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:44,31 (line 15)]"
+sources = ["void-npc-agility-pyramid-block-2"]
 status = "gap"
 see = "npcs/agility_pyramid_block_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-agility-pyramid-penny-waterfall-npc-east"
 section = "spawns"
-claim = "Spawns of agility_pyramid_penny_waterfall_npc_east: 647 file 1. Tiles (level:x,z): 647 [1:44,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named agility_pyramid_penny_waterfall_npc_east; it has rows named agility_pyramid_block_2 (not agility_pyramid_penny_waterfall_npc_east) at Void local x,z (level: prefix only where the Void row has a level field) [1:44,31 (line 15)]"
+sources = ["void-npc-agility-pyramid-penny-waterfall-npc-east"]
+status = "gap"
 see = "npcs/agility_pyramid_penny_waterfall_npc_east"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:44,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-agility-pyramid-penny-waterfall-npc-north"
 section = "spawns"
-claim = "Spawns of agility_pyramid_penny_waterfall_npc_north: 647 file 1. Tiles (level:x,z): 647 [3:38,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named agility_pyramid_penny_waterfall_npc_north; it has rows named agility_pyramid_block (not agility_pyramid_penny_waterfall_npc_north) at Void local x,z (level: prefix only where the Void row has a level field) [3:38,29 (line 14)]"
+sources = ["void-npc-agility-pyramid-penny-waterfall-npc-north"]
+status = "gap"
 see = "npcs/agility_pyramid_penny_waterfall_npc_north"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:38,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-agility-pyramid-simon"
 section = "spawns"
-claim = "Spawns of agility_pyramid_simon: 647 file 1. Tiles (level:x,z): 647 [0:16,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named agility_pyramid_simon; it has rows named simon_templeton (not agility_pyramid_simon) at Void local x,z (level: prefix only where the Void row has a level field) [16,12 (line 3)]"
+sources = ["void-npc-agility-pyramid-simon"]
+status = "gap"
 see = "npcs/agility_pyramid_simon"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mummy-agility-pyramid"
 section = "spawns"
-claim = "Spawns of mummy_agility_pyramid: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:53,0]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_agility_pyramid inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:53,0 (line 50)]"
+sources = ["void-npc-mummy-agility-pyramid"]
 status = "gap"
 see = "npcs/mummy_agility_pyramid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-agility-pyramid-2"
 section = "spawns"
-claim = "Spawns of mummy_agility_pyramid_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:58,8]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_agility_pyramid_2 inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:58,8 (line 51)]"
+sources = ["void-npc-mummy-agility-pyramid-2"]
 status = "gap"
 see = "npcs/mummy_agility_pyramid_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-agility-pyramid-3"
 section = "spawns"
-claim = "Spawns of mummy_agility_pyramid_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:54,4]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_agility_pyramid_3 inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:54,4 (line 52)]"
+sources = ["void-npc-mummy-agility-pyramid-3"]
 status = "gap"
 see = "npcs/mummy_agility_pyramid_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mummy-agility-pyramid-4"
 section = "spawns"
-claim = "Spawns of mummy_agility_pyramid_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:56,6]"
-sources = ["void-npc"]
+claim = "Spawns of mummy_agility_pyramid_4 inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:56,6 (line 53)]"
+sources = ["void-npc-mummy-agility-pyramid-4"]
 status = "gap"
 see = "npcs/mummy_agility_pyramid_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-scab-mummy-2"
 section = "spawns"
-claim = "Spawns of scab_mummy_2: 647 file 1. Tiles (level:x,z): 647 [1:53,0]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named scab_mummy_2; it has rows named mummy_agility_pyramid (not scab_mummy_2) at Void local x,z (level: prefix only where the Void row has a level field) [1:53,0 (line 50)]"
+sources = ["void-npc-scab-mummy-2"]
+status = "gap"
 see = "npcs/scab_mummy_2"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:53,0]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-mummy-3"
 section = "spawns"
-claim = "Spawns of scab_mummy_3: 647 file 1. Tiles (level:x,z): 647 [1:58,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named scab_mummy_3; it has rows named mummy_agility_pyramid_2 (not scab_mummy_3) at Void local x,z (level: prefix only where the Void row has a level field) [1:58,8 (line 51)]"
+sources = ["void-npc-scab-mummy-3"]
+status = "gap"
 see = "npcs/scab_mummy_3"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:58,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-mummy-4"
 section = "spawns"
-claim = "Spawns of scab_mummy_4: 647 file 1. Tiles (level:x,z): 647 [1:54,4]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named scab_mummy_4; it has rows named mummy_agility_pyramid_3 (not scab_mummy_4) at Void local x,z (level: prefix only where the Void row has a level field) [1:54,4 (line 52)]"
+sources = ["void-npc-scab-mummy-4"]
+status = "gap"
 see = "npcs/scab_mummy_4"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:54,4]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-scab-mummy-5"
 section = "spawns"
-claim = "Spawns of scab_mummy_5: 647 file 1. Tiles (level:x,z): 647 [1:56,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named scab_mummy_5; it has rows named mummy_agility_pyramid_4 (not scab_mummy_5) at Void local x,z (level: prefix only where the Void row has a level field) [1:56,6 (line 53)]"
+sources = ["void-npc-scab-mummy-5"]
+status = "gap"
 see = "npcs/scab_mummy_5"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:56,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-simon-templeton"
 section = "spawns"
-claim = "Spawns of simon_templeton: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,12]"
-sources = ["void-npc"]
+claim = "Spawns of simon_templeton inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,12 (line 3)]"
+sources = ["void-npc-simon-templeton"]
 status = "gap"
 see = "npcs/simon_templeton"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vulture"
 section = "spawns"
-claim = "Spawns of vulture: 647 file 3. Tiles (level:x,z): 647 [0:5,48 0:7,44 0:10,48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares) have no row named vulture; it has rows named vulture_agility_pyramid (not vulture) at Void local x,z (level: prefix only where the Void row has a level field) [5,48 (line 11) 7,44 (line 12) 10,48 (line 13)]"
+sources = ["void-npc-vulture"]
+status = "gap"
 see = "npcs/vulture"
 impl = "content/647/maps/n52_44.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:5,48 0:7,44 0:10,48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vulture-agility-pyramid"
 section = "spawns"
-claim = "Spawns of vulture_agility_pyramid: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:5,48 0:7,44 0:10,48]"
-sources = ["void-npc"]
+claim = "Spawns of vulture_agility_pyramid inside this mapsquare (world x 3328-3391, z 2816-2879; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,48 (line 11) 7,44 (line 12) 10,48 (line 13)]"
+sources = ["void-npc-vulture-agility-pyramid"]
 status = "gap"
 see = "npcs/vulture_agility_pyramid"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

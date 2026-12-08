@@ -90,14 +90,39 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n38_48.jm2"
+
+[[sources]]
+id = "void-npc-assistant-marrow-castle-wars"
 kind = "void"
 ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n38_48.jm2"
+id = "void-npc-castlewars-judge"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lanthus-castle-wars"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-postie-pete"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-postie-pete-castle-wars"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-multi-assistant-cast"
+kind = "void"
+ref = "data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-melodrama"
@@ -182,57 +207,62 @@ impl = "content/647/maps/l38_48.jm2:1"
 [[facts]]
 id = "npc-assistant-marrow-castle-wars"
 section = "spawns"
-claim = "Spawns of assistant_marrow_castle_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:30,36]"
-sources = ["void-npc"]
+claim = "Spawns of assistant_marrow_castle_wars inside this mapsquare (world x 2432-2495, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,36 (line 4)]. The 289 map file for this square has no spawn named assistant_marrow_castle_wars"
+sources = ["s289-n", "void-npc-assistant-marrow-castle-wars"]
 status = "gap"
 see = "npcs/assistant_marrow_castle_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-castlewars-judge"
 section = "spawns"
-claim = "Spawns of castlewars_judge: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:10,17]; 289 [0:9,17]"
-sources = ["s289-n"]
+claim = "Spawns of castlewars_judge inside this mapsquare (world x 2432-2495, z 3072-3135; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:9,17]"
+sources = ["s289-n", "void-npc-castlewars-judge"]
 status = "gap"
 see = "npcs/castlewars_judge"
 impl = "content/647/maps/n38_48.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:9,17; 647 spawns not in 289: 0:10,17"
+note = "ours (647 spawn file, impl): 1 at [0:10,17]; IMPL GAP: 289 spawns not in 647: 0:9,17; 647 spawns not in 289: 0:10,17"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lanthus-castle-wars"
 section = "spawns"
-claim = "Spawns of lanthus_castle_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:10,17]"
-sources = ["void-npc"]
+claim = "Spawns of lanthus_castle_wars inside this mapsquare (world x 2432-2495, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,17 (line 2)]. The 289 map file for this square has no spawn named lanthus_castle_wars"
+sources = ["s289-n", "void-npc-lanthus-castle-wars"]
 status = "gap"
 see = "npcs/lanthus_castle_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-postie-pete"
 section = "spawns"
-claim = "Spawns of postie_pete: 647 file 1. Tiles (level:x,z): 647 [0:14,25]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named postie_pete. Void's spawn rows for this square have no row named postie_pete; it has rows named postie_pete_castle_wars (not postie_pete) at Void local x,z (level: prefix only where the Void row has a level field) [14,25 (line 3)]"
+sources = ["s289-n", "void-npc-postie-pete"]
 status = "gap"
 see = "npcs/postie_pete"
 impl = "content/647/maps/n38_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,25]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-postie-pete-castle-wars"
 section = "spawns"
-claim = "Spawns of postie_pete_castle_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:14,25]"
-sources = ["void-npc"]
+claim = "Spawns of postie_pete_castle_wars inside this mapsquare (world x 2432-2495, z 3072-3135; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,25 (line 3)]. The 289 map file for this square has no spawn named postie_pete_castle_wars"
+sources = ["s289-n", "void-npc-postie-pete-castle-wars"]
 status = "gap"
 see = "npcs/postie_pete_castle_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zep-multi-assistant-cast"
 section = "spawns"
-claim = "Spawns of zep_multi_assistant_cast: 647 file 1. Tiles (level:x,z): 647 [0:30,36]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zep_multi_assistant_cast. Void's spawn rows for this square have no row named zep_multi_assistant_cast; it has rows named assistant_marrow_castle_wars (not zep_multi_assistant_cast) at Void local x,z (level: prefix only where the Void row has a level field) [30,36 (line 4)]"
+sources = ["s289-n", "void-npc-zep-multi-assistant-cast"]
 status = "gap"
 see = "npcs/zep_multi_assistant_cast"
 impl = "content/647/maps/n38_48.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:30,36]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

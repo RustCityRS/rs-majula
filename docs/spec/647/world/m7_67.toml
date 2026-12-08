@@ -85,7 +85,42 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-pondskater-dungeoneering"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pondskater-dungeoneering-2"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pondskater-dungeoneering-3"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-pondskater-dungeoneering-4"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fishing-keys-pondskater-1"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fishing-keys-pondskater-2"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fishing-keys-pondskater-3"
+kind = "void"
+ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rand-fishing-keys-pondskater-4"
 kind = "void"
 ref = "data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58"
 
@@ -190,75 +225,83 @@ impl = "content/647/maps/l7_67.jm2:1"
 [[facts]]
 id = "npc-pondskater-dungeoneering"
 section = "spawns"
-claim = "Spawns of pondskater_dungeoneering: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:23,8 0:23,24 0:23,40]"
-sources = ["void-npc"]
+claim = "Spawns of pondskater_dungeoneering inside this mapsquare (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,8 (line 194) 23,24 (line 195) 23,40 (line 196)]"
+sources = ["void-npc-pondskater-dungeoneering"]
 status = "gap"
 see = "npcs/pondskater_dungeoneering"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pondskater-dungeoneering-2"
 section = "spawns"
-claim = "Spawns of pondskater_dungeoneering_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:24,8 0:24,24 0:24,40]"
-sources = ["void-npc"]
+claim = "Spawns of pondskater_dungeoneering_2 inside this mapsquare (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,8 (line 230) 24,24 (line 231) 24,40 (line 232)]"
+sources = ["void-npc-pondskater-dungeoneering-2"]
 status = "gap"
 see = "npcs/pondskater_dungeoneering_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pondskater-dungeoneering-3"
 section = "spawns"
-claim = "Spawns of pondskater_dungeoneering_3: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:23,7 0:23,23 0:23,39]"
-sources = ["void-npc"]
+claim = "Spawns of pondskater_dungeoneering_3 inside this mapsquare (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,7 (line 266) 23,23 (line 267) 23,39 (line 268)]"
+sources = ["void-npc-pondskater-dungeoneering-3"]
 status = "gap"
 see = "npcs/pondskater_dungeoneering_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-pondskater-dungeoneering-4"
 section = "spawns"
-claim = "Spawns of pondskater_dungeoneering_4: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:24,7 0:24,23 0:24,39]"
-sources = ["void-npc"]
+claim = "Spawns of pondskater_dungeoneering_4 inside this mapsquare (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,7 (line 302) 24,23 (line 303) 24,39 (line 304)]"
+sources = ["void-npc-pondskater-dungeoneering-4"]
 status = "gap"
 see = "npcs/pondskater_dungeoneering_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rand-fishing-keys-pondskater-1"
 section = "spawns"
-claim = "Spawns of rand_fishing_keys_pondskater_1: 647 file 3. Tiles (level:x,z): 647 [0:23,8 0:23,24 0:23,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named rand_fishing_keys_pondskater_1; it has rows named pondskater_dungeoneering (not rand_fishing_keys_pondskater_1) at Void local x,z (level: prefix only where the Void row has a level field) [23,8 (line 194) 23,24 (line 195) 23,40 (line 196)]"
+sources = ["void-npc-rand-fishing-keys-pondskater-1"]
+status = "gap"
 see = "npcs/rand_fishing_keys_pondskater_1"
 impl = "content/647/maps/n7_67.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:23,8 0:23,24 0:23,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-fishing-keys-pondskater-2"
 section = "spawns"
-claim = "Spawns of rand_fishing_keys_pondskater_2: 647 file 3. Tiles (level:x,z): 647 [0:24,8 0:24,24 0:24,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named rand_fishing_keys_pondskater_2; it has rows named pondskater_dungeoneering_2 (not rand_fishing_keys_pondskater_2) at Void local x,z (level: prefix only where the Void row has a level field) [24,8 (line 230) 24,24 (line 231) 24,40 (line 232)]"
+sources = ["void-npc-rand-fishing-keys-pondskater-2"]
+status = "gap"
 see = "npcs/rand_fishing_keys_pondskater_2"
 impl = "content/647/maps/n7_67.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:24,8 0:24,24 0:24,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-fishing-keys-pondskater-3"
 section = "spawns"
-claim = "Spawns of rand_fishing_keys_pondskater_3: 647 file 3. Tiles (level:x,z): 647 [0:23,7 0:23,23 0:23,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named rand_fishing_keys_pondskater_3; it has rows named pondskater_dungeoneering_3 (not rand_fishing_keys_pondskater_3) at Void local x,z (level: prefix only where the Void row has a level field) [23,7 (line 266) 23,23 (line 267) 23,39 (line 268)]"
+sources = ["void-npc-rand-fishing-keys-pondskater-3"]
+status = "gap"
 see = "npcs/rand_fishing_keys_pondskater_3"
 impl = "content/647/maps/n7_67.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:23,7 0:23,23 0:23,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rand-fishing-keys-pondskater-4"
 section = "spawns"
-claim = "Spawns of rand_fishing_keys_pondskater_4: 647 file 3. Tiles (level:x,z): 647 [0:24,7 0:24,23 0:24,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 448-511, z 4288-4351; Void rows outside these bounds belong to other squares) have no row named rand_fishing_keys_pondskater_4; it has rows named pondskater_dungeoneering_4 (not rand_fishing_keys_pondskater_4) at Void local x,z (level: prefix only where the Void row has a level field) [24,7 (line 302) 24,23 (line 303) 24,39 (line 304)]"
+sources = ["void-npc-rand-fishing-keys-pondskater-4"]
+status = "gap"
 see = "npcs/rand_fishing_keys_pondskater_4"
 impl = "content/647/maps/n7_67.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:24,7 0:24,23 0:24,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

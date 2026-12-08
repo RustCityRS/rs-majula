@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-behemoth-dungeoneering"
+claim_hash = "c53b9cf28d"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (main = e235f58, working tree matches) line 154: { id = \"behemoth_dungeoneering\", x = 2374, y = 5609, members = true }. In this square (x 2368-2431, z 5568-5631) that is local x = 2374-2368 = 6, local z = 5609-5568 = 41, so [6,41] matches. Line 153 (x 246, y 5257) is outside the square and excluded. Only one in-bounds row, so Void 1 matches. Numbers checked: 1, 6, 41, 154 all match. No level field on the row, so no prefix. Void is later code, so no source-late check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-behemoth-stomp"
+claim_hash = "9f6a08a196"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml at e235f58 (checked as the working tree; .git/refs/heads/main is e235f589f9b38ca148facc3545963e042e777aab). Grep for rand_behemoth_stomp finds no match in this file, and none anywhere under ~/src/void. The only row in the square (x 2368-2431, y 5568-5631) is line 154: { id = \"behemoth_dungeoneering\", x = 2374, y = 5609, members = true }, which gives local [6,41] (2374-2368, 5609-5568). The row has no level field, so no level prefix. Numbers: 6 and 41 match line 154; 154 is the line number; 2374 and 5609 lie inside the square bounds 2368-2431 and 5568-5631. The bounds themselves are the square definition and do not appear in the source. Void is later code, so the source-late rule does not apply. Bash was unavailable, so I could not run git show on e235f58; I relied on the HEAD ref and the working-tree file."
+checked = "2026-12-08"
+by = "haiku-5.5"

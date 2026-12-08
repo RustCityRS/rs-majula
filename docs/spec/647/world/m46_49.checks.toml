@@ -1,0 +1,225 @@
+[[checks]]
+fact = "npc-0-46-49-saltfish"
+claim_hash = "2f2cfb5d00"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 line 4 '0 42 40: 0_46_49_saltfish' and line 6 '0 52 22: 0_46_49_saltfish'. Two spawns, level 0, at the claimed tiles. Later code, not 2011 evidence; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-customs-officer"
+claim_hash = "07e6945ada"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 line 2 '0 9 11: customs_officer' and line 3 '0 11 10: customs_officer'. Two spawns, level 0, at the claimed tiles. Later code, not 2011 evidence; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "47ba423359"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 line 5 '0 51 55: giantrat1' and line 7 '0 55 58: giantrat1'. Two spawns, level 0, at the claimed tiles. Later code, not 2011 evidence; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "d5b435780f"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2:1 is '0 4 10: man', i.e. level 0, x 4, z 10 with one 'man' line in the file, matching the claim. The claim makes no Void count; Void 'man' rows near here (goblin_village x=3006 y=3458, port_sarim x=3017 y=3238) lie outside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-a-pile-of-broken-glass"
+claim_hash = "40bed4183f"
+result = "ok"
+detail = "Void e235f58 data/area/asgarnia/mudskipper_point/mudskipper_point.npc-spawns.toml line 3: a_pile_of_broken_glass x=2981 y=3190 -> local 37,54 (base 2944,3136 = 46*64,49*64). Only one row with this name, so count 1 matches. No level field on the row, so no prefix. 289 content/289/maps/n46_49.jm2: no line matches a_pile_of_broken_glass. Numbers checked: 1, 37, 54, 3, 2944, 3007, 3136, 3199 all match. Void is later code cited on purpose; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-mudskipper-point"
+claim_hash = "4fb4e4aad1"
+result = "ok"
+detail = "Void e235f58 mudskipper_point.npc-spawns.toml line 5: captain_korasi_mudskipper_point x=2945 y=3147 -> local 1,11. Count 1 (one row). 289 n46_49.jm2: no line matches captain_korasi. Numbers checked: 1, 1, 11, 5, 2944, 3007, 3136, 3199 all match. Void is later code cited on purpose; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-mudskipper-point"
+claim_hash = "95ecc8ca90"
+result = "ok"
+detail = "Void e235f58 mudskipper_point.npc-spawns.toml line 11: giant_rat_mudskipper_point x=2994 y=3192 -> local 50,56. Count 1. 289 n46_49.jm2: no line matches giant_rat_mudskipper_point. Numbers checked: 1, 50, 56, 11, 2944, 3136 all match. Void is later code cited on purpose; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-mudskipper-point-2"
+claim_hash = "ddf4c24208"
+result = "ok"
+detail = "Void e235f58 mudskipper_point.npc-spawns.toml line 12: giant_rat_mudskipper_point_2 x=2997 y=3192 -> local 53,56. Count 1. 289 n46_49.jm2: no line matches giant_rat_mudskipper_point_2. Numbers checked: 1, 53, 56, 12 all match. Void is later code cited on purpose; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-mudskipper-point"
+claim_hash = "82d4b40bd8"
+result = "ok"
+detail = "Void e235f58 mudskipper_point.npc-spawns.toml line 6: gull_mudskipper_point x=2994 y=3138 -> local 50,2. Count 1. 289 n46_49.jm2: no line matches gull_mudskipper_point. Numbers checked: 1, 50, 2, 6 all match. Void is later code cited on purpose; not judged source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-mudskipper-point-2"
+claim_hash = "03876d24e5"
+result = "ok"
+detail = "Void data/area/asgarnia/mudskipper_point/mudskipper_point.npc-spawns.toml line 7: gull_mudskipper_point_2 at x=2969, y=3146 (absolute), which is local 25,10 from square origin 2944,3136. It is the only such row in the square and the claim's line 7 is correct. 289 n46_49.jm2 has no gull_mudskipper_point_2 row (confirmed). Local conversion uses the square origin from the claim, not from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-mudskipper-point"
+claim_hash = "dc2e1b6a34"
+result = "ok"
+detail = "Void data/area/karamja/musa_point/musa_point.npc-spawns.toml line 26: jessika_mudskipper_point at x=2944, y=3147 (absolute), which is local 0,11. The claim's line 26 is correct. It is the only such row in the square. 289 n46_49.jm2 has no jessika_mudskipper_point row (confirmed)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skippy"
+claim_hash = "39fd91b397"
+result = "ok"
+detail = "Void data/area/asgarnia/port_sarim/port_sarim.npc-spawns.toml line 82: skippy at x=2983, y=3196 (absolute), which is local 39,60. The claim's line 82 is correct. It is the only skippy spawn row in the Void spawn data, so 'Void 1' is correct. 289 n46_49.jm2 has no skippy row (confirmed)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thurgo"
+claim_hash = "f8f651506d"
+result = "ok"
+detail = "289 n46_49.jm2 line 8: '0 57 8: thurgo' (level 0, x 57, z 8), which is one row. Void data/area/asgarnia/mudskipper_point/mudskipper_point.npc-spawns.toml line 4: thurgo at x=3001, y=3144 (absolute), which is local 57,8. The claim's line 4 is correct. Counts 289 1 and Void 1 are both correct; the Void grep finds one thurgo spawn row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-hat"
+claim_hash = "65f82358f8"
+result = "ok"
+detail = "Void data/area/karamja/musa_point/musa_point.npc-spawns.toml@e235f58 line 7: trader_crewmember_hat at x=2954, y=3157 (members=true), which is local [10,21] from base 2944,3136 and inside the square bounds x 2944-3007, z 3136-3199. It is the only trader_crewmember_hat row, so Void 1 matches. 289 content/289/maps/n46_49.jm2 has no trader_crewmember_hat (grep). Numbers 2944, 3007, 3136, 3199, 1, 10, 21 and line 7 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-purple"
+claim_hash = "8d85184467"
+result = "ok"
+detail = "Void data/area/karamja/musa_point/musa_point.npc-spawns.toml@e235f58 line 8: trader_crewmember_purple at x=2954, y=3156 (members=true), which is local [10,20] from base 2944,3136 and inside the square bounds. It is the only trader_crewmember_purple row, so Void 1 matches. 289 content/289/maps/n46_49.jm2 has no trader_crewmember_purple (grep). Numbers 2944, 3007, 3136, 3199, 1, 10, 20 and line 8 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-customs-officer-brimhaven"
+claim_hash = "08149db2fc"
+result = "ok"
+detail = "Void mudskipper_point.npc-spawns.toml line 10: customs_officer_brimhaven x=2953 y=3147, local (9,11), one row. No level field, so no prefix. 289 n46_49.jm2 has no customs_officer_brimhaven; it has customs_officer at 0 9 11 (line 2) and 0 11 10 (line 3), two rows. Numbers: 1, 9, 11, 10, 2 rows, 0:9,11, 0:11,10 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-mudskipper-point"
+claim_hash = "83a68e56ee"
+result = "ok"
+detail = "Void mudskipper_point.npc-spawns.toml lines 8 and 9: fishing_spot_mudskipper_point at (2986,3176) = local (42,40) and (2996,3158) = local (52,22), two rows. 289 n46_49.jm2 has no fishing_spot_mudskipper_point; it has 0_46_49_saltfish at 0 42 40 (line 4) and 0 52 22 (line 6), two rows. Numbers: 2, 42, 40, 52, 22, lines 8, 9 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-446"
+claim_hash = "653bf9eac2"
+result = "ok"
+detail = "289 n46_49.jm2 has no giant_rat_446 (rows: man, customs_officer x2, 0_46_49_saltfish x2, giantrat1 x2, thurgo). Void mudskipper_point.npc-spawns.toml line 11: giant_rat_mudskipper_point at (2994,3192) = local (50,56); no giant_rat_446 row. Numbers: 50, 56, line 11 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4924"
+claim_hash = "4147513bf3"
+result = "ok"
+detail = "289 n46_49.jm2 has no giant_rat_4924. Void mudskipper_point.npc-spawns.toml line 12: giant_rat_mudskipper_point_2 at (2997,3192) = local (53,56); no giant_rat_4924 row. Numbers: 53, 56, line 12 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-karamja-man"
+claim_hash = "321a4be91b"
+result = "ok"
+detail = "289 n46_49.jm2 line 1: '0 4 10: man', one row; no karamja_man in the file. Numbers: 0, 4, 10, 1 row all match. The claim cites only the 289 source and makes no Void claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-multi-skippy"
+claim_hash = "a9f87f8477"
+result = "ok"
+detail = "Void port_sarim.npc-spawns.toml line 82 (under # 11825): skippy at (2983,3196) = local (39,60); no multi_skippy row in either Void file. 289 n46_49.jm2 has no multi_skippy. Numbers: 39, 60, line 82 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man3"
+claim_hash = "78d7ee48b5"
+result = "ok"
+detail = "289 n46_49.jm2 (8 rows, full file) has no sailing_transport_trader_stan_crew_man3. The claim is an absence claim and cites only the 289 source. No numbers beyond the name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman2"
+claim_hash = "f07a03b1b7"
+result = "ok"
+detail = "289 n46_49.jm2 (8 rows, full file) has no sailing_transport_trader_stan_crew_woman2. The claim is an absence claim and cites only the 289 source. No numbers beyond the name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skippy-target"
+claim_hash = "36993bdbf6"
+result = "ok"
+detail = "289 n46_49.jm2 has no skippy_target. Void mudskipper_point.npc-spawns.toml line 3: a_pile_of_broken_glass at (2981,3190) = local (37,54); no skippy_target row. Numbers: 37, 54, line 3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thurgos-seagull"
+claim_hash = "a2537b0c2d"
+result = "ok"
+detail = "289 n46_49.jm2 has no thurgos_seagull. Void mudskipper_point.npc-spawns.toml line 6: gull_mudskipper_point at (2994,3138) = local (50,2); no thurgos_seagull row. Numbers: 50, 2, line 6 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thurgos-seagull2"
+claim_hash = "e0f550af0a"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 has 8 spawn rows (man, customs_officer, 0_46_49_saltfish, giantrat1, thurgo); none named thurgos_seagull2. Void data/area/asgarnia/mudskipper_point/mudskipper_point.npc-spawns.toml@e235f58 has no row named thurgos_seagull2 (grep of data/area: no match). Line 7 is { id = \"gull_mudskipper_point_2\", x = 2969, y = 3146 }, i.e. local 25,10. Numbers checked: 25, 10, line 7 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-jessika-musa"
+claim_hash = "f3f4d519ca"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 has no row named vkq2_jessika_musa. Void data/area/karamja/musa_point/musa_point.npc-spawns.toml@e235f58 has no row named vkq2_jessika_musa (grep of data/area: no match). Line 26 is { id = \"jessika_mudskipper_point\", x = 2944, y = 3147 }, i.e. local 0,11. Numbers checked: 0, 11, line 26 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-korasi-musa"
+claim_hash = "6736b135be"
+result = "ok"
+detail = "289 content/289/maps/n46_49.jm2 has no row named vkq2_korasi_musa. Void data/area/asgarnia/mudskipper_point/mudskipper_point.npc-spawns.toml@e235f58 has no row named vkq2_korasi_musa (grep of data/area: no match). Line 5 is { id = \"captain_korasi_mudskipper_point\", x = 2945, y = 3147 }, i.e. local 1,11. Numbers checked: 1, 11, line 5 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

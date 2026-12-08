@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-nasty-tree-swamp"
+claim_hash = "cfcf3af46d"
+result = "ok"
+detail = "289 content/289/maps/n56_54.jm2 (full file, 57 lines): nasty_tree_swamp on lines 3,14,20,24,25,29,33,35,43,44,46 = 11 entries. Level 0 tiles: 2,26 12,21 16,50 23,41 26,9 29,35 33,58 35,46 44,20 45,53 46,33, matching the claim's 6 listed plus +5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-small-bat"
+claim_hash = "0ff24eb795"
+result = "ok"
+detail = "289 content/289/maps/n56_54.jm2 (full file): small_bat on lines 6,17,19,22,27,28,41,42,52,55 = 10 entries. Level 0 tiles: 4,16 14,53 15,30 23,6 27,43 29,26 43,55 44,17 52,10 55,54, matching the claim's 6 listed plus +4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-juve"
+claim_hash = "fb41797f5a"
+result = "ok"
+detail = "289 content/289/maps/n56_54.jm2 (full file): vampire_juve on lines 1,2,4,9,10,11,12,15,23,32,34,47,48,49,50,54,57 = 17 entries. Level 0 tiles: 1,22 2,24 2,40 8,21 9,2 9,52 11,35 13,23 23,10 33,21 34,58 47,15 47,43 48,3 48,19 54,16 62,11, matching the claim's 6 listed plus +11."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-leech"
+claim_hash = "7f65cda0c4"
+result = "ok"
+detail = "289 content/289/maps/n56_54.jm2 (full file): vampire_leech on lines 5,7,8,13,18,21,30,31,36,38,39,40,45,51,56 = 15 entries. Level 0 tiles: 4,5 5,37 6,53 12,20 15,27 23,4 29,43 30,59 36,16 39,48 42,19 42,35 45,55 49,7 60,42, matching the claim's 6 listed plus +9."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire-spider"
+claim_hash = "0aaca2a55e"
+result = "ok"
+detail = "289 content/289/maps/n56_54.jm2 (full file): vampire_spider on lines 16,26,37,53 = 4 entries. Level 0 tiles: 13,33 27,6 36,44 52,28, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "e5514a3b02"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml (working-tree copy; e235f58 not checked): 10 bat rows inside x 3584-3647, z 3456-3519 at world (3588,3472) l20, (3598,3509) l17, (3599,3486) l12, (3607,3462) l19, (3611,3499) l13, (3613,3482) l14, (3627,3511) l22, (3628,3473) l15, (3636,3466) l16, (3639,3510) l23. Local x,z match the claim (4,16 14,53 15,30 23,6 27,43 29,26 43,55 44,17 52,10 55,54) and the line numbers match. Out-of-bounds rows (3567,3481; 3565,3503; 3580,3491) are excluded. Void rows have no level field, so no prefix. Count 10 matches. 289 content/289/maps/n56_54.jm2: 10 small_bat rows at level 0 on lines 6,17,19,22,27,28,41,42,52,55 with the claimed x,z; no row named bat."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-leech-chaos-tunnels"
+claim_hash = "9cc1ac23bb"
+result = "ok"
+detail = "void data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml (working-tree copy; e235f58 not checked): 15 leech_chaos_tunnels rows inside the bounds on lines 13-27, at world (3588,3461) (3589,3493) (3590,3509) (3596,3476) (3599,3483) (3607,3460) (3613,3499) (3614,3515) (3620,3472) (3623,3504) (3626,3475) (3626,3491) (3629,3511) (3633,3463) (3644,3498). Local x,z match the claim (4,5 5,37 6,53 12,20 15,27 23,4 29,43 30,59 36,16 39,48 42,19 42,35 45,55 49,7 60,42) and the line numbers match. Count 15 matches. Rows at x<3584 are excluded. 289 content/289/maps/n56_54.jm2: 15 vampire_leech rows at level 0 with the claimed x,z (lines 5,7,8,13,18,21,30,31,36,38,39,40,45,51,56)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-haunted-woods"
+claim_hash = "2aa5a33804"
+result = "ok"
+detail = "void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml (working-tree copy; e235f58 not checked): 4 spider_haunted_woods rows inside the bounds at world (3597,3489) l54, (3611,3462) l55, (3620,3500) l56, (3636,3484) l57. Local x,z 13,33 27,6 36,44 52,28 match the claim, and the line numbers match. Rows (3566,3457) and (3567,3504) at x<3584 are excluded. Count 4 matches. Level: no level field in Void, so no prefix. 289 content/289/maps/n56_54.jm2: 4 vampire_spider rows at level 0 on lines 16,26,37,53 with the claimed x,z; no row named spider_haunted_woods."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tree-haunted-woods"
+claim_hash = "3017ea3ec6"
+result = "ok"
+detail = "void data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml (working-tree copy; e235f58 not checked): 11 tree_haunted_woods rows inside the bounds on lines 32-42, at world (3586,3482) (3596,3477) (3600,3506) (3607,3497) (3610,3465) (3613,3491) (3617,3514) (3619,3502) (3628,3476) (3629,3509) (3630,3489). Local x,z match the claim (2,26 12,21 16,50 23,41 26,9 29,35 33,58 35,46 44,20 45,53 46,33) and the line numbers match. Rows on lines 28-31 at x<3584 are excluded. Count 11 matches. 289 content/289/maps/n56_54.jm2: 11 nasty_tree_swamp rows at level 0 on lines 3,14,20,24,25,29,33,35,43,44,46 with the claimed x,z; no row named tree_haunted_woods."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vampire"
+claim_hash = "ad8cabaf71"
+result = "ok"
+detail = "void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml (working-tree copy; e235f58 not checked): 17 vampire rows inside the bounds on lines 350-366, at world (3585,3478) (3586,3480) (3586,3496) (3592,3477) (3593,3458) (3593,3508) (3595,3491) (3597,3479) (3607,3466) (3617,3477) (3618,3514) (3631,3471) (3631,3499) (3632,3459) (3632,3475) (3638,3472) (3646,3467). Local x,z match the claim (1,22 2,24 2,40 8,21 9,2 9,52 11,35 13,23 23,10 33,21 34,58 47,15 47,43 48,3 48,19 54,16 62,11) and the line numbers match. Lines 344-349 at x<3584 are excluded. Count 17 matches. 289 content/289/maps/n56_54.jm2: 17 vampire_juve rows at level 0 on lines 1,2,4,9,10,11,12,15,23,32,34,47,48,49,50,54,57 with the claimed x,z; no row named vampire."
+checked = "2026-12-08"
+by = "haiku-5.5"

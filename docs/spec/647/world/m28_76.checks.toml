@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-auguste-crash-site"
+claim_hash = "c6d3f4df3d"
+result = "ok"
+detail = "Void crash_site.npc-spawns.toml line 2: { id = \"auguste_crash_site\", x = 1800, y = 4893 } (no level field). Local = (1800-1792, 4893-4864) = (8,29). One row. Bounds 1792/1855/4864/4927 are 64-tile mapsquare arithmetic from 1800,4893 (not literal in the file). Read from working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-crash-site"
+claim_hash = "fdeee1bc7a"
+result = "ok"
+detail = "Void crash_site.npc-spawns.toml line 3: { id = \"shark_crash_site\", x = 1803, y = 4895 } (no level field). Local = (11,31). One row. Read from working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-crash-site-2"
+claim_hash = "af221423e4"
+result = "ok"
+detail = "Void crash_site.npc-spawns.toml line 4: { id = \"shark_crash_site_2\", x = 1804, y = 4895, members = true } (no level field). Local = (12,31). One row. Read from working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shark-crash-site-3"
+claim_hash = "24630dbdfa"
+result = "ok"
+detail = "Void crash_site.npc-spawns.toml line 5: { id = \"shark_crash_site_3\", x = 1805, y = 4895, members = true } (no level field). Local = (13,31). One row. Read from working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-zep-piccard-crash"
+claim_hash = "4de68cbe29"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml (working-tree copy; commit e235f58 not checked via git): no row named zep_piccard_crash (grep of void/data finds none). Line 2 is auguste_crash_site at x=1800,y=4893, i.e. local [8,29] (1800-1792, 4893-4864). Numbers: 8, 29, line 2 match; bounds 1792-1855 and 4864-4927 are the square definition, not in the file, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-shark-1"
+claim_hash = "0983d8250d"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml (working-tree copy; commit e235f58 not checked via git): no row named zep_shark_1 (grep of void/data finds none). Line 3 is shark_crash_site at x=1803,y=4895, i.e. local [11,31]. Numbers: 11, 31, line 3 match; bounds 1792-1855 and 4864-4927 are the square definition, not in the file, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-shark-2"
+claim_hash = "68ee739722"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml (working-tree copy; commit e235f58 not checked via git): no row named zep_shark_2 (grep of void/data finds none). Line 4 is shark_crash_site_2 at x=1804,y=4895, i.e. local [12,31]. Numbers: 12, 31, line 4 match; bounds 1792-1855 and 4864-4927 are the square definition, not in the file, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-shark-3"
+claim_hash = "d7f3cee737"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/crash_site/crash_site.npc-spawns.toml (working-tree copy; commit e235f58 not checked via git): no row named zep_shark_3 (grep of void/data finds none). Line 5 is shark_crash_site_3 at x=1805,y=4895, i.e. local [13,31]. Numbers: 13, 31, line 5 match; bounds 1792-1855 and 4864-4927 are the square definition, not in the file, and the row falls inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"

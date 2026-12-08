@@ -1,0 +1,361 @@
+[[checks]]
+fact = "npc-chicken"
+claim_hash = "90eb796221"
+result = "ok"
+detail = "289 content/289/maps/n47_51.jm2 lines 4,7,8,9,11,12 name exactly six 'chicken' spawns at 0 7 23, 0 8 30, 0 10 19, 0 10 25, 0 10 30, 0 11 21 (level x z). No other chicken rows in the file. 289 is later code, so this checks only the code content, not 2011 status. Gap remains: no May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow"
+claim_hash = "6fb234e996"
+result = "ok"
+detail = "289 n47_51.jm2 lines 14,15,16,17,18,20,21 name seven 'cow' spawns at 0 19 43, 0 21 41, 0 21 48, 0 22 36, 0 25 41, 0 29 42, 0 32 46. This matches the claim's count of 7 and the tile list (+1 is 0 32 46). No other cow rows in the file. Later code only, so the gap stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer1"
+claim_hash = "b045e2820b"
+result = "ok"
+detail = "289 content/289/maps/n47_51.jm2 line 19: '0 27 32: farmer1' is the only farmer1 line -> 289 level 0 at x,z [27,32], count 1. No void claim is made for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman"
+claim_hash = "2c0d95e5e3"
+result = "ok"
+detail = "289 content/289/maps/n47_51.jm2 line 1: '0 1 16: highwayman' is the only highwayman line -> 289 level 0 at [1,16], count 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "0e51f42765"
+result = "ok"
+detail = "s289-o content/289/maps/o47_51.jm2 line 3 '0 12 27: bucket_empty 1' and line 4 '0 18 25: bucket_empty 1' (289 count 2, tiles 0:12,27 0:18,25)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-egg"
+claim_hash = "1309e8a611"
+result = "ok"
+detail = "s289-o content/289/maps/o47_51.jm2 line 1 '0 8 31: egg 1' and line 2 '0 9 31: egg 1' (289 count 2, tiles 0:8,31 0:9,31)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chicken-falador-3"
+claim_hash = "4a1243b259"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 113 (3016,3287 -> 8,23), 114 (3031,3288 -> 23,24): 2 rows, all chicken_falador_3. 289 n47_51.jm2 has no chicken_falador_3 name. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-brown"
+claim_hash = "376e7f948f"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 77 (3040,3311 -> 32,47) and line 78 (3031,3301 -> 23,37): 2 cow_brown rows in square; other cow_brown rows are in yanille, sinclair_mansion and east_ardougne, outside the bounds. 289 n47_51.jm2 has no cow_brown name. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-calf"
+claim_hash = "b8d06bb841"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 70 (3031,3311 -> 23,47), 71 (3042,3311 -> 34,47), 72 (3027,3308 -> 19,44): 3 cow_calf rows in square. Rows at lines 26-27 are outside the bounds. 289 n47_51.jm2 has no cow_calf name. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-default"
+claim_hash = "e68e3dee43"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 73 (3026,3307 -> 18,43), 74 (3029,3301 -> 21,37), 75 (3030,3305 -> 22,41), 76 (3034,3306 -> 26,42): 4 cow_default rows in square. 289 n47_51.jm2 has no cow_default name. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-light-spots"
+claim_hash = "365c5398bd"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 79 (3029,3311 -> 21,47): 1 cow_light_spots row in square; other cow_light_spots rows (lines 22-25) are outside the bounds. 289 n47_51.jm2 has no cow_light_spots name. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog"
+claim_hash = "925136d547"
+result = "ok"
+detail = "289 content/289/maps/n47_51.jm2 line 10 '0 10 27: dog' is the only dog row (count 1, tile level 0, x 10, z 27). Void falador.npc-spawns.toml line 267 { id = 'dog', x = 3014, y = 3294 } gives local 6,30 (3014-3008, 3294-3264); it is the only Void row with id dog (sheepdog at line 107 is a different id). Code sources, no revid or date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "e5d5f4f639"
+result = "ok"
+detail = "289 n47_51.jm2 has no duck_grey_swim row. Void falador.npc-spawns.toml duck_grey_swim rows inside x 3008-3071, z 3264-3327: only line 83 { x = 3016, y = 3284 } gives local 8,20 (count 1). Other rows (lines 54, 55, 56, 123, 124) are outside the square. Code sources, no revid or date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "852ad2e4f1"
+result = "ok"
+detail = "289 n47_51.jm2 has no duck_swim row. Void falador.npc-spawns.toml duck_swim rows inside the square: only line 82 { x = 3015, y = 3284 } gives local 7,20 (count 1). Lines 49-51 are outside the square. Code sources, no revid or date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elstan"
+claim_hash = "491c073a92"
+result = "ok"
+detail = "289 n47_51.jm2 has no elstan row. Void falador.npc-spawns.toml line 119 { id = 'elstan', x = 3053, y = 3308 } gives local 45,44 (3053-3008, 3308-3264); it is the only elstan row (count 1). Code sources, no revid or date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "b6cd237b53"
+result = "ok"
+detail = "289 imp lines: line 2 (0 1 43), line 3 (0 3 50), line 6 (0 7 50) → 3 spawns, matching the claim's 0:1,43 0:3,50 0:7,50. Void imp rows inside the square: line 219 (3035,3327) → 27,63; line 220 (3037,3322) → 29,58; line 221 (3044,3324) → 36,60 → 3, matching the claim. Lines 217 (2947,3329) and 218 (2951,3360) are outside x 3008-3071 and correctly excluded. Numbers 3, 3, 219/220/221, 27,63, 29,58, 36,60, 1,43, 3,50, 7,50 all match. The IMPL GAP note is not a checked fact. Working tree read; commit e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milk-seller"
+claim_hash = "ac522d483b"
+result = "ok"
+detail = "Void line 94: { id = \"milk_seller\", x = 3037, y = 3301 } → local 29,37, the only milk_seller row, inside the square → count 1. Line 94 matches. The 289 file has no milk_seller spawn. The ours-none note is a 647 claim with no cited source, so it was not checked. Working tree read; commit e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-port-sarim"
+claim_hash = "137d5d1b55"
+result = "ok"
+detail = "Void line 84: { id = \"musician_port_sarim\", x = 3017, y = 3277 } → local 9,13 (3017-3008, 3277-3264), inside the square → count 1. The 289 file has no musician_port_sarim spawn. Numbers 1, 9, 13, 84 all match. Working tree read; commit e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pig-3"
+claim_hash = "c316e2ec95"
+result = "ok"
+detail = "Void rows named pig_3: line 269 only, { x = 3015, y = 3307 } → local 7,43 (3015-3008, 3307-3264), inside the square → count 1. Line 269 matches. The 289 file has no pig_3 spawn, and none at tile 7,43 (289 spawns are at 1,43 and 19,43). The 647 'none' and 'ours' parts of the note have no cited source, so they were not checked. Working tree read; commit e235f58 not checked (no Bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pig-4"
+claim_hash = "7b752f611e"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 270: pig_4 x=3017 y=3309, local 9,45 from origin 3008,3264; only pig_4 row. No level field. 289 n47_51.jm2: no pig_4 (grep). Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet-4"
+claim_hash = "ad954e1f74"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 271: piglet_4 x=3017 y=3307, local 9,43; only piglet_4 row. No level field. 289 n47_51.jm2: no piglet_4 (grep); shown lines 2 '0 1 43: imp' and 14 '0 19 43: cow' are other NPCs. Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-piglet-5"
+claim_hash = "2bdade8af8"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 272: piglet_5 x=3017 y=3304, local 9,40; only piglet_5 row. No level field. 289 n47_51.jm2: no piglet_5 (grep). Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "afe97203f0"
+result = "ok"
+detail = "Void falador.npc-spawns.toml lines 80 (3015,3295 -> 7,31), 81 (3019,3296 -> 11,32), 194 (3019,3289 -> 11,25), 195 (3023,3291 -> 15,27): 4 rat rows, none with level field. 289 n47_51.jm2 lines 5 '0 7 31: rat' and 13 '0 11 32: rat': 2 rats, matching 0:7,31 and 0:11,32. Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rooster-falador"
+claim_hash = "0e69806ea9"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 108: rooster_falador x=3014 y=3292, local 6,28; only rooster_falador row. No level field. 289 n47_51.jm2: no rooster_falador (grep). Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sarah"
+claim_hash = "0370e632ef"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 106: sarah x=3038 y=3292, local 30,28; only sarah row. No level field. 289 n47_51.jm2: no sarah (grep); shown lines 7 '0 8 30: chicken' and 11 '0 10 30: chicken' are other NPCs. Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepdog"
+claim_hash = "8072763f35"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 107: sheepdog x=3035 y=3295, local 27,31; only sheepdog row. No level field. 289 n47_51.jm2: no sheepdog (grep). Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-miscellania"
+claim_hash = "d50480f0d9"
+result = "ok"
+detail = "Void falador.npc-spawns.toml line 232: tool_leprechaun_miscellania x=3056 y=3310, local 48,46; only miscellania row (rimmington row at line 233 is outside the square). No level field. 289 n47_51.jm2: no tool_leprechaun_miscellania (grep). Void counts as later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-calf"
+claim_hash = "958b9f0e62"
+result = "ok"
+detail = "289 content/289/maps/n47_51.jm2 has 21 rows (highwayman, imp x3, chicken x6, rat x2, dog, cow x7, farmer1). No row is named calf."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-falador"
+claim_hash = "95294c4fe3"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree): chicken_falador rows in the square are lines 109 (3027,3288 -> local 19,24), 110 (3029,3286 -> 21,22), 115 (3018,3283 -> 10,19), 116 (3016,3294 -> 8,30); count 4. 289 n47_51.jm2: no chicken_falador; chicken rows at 0 7 23, 0 8 30, 0 10 19, 0 10 25, 0 10 30, 0 11 21 (6 rows). Local = world minus (3008,3264)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-falador-2"
+claim_hash = "7c8d45e9b6"
+result = "ok"
+detail = "Void falador.npc-spawns.toml (working tree): chicken_falador_2 rows in the square are lines 111 (3031,3286 -> 23,22), 112 (3019,3285 -> 11,21), 117 (3018,3289 -> 10,25), 118 (3018,3295 -> 10,31); count 4. 289 n47_51.jm2: no chicken_falador_2; same 6 chicken rows as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow2"
+claim_hash = "312c8ad47a"
+result = "ok"
+detail = "289 n47_51.jm2: no cow2; 7 cow rows at 0 19 43, 0 21 41, 0 21 48, 0 22 36, 0 25 41, 0 29 42, 0 32 46. Void working-tree file: no cow2 in the square; cow_brown rows at line 77 (3040,3311 -> 32,47) and line 78 (3031,3301 -> 23,37)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-1767"
+claim_hash = "042c1adce0"
+result = "ok"
+detail = "289 n47_51.jm2: no cow_1767; 7 cow rows (same as npc-cow2). Void working-tree file: no cow_1767 in the square; cow_light_spots at line 79 (3029,3311 -> 21,47)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "b36abacc8b"
+result = "ok"
+detail = "289 n47_51.jm2: no row named duck. Void working-tree file: no row named duck in the square; duck_swim at line 82 (3015,3284 -> 7,20)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "eef9b1f6ce"
+result = "ok"
+detail = "289 n47_51.jm2: no row named duck_female. Void working-tree file: no row named duck_female in the square; duck_grey_swim at line 83 (3016,3284 -> 8,20)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farm-chicken-brown"
+claim_hash = "7c0a0bd243"
+result = "ok"
+detail = "289 n47_51.jm2: no farm_chicken_brown. Void working-tree file: no farm_chicken_brown in the square; chicken_falador rows at lines 109 (19,24), 110 (21,22), 115 (10,19), 116 (8,30)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farm-chicken-dark-brown"
+claim_hash = "f9967bf3b7"
+result = "ok"
+detail = "289 n47_51.jm2: no farm_chicken_dark_brown. Void working-tree file: no farm_chicken_dark_brown in the square; chicken_falador_2 rows at lines 111 (23,22), 112 (11,21), 117 (10,25), 118 (10,31)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farm-chicken-tan"
+claim_hash = "99f94bc35e"
+result = "ok"
+detail = "289 n47_51.jm2: no farm_chicken_tan. Void working-tree file: no farm_chicken_tan in the square; chicken_falador_3 rows at line 113 (3016,3287 -> 8,23) and line 114 (3031,3288 -> 23,24)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farm-rooster"
+claim_hash = "d108f9a9d9"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 lines 1-21 (whole file) list 21 spawns named only by type (highwayman, imp, chicken, rat, dog, cow, farmer1); none is named farm_rooster. Claim has no numbers. 289 is later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-shopkeeper-1"
+claim_hash = "beb82932d6"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named farming_shopkeeper_1 (21 type-named rows, see farm-rooster entry). falador.npc-spawns.toml has no farming_shopkeeper_1 row. Line 106: { id = \"sarah\", x = 3038, y = 3292 } -> local 30,28 from origin 3008,3264. Numbers in claim: 30, 28, 106 all match. Void file is a working-tree copy; commit e235f58 not re-verified (no git access)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-fiddler"
+claim_hash = "67e260c84f"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named farming_tools_leprechaun_fiddler. falador.npc-spawns.toml line 232: { id = \"tool_leprechaun_miscellania\", x = 3056, y = 3310 } -> local 48,46. Numbers in claim: 48, 46, 232 all match. No row with the claimed name exists anywhere under Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman-7443"
+claim_hash = "8bbb16a72f"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named highwayman_7443. falador.npc-spawns.toml line 230: highwayman_falador x=3009,y=3280 -> local 1,16; line 229: highwayman_falador x=3049,y=3276 -> local 41,12. Numbers in claim: 1, 16, 41, 12, 229, 230 all match. No highwayman_7443 row exists under Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-highwayman-falador"
+claim_hash = "ba1a025294"
+result = "ok"
+detail = "Void rows inside the square (x 3008-3071, z 3264-3327): falador.npc-spawns.toml lines 229 (3049,3276 -> 41,12) and 230 (3009,3280 -> 1,16); line 231 (x=3007) is outside, so count is 2. 289 n47_51.jm2 has no highwayman_falador; its only highwayman row is line 1: '0 1 16: highwayman' -> level 0, x 1, z 16, one row in the file. Numbers in claim: 2, 0, 1, 16, 41, 12, 229, 230 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milkshop-keeper"
+claim_hash = "e86c61482d"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named milkshop_keeper. falador.npc-spawns.toml line 94: { id = \"milk_seller\", x = 3037, y = 3301 } -> local 29,37. Numbers in claim: 29, 37, 94 all match. No milkshop_keeper row exists under Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pig"
+claim_hash = "3356f7b43d"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named pig (type names only). falador.npc-spawns.toml line 271: { id = \"piglet_4\", x = 3017, y = 3307, members = true } -> local 9,43. Numbers in claim: 9, 43, 271 all match. The only id = \"pig\" row under Void data/ is draynor.npc-spawns.toml line 76 (3075,3259), outside this square."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-falador-south"
+claim_hash = "d1885b8c4b"
+result = "ok"
+detail = "content/289/maps/n47_51.jm2 has no spawn named rest_musician_falador_south. falador.npc-spawns.toml line 84: { id = \"musician_port_sarim\", x = 3017, y = 3277, direction = \"SOUTH\" } -> local 9,13. Numbers in claim: 9, 13, 84 all match. No rest_musician_falador_south row exists under Void data/."
+checked = "2026-12-08"
+by = "haiku-5.5"

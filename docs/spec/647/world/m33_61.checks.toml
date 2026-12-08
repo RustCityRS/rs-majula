@@ -1,0 +1,177 @@
+[[checks]]
+fact = "npc-beedy-eye-jones"
+claim_hash = "ddd432d0ab"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 59: { id = beedy_eye_jones, x = 2141, y = 3904, level = 1 }. Local x = 2141-2112 = 29, local z = 3904-3904 = 0, level 1 gives '1:29,0'. Count 1 (only in-bounds row for this id). Working-tree copy; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-betty-b-boppin"
+claim_hash = "6cf41c75a1"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 58: { id = betty_b_boppin, x = 2138, y = 3907 } with no level field. Local x = 2138-2112 = 26, local z = 3907-3904 = 3, no level prefix, giving '26,3'. Count 1. Working-tree copy; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eagle-eye-shultz"
+claim_hash = "21073bf446"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 51: { id = eagle_eye_shultz, x = 2140, y = 3916, level = 2 }. Local x = 2140-2112 = 28, local z = 3916-3904 = 12, level 2 gives '2:28,12'. Count 1. Working-tree copy; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jack-sails"
+claim_hash = "d1b876e895"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 57: { id = jack_sails, x = 2138, y = 3912, level = 2 }. Local x = 2138-2112 = 26, local z = 3912-3904 = 8, level 2 gives '2:26,8'. Count 1. Working-tree copy; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jenny-blade"
+claim_hash = "487cdc03c8"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 60: { id = jenny_blade, x = 2143, y = 3905, level = 2 } gives local 31,1 at level 2 ('2:31,1'). Line 61: { id = jenny_blade, x = 2142, y = 3911, level = 3 } gives local 30,7 at level 3 ('3:30,7'). Count 2. Working-tree copy; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah"
+claim_hash = "5716e424ae"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy), lines 24-30, with Void y mapped to z and local = world - (2112, 3904): line 24 2122,3953 -> 10,49; line 25 2137,3946 -> 25,42; line 26 2142,3939 -> 30,35; line 27 2143,3948 -> 31,44; line 28 2148,3935 -> 36,31; line 29 2149,3940 -> 37,36; line 30 2155,3943 -> 43,39. Count 7. Lines 22 (2079,3882) and 23 (2142,3900) fall outside the bounds. No level fields, so no level prefix. Numbers checked: 7; 10,49; 25,42; 30,35; 31,44; 36,31; 37,36; 43,39; lines 24-30. The bounds 2112-2175 and 3904-3967 are 33*64 and 61*64 (+63), so they come from the square coordinates, not the source. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-3"
+claim_hash = "117b156ba4"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy), line 36: suqah_3 at 2122,3949 -> local 10,45. Lines 34 (2106,3866) and 35 (2132,3871) are outside the bounds. Count 1. Numbers checked: 1; 10,45; line 36. The bounds come from the square coordinates. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-4"
+claim_hash = "82a1c906c2"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy): line 38 suqah_4 at 2125,3950 -> 13,46; line 39 at 2133,3949 -> 21,45; line 40 at 2141,3933 -> 29,29. Line 37 (2064,3880) is outside the bounds. Count 3. Numbers checked: 3; 13,46; 21,45; 29,29; lines 38-40. The bounds come from the square coordinates. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-5"
+claim_hash = "33af31527c"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy), line 43: suqah_5 at 2147,3944 -> local 35,40. Lines 41 (2075,3886) and 42 (2136,3853) are outside the bounds. Count 1. Numbers checked: 1; 35,40; line 43. The bounds come from the square coordinates. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-6"
+claim_hash = "9831df1ee5"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy), line 46: suqah_6 at 2160,3937 -> local 48,33. Lines 44 (2101,3871) and 45 (2141,3856) are outside the bounds. Count 1. Numbers checked: 1; 48,33; line 46. The bounds come from the square coordinates. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-suqah-7"
+claim_hash = "7967d7d16f"
+result = "ok"
+detail = "lunar_isle.npc-spawns.toml@e235f58 (working-tree copy), line 47: suqah_7 at 2135,3930 -> local 23,26. Count 1. Numbers checked: 1; 23,26; line 47. The bounds come from the square coordinates. e235f58 was not re-read directly (no git access here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-lunar-pirate-generic-pirate-5"
+claim_hash = "6d0d7fd8fd"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; commit e235f58 not checked, Bash unavailable). No row named lunar_pirate_generic_pirate_5 anywhere in ~/src/void (grep for 'lunar_pirate' returns nothing). Line 57: { id = 'jack_sails', x = 2138, y = 3912, level = 2 } -> local 26,8 (2138-2112, 3912-3904), level 2. Bounds 2112-2175 / 3904-3967 are the square's definition; the row lies inside them. Numbers checked: 5, 57, 26, 8, 2, 2112, 3904 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-pirate-generic-pirate-6"
+claim_hash = "2d24f9c566"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_pirate_generic_pirate_6 row in Void. Line 58: { id = 'betty_b_boppin', x = 2138, y = 3907 } (no level field) -> local 26,3. Numbers checked: 6, 58, 26, 3 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-pirate-generic-pirate-7"
+claim_hash = "faf6279c40"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_pirate_generic_pirate_7 row in Void. Line 59: { id = 'beedy_eye_jones', x = 2141, y = 3904, level = 1 } -> local 29,0, level 1. Numbers checked: 7, 59, 29, 0, 1 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-pirate-generic-pirate-8"
+claim_hash = "cfe91193b3"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_pirate_generic_pirate_8 row in Void. Line 60: { id = 'jenny_blade', x = 2143, y = 3905, level = 2 } -> local 31,1, level 2. Line 61: { id = 'jenny_blade', x = 2142, y = 3911, level = 3 } -> local 30,7, level 3. Numbers checked: 8, 60, 61, 31, 1, 2, 30, 7, 3 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-pirate-lookout"
+claim_hash = "05429cd5fb"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_pirate_lookout row in Void. Line 51: { id = 'eagle_eye_shultz', x = 2140, y = 3916, level = 2 } -> local 28,12, level 2. Numbers checked: 51, 28, 12, 2 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka"
+claim_hash = "1408f7d35b"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_suqka row in Void. Rows named suqah at lines 24-30 (all with no level field): line 24 2122,3953 -> 10,49; line 25 2137,3946 -> 25,42; line 26 2142,3939 -> 30,35; line 27 2143,3948 -> 31,44; line 28 2148,3935 -> 36,31; line 29 2149,3940 -> 37,36; line 30 2155,3943 -> 43,39. Line 23 (2142,3900) is outside z 3904 and correctly excluded. Numbers checked: 10,49,25,42,30,35,31,44,36,31,37,36,43,39 and lines 24-30 all match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka3"
+claim_hash = "ceecd1454f"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_suqka3 row in Void. Line 36: { id = 'suqah_3', x = 2122, y = 3949, members = true } -> local 10,45. Numbers checked: 3, 36, 10, 45 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka4"
+claim_hash = "a81d91d661"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_suqka4 row in Void. Rows named suqah_4: line 38 2125,3950 -> 13,46; line 39 2133,3949 -> 21,45; line 40 2141,3933 -> 29,29. Numbers checked: 4, 38, 39, 40, 13, 46, 21, 45, 29 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka5"
+claim_hash = "7fe0ee9412"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_suqka5 row in Void. Line 43: { id = 'suqah_5', x = 2147, y = 3944 } -> local 35,40. Numbers checked: 5, 43, 35, 40 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka6"
+claim_hash = "313ddca642"
+result = "ok"
+detail = "void data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml (working tree; e235f58 not checked). No lunar_suqka6 row in Void. Line 46: { id = 'suqah_6', x = 2160, y = 3937 } -> local 48,33. Numbers checked: 6, 46, 48, 33 match; bounds as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-suqka7"
+claim_hash = "047c8254b3"
+result = "ok"
+detail = "Void working-tree file data/area/fremennik_province/lunar_isle/lunar_isle.npc-spawns.toml line 47: { id = \"suqah_7\", x = 2135, y = 3930 }, no level field. Local coords: 2135-2112 = 23, 3930-3904 = 26, so [23,26] at line 47. Grep for lunar_suqka7 across the lunar_isle folder returns no match; suqah_7 is the only row with that id. Caveat: I could not check commit e235f58 (Bash is unavailable in this session), so this was read from the current checkout of ~/src/void, not from that commit."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-tormented-demon-melee"
+claim_hash = "bdc73dcdff"
+result = "ok"
+detail = "Void guthix_temple.npc-spawns.toml lines 11-16 (working-tree copy; pinned e235f58 not checked, Bash unavailable): six tormented_demon_melee rows at (2589,5714), (2589,5734), (2601,5710), (2602,5737), (2610,5710), (2613,5732). Subtracting origin 2560,5696 gives local 29,18 / 29,38 / 41,14 / 42,41 / 50,14 / 53,36, matching the claim tiles and lines 11-16. Count 6. No level field, so no prefix. Lines 2-10 are light_creature_white at x 2540-2542, outside this square. Bounds 2560-2623 and 5696-5759 are the square edges (40x64, 89x64), not written in the file; all six rows fall inside them. TormentedDemon.kt adds no spawns. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-luc2-undead-demon-01-mage-pray-melee"
+claim_hash = "b9749c8928"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/chasm_of_tears/guthix_temple/guthix_temple.npc-spawns.toml lines 11-16: six rows named tormented_demon_melee at absolute (2589,5714), (2589,5734), (2601,5710), (2602,5737), (2610,5710), (2613,5732). Local offsets from (2560,5696) are 29,18 / 29,38 / 41,14 / 42,41 / 50,14 / 53,36, matching the claim. No row in this file or anywhere in ~/src/void contains luc2_undead_demon_01. The file has no level fields, consistent with the no-prefix rule. Numbers: 2560, 2623, 5696, 5759 (square bounds, not stated in the Void file; the rows lie inside them); 29,18; 29,38; 41,14; 42,41; 50,14; 53,36 (all match); lines 11-16 (match). Void source judged on code only; not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

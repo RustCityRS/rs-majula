@@ -1,0 +1,19 @@
+[[checks]]
+fact = "npc-horror-girlfriend-postquest"
+claim_hash = "b82f5f27e6"
+result = "ok"
+detail = "content/289/maps/n38_71.jm2 line 1: '0 13 55: horror_girlfriend_postquest' (level 0, local x 13, z 55 = world 2445,4599, inside the square). One spawn, matching the claim. 289 code source, not judged for date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-larrissa-instance"
+claim_hash = "17824c8aaa"
+result = "ok"
+detail = "Void data/area/fremennik_province/lighthouse/instance/lighthouse_instance.npc-spawns.toml line 2: { id = \"larrissa_instance\", x = 2445, y = 4599 }. It is the only row in the file (spawns array, lines 1-3). Local coords: 2445-2432 = 13, 4599-4544 = 55, inside square (38,71) bounds 2432-2495 / 4544-4607. The row has no level field. Caveat: I read the working-tree copy of the Void file; I could not confirm it at commit e235f58 because Bash is disabled in this session. The 289 line shown ('1: 0 13 55: horror_girlfriend_postquest') agrees on tile 13,55 and level 0 for the 289 row; I did not open n38_71.jm2 itself."
+checked = "2026-12-08"
+by = "haiku-5.5"

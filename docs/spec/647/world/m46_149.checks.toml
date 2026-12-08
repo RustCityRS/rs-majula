@@ -1,0 +1,98 @@
+[[checks]]
+fact = "npc-pirate-aggressive"
+claim_hash = "332d6eaebf"
+result = "ok"
+detail = "289 n46_149.jm2 has 9 pirate_aggressive lines (1, 2, 3, 4, 7, 9, 10, 12, 13) at 0 40 39, 0 42 46, 0 46 35, 0 47 47, 0 51 40, 0 53 33, 0 54 36, 0 55 48, 0 56 43. The claim's six listed tiles plus '+3' match this set and the count of 9. Void has no pirate_aggressive entries; the claim cites only the 289 file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "53afab4374"
+result = "ok"
+detail = "Void asgarnian_ice_dungeon.npc-spawns.toml lines 36-41 are id=ice_giant; world to local: L36 2962,9570->18,34; L37 2965,9568->21,32; L38 2966,9565->22,29; L39 2963,9563->19,27; L40 2960,9565->16,29; L41 2960,9568->16,32. Count 6 matches. 289 content/289/maps/n46_149.jm2 has 13 spawn lines (pirate_aggressive, mugger) and no ice_giant. Numbers checked: 6, 2944, 9536, and all six local coordinate pairs. Read from working tree; pin e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger"
+claim_hash = "8cd6b6781b"
+result = "ok"
+detail = "289 n46_149.jm2 mugger lines 5 (0 49 9), 6 (0 51 12), 8 (0 53 8), 11 (0 55 14): count 4. Void file mugger rows L2 2993,9545->49,9; L3 2999,9550->55,14; L4 2995,9548->51,12; L5 2997,9544->53,8: count 4. Numbers checked: 4, 4, 49,9, 51,12, 53,8, 55,14, level 0, and line refs 2/3/4/5. Read from working tree; pin e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "d771c0f8d9"
+result = "ok"
+detail = "289 content/289/maps/o46_149.jm2 lines 1-3: 'coins 1' at 0 43 47, 0 44 46, 0 44 48 (3 spawns, matches claim). Void asgarnian_ice_dungeon.item-spawns.toml lines 3-5: coins at x/y 2987,9583 / 2988,9582 / 2988,9584 with delay = 100 (3 spawns; local 43,47 / 44,46 / 44,48 with mapsquare origin 2944,9536; matches claim). Numbers checked: 3, 3, 100, 2944, 9536, 43, 47, 44, 46, 44, 48, lines 3/4/5, all match. Caveat: Bash is disabled, so I read the Void file from the working tree and could not run git show e235f58 to confirm it matches that commit. The 'ours: none' note is not part of the claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "d927acd156"
+result = "ok"
+detail = "289 n46_149.jm2 (13 rows) has no icegiant row. Void asgarnian_ice_dungeon.npc-spawns.toml@e235f58 has no icegiant row and six ice_giant rows at lines 36-41 (2962,9570; 2965,9568; 2966,9565; 2963,9563; 2960,9565; 2960,9568). Local x,z = world x-2944, z-9536 gives 18,34 / 21,32 / 22,29 / 19,27 / 16,29 / 16,32, matching the claim's six tiles and line numbers. All six fall inside the square. Numbers checked: 16,29; 16,32; 18,34; 19,27; 21,32; 22,29; lines 36, 37, 38, 39, 40, 41. All match. Void is judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness"
+claim_hash = "7781ac655f"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 2 pirate_wilderness rows: line 7 (2986,9582 = local 42,46) and line 8 (2990,9571 = local 46,35). Count and tiles match. 289 n46_149.jm2 has no pirate_wilderness row; it has pirate_aggressive rows at 0:40,39 0:42,46 0:46,35 0:47,47 0:51,40 0:53,33 0:54,36 0:55,48 0:56,43. The claim says '(9 rows in the file)', but the file has 13 rows (those 9 pirate_aggressive plus 4 mugger rows). Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-2"
+claim_hash = "1fca7f3186"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 2 pirate_wilderness_2 rows: line 9 (2991,9583 = local 47,47) and line 11 (2997,9569 = local 53,33). Count and tiles match. 289 n46_149.jm2 has no pirate_wilderness_2 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-3"
+claim_hash = "21b1570925"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 1 pirate_wilderness_3 row: line 13 (2999,9584 = local 55,48). Count and tile match. 289 n46_149.jm2 has no pirate_wilderness_3 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-4"
+claim_hash = "f8b86e8e14"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 1 pirate_wilderness_4 row: line 10 (2995,9576 = local 51,40). Count and tile match. 289 n46_149.jm2 has no pirate_wilderness_4 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-5"
+claim_hash = "1230a29abc"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 1 pirate_wilderness_5 row: line 6 (2984,9575 = local 40,39). Count and tile match. 289 n46_149.jm2 has no pirate_wilderness_5 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-6"
+claim_hash = "0ad2c71572"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 1 pirate_wilderness_6 row: line 14 (3000,9579 = local 56,43). Count and tile match. 289 n46_149.jm2 has no pirate_wilderness_6 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pirate-wilderness-7"
+claim_hash = "13a3ea2e30"
+result = "wrong"
+detail = "Void npc-spawns.toml@e235f58 has exactly 1 pirate_wilderness_7 row: line 12 (2998,9572 = local 54,36). Count and tile match. 289 n46_149.jm2 has no pirate_wilderness_7 row; it has pirate_aggressive rows as listed. The claim says '(9 rows in the file)', but the file has 13 rows. Claim says 9; source says 13."
+checked = "2026-12-08"
+by = "haiku-5.5"

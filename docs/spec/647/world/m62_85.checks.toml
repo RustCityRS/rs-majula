@@ -1,0 +1,336 @@
+[[checks]]
+fact = "npc-corpse-archer"
+claim_hash = "051a23895c"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 26: { id = 'corpse_archer', x = 4020, y = 5493 }, the only corpse_archer row. Local x = 4020-3968 = 52, z = 5493-5440 = 53. Void count 1. Bounds 3968/5440 are not in the file; the row lies inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-1"
+claim_hash = "7d75f60dd8"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 24: { id = 'corpse_archer_1', x = 4019, y = 5496 }, only row. Local 4019-3968 = 51, 5496-5440 = 56. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-2"
+claim_hash = "a587743071"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 25: { id = 'corpse_archer_2', x = 4019, y = 5499 }, only row. Local 4019-3968 = 51, 5499-5440 = 59. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-3"
+claim_hash = "b3be42db53"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 21: { id = 'corpse_archer_3', x = 4015, y = 5491 }, only row. Local 4015-3968 = 47, 5491-5440 = 51. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-4"
+claim_hash = "4bafa82c7e"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 20: { id = 'corpse_archer_4', x = 4014, y = 5495 }, only row. Local 4014-3968 = 46, 5495-5440 = 55. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-5"
+claim_hash = "4367e00220"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 22: { id = 'corpse_archer_5', x = 4016, y = 5496 }, only row. Local 4016-3968 = 48, 5496-5440 = 56. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-6"
+claim_hash = "c9a9e3ae36"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 19: { id = 'corpse_archer_6', x = 4013, y = 5497 }, only row. Local 4013-3968 = 45, 5497-5440 = 57. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-7"
+claim_hash = "8cf2212d07"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 18: { id = 'corpse_archer_7', x = 4013, y = 5493 }, only row. Local 4013-3968 = 45, 5493-5440 = 53. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-archer-8"
+claim_hash = "5f7eef2649"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 23: { id = 'corpse_archer_8', x = 4018, y = 5491 }, only row. Local 4018-3968 = 50, 5491-5440 = 51. Count 1. Bounds not in file; row inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage"
+claim_hash = "881b730fab"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 6: { id = 'corpse_mage', x = 3992, y = 5481 } gives local 24,41; line 14: { id = 'corpse_mage', x = 3999, y = 5478 } gives local 31,38. Count 2 (exact id 'corpse_mage' only). Bounds not in file; both rows inside 3968-4031 / 5440-5503. Read from working tree, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-1"
+claim_hash = "05515c6bd2"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 7: { id = \"corpse_mage_1\", x = 3992, y = 5485 } -> local 24,45 (x-3968, z-5440). Only corpse_mage_1 row in the file, so count 1. Numbers checked: 1, 24, 45, line 7, bounds 3968-4031 / 5440-5503 (3992,5485 inside). No level field, so no prefix. Read from working tree ~/src/void; could not confirm commit e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-2"
+claim_hash = "8915863ae7"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 8: x=3993, y=5482 -> 25,42. Line 9: x=3994, y=5479 -> 26,39. Two corpse_mage_2 rows, so count 2. Numbers checked: 2, 25, 42, 26, 39, lines 8 and 9, bounds (both points inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-3"
+claim_hash = "0b5cbeb9c9"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 11: corpse_mage_3 x=3996, y=5484 -> 28,44. Line 12: corpse_mage_3 x=3997, y=5477 -> 29,37. Two rows, so count 2. Numbers checked: 2, 28, 44, 29, 37, lines 11 and 12, bounds (both points inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-4"
+claim_hash = "dc2e9768ef"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 5: corpse_mage_4 x=3992, y=5477 -> 24,37. Only corpse_mage_4 row, so count 1. Numbers checked: 1, 24, 37, line 5, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-5"
+claim_hash = "9dfb17e354"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 3: corpse_mage_5 x=3990, y=5479 -> 22,39. Line 13: x=3997, y=5486 -> 29,46. Two rows, so count 2. Numbers checked: 2, 22, 39, 29, 46, lines 3 and 13, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-6"
+claim_hash = "6ec761665e"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 4: corpse_mage_6 x=3990, y=5482 -> 22,42. Line 15: x=4000, y=5480 -> 32,40. Two rows, so count 2. Numbers checked: 2, 22, 42, 32, 40, lines 4 and 15, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-7"
+claim_hash = "45ab78f3d9"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 10: corpse_mage_7 x=3996, y=5481 -> 28,41. Only corpse_mage_7 row, so count 1. Numbers checked: 1, 28, 41, line 10, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-8"
+claim_hash = "eaf58a8c2e"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 16: corpse_mage_8 x=4000, y=5482 -> 32,42. Only corpse_mage_8 row, so count 1. Numbers checked: 1, 32, 42, line 16, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-corpse-mage-9"
+claim_hash = "7fc659d654"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 17: corpse_mage_9 x=4000, y=5485 -> 32,45. Only corpse_mage_9 row, so count 1. Numbers checked: 1, 32, 45, line 17, bounds (inside). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dragith-nurn"
+claim_hash = "b9744cafb6"
+result = "ok"
+detail = "Void corpse.npc-spawns.toml line 45: { id = \"dragith_nurn\", x = 3995, y = 5463 } -> 27,23. Only dragith_nurn row, so count 1. Numbers checked: 1, 27, 23, line 45, bounds (3995,5463 inside 3968-4031 / 5440-5503). No level field. Read from working tree; commit e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skoblin"
+claim_hash = "0389eef0eb"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/skoblin/skoblin.npc-spawns.toml@e235f58 lines 3-15 hold 13 rows, all id skoblin, at world (x,z): (3993,5493) (3993,5497) (3994,5495) (3996,5497) (3998,5493) (3999,5495) (4000,5497) (4001,5493) (4003,5495) (4003,5498) (4005,5493) (4005,5498) (4006,5496). Subtracting the square origin (3968,5440) gives local (25,53) (25,57) (26,55) (28,57) (30,53) (31,55) (32,57) (33,53) (35,55) (35,58) (37,53) (37,58) (38,56), which matches the claim's tiles and their line numbers 3-15 in order. Numbers checked: Void 13 = 13 rows; the tile coordinates above; line 3..15. Caveat: the box bounds 3968-4031 and 5440-5503 do not appear in the Void file. They are the square frame from the claim header (62*64, 85*64), not a spawn fact. All 13 rows fall inside them. Void is later code, so this is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-lumbcat-dragith-nurn"
+claim_hash = "efc12aa683"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 45: { id = \"dragith_nurn\", x = 3995, y = 5463 }, local (x-3968, y-5440) = 27,23. Matches claim [27,23 (line 45)]. Grep of ~/src/void for 'lumbcat' finds no spawn row (only data/entity/player/misc.invs.toml, not a spawn file). Numbers: 27, 23, line 45 all match. Bounds 3968-4031 and 5440-5503 are the square frame, not stated in the source; 3995,5463 lies inside them. Read from the working tree; not checked against commit e235f58 (no shell available)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-skeleton-goblin"
+claim_hash = "506c5439ba"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/skoblin/skoblin.npc-spawns.toml lines 3-15: 13 rows named skoblin. Absolute to local (x-3968, y-5440): l3 3993,5493->25,53; l4 3993,5497->25,57; l5 3994,5495->26,55; l6 3996,5497->28,57; l7 3998,5493->30,53; l8 3999,5495->31,55; l9 4000,5497->32,57; l10 4001,5493->33,53; l11 4003,5495->35,55; l12 4003,5498->35,58; l13 4005,5493->37,53; l14 4005,5498->37,58; l15 4006,5496->38,56. All 13 tiles and lines match the claim, and the count is 13. No lumbcat_skeleton_goblin row in Void. Bounds are the square frame, not in the source. Read from the working tree; not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-01"
+claim_hash = "578dd05870"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml: line 6 { id = \"corpse_mage\", x = 3992, y = 5481 } -> 24,41; line 14 { id = \"corpse_mage\", x = 3999, y = 5478 } -> 31,38. Matches claim [24,41 (line 6) 31,38 (line 14)]. No lumbcat_tomb_wraith_mage_01 row in Void. Numbers: 24, 41, 31, 38, lines 6 and 14 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-02"
+claim_hash = "a182337651"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 7: { id = \"corpse_mage_1\", x = 3992, y = 5485 } -> local 24,45. Matches claim [24,45 (line 7)]. No lumbcat_tomb_wraith_mage_02 row in Void. Numbers: 24, 45, line 7 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-03"
+claim_hash = "49d55e1415"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml: line 8 { id = \"corpse_mage_2\", x = 3993, y = 5482 } -> 25,42; line 9 { id = \"corpse_mage_2\", x = 3994, y = 5479 } -> 26,39. Matches claim [25,42 (line 8) 26,39 (line 9)]. No lumbcat_tomb_wraith_mage_03 row in Void. Numbers: 25, 42, 26, 39, lines 8 and 9 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-04"
+claim_hash = "14a49dadcf"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml: line 11 { id = \"corpse_mage_3\", x = 3996, y = 5484 } -> 28,44; line 12 { id = \"corpse_mage_3\", x = 3997, y = 5477 } -> 29,37. Matches claim [28,44 (line 11) 29,37 (line 12)]. No lumbcat_tomb_wraith_mage_04 row in Void. Numbers: 28, 44, 29, 37, lines 11 and 12 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-05"
+claim_hash = "c393e71a2b"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 5: { id = \"corpse_mage_4\", x = 3992, y = 5477 } -> 24,37. Matches claim [24,37 (line 5)]. No lumbcat_tomb_wraith_mage_05 row in Void. Numbers: 24, 37, line 5 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-floating-01"
+claim_hash = "a04b6a6fab"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml: line 3 { id = \"corpse_mage_5\", x = 3990, y = 5479 } -> 22,39; line 13 { id = \"corpse_mage_5\", x = 3997, y = 5486 } -> 29,46. Matches claim [22,39 (line 3) 29,46 (line 13)]. No lumbcat_tomb_wraith_mage_floating_01 row in Void. Numbers: 22, 39, 29, 46, lines 3 and 13 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-floating-02"
+claim_hash = "06d6887ef0"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml: line 4 { id = \"corpse_mage_6\", x = 3990, y = 5482 } -> 22,42; line 15 { id = \"corpse_mage_6\", x = 4000, y = 5480 } -> 32,40. Matches claim [22,42 (line 4) 32,40 (line 15)]. No lumbcat_tomb_wraith_mage_floating_02 row in Void. Numbers: 22, 42, 32, 40, lines 4 and 15 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-floating-03"
+claim_hash = "6670063472"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 10: { id = \"corpse_mage_7\", x = 3996, y = 5481 } -> 28,41. Matches claim [28,41 (line 10)]. No lumbcat_tomb_wraith_mage_floating_03 row in Void. Numbers: 28, 41, line 10 all match. Bounds are the square frame. Working tree only, not checked against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-floating-04"
+claim_hash = "c4cb8ec32d"
+result = "ok"
+detail = "void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml line 16: { id = \"corpse_mage_8\", x = 4000, y = 5482 } -> local [32,42]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 32 = 4000-3968, 42 = 5482-5440, line 16 matches; 3968/4031/5440/5503 are the square bounds, not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-mage-floating-05"
+claim_hash = "74891e4e32"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 17: { id = \"corpse_mage_9\", x = 4000, y = 5485 } -> local [32,45]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 32 = 4000-3968, 45 = 5485-5440, line 17 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-01"
+claim_hash = "689e6f66d4"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 26: { id = \"corpse_archer\", x = 4020, y = 5493 } -> local [52,53]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 52 = 4020-3968, 53 = 5493-5440, line 26 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-02"
+claim_hash = "1f8d41e63f"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 24: { id = \"corpse_archer_1\", x = 4019, y = 5496 } -> local [51,56]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 51 = 4019-3968, 56 = 5496-5440, line 24 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-03"
+claim_hash = "5bb732cf5e"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 25: { id = \"corpse_archer_2\", x = 4019, y = 5499 } -> local [51,59]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 51 = 4019-3968, 59 = 5499-5440, line 25 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-04"
+claim_hash = "68eb074056"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 21: { id = \"corpse_archer_3\", x = 4015, y = 5491 } -> local [47,51]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 47 = 4015-3968, 51 = 5491-5440, line 21 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-05"
+claim_hash = "ad73ba9adb"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 20: { id = \"corpse_archer_4\", x = 4014, y = 5495 } -> local [46,55]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 46 = 4014-3968, 55 = 5495-5440, line 20 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-floating-01"
+claim_hash = "7f01e794e9"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 22: { id = \"corpse_archer_5\", x = 4016, y = 5496 } -> local [48,56]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 48 = 4016-3968, 56 = 5496-5440, line 22 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-floating-02"
+claim_hash = "70eb8f3e26"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 19: { id = \"corpse_archer_6\", x = 4013, y = 5497 } -> local [45,57]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 45 = 4013-3968, 57 = 5497-5440, line 19 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-floating-03"
+claim_hash = "f650f1f724"
+result = "ok"
+detail = "void corpse.npc-spawns.toml line 18: { id = \"corpse_archer_7\", x = 4013, y = 5493 } -> local [45,53]. No lumbcat_tomb_wraith row in that file or anywhere in ~/src/void. Numbers: 45 = 4013-3968, 53 = 5493-5440, line 18 matches; square bounds not in the Void file (working-tree copy; e235f58 not verified)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lumbcat-tomb-wraith-ranged-floating-04"
+claim_hash = "c857b0ea94"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/corpse/corpse.npc-spawns.toml (working-tree copy, not checked at commit e235f58), line 23: { id = \"corpse_archer_8\", x = 4018, y = 5491 }. Local offset from square origin (3968,5440) is [50,51], matching the claim. The string lumbcat_tomb_wraith_ranged_floating_04 appears in no file under ~/src/void. No Void spawn row in the 3968-4031 / 5440-5503 bounds carries that name. Numbers checked: 3968, 4031, 5440, 5503 (square bounds; not stated in the Void file, taken from the claim's frame), 50, 51 (derived from x 4018, y 5491), line 23 (matches). The 'no row named' and 'named corpse_archer_8' parts both hold. Void is later code, so no date check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

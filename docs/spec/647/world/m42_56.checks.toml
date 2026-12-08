@@ -1,0 +1,200 @@
+[[checks]]
+fact = "take-doogleleaves"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "wayback KB Controls - Inventory 2010-01-24: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) lists 'Take' as the ground-item default but says nothing about the backpack. Respawn time and full-inventory message are not claimed as sourced, so they are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "e4b36b1a04"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 full file: line 3 '0 3 28: brownbear' and line 8 '0 33 59: brownbear' = level:x,z [0:3,28 0:33,59], 2 spawns. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brownbear-cub-1"
+claim_hash = "e55e593838"
+result = "ok"
+detail = "289 n42_56.jm2 full file, brownbear_cub_1 at lines 1 (0 1 28), 4 (0 3 30), 6 (0 31 59), 10 (0 35 59) = [0:1,28 0:3,30 0:31,59 0:35,59], 4 spawns. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brownbear-cub-2"
+claim_hash = "1a6e609ab1"
+result = "ok"
+detail = "289 n42_56.jm2 full file, brownbear_cub_2 at lines 2 (0 3 26), 5 (0 5 28), 7 (0 33 57), 9 (0 33 62) = [0:3,26 0:5,28 0:33,57 0:33,62], 4 spawns. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn-foal-1"
+claim_hash = "94af26e389"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 line 17: '0 51 21: unicorn_foal_1' and line 23: '0 55 21: unicorn_foal_1'. Exactly two unicorn_foal_1 entries in the file, at 51,21 and 55,21 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-bunny-1"
+claim_hash = "969c40589a"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 line 15: '0 50 51: viking_bunny_1'; line 19: '0 51 52: viking_bunny_1'; line 20: '0 52 52: viking_bunny_1'. Three entries, at 50,51 51,52 52,52 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-bunny-2"
+claim_hash = "0f3f2edc14"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 lines 12, 13, 16, 18, 21: viking_bunny_2 at 48,54 49,51 50,52 51,51 52,54. Five entries, matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-viking-fox"
+claim_hash = "06bff0dffd"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 line 11: '0 37 18: viking_fox'; line 14: '0 50 13: viking_fox'. Two entries at 37,18 and 50,13 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-doogleleaves"
+claim_hash = "afe49e4d5f"
+result = "ok"
+detail = "289 content/289/maps/o42_56.jm2 lines 1-13: 13 doogleleaves 1 entries. The first six listed tiles match (46,54 47,52 48,56 48,58 49,53 50,58), and the file has 13 entries as claimed. Side note, not part of the claim: the 289 file has 51,59 where the Void file has 51,50 (Void rellekka.item-spawns.toml line 29)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-rellekka-5"
+claim_hash = "a4060e4a55"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml fishing_spot_rellekka_5 lines 189 (2690,3598 = 2,14) and 190 (2692,3598 = 4,14); count 2. 289 n42_56.jm2 has no fishing spawn at all. Void read from working tree, e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-general-khazard-rellekka"
+claim_hash = "b97d84fbd4"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml general_khazard_rellekka line 182 (2723,3622 = 35,38); count 1, the only khazard row. 289 n42_56.jm2 has no khazard spawn. Void read from working tree, e235f58 not confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn"
+claim_hash = "e07f2c1bc9"
+result = "ok"
+detail = "289 n42_56.jm2 line 22 '0 53 21: unicorn' is the only unicorn spawn (count 1, 0:53,21). Void rellekka.npc-spawns.toml line 192 unicorn x=2718 y=3610 = local 30,26 and line 193 unicorn x=2741 y=3605 = local 53,21; count 2, both inside the square. Read from the working tree; the e235f58 pin was not confirmed because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-doogle-leaves"
+claim_hash = "2dc8e8b447"
+result = "ok"
+detail = "Void rellekka.item-spawns.toml lines 17-29 hold 13 doogle_leaves rows, all with delay = 100 and all inside the square. Local tiles, from x-2688 and y-3584: line 17 49,53; 18 47,52; 19 46,54; 20 48,56; 21 48,58; 22 50,58; 23 54,59; 24 54,57; 25 53,55; 26 54,54; 27 56,54; 28 54,52; 29 51,50. These match the claimed 13 tiles. Read from the working tree; the e235f58 pin was not confirmed because Bash is unavailable."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "3b21a064f0"
+result = "ok"
+detail = "wiki-528765 (Doogle leaves, revid 528765, 2011-03-26), line 20: 'east of Rellekka (near the Golden Apple Tree)'. The quoted text matches. Revid date is before the 2011-05-23 build date. The claim has no other numbers."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-42-56-crayfish"
+claim_hash = "12383ae384"
+result = "ok"
+detail = "289 content/289/maps/n42_56.jm2 (23 rows) has no crayfish spawn. Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml has no row named 0_42_56_crayfish or any crayfish spawn in this area. It has fishing_spot_rellekka_5 at line 189 (x 2690, y 3598 = local 2,14) and line 190 (x 2692, y 3598 = local 4,14), with no level field. Numbers checked: 2, 14, 4, 14, 189, 190 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bear-cub"
+claim_hash = "25cbe196e2"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml lines 64, 66, 68, 71 are bear_cub at x,y 2689,3612 (local 1,28), 2691,3614 (3,30), 2719,3643 (31,59), 2723,3643 (35,59). That is 4 in-square rows. 289 n42_56.jm2 has no bear_cub row; it has brownbear_cub_1 at lines 1 (0 1 28), 4 (0 3 30), 6 (0 31 59), 10 (0 35 59). Numbers checked: 4 rows, lines 64/66/68/71, coordinates 1,28 / 3,30 / 31,59 / 35,59, and 289 lines 1/4/6/10 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bear-cub-black"
+claim_hash = "cea8a09f69"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml lines 65, 67, 69, 70 are bear_cub_black at x,y 2691,3610 (local 3,26), 2693,3612 (5,28), 2721,3641 (33,57), 2721,3646 (33,62). That is 4 in-square rows. 289 n42_56.jm2 has no bear_cub_black row; it has brownbear_cub_2 at lines 2 (0 3 26), 5 (0 5 28), 7 (0 33 57), 9 (0 33 62). Numbers checked: 4 rows, lines 65/67/69/70, coordinates 3,26 / 5,28 / 33,57 / 33,62, and 289 lines 2/5/7/9 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bunny-rellekka"
+claim_hash = "bdc798f8a8"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml lines 95, 96, 97 are bunny_rellekka at x,y 2738,3635 (local 50,51), 2739,3636 (51,52), 2740,3636 (52,52). That is 3 in-square rows. 289 n42_56.jm2 has no bunny_rellekka row; it has viking_bunny_1 at lines 15 (0 50 51), 19 (0 51 52), 20 (0 52 52). Numbers checked: 3 rows, lines 95/96/97, coordinates 50,51 / 51,52 / 52,52, and 289 lines 15/19/20 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bunny-rellekka-2"
+claim_hash = "aafce6f6d1"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml lines 98-102 are bunny_rellekka_2 at x,y 2736,3638 (local 48,54), 2737,3635 (49,51), 2738,3636 (50,52), 2739,3635 (51,51), 2740,3638 (52,54). That is 5 in-square rows. 289 n42_56.jm2 has no bunny_rellekka_2 row; it has viking_bunny_2 at lines 12 (0 48 54), 13 (0 49 51), 16 (0 50 52), 18 (0 51 51), 21 (0 52 54). Numbers checked: 5 rows, lines 98-102, coordinates 48,54 / 49,51 / 50,52 / 51,51 / 52,54, and 289 lines 12/13/16/18/21 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fox-rellekka"
+claim_hash = "d63168ebc1"
+result = "ok"
+detail = "Void rellekka.npc-spawns.toml lines 91-94 are fox_rellekka at x,y 2694,3604 (local 6,20), 2710,3603 (22,19), 2725,3602 (37,18), 2738,3597 (50,13). That is 4 in-square rows; lines 85-90 are outside the square. 289 n42_56.jm2 has no fox_rellekka row; it has viking_fox at lines 11 (0 37 18) and 14 (0 50 13), so 2 rows. Numbers checked: 4 rows, lines 91/92/93/94, coordinates 6,20 / 22,19 / 37,18 / 50,13, and 289 lines 11/14 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grizzly-bear"
+claim_hash = "ba82f66a1e"
+result = "ok"
+detail = "Void data/entity/npc/animal/bear/bear.npc-spawns.toml line 3 is grizzly_bear at x,y 2691,3612 (local 3,28) and line 5 at 2721,3643 (local 33,59). That is 2 in-square rows. 289 n42_56.jm2 has no grizzly_bear row; it has brownbear at lines 3 (0 3 28) and 8 (0 33 59), so 2 rows. Numbers checked: 2 rows, lines 3/5, coordinates 3,28 and 33,59, and 289 lines 3/8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-regicide-darkbear"
+claim_hash = "ac7caf0e55"
+result = "ok"
+detail = "289 n42_56.jm2 has no regicide_darkbear row; it has brownbear at lines 3 (0 3 28) and 8 (0 33 59), so 2 rows. Void data has no regicide_darkbear anywhere (grep of ~/src/void/data). In this square Void has grizzly_bear at lines 3 (local 3,28) and 5 (local 33,59). Numbers checked: 2 rows, coordinates 3,28 and 33,59, lines 3/5/8 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-multi-khazard"
+claim_hash = "13ed324cdb"
+result = "ok"
+detail = "289 n42_56.jm2 (23 rows) has no shadow_maj_multi_khazard row. Void rellekka.npc-spawns.toml has no row with that name. Its only in-square row here is general_khazard_rellekka at line 182 (x 2723, y 3622 = local 35,38, members = true). Numbers checked: line 182, coordinates 35,38, and 23 rows in the 289 file all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn-foal"
+claim_hash = "155e1cc30b"
+result = "ok"
+detail = "289 n42_56.jm2 has no unicorn_foal row; it has unicorn_foal_1 at lines 17 (0 51 21) and 23 (0 55 21), so 2 rows. Void rellekka.npc-spawns.toml lines 120, 121, 122 are unicorn_foal_rellekka at local 28,26 (x 2716, y 3610), 51,21 (x 2739, y 3605) and 55,21 (x 2743, y 3605). That is 3 in-square rows. Numbers checked: 3 rows, lines 120/121/122, coordinates 28,26 / 51,21 / 55,21, and 289 lines 17/23 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unicorn-foal-rellekka"
+claim_hash = "7ceeb5b018"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58 has exactly three unicorn_foal_rellekka rows, at lines 120-122: (2716,3610), (2739,3605), (2743,3605) in world coordinates. All fall inside x 2688-2751 and z 3584-3647. Subtracting the square origin (2688, 3584) gives local (28,26), (51,21), (55,21), matching the claim. The Void rows have no level field, so no level prefix is expected, and none is claimed. No other unicorn_foal_rellekka rows appear in the file. Numbers checked: count 3 (3 rows), tiles 28,26 / 51,21 / 55,21 (all match), lines 120/121/122 (match), bounds 2688-2751 / 3584-3647 (match the Void coordinates; 42*64=2688 and 56*64=3584). The 289 note also holds: content/289/maps/n42_56.jm2 has no unicorn_foal_rellekka, only unicorn_foal_1 at lines 17 (0 51 21) and 23 (0 55 21), plus an unrelated 'unicorn' at line 22 (0 53 21). Void is later code, so the source-late rule does not apply."
+checked = "2026-12-08"
+by = "haiku-5.5"

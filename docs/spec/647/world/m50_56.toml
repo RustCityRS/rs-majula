@@ -95,7 +95,7 @@ kind = "cache"
 ref = "loc:dugupsoil1_soot"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-simon-wilderness"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -105,7 +105,7 @@ kind = "289"
 ref = "content/289/maps/o50_56.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bones"
 kind = "void"
 ref = "data/area/wilderness/wilderness.item-spawns.toml@e235f58"
 
@@ -200,19 +200,19 @@ impl = "content/647/maps/l50_56.jm2:1"
 [[facts]]
 id = "npc-simon-wilderness"
 section = "spawns"
-claim = "Spawns of simon_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,16]"
-sources = ["void-npc"]
+claim = "Spawns of simon_wilderness inside this mapsquare (world x 3200-3263, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,16 (line 250)]"
+sources = ["void-npc-simon-wilderness"]
 status = "gap"
 see = "npcs/simon_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,16"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,16"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 0, 289 15, Void 15. 647 has none; 289 [0:32,21 0:33,21 0:34,24 0:35,19 0:35,21 0:35,23 +9]; Void [0:32,21 0:33,21 0:34,24 0:35,19 0:35,21 0:35,23 +9] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 3200-3263, z 3584-3647; Void rows outside these bounds belong to other squares): 289 15, Void 15. Tiles: 289 level:x,z [0:32,21 0:33,21 0:34,24 0:35,19 0:35,21 0:35,23 +9]; Void local x,z (level: prefix only where the Void row has a level field) [32,21 (line 111) 33,21 (line 110) 34,24 (line 114) 35,19 (line 109) 35,21 (line 112) 35,23 (line 113) 36,20 (line 105) 37,19 (line 106) 37,20 (line 104) 37,27 (line 115) 38,19 (line 107) 39,20 (line 103) 39,22 (line 108) 44,27 (line 116) 46,31 (line 117)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bones"]
 status = "gap"
 see = "items/bones"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:32,21 0:33,21 0:34,24 0:35,19 0:35,21 0:35,23 +9"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:32,21 0:33,21 0:34,24 0:35,19 0:35,21 0:35,23 +9"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -1,0 +1,146 @@
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "b5053fd59e"
+result = "ok"
+detail = "s289-n content/289/maps/n46_61.jm2 lines 1 (0 3 17), 5 (0 6 28), 9 (0 11 41), 25 (0 34 52) are icegiant: 4 total, matching '289 4' and the tiles listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icewarrior"
+claim_hash = "0f110ca628"
+result = "ok"
+detail = "s289-n lines 2, 3, 4, 6, 7, 8, 10, 18, 21, 22, 23, 24, 27 are icewarrior: 13 total at (3,30) (4,13) (5,22) (8,9) (8,32) (10,17) (12,26) (20,40) (26,43) (27,34) (33,49) (34,38) (40,29), matching '289 13' and the first six tiles plus +7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "19f50a22a8"
+result = "ok"
+detail = "s289-n content/289/maps/n46_61.jm2 lines 26 (0 38 43), 29 (0 45 40), 32 (0 48 38) are skeleton_armed: 3 total, matching '289 3' and the tiles listed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-whitewolf"
+claim_hash = "6ed71f709d"
+result = "ok"
+detail = "289 content/289/maps/n46_61.jm2 (full file read): 8 whitewolf lines in the square: 0 44 17 (line 28), 0 47 20 (30), 0 48 13 (31), 0 50 17 (33), 0 58 20 (34), 0 60 13 (35), 0 61 22 (36), 0 62 17 (37). Matches '289 8' and the tile list with '+2'. Source is later code (289), so it is judged only on whether it says the claim, and it does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ice-spider"
+claim_hash = "6412c36be5"
+result = "ok"
+detail = "Void lines 40-48 ice_spider, count 9, local (15,13) (16,21) (17,16) (18,11) (18,29) (19,19) (19,25) (21,23) (21,26) match the claimed list in order. 289 n46_61.jm2 lines 11-17, 19, 20 ice_spider, count 9: 0:15,13 0:16,21 0:17,16 0:18,11 0:18,29 0:19,19 0:19,25 0:21,23 0:21,27 (the +3 covers 19,25 21,23 21,27). Both counts in the claim (289 9, Void 9) are correct."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "80295b6540"
+result = "ok"
+detail = "void data/area/wilderness/agility_course/wilderness_agility_course.item-spawns.toml@e235f58 lines 3-7, all { id = \"bones\", delay = 100 }: line 3 3004,3923 -> 60,19; line 4 3002,3922 -> 58,18; line 5 2995,3922 -> 51,18; line 6 2994,3924 -> 50,20; line 7 2992,3920 -> 48,16. Numbers checked: count 5, delay 100 on all five, tiles and line numbers match. The 289 part holds: content/289/maps/o46_61.jm2 lines 1-5 are '0 48 16/50 20/51 18/58 18/60 19: bones 1' and the file has 5 bones lines in total."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "4e47c3fd55"
+result = "ok"
+detail = "Numbers in claim: 1 (count), 3,17 (local tile), line 23. Void wilderness_agility_course.npc-spawns.toml (read from working tree, not compared to e235f58): one ice_giant row in square at x=2947,y=3921, local 3,17, line 23; no level field. All 1, 3, 17, 23 found. 289 n46_61.jm2 has no ice_giant row, only icegiant at 0 3 17 (line 1), consistent with the claim's note."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light"
+claim_hash = "cd5bd66b0d"
+result = "ok"
+detail = "Numbers in claim: 2 (count), 6,28 and 11,41 (local tiles), lines 37 and 38. Void npc-spawns.toml (working tree, e235f58 not compared): ice_giant_light at x=2950,y=3932 (local 6,28, line 37) and x=2955,y=3945 (local 11,41, line 38); both members=true, no level field. All numbers found. 289 has no ice_giant_light."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "87539cad76"
+result = "ok"
+detail = "Numbers in claim: 1 (count), 34,52 (local tile), line 39. Void npc-spawns.toml (working tree, e235f58 not compared): ice_giant_light_hair at x=2978,y=3956 (local 34,52), line 39. All numbers found. 289 has no ice_giant_light_hair."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-warrior"
+claim_hash = "3395431a20"
+result = "ok"
+detail = "Numbers in claim: 13 (count); tiles 3,30 (l24), 4,13 (l25), 5,22 (l26), 8,9 (l27), 8,32 (l28), 10,17 (l29), 12,26 (l30), 20,40 (l31), 26,43 (l32), 27,34 (l33), 33,49 (l34), 34,38 (l35), 40,29 (l36). Void npc-spawns.toml (working tree, e235f58 not compared) lines 24-36 are ice_warrior rows; each x-2944, y-3904 gives exactly the listed tile. 13 rows total in square; lines 15-22 are outside the z range (y 10342-10362). 289 has 13 icewarrior rows, no ice_warrior."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant2"
+claim_hash = "bf7fb74a7f"
+result = "ok"
+detail = "Numbers in claim: 4 (289 icegiant rows), 3,17 / 6,28 / 11,41 / 34,52 (289 tiles, lines 1,5,9,25), 1 level 0, 37 and 38 (Void lines), 6,28 and 11,41 (Void tiles). 289 n46_61.jm2 has no icegiant2 (grep also finds no icegiant2/ice_giant in file) and exactly 4 icegiant rows at those tiles. Void npc-spawns.toml (working tree, e235f58 not compared) has no icegiant2 and has ice_giant_light at line 37 (6,28) and line 38 (11,41). All checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "d6bf1885eb"
+result = "ok"
+detail = "Numbers in claim: 4 (289 icegiant rows), 34,52 (Void tile), line 39, 1 (Void row). 289 n46_61.jm2 has no icegiant3 (grep confirmed) and icegiant rows at 0 3 17 / 0 6 28 / 0 11 41 / 0 34 52. Void npc-spawns.toml (working tree, e235f58 not compared) has no icegiant3; it has ice_giant_light_hair at line 39 (34,52)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "ac2fdfd8eb"
+result = "ok"
+detail = "Numbers in claim: 3 (289 skeleton_armed rows), 38,43 / 45,40 / 48,38 (289 tiles), 45,40 (Void tile), line 12. 289 n46_61.jm2 has no skeleton_armed3 (grep confirmed) and skeleton_armed rows at 0 38 43, 0 45 40, 0 48 38. Void npc-spawns.toml (working tree, e235f58 not compared) line 12 is skeleton_sword_shield at x=2989,y=3944 (local 45,40); no skeleton_armed3 in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "07b6a72e94"
+result = "ok"
+detail = "Numbers in claim: 3 (289 skeleton_armed rows), 38,43 / 45,40 / 48,38, 38,43 (Void tile), line 11. 289 n46_61.jm2 has no skeleton_armed5 (grep confirmed) and the three skeleton_armed rows. Void npc-spawns.toml (working tree, e235f58 not compared) line 11 is skeleton_flail at x=2982,y=3947 (local 38,43); no skeleton_armed5 in Void."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "011e673f41"
+result = "ok"
+detail = "Numbers in claim: 1 (count in square), 38,43 (Void tile), line 11. Void npc-spawns.toml (working tree, e235f58 not compared): skeleton_flail at line 11 (x=2982,y=3947 → local 38,43) is in bounds; line 21 skeleton_flail (y=10352) is outside the z range, so 1 in square. 289 has no skeleton_flail (uses skeleton_armed)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "2966599fab"
+result = "ok"
+detail = "Numbers in claim: 1 (count in square), 48,38 (Void tile), line 13. Void npc-spawns.toml (working tree, e235f58 not compared): skeleton_mace_shield at line 13 (x=2992,y=3942 → local 48,38) is in bounds; lines 16 and 18 (y=10342 and 10356) are outside, so 1 in square. 289 has no skeleton_mace_shield (uses skeleton_armed)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "7936327089"
+result = "ok"
+detail = "Void data/area/wilderness/agility_course/wilderness_agility_course.npc-spawns.toml line 12: skeleton_sword_shield at x=2989,y=3944 -> local 45,40 (in-bounds; lines 19-20 are at y=10347/10362, outside the square). Count 1 confirmed. 289 content/289/maps/n46_61.jm2: skeleton_armed at lines 26 (0 38 43), 29 (0 45 40), 32 (0 48 38); 3 skeleton_armed rows in the whole file, no skeleton_sword_shield row. Numbers checked: 1, 45, 40, line 12, 3 rows, 38, 43, 48. Void is later code, so no source-late. Caveat: read the working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-white-wolf-level-38"
+claim_hash = "f5b3ae06e4"
+result = "ok"
+detail = "Void data/area/wilderness/agility_course/wilderness_agility_course.npc-spawns.toml lines 3-10 (white_wolf_level_38, 8 in-bounds rows): line 3 2991,3924 -> 47,20; line 4 2988,3921 -> 44,17; line 5 2994,3921 -> 50,17; line 6 2992,3917 -> 48,13; line 7 3005,3926 -> 61,22; line 8 3002,3924 -> 58,20; line 9 3006,3921 -> 62,17; line 10 3004,3917 -> 60,13. Count 8 confirmed. 289 content/289/maps/n46_61.jm2: whitewolf at lines 28, 30, 31, 33, 34, 35, 36, 37 (0 44 17, 0 47 20, 0 48 13, 0 50 17, 0 58 20, 0 60 13, 0 61 22, 0 62 17); 8 whitewolf rows in the whole file, no white_wolf_level_38 row. Numbers checked: 8, all 8 coordinate pairs, all 8 line numbers. Void is later code, so no source-late. Caveat: read the working-tree copy, not commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

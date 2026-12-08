@@ -1,0 +1,89 @@
+[[checks]]
+fact = "npc-green-dragon"
+claim_hash = "51a8b7c450"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (could not run git to confirm commit e235f58). green_dragon rows inside x 3328-3391, z 3648-3711: line 369 (3338,3676) = local 10,28; line 370 (3339,3694) = local 11,46; line 371 (3346,3707) = local 18,59. Count 3. Rows at 367 (2982,3618) and 368 (3118,3820) are outside. No level field on these rows. Numbers checked: 3328, 3391, 3648, 3711 (52*64, 57*64), 3, 10, 28, 11, 46, 18, 59, 369, 370, 371; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-1"
+claim_hash = "6850099378"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed). green_dragon_1 rows inside the square: line 274 (3333,3685) = local 5,37; line 275 (3337,3701) = local 9,53. Line 273 (3107,3812) is outside. Count 2. No level field. Numbers checked: 2, 5, 37, 9, 53, 274, 275; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-2"
+claim_hash = "a6d851dd94"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed). green_dragon_2 rows inside the square: line 277 (3333,3699) = local 5,51; line 278 (3348,3685) = local 20,37. Line 276 (3098,3821) is outside. Count 2. No level field. Numbers checked: 2, 5, 51, 20, 37, 277, 278; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-3"
+claim_hash = "4debfe88d3"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed). green_dragon_3 rows inside the square: line 281 (3332,3693) = local 4,45; line 282 (3339,3683) = local 11,35. Lines 279 (2973,3620) and 280 (3092,3810) are outside. Count 2. No level field. Numbers checked: 2, 4, 45, 11, 35, 281, 282; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon-4"
+claim_hash = "6a2716b04b"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed). green_dragon_4 rows inside the square: line 285 (3331,3672) = local 3,24; line 286 (3347,3694) = local 19,46. Lines 283 (2977,3611) and 284 (3078,3810) are outside. Count 2. No level field. Numbers checked: 2, 3, 24, 19, 46, 285, 286; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend"
+claim_hash = "c5f9337b62"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml, working-tree copy (commit e235f58 not confirmed). waterfiend rows inside the square: line 320 (3366,3649) = local 38,1; line 321 (3372,3649) = local 44,1; line 322 (3380,3651) = local 52,3; line 323 (3382,3649) = local 54,1. Count 4. Lines 311-319 have y 3639-3647, below 3648, so they are outside. Numbers checked: 4, 320, 321, 322, 323, 38, 1, 44, 52, 3, 54; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-green-dragon2"
+claim_hash = "e8c6e0f574"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (working tree, HEAD main; e235f58 not checked, Bash unavailable; line numbers match the claim): no row id green_dragon2 anywhere in the file. In-square green_dragon_1 rows: line 274 x=3333,y=3685 -> local 5,37; line 275 x=3337,y=3701 -> local 9,53. Numbers: square bounds 3328/3391/3648/3711 = 52*64, 57*64 and +63; line numbers 274, 275; local 5,37,9,53 all match. Not mentioned by claim but in-square: plain green_dragon rows at lines 369-371 (3338,3676 / 3339,3694 / 3346,3707)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon3"
+claim_hash = "0b41f027a6"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (working tree; line numbers match the claim): no row id green_dragon3. In-square green_dragon_2 rows: line 277 x=3333,y=3699 -> local 5,51; line 278 x=3348,y=3685 -> local 20,37. Numbers: square bounds 3328-3391 / 3648-3711; lines 277, 278; local 5,51,20,37 all match. Not mentioned by claim but in-square: plain green_dragon rows at lines 369-371."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon4"
+claim_hash = "c8667fa790"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (working tree; line numbers match the claim): no row id green_dragon4. In-square green_dragon_3 rows: line 281 x=3332,y=3693 -> local 4,45; line 282 x=3339,y=3683 -> local 11,35. Numbers: square bounds 3328-3391 / 3648-3711; lines 281, 282; local 4,45,11,35 all match. Not mentioned by claim but in-square: plain green_dragon rows at lines 369-371."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-green-dragon5"
+claim_hash = "926fec531a"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (working tree; line numbers match the claim): no row id green_dragon5. In-square green_dragon_4 rows: line 285 x=3331,y=3672 -> local 3,24; line 286 x=3347,y=3694 -> local 19,46. Numbers: square bounds 3328-3391 / 3648-3711; lines 285, 286; local 3,24,19,46 all match. Not mentioned by claim but in-square: plain green_dragon rows at lines 369-371."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-waterfiend-9078"
+claim_hash = "6f25434025"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml (working tree; line numbers match the claim): no row id waterfiend_9078; all waterfiend rows are plain 'waterfiend'. In-square rows: line 320 x=3366,y=3649 -> local 38,1; line 321 x=3372,y=3649 -> local 44,1; line 322 x=3380,y=3651 -> local 52,3; line 323 x=3382,y=3649 -> local 54,1. Numbers: square bounds 3328-3391 / 3648-3711; lines 320-323; local 38,1,44,1,52,3,54,1 all match. The other waterfiend rows (lines 311-319) are outside z 3648-3711."
+checked = "2026-12-08"
+by = "haiku-5.5"

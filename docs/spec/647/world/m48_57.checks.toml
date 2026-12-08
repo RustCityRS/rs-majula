@@ -1,0 +1,120 @@
+[[checks]]
+fact = "npc-brownbear"
+claim_hash = "4d1de2d702"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 lines 4,6,7,9,10,11 are 'brownbear' at 0 26 4, 0 34 29, 0 38 16, 0 47 25, 0 48 5, 0 53 45. That is 6 spawns with exactly the claimed tiles. Lines 6, 7 and 9 match the cited lines. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "4404f4d56b"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 lines 1,2,3,5,8 are 'ghost' at 0 16 52, 0 20 44, 0 25 52, 0 33 48, 0 41 41. That is 5 spawns with exactly the claimed tiles. Lines 1-3 match the cited lines. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bolt"
+claim_hash = "0cabd91c2e"
+result = "ok"
+detail = "s289-o content/289/maps/o48_57.jm2 has 11 'bolt 1' lines (1,2,3,5,7,8,9,10,12,15,16). Tiles are 0 25 47, 0 27 36, 0 27 40, 0 29 54, 0 33 31, 0 33 46, 0 37 43, 0 37 49, 0 40 34, 0 42 42, 0 44 53. These match the claim's six listed tiles and its +5. Lines 1-3 match the cited lines. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "31b86569d2"
+result = "ok"
+detail = "s289-o content/289/maps/o48_57.jm2 has 5 'bones 1' lines (4,6,13,14,17) at 0 28 49, 0 31 40, 0 40 38, 0 40 47, 0 45 48. These exactly match the claimed tiles. Lines 4, 6 and 13 match the cited lines. 289 is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-bar"
+claim_hash = "7e9c652597"
+result = "ok"
+detail = "289 source s289-o (content/289/maps/o48_57.jm2, line 11) reads '0 39 9: iron_bar 1': one iron_bar ground spawn at level 0, x 39, z 9. This matches the claim's count of 1 and tile 0:39,9. 289 is later code, cited to fill the gap, and is judged only on what it says. The 647 implementation gap in the note is not part of this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hellhound"
+claim_hash = "b7c597aab4"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml@e235f58 lines 166-174 list 9 hellhound rows. Converted to local (world minus 3072, 3648): 31,56; 32,30; 38,39; 44,40; 45,26; 49,31; 55,19; 55,29; 61,30. All match the claim and all fall inside the square. Rows at lines 294-297 are outside the square and excluded. 289 content/289/maps/n48_57.jm2 has 11 lines, all ghost or brownbear, no hellhound."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "e223fa8f92"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 line 13: lesser_demon x=3096 y=3703, local 24,55, inside the square. Count 1. 289 n48_57.jm2 has no lesser_demon (only ghost and brownbear)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "7485f4866f"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 line 14: lesser_demon_2 x=3103 y=3709, local 31,61, inside the square. Count 1. 289 n48_57.jm2 has no lesser_demon_2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "7ae9293c2a"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 line 15: lesser_demon_3 x=3098 y=3699, local 26,51, inside the square. Count 1. 289 n48_57.jm2 has no lesser_demon_3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "4b0f0b6810"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 line 16: lesser_demon_4 x=3096 y=3691, local 24,43, inside the square. Count 1. 289 n48_57.jm2 has no lesser_demon_4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "104235817a"
+result = "ok"
+detail = "void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml@e235f58 line 17: lesser_demon_5 x=3105 y=3695, local 33,47, inside the square. Count 1. 289 n48_57.jm2 has no lesser_demon_5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "1fd16ea938"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 lines 1-11 are only ghost/brownbear spawns; grep finds no 'lesser_demon' entry in the file, so no lesser_demon_4694. void data/minigame/bounty_hunter/bounty_hunter.npc-spawns.toml line 14: { id = \"lesser_demon_2\", x = 3103, y = 3709 }; local x = 3103-3072 = 31, local z = 3709-3648 = 61; no lesser_demon_4694 row. Numbers checked: 4694, 31, 61, line 14. Caveat: read the working-tree void file, not the file at commit e235f58 (git unavailable in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "dfe7a24684"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 has no 'lesser_demon' entry (only ghost/brownbear lines 1-11), so no lesser_demon_4695. void bounty_hunter.npc-spawns.toml line 15: { id = \"lesser_demon_3\", x = 3098, y = 3699 }; local x = 3098-3072 = 26, local z = 3699-3648 = 51; no lesser_demon_4695 row. Numbers checked: 4695, 26, 51, line 15. Caveat: working-tree void file, not commit e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "c92d80e2b0"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 has no 'lesser_demon' entry, so no lesser_demon_4696. void bounty_hunter.npc-spawns.toml line 16: { id = \"lesser_demon_4\", x = 3096, y = 3691 }; local x = 3096-3072 = 24, local z = 3691-3648 = 43; no lesser_demon_4696 row. Numbers checked: 4696, 24, 43, line 16. Caveat: working-tree void file, not commit e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "c6798e1939"
+result = "ok"
+detail = "s289-n content/289/maps/n48_57.jm2 has no 'lesser_demon' entry, so no lesser_demon_4697. void bounty_hunter.npc-spawns.toml line 17: { id = \"lesser_demon_5\", x = 3105, y = 3695 }; local x = 3105-3072 = 33, local z = 3695-3648 = 47; no lesser_demon_4697 row. Numbers checked: 4697, 33, 47, line 17. Caveat: working-tree void file, not commit e235f58 (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

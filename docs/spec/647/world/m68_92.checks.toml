@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-eir-fremennik-spiritual-realm"
+claim_hash = "31d305148f"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/fremennik_spiritual_realm/fremennik_spiritual_realm.npc-spawns.toml line 2: { id = \"eir_fremennik_spiritual_realm\", x = 4383, y = 5922, members = true }. The file has exactly one spawn entry, so count 1 matches. Local x = 4383-4352 = 31 and local z = 5922-5888 = 34, so [31,34] matches. The row has no level field, so no level prefix is correct. The mapsquare bounds 4352-4415 and 5888-5951 come from the square definition, not the source, and the source coordinates fall inside them. Caveat: read from the working-tree copy, not the e235f58 ref."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-evq-hall-valkyrie"
+claim_hash = "592d36954a"
+result = "ok"
+detail = "Void source data/area/fremennik_province/rellekka/fremennik_spiritual_realm/fremennik_spiritual_realm.npc-spawns.toml (working-tree copy in ~/src/void; I could not check the pinned commit e235f58 because Bash is disabled). Line 2 is the only spawn row: { id = \"eir_fremennik_spiritual_realm\", x = 4383, y = 5922, members = true }. Local x = 4383-4352 = 31 and local z = 5922-5888 = 34, so [31,34] matches. The row has no level field, so no level prefix applies. A Grep of the whole ~/src/void tree finds no occurrence of evq_hall_valkyrie, so the claim that no evq_hall_valkyrie row exists holds. Numbers checked: 4352, 4415, 5888, 5951, 31, 34, line 2, 4383, 5922. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

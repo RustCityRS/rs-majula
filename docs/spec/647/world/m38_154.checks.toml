@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "056dd9da30"
+result = "ok"
+detail = "289 content/289/maps/n38_154.jm2 (level 0 spawns): line 3 '0 11 6: bat', line 8 '0 19 4: bat', line 17 '0 28 4: bat', line 27 '0 37 7: bat'. 4 bat spawns at the claimed tiles, count 4 matches. Only the 289 map was checked; no Void source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "7b969360e0"
+result = "ok"
+detail = "289 content/289/maps/n38_154.jm2 'giantrat' lines: 6 '0 18 47', 7 '0 18 56', 15 '0 24 54', 22 '0 32 52', 25 '0 34 25', 31 '0 45 40', 34 '0 50 58', 35 '0 51 32', 37 '0 56 56'. That is 9 spawns, matching count 9 and the listed tiles (the '+3' items are 50,58, 51,32, 56,56)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnomekingsguard"
+claim_hash = "c3f84f96f7"
+result = "ok"
+detail = "289 content/289/maps/n38_154.jm2 'gnomekingsguard' lines: 19 '0 29 39', 23 '0 33 38', 24 '0 33 43'. 3 spawns at the claimed tiles, count 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grandtree-narnode"
+claim_hash = "aa1f2b7795"
+result = "ok"
+detail = "289 content/289/maps/n38_154.jm2 line 21 '0 32 41: grandtree_narnode'. One spawn at the claimed tile, count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "ffd690a275"
+result = "ok"
+detail = "289 n38_154.jm2 has 21 rat rows in bounds (lines 1, 2, 4, 5, 9, 10, 11, 12, 13, 14, 16, 18, 20, 26, 28, 29, 30, 32, 33, 36, 38), which matches the claimed 21 and the listed tiles 6,29 / 10,35 / 11,26 / 15,35 / 19,26 / 20,22 and so on. Void grand_tree_tunnels.npc-spawns.toml lines 3-23 hold 21 rat rows. Each claimed line and local tile matches: 6,29 (9), 10,35 (3), 11,26 (10), 15,35 (4), 19,26 (11), 20,22 (13), 21,34 (5), 24,2 (16), 24,16 (15), 24,27 (12), 26,21 (14), 28,7 (17), 30,34 (6), 35,4 (18), 38,32 (7), 43,10 (19), 44,31 (8), 49,13 (20), 50,9 (21), 56,5 (23), 57,10 (22). A bounds grep finds no other rat row in the square. Numbers checked: 21, 21, the listed tiles, lines 3-23. Void and 289 are later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "3c1aac7fee"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 117-120 (working-tree copy, not confirmed at e235f58): giant_bat at world 2443,9862 / 2451,9860 / 2460,9860 / 2469,9863, i.e. local 11,6 / 19,4 / 28,4 / 37,7 after subtracting 2432,9856. Count 4 matches. 289 n38_154.jm2 has bat rows at 0 11 6 / 0 19 4 / 0 28 4 / 0 37 7 (lines 3, 8, 17, 27); grep for 'giant' finds no giant_bat row. Bounds 2432-2495 / 9856-9919 are 38*64 and 154*64 with width 64."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat"
+claim_hash = "4475eb0545"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/grand_tree/grand_tree_tunnels.npc-spawns.toml (working-tree copy, not confirmed at e235f58): giant_rat at lines 26 (2456,9910 = 24,54), 29 (2488,9912 = 56,56), 31 (2483,9888 = 51,32). Count 3 matches. 289 n38_154.jm2 grep 'giantrat' returns 9 rows (lines 6, 7, 15, 22, 25, 31, 34, 35, 37) at 18,47 / 18,56 / 24,54 / 32,52 / 34,25 / 45,40 / 50,58 / 51,32 / 56,56, matching the claim's list and count of 9."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-4926"
+claim_hash = "e577b0644a"
+result = "ok"
+detail = "Void grep over data/ (working-tree copy) finds no giant_rat_4926 anywhere. void grand_tree_tunnels.npc-spawns.toml lines 24 (2450,9912 = 18,56), 27 (2464,9908 = 32,52), 30 (2477,9896 = 45,40) are giant_rat_brimhaven, as claimed. 289 n38_154.jm2 has no giant_rat_4926 row; it has giantrat rows (9 in file), as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-brimhaven"
+claim_hash = "2490093293"
+result = "ok"
+detail = "void grand_tree_tunnels.npc-spawns.toml (grand_tree/ path, working-tree copy) lines 24, 27, 30: giant_rat_brimhaven at 2450,9912 / 2464,9908 / 2477,9896 = local 18,56 / 32,52 / 45,40. Count 3 matches. 289 n38_154.jm2 has no giant_rat_brimhaven row; giantrat rows (9) as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "51c1f678df"
+result = "ok"
+detail = "void grand_tree_tunnels.npc-spawns.toml (grand_tree/ path, working-tree copy) lines 25, 28, 32: giant_rat_dark_injured at 2450,9903 / 2482,9914 / 2466,9881 = local 18,47 / 50,58 / 34,25. Count 3 matches. 289 n38_154.jm2 has no giant_rat_dark_injured row; giantrat rows (9) as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnome-guard"
+claim_hash = "38c7f02d28"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/grand_tree/tunnels/grand_tree_tunnels.npc-spawns.toml lines 2, 3, 4 (working-tree copy): gnome_guard at 2461,9895 / 2465,9894 / 2465,9899 = local 29,39 / 33,38 / 33,43. Count 3 matches. 289 n38_154.jm2 has gnomekingsguard rows at 0 29 39 / 0 33 38 / 0 33 43 (lines 19, 23, 24), and no gnome_guard row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-narnode-shareen"
+claim_hash = "1c1e7f48ce"
+result = "ok"
+detail = "void data/area/kandarin/tree_gnome_stronghold/grand_tree/tunnels/grand_tree_tunnels.npc-spawns.toml line 5 (working-tree copy): king_narnode_shareen at 2464,9897 = local 32,41. Count 1 matches. 289 n38_154.jm2 has grandtree_narnode at 0 32 41 (line 21) and no king_narnode_shareen row."
+checked = "2026-12-08"
+by = "haiku-5.5"

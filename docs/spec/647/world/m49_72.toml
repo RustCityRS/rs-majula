@@ -30,18 +30,19 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ft3-terror-dog-large-cutscene"
 kind = "void"
 ref = "data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 137-144 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-terror-dog"
+kind = "void"
+ref = "data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-terror-dog-2"
+kind = "void"
+ref = "data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-transport"
@@ -63,28 +64,30 @@ impl = "content/647/maps/l49_72.jm2:1"
 [[facts]]
 id = "npc-ft3-terror-dog-large-cutscene"
 section = "spawns"
-claim = "Spawns of ft3_terror_dog_large_cutscene: 647 file 4. Tiles (level:x,z): 647 [0:10,40 0:12,37 0:15,45 0:16,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4608-4671; Void rows outside these bounds belong to other squares) have no row named ft3_terror_dog_large_cutscene; it has rows named terror_dog (not ft3_terror_dog_large_cutscene) at Void local x,z (level: prefix only where the Void row has a level field) [10,40 (line 29) 12,37 (line 30) 15,45 (line 31) 16,39 (line 32)]"
+sources = ["void-npc-ft3-terror-dog-large-cutscene"]
+status = "gap"
 see = "npcs/ft3_terror_dog_large_cutscene"
 impl = "content/647/maps/n49_72.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:10,40 0:12,37 0:15,45 0:16,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-terror-dog"
 section = "spawns"
-claim = "Spawns of terror_dog: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:10,40 0:12,37 0:15,45 0:16,39]"
-sources = ["void-npc"]
+claim = "Spawns of terror_dog inside this mapsquare (world x 3136-3199, z 4608-4671; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,40 (line 29) 12,37 (line 30) 15,45 (line 31) 16,39 (line 32)]"
+sources = ["void-npc-terror-dog"]
 status = "gap"
 see = "npcs/terror_dog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-terror-dog-2"
 section = "spawns"
-claim = "Spawns of terror_dog_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:4,39 0:4,45 0:10,48 0:22,39 0:22,45]"
-sources = ["void-npc"]
+claim = "Spawns of terror_dog_2 inside this mapsquare (world x 3136-3199, z 4608-4671; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,39 (line 33) 4,45 (line 34) 10,48 (line 35) 22,39 (line 36) 22,45 (line 37)]"
+sources = ["void-npc-terror-dog-2"]
 status = "gap"
 see = "npcs/terror_dog_2"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:4,39 0:4,45 0:10,48 0:22,39 0:22,45"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:4,39 0:4,45 0:10,48 0:22,39 0:22,45"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,147 @@
+[[checks]]
+fact = "npc-dog-wild"
+claim_hash = "4185df568a"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 lines 3,4,7,11,15,17,20,24,27,36 are dog_wild: 10 spawns (0:18,40 0:21,1 0:24,52 0:35,10 0:48,33 0:55,52 0:58,27 2:7,47 2:10,19 2:20,31), matching the claimed count of 10 and the listed tiles. 289 is later code, judged on the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dog-wild-2"
+claim_hash = "b36f9372b9"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 lines 25,31,32,34 are dog_wild_2: 4 spawns (2:8,5 2:14,39 2:15,56 2:17,23), matching the claim. 289 is later code, judged on the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "e928781da3"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 lines 22,23,26,28,29,30,33,35 are firegiant: 8 spawns (2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27), matching the claimed count of 8 and the listed tiles. 289 is later code, judged on the claim text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "a337886168"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 has 14 'mossgiant' lines on plane 0: lines 1, 2, 5, 6, 8, 9, 10, 12, 13, 14, 16, 18, 19, 21 (0 12 8, 0 16 47, 0 23 18, 0 24 1, 0 27 28, 0 29 38, 0 30 51, 0 35 12, 0 39 20, 0 46 8, 0 49 56, 0 56 8, 0 56 58, 0 58 37). The claimed count of 14 and the six listed tiles plus the eight '+8' tiles all match. All coordinates are inside the local 0-63 range of this mapsquare. Source is 289 map data, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "289f56115e"
+result = "ok"
+detail = "Void data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml (working-tree copy; e235f58 not compared, Bash disabled): fire_giant_club_small at lines 39 (2628,9543 L2), 42 (2634,9577 L2), 44 (2635,9562 L2), 46 (2643,9563 L2). Local = abs minus (2624,9536): 2:4,7 / 2:10,41 / 2:11,26 / 2:19,27. No other club_small row falls in the square (line 3 is y=9482). Count 4 matches. 289 content/289/maps/n41_149.jm2 rows 22/28/30/35 show firegiant at 2 4 7, 2 10 41, 2 11 26, 2 19 27 (same tiles; 289 does not use this name, so it only agrees on tiles). Bounds 2624-2687 / 9536-9599 are from the task header, not from the cited sources."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "c99fdae68e"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): fire_giant_spikes at line 41 (2632,9585 L2) and line 43 (2635,9557 L2) give 2:8,49 and 2:11,21. Lines 4 and 7 are outside the square (y=9481, 9501). Count 2 matches. 289 n41_149.jm2 rows 26 and 29 show firegiant at 2 8 49 and 2 11 21 (tiles only; different name)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-sword-small"
+claim_hash = "6b43511151"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): fire_giant_sword_small at line 40 (2630,9551 L2) and line 45 (2640,9566 L2) give 2:6,15 and 2:16,30. Lines 5 and 6 are outside the square (y=9480, 9496). Count 2 matches. 289 n41_149.jm2 rows 23 and 33 show firegiant at 2 6 15 and 2 16 30 (tiles only; different name)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "4ca2f1f30d"
+result = "unsupported"
+detail = "Tiles agree across sources: 289 n41_149.jm2 rows 22/26/28/30/35 hold firegiant (2 4 7, 2 10 41, 2 11 26, 2 19 27); Void lines 39/42/44/46 hold fire_giant_club_small at the same four tiles. Neither source contains the id firegiant2 (289 calls it firegiant, Void calls it fire_giant_club_small). The id claim is not in the cited sources. Void copy is the working-tree file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant3"
+claim_hash = "11d4abe8b9"
+result = "unsupported"
+detail = "Tiles agree across sources: 289 n41_149.jm2 rows 23 and 33 hold firegiant at 2 6 15 and 2 16 30; Void lines 40 and 45 hold fire_giant_sword_small at the same two tiles. Neither source contains the id firegiant3. Void copy is the working-tree file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "5a4e2acde6"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): moss_giant at line 18 (2653,9574) 2:29,38; line 19 (2651,9564) 27,28; line 20 (2663,9556) 39,20; line 21 (2670,9544) 46,8; line 22 (2636,9544) 12,8. Lines 11-12 are outside (y=9492, 9532). Count 5 matches; no level field, so no prefix. 289 n41_149.jm2 row 1 and rows 8, 9, 13, 14 show mossgiant at 0 12 8, 0 27 28, 0 29 38, 0 39 20, 0 46 8."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-2"
+claim_hash = "4079736500"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): moss_giant_2 at line 23 (2673,9592) 49,56; line 24 (2640,9583) 16,47; line 25 (2647,9554) 23,18; line 26 (2680,9544) 56,8. Lines 13-14 are outside (y=9528, 9487). Count 4 matches. 289 n41_149.jm2 rows 2, 5, 16, 18 show mossgiant at 0 16 47, 0 23 18, 0 49 56, 0 56 8."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-3"
+claim_hash = "ed2c5784c1"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): moss_giant_3 at line 27 (2654,9587) 30,51; line 28 (2680,9594) 56,58; line 29 (2682,9573) 58,37; line 30 (2648,9537) 24,1. Line 15 is outside (y=9484). Count 4 matches. 289 n41_149.jm2 rows 6, 10, 19, 21 show mossgiant at 0 24 1, 0 30 51, 0 56 58, 0 58 37."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-4"
+claim_hash = "1a3f9b697b"
+result = "ok"
+detail = "Void brimhaven_dungeon.npc-spawns.toml (working-tree copy): moss_giant_4 at line 31 (2659,9548) gives 35,12. Line 16 is outside (y=9518). Count 1 matches. 289 n41_149.jm2 row 12 shows mossgiant at 0 35 12."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant2"
+claim_hash = "8d341957a6"
+result = "unsupported"
+detail = "Tiles agree across sources: 289 n41_149.jm2 rows 2, 5, 16, 18 hold mossgiant at 0 16 47, 0 23 18, 0 49 56, 0 56 8; Void lines 23-26 hold moss_giant_2 at 49,56 / 16,47 / 23,18 / 56,8. Neither source contains the id mossgiant2 (289 calls it mossgiant, Void calls it moss_giant_2). The id claim is not in the cited sources. Void copy is the working-tree file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant3"
+claim_hash = "94d4eee23f"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 (read directly, 36 rows): 14 rows named mossgiant at 0 12 8 / 0 16 47 / 0 23 18 / 0 24 1 / 0 27 28 / 0 29 38 / 0 30 51 / 0 35 12 / 0 39 20 / 0 46 8 / 0 49 56 / 0 56 8 / 0 56 58 / 0 58 37 (lines 1,2,5,6,8,9,10,12,13,14,16,18,19,21); no row named mossgiant3. Void data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml (working-tree copy; Bash is disabled so commit e235f58 was not checked): no id mossgiant3; moss_giant_3 rows inside the square (base 2624,9536) are line 27 (2654,9587 = 30,51), line 28 (2680,9594 = 56,58), line 29 (2682,9573 = 58,37), line 30 (2648,9537 = 24,1); line 15 (2646,9484) is outside. Numbers checked: 3 (mossgiant3 name), 14 (rows), 4 (Void rows), level prefixes 0 and 2, all 14 coordinates, Void lines 27-30 and local 30,51 / 56,58 / 58,37 / 24,1. Mapsquare base 2624,9536 is inferred from the Void coordinates, not stated in the sources. Void is later code, not dated; no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant4"
+claim_hash = "68e69c8d8d"
+result = "ok"
+detail = "289 content/289/maps/n41_149.jm2 (read directly): 14 rows named mossgiant at the same 14 coordinates as npc-mossgiant3 (lines 1,2,5,6,8,9,10,12,13,14,16,18,19,21); no row named mossgiant4. Void brimhaven_dungeon.npc-spawns.toml (working-tree copy, commit e235f58 not checked): no id mossgiant4; moss_giant_4 rows inside the square are line 31 (2659,9548 = 35,12) only; line 16 (2642,9518) is outside (z 9518 < 9536). Numbers checked: 4 (mossgiant4 name), 14 (289 rows), 35,12, line 31, 1 (Void count). Mapsquare base 2624,9536 inferred from Void coordinates. Void is later code, not dated; no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wild-dog"
+claim_hash = "9f15a8057e"
+result = "ok"
+detail = "Void: brimhaven_dungeon.npc-spawns.toml (working-tree copy) wild_dog rows in the square (x 2624-2687, z 9536-9599): lines 109 (2642,9576 = 18,40), 110 (2645,9537 = 21,1), 111 (2648,9588 = 24,52), 112 (2659,9546 = 35,10), 113 (2679,9588 = 55,52), 114 (2682,9563 = 58,27), 115 (2631,9583 L2 = 7,47), 116 (2634,9555 L2 = 10,19), 117 (2644,9567 L2 = 20,31); 9 rows. dog.npc-spawns.toml (working-tree copy) wild_dog rows in the square: lines 102 (2681,9563 = 57,27), 103 (2677,9586 = 53,50), 104 (2644,9587 = 20,51), 105 (2638,9592 L2 = 14,56), 106 (2633,9583 L2 = 9,47), 107 (2627,9545 L2 = 3,9), 131 (2672,9569 = 48,33); 7 rows. Total 16, matching the claim. All 16 tiles match, with the listed line numbers. 289 content/289/maps/n41_149.jm2 (read directly): no row named wild_dog; 10 rows named dog_wild at lines 3,4,7,11,15,17,20,24,27,36 with coordinates 0 18 40, 0 21 1, 0 24 52, 0 35 10, 0 48 33, 0 55 52, 0 58 27, 2 7 47, 2 10 19, 2 20 31. Numbers checked: 16 (Void count), 10 (289 rows), 9 and 7 (per-file counts), level 2, all tile coordinates. Mapsquare base 2624,9536 inferred from Void coordinates. Void and 289 are later code; no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wild-dog-1"
+claim_hash = "248af33ccc"
+result = "ok"
+detail = "Void: brimhaven_dungeon.npc-spawns.toml (working-tree copy) wild_dog_1 rows in the square: lines 139 (2632,9541 L2 = 8,5), 140 (2638,9575 L2 = 14,39), 141 (2639,9592 L2 = 15,56), 142 (2641,9559 L2 = 17,23); 4 rows. dog.npc-spawns.toml (working-tree copy) wild_dog_1 rows in the square: lines 132 (2657,9577 = 33,41), 133 (2643,9543 = 19,7), 134 (2658,9546 = 34,10), 135 (2636,9574 L2 = 12,38), 136 (2643,9566 L2 = 19,30), 137 (2635,9559 L2 = 11,23); 6 rows. Total 10, matching the claim. All 10 tiles match with the listed line numbers. 289 content/289/maps/n41_149.jm2 (read directly): no row named wild_dog_1; 4 rows named dog_wild_2 at lines 25 (2 8 5), 31 (2 14 39), 32 (2 15 56), 34 (2 17 23). Numbers checked: 10 (Void count), 4 (289 rows), 4 and 6 (per-file counts), level 2, all tile coordinates. Mapsquare base 2624,9536 inferred from Void coordinates. Void and 289 are later code; no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

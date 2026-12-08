@@ -1,0 +1,121 @@
+[[checks]]
+fact = "npc-chicken-daemonheim-2"
+claim_hash = "ca7a60e308"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml (working tree, commit e235f58 not separately read), line 4: chicken_daemonheim_2 at (3474,3678) -> local (18,30), in bounds. Line 3 (3426,3687) is outside x 3456-3519. Count 1, no level field. Numbers checked: 1, 18, 30, line 4 all match; bounds 3456-3519 and 3648-3711 are the square definition, not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cormorant-daemonheim"
+claim_hash = "7a956db18a"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree): line 35 cormorant_daemonheim (3492,3648) -> local (36,0); line 36 (3510,3705) -> local (54,57). Both in bounds. Line 33 (3456,3638) is excluded because z 3638 < 3648. Count 2. Numbers checked: 2, 36, 0, 54, 57, lines 35 and 36 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fremennik-shipmaster-daemonheim"
+claim_hash = "2ae0d9b5e7"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree), line 5: fremennik_shipmaster_daemonheim (3513,3694) -> local (57,46), in bounds. Count 1. Numbers checked: 1, 57, 46, line 5 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "6aa88852b7"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree), line 29: gull_wilderness (3506,3679) -> local (50,31), in bounds. Lines 27 (3477,3643) and 30 (3515,3760) are excluded by z. Count 1. Numbers checked: 1, 50, 31, line 29 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead"
+claim_hash = "7a0678d59d"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree): line 12 (3463,3671) -> local (7,23); line 13 (3456,3683) -> local (0,35); line 14 (3510,3665) -> local (54,17). All in bounds. Line 15 (3506,3731) is excluded by z. Count 3. Numbers checked: 3, 7, 23, 0, 35, 54, 17, lines 12-14 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead-2"
+claim_hash = "75dd42db8d"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree): line 18 (3472,3681) -> local (16,33); line 19 (3459,3655) -> local (3,7). Both in bounds. Line 23 (3418,3717) is excluded by x. Count 2. Numbers checked: 2, 16, 33, 3, 7, lines 18 and 19 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rook-temple-trekking"
+claim_hash = "9f39060f86"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree): line 42 (3474,3691) -> local (18,43); line 43 (3497,3697) -> local (41,49). Both in bounds. Lines 39-41 are excluded by x or z. Count 2. Numbers checked: 2, 18, 43, 41, 49, lines 42 and 43 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sonje"
+claim_hash = "d61a3391f2"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml (working tree), line 10: sonje (3501,3696) -> local (45,48), in bounds. Count 1. Numbers checked: 1, 45, 48, line 10 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-fremenik-camp-chicken-brown"
+claim_hash = "2027d41eb7"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 4: chicken_daemonheim_2 at x=3474 y=3678 -> local (18,30). No rand_fremenik_camp_chicken_brown in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-ship-horn-man-daemonheim"
+claim_hash = "9e2816f5e0"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 5: fremennik_shipmaster_daemonheim at x=3513 y=3694 -> local (57,46). No rand_ship_horn_man_daemonheim in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-cormorant"
+claim_hash = "8f9c313d96"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 35: cormorant_daemonheim at x=3492 y=3648 -> local (36,0); line 36: x=3510 y=3705 -> local (54,57). These are the only cormorant rows in the square. No rand_surface_cormorant in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-01"
+claim_hash = "9836bcef6d"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 13: listless_dead at x=3456 y=3683 -> local (0,35); line 12: x=3463 y=3671 -> local (7,23); line 14: x=3510 y=3665 -> local (54,17). No rand_surface_ghost_01 in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-02"
+claim_hash = "d399233212"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 19: listless_dead_2 at x=3459 y=3655 -> local (3,7); line 18: x=3472 y=3681 -> local (16,33). No rand_surface_ghost_02 in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-rook"
+claim_hash = "90709fb98f"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 42: rook_temple_trekking at x=3474 y=3691 -> local (18,43); line 43: x=3497 y=3697 -> local (41,49). No rand_surface_rook in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-seagull"
+claim_hash = "19f1fa07e8"
+result = "ok"
+detail = "Void daemonheim.npc-spawns.toml line 29: gull_wilderness at x=3506 y=3679 -> local (50,31). No rand_surface_seagull in the Void tree (grep no matches). Working-tree read; e235f58 not checked out (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

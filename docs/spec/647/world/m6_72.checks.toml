@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "17a5b4a04a"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from working tree; git show of e235f58 unavailable, so identity with e235f58 not confirmed): lines 176-179 are poltergeist_dungeoneering at x=423 y=4614, 4630, 4646, 4662. Mapsquare origin 384,4608 gives local 39,6 / 39,22 / 39,38 / 39,54. These are the only 4 rows in z 4608-4671 (neighbours y=4582 line 175 and y=4678 line 180 are outside). Row has no level field, so no level prefix. Numbers checked: count 4; lines 176,177,178,179; x 423; y 4614,4630,4646,4662; local 39,6,22,38,54; bounds 384/447/4608/4671 (world x 384-447, z 4608-4671 per claim). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "ac8d393383"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, lines 176-179, the only rows inside x 384-447, z 4608-4671 (checked by grep over the full file): poltergeist_dungeoneering at (423,4614), (423,4630), (423,4646), (423,4662). Local coords are (39,6), (39,22), (39,38), (39,54) after subtracting 384 and 4608. No row has a level field, so no level prefix. Grep of ~/src/void finds no 'rand_ghost_with_key' or 'with_key_ghost' anywhere. Caveat: git is unavailable in this session, so I read the working tree, not commit e235f58. The line numbers and coordinates match the claim, but I could not confirm the file is byte-identical at e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

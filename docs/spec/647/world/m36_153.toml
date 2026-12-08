@@ -55,17 +55,52 @@ kind = "cache"
 ref = "loc:crate2_old"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n36_153.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-kamen-underground-pass"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-klank-underground-pass"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-niloof-underground-pass"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-souless"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-soulless-ibans-lair"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-upassdwarf1"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-upassdwarf2"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-upassdwarf3"
+kind = "void"
+ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-bucket"
 kind = "void"
 ref = "data/area/kandarin/ardougne/underground_pass/underground_pass.item-spawns.toml@e235f58"
 
@@ -148,95 +183,103 @@ impl = "content/647/maps/l36_153.jm2:1"
 [[facts]]
 id = "npc-kamen-underground-pass"
 section = "spawns"
-claim = "Spawns of kamen_underground_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,7]"
-sources = ["void-npc"]
+claim = "Spawns of kamen_underground_pass inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,7 (line 252)]. The 289 map file for this square has no spawn named kamen_underground_pass; it has rows named upassdwarf3 (not kamen_underground_pass) at level:x,z [0:21,7] (1 rows in the file)"
+sources = ["s289-n", "void-npc-kamen-underground-pass"]
 status = "gap"
 see = "npcs/kamen_underground_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-klank-underground-pass"
 section = "spawns"
-claim = "Spawns of klank_underground_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,12]"
-sources = ["void-npc"]
+claim = "Spawns of klank_underground_pass inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,12 (line 251)]. The 289 map file for this square has no spawn named klank_underground_pass; it has rows named upassdwarf2 (not klank_underground_pass) at level:x,z [0:19,12] (1 rows in the file)"
+sources = ["s289-n", "void-npc-klank-underground-pass"]
 status = "gap"
 see = "npcs/klank_underground_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-niloof-underground-pass"
 section = "spawns"
-claim = "Spawns of niloof_underground_pass: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:11,14]"
-sources = ["void-npc"]
+claim = "Spawns of niloof_underground_pass inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,14 (line 250)]. The 289 map file for this square has no spawn named niloof_underground_pass; it has rows named upassdwarf1 (not niloof_underground_pass) at level:x,z [0:11,14] (1 rows in the file)"
+sources = ["s289-n", "void-npc-niloof-underground-pass"]
 status = "gap"
 see = "npcs/niloof_underground_pass"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-souless"
 section = "spawns"
-claim = "Spawns of souless: 647 file 23, 289 23. Tiles (level:x,z): 647 [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 +17]; 289 [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 +17]"
-sources = ["s289-n"]
+claim = "Spawns of souless inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): 289 23. Tiles: 289 level:x,z [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 +17]"
+sources = ["s289-n", "void-npc-souless"]
 status = "gap"
 see = "npcs/souless"
 impl = "content/647/maps/n36_153.jm2:1"
+note = "ours (647 spawn file, impl): 23 at [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 +17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-soulless-ibans-lair"
 section = "spawns"
-claim = "Spawns of soulless_ibans_lair: 647 file 0, Void 23. Tiles (level:x,z): 647 none; Void [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 +17]"
-sources = ["void-npc"]
+claim = "Spawns of soulless_ibans_lair inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): Void 23. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,61 (line 76) 11,59 (line 77) 14,55 (line 78) 15,60 (line 79) 18,54 (line 80) 19,51 (line 81) 19,60 (line 82) 22,56 (line 83) 27,60 (line 84) 29,59 (line 85) 30,61 (line 86) 31,55 (line 87) 34,52 (line 88) 34,59 (line 89) 36,56 (line 90) 37,60 (line 91) 38,48 (line 92) 38,49 (line 93) 39,57 (line 94) 41,59 (line 95) +3 more]. The 289 map file for this square has no spawn named soulless_ibans_lair; it has rows named souless (not soulless_ibans_lair) at level:x,z [0:9,61 0:11,59 0:14,55 0:15,60 0:18,54 0:19,51 0:19,60 0:22,56 0:27,60 0:29,59 0:30,61 0:31,55 0:34,52 0:34,59 0:36,56 0:37,60 0:38,48 0:38,49 0:39,57 0:41,59 0:42,62 0:43,62 0:44,51] (23 rows in the file)"
+sources = ["s289-n", "void-npc-soulless-ibans-lair"]
 status = "gap"
 see = "npcs/soulless_ibans_lair"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-upassdwarf1"
 section = "spawns"
-claim = "Spawns of upassdwarf1: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:11,14]; 289 [0:11,14]"
-sources = ["s289-n"]
+claim = "Spawns of upassdwarf1 inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:11,14]"
+sources = ["s289-n", "void-npc-upassdwarf1"]
 status = "gap"
 see = "npcs/upassdwarf1"
 impl = "content/647/maps/n36_153.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-upassdwarf2"
 section = "spawns"
-claim = "Spawns of upassdwarf2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:19,12]; 289 [0:19,12]"
-sources = ["s289-n"]
+claim = "Spawns of upassdwarf2 inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:19,12]"
+sources = ["s289-n", "void-npc-upassdwarf2"]
 status = "gap"
 see = "npcs/upassdwarf2"
 impl = "content/647/maps/n36_153.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-upassdwarf3"
 section = "spawns"
-claim = "Spawns of upassdwarf3: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:21,7]; 289 [0:21,7]"
-sources = ["s289-n"]
+claim = "Spawns of upassdwarf3 inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:21,7]"
+sources = ["s289-n", "void-npc-upassdwarf3"]
 status = "gap"
 see = "npcs/upassdwarf3"
 impl = "content/647/maps/n36_153.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bucket"
 section = "spawns"
-claim = "Ground spawns of bucket: 647 0, Void 1. 647 has none; Void [0:5,9] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of bucket inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [5,9 (line 3)]; Void rows give delay = 100"
+sources = ["void-item-bucket"]
 status = "gap"
 see = "items/bucket"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:5,9; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:5,9; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-bucket-empty"
 section = "spawns"
-claim = "Ground spawns of bucket_empty: 647 0, 289 1. 647 has none; 289 [0:5,9]"
+claim = "Ground spawns of bucket_empty inside this mapsquare (world x 2304-2367, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:5,9]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/bucket_empty"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:5,9"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:5,9"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

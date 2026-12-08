@@ -1,0 +1,112 @@
+[[checks]]
+fact = "npc-catablepon"
+claim_hash = "6c1be2d757"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_security/catablepon/catablepon.npc-spawns.toml lines 3-10: 8 rows id=catablepon at world (2142,5252) (2145,5252) (2145,5256) (2148,5253) (2149,5255) (2152,5251) (2153,5254) (2155,5252). Minus origin (2112,5248) gives local 30,4 33,4 33,8 36,5 37,7 40,3 41,6 43,4, matching the claim line-for-line. Count 8 matches. No level field. Bounds 2112/2175/5248/5311 are not in the file; they are the mapsquare 33,82 origin (x64) and all rows fall inside them. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-catablepon-high"
+claim_hash = "b80f38daa1"
+result = "ok"
+detail = "catablepon.npc-spawns.toml lines 15-28: 14 rows id=catablepon_high. Local coords after origin (2112,5248): line 15 51,53; 16 54,55; 17 54,58; 18 55,52; 19 57,55; 20 58,58; 21 7,48; 22 8,44; 23 8,51; 24 10,43; 25 11,54; 26 15,57; 27 17,54; 28 18,50. All 14 pairs and line numbers match; count 14 matches. No level field. Bounds not in file (mapsquare origin x64); all rows inside. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-catablepon-mid"
+claim_hash = "ec1aa23b9e"
+result = "ok"
+detail = "catablepon.npc-spawns.toml lines 11-14: 4 rows id=catablepon_mid at world (2158,5282) (2161,5281) (2162,5284) (2164,5280). Local 46,34 49,33 50,36 52,32, matching the claim; count 4 matches. Bounds not in file (mapsquare origin x64); all rows inside. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider-hard"
+claim_hash = "f63b54ac28"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml: 45 rows id=giant_spider_hard (lines 208-225 and 225-252 range, counted 17+13+15 = 45; no other giant_spider_hard rows in the file). Claim's 20 listed pairs all match: 8,27 (l225) 9,25 (l226) 11,22 (l228) 11,27 (l227) 12,24 (l230) 12,26 (l229) 13,22 (l232) 14,26 (l231) 15,24 (l233) 17,20 (l236) 17,22 (l235) 18,24 (l234) 19,19 (l237) 30,8 (l248) 31,3 (l252) 33,5 (l251) 33,58 (l208) 34,11 (l247) 34,58 (l209) 35,7 (l249); 20 + 25 more = 45 matches. No level field. Bounds not in file; all rows inside. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion-stronghold-of-security"
+claim_hash = "dc180ef71b"
+result = "ok"
+detail = "scorpion.npc-spawns.toml lines 148-153 (under 'Stronghold of Security (3rd level)'): id=scorpion_stronghold_of_security at world (2169,5288) l148, (2170,5285) l150, (2171,5280) l152, (2172,5274) l153. Local 57,40 58,37 59,32 60,26 match; count 4 matches. No level field. Bounds not in file; all rows inside. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion-stronghold-of-security-red"
+claim_hash = "4bbd4ae59a"
+result = "ok"
+detail = "scorpion.npc-spawns.toml lines 149, 151, 154, 155: id=scorpion_stronghold_of_security_red at world (2170,5277) l149, (2170,5288) l151, (2172,5283) l154, (2173,5272) l155. Local 58,29 58,40 60,35 61,24 match; count 4 matches. No level field. Bounds not in file; all rows inside. Revision e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-stronghold-of-security"
+claim_hash = "e0e8b6ac90"
+result = "ok"
+detail = "Cited void stronghold_of_security.npc-spawns.toml (working tree of ~/src/void, not checked against e235f58), lines 253-287: 35 rows with id spider_stronghold_of_security, all within x 2119-2172, z 5250-5277. Numbers checked: count 35 (lines 253-287 = 35 rows); 2112 and 5248 are 33*64 and 82*64, the square origin; 2175 and 5311 are the square's far edges (origin + 63). Local x,z = world minus (2112,5248) matches all 20 listed tiles, lines 253-272: 7,26 (253); 8,29 (254); 9,28 (255); 10,23 (256); 12,21 (257); 12,25 (258); 14,22 (259); 14,24 (260); 15,21 (261); 15,25 (262); 16,23 (263); 17,19 (264); 17,25 (265); 38,19 (266); 40,22 (267); 43,22 (268); 43,23 (269); 44,25 (270); 44,26 (271); 53,7 (272). The '+15 more' tiles are lines 273-287: 54,8; 55,3; 55,5; 55,7; 56,5; 56,8; 56,9; 57,2; 57,6; 57,7; 58,4; 58,6; 58,8; 59,5; 60,6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sos-pest-catablepon"
+claim_hash = "f388d1bb83"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_security/catablepon/catablepon.npc-spawns.toml lines 3-10 (working tree; commit e235f58 not confirmed, Bash unavailable): 8 rows id='catablepon' at world (2142,5252) (2145,5252) (2145,5256) (2148,5253) (2149,5255) (2152,5251) (2153,5254) (2155,5252). Minus base 2112,5248 gives local (30,4) (33,4) (33,8) (36,5) (37,7) (40,3) (41,6) (43,4). Numbers checked: 2112, 5248, 8 rows, lines 3-10, all 16 coordinates. No level fields. Grep for 'sos_pest' across ~/src/void: 0 hits."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-catablepon2"
+claim_hash = "4e4a9477a2"
+result = "ok"
+detail = "catablepon.npc-spawns.toml lines 11-14: 4 rows id='catablepon_mid' at world (2158,5282) (2161,5281) (2162,5284) (2164,5280). Minus base 2112,5248 gives local (46,34) (49,33) (50,36) (52,32). Numbers checked: 2112, 5248, 4 rows, lines 11-14, all 8 coordinates. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-catablepon3"
+claim_hash = "5177f7c851"
+result = "ok"
+detail = "catablepon.npc-spawns.toml lines 15-28: 14 rows id='catablepon_high', all inside the square. Local coords match the claim for every row: lines 21-28 give (7,48) (8,44) (8,51) (10,43) (11,54) (15,57) (17,54) (18,50); lines 15-20 give (51,53) (54,55) (54,58) (55,52) (57,55) (58,58). Numbers checked: 2112, 5248, 14 rows, lines 15-28, all 28 coordinates. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-giantspider1"
+claim_hash = "df211698b6"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 208-252: 45 rows id='giant_spider_hard' (grep count 45), all inside the square. Claimed rows match: line 225 (2120,5275) gives (8,27); line 226 (2121,5273) gives (9,25); line 252 (2143,5251) gives (31,3); line 208 (2145,5306) gives (33,58). Numbers checked: 2112, 5248, 45 rows, lines 208-252, 19 listed coordinates and line numbers. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-scorpion"
+claim_hash = "d1e662647d"
+result = "ok"
+detail = "scorpion/scorpion.npc-spawns.toml lines 148, 150, 152, 153 (section '# Stronghold of Security (3rd level)'): 4 rows id='scorpion_stronghold_of_security' at world (2169,5288) (2170,5285) (2171,5280) (2172,5274). Minus base 2112,5248 gives local (57,40) (58,37) (59,32) (60,26). Numbers checked: 2112, 5248, 4 rows, lines 148, 150, 152, 153, all 8 coordinates. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-scorpion2"
+claim_hash = "9e58b539e0"
+result = "ok"
+detail = "scorpion/scorpion.npc-spawns.toml lines 149, 151, 154, 155: 4 rows id='scorpion_stronghold_of_security_red' at world (2170,5277) (2170,5288) (2172,5283) (2173,5272). Minus base 2112,5248 gives local (58,29) (58,40) (60,35) (61,24). Numbers checked: 2112, 5248, 4 rows, lines 149, 151, 154, 155, all 8 coordinates. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sos-pest-spider"
+claim_hash = "0af60fd3e1"
+result = "ok"
+detail = "stronghold_of_security.npc-spawns.toml lines 253-287: 35 rows id='spider_stronghold_of_security' (grep count 35), all inside the square. Claimed rows match: line 253 (2119,5274) gives (7,26); line 265 (2129,5273) gives (17,25); line 266 (2150,5267) gives (38,19); line 272 (2165,5255) gives (53,7). Numbers checked: 2112, 5248, 35 rows, lines 253-287, the 20 listed coordinates and line numbers. No level fields. No 'sos_pest' string in ~/src/void (0 hits). Commit e235f58 not confirmed; working tree read."
+checked = "2026-12-08"
+by = "haiku-5.5"

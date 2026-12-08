@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "bf21b1b467"
+result = "ok"
+detail = "289 content/289/maps/n44_49.jm2 lines 2,18,20,22 are monkey (4): local 4,57 57,12 61,18 63,25. Matches the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "7ef8eda01c"
+result = "ok"
+detail = "289 content/289/maps/o44_49.jm2 line 1 is '0 48 59: seaweed 1' (one ground spawn at local 48,59). Matches the claimed count and tile."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-imp"
+claim_hash = "1294c7105d"
+result = "ok"
+detail = "289 content/289/maps/n44_49.jm2 lines 3,4,5,6,8,9,11,12 are imp at 0 16,34 / 16,41 / 21,48 / 25,27 / 33,50 / 34,29 / 41,43 / 43,41 (8 total, claim '289 8' and +2 = 0:41,43 0:43,41). Void void/data/area/karamja/volcano/karamja_volcano.npc-spawns.toml lines 22-29 are imp at world (2829,3176) (2831,3170) (2832,3185) (2842,3162) (2849,3162) (2849,3189) (2857,3181) (2861,3171), which minus (2816,3136) give local 13,40 / 15,34 / 16,49 / 26,26 / 33,26 / 33,53 / 41,45 / 45,35 (8 total, claim 'Void 8' and line numbers 22-29 match). Numbers checked: 8, 8, 16,34, 16,41, 21,48, 25,27, 33,50, 34,29, +2, 13,40, 15,34, 16,49, 26,26, 33,26, 33,53, 41,45, 45,35, lines 22-29. Void read from the working tree at ~/src/void, not verified against commit e235f58. Void and 289 are later code; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "c0f589d39a"
+result = "ok"
+detail = "289 n44_49.jm2 lines 7,10,13,14,15,16,17 are scorpion at 0 27,20 / 37,23 / 45,29 / 46,44 / 47,33 / 49,20 / 54,23 (7 total, claim '289 7' and +1 = 0:54,23). Void karamja_volcano Karamja Volcano scorpion rows at lines 57-63 are world (2843,3156) (2853,3159) (2861,3165) (2862,3180) (2863,3169) (2865,3156) (2870,3159), which minus (2816,3136) give local 27,20 / 37,23 / 45,29 / 46,44 / 47,33 / 49,20 / 54,23 (7 total, claim 'Void 7', line numbers 57-63 match). Numbers checked: 7, 7, 27,20, 37,23, 45,29, 46,44, 47,33, 49,20, 54,23, +1, lines 57-63. Void read from the working tree, not verified against commit e235f58. Later code; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake"
+claim_hash = "e17f52942d"
+result = "ok"
+detail = "289 n44_49.jm2 snake lines 1,19,21 = 0 3,58 / 59,28 / 63,15 (3 total, claim '289 3'). Void karamja_volcano lines 19-21 snake rows at world (2875,3164) (2879,3151) (2819,3194) = local 59,28 / 63,15 / 3,58 (3 total, claim 'Void 3', line numbers 19-21 match). Numbers checked: 3, 3, 3,58, 59,28, 63,15, lines 19-21. Void read from the working tree, not verified against commit e235f58. Later code; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stiles"
+claim_hash = "fd43827eec"
+result = "ok"
+detail = "Void karamja_volcano line 18: stiles at world (2851,3143) direction SOUTH = local 35,7, inside the square (1 total, claim 'Void 1', line 18 matches). content/289/maps/n44_49.jm2 has no stiles entry, matching the claim. Numbers checked: 1, 35,7, line 18. Void read from the working tree, not verified against commit e235f58. Later code; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "3c70ca9a52"
+result = "ok"
+detail = "Void data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58: monkey_brown rows inside x 2816-2879, z 3136-3199 are lines 37 (2873,3148 = local 57,12), 38 (2877,3154 = 61,18), 39 (2879,3161 = 63,25), 40 (2820,3193 = 4,57). That is 4 rows, all with no level field. Other monkey_brown rows fall outside the bounds. 289 content/289/maps/n44_49.jm2: monkey rows at 0 4 57 (line 2), 0 57 12 (line 18), 0 61 18 (line 20), 0 63 25 (line 22), which is 4 monkey rows in the file. grep finds no monkey_brown in the file. Void and 289 are later code, so this is judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musa-point-fish-exchanger"
+claim_hash = "4cc51c653c"
+result = "ok"
+detail = "289 content/289/maps/n44_49.jm2: no musa_point_fish_exchanger row (grep finds none). Void data/area/karamja/volcano/karamja_volcano.npc-spawns.toml@e235f58: no musa_point_fish_exchanger row; its line 18 is stiles at 2851,3143 = local 35,7 (direction SOUTH). A repo-wide grep of ~/src/void finds no musa_point_fish_exchanger string. Void and 289 are later code, so this is judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

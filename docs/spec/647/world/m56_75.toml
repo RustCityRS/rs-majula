@@ -70,7 +70,52 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-apprentice-clerval"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rm-clerval"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rm-dougal"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rm-edvin"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rm-guardian-multi"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rm-guardian-multi-post"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rune-guardian"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rune-guardian-2"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-dougal"
+kind = "void"
+ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wizard-edvin"
 kind = "void"
 ref = "data/quest/members/rune_mechanics/rune_mechanics.npc-spawns.toml@e235f58"
 
@@ -148,94 +193,104 @@ impl = "content/647/maps/l56_75.jm2:1"
 [[facts]]
 id = "npc-apprentice-clerval"
 section = "spawns"
-claim = "Spawns of apprentice_clerval: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,17]"
-sources = ["void-npc"]
+claim = "Spawns of apprentice_clerval inside this mapsquare (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,17 (line 2)]"
+sources = ["void-npc-apprentice-clerval"]
 status = "gap"
 see = "npcs/apprentice_clerval"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rm-clerval"
 section = "spawns"
-claim = "Spawns of rm_clerval: 647 file 1. Tiles (level:x,z): 647 [0:41,17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rm_clerval; it has rows named apprentice_clerval (not rm_clerval) at Void local x,z (level: prefix only where the Void row has a level field) [41,17 (line 2)]"
+sources = ["void-npc-rm-clerval"]
+status = "gap"
 see = "npcs/rm_clerval"
 impl = "content/647/maps/n56_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rm-dougal"
 section = "spawns"
-claim = "Spawns of rm_dougal: 647 file 1. Tiles (level:x,z): 647 [0:49,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rm_dougal; it has rows named wizard_dougal (not rm_dougal) at Void local x,z (level: prefix only where the Void row has a level field) [49,15 (line 3)]"
+sources = ["void-npc-rm-dougal"]
+status = "gap"
 see = "npcs/rm_dougal"
 impl = "content/647/maps/n56_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:49,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rm-edvin"
 section = "spawns"
-claim = "Spawns of rm_edvin: 647 file 1. Tiles (level:x,z): 647 [0:53,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rm_edvin; it has rows named wizard_edvin (not rm_edvin) at Void local x,z (level: prefix only where the Void row has a level field) [53,14 (line 4)]"
+sources = ["void-npc-rm-edvin"]
+status = "gap"
 see = "npcs/rm_edvin"
 impl = "content/647/maps/n56_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rm-guardian-multi"
 section = "spawns"
-claim = "Spawns of rm_guardian_multi: 647 file 1. Tiles (level:x,z): 647 [0:43,13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rm_guardian_multi; it has rows named rune_guardian (not rm_guardian_multi) at Void local x,z (level: prefix only where the Void row has a level field) [43,13 (line 5)]"
+sources = ["void-npc-rm-guardian-multi"]
+status = "gap"
 see = "npcs/rm_guardian_multi"
 impl = "content/647/maps/n56_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rm-guardian-multi-post"
 section = "spawns"
-claim = "Spawns of rm_guardian_multi_post: 647 file 1. Tiles (level:x,z): 647 [0:41,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares) have no row named rm_guardian_multi_post; it has rows named rune_guardian_2 (not rm_guardian_multi_post) at Void local x,z (level: prefix only where the Void row has a level field) [41,14 (line 6)]"
+sources = ["void-npc-rm-guardian-multi-post"]
+status = "gap"
 see = "npcs/rm_guardian_multi_post"
 impl = "content/647/maps/n56_75.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:41,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rune-guardian"
 section = "spawns"
-claim = "Spawns of rune_guardian: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,13]"
-sources = ["void-npc"]
+claim = "Spawns of rune_guardian inside this mapsquare (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,13 (line 5)]"
+sources = ["void-npc-rune-guardian"]
 status = "gap"
 see = "npcs/rune_guardian"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rune-guardian-2"
 section = "spawns"
-claim = "Spawns of rune_guardian_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:41,14]"
-sources = ["void-npc"]
+claim = "Spawns of rune_guardian_2 inside this mapsquare (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,14 (line 6)]"
+sources = ["void-npc-rune-guardian-2"]
 status = "gap"
 see = "npcs/rune_guardian_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-dougal"
 section = "spawns"
-claim = "Spawns of wizard_dougal: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:49,15]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_dougal inside this mapsquare (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [49,15 (line 3)]"
+sources = ["void-npc-wizard-dougal"]
 status = "gap"
 see = "npcs/wizard_dougal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wizard-edvin"
 section = "spawns"
-claim = "Spawns of wizard_edvin: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,14]"
-sources = ["void-npc"]
+claim = "Spawns of wizard_edvin inside this mapsquare (world x 3584-3647, z 4800-4863; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,14 (line 4)]"
+sources = ["void-npc-wizard-edvin"]
 status = "gap"
 see = "npcs/wizard_edvin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

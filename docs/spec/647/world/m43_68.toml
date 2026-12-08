@@ -30,7 +30,12 @@ kind = "cache"
 ref = "loc:gravel_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ghostly-warrior-spirit-realm"
+kind = "void"
+ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sum1-ghost-axe-warrior"
 kind = "void"
 ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
 
@@ -72,18 +77,20 @@ impl = "content/647/maps/l43_68.jm2:1"
 [[facts]]
 id = "npc-ghostly-warrior-spirit-realm"
 section = "spawns"
-claim = "Spawns of ghostly_warrior_spirit_realm: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:30,35 0:31,37 0:32,36 0:33,35 0:34,35 0:34,37 +3]"
-sources = ["void-npc"]
+claim = "Spawns of ghostly_warrior_spirit_realm inside this mapsquare (world x 2752-2815, z 4352-4415; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,35 (line 13) 31,37 (line 14) 32,36 (line 15) 33,35 (line 16) 34,35 (line 17) 34,37 (line 18) 35,36 (line 19) 36,34 (line 20) 37,36 (line 21)]"
+sources = ["void-npc-ghostly-warrior-spirit-realm"]
 status = "gap"
 see = "npcs/ghostly_warrior_spirit_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sum1-ghost-axe-warrior"
 section = "spawns"
-claim = "Spawns of sum1_ghost_axe_warrior: 647 file 9. Tiles (level:x,z): 647 [0:30,35 0:31,37 0:32,36 0:33,35 0:34,35 0:34,37 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2752-2815, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named sum1_ghost_axe_warrior; it has rows named ghostly_warrior_spirit_realm (not sum1_ghost_axe_warrior) at Void local x,z (level: prefix only where the Void row has a level field) [30,35 (line 13) 31,37 (line 14) 32,36 (line 15) 33,35 (line 16) 34,35 (line 17) 34,37 (line 18) 35,36 (line 19) 36,34 (line 20) 37,36 (line 21)]"
+sources = ["void-npc-sum1-ghost-axe-warrior"]
+status = "gap"
 see = "npcs/sum1_ghost_axe_warrior"
 impl = "content/647/maps/n43_68.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:30,35 0:31,37 0:32,36 0:33,35 0:34,35 0:34,37 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

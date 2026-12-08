@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-cormorant-daemonheim"
+claim_hash = "3e85ba685f"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml line 32 (working-tree copy; blob at e235f58 not verified, Bash unavailable): { id = \"cormorant_daemonheim\", x = 3453, y = 3791, members = true }. Only cormorant_daemonheim row inside x 3392-3455, z 3776-3839 (other rows at lines 31, 33-38 fall outside). Local = (3453-3392, 3791-3776) = (61, 15). Count 1 matches. Row has no level field, so no level prefix. Numbers: 3392/3455/3776/3839 are square bounds from the task, not in the source; 61 and 15 are derived by subtraction, not literal in the source; 1 is a count of one row; line 32 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-surface-cormorant"
+claim_hash = "403491646f"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml (working tree; commit e235f58 not verified, Bash disabled): the spawns list has no rand_surface_cormorant row, and a repo-wide search of void/data finds no 'rand_surface' at all. Rows named cormorant_daemonheim are at lines 31-38. Only line 32 (x=3453, y=3791, members=true) falls in x 3392-3455, z 3776-3839; line 31 (3393,3774) has z below 3776 and the others have x outside the range. Local coords: 3453-3392=61, 3791-3776=15, so [61,15] matches. The file has no level fields, so no level prefix. Numbers: 3453 and 3791 are in the file (line 32); 61, 15 and line 32 are derived/confirmed from it; 3392, 3455, 3776 and 3839 are the square bounds supplied in the brief and are not in the file, used only as the filter, and none differ from the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

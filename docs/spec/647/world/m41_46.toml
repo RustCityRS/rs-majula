@@ -60,7 +60,32 @@ kind = "289"
 ref = "content/289/maps/n41_46.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-100-jubbly-multi-boat-feldip"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-100-rantz-multi-npc"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ogre-boat-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rantz-feldip-hills"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rantz-feldip-hills-2"
+kind = "void"
+ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thchomp-rantz-multi"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/feldip_hills.npc-spawns.toml@e235f58"
 
@@ -70,7 +95,7 @@ kind = "289"
 ref = "content/289/maps/o41_46.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-equa-leaves"
 kind = "void"
 ref = "data/area/kandarin/feldip_hills/feldip_hills.item-spawns.toml@e235f58"
 
@@ -148,76 +173,82 @@ impl = "content/647/maps/l41_46.jm2:1"
 [[facts]]
 id = "npc-100-jubbly-multi-boat-feldip"
 section = "spawns"
-claim = "Spawns of 100_jubbly_multi_boat_feldip: 647 file 1. Tiles (level:x,z): 647 [0:31,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 100_jubbly_multi_boat_feldip. Void's spawn rows for this square have no row named 100_jubbly_multi_boat_feldip; it has rows named ogre_boat_feldip_hills (not 100_jubbly_multi_boat_feldip) at Void local x,z (level: prefix only where the Void row has a level field) [31,20 (line 96)]"
+sources = ["s289-n", "void-npc-100-jubbly-multi-boat-feldip"]
 status = "gap"
 see = "npcs/100_jubbly_multi_boat_feldip"
 impl = "content/647/maps/n41_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-100-rantz-multi-npc"
 section = "spawns"
-claim = "Spawns of 100_rantz_multi_npc: 647 file 1. Tiles (level:x,z): 647 [0:27,18]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named 100_rantz_multi_npc. Void's spawn rows for this square have no row named 100_rantz_multi_npc; it has rows named rantz_feldip_hills (not 100_rantz_multi_npc) at Void local x,z (level: prefix only where the Void row has a level field) [27,18 (line 97)]"
+sources = ["s289-n", "void-npc-100-rantz-multi-npc"]
 status = "gap"
 see = "npcs/100_rantz_multi_npc"
 impl = "content/647/maps/n41_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ogre-boat-feldip-hills"
 section = "spawns"
-claim = "Spawns of ogre_boat_feldip_hills: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,20]"
-sources = ["void-npc"]
+claim = "Spawns of ogre_boat_feldip_hills inside this mapsquare (world x 2624-2687, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,20 (line 96)]. The 289 map file for this square has no spawn named ogre_boat_feldip_hills"
+sources = ["s289-n", "void-npc-ogre-boat-feldip-hills"]
 status = "gap"
 see = "npcs/ogre_boat_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rantz"
 section = "spawns"
-claim = "Spawns of rantz: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:6,37]"
+claim = "Spawns of rantz inside this mapsquare (world x 2624-2687, z 2944-3007; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:6,37]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/rantz"
-note = "IMPL GAP: 289 spawns not in 647: 0:6,37"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:6,37"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rantz-feldip-hills"
 section = "spawns"
-claim = "Spawns of rantz_feldip_hills: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,18]"
-sources = ["void-npc"]
+claim = "Spawns of rantz_feldip_hills inside this mapsquare (world x 2624-2687, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,18 (line 97)]. The 289 map file for this square has no spawn named rantz_feldip_hills"
+sources = ["s289-n", "void-npc-rantz-feldip-hills"]
 status = "gap"
 see = "npcs/rantz_feldip_hills"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rantz-feldip-hills-2"
 section = "spawns"
-claim = "Spawns of rantz_feldip_hills_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:6,37]"
-sources = ["void-npc"]
+claim = "Spawns of rantz_feldip_hills_2 inside this mapsquare (world x 2624-2687, z 2944-3007; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,37 (line 218)]. The 289 map file for this square has no spawn named rantz_feldip_hills_2; it has rows named rantz (not rantz_feldip_hills_2) at level:x,z [0:6,37] (1 rows in the file)"
+sources = ["s289-n", "void-npc-rantz-feldip-hills-2"]
 status = "gap"
 see = "npcs/rantz_feldip_hills_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thchomp-rantz-multi"
 section = "spawns"
-claim = "Spawns of thchomp_rantz_multi: 647 file 1. Tiles (level:x,z): 647 [0:6,37]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named thchomp_rantz_multi; it has rows named rantz (not thchomp_rantz_multi) at level:x,z [0:6,37] (1 rows in the file). Void's spawn rows for this square have no row named thchomp_rantz_multi; it has rows named rantz_feldip_hills_2 (not thchomp_rantz_multi) at Void local x,z (level: prefix only where the Void row has a level field) [6,37 (line 218)]"
+sources = ["s289-n", "void-npc-thchomp-rantz-multi"]
 status = "gap"
 see = "npcs/thchomp_rantz_multi"
 impl = "content/647/maps/n41_46.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:6,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-equa-leaves"
 section = "spawns"
-claim = "Ground spawns of equa_leaves: 647 0, 289 3, Void 3. 647 has none; 289 [0:15,8 0:24,19 0:25,12]; Void [0:15,8 0:24,19 0:25,12] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of equa_leaves inside this mapsquare (world x 2624-2687, z 2944-3007; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:15,8 0:24,19 0:25,12]; Void local x,z (level: prefix only where the Void row has a level field) [15,8 (line 24) 24,19 (line 25) 25,12 (line 26)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-equa-leaves"]
 status = "gap"
 see = "items/equa_leaves"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:15,8 0:24,19 0:25,12"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:15,8 0:24,19 0:25,12"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

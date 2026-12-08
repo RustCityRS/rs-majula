@@ -20,12 +20,52 @@ kind = "cache"
 ref = "loc:ahoy_skeleton_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-blue-dragon"
 kind = "void"
 ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-blue-dragon2"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon3"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon4"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon5"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon-ocean"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon-purple"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon-sky"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-blue-dragon-turquoise"
+kind = "void"
+ref = "data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-blue-dragon-scale"
 kind = "void"
 ref = "data/area/asgarnia/taverley/dungeon/resource_dungeon/taverley_blue_dragons_resource_dungeon.item-spawns.toml@e235f58"
 
@@ -49,95 +89,104 @@ impl = "content/647/maps/l15_70.jm2:1"
 [[facts]]
 id = "npc-blue-dragon"
 section = "spawns"
-claim = "Spawns of blue_dragon: 647 file 2, Void 2. Tiles (level:x,z): 647 [0:19,26 0:49,51]; Void [0:19,26 0:49,51]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,26 (line 43) 49,51 (line 47)]"
+sources = ["void-npc-blue-dragon"]
 status = "gap"
 see = "npcs/blue_dragon"
 impl = "content/647/maps/n15_70.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:19,26 0:49,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon2"
 section = "spawns"
-claim = "Spawns of blue_dragon2: 647 file 1. Tiles (level:x,z): 647 [0:53,38]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named blue_dragon2; it has rows named blue_dragon_ocean (not blue_dragon2) at Void local x,z (level: prefix only where the Void row has a level field) [53,38 (line 48)]"
+sources = ["void-npc-blue-dragon2"]
+status = "gap"
 see = "npcs/blue_dragon2"
 impl = "content/647/maps/n15_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,38]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-blue-dragon3"
 section = "spawns"
-claim = "Spawns of blue_dragon3: 647 file 2. Tiles (level:x,z): 647 [0:7,18 0:35,23]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named blue_dragon3; it has rows named blue_dragon_purple (not blue_dragon3) at Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 41) 35,23 (line 46)]"
+sources = ["void-npc-blue-dragon3"]
+status = "gap"
 see = "npcs/blue_dragon3"
 impl = "content/647/maps/n15_70.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:7,18 0:35,23]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-blue-dragon4"
 section = "spawns"
-claim = "Spawns of blue_dragon4: 647 file 2. Tiles (level:x,z): 647 [0:15,14 0:34,14]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named blue_dragon4; it has rows named blue_dragon_turquoise (not blue_dragon4) at Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 42) 34,14 (line 45)]"
+sources = ["void-npc-blue-dragon4"]
+status = "gap"
 see = "npcs/blue_dragon4"
 impl = "content/647/maps/n15_70.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:15,14 0:34,14]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-blue-dragon5"
 section = "spawns"
-claim = "Spawns of blue_dragon5: 647 file 1. Tiles (level:x,z): 647 [0:27,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named blue_dragon5; it has rows named blue_dragon_sky (not blue_dragon5) at Void local x,z (level: prefix only where the Void row has a level field) [27,9 (line 44)]"
+sources = ["void-npc-blue-dragon5"]
+status = "gap"
 see = "npcs/blue_dragon5"
 impl = "content/647/maps/n15_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:27,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-blue-dragon-ocean"
 section = "spawns"
-claim = "Spawns of blue_dragon_ocean: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,38]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon_ocean inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,38 (line 48)]"
+sources = ["void-npc-blue-dragon-ocean"]
 status = "gap"
 see = "npcs/blue_dragon_ocean"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon-purple"
 section = "spawns"
-claim = "Spawns of blue_dragon_purple: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:7,18 0:35,23]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon_purple inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,18 (line 41) 35,23 (line 46)]"
+sources = ["void-npc-blue-dragon-purple"]
 status = "gap"
 see = "npcs/blue_dragon_purple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon-sky"
 section = "spawns"
-claim = "Spawns of blue_dragon_sky: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:27,9]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon_sky inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,9 (line 44)]"
+sources = ["void-npc-blue-dragon-sky"]
 status = "gap"
 see = "npcs/blue_dragon_sky"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-blue-dragon-turquoise"
 section = "spawns"
-claim = "Spawns of blue_dragon_turquoise: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:15,14 0:34,14]"
-sources = ["void-npc"]
+claim = "Spawns of blue_dragon_turquoise inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,14 (line 42) 34,14 (line 45)]"
+sources = ["void-npc-blue-dragon-turquoise"]
 status = "gap"
 see = "npcs/blue_dragon_turquoise"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-blue-dragon-scale"
 section = "spawns"
-claim = "Ground spawns of blue_dragon_scale: 647 0, Void 11. 647 has none; Void [0:17,21 0:18,24 0:20,13 0:20,19 0:21,16 0:21,25 +5] respawn delay 25 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of blue_dragon_scale inside this mapsquare (world x 960-1023, z 4480-4543; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,21 (line 8) 18,24 (line 9) 20,13 (line 5) 20,19 (line 7) 21,16 (line 6) 21,25 (line 10) 23,12 (line 4) 24,13 (line 3) 26,15 (line 2) 26,22 (line 11) 27,20 (line 12)]; Void rows give delay = 25"
+sources = ["void-item-blue-dragon-scale"]
 status = "gap"
 see = "items/blue_dragon_scale"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:17,21 0:18,24 0:20,13 0:20,19 0:21,16 0:21,25 +5"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:17,21 0:18,24 0:20,13 0:20,19 0:21,16 0:21,25 +5"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

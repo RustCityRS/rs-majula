@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-black-knight-doorkeeper"
+claim_hash = "befed0daa0"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 4: { id = 'black_knight_doorkeeper', x = 4380, y = 5654 }, one row. Local = 4380-4352 = 28, 5654-5632 = 22. Bounds 4352-4415 / 5632-5695 contain it. Claim numbers: 1, 28, 22, line 4, bounds 4352/4415/5632/5695 all match. Void is later code: this confirms the code has the spawn, not that it existed by 2011-05-23. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight-guardian-kinshra-workshop"
+claim_hash = "2e6b57f433"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 9: { id = 'black_knight_guardian_kinshra_workshop', x = 4379, y = 5675 }, one row. Local = 4379-4352 = 27, 5675-5632 = 43. Claim numbers: 1, 27, 43, line 9 all match. Void is later code: code check only, not a 2011 source. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight-guardian-kinshra-workshop-2"
+claim_hash = "09d0ab9363"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 10: { id = 'black_knight_guardian_kinshra_workshop_2', x = 4382, y = 5675 }, one row. Local = 4382-4352 = 30, 5675-5632 = 43. Claim numbers: 1, 30, 43, line 10 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-kinshra-workshop"
+claim_hash = "e6821f0d2e"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 2: { id = 'captain_korasi_kinshra_workshop', x = 4384, y = 5644 }, one row. Local = 4384-4352 = 32, 5644-5632 = 12. Claim numbers: 1, 32, 12, line 2 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-indentured-worker-kinshra-workshop"
+claim_hash = "3c5a73a717"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 5: { id = 'indentured_worker_kinshra_workshop', x = 4376, y = 5666 }, one row (the _2 and _3 ids are separate rows). Local = 4376-4352 = 24, 5666-5632 = 34. Claim numbers: 1, 24, 34, line 5 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-indentured-worker-kinshra-workshop-2"
+claim_hash = "9e2c564d66"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 6: { id = 'indentured_worker_kinshra_workshop_2', x = 4376, y = 5664 }, one row. Local = 4376-4352 = 24, 5664-5632 = 32. Claim numbers: 1, 24, 32, line 6 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-indentured-worker-kinshra-workshop-3"
+claim_hash = "6356455b5b"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 7: { id = 'indentured_worker_kinshra_workshop_3', x = 4385, y = 5664 } = local 33,32; line 8: same id, x = 4385, y = 5666 = local 33,34. Two rows. Claim numbers: 2, 33, 32, 33, 34, lines 7 and 8 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-kinshra-workshop"
+claim_hash = "2a5e3c0463"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml line 3: { id = 'jessika_kinshra_workshop', x = 4383, y = 5644 }, one row. Local = 4383-4352 = 31, 5644-5632 = 12. Claim numbers: 1, 31, 12, line 3 all match. Void is later code: code check only. Read from working tree; ref e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-vkq2-doorkeeper"
+claim_hash = "53974b3803"
+result = "ok"
+detail = "Void data/area/asgarnia/black_knights_fortress/kinshra_workshop/kinshra_workshop.npc-spawns.toml (working-tree copy, not confirmed at e235f58) line 4: { id = \"black_knight_doorkeeper\", x = 4380, y = 5654 } -> local 28,22. No vkq2_* row in the file. Numbers checked: 28,22 (4380-4352, 5654-5632), line 4; bounds 4352/4415/5632/5695 are the square origin, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-jessika-antechamber"
+claim_hash = "72e94d9f7c"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 3: { id = \"jessika_kinshra_workshop\", x = 4383, y = 5644 } -> local 31,12. No vkq2_* row. Numbers checked: 31,12 (4383-4352, 5644-5632), line 3; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-kinshra-guardian"
+claim_hash = "c8998dafb9"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 9: { id = \"black_knight_guardian_kinshra_workshop\", x = 4379, y = 5675 } -> local 27,43. No vkq2_* row. Numbers checked: 27,43 (4379-4352, 5675-5632), line 9; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-kinshra-guardian-auto"
+claim_hash = "bfa37b0b70"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 10: { id = \"black_knight_guardian_kinshra_workshop_2\", x = 4382, y = 5675 } -> local 30,43. No vkq2_* row. Numbers checked: 30,43 (4382-4352, 5675-5632), line 10; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-korasi-antechamber"
+claim_hash = "dd99bbc38f"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 2: { id = \"captain_korasi_kinshra_workshop\", x = 4384, y = 5644 } -> local 32,12. No vkq2_* row. Numbers checked: 32,12 (4384-4352, 5644-5632), line 2; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-workshopworker"
+claim_hash = "9e4c604ec7"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 5: { id = \"indentured_worker_kinshra_workshop\", x = 4376, y = 5666 } -> local 24,34. No vkq2_* row. Numbers checked: 24,34 (4376-4352, 5666-5632), line 5; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-workshopworker2"
+claim_hash = "65fc714d60"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 6: { id = \"indentured_worker_kinshra_workshop_2\", x = 4376, y = 5664 } -> local 24,32. No vkq2_* row. Numbers checked: 24,32 (4376-4352, 5664-5632), line 6; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-workshopworker3"
+claim_hash = "7fae3a2b8a"
+result = "ok"
+detail = "Void kinshra_workshop.npc-spawns.toml (working-tree copy) line 7: { id = \"indentured_worker_kinshra_workshop_3\", x = 4385, y = 5664 } -> local 33,32; line 8: same id, x = 4385, y = 5666 -> local 33,34. No vkq2_* row. Numbers checked: 33,32 / 33,34 (4385-4352, 5664/5666-5632), lines 7 and 8; bounds derived as above."
+checked = "2026-12-08"
+by = "haiku-5.5"

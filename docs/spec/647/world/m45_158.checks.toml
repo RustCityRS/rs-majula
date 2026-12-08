@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-4"
+claim_hash = "ee6ebedbb4"
+result = "ok"
+detail = "Void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml (working tree, not commit e235f58), line 132: cart_conductor_keldagrim_4 at x=2906, y=10171 -> local [26,59], inside the square. Line 133 is also cart_conductor_keldagrim_4 but at x=2925, y=10180, z is outside 10112-10175, so it is excluded. Numbers: square bounds 2880-2943 and 10112-10175 (given); local 26 = 2906-2880, local 59 = 10171-10112; line 132; count 1 inside the square. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-keldagrim-6"
+claim_hash = "3fdb6357ee"
+result = "ok"
+detail = "Void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml (working tree, not commit e235f58), line 162: cart_conductor_keldagrim_6 at x=2922, y=10166 -> local [42,54], inside the square. It is the only cart_conductor_keldagrim_6 row. Numbers: local 42 = 2922-2880, local 54 = 10166-10112; line 162; count 1 inside the square. All match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-cart-conductor-2183"
+claim_hash = "d67102cf42"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml (read from ~/src/void working tree, not pinned to e235f58): Grep for cart_conductor_2183 across all of ~/src/void finds no match, so no row has that name. Rows in the square that are named cart_conductor_keldagrim_*: line 132 { id = \"cart_conductor_keldagrim_4\", x = 2906, y = 10171 } = local [26,59] against origin 2880,10112 (matches the claim); line 133 is also cart_conductor_keldagrim_4 at 2925,10180, which is outside this square (z 68 local). Numbers in the claim: 2183 (fact name, absence confirmed), 26 and 59 (2906-2880, 10171-10112, match), 132 (line number, matches), 4 (matches the _4 suffix). The square bounds 2880/2943/10112/10175 come from the task header and do not appear as row values in the file. Not source-late: Void is later code, cited for the gap."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cart-conductor-2409"
+claim_hash = "8b140af7ee"
+result = "ok"
+detail = "void data/area/fremennik_province/keldagrim/keldagrim.npc-spawns.toml (read from ~/src/void working tree, not pinned to e235f58): Grep for cart_conductor_2409 across all of ~/src/void finds no match, so no row has that name. Row at line 162 { id = \"cart_conductor_keldagrim_6\", x = 2922, y = 10166 } = local [42,54] against origin 2880,10112 (matches the claim). Numbers in the claim: 2409 (fact name, absence confirmed), 42 and 54 (2922-2880, 10166-10112, match), 162 (line number, matches), 6 (matches the _6 suffix). The square bounds come from the task header and do not appear as row values in the file. Not source-late: Void is later code, cited for the gap."
+checked = "2026-12-08"
+by = "haiku-5.5"

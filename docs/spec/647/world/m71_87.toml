@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-captain-korasi-vallutas-den"
+kind = "void"
+ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-commodore-tyr-vallutas-den"
+kind = "void"
+ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-valluta"
+kind = "void"
+ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq3-guardian"
+kind = "void"
+ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq3-survivor-chamber"
+kind = "void"
+ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vkq3-tyr-chamber-multi"
 kind = "void"
 ref = "data/quest/members/void_stares_back/vallutas_den/vallutas_den.npc-spawns.toml@e235f58"
 
@@ -44,56 +69,62 @@ impl = "content/647/maps/l71_87.jm2:1"
 [[facts]]
 id = "npc-captain-korasi-vallutas-den"
 section = "spawns"
-claim = "Spawns of captain_korasi_vallutas_den: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,32]"
-sources = ["void-npc"]
+claim = "Spawns of captain_korasi_vallutas_den inside this mapsquare (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,32 (line 2)]"
+sources = ["void-npc-captain-korasi-vallutas-den"]
 status = "gap"
 see = "npcs/captain_korasi_vallutas_den"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-commodore-tyr-vallutas-den"
 section = "spawns"
-claim = "Spawns of commodore_tyr_vallutas_den: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,32]"
-sources = ["void-npc"]
+claim = "Spawns of commodore_tyr_vallutas_den inside this mapsquare (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,32 (line 3)]"
+sources = ["void-npc-commodore-tyr-vallutas-den"]
 status = "gap"
 see = "npcs/commodore_tyr_vallutas_den"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-valluta"
 section = "spawns"
-claim = "Spawns of valluta: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,20]"
-sources = ["void-npc"]
+claim = "Spawns of valluta inside this mapsquare (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,20 (line 5)]"
+sources = ["void-npc-valluta"]
 status = "gap"
 see = "npcs/valluta"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vkq3-guardian"
 section = "spawns"
-claim = "Spawns of vkq3_guardian: 647 file 1. Tiles (level:x,z): 647 [0:21,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named vkq3_guardian; it has rows named valluta (not vkq3_guardian) at Void local x,z (level: prefix only where the Void row has a level field) [21,20 (line 5)]"
+sources = ["void-npc-vkq3-guardian"]
+status = "gap"
 see = "npcs/vkq3_guardian"
 impl = "content/647/maps/n71_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq3-survivor-chamber"
 section = "spawns"
-claim = "Spawns of vkq3_survivor_chamber: 647 file 1. Tiles (level:x,z): 647 [0:33,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named vkq3_survivor_chamber; it has rows named captain_korasi_vallutas_den (not vkq3_survivor_chamber) at Void local x,z (level: prefix only where the Void row has a level field) [33,32 (line 2)]"
+sources = ["void-npc-vkq3-survivor-chamber"]
+status = "gap"
 see = "npcs/vkq3_survivor_chamber"
 impl = "content/647/maps/n71_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-vkq3-tyr-chamber-multi"
 section = "spawns"
-claim = "Spawns of vkq3_tyr_chamber_multi: 647 file 1. Tiles (level:x,z): 647 [0:31,32]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4544-4607, z 5568-5631; Void rows outside these bounds belong to other squares) have no row named vkq3_tyr_chamber_multi; it has rows named commodore_tyr_vallutas_den (not vkq3_tyr_chamber_multi) at Void local x,z (level: prefix only where the Void row has a level field) [31,32 (line 3)]"
+sources = ["void-npc-vkq3-tyr-chamber-multi"]
+status = "gap"
 see = "npcs/vkq3_tyr_chamber_multi"
 impl = "content/647/maps/n71_87.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,32]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -60,7 +60,117 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-commander-zilyana"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-ancient-hellhound"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-ancient-saradomin-wizard"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-ancient-werewolf1"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-ancient-werewolf2"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-saradomin-knight-1"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-saradomin-knight-2"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-spiritual-saradomin-mage"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-spiritual-saradomin-ranger"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-godwars-spiritual-saradomin-warrior"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gorak-6218"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gorak-god-wars"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hellhound-god-wars"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icefiend"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-icefiend-god-wars"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-knight-of-saradomin"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-knight-of-saradomin-female"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-saradomin-priest"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spiritual-mage-saradomin"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spiritual-ranger-saradomin"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spiritual-warrior-saradomin"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-god-wars"
+kind = "void"
+ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-werewolf-god-wars-male"
 kind = "void"
 ref = "data/area/troll_country/god_wars_dungeon/god_wars_dungeon.npc-spawns.toml@e235f58"
 
@@ -120,218 +230,241 @@ impl = "content/647/maps/l45_82.jm2:1"
 [[facts]]
 id = "npc-commander-zilyana"
 section = "spawns"
-claim = "Spawns of commander_zilyana: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:19,17]; Void [0:19,17]"
-sources = ["void-npc"]
+claim = "Spawns of commander_zilyana inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,17 (line 166)]"
+sources = ["void-npc-commander-zilyana"]
 status = "gap"
 see = "npcs/commander_zilyana"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:19,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-godwars-ancient-hellhound"
 section = "spawns"
-claim = "Spawns of godwars_ancient_hellhound: 647 file 1. Tiles (level:x,z): 647 [2:12,54]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_ancient_hellhound; it has rows named hellhound_god_wars (not godwars_ancient_hellhound) at Void local x,z (level: prefix only where the Void row has a level field) [2:12,54 (line 361)]"
+sources = ["void-npc-godwars-ancient-hellhound"]
+status = "gap"
 see = "npcs/godwars_ancient_hellhound"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [2:12,54]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-ancient-saradomin-wizard"
 section = "spawns"
-claim = "Spawns of godwars_ancient_saradomin_wizard: 647 file 8. Tiles (level:x,z): 647 [2:1,39 2:3,60 2:6,36 2:8,42 2:10,56 2:19,47 +2]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_ancient_saradomin_wizard; it has rows named saradomin_priest (not godwars_ancient_saradomin_wizard) at Void local x,z (level: prefix only where the Void row has a level field) [2:1,39 (line 240) 2:3,60 (line 241) 2:6,36 (line 242) 2:8,42 (line 243) 2:10,56 (line 244) 2:19,47 (line 245) 2:22,52 (line 246) 2:28,51 (line 247)]"
+sources = ["void-npc-godwars-ancient-saradomin-wizard"]
+status = "gap"
 see = "npcs/godwars_ancient_saradomin_wizard"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 8 at [2:1,39 2:3,60 2:6,36 2:8,42 2:10,56 2:19,47 +2]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-ancient-werewolf1"
 section = "spawns"
-claim = "Spawns of godwars_ancient_werewolf1: 647 file 2. Tiles (level:x,z): 647 [0:35,21 2:11,37]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_ancient_werewolf1; it has rows named werewolf_god_wars (not godwars_ancient_werewolf1) at Void local x,z (level: prefix only where the Void row has a level field) [35,21 (line 336) 2:11,37 (line 333)]"
+sources = ["void-npc-godwars-ancient-werewolf1"]
+status = "gap"
 see = "npcs/godwars_ancient_werewolf1"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:35,21 2:11,37]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-ancient-werewolf2"
 section = "spawns"
-claim = "Spawns of godwars_ancient_werewolf2: 647 file 5. Tiles (level:x,z): 647 [1:39,45 1:45,47 1:47,39 2:4,47 2:29,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_ancient_werewolf2; it has rows named werewolf_god_wars_male (not godwars_ancient_werewolf2) at Void local x,z (level: prefix only where the Void row has a level field) [1:39,45 (line 335) 1:45,47 (line 337) 1:47,39 (line 338) 2:4,47 (line 332) 2:29,49 (line 334)]"
+sources = ["void-npc-godwars-ancient-werewolf2"]
+status = "gap"
 see = "npcs/godwars_ancient_werewolf2"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:39,45 1:45,47 1:47,39 2:4,47 2:29,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-saradomin-knight-1"
 section = "spawns"
-claim = "Spawns of godwars_saradomin_knight_1: 647 file 6. Tiles (level:x,z): 647 [0:38,23 1:38,45 2:3,39 2:11,44 2:14,50 2:19,56]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_saradomin_knight_1; it has rows named knight_of_saradomin (not godwars_saradomin_knight_1) at Void local x,z (level: prefix only where the Void row has a level field) [38,23 (line 236) 1:38,45 (line 235) 2:3,39 (line 225) 2:11,44 (line 228) 2:14,50 (line 230) 2:19,56 (line 232)]"
+sources = ["void-npc-godwars-saradomin-knight-1"]
+status = "gap"
 see = "npcs/godwars_saradomin_knight_1"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:38,23 1:38,45 2:3,39 2:11,44 2:14,50 2:19,56]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-saradomin-knight-2"
 section = "spawns"
-claim = "Spawns of godwars_saradomin_knight_2: 647 file 9. Tiles (level:x,z): 647 [1:37,36 1:43,41 1:43,47 1:51,45 2:6,43 2:6,53 +3]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_saradomin_knight_2; it has rows named knight_of_saradomin_female (not godwars_saradomin_knight_2) at Void local x,z (level: prefix only where the Void row has a level field) [1:37,36 (line 234) 1:43,41 (line 237) 1:43,47 (line 238) 1:51,45 (line 239) 2:6,43 (line 226) 2:6,53 (line 227) 2:11,49 (line 229) 2:19,39 (line 231) 2:27,53 (line 233)]"
+sources = ["void-npc-godwars-saradomin-knight-2"]
+status = "gap"
 see = "npcs/godwars_saradomin_knight_2"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [1:37,36 1:43,41 1:43,47 1:51,45 2:6,43 2:6,53 +3]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-spiritual-saradomin-mage"
 section = "spawns"
-claim = "Spawns of godwars_spiritual_saradomin_mage: 647 file 19. Tiles (level:x,z): 647 [0:30,19 0:32,21 1:36,40 1:40,31 1:43,49 1:44,38 +13]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_spiritual_saradomin_mage; it has rows named spiritual_mage_saradomin (not godwars_spiritual_saradomin_mage) at Void local x,z (level: prefix only where the Void row has a level field) [30,19 (line 194) 32,21 (line 191) 1:36,40 (line 192) 1:40,31 (line 193) 1:43,49 (line 195) 1:44,38 (line 196) 1:44,44 (line 197) 1:46,37 (line 198) 1:48,41 (line 199) 1:48,46 (line 200) 1:49,45 (line 201) 2:1,44 (line 183) 2:3,55 (line 184) 2:7,63 (line 185) 2:10,35 (line 186) 2:17,39 (line 187) 2:18,59 (line 188) 2:23,44 (line 189) 2:25,54 (line 190)]"
+sources = ["void-npc-godwars-spiritual-saradomin-mage"]
+status = "gap"
 see = "npcs/godwars_spiritual_saradomin_mage"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 19 at [0:30,19 0:32,21 1:36,40 1:40,31 1:43,49 1:44,38 +13]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-spiritual-saradomin-ranger"
 section = "spawns"
-claim = "Spawns of godwars_spiritual_saradomin_ranger: 647 file 16. Tiles (level:x,z): 647 [0:35,19 1:39,41 1:41,37 1:41,50 1:47,43 1:47,45 +10]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_spiritual_saradomin_ranger; it has rows named spiritual_ranger_saradomin (not godwars_spiritual_saradomin_ranger) at Void local x,z (level: prefix only where the Void row has a level field) [35,19 (line 177) 1:39,41 (line 178) 1:41,37 (line 179) 1:41,50 (line 180) 1:47,43 (line 181) 1:47,45 (line 182) 2:1,33 (line 167) 2:3,37 (line 168) 2:4,49 (line 169) 2:8,47 (line 170) 2:8,52 (line 171) 2:11,39 (line 172) 2:11,61 (line 173) 2:16,49 (line 174) 2:16,55 (line 175) 2:30,51 (line 176)]"
+sources = ["void-npc-godwars-spiritual-saradomin-ranger"]
+status = "gap"
 see = "npcs/godwars_spiritual_saradomin_ranger"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 16 at [0:35,19 1:39,41 1:41,37 1:41,50 1:47,43 1:47,45 +10]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-godwars-spiritual-saradomin-warrior"
 section = "spawns"
-claim = "Spawns of godwars_spiritual_saradomin_warrior: 647 file 23. Tiles (level:x,z): 647 [0:33,19 1:38,38 1:39,48 1:40,33 1:41,42 1:46,41 +17]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named godwars_spiritual_saradomin_warrior; it has rows named spiritual_warrior_saradomin (not godwars_spiritual_saradomin_warrior) at Void local x,z (level: prefix only where the Void row has a level field) [33,19 (line 218) 1:38,38 (line 219) 1:39,48 (line 220) 1:40,33 (line 221) 1:41,42 (line 222) 1:46,41 (line 223) 1:50,44 (line 224) 2:0,42 (line 202) 2:0,59 (line 203) 2:1,36 (line 204) 2:2,45 (line 205) 2:4,62 (line 206) 2:5,57 (line 207) 2:6,40 (line 208) 2:6,63 (line 209) 2:8,33 (line 210) 2:16,44 (line 211) 2:17,63 (line 212) 2:18,63 (line 213) 2:20,36 (line 214) +3 more]"
+sources = ["void-npc-godwars-spiritual-saradomin-warrior"]
+status = "gap"
 see = "npcs/godwars_spiritual_saradomin_warrior"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 23 at [0:33,19 1:38,38 1:39,48 1:40,33 1:41,42 1:46,41 +17]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gorak-6218"
 section = "spawns"
-claim = "Spawns of gorak_6218: 647 file 1. Tiles (level:x,z): 647 [0:31,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named gorak_6218; it has rows named gorak_god_wars (not gorak_6218) at Void local x,z (level: prefix only where the Void row has a level field) [31,22 (line 363)]"
+sources = ["void-npc-gorak-6218"]
+status = "gap"
 see = "npcs/gorak_6218"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gorak-god-wars"
 section = "spawns"
-claim = "Spawns of gorak_god_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,22]"
-sources = ["void-npc"]
+claim = "Spawns of gorak_god_wars inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,22 (line 363)]"
+sources = ["void-npc-gorak-god-wars"]
 status = "gap"
 see = "npcs/gorak_god_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hellhound-god-wars"
 section = "spawns"
-claim = "Spawns of hellhound_god_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [2:12,54]"
-sources = ["void-npc"]
+claim = "Spawns of hellhound_god_wars inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:12,54 (line 361)]"
+sources = ["void-npc-hellhound-god-wars"]
 status = "gap"
 see = "npcs/hellhound_god_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-icefiend"
 section = "spawns"
-claim = "Spawns of icefiend: 647 file 1. Tiles (level:x,z): 647 [0:38,25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named icefiend; it has rows named icefiend_god_wars (not icefiend) at Void local x,z (level: prefix only where the Void row has a level field) [38,25 (line 288)]"
+sources = ["void-npc-icefiend"]
+status = "gap"
 see = "npcs/icefiend"
 impl = "content/647/maps/n45_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:38,25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-icefiend-god-wars"
 section = "spawns"
-claim = "Spawns of icefiend_god_wars: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,25]"
-sources = ["void-npc"]
+claim = "Spawns of icefiend_god_wars inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,25 (line 288)]"
+sources = ["void-npc-icefiend-god-wars"]
 status = "gap"
 see = "npcs/icefiend_god_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-knight-of-saradomin"
 section = "spawns"
-claim = "Spawns of knight_of_saradomin: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:38,23 1:38,45 2:3,39 2:11,44 2:14,50 2:19,56]"
-sources = ["void-npc"]
+claim = "Spawns of knight_of_saradomin inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,23 (line 236) 1:38,45 (line 235) 2:3,39 (line 225) 2:11,44 (line 228) 2:14,50 (line 230) 2:19,56 (line 232)]"
+sources = ["void-npc-knight-of-saradomin"]
 status = "gap"
 see = "npcs/knight_of_saradomin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-knight-of-saradomin-female"
 section = "spawns"
-claim = "Spawns of knight_of_saradomin_female: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [1:37,36 1:43,41 1:43,47 1:51,45 2:6,43 2:6,53 +3]"
-sources = ["void-npc"]
+claim = "Spawns of knight_of_saradomin_female inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:37,36 (line 234) 1:43,41 (line 237) 1:43,47 (line 238) 1:51,45 (line 239) 2:6,43 (line 226) 2:6,53 (line 227) 2:11,49 (line 229) 2:19,39 (line 231) 2:27,53 (line 233)]"
+sources = ["void-npc-knight-of-saradomin-female"]
 status = "gap"
 see = "npcs/knight_of_saradomin_female"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-saradomin-priest"
 section = "spawns"
-claim = "Spawns of saradomin_priest: 647 file 0, Void 8. Tiles (level:x,z): 647 none; Void [2:1,39 2:3,60 2:6,36 2:8,42 2:10,56 2:19,47 +2]"
-sources = ["void-npc"]
+claim = "Spawns of saradomin_priest inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 8. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:1,39 (line 240) 2:3,60 (line 241) 2:6,36 (line 242) 2:8,42 (line 243) 2:10,56 (line 244) 2:19,47 (line 245) 2:22,52 (line 246) 2:28,51 (line 247)]"
+sources = ["void-npc-saradomin-priest"]
 status = "gap"
 see = "npcs/saradomin_priest"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spiritual-mage-saradomin"
 section = "spawns"
-claim = "Spawns of spiritual_mage_saradomin: 647 file 0, Void 19. Tiles (level:x,z): 647 none; Void [0:30,19 0:32,21 1:36,40 1:40,31 1:43,49 1:44,38 +13]"
-sources = ["void-npc"]
+claim = "Spawns of spiritual_mage_saradomin inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 19. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,19 (line 194) 32,21 (line 191) 1:36,40 (line 192) 1:40,31 (line 193) 1:43,49 (line 195) 1:44,38 (line 196) 1:44,44 (line 197) 1:46,37 (line 198) 1:48,41 (line 199) 1:48,46 (line 200) 1:49,45 (line 201) 2:1,44 (line 183) 2:3,55 (line 184) 2:7,63 (line 185) 2:10,35 (line 186) 2:17,39 (line 187) 2:18,59 (line 188) 2:23,44 (line 189) 2:25,54 (line 190)]"
+sources = ["void-npc-spiritual-mage-saradomin"]
 status = "gap"
 see = "npcs/spiritual_mage_saradomin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spiritual-ranger-saradomin"
 section = "spawns"
-claim = "Spawns of spiritual_ranger_saradomin: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:35,19 1:39,41 1:41,37 1:41,50 1:47,43 1:47,45 +10]"
-sources = ["void-npc"]
+claim = "Spawns of spiritual_ranger_saradomin inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,19 (line 177) 1:39,41 (line 178) 1:41,37 (line 179) 1:41,50 (line 180) 1:47,43 (line 181) 1:47,45 (line 182) 2:1,33 (line 167) 2:3,37 (line 168) 2:4,49 (line 169) 2:8,47 (line 170) 2:8,52 (line 171) 2:11,39 (line 172) 2:11,61 (line 173) 2:16,49 (line 174) 2:16,55 (line 175) 2:30,51 (line 176)]"
+sources = ["void-npc-spiritual-ranger-saradomin"]
 status = "gap"
 see = "npcs/spiritual_ranger_saradomin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spiritual-warrior-saradomin"
 section = "spawns"
-claim = "Spawns of spiritual_warrior_saradomin: 647 file 0, Void 23. Tiles (level:x,z): 647 none; Void [0:33,19 1:38,38 1:39,48 1:40,33 1:41,42 1:46,41 +17]"
-sources = ["void-npc"]
+claim = "Spawns of spiritual_warrior_saradomin inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 23. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,19 (line 218) 1:38,38 (line 219) 1:39,48 (line 220) 1:40,33 (line 221) 1:41,42 (line 222) 1:46,41 (line 223) 1:50,44 (line 224) 2:0,42 (line 202) 2:0,59 (line 203) 2:1,36 (line 204) 2:2,45 (line 205) 2:4,62 (line 206) 2:5,57 (line 207) 2:6,40 (line 208) 2:6,63 (line 209) 2:8,33 (line 210) 2:16,44 (line 211) 2:17,63 (line 212) 2:18,63 (line 213) 2:20,36 (line 214) +3 more]"
+sources = ["void-npc-spiritual-warrior-saradomin"]
 status = "gap"
 see = "npcs/spiritual_warrior_saradomin"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-werewolf-god-wars"
 section = "spawns"
-claim = "Spawns of werewolf_god_wars: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:35,21 2:11,37]"
-sources = ["void-npc"]
+claim = "Spawns of werewolf_god_wars inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,21 (line 336) 2:11,37 (line 333)]"
+sources = ["void-npc-werewolf-god-wars"]
 status = "gap"
 see = "npcs/werewolf_god_wars"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-werewolf-god-wars-male"
 section = "spawns"
-claim = "Spawns of werewolf_god_wars_male: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:39,45 1:45,47 1:47,39 2:4,47 2:29,49]"
-sources = ["void-npc"]
+claim = "Spawns of werewolf_god_wars_male inside this mapsquare (world x 2880-2943, z 5248-5311; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:39,45 (line 335) 1:45,47 (line 337) 1:47,39 (line 338) 2:4,47 (line 332) 2:29,49 (line 334)]"
+sources = ["void-npc-werewolf-god-wars-male"]
 status = "gap"
 see = "npcs/werewolf_god_wars_male"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

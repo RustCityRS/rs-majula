@@ -1,0 +1,112 @@
+[[checks]]
+fact = "take-seaweed"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) lists 'On an item on the ground: Take...' and does not contradict it. Respawn time and full-inventory message are not part of the checked claim and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-vial-empty"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback 2010-01-24): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29) lists 'On an item on the ground: Take...' and does not contradict it. Respawn time and full-inventory message are not part of the checked claim and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darkbear"
+claim_hash = "e3b41fcb60"
+result = "ok"
+detail = "289 content/289/maps/n43_52.jm2 line 2: '0 57 48: darkbear', one spawn, level 0, local 57,48. Code only: no May 2011 source, so the gap stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial-empty"
+claim_hash = "8a30dce64e"
+result = "ok"
+detail = "289 content/289/maps/o43_52.jm2 lines 8-9: '0 56 15: vial_empty 1' and '0 57 14: vial_empty 1', so 2 spawns at 0:56,15 and 0:57,14. Code only: no May 2011 dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-francis"
+claim_hash = "c3a828fc8e"
+result = "ok"
+detail = "void data/area/asgarnia/entrana/entrana.npc-spawns.toml (commit e235f58) line 12: { id = francis, x = 2814, y = 3337, members = true } -> local 62,9. It is the only francis row, and 2814 is within x <= 2815. 289 content/289/maps/n43_52.jm2 has no francis. Numbers checked: Void 1, 62, 9, line 12 all match. Void code, so not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-frincos"
+claim_hash = "10972b3156"
+result = "ok"
+detail = "289 content/289/maps/n43_52.jm2 line 1: '0 56 14: frincos' (1 spawn, level 0). Void entrana.npc-spawns.toml (commit e235f58) line 28: { id = frincos, x = 2808, y = 3342 } -> local 56,14, the only frincos row. Numbers checked: 289 1, Void 1, level 0, 56, 14, line 28 all match. 289 and Void code, so not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun-monastery"
+claim_hash = "5800e2d1a1"
+result = "ok"
+detail = "void data/area/asgarnia/entrana/entrana.npc-spawns.toml (commit e235f58) line 30: { id = tool_leprechaun_monastery, x = 2812, y = 3334, members = true } -> local 60,6, the only such row in the square. 289 content/289/maps/n43_52.jm2 has no tool_leprechaun_monastery. Numbers checked: Void 1, 60, 6, line 30 all match. Void and 289 code, so not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-seaweed"
+claim_hash = "6aea260ae5"
+result = "ok"
+detail = "289 content/289/maps/o43_52.jm2 has seaweed on lines 1-7 and 10-12 (10 total; lines 8-9 are vial_empty, all level 0). The listed first six tiles match lines 1-6 (51,54; 52,52; 52,57; 53,53; 53,56; 55,56), and the remaining four are 55,58; 57,57; 57,60; 58,59. Void data/area/asgarnia/entrana/entrana.item-spawns.toml (commit e235f58) lines 5-14 hold 10 seaweed rows, and each cited line matches its tile: line 14 51,54; 13 52,52; 12 52,57; 11 53,53; 10 53,56; 9 55,56; 8 55,58; 7 57,57; 6 57,60; 5 58,59. All seaweed rows have delay = 100. Numbers checked: 289 10, Void 10, level 0, delay 100, and all tile coordinates and line numbers match. Void and 289 code, so not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial"
+claim_hash = "1c3be2a7cd"
+result = "ok"
+detail = "void data/area/asgarnia/entrana/entrana.item-spawns.toml (commit e235f58) line 3: { id = vial, x = 2808, y = 3343, delay = 100 } -> local 56,15. Line 4: { id = vial, x = 2809, y = 3342, delay = 100 } -> local 57,14. These are the only vial rows in the file. Numbers checked: Void 2, 56, 15, 57, 14, lines 3 and 4, delay 100 all match. Void code, so not date-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-auguste-entrana"
+claim_hash = "33ac5d6094"
+result = "ok"
+detail = "Void data/area/asgarnia/entrana/entrana.npc-spawns.toml line 27: { id = \"auguste_entrana\", x = 2808, y = 3355 } (no level field). Local = world minus mapsquare origin (2752, 3328): 2808-2752 = 56, 3355-3328 = 27, inside the square's bounds. Only one auguste_entrana row in the Void tree (grep), so the count is 1. Read from the working tree; could not confirm the file at commit e235f58 because Bash is disabled in this session. 289 n43_52.jm2 has frincos and darkbear only, which is consistent with the gap note. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "3826b31678"
+result = "ok"
+detail = "Quoted lines match. wiki Entrana revid 531052 (2011-05-15) line 41: 'There are 10 seaweed spawns on the north-west side of the island. The Telegrab spell is needed to reach 2 of them.' wiki Vial revid 560289 (2011-04-17) line 44: 'Two vials spawn in Frincos's Fabulous Herb Store in south-west Entrana.' Seaweed revid 552690 (2011-05-15) line 56 agrees: 10 spawns, 8 by hand and 2 by telekinetic grab. All three revids predate build 2011-05-23. Numbers 10, 2 and two all match. The wiki gives no mapsquare; the tie to (43,52) rests on the o-file header note, not on these lines."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-bear"
+claim_hash = "2030e6e10e"
+result = "ok"
+detail = "void data/entity/npc/animal/bear/bear.npc-spawns.toml line 62: { id = 'black_bear', x = 2809, y = 3376, members = true } gives local 57,48 (2809-2752, 3376-3328). It is the only black_bear row inside the square's bounds (other rows are outside x 2752-2815 / z 3328-3391). 289 content/289/maps/n43_52.jm2 line 2: '0 57 48: darkbear' (line 1 is frincos); no black_bear row in the file. Void is read at commit e235f58 (refs/heads/main). Numbers checked: 2752, 2815, 3328, 3391 (from mapsquare 43,52), 1 (count), 57, 48, line 62, level 0, 57, 48 (289 line 2), 1 row. All match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun-monk"
+claim_hash = "97b8223d70"
+result = "ok"
+detail = "289 content/289/maps/n43_52.jm2: no row named farming_tools_leprechaun_monk (rows are frincos and darkbear only). Void data/ has no row named farming_tools_leprechaun_monk. void data/area/asgarnia/entrana/entrana.npc-spawns.toml line 30: { id = 'tool_leprechaun_monastery', x = 2812, y = 3334, members = true } gives local 60,6 (2812-2752, 3334-3328). Other tool_leprechaun_monastery rows (taverley, ardougne) are outside the square. Void is read at commit e235f58 (refs/heads/main). Numbers checked: 2752, 2815, 3328, 3391, 60, 6, line 30. All match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zep-piccard"
+claim_hash = "a31782cedd"
+result = "ok"
+detail = "289 content/289/maps/n43_52.jm2: no row named zep_piccard (rows are frincos and darkbear only). Void data/ has no row named zep_piccard. void data/area/asgarnia/entrana/entrana.npc-spawns.toml line 27: { id = 'auguste_entrana', x = 2808, y = 3355 } gives local 56,27 (2808-2752, 3355-3328). Void is read at commit e235f58 (refs/heads/main). Numbers checked: 2752, 2815, 3328, 3391, 56, 27, line 27. All match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-cormorant-daemonheim"
+claim_hash = "08a8ba709a"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml, lines 37 and 38 (working tree; refs/heads/main points at e235f58, but Bash was disabled so git show could not confirm the blob at e235f58). Line 37: cormorant_daemonheim x=3505 y=3774 -> local 49,62 (3505-3456, 3774-3712). Line 38: cormorant_daemonheim x=3515 y=3747 -> local 59,35 (3515-3456, 3747-3712). Only lines 37 and 38 fall inside x 3456-3519, z 3712-3775; the other cormorant rows (lines 31-36) are outside. Numbers checked: 2 (count), 49, 62, 59, 35, lines 37 and 38, bounds 3456/3519/3712/3775, all found. Source is Void code, judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "01a9b2dd42"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml, line 30 (working tree; refs/heads/main points at e235f58, not blob-verified because Bash was disabled): gull_wilderness x=3515 y=3760 -> local 59,48 (3515-3456, 3760-3712). The other gull_wilderness rows (lines 24-29) are outside the bounds. Numbers checked: 1 (count), 59, 48, line 30, bounds 3456/3519/3712/3775, all found. Source is Void code, judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead"
+claim_hash = "83f77c08de"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml, line 15 (working tree; refs/heads/main points at e235f58, not blob-verified because Bash was disabled): listless_dead x=3506 y=3731 -> local 50,19 (3506-3456, 3731-3712). The other listless_dead rows (lines 12-14, 16-17) are outside the bounds. Numbers checked: 1 (count), 50, 19, line 15, bounds 3456/3519/3712/3775, all found. Source is Void code, judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-listless-dead-2"
+claim_hash = "023a919b4d"
+result = "ok"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml, line 21 (working tree; refs/heads/main points at e235f58, not blob-verified because Bash was disabled): listless_dead_2 x=3489 y=3762 -> local 33,50 (3489-3456, 3762-3712). The other listless_dead_2 rows (lines 18-20, 22-23) are outside the bounds. Numbers checked: 1 (count), 33, 50, line 21, bounds 3456/3519/3712/3775, all found. Source is Void code, judged only on what it says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-surface-cormorant"
+claim_hash = "da77d03c36"
+result = "unsupported"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (read from working tree; commit not checkable). Grep for 'rand_surface' across ~/src/void: no matches, so no rand_surface_cormorant row. cormorant_daemonheim rows are lines 31-38; in-square rows are line 37 (x3505,y3774 -> local 49,62) and line 38 (x3515,y3747 -> local 59,35); line 36 (y3705) is outside z 3712-3775. Claim numbers 37, 38, 49, 62, 59, 35 all match. Claim numbers 3456, 3519, 3712, 3775 (square bounds) do not appear in this file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-01"
+claim_hash = "6fee73c6bf"
+result = "unsupported"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (read from working tree; commit not checkable). Grep for 'rand_surface' across ~/src/void: no matches. listless_dead rows are lines 12-17; the only in-square row is line 15 (x3506,y3731 -> local 50,19). Claim numbers 15, 50, 19 match. Claim numbers 3456, 3519, 3712, 3775 (square bounds) do not appear in this file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-ghost-02"
+claim_hash = "032e588c81"
+result = "unsupported"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (read from working tree; commit not checkable). Grep for 'rand_surface' across ~/src/void: no matches. listless_dead_2 rows are lines 18-23; the only in-square row is line 21 (x3489,y3762 -> local 33,50). Claim numbers 21, 33, 50 match. Claim numbers 3456, 3519, 3712, 3775 (square bounds) do not appear in this file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rand-surface-seagull"
+claim_hash = "6365ed5315"
+result = "unsupported"
+detail = "Void data/area/wilderness/daemonheim/daemonheim.npc-spawns.toml@e235f58 (read from working tree; commit not checkable). Grep for 'rand_surface' across ~/src/void: no matches. gull_wilderness rows are lines 24-30; the only in-square row is line 30 (x3515,y3760 -> local 59,48). Claim numbers 30, 59, 48 match. Claim numbers 3456, 3519, 3712, 3775 (square bounds) do not appear in this file."
+checked = "2026-12-08"
+by = "haiku-5.5"

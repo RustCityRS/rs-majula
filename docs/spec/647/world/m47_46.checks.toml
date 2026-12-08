@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-customs-officer"
+claim_hash = "2d32ed21f8"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58 lines 8-14: 7 customs_officer rows (claim: 7). Absolute to local (minus 3008, 2944): line 8 (3031,2977)->23,33 lvl0; line 9 (3036,2981)->28,37 lvl0; line 10 (3031,2984) level=1 ->23,40; line 11 (3034,2976) level=1 ->26,32; line 12 (3029,2983) level=2 ->21,39; line 13 (3030,2985) level=2 ->22,41; line 14 (3036,2985) level=2 ->28,41. All tiles and levels match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-customs-officer-2"
+claim_hash = "226ad28728"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58 lines 15-22: 8 customs_officer_2 rows (claim: 8). Absolute to local: line 15 (3030,2981)->22,37 lvl0; line 16 (3032,2984)->24,40 lvl0; line 17 (3028,2983) level=1 ->20,39; line 18 (3030,2978) level=1 ->22,34; line 19 (3036,2985) level=1 ->28,41; line 20 (3029,2979) level=2 ->21,35; line 21 (3031,2977) level=2 ->23,33; line 22 (3037,2978) level=2 ->29,34. All tiles and levels match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-rock-island"
+claim_hash = "826f70c193"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58 lines 2-7: 6 gull_rock_island rows (claim: 6). Absolute to local: line 2 (3013,2961)->5,17; line 3 (3015,2995)->7,51; line 4 (3040,2957)->32,13; line 5 (3051,2976)->43,32; line 6 (3054,2970)->46,26; line 7 (3067,2997)->59,53. All tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locker-officer"
+claim_hash = "4580cf06fc"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58 line 23: 1 locker_officer row (claim: 1), (3032,2979) level=2 -> local 24,35. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-young-ralph-rock-island-prison"
+claim_hash = "ae5afae407"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml@e235f58 line 24: 1 young_ralph_rock_island_prison row (claim: 1), (3035,2986) -> local 27,42. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-misc-seagull"
+claim_hash = "9870c0ba4c"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml (working copy; could not confirm it matches e235f58, since Bash is unavailable): no row named misc_seagull. Lines 2-7 are gull_rock_island at world (3013,2961), (3015,2995), (3040,2957), (3051,2976), (3054,2970), (3067,2997). Minus origin (3008,2944) these are local 5,17 / 7,51 / 32,13 / 43,32 / 46,26 / 59,53. No level field on these rows, so no prefix. Numbers checked: 6 rows, 6 coordinate pairs, lines 2-7; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-7859"
+claim_hash = "8a58e3e8dd"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml (working copy; could not confirm it matches e235f58, since Bash is unavailable): no row named npc_7859. Line 24 is young_ralph_rock_island_prison at world (3035,2986), local 27,42, no level field. Numbers checked: line 24, local 27,42; both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rocko-customs-officer-female"
+claim_hash = "005b2b0cd9"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml (working copy; could not confirm it matches e235f58, since Bash is unavailable): no row named rocko_customs_officer_female. Lines 8-14 are customs_officer rows: (3031,2977) 23,33; (3036,2981) 28,37; (3031,2984,level=1) 1:23,40; (3034,2976,level=1) 1:26,32; (3029,2983,level=2) 2:21,39; (3030,2985,level=2) 2:22,41; (3036,2985,level=2) 2:28,41. Numbers checked: 7 rows, lines 8-14, all coordinates and levels 1 and 2; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rocko-customs-officer-male"
+claim_hash = "fe1525d879"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml (working copy; could not confirm it matches e235f58, since Bash is unavailable): no row named rocko_customs_officer_male. Lines 15-22 are customs_officer_2 rows: (3030,2981) 22,37; (3032,2984) 24,40; (3028,2983,level=1) 1:20,39; (3030,2978,level=1) 1:22,34; (3036,2985,level=1) 1:28,41; (3029,2979,level=2) 2:21,35; (3031,2977,level=2) 2:23,33; (3037,2978,level=2) 2:29,34. Numbers checked: 8 rows, lines 15-22, levels 1 and 2, all coordinates; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rocko-files-guard"
+claim_hash = "d7c3c8d62b"
+result = "ok"
+detail = "void data/area/kharidian_desert/rock_island_prison/rock_island_prison.npc-spawns.toml (working copy; could not confirm it matches e235f58, since Bash is unavailable): no row named rocko_files_guard. Line 23 is locker_officer at (3032,2979,level=2), local 2:24,35. Numbers checked: line 23, level 2, local 24,35; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

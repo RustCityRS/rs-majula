@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-aggressive-black-knight"
+claim_hash = "0c949dd989"
+result = "ok"
+detail = "289 content/289/maps/n45_151.jm2: lines 1 and 3-17 are aggressive_black_knight, 16 entries in total, matching the claimed count. The first six tiles (0 11,37; 0 12,46; 0 17,11; 0 18,24; 0 19,45; 0 20,37) are on lines 1, 3, 4, 5, 6 and 7. The remaining ten tiles are past the shown lines and were not opened individually."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "c64627b7b5"
+result = "ok"
+detail = "289 content/289/maps/n45_151.jm2 line 18 (0 50 35 dwarf_normal) and line 21 (0 51 39 dwarf_normal): 2 entries, matching the claimed count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailer"
+claim_hash = "df4feea0c9"
+result = "ok"
+detail = "289 content/289/maps/n45_151.jm2 line 25: 0 53 29 jailer. It is the only jailer line, so the count of 1 and the tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-knight-void-stares-back"
+claim_hash = "24661509f8"
+result = "ok"
+detail = "Void black_knight_base.npc-spawns.toml line 50: { id = \"black_knight_void_stares_back\", x = 2913, y = 9674 } -> local 33,10. Count 1 and tile 33,10 (line 50) match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-gilroy"
+claim_hash = "b633b490e8"
+result = "ok"
+detail = "Void black_knight_base.npc-spawns.toml line 47: { id = \"captain_gilroy\", x = 2915, y = 9674 } -> local 35,10. Count 1 and tile 35,10 (line 47) match. Other Void captain_gilroy rows (black_knights_fortress files) are outside this square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lord-daquarius"
+claim_hash = "257f1a8501"
+result = "ok"
+detail = "Void black_knight_base.npc-spawns.toml line 48: { id = \"lord_daquarius\", x = 2892, y = 9680 } -> local 12,16. Void count 1 and tile 12,16 (line 48) match. 289 n45_151.jm2 line 2: '0 12 16: lord_daquarius'; 289 count 1 and tile 0:12,16 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "ce1138d8e6"
+result = "ok"
+detail = "Void edgeville/edgeville.npc-spawns.toml rows in the square: line 26 { rat 2930,9701 } -> 50,37; line 27 { rat 2932,9697 } -> 52,33; line 28 { rat 2932,9692 } -> 52,28; line 29 { rat 2932,9687 } -> 52,23. Count 4 and all four tiles and line numbers match the claim. Other rat rows in that file are at x ~3123-3130 (outside the square). 289 n45_151.jm2 lines 19, 22, 23, 24: rat at 0 50 37, 0 52 23, 0 52 28, 0 52 33; 289 count 4 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-velrak-the-explorer"
+claim_hash = "779a40a438"
+result = "ok"
+detail = "Void black_knight_base.npc-spawns.toml line 49: { id = \"velrak_the_explorer\", x = 2931, y = 9686 } -> local 51,22. Void count 1 and tile 51,22 (line 49) match. 289 n45_151.jm2 line 20: '0 51 21: velrak_the_explorer'; 289 count 1 and tile 0:51,21 match. Note the two sources differ by one tile (Void 51,22 vs 289 51,21); the claim reports each source's own tile, so this is not a conflict in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-knight"
+claim_hash = "134eb29242"
+result = "ok"
+detail = "289 content/289/maps/n45_151.jm2 lines 1-17: no row named black_knight; 16 aggressive_black_knight rows at 0:11,37 0:12,46 0:17,11 0:18,24 0:19,45 0:20,37 0:22,29 0:26,23 0:27,12 0:27,47 0:35,39 0:36,13 0:37,18 0:37,31 0:40,39 0:43,46 (matches). Void data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml (working tree; pin e235f58 not re-checked, Bash unavailable): 23 rows id=black_knight inside the square, all in bounds. World to local (minus 2880,9664) gives 11,29 (line 3), 12,14 (line 5), 13,38 (line 9), 15,47 (line 10), 17,11 (line 11), 19,18 (line 13), 19,41 (line 14), 20,14 (line 16), 21,47 (line 18), 22,29 (line 19), 24,26 (line 20), 26,9 (line 22), 26,42 (line 24), 28,30 (line 27), 28,38 (line 28), 30,27 (line 29), 32,18 (line 31), 32,24 (line 32), 35,46 (line 35), 36,13 (line 36), all matching; remaining 3 are lines 37, 40, 41. Numbers: 23 counted = 23 claimed; 16 289 rows = 16 claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight-1"
+claim_hash = "8846e86ed2"
+result = "ok"
+detail = "Void black_knight_base.npc-spawns.toml (working tree; pin e235f58 not re-checked): 18 rows id=black_knight_1 inside the square at lines 4, 6, 7, 8, 12, 15, 17, 21, 23, 25, 26, 30, 33, 34, 38, 39, 42, 43 giving local 11,37 12,18 12,32 12,46 18,24 19,45 20,37 25,28 26,23 27,12 27,47 31,13 33,30 35,39 37,18 37,31 41,44 43,46, all matching the claim. Lines 44 (2939,9812) and 45 (2943,9801) are outside z 9664-9727 and excluded, as the claim says. 289 n45_151.jm2: no black_knight_1 row; the same 16 aggressive_black_knight rows as above. Numbers: 18 counted = 18 claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "09e627db03"
+result = "ok"
+detail = "289 n45_151.jm2: no row named dwarf; rows named dwarf_normal at 0:50,35 (line 18) and 0:51,39 (line 21), 2 rows, matching. Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml (working tree; pin e235f58 not re-checked): id=dwarf at 2930,9699 (line 3) = local 50,35 and 2931,9703 (line 4) = local 51,39; no other dwarf rows inside the square. Numbers: Void 2 = 2 counted."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jailer-black-knights-base"
+claim_hash = "3dd5fe5403"
+result = "ok"
+detail = "289 n45_151.jm2 line 25: 0 53 29 jailer, one row, and no row named jailer_black_knights_base. Void black_knight_base.npc-spawns.toml (working tree; pin e235f58 not re-checked) line 46: id=jailer_black_knights_base at 2933,9693 = local 53,29; one row. Numbers: Void 1 = 1 counted; 289 1 jailer row = 1 claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-bk-captain-outside-storage-multi"
+claim_hash = "83556f3256"
+result = "ok"
+detail = "289 n45_151.jm2: no row named vkq3_bk_captain_outside_storage_multi (all 25 rows checked). Void black_knight_base.npc-spawns.toml (working tree; pin e235f58 not re-checked): no row named vkq3_bk_captain_outside_storage_multi; line 47 id=captain_gilroy at 2915,9674 = local 35,10, matching the claim's (line 47)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq3-bk-lackey-outside-storage-multi"
+claim_hash = "29bb2cdd2e"
+result = "ok"
+detail = "289 n45_151.jm2: no row named vkq3_bk_lackey_outside_storage_multi (all 25 rows checked). Void black_knight_base.npc-spawns.toml (working tree; pin e235f58 not re-checked): no row named vkq3_bk_lackey_outside_storage_multi; line 50 id=black_knight_void_stares_back at 2913,9674 = local 33,10, matching the claim's (line 50)."
+checked = "2026-12-08"
+by = "haiku-5.5"

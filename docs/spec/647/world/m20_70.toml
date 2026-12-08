@@ -20,7 +20,32 @@ kind = "cache"
 ref = "loc:dng_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-frost-dragon"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frost-dragon-1"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frost-dragon-2"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frost-dragon-3"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frost-dragon-4"
+kind = "void"
+ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frost-dragon-5"
 kind = "void"
 ref = "data/area/asgarnia/mudskipper_point/asgarnian_ice_dungeon/resource_dungeon/asgarnian_ice_resource_dungeon.npc-spawns.toml@e235f58"
 
@@ -44,58 +69,64 @@ impl = "content/647/maps/l20_70.jm2:1"
 [[facts]]
 id = "npc-frost-dragon"
 section = "spawns"
-claim = "Spawns of frost_dragon: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:7,8 0:40,9 0:50,48]"
-sources = ["void-npc"]
+claim = "Spawns of frost_dragon inside this mapsquare (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,8 (line 2) 40,9 (line 3) 50,48 (line 4)]"
+sources = ["void-npc-frost-dragon"]
 status = "gap"
 see = "npcs/frost_dragon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frost-dragon-1"
 section = "spawns"
-claim = "Spawns of frost_dragon_1: 647 file 3. Tiles (level:x,z): 647 [0:12,16 0:38,17 0:41,53]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named frost_dragon_1; it has rows named frost_dragon_5 (not frost_dragon_1) at Void local x,z (level: prefix only where the Void row has a level field) [12,16 (line 14) 38,17 (line 15) 41,53 (line 16)]"
+sources = ["void-npc-frost-dragon-1"]
+status = "gap"
 see = "npcs/frost_dragon_1"
 impl = "content/647/maps/n20_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:12,16 0:38,17 0:41,53]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-frost-dragon-2"
 section = "spawns"
-claim = "Spawns of frost_dragon_2: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:7,8 0:40,9 0:50,48]; Void [0:18,51 0:19,6 0:52,39]"
-sources = ["void-npc"]
+claim = "Spawns of frost_dragon_2 inside this mapsquare (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,51 (line 5) 19,6 (line 6) 52,39 (line 7)]"
+sources = ["void-npc-frost-dragon-2"]
 status = "gap"
 see = "npcs/frost_dragon_2"
 impl = "content/647/maps/n20_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:7,8 0:40,9 0:50,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frost-dragon-3"
 section = "spawns"
-claim = "Spawns of frost_dragon_3: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:18,51 0:19,6 0:52,39]; Void [0:24,14 0:25,43 0:42,40]"
-sources = ["void-npc"]
+claim = "Spawns of frost_dragon_3 inside this mapsquare (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,14 (line 8) 25,43 (line 9) 42,40 (line 10)]"
+sources = ["void-npc-frost-dragon-3"]
 status = "gap"
 see = "npcs/frost_dragon_3"
 impl = "content/647/maps/n20_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:18,51 0:19,6 0:52,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frost-dragon-4"
 section = "spawns"
-claim = "Spawns of frost_dragon_4: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:24,14 0:25,43 0:42,40]; Void [0:29,6 0:32,37 0:32,52]"
-sources = ["void-npc"]
+claim = "Spawns of frost_dragon_4 inside this mapsquare (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,6 (line 11) 32,37 (line 12) 32,52 (line 13)]"
+sources = ["void-npc-frost-dragon-4"]
 status = "gap"
 see = "npcs/frost_dragon_4"
 impl = "content/647/maps/n20_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:24,14 0:25,43 0:42,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frost-dragon-5"
 section = "spawns"
-claim = "Spawns of frost_dragon_5: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:29,6 0:32,37 0:32,52]; Void [0:12,16 0:38,17 0:41,53]"
-sources = ["void-npc"]
+claim = "Spawns of frost_dragon_5 inside this mapsquare (world x 1280-1343, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,16 (line 14) 38,17 (line 15) 41,53 (line 16)]"
+sources = ["void-npc-frost-dragon-5"]
 status = "gap"
 see = "npcs/frost_dragon_5"
 impl = "content/647/maps/n20_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:29,6 0:32,37 0:32,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

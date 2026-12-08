@@ -1,0 +1,98 @@
+[[checks]]
+fact = "npc-death-troll-melee1"
+claim_hash = "3bb2e5a3a4"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 1 (0 17 37: death_troll_melee1) and line 3 (0 25 30: death_troll_melee1); these are the only death_troll_melee1 lines, so 2 spawns at local [17,37] [25,30] at level 0. Matches the claim. 289 code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee2"
+claim_hash = "912d88a71e"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 4 (0 29 31: death_troll_melee2); only death_troll_melee2 line in the file, so 1 spawn at [29,31] level 0. Matches. 289 code, content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee3"
+claim_hash = "69e20b605e"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 5 (0 31 28: death_troll_melee3); only death_troll_melee3 line, so 1 spawn at [31,28] level 0. Matches. 289 code, content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee4"
+claim_hash = "b3f2635b6e"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 6 (0 32 22: death_troll_melee4); only death_troll_melee4 line, so 1 spawn at [32,22] level 0. Matches. 289 code, content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee5"
+claim_hash = "be735fc7bc"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 2 (0 19 31: death_troll_melee5); only death_troll_melee5 line, so 1 spawn at [19,31] level 0. Matches the claim. The 647-vs-289 gap in the note is not part of the claim. 289 code, content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-death-troll-melee6"
+claim_hash = "9b0f6bd0d5"
+result = "ok"
+detail = "content/289/maps/n43_158.jm2 line 7 (0 36 19: death_troll_melee6); only death_troll_melee6 line, so 1 spawn at [36,19] level 0. Matches. 289 code, content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-5"
+claim_hash = "6e21ee7dc0"
+result = "ok"
+detail = "Void troll_stronghold_tunnels.npc-spawns.toml (working tree): in-square row for mountain_troll_troll_stronghold_tunnels_5 is line 14 only (2771,10142 -> local 19,30, no level field); lines 15-17 are outside the square; count 1. 289 n43_158.jm2: no mountain_troll_troll_stronghold_tunnels_5 spawn; death_troll_melee5 is at 0 19 31 (line 2), not 19,30, so the 289 side of the claim is only that no such name exists. Numbers: 1, 19, 30, line 14 all found; bounds are the square origin as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels"
+claim_hash = "fe488a41d4"
+result = "ok"
+detail = "Void e235f58 data/area/kandarin/tree_gnome_stronghold/tunnels/troll_stronghold_tunnels.npc-spawns.toml: in-bounds mountain_troll_troll_stronghold_tunnels rows are line 2 (x=2769, y=10149) and line 3 (x=2777, y=10142), with no level field; local (world minus 2752,10112) = 17,37 and 25,30. Count 2 matches. Line 4 (2829,10079) and the other out-of-bounds rows are excluded. 289 content/289/maps/n43_158.jm2 has 7 rows, none named mountain_troll_troll_stronghold_tunnels; death_troll_melee1 is at 0 17 37 (row 1) and 0 25 30 (row 3), 2 rows. Bounds 2752/2815/10112/10175 are the mapsquare (43,158) origin times 64 and are not written in either source; the in-bounds world coordinates fall inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-2"
+claim_hash = "b3da79975f"
+result = "ok"
+detail = "Void e235f58 troll_stronghold_tunnels.npc-spawns.toml line 5 (x=2781, y=10143) gives local 29,31 with no level field; line 6 (2836,10089) is out of bounds. Count 1 matches. 289 n43_158.jm2 row 4: 0 29 31 death_troll_melee2, which is 1 row, not mountain_troll_troll_stronghold_tunnels_2. Bounds derivation as in the first fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-3"
+claim_hash = "49ea630d21"
+result = "ok"
+detail = "Void e235f58 troll_stronghold_tunnels.npc-spawns.toml line 7 (x=2783, y=10140) gives local 31,28 with no level field; line 8 (2855,10054) is out of bounds. Count 1 matches. 289 n43_158.jm2 row 5: 0 31 28 death_troll_melee3, which is 1 row, not mountain_troll_troll_stronghold_tunnels_3. Bounds derivation as in the first fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-4"
+claim_hash = "6127b108cc"
+result = "ok"
+detail = "Void e235f58 troll_stronghold_tunnels.npc-spawns.toml line 9 (x=2784, y=10134) gives local 32,22 with no level field; lines 10-13 are out of bounds. Count 1 matches. 289 n43_158.jm2 row 6: 0 32 22 death_troll_melee4, which is 1 row, not mountain_troll_troll_stronghold_tunnels_4. Bounds derivation as in the first fact."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mountain-troll-troll-stronghold-tunnels-6"
+claim_hash = "f93e2c1cbb"
+result = "ok"
+detail = "Void e235f58 troll_stronghold_tunnels.npc-spawns.toml line 18 (x=2788, y=10131) gives local 36,19 with no level field; lines 19-22 are out of bounds. Count 1 matches. 289 n43_158.jm2 row 7: 0 36 19 death_troll_melee6, which is 1 row, not mountain_troll_troll_stronghold_tunnels_6. Bounds derivation as in the first fact."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-gruh-castle-wars"
+claim_hash = "1683dd741b"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58 line 35: gruh_castle_wars x=2349, y=3064, so local 45,56 (2349-2304, 3064-3008). Exactly one gruh_castle_wars row, so Void 1 matches. No level field, so no level prefix. Numbers: 1, 45, 56, line 35 all match. Bounds 2304-2367 / 3008-3071 are not printed in the Void file; they are the square origin (36*64=2304, 47*64=3008, +63), and the local-coordinate subtraction checks out against the row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ogre-chef-feldip-hills"
+claim_hash = "acfdd43087"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58 line 32: ogre_chef_feldip_hills x=2324, y=3060, so local 20,52 (2324-2304, 3060-3008). Exactly one row in the square, so Void 1 matches. No level field. Numbers: 1, 20, 52, line 32 all match. Bounds 2304-2367 / 3008-3071 are the square origin (36*64, 47*64), not printed in the Void file; the local-coordinate arithmetic checks out."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swamp-toad-feldip-hills"
+claim_hash = "00752a3570"
+result = "ok"
+detail = "void data/minigame/castle_wars/castle_wars.npc-spawns.toml@e235f58 lines 5-19 are swamp_toad_feldip_hills rows inside the square; lines 20-31 are at x=2391-2402, outside it. Local coords (x-2304, y-3008): line5 28,53; line6 28,55; line7 29,52; line8 30,57; line9 31,59; line10 32,51; line11 32,60; line12 33,59; line13 34,48; line14 34,53; line15 35,58; line16 36,48; line17 37,54; line18 38,49; line19 38,54. All 15 match the claim in order. Numbers: 15 count, all 15 coordinate pairs and line numbers match. No level field. Bounds as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-ogre-hunter3"
+claim_hash = "369e171890"
+result = "unsupported"
+detail = "Void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; commit e235f58 not re-checked): no row with id ogre_hunter3 (grep of data/minigame/castle_wars finds none). Line 35 is gruh_castle_wars at x 2349, y 3064, which is local 45,56 (2349-2304, 3064-3008), so the row content matches. The claim's bounds 2304-2367 and 3008-3071 are not in the Void file; they are mapsquare 36,47 arithmetic (36*64, 47*64) and the source does not state them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spitroast-ogre2-dummy"
+claim_hash = "08fbe0b370"
+result = "unsupported"
+detail = "Void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; commit e235f58 not re-checked): no row with id spitroast_ogre2_dummy (grep of data/minigame/castle_wars finds none). Line 32 is ogre_chef_feldip_hills at x 2324, y 3060, which is local 20,52 (2324-2304, 3060-3008), so the row content matches. The claim's bounds 2304-2367 and 3008-3071 are not in the Void file; they are mapsquare 36,47 arithmetic (36*64, 47*64) and the source does not state them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-toad"
+claim_hash = "7518656629"
+result = "unsupported"
+detail = "Void data/minigame/castle_wars/castle_wars.npc-spawns.toml (working tree; commit e235f58 not re-checked): no row with id toad (grep finds none). Lines 5-19 are 15 swamp_toad_feldip_hills rows whose local coordinates match the claim exactly: 28,53 28,55 29,52 30,57 31,59 32,51 32,60 33,59 34,48 34,53 35,58 36,48 37,54 38,49 38,54. Lines 20-31 are at x 2391 or more, outside the square. The claim's bounds 2304-2367 and 3008-3071 are not in the Void file; they are mapsquare 36,47 arithmetic (36*64, 47*64) and the source does not state them."
+checked = "2026-12-08"
+by = "haiku-5.5"

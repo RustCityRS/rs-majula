@@ -1,0 +1,48 @@
+[[checks]]
+fact = "npc-ivan-strom-myreque-hideout"
+claim_hash = "4f30ae74f0"
+result = "ok"
+detail = "Void data/area/morytania/mort_myre_swamp/myreque_hideout/myreque_hideout.npc-spawns.toml line 5: { id = 'ivan_strom_myreque_hideout', x = 3494, y = 9631 }. Local = 3494-3456 = 38, 9631-9600 = 31. One row for this id; no level field, so no level prefix. Numbers: Void 1 (one row), 38, 31, line 5 all match. Bounds 3456/3519/9600/9663 are not literal in the file; they follow from the row minus local coords. Read the working-tree copy; git show e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-polmafi-ferdygris"
+claim_hash = "6acbf3dcdf"
+result = "ok"
+detail = "Void myreque_hideout.npc-spawns.toml line 3: { id = 'polmafi_ferdygris', x = 3494, y = 9626 }. Local = 38,26. One row for this id; no level field. Numbers: Void 1, 38, 26, line 3 all match. Bounds 3456/3519/9600/9663 are not literal in the file; they follow from the row minus local coords. Read the working-tree copy; git show e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-radigad-ponfit"
+claim_hash = "cc5a9864e1"
+result = "ok"
+detail = "Void myreque_hideout.npc-spawns.toml line 2: { id = 'radigad_ponfit', x = 3497, y = 9626 }. Local = 3497-3456 = 41, 9626-9600 = 26. One row for this id; no level field. Numbers: Void 1, 41, 26, line 2 all match. Bounds 3456/3519/9600/9663 are not literal in the file; they follow from the row minus local coords. Read the working-tree copy; git show e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veliaf-hurtz-myreque-hideout"
+claim_hash = "0d3acf12fb"
+result = "ok"
+detail = "Void myreque_hideout.npc-spawns.toml line 4: { id = 'veliaf_hurtz_myreque_hideout', x = 3494, y = 9628 }. Local = 38,28. One row for this id; no level field. Numbers: Void 1, 38, 28, line 4 all match. Bounds 3456/3519/9600/9663 are not literal in the file; they follow from the row minus local coords. Read the working-tree copy; git show e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-myq4-multi-ivan-hidden-burgh-base"
+claim_hash = "88c0f31944"
+result = "ok"
+detail = "Void data/area/morytania/mort_myre_swamp/myreque_hideout/myreque_hideout.npc-spawns.toml (working tree; commit e235f58 not re-checked, Bash unavailable). The file has 4 rows. None is named myq4_multi_ivan_hidden_burgh_base; a Grep of all of ~/src/void finds no match for that name. Line 5 is { id = \"ivan_strom_myreque_hideout\", x = 3494, y = 9631 }, which is local [38,31] (3494-3456, 9631-9600). That file is the only Void spawn file with rows inside the square bounds. Numbers: 3456, 3519, 9600, 9663 are the square bounds (54*64, 150*64, +63), not from the source file; the source rows 3494 and 9631 fall inside them. 38 and 31 match local x and z. Line 5 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veliaf-hurtz-3539"
+claim_hash = "45c41607cc"
+result = "ok"
+detail = "Void data/area/morytania/mort_myre_swamp/myreque_hideout/myreque_hideout.npc-spawns.toml (working tree; commit e235f58 not re-checked, Bash unavailable). The file has 4 rows. None is named veliaf_hurtz_3539; a Grep of all of ~/src/void finds no match for that name. Line 4 is { id = \"veliaf_hurtz_myreque_hideout\", x = 3494, y = 9628 }, which is local [38,28] (3494-3456, 9628-9600). That file is the only Void spawn file with rows inside the square bounds. Numbers: 3456, 3519, 9600, 9663 are the square bounds (54*64, 150*64, +63), not from the source file; the source rows 3494 and 9628 fall inside them. 38 and 28 match local x and z. Line 4 matches."
+checked = "2026-12-08"
+by = "haiku-5.5"

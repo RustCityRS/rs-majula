@@ -60,9 +60,94 @@ kind = "289"
 ref = "content/289/maps/n45_148.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-rat"
 kind = "void"
-ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-kharazi-caves"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-kharazi-caves-2"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-kharazi-caves-3"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-kharazi-caves-4"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village-2"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village-3"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village-4"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village-5"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-undead-one-shilo-village-6"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-armed"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-armed2"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-armed3"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-unarmed"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-unarmed2"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zqzombie-unarmed3"
+kind = "void"
+ref = "data/quest/members/shilo_village/rashiliyias_tomb.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -142,202 +227,217 @@ impl = "content/647/maps/l45_148.jm2:1"
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 3, 289 3, Void 3. Tiles (level:x,z): 647 [0:19,48 0:58,22 0:58,24]; 289 [0:19,48 0:57,22 0:58,24]; Void [0:19,48 0:58,22 0:58,24]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 3, Void 3. Tiles: 289 level:x,z [0:19,48 0:57,22 0:58,24]; Void local x,z (level: prefix only where the Void row has a level field) [19,48 (line 3) 58,22 (line 5) 58,24 (line 4)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n45_148.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:57,22; 647 spawns not in 289: 0:58,22"
+note = "ours (647 spawn file, impl): 3 at [0:19,48 0:58,22 0:58,24]; IMPL GAP: 289 spawns not in 647: 0:57,22; 647 spawns not in 289: 0:58,22"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider"
 section = "spawns"
-claim = "Spawns of spider: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:40,14]; 289 [0:40,14]; Void [0:40,14]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of spider inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:40,14]; Void local x,z (level: prefix only where the Void row has a level field) [40,14 (line 130)]"
+sources = ["s289-n", "void-npc-spider"]
 status = "gap"
 see = "npcs/spider"
 impl = "content/647/maps/n45_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-kharazi-caves"
 section = "spawns"
-claim = "Spawns of undead_one_kharazi_caves: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:32,16 0:57,31]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_kharazi_caves inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,16 (line 6) 57,31 (line 7)]. The 289 map file for this square has no spawn named undead_one_kharazi_caves; it has rows named zqskeleton_unarmed (not undead_one_kharazi_caves) at level:x,z [0:23,36 0:32,16 0:35,57 0:56,15 0:57,31] (5 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-kharazi-caves"]
 status = "gap"
 see = "npcs/undead_one_kharazi_caves"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-kharazi-caves-2"
 section = "spawns"
-claim = "Spawns of undead_one_kharazi_caves_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:22,10 0:57,19]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_kharazi_caves_2 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,10 (line 8) 57,19 (line 9)]. The 289 map file for this square has no spawn named undead_one_kharazi_caves_2; it has rows named zqskeleton_armed (not undead_one_kharazi_caves_2) at level:x,z [0:22,10 0:31,3 0:57,19] (3 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-kharazi-caves-2"]
 status = "gap"
 see = "npcs/undead_one_kharazi_caves_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-kharazi-caves-3"
 section = "spawns"
-claim = "Spawns of undead_one_kharazi_caves_3: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:23,36 0:35,57 0:56,15]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_kharazi_caves_3 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,36 (line 15) 35,57 (line 16) 56,15 (line 17)]. The 289 map file for this square has no spawn named undead_one_kharazi_caves_3; it has rows named zqskeleton_unarmed (not undead_one_kharazi_caves_3) at level:x,z [0:23,36 0:32,16 0:35,57 0:56,15 0:57,31] (5 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-kharazi-caves-3"]
 status = "gap"
 see = "npcs/undead_one_kharazi_caves_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-kharazi-caves-4"
 section = "spawns"
-claim = "Spawns of undead_one_kharazi_caves_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,3]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_kharazi_caves_4 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,3 (line 18)]. The 289 map file for this square has no spawn named undead_one_kharazi_caves_4; it has rows named zqskeleton_armed (not undead_one_kharazi_caves_4) at level:x,z [0:22,10 0:31,3 0:57,19] (3 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-kharazi-caves-4"]
 status = "gap"
 see = "npcs/undead_one_kharazi_caves_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:31,4 0:45,10]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,4 (line 10) 45,10 (line 11)]. The 289 map file for this square has no spawn named undead_one_shilo_village; it has rows named zqzombie_unarmed (not undead_one_shilo_village) at level:x,z [0:31,4 0:34,57 0:43,35 0:45,10] (4 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village"]
 status = "gap"
 see = "npcs/undead_one_shilo_village"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village-2"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:21,9 0:35,56 0:52,8]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village_2 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,9 (line 12) 35,56 (line 13) 52,8 (line 14)]. The 289 map file for this square has no spawn named undead_one_shilo_village_2; it has rows named zqzombie_armed (not undead_one_shilo_village_2) at level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35] (7 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village-2"]
 status = "gap"
 see = "npcs/undead_one_shilo_village_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village-3"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:43,35]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village_3 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [43,35 (line 19)]. The 289 map file for this square has no spawn named undead_one_shilo_village_3; it has rows named zqzombie_unarmed (not undead_one_shilo_village_3) at level:x,z [0:31,4 0:34,57 0:43,35 0:45,10] (4 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village-3"]
 status = "gap"
 see = "npcs/undead_one_shilo_village_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village-4"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:34,57]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village_4 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,57 (line 20)]. The 289 map file for this square has no spawn named undead_one_shilo_village_4; it has rows named zqzombie_unarmed (not undead_one_shilo_village_4) at level:x,z [0:31,4 0:34,57 0:43,35 0:45,10] (4 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village-4"]
 status = "gap"
 see = "npcs/undead_one_shilo_village_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village-5"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village_5: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:25,37 0:31,16]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village_5 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,37 (line 21) 31,16 (line 22)]. The 289 map file for this square has no spawn named undead_one_shilo_village_5; it has rows named zqzombie_armed (not undead_one_shilo_village_5) at level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35] (7 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village-5"]
 status = "gap"
 see = "npcs/undead_one_shilo_village_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-undead-one-shilo-village-6"
 section = "spawns"
-claim = "Spawns of undead_one_shilo_village_6: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:32,3 0:52,35]"
-sources = ["void-npc"]
+claim = "Spawns of undead_one_shilo_village_6 inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [32,3 (line 23) 52,35 (line 24)]. The 289 map file for this square has no spawn named undead_one_shilo_village_6; it has rows named zqzombie_armed (not undead_one_shilo_village_6) at level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35] (7 rows in the file)"
+sources = ["s289-n", "void-npc-undead-one-shilo-village-6"]
 status = "gap"
 see = "npcs/undead_one_shilo_village_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqskeleton-armed"
 section = "spawns"
-claim = "Spawns of zqskeleton_armed: 647 file 0, 289 3. Tiles (level:x,z): 647 none; 289 [0:22,10 0:31,3 0:57,19]"
+claim = "Spawns of zqskeleton_armed inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:22,10 0:31,3 0:57,19]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/zqskeleton_armed"
-note = "IMPL GAP: 289 spawns not in 647: 0:22,10 0:31,3 0:57,19"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:22,10 0:31,3 0:57,19"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqskeleton-unarmed"
 section = "spawns"
-claim = "Spawns of zqskeleton_unarmed: 647 file 0, 289 5. Tiles (level:x,z): 647 none; 289 [0:23,36 0:32,16 0:35,57 0:56,15 0:57,31]"
+claim = "Spawns of zqskeleton_unarmed inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:23,36 0:32,16 0:35,57 0:56,15 0:57,31]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/zqskeleton_unarmed"
-note = "IMPL GAP: 289 spawns not in 647: 0:23,36 0:32,16 0:35,57 0:56,15 0:57,31"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:23,36 0:32,16 0:35,57 0:56,15 0:57,31"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-armed"
 section = "spawns"
-claim = "Spawns of zqzombie_armed: 647 file 3, 289 7. Tiles (level:x,z): 647 [0:21,9 0:35,56 0:52,8]; 289 [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 +1]"
-sources = ["s289-n"]
+claim = "Spawns of zqzombie_armed inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 +1]"
+sources = ["s289-n", "void-npc-zqzombie-armed"]
 status = "gap"
 see = "npcs/zqzombie_armed"
 impl = "content/647/maps/n45_148.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:25,37 0:31,16 0:32,3 0:52,35"
+note = "ours (647 spawn file, impl): 3 at [0:21,9 0:35,56 0:52,8]; IMPL GAP: 289 spawns not in 647: 0:25,37 0:31,16 0:32,3 0:52,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-armed2"
 section = "spawns"
-claim = "Spawns of zqzombie_armed2: 647 file 2. Tiles (level:x,z): 647 [0:25,37 0:31,16]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zqzombie_armed2; it has rows named zqzombie_armed (not zqzombie_armed2) at level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35] (7 rows in the file). Void's spawn rows for this square have no row named zqzombie_armed2; it has rows named undead_one_shilo_village_5 (not zqzombie_armed2) at Void local x,z (level: prefix only where the Void row has a level field) [25,37 (line 21) 31,16 (line 22)]"
+sources = ["s289-n", "void-npc-zqzombie-armed2"]
 status = "gap"
 see = "npcs/zqzombie_armed2"
 impl = "content/647/maps/n45_148.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:25,37 0:31,16]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-armed3"
 section = "spawns"
-claim = "Spawns of zqzombie_armed3: 647 file 2. Tiles (level:x,z): 647 [0:32,3 0:52,35]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zqzombie_armed3; it has rows named zqzombie_armed (not zqzombie_armed3) at level:x,z [0:21,9 0:25,37 0:31,16 0:32,3 0:35,56 0:52,8 0:52,35] (7 rows in the file). Void's spawn rows for this square have no row named zqzombie_armed3; it has rows named undead_one_shilo_village_6 (not zqzombie_armed3) at Void local x,z (level: prefix only where the Void row has a level field) [32,3 (line 23) 52,35 (line 24)]"
+sources = ["s289-n", "void-npc-zqzombie-armed3"]
 status = "gap"
 see = "npcs/zqzombie_armed3"
 impl = "content/647/maps/n45_148.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:32,3 0:52,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-unarmed"
 section = "spawns"
-claim = "Spawns of zqzombie_unarmed: 647 file 2, 289 4. Tiles (level:x,z): 647 [0:31,4 0:45,10]; 289 [0:31,4 0:34,57 0:43,35 0:45,10]"
-sources = ["s289-n"]
+claim = "Spawns of zqzombie_unarmed inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:31,4 0:34,57 0:43,35 0:45,10]"
+sources = ["s289-n", "void-npc-zqzombie-unarmed"]
 status = "gap"
 see = "npcs/zqzombie_unarmed"
 impl = "content/647/maps/n45_148.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:34,57 0:43,35"
+note = "ours (647 spawn file, impl): 2 at [0:31,4 0:45,10]; IMPL GAP: 289 spawns not in 647: 0:34,57 0:43,35"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-unarmed2"
 section = "spawns"
-claim = "Spawns of zqzombie_unarmed2: 647 file 1. Tiles (level:x,z): 647 [0:43,35]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zqzombie_unarmed2; it has rows named zqzombie_unarmed (not zqzombie_unarmed2) at level:x,z [0:31,4 0:34,57 0:43,35 0:45,10] (4 rows in the file). Void's spawn rows for this square have no row named zqzombie_unarmed2; it has rows named undead_one_shilo_village_3 (not zqzombie_unarmed2) at Void local x,z (level: prefix only where the Void row has a level field) [43,35 (line 19)]"
+sources = ["s289-n", "void-npc-zqzombie-unarmed2"]
 status = "gap"
 see = "npcs/zqzombie_unarmed2"
 impl = "content/647/maps/n45_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:43,35]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zqzombie-unarmed3"
 section = "spawns"
-claim = "Spawns of zqzombie_unarmed3: 647 file 1. Tiles (level:x,z): 647 [0:34,57]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zqzombie_unarmed3; it has rows named zqzombie_unarmed (not zqzombie_unarmed3) at level:x,z [0:31,4 0:34,57 0:43,35 0:45,10] (4 rows in the file). Void's spawn rows for this square have no row named zqzombie_unarmed3; it has rows named undead_one_shilo_village_4 (not zqzombie_unarmed3) at Void local x,z (level: prefix only where the Void row has a level field) [34,57 (line 20)]"
+sources = ["s289-n", "void-npc-zqzombie-unarmed3"]
 status = "gap"
 see = "npcs/zqzombie_unarmed3"
 impl = "content/647/maps/n45_148.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:34,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-fake-coins"
 section = "spawns"
-claim = "Ground spawns of fake_coins: 647 0, 289 1. 647 has none; 289 [0:35,31]"
+claim = "Ground spawns of fake_coins inside this mapsquare (world x 2880-2943, z 9472-9535; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:35,31]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/fake_coins"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:35,31"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:35,31"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

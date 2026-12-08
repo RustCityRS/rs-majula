@@ -1,0 +1,42 @@
+[[checks]]
+fact = "npc-bearded-dark-wizard"
+claim_hash = "440c7014ef"
+result = "ok"
+detail = "289 content/289/maps/n46_55.jm2 (full file read, 8 lines): bearded_dark_wizard at 0 37 42 (line 4), 0 43 49 (line 7), 0 44 43 (line 8). Exactly 3 bearded entries, at the claimed tiles. Source is 289 code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-young-dark-wizard"
+claim_hash = "57aa9db64e"
+result = "ok"
+detail = "289 content/289/maps/n46_55.jm2 (full file read): young_dark_wizard at 0 32 50 (line 1), 0 33 45 (line 2), 0 36 55 (line 3), 0 40 48 (line 5), 0 41 55 (line 6). That is 5 entries on the claimed tiles. Source is 289 code, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-skull"
+claim_hash = "384f8aa4db"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml lines 3-4 (working tree; commit e235f58 not re-checked) list skull at world (2978,3531) and (2977,3529), delay = 100. Minus 2944,3520 these are local (34,11) on line 3 and (33,9) on line 4. 289 content/289/maps/o46_55.jm2 lines 1-2 are skull at level 0 with local (33,9) and (34,11). Numbers checked: count 2 in 289, count 2 in Void, delay 100, lines 3-4, level 0, all coordinates. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dark-wizard-wilderness"
+claim_hash = "92830c3176"
+result = "unresolved"
+detail = "Tiles and count agree across both sources; the NPC name does not. Void data/area/wilderness/wilderness.npc-spawns.toml (read from the working tree, lines 237-241, since git show of e235f58 was unavailable) has 5 dark_wizard_wilderness rows at world (2984,3568), (2985,3575), (2977,3565), (2980,3575), (2976,3570). With origin 2944,3520 these are local (40,48), (41,55), (33,45), (36,55), (32,50), with no level field. 289 content/289/maps/n46_55.jm2 lines 1,2,3,5,6 put young_dark_wizard at (32,50), (33,45), (36,55), (40,48), (41,55), level 0. The 289 file contains no dark_wizard_wilderness. Numbers checked: count 5 (Void) and 5 (289 young rows); bounds 2944/3007/3520/3583 match mapsquare 46,55; all tile coordinates match. Void and 289 disagree on the NPC type at these tiles and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dark-wizard-wilderness-2"
+claim_hash = "8c1fdb0efa"
+result = "unresolved"
+detail = "Tiles and count agree across both sources; the NPC name does not. Void data/area/wilderness/wilderness.npc-spawns.toml (read from the working tree, lines 242-244, since git show of e235f58 was unavailable) has 3 dark_wizard_wilderness_2 rows at world (2981,3562), (2987,3569), (2988,3563). With origin 2944,3520 these are local (37,42), (43,49), (44,43), with no level field. 289 content/289/maps/n46_55.jm2 lines 4,7,8 put bearded_dark_wizard at (37,42), (43,49), (44,43), level 0. The 289 file contains no dark_wizard_wilderness_2. Numbers checked: count 3 (Void) and 3 (289 bearded rows); bounds 2944/3007/3520/3583 match mapsquare 46,55; all tile coordinates match. Void and 289 disagree on the NPC type at these tiles and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"

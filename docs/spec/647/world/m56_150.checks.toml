@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-andiess-juip"
+claim_hash = "020077049e"
+result = "ok"
+detail = "Void in_search_of_the_myreque.npc-spawns.toml@e235f58 (working-tree copy): line 8 { id = andiess_juip, x = 3630, y = 9646 } gives local 46,46 (3630-3584, 9646-9600). One andiess_juip row (count 1). Numbers in claim: 3584/3647/9600/9663 (square bounds, 56*64 and 150*64; all rows fall inside), 1, 46, 46, 8 (line) all match. Void code only, judged on content, not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-flaygian-screwte"
+claim_hash = "48e8d01186"
+result = "ok"
+detail = "Void ...npc-spawns.toml@e235f58 (working-tree copy): line 10 { id = flaygian_screwte, x = 3622, y = 9644 } gives local 38,44 (3622-3584, 9644-9600). One row (count 1). Numbers: 3584/3647/9600/9663 (square bounds, all rows inside), 1, 38, 44, 10 (line) all match. Void code only, judged on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kael-forshaw"
+claim_hash = "36142689a9"
+result = "ok"
+detail = "Void ...npc-spawns.toml@e235f58 (working-tree copy): line 9 { id = kael_forshaw, x = 3629, y = 9646 } gives local 45,46 (3629-3584, 9646-9600). One row (count 1). Numbers: square bounds (all rows inside), 1, 45, 46, 9 (line) all match. Void code only, judged on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mekritus-ahara"
+claim_hash = "cff34b47ac"
+result = "ok"
+detail = "Void ...npc-spawns.toml@e235f58 (working-tree copy): line 7 { id = mekritus_ahara, x = 3623, y = 9630 } gives local 39,30 (3623-3584, 9630-9600). One row (count 1). Numbers: square bounds (all rows inside), 1, 39, 30, 7 (line) all match. Void code only, judged on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "62332966ec"
+result = "ok"
+detail = "Void ...npc-spawns.toml@e235f58 (working-tree copy): line 3 { id = rat, x = 3619, y = 9621 } gives local 35,21; line 4 { id = rat, x = 3627, y = 9618 } gives local 43,18. Two rat rows (count 2). Numbers: square bounds (all rows inside), 2, 35, 21, 3, 43, 18, 4 all match. Void code only, judged on content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-safalaan"
+claim_hash = "b0abdb9e02"
+result = "ok"
+detail = "Void in_search_of_the_myreque.npc-spawns.toml (working-tree copy; git show of e235f58 was not possible in this session) line 6: { id = 'safalaan', x = 3627, y = 9646 }. Only one safalaan row in the file. Local x = 3627-3584 = 43, local z = 9646-9600 = 46, no level field so no prefix. Count 1 and 'line 6' match. The bounds 3584-3647 / 9600-9663 are the square's own definition (56*64, 150*64), not text from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vertida-sefalatis"
+claim_hash = "1260ed732c"
+result = "ok"
+detail = "Void in_search_of_the_myreque.npc-spawns.toml (working-tree copy; git show of e235f58 was not possible in this session) line 5: { id = 'vertida_sefalatis', x = 3630, y = 9643 }. Only one vertida_sefalatis row in the file. Local x = 3630-3584 = 46, local z = 9643-9600 = 43, no level field so no prefix. Count 1 and 'line 5' match. The bounds 3584-3647 / 9600-9663 are the square's own definition (56*64, 150*64), not text from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mekritus-a-hara"
+claim_hash = "12ca7ed056"
+result = "ok"
+detail = "void data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npc-spawns.toml@e235f58 (read from the ~/src/void working tree; Bash was unavailable, so the e235f58 commit itself was not compared). Grep for mekritus_a_hara: no match in the directory. Line 7: { id = \"mekritus_ahara\", x = 3623, y = 9630 } -> local 3623-3584=39, 9630-9600=30 = [39,30]. Numbers checked: 3584, 3647, 9600, 9663 (mapsquare bounds, 56*64 and 150*64; all rows lie inside them), 39, 30, line 7; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-sang-base-npc-multi-1"
+claim_hash = "7c32bcfeb3"
+result = "ok"
+detail = "void data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npc-spawns.toml@e235f58 (working-tree copy; commit not compared, see above). Grep for myq4_sang_base_npc_multi_1: no match in the directory. Line 8: { id = \"andiess_juip\", x = 3630, y = 9646 } -> local 46,46. Numbers checked: 3584, 3647, 9600, 9663, 46, 46, line 8; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-sang-base-npc-multi-2"
+claim_hash = "f12eaa7058"
+result = "ok"
+detail = "void data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npc-spawns.toml@e235f58 (working-tree copy; commit not compared, see above). Grep for myq4_sang_base_npc_multi_2: no match in the directory. Line 9: { id = \"kael_forshaw\", x = 3629, y = 9646 } -> local 45,46. Numbers checked: 3584, 3647, 9600, 9663, 45, 46, line 9; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-sang-base-researcher-multi"
+claim_hash = "510860962d"
+result = "ok"
+detail = "void data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npc-spawns.toml@e235f58 (working-tree copy; commit not compared, see above). Grep for myq4_sang_base_researcher_multi: no match in the directory. Line 10: { id = \"flaygian_screwte\", x = 3622, y = 9644 } -> local 38,44. Numbers checked: 3584, 3647, 9600, 9663, 38, 44, line 10; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myreque-pt3-multi-safalaan-basecamp"
+claim_hash = "e748cf2061"
+result = "ok"
+detail = "void data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npc-spawns.toml@e235f58 (working-tree copy; commit not compared, see above). Grep for myreque_pt3_multi_safalaan_basecamp: no match in the directory. Line 6: { id = \"safalaan\", x = 3627, y = 9646 } -> local 43,46. Numbers checked: 3584, 3647, 9600, 9663, 43, 46, line 6; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

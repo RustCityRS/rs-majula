@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-dr-fenkenstrain"
+claim_hash = "3990635077"
+result = "ok"
+detail = "Void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 5: { id = \"dr_fenkenstrain\", x = 3551, y = 3550 }, no level field. Local = world - 3520 gives 31,30 with no level prefix. One row in this square. Void working-tree file read; the pinned e235f58 could not be checked (no git access). Void is later code, so this confirms the Void claim only; it is not 2011 evidence and the fact stays a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dr-fenkenstrain-hidden"
+claim_hash = "0dabb9f213"
+result = "ok"
+detail = "Void npc-spawns.toml line 6: { id = \"dr_fenkenstrain_hidden\", x = 3549, y = 3555, level = 2 }. Local 29,35 with level 2 gives \"2:29,35\". One row. Void working-tree file read; e235f58 not checked (no git access). Void only, not 2011 evidence; remains a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenkenstrains-monster"
+claim_hash = "63320b3889"
+result = "ok"
+detail = "Void npc-spawns.toml line 7: { id = \"fenkenstrains_monster\", x = 3547, y = 3555, level = 2 }. Local 27,35 with level 2 gives \"2:27,35\". One row. Void working-tree file read; e235f58 not checked. Void only, not 2011 evidence; remains a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gardener-ghost"
+claim_hash = "07191b6cf5"
+result = "ok"
+detail = "Void npc-spawns.toml line 4: { id = \"gardener_ghost\", x = 3551, y = 3561 }, no level. Local 31,41 with no prefix. One row. Void working-tree file read; e235f58 not checked. Void only, not 2011 evidence; remains a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lord-rologarth"
+claim_hash = "06f564052d"
+result = "ok"
+detail = "Void npc-spawns.toml line 8: { id = \"lord_rologarth\", x = 3552, y = 3550 }, no level. Local 32,30 with no prefix. One row. Void working-tree file read; e235f58 not checked. Void only, not 2011 evidence; remains a gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-fenkenstrains-castle"
+claim_hash = "7f1be032b1"
+result = "ok"
+detail = "Void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 3: { id = \"musician_fenkenstrains_castle\", x = 3582, y = 3524, direction = \"SOUTH\", members = true }. One row for this id, no level field. Local = world - 3520: 3582-3520 = 62, 3524-3520 = 4. Numbers checked: 1 (one row), 62, 4, line 3. All match. Read from the working tree, not verified against e235f58. Void code, not dated, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fenk-creature"
+claim_hash = "1793e343f2"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 7: { id = \"fenkenstrains_monster\", x = 3547, y = 3555, level = 2 }. No row named fenk_creature in that file or elsewhere in void. Local = world - 3520: x 3547 -> 27, y 3555 -> 35, level 2. Numbers checked: 2, 27, 35, 7 all match. Read from the working tree; git show e235f58 was unavailable (Bash disabled)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-creature-released"
+claim_hash = "a6dfae18f5"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 8: { id = \"lord_rologarth\", x = 3552, y = 3550 }. No row named fenk_creature_released in void. Local: x 3552 -> 32, y 3550 -> 30, no level field (no prefix). Numbers checked: 32, 30, 8 all match. Read from the working tree; git show e235f58 unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-fenkenstrain"
+claim_hash = "4e70ab6508"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 5: { id = \"dr_fenkenstrain\", x = 3551, y = 3550 }. No row named fenk_fenkenstrain in void. Local: x 3551 -> 31, y 3550 -> 30, no level field. Numbers checked: 31, 30, 5 all match. Read from the working tree; git show e235f58 unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-fenkenstrain-in-tower"
+claim_hash = "9859b578ba"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 6: { id = \"dr_fenkenstrain_hidden\", x = 3549, y = 3555, level = 2 }. No row named fenk_fenkenstrain_in_tower in void. Local: x 3549 -> 29, y 3555 -> 35, level 2. Numbers checked: 2, 29, 35, 6 all match. Read from the working tree; git show e235f58 unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fenk-gardener-multi-2"
+claim_hash = "d537c0a120"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 4: { id = \"gardener_ghost\", x = 3551, y = 3561 }. No row named fenk_gardener_multi_2 in void spawns. The only fenk_gardener_* hits are quest var names (fenk_gardener_uid, fenk_gardener_directions), not spawn rows. Local: x 3551 -> 31, y 3561 -> 41, no level. Numbers checked: 31, 41, 4 all match. Read from the working tree; git show e235f58 unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-morytania-north"
+claim_hash = "878714e790"
+result = "ok"
+detail = "void data/area/morytania/fenkenstrains_castle/fenkenstrains_castle.npc-spawns.toml line 3: { id = \"musician_fenkenstrains_castle\", x = 3582, y = 3524, direction = \"SOUTH\" }. No row named rest_musician_morytania_north in void. Local: x 3582 -> 62, y 3524 -> 4, no level. Numbers checked: 62, 4, 3 all match. Read from the working tree; git show e235f58 unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

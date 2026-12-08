@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-drogo"
+claim_hash = "1d383ac160"
+result = "ok"
+detail = "content/289/maps/n47_153.jm2 line 19 is '0 28 54: drogo', the only drogo spawn in the file (local 28,54 = world 3036,9846, inside the square). 289 is later code, judged on content only. Count 1 and tile match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-normal"
+claim_hash = "a36cc61940"
+result = "ok"
+detail = "content/289/maps/n47_153.jm2 has 24 dwarf_normal lines (1-14, 16, 18, 20, 26-32; not the rat, drogo or scorpion lines). Local tiles 0:2,21 0:5,19 0:6,22 0:9,27 0:9,59 0:10,17 then 0:10,22 0:10,43 0:11,53 0:12,57 0:14,59 0:15,28 0:17,36 0:18,41 0:20,24 0:26,56 0:29,52 0:36,38 0:40,31 0:42,21 0:42,35 0:43,25 0:45,34 0:46,29 match the claim. Count 24 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "1a062529dc"
+result = "ok"
+detail = "s289-n content/289/maps/n47_153.jm2 lines 15, 17, 24, 25 are rat at 0 18 45, 0 25 35, 0 34 26, 0 35 23 (4 rats). void-npc-rat data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml lines 3-6 are rat at x/y 3026,9837 -> local 18,45; 3033,9827 -> 25,35; 3042,9818 -> 34,26; 3043,9815 -> 35,23 (4 rats in bounds). Numbers checked: 289 count 4, Void count 4, lines 3-6, and the four tile coordinates. Void file read from the working tree; revision e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "8b65b1fb4c"
+result = "ok"
+detail = "s289-n content/289/maps/n47_153.jm2 lines 21-23 are scorpion at 0 31 10, 0 34 1, 0 34 8 (3 scorpions). void-npc-scorpion data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml lines 53-55 are scorpion at 3039,9802 -> local 31,10; 3042,9793 -> 34,1; 3042,9800 -> 34,8 (3 in bounds; the other 'Dwarven Mine' scorpions at y<9792 belong to other squares). Numbers checked: 289 count 3, Void count 3, lines 53-55, and the three tile coordinates. Void file read from the working tree; revision e235f58 not compared (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-drogo-dwarf"
+claim_hash = "18bbebab83"
+result = "ok"
+detail = "void data/area/asgarnia/dwarven_mines/dwarven_mine.npc-spawns.toml (working tree, not commit e235f58 directly): line 14 is { id = 'drogo_dwarf', x = 3036, y = 9846 }. Local = (3036-3008, 9846-9792) = (28,54), matching the claim's 28,54 (line 14). It is the only drogo_dwarf entry in the file and falls inside the mapsquare, so the count of 1 matches. Void code only; no wiki or video source applies. 289 file has 'drogo' at 28,54 (line 19), which is not a drogo_dwarf spawn and does not affect this Void-based claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf"
+claim_hash = "ef5bf89472"
+result = "ok"
+detail = "void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml (working tree, not commit e235f58 directly): entries in the mapsquare bounds x 3008-3071, z 9792-9855 are lines 18-41, 24 total, all id 'dwarf'. Local coords (world minus 3008, 9792) match the claim at every listed line: line 18 (2,21), 19 (5,19), 20 (6,22), 21 (9,27), 22 (9,59), 23 (10,17), 24 (10,22), 25 (10,43), 26 (11,53), 27 (12,57), 28 (14,59), 29 (15,28), 30 (17,36), 31 (18,41), 32 (20,24), 33 (26,56), 34 (29,52), 35 (36,38), 36 (40,31), 37 (42,21), 38 (42,35), 39 (43,25), 40 (45,34), 41 (46,29). Count 24 matches. Lines 3-4 (x 2930-2931) and lines 6-17 (x 2984-3005) fall outside the x range; the Keldagrim, Ice Mountain, Yanille and other entries are outside the z/x range. Void code only; the 289 file is not needed for this Void-based claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

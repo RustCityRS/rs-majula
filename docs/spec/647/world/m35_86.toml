@@ -40,7 +40,22 @@ kind = "cache"
 ref = "loc:grim_mouse_hole_wall_top"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-grim-giant-mouse"
+kind = "void"
+ref = "data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-grim-giant-mouse2"
+kind = "void"
+ref = "data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mouse-mouse-hole"
+kind = "void"
+ref = "data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mouse-mouse-hole-dark"
 kind = "void"
 ref = "data/area/asgarnia/taverley/witches_house/mouse_hole/mouse_hole.npc-spawns.toml@e235f58"
 
@@ -100,37 +115,41 @@ impl = "content/647/maps/l35_86.jm2:1"
 [[facts]]
 id = "npc-grim-giant-mouse"
 section = "spawns"
-claim = "Spawns of grim_giant_mouse: 647 file 7. Tiles (level:x,z): 647 [0:38,45 1:27,12 1:38,41 2:37,22 2:39,50 3:38,19 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named grim_giant_mouse; it has rows named mouse_mouse_hole (not grim_giant_mouse) at Void local x,z (level: prefix only where the Void row has a level field) [38,45 (line 2) 1:27,12 (line 3) 1:38,41 (line 4) 2:37,22 (line 5) 2:39,50 (line 6) 3:38,19 (line 7) 3:38,40 (line 8)]"
+sources = ["void-npc-grim-giant-mouse"]
+status = "gap"
 see = "npcs/grim_giant_mouse"
 impl = "content/647/maps/n35_86.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:38,45 1:27,12 1:38,41 2:37,22 2:39,50 3:38,19 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-grim-giant-mouse2"
 section = "spawns"
-claim = "Spawns of grim_giant_mouse2: 647 file 6. Tiles (level:x,z): 647 [0:27,12 0:38,29 1:37,21 2:30,12 2:39,37 3:24,12]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2240-2303, z 5504-5567; Void rows outside these bounds belong to other squares) have no row named grim_giant_mouse2; it has rows named mouse_mouse_hole_dark (not grim_giant_mouse2) at Void local x,z (level: prefix only where the Void row has a level field) [27,12 (line 9) 38,29 (line 10) 1:37,21 (line 11) 2:30,12 (line 12) 2:39,37 (line 13) 3:24,12 (line 14)]"
+sources = ["void-npc-grim-giant-mouse2"]
+status = "gap"
 see = "npcs/grim_giant_mouse2"
 impl = "content/647/maps/n35_86.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:27,12 0:38,29 1:37,21 2:30,12 2:39,37 3:24,12]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-mouse-mouse-hole"
 section = "spawns"
-claim = "Spawns of mouse_mouse_hole: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:38,45 1:27,12 1:38,41 2:37,22 2:39,50 3:38,19 +1]"
-sources = ["void-npc"]
+claim = "Spawns of mouse_mouse_hole inside this mapsquare (world x 2240-2303, z 5504-5567; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,45 (line 2) 1:27,12 (line 3) 1:38,41 (line 4) 2:37,22 (line 5) 2:39,50 (line 6) 3:38,19 (line 7) 3:38,40 (line 8)]"
+sources = ["void-npc-mouse-mouse-hole"]
 status = "gap"
 see = "npcs/mouse_mouse_hole"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mouse-mouse-hole-dark"
 section = "spawns"
-claim = "Spawns of mouse_mouse_hole_dark: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:27,12 0:38,29 1:37,21 2:30,12 2:39,37 3:24,12]"
-sources = ["void-npc"]
+claim = "Spawns of mouse_mouse_hole_dark inside this mapsquare (world x 2240-2303, z 5504-5567; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,12 (line 9) 38,29 (line 10) 1:37,21 (line 11) 2:30,12 (line 12) 2:39,37 (line 13) 3:24,12 (line 14)]"
+sources = ["void-npc-mouse-mouse-hole-dark"]
 status = "gap"
 see = "npcs/mouse_mouse_hole_dark"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

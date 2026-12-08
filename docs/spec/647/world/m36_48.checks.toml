@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-longramble-poison-waste"
+claim_hash = "b0a02b86d0"
+result = "ok"
+detail = 'Void data/area/tirannwn/poison_waste/poison_waste.npc-spawns.toml, read from the working tree. Bash was unavailable, so commit e235f58 was not checked against it. Line 2 is the only spawn row: { id = "longramble_poison_waste", x = 2340, y = 3096 }. Numbers: "1" = one row; "line 2" = line 2; local 36 = 2340 - 2304 and local 24 = 3096 - 3072, for square m36_48 (36*64, 48*64). The row has no level field, so no level prefix, which matches the claim. The bounds 2304/2367/3072/3135 are square geometry and do not appear in the Void file; the row lies inside them. Void is undated, so it is not source-late.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-pog-gnome-longramble"
+claim_hash = "b20c043387"
+result = "ok"
+detail = "void data/area/tirannwn/poison_waste/poison_waste.npc-spawns.toml line 2: { id = 'longramble_poison_waste', x = 2340, y = 3096 }. That is the only row in the file, and it has no level field, so no level prefix. Local coords: 2340-2304 = 36, 3096-3072 = 24, giving [36,24] on line 2. A Grep of ~/src/void/data for 'pog_gnome' returns no matches, so no pog_gnome_longramble row exists anywhere in Void data. Caveats: the square bounds 2304/2367/3072/3135 come from the square definition, not from the source file. The source was read from the working tree; git is unavailable in this session, so commit e235f58 was not checked directly."
+checked = "2026-12-08"
+by = "haiku-5.5"

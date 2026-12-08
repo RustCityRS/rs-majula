@@ -1,0 +1,49 @@
+[[checks]]
+fact = "npc-caveguide6"
+claim_hash = "a8ccd0809c"
+result = "ok"
+detail = "289 content/289/maps/n31_73.jm2 line 3 '1 28 41: caveguide6' is the only caveguide6 line in the file, so the count of 1 and the tile 1:28,41 match. The Void spawn file has no caveguide6. Judged on the 289 code only; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ibanmonk"
+claim_hash = "8d47b2015a"
+result = "ok"
+detail = "289 content/289/maps/n31_73.jm2 lines 4-16 are all 'ibanmonk' at level 1: 13 lines. Lines 4-9 give tiles 1:37,38; 1:38,40; 1:41,38; 1:41,41; 1:44,38; 1:45,41, matching the claim's listed tiles, and lines 10-16 (47,27 through 51,52) account for the '+7'. 289 code only; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-wizard"
+claim_hash = "f89351b1d3"
+result = "ok"
+detail = "289 n31_73.jm2 lines 1-2: '0 26 38: wizard' and '0 26 42: wizard' (count 2, level 0, tiles match). Void spawns file lines 39-40: wizard x=2010 y=4710 and y=4714 level=1, local 26,38 and 26,42 (count 2). Numbers 2, 0, 26, 38, 42, 1, 39, 40 all found. The 289-vs-Void level difference (0 vs 1) is stated as-is in the claim and matches both sources. Code-only sources, not 2011; Void read from working tree, not pinned e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-caveguide7"
+claim_hash = "f7936bb08e"
+result = "unsupported"
+detail = "Neither source contains a caveguide7 spawn. 289 content/289/maps/n31_73.jm2 line 3 has '1 28 41: caveguide6' (the only spawn at 1:28,41). Void data/area/kandarin/ardougne/ibans_lair/ibans_lair.npc-spawns.toml@e235f58 line 38 has koftik_ibans_lair at x=2012, y=4713 (local 28,41). The claim that caveguide7 is at [1:28,41] is not in either source; the sources put a different NPC name on that tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-disciple-of-iban-ibans-lair"
+claim_hash = "04c6bdc4a1"
+result = "unresolved"
+detail = "Void @e235f58 lines 3-15 list 13 disciple_of_iban_ibans_lair rows inside x 1984-2047, z 4672-4735. Local tiles match the claim exactly: 37,38 / 38,40 / 41,38 / 41,41 / 44,38 / 45,41 / 47,27 / 47,34 / 47,38 / 47,42 / 48,54 / 51,45 / 51,52, all level 1. Count 13 matches. Rows at x 2149-2163 and the other out-of-square rows are correctly excluded. Conflict: 289 content/289/maps/n31_73.jm2 lines 4-16 have the same 13 tiles but name them ibanmonk, not disciple_of_iban_ibans_lair. No third source settles the name, so unresolved."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-koftik-ibans-lair"
+claim_hash = "0e31e123d6"
+result = "unresolved"
+detail = "Void @e235f58 line 38: koftik_ibans_lair x=2012, y=4713, level 1, members=true, which is local 28,41 at level 1. It is the only koftik row in the square, so the count of 1 matches. Conflict: 289 content/289/maps/n31_73.jm2 line 3 has '1 28 41: caveguide6' at the same tile. The name differs (caveguide6 vs koftik_ibans_lair) and no third source settles it, so unresolved."
+checked = "2026-12-08"
+by = "haiku-5.5"

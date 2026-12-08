@@ -1,0 +1,210 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "Wayback RuneScape KB 'Controls - Inventory' 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The wiki Game controls revid 533770 (2011-04-29) does not mention the backpack; it only covers the default take action on ground items. Respawn time and full-inventory message were not judged, since no source is cited for them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon"
+claim_hash = "a7b822873d"
+result = "ok"
+detail = "289 content/289/maps/n44_152.jm2 lines 8,9 list greater_demon at 0 45 19 and 0 46 23 (2, matching the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan"
+claim_hash = "ecc9ca7251"
+result = "ok"
+detail = "289 content/289/maps/n44_152.jm2 lines 1-5 are exactly: 0 26 38, 0 27 33, 0 30 28, 0 30 32, 0 33 35 for zombie_entranan (5 spawns, level 0). No other zombie_entranan lines in the file. The 289 code is later than the build date and is judged only on its content."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-black-demon"
+claim_hash = "5e88ee0049"
+result = "ok"
+detail = "289 content/289/maps/n44_152.jm2 lines 6, 7, 10, 11 are black_demon at 0 38 48, 0 44 53, 0 47 41, 0 53 48 (4 spawns, matches 289 4 and the four tiles). Void npc-spawns.toml@e235f58 line 59 is the only plain black_demon inside the square (x 2862, y 9776 = local 46,48). Matches Void 1 and line 59. Numbers checked: 289 4, Void 1, tiles 38,48 44,53 47,41 53,48 46,48, line 59. Sources are later code (289, Void), not 2011, so this is not a dated 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-3"
+claim_hash = "c5cafb5784"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58: black_demon_3 at x 2858 y 9772 (local 42,44, line 56) and x 2871 y 9783 (55,55, line 63); Void 2 correct. 289 n44_152.jm2 has no spawn named black_demon_3 (its spawns are plain black_demon / greater_demon / zombie_entranan). Numbers checked: Void 2, 42,44, line 56, 55,55, line 63. Sources are later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "5d8f130bf5"
+result = "ok"
+detail = "289 content/289/maps/o44_152.jm2 lines 1-5 are bones 1 at 0:13,36 / 0:15,38 / 0:41,18 / 0:41,23 / 0:43,18, so 5 spawns. Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.item-spawns.toml lines 3-7 are bones delay=100 at (2829,9764), (2831,9766), (2857,9746), (2859,9746), (2857,9751). Subtracting 2816/9728 gives local 13,36 (line 3), 15,38 (line 4), 41,18 (line 5), 43,18 (line 6), 41,23 (line 7), all inside the square. Other Void bones rows are at x>=2904 or z outside 9728-9791, so they are excluded. Numbers checked: 5 and 5 spawns, delay 100, and the coordinates above. Void was read from the working copy; e235f58 not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-demon-1"
+claim_hash = "ea57ac9741"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: black_demon_1 at line 57 (2860,9763 = local 44,35), line 58 (2860,9781 = local 44,53), line 62 (2869,9776 = local 53,48). Three rows, matching 'Void 3'. Local = world minus 2816,9728. 289 n44_152.jm2 lines 6,7,10,11 are black_demon (no black_demon_1 row), matching the claim. 289 and Void are later code cited to fill a gap, so no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-2"
+claim_hash = "b1fd5cbb3c"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: black_demon_2 at line 55 (2854,9781 = local 38,53), line 60 (2863,9769 = local 47,41), line 64 (2875,9776 = local 59,48). Three rows, matching 'Void 3'. 289 n44_152.jm2 has no black_demon_2 row; its black_demon rows at 0:38,48 0:44,53 0:47,41 0:53,48 match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4"
+claim_hash = "9faad853e9"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: black_demon_4 at line 54 (2854,9776 = local 38,48) and line 61 (2866,9783 = local 50,55). Two rows, matching 'Void 2'. 289 n44_152.jm2 has no black_demon_4 row, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4702"
+claim_hash = "79ba3d4ae6"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml contains no row named black_demon_4702 (whole file read). It has black_demon_1 at lines 57, 58, 62 (local 44,35 / 44,53 / 53,48), as claimed. 289 n44_152.jm2 has no black_demon_4702 row; its black_demon rows match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4703"
+claim_hash = "2f0fb2ec9c"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml contains no row named black_demon_4703. It has black_demon_2 at lines 55, 60, 64 (local 38,53 / 47,41 / 59,48), as claimed. 289 n44_152.jm2 has no black_demon_4703 row; its black_demon rows match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4704"
+claim_hash = "9f9ac9ba37"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml contains no row named black_demon_4704. It has black_demon_3 at line 56 (2858,9772 = local 42,44) and line 63 (2871,9783 = local 55,55), as claimed. 289 n44_152.jm2 has no black_demon_4704 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4705"
+claim_hash = "ae93d838c2"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml contains no row named black_demon_4705. It has black_demon_4 at line 54 (local 38,48) and line 61 (local 50,55), as claimed. 289 n44_152.jm2 has no black_demon_4705 row; its black_demon rows match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-2"
+claim_hash = "c5d6d50efa"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: greater_demon_2 at line 109 (2862,9751 = local 46,23). One row, matching 'Void 1'. 289 n44_152.jm2 lines 8,9 are greater_demon at 0:45,19 and 0:46,23 (two rows, no greater_demon_2 row), as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4"
+claim_hash = "51fdc0e1ad"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: greater_demon_4 at line 110 (2861,9747 = local 45,19). One row, matching 'Void 1'. 289 n44_152.jm2 lines 8,9 are greater_demon at 0:45,19 and 0:46,23 (two rows, no greater_demon_4 row), as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4698"
+claim_hash = "407aec0758"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml contains no row named greater_demon_4698. It has greater_demon_2 at line 109 (local 46,23), as claimed. 289 n44_152.jm2 has no greater_demon_4698 row; its two greater_demon rows (0:45,19 and 0:46,23) match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greater-demon-4700"
+claim_hash = "6bf8004b21"
+result = "ok"
+detail = "289 content/289/maps/n44_152.jm2 lines 8-9 are greater_demon at 0:45,19 and 0:46,23 (2 rows, no greater_demon_4700). Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 110 is greater_demon_4 at x=2861,y=9747, which is local 45,19 (no level field). No greater_demon_4700 anywhere in Void data. Omitted: line 109 greater_demon_2 at x=2862,y=9751 (local 46,23) is also a Void row in this square; the claim does not contradict it. The 'ours: 1 at [0:45,19]' note was not checked (not a sourced claim). Void is later code, cited for the gap; no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entrana-armour"
+claim_hash = "b89a9eb46a"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/zombie/zombie.npc-spawns.toml line 96: zombie_entrana_armour at x=2843,y=9761, local 27,33, no level field; only Void row with this id in the square. 289 content/289/maps/n44_152.jm2 lines 1-5 are zombie_entranan at 0:26,38, 0:27,33, 0:30,28, 0:30,32, 0:33,35 (5 rows, no zombie_entrana_armour). Numbers checked: 1, 27, 33, 96, 5 all match. The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entrana-armour-hat"
+claim_hash = "fc0252db6c"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 99: zombie_entrana_armour_hat at x=2849,y=9763, local 33,35, no level field. 289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, including 0:33,35; no zombie_entrana_armour_hat). Numbers checked: 1, 33, 35, 99, 5 all match. The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entrana-grey-armour"
+claim_hash = "a6bd3b78f7"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 98: zombie_entrana_grey_armour at x=2846,y=9760, local 30,32, no level field. 289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, including 0:30,32; no zombie_entrana_grey_armour). Numbers checked: 1, 30, 32, 98, 5 all match. The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entrana-grey-skirt"
+claim_hash = "185d7ace3a"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 97: zombie_entrana_grey_skirt at x=2846,y=9756, local 30,28, no level field. 289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, including 0:30,28; no zombie_entrana_grey_skirt). Numbers checked: 1, 30, 28, 97, 5 all match. The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entrana-hat"
+claim_hash = "5808a22818"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 95: zombie_entrana_hat at x=2842,y=9766, local 26,38, no level field. 289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, including 0:26,38; no zombie_entrana_hat). Numbers checked: 1, 26, 38, 95, 5 all match. The 'ours: none' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan2"
+claim_hash = "9ca25de09e"
+result = "ok"
+detail = "289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, no zombie_entranan2). Void zombie.npc-spawns.toml has no zombie_entranan2 and has zombie_entrana_armour at local 27,33 (line 96, no level field). Numbers checked: 5, 27, 33, 96 all match. The 'ours: 1 at [0:27,33]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan3"
+claim_hash = "339f212058"
+result = "ok"
+detail = "289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, no zombie_entranan3). Void zombie.npc-spawns.toml has no zombie_entranan3 and has zombie_entrana_armour_hat at local 33,35 (line 99, no level field). Numbers checked: 5, 33, 35, 99 all match. The 'ours: 1 at [0:33,35]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan4"
+claim_hash = "c5e9c1b133"
+result = "ok"
+detail = "289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, no zombie_entranan4). Void zombie.npc-spawns.toml has no zombie_entranan4 and has zombie_entrana_grey_skirt at local 30,28 (line 97, no level field). Numbers checked: 5, 30, 28, 97 all match. The 'ours: 1 at [0:30,28]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-entranan5"
+claim_hash = "b7f1b2e28d"
+result = "ok"
+detail = "289 n44_152.jm2 lines 1-5 are zombie_entranan (5 rows, no zombie_entranan5). Void zombie.npc-spawns.toml has no zombie_entranan5 and has zombie_entrana_grey_armour at local 30,32 (line 98, no level field). Numbers checked: 5, 30, 32, 98 all match. The 'ours: 1 at [0:30,32]' note was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"

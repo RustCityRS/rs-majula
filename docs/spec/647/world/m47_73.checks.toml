@@ -1,0 +1,96 @@
+[[checks]]
+fact = "npc-mummy-agility-pyramid"
+claim_hash = "502b4b22e5"
+result = "ok"
+detail = "agility_pyramid.npc-spawns.toml line 7: { id = mummy_agility_pyramid, x = 3061, y = 4672, level = 1 }. Local 3061-3008=53, 4672-4672=0, level 1 -> [1:53,0]. Count inside the square is 1 (only one row with this id). Numbers checked: 1, 53, 0, 1, line 7 all match. The bounds 3008, 3071, 4672, 4735 are the square's limits (47*64, 73*64); they are not written in the Void file, and the row lies inside them. Void is later code: no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-agility-pyramid-2"
+claim_hash = "b4402f566c"
+result = "ok"
+detail = "agility_pyramid.npc-spawns.toml line 8: { id = mummy_agility_pyramid_2, x = 3066, y = 4680, level = 1 }. Local 3066-3008=58, 4680-4672=8 -> [1:58,8]. Count 1. Numbers checked: 1, 58, 8, 1, line 8 all match; bounds as in the mummy-agility-pyramid check. Void: no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-agility-pyramid-3"
+claim_hash = "ddaaf6e250"
+result = "ok"
+detail = "agility_pyramid.npc-spawns.toml line 9: { id = mummy_agility_pyramid_3, x = 3062, y = 4676, level = 1 }. Local 3062-3008=54, 4676-4672=4 -> [1:54,4]. Count 1. Numbers checked: 1, 54, 4, 1, line 9 all match; bounds as in the mummy-agility-pyramid check. Void: no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mummy-agility-pyramid-4"
+claim_hash = "8a844ef29a"
+result = "ok"
+detail = "agility_pyramid.npc-spawns.toml line 10: { id = mummy_agility_pyramid_4, x = 3064, y = 4678, level = 1 }. Local 3064-3008=56, 4678-4672=6 -> [1:56,6]. Count 1. Numbers checked: 1, 56, 6, 1, line 10 all match; bounds as in the mummy-agility-pyramid check. Void: no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-simon-templeton"
+claim_hash = "88e52faa11"
+result = "ok"
+detail = "agility_pyramid.npc-spawns.toml line 2: { id = simon_templeton, x = 3029, y = 4683 } (no level field, so no prefix). Local 3029-3008=21, 4683-4672=11 -> [21,11]. Line 3 (3344, 2828) is outside the square, so the count is 1. Numbers checked: 1, 21, 11, line 2 all match; bounds as in the mummy-agility-pyramid check. Void: no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture-agility-pyramid"
+claim_hash = "df5a906891"
+result = "ok"
+detail = "Void data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml, read from the ~/src/void working tree. Commit e235f58 not verified (Bash disabled). Rows inside the square, with local = world minus 3008 (x) and minus 4672 (z): line 4 vulture_agility_pyramid 3013,4720 gives local 5,48; line 5 3015,4716 gives 7,44; line 6 3018,4720 gives 10,48. Count 3 matches 'Void 3'. Rows at 3333/3335/3338 (z 2860-2864) are outside the square and excluded. These rows have no level field, so no level prefix is needed. Numbers checked: 3 (count), 3008, 3071, 4672, 4735 (square bounds from the mapsquare index, 47x64, 73x64, +63; not stated in the file), 5, 48, 7, 44, 10, 48, lines 4, 5, 6. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-agility-pyramid-simon"
+claim_hash = "a2932b763f"
+result = "ok"
+detail = "void data/area/kharidian_desert/agility_pyramid/agility_pyramid.npc-spawns.toml line 2: { id = \"simon_templeton\", x = 3029, y = 4683 } (no level field). In-square local coords 3029-3008=21, 4683-4672=11, so [21,11 (line 2)] matches. No row named agility_pyramid_simon. Line 3 simon_templeton (3344,2828) is outside the square. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-2"
+claim_hash = "340bf21f71"
+result = "ok"
+detail = "void agility_pyramid.npc-spawns.toml line 7: { id = \"mummy_agility_pyramid\", x = 3061, y = 4672, level = 1 }. Local 53,0, level 1, so [1:53,0 (line 7)] matches. No row named scab_mummy_2. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-3"
+claim_hash = "88d02fdf02"
+result = "ok"
+detail = "void agility_pyramid.npc-spawns.toml line 8: { id = \"mummy_agility_pyramid_2\", x = 3066, y = 4680, level = 1 }. Local 58,8, level 1, so [1:58,8 (line 8)] matches. No row named scab_mummy_3. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-4"
+claim_hash = "80c2d4b5bf"
+result = "ok"
+detail = "void agility_pyramid.npc-spawns.toml line 9: { id = \"mummy_agility_pyramid_3\", x = 3062, y = 4676, level = 1 }. Local 54,4, level 1, so [1:54,4 (line 9)] matches. No row named scab_mummy_4. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scab-mummy-5"
+claim_hash = "7c81381d1f"
+result = "ok"
+detail = "void agility_pyramid.npc-spawns.toml line 10: { id = \"mummy_agility_pyramid_4\", x = 3064, y = 4678, level = 1 }. Local 56,6, level 1, so [1:56,6 (line 10)] matches. No row named scab_mummy_5. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture"
+claim_hash = "b0e3f9ea1f"
+result = "ok"
+detail = "void agility_pyramid.npc-spawns.toml lines 4-6: vulture_agility_pyramid at (3013,4720) -> local 5,48; (3015,4716) -> local 7,44; (3018,4720) -> local 10,48. None has a level field, matching the claim's unprefixed coords. Lines 4, 5, 6 match the claim. No row named vulture. Read from working tree; commit e235f58 not checked (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"

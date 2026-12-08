@@ -1,0 +1,154 @@
+[[checks]]
+fact = "npc-gnomepilot"
+claim_hash = "47d377ef55"
+result = "ok"
+detail = "289 content/289/maps/n45_47.jm2 line 8: '0 38 49: gnomepilot', the only gnomepilot entry, so count 1 at level 0, local 38,49."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre"
+claim_hash = "539a483c57"
+result = "ok"
+detail = "289 n45_47.jm2 lines 6,7,9,19,21,24,29,33 give 8 jogre entries at level 0: 36,47; 36,54; 39,44; 44,52; 47,48; 48,50; 52,35; 55,38. Matches the claimed count 8 and the listed tiles, including the +2 (52,35 and 55,38)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider"
+claim_hash = "1065779a32"
+result = "ok"
+detail = "289 n45_47.jm2 lines 3,4,5,11,13,16,20,25,26,27,28,30,31,32 give 14 jungle_spider entries at level 0: 34,38; 35,40; 36,35; 40,38; 41,32; 43,38; 47,35; 49,39; 50,36; 51,24; 52,24; 52,46; 52,49; 53,40. Matches the claimed count 14 and the listed tiles (first 6 plus +8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey"
+claim_hash = "8144b83d82"
+result = "ok"
+detail = "289 content/289/maps/n45_47.jm2 lines 1, 2, 10, 12, 14, 15, 17, 18, 22, 23 are 'monkey' at level 0: (29,15) (32,11) (40,19) (41,16) (42,10) (43,19) (44,10) (44,14) (48,10) (48,14). That is 10 spawns, with the first six listed and +4 remaining, matching the claim. The 289 file is later code, so only its content was judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-gecko-karamja-2"
+claim_hash = "114b26d4fc"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 258-260: baby_gecko_karamja_2 at (2882,3021), (2886,3016), (2888,3020) = local (2,13), (6,8), (8,12); 3 rows in square (world x 2880-2943, z 3008-3071). Rows 253-257 and 261+ are outside the square. 289 n45_47.jm2 has no baby_gecko spawn name. Numbers checked: count 3, lines 258/259/260, local coords 2,13 6,8 8,12, bounds 2880/2943/3008/3071. Read from the working tree, not pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-monkey-karamja-4"
+claim_hash = "b121642b98"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 223-227: baby_monkey_karamja_4 at (2890,3051), (2893,3055), (2898,3056), (2899,3037), (2905,3047) = local (10,43), (13,47), (18,48), (19,29), (25,39); 5 rows in square. 289 n45_47.jm2 has no baby_monkey spawn name (only bare 'monkey' entries). Numbers checked: count 5, lines 223/224/225/226/227, all 5 local coords. Read from working tree, not pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gecko-2"
+claim_hash = "5760880022"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml lines 271-272: gecko_2 at (2882,3017), (2886,3023) = local (2,9), (6,15); 2 rows in square. 289 n45_47.jm2 has no gecko spawn name. Numbers checked: count 2, lines 271/272, local 2,9 and 6,15. Read from working tree, not pinned commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-captain-errdo-crashed"
+claim_hash = "00eebdc2b3"
+result = "ok"
+detail = "Void karamja.npc-spawns.toml line 14: captain_errdo_crashed x=2918 y=3057 -> local 38,49; it is the only captain_errdo_crashed row, so Void 1 is correct. 289 content/289/maps/n45_47.jm2 has no captain_errdo_crashed; line 8 is '0 38 49: gnomepilot' (1 row). Numbers checked: 38, 49, line 14, Void 1, 1 row, 0:38,49 all match. Caveat: Void was read from the working tree at ~/src/void because git was unavailable, so commit e235f58 is not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-gecko-2"
+claim_hash = "bcdc1d1232"
+result = "ok"
+detail = "No hunting_baby_gecko_2 in 289 n45_47.jm2 or in the Void file. Void lines 258-260 are baby_gecko_karamja_2 at x,y 2882,3021 / 2886,3016 / 2888,3020, which are local 2,13 / 6,8 / 8,12. Numbers checked: lines 258, 259, 260, local coordinates all match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-baby-monkey-4"
+claim_hash = "3211d473e0"
+result = "ok"
+detail = "No hunting_baby_monkey_4 in 289 or Void. Void lines 223-227 are baby_monkey_karamja_4 at 2890,3051 / 2893,3055 / 2898,3056 / 2899,3037 / 2905,3047, which are local 10,43 / 13,47 / 18,48 / 19,29 / 25,39. Numbers checked: all five lines and five local coordinates match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-gecko-2"
+claim_hash = "0bacda026c"
+result = "ok"
+detail = "No hunting_gecko_2 in 289 or Void. Void lines 271-272 are gecko_2 at 2882,3017 / 2886,3023, which are local 2,9 / 6,15. Numbers checked: lines 271, 272 and both local coordinates match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-3449"
+claim_hash = "8d30cc92d7"
+result = "ok"
+detail = "No jogre_3449 in 289 or Void. Void lines 64-66 are jogre_pothole_dungeon at 2916,3055 / 2928,3058 / 2935,3046, which are local 36,47 / 48,50 / 55,38. 289 has 8 'jogre' rows at 0:36,47 0:36,54 0:39,44 0:44,52 0:47,48 0:48,50 0:52,35 0:55,38 (289 lines 6,7,9,19,21,24,29,33). Numbers checked: 8 rows, all coordinates and line numbers match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-3450"
+claim_hash = "213ceeb742"
+result = "ok"
+detail = "No jogre_3450 in 289 or Void. Void lines 69-70 are jogre_pothole_dungeon_2 at 2919,3052 / 2924,3060, which are local 39,44 / 44,52. 289 has the same 8 'jogre' rows as above. Numbers checked: lines 69, 70, coordinates and 8 rows match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-ardougne"
+claim_hash = "f5eea593e2"
+result = "ok"
+detail = "Void jogre_ardougne rows in the square (x 2880-2943, z 3008-3071) are lines 18, 19, 20 at 2916,3062 / 2927,3056 / 2932,3043, which are local 36,54 / 47,48 / 52,35, so Void 3 is correct. Lines 15-17 are outside the z range. No jogre_ardougne in 289; the 8 'jogre' rows match the above. Numbers checked: 3, lines 18-20, coordinates all match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon"
+claim_hash = "0e3c8a2e7f"
+result = "ok"
+detail = "Void jogre_pothole_dungeon rows in the square are lines 64, 65, 66 (lines 62-63 are outside z range) at local 36,47 / 48,50 / 55,38, so Void 3 is correct. No jogre_pothole_dungeon in 289; the 8 'jogre' rows match. Numbers checked: 3, lines 64-66, coordinates, 8 rows all match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jogre-pothole-dungeon-2"
+claim_hash = "f0fa13e3fd"
+result = "ok"
+detail = "Void jogre_pothole_dungeon_2 rows in the square are lines 69 and 70 (lines 67-68 are outside the z range) at local 39,44 / 44,52, so Void 2 is correct. No jogre_pothole_dungeon_2 in 289; the 8 'jogre' rows match. Numbers checked: 2, lines 69-70, coordinates, 8 rows all match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-spider-hazelmeres-island"
+claim_hash = "ba15714acc"
+result = "ok"
+detail = "Void jungle_spider_hazelmeres_island rows in the square are lines 111-124 (14 rows) at local 34,38 / 35,40 / 36,35 / 40,38 / 41,32 / 43,38 / 47,35 / 49,39 / 50,36 / 51,24 / 52,24 / 52,46 / 52,49 / 53,40, matching the claim exactly. 289 has 14 'jungle_spider' rows at the same coordinates (289 lines 3,4,5,11,13,16,20,25,26,27,28,30,31,32). No jungle_spider_hazelmeres_island in 289. Numbers checked: 14, lines 111-124, all coordinates match. Void working tree used; e235f58 not confirmed (no git)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-brown"
+claim_hash = "ca1718a517"
+result = "ok"
+detail = "Void data/entity/npc/animal/monkey/monkey.npc-spawns.toml@e235f58 lines 19-28 are monkey_brown at world (2909,3023),(2912,3019),(2920,3027),(2921,3024),(2922,3018),(2923,3027),(2924,3018),(2924,3022),(2928,3018),(2928,3022). With origin (2880,3008) these are local (29,15),(32,11),(40,19),(41,16),(42,10),(43,19),(44,10),(44,14),(48,10),(48,14). That is 10 rows, none with a level field, matching the claim. No other monkey_brown row in the square exists in the other Void files (karamja.npc-spawns.toml, kharazi_jungle, east_ardougne all fall outside x 2880-2943 / z 3008-3071). 289 content/289/maps/n45_47.jm2 lines 1, 2, 10, 12, 14, 15, 17, 18, 22, 23 name the same 10 tiles at level 0 as 'monkey' (not monkey_brown), as the claim says. Numbers checked: 10 (count, matches); tile coords (all 10 match); line 19-28 (match); bounds 2880/2943/3008/3071 are not in any source and come from the mapsquare header (45*64=2880, 47*64=3008), not from the Void or 289 data."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pilot-digsite"
+claim_hash = "c16d0eb4b2"
+result = "unresolved"
+detail = "289 content/289/maps/n45_47.jm2 line 8: '0 38 49: gnomepilot' is the only pilot-type row; no pilot_digsite row exists in the file. Void data/area/karamja/karamja.npc-spawns.toml line 14: captain_errdo_crashed at (2918,3057), which is local (38,49) with origin (2880,3008). A grep of ~/src/void/data finds no pilot_digsite or gnomepilot string anywhere. The two sources put different NPCs on tile (38,49) (gnomepilot in 289, captain_errdo_crashed in Void), and neither names pilot_digsite, so the claimed pilot_digsite spawn at [0:38,49] is not settled by either source. Numbers checked: 38,49 (matches both sources); 1 row in the 289 file (matches); line 14 in Void (matches)."
+checked = "2026-12-08"
+by = "haiku-5.5"

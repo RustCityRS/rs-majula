@@ -40,7 +40,62 @@ kind = "289"
 ref = "content/289/maps/n48_153.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-giant"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-2"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-3"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4689"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4690"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4691"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4692"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-4693"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-5"
+kind = "void"
+ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hill-giant-6"
 kind = "void"
 ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml@e235f58"
 
@@ -50,7 +105,7 @@ kind = "289"
 ref = "content/289/maps/o48_153.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bones"
 kind = "void"
 ref = "data/area/misthalin/edgeville/dungeon/edgeville_dungeon.item-spawns.toml@e235f58"
 
@@ -115,135 +170,138 @@ impl = "content/647/maps/l48_153.jm2:1"
 [[facts]]
 id = "npc-giant"
 section = "spawns"
-claim = "Spawns of giant: 647 file 2, 289 12. Tiles (level:x,z): 647 [0:39,49 0:45,58]; 289 [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 +6]"
-sources = ["s289-n"]
+claim = "Spawns of giant inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 +6]"
+sources = ["s289-n", "void-npc-giant"]
 status = "gap"
 see = "npcs/giant"
 impl = "content/647/maps/n48_153.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:41,39 +4"
+note = "ours (647 spawn file, impl): 2 at [0:39,49 0:45,58]; IMPL GAP: 289 spawns not in 647: 0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:41,39 +4"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant"
 section = "spawns"
-claim = "Spawns of hill_giant: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:39,49 0:45,58]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,49 (line 3) 45,58 (line 4)]. The 289 map file for this square has no spawn named hill_giant; it has rows named giant (not hill_giant) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant"]
 status = "gap"
 see = "npcs/hill_giant"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-2"
 section = "spawns"
-claim = "Spawns of hill_giant_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:27,40 0:45,51]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant_2 inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [27,40 (line 6) 45,51 (line 5)]. The 289 map file for this square has no spawn named hill_giant_2; it has rows named giant (not hill_giant_2) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant-2"]
 status = "gap"
 see = "npcs/hill_giant_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-3"
 section = "spawns"
-claim = "Spawns of hill_giant_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:28,44 0:50,52]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant_3 inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [28,44 (line 7) 50,52 (line 8)]. The 289 map file for this square has no spawn named hill_giant_3; it has rows named giant (not hill_giant_3) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant-3"]
 status = "gap"
 see = "npcs/hill_giant_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4"
 section = "spawns"
-claim = "Spawns of hill_giant_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:35,43 0:38,53]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant_4 inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,43 (line 10) 38,53 (line 9)]. The 289 map file for this square has no spawn named hill_giant_4; it has rows named giant (not hill_giant_4) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant-4"]
 status = "gap"
 see = "npcs/hill_giant_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4689"
 section = "spawns"
-claim = "Spawns of hill_giant_4689: 647 file 2. Tiles (level:x,z): 647 [0:27,40 0:45,51]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hill_giant_4689; it has rows named giant (not hill_giant_4689) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file). Void's spawn rows for this square have no row named hill_giant_4689; it has rows named hill_giant_2 (not hill_giant_4689) at Void local x,z (level: prefix only where the Void row has a level field) [27,40 (line 6) 45,51 (line 5)]"
+sources = ["s289-n", "void-npc-hill-giant-4689"]
 status = "gap"
 see = "npcs/hill_giant_4689"
 impl = "content/647/maps/n48_153.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:27,40 0:45,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4690"
 section = "spawns"
-claim = "Spawns of hill_giant_4690: 647 file 2. Tiles (level:x,z): 647 [0:28,44 0:50,52]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hill_giant_4690; it has rows named giant (not hill_giant_4690) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file). Void's spawn rows for this square have no row named hill_giant_4690; it has rows named hill_giant_3 (not hill_giant_4690) at Void local x,z (level: prefix only where the Void row has a level field) [28,44 (line 7) 50,52 (line 8)]"
+sources = ["s289-n", "void-npc-hill-giant-4690"]
 status = "gap"
 see = "npcs/hill_giant_4690"
 impl = "content/647/maps/n48_153.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:28,44 0:50,52]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4691"
 section = "spawns"
-claim = "Spawns of hill_giant_4691: 647 file 2. Tiles (level:x,z): 647 [0:35,43 0:38,53]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hill_giant_4691; it has rows named giant (not hill_giant_4691) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file). Void's spawn rows for this square have no row named hill_giant_4691; it has rows named hill_giant_4 (not hill_giant_4691) at Void local x,z (level: prefix only where the Void row has a level field) [35,43 (line 10) 38,53 (line 9)]"
+sources = ["s289-n", "void-npc-hill-giant-4691"]
 status = "gap"
 see = "npcs/hill_giant_4691"
 impl = "content/647/maps/n48_153.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:35,43 0:38,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4692"
 section = "spawns"
-claim = "Spawns of hill_giant_4692: 647 file 2. Tiles (level:x,z): 647 [0:41,39 0:45,43]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hill_giant_4692; it has rows named giant (not hill_giant_4692) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file). Void's spawn rows for this square have no row named hill_giant_4692; it has rows named hill_giant_5 (not hill_giant_4692) at Void local x,z (level: prefix only where the Void row has a level field) [41,39 (line 12) 45,43 (line 11)]"
+sources = ["s289-n", "void-npc-hill-giant-4692"]
 status = "gap"
 see = "npcs/hill_giant_4692"
 impl = "content/647/maps/n48_153.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:41,39 0:45,43]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-4693"
 section = "spawns"
-claim = "Spawns of hill_giant_4693: 647 file 2. Tiles (level:x,z): 647 [0:34,35 0:44,40]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named hill_giant_4693; it has rows named giant (not hill_giant_4693) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file). Void's spawn rows for this square have no row named hill_giant_4693; it has rows named hill_giant_6 (not hill_giant_4693) at Void local x,z (level: prefix only where the Void row has a level field) [34,35 (line 13) 44,40 (line 14)]"
+sources = ["s289-n", "void-npc-hill-giant-4693"]
 status = "gap"
 see = "npcs/hill_giant_4693"
 impl = "content/647/maps/n48_153.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:34,35 0:44,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-5"
 section = "spawns"
-claim = "Spawns of hill_giant_5: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:41,39 0:45,43]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant_5 inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [41,39 (line 12) 45,43 (line 11)]. The 289 map file for this square has no spawn named hill_giant_5; it has rows named giant (not hill_giant_5) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant-5"]
 status = "gap"
 see = "npcs/hill_giant_5"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hill-giant-6"
 section = "spawns"
-claim = "Spawns of hill_giant_6: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:34,35 0:44,40]"
-sources = ["void-npc"]
+claim = "Spawns of hill_giant_6 inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,35 (line 13) 44,40 (line 14)]. The 289 map file for this square has no spawn named hill_giant_6; it has rows named giant (not hill_giant_6) at level:x,z [0:27,40 0:28,44 0:34,35 0:35,43 0:38,53 0:39,49 0:41,39 0:44,40 0:45,43 0:45,51 0:45,58 0:50,52] (12 rows in the file)"
+sources = ["s289-n", "void-npc-hill-giant-6"]
 status = "gap"
 see = "npcs/hill_giant_6"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (48,153), Misthalin, at 2011 (rev 647). Edgeville Dungeon: 289's 4 bones, on the tiles Void-634 has."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o48_153.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 4, 289 4, Void 4. Tiles (level:x,z): 647 [0:29,33 0:35,31 0:37,31 0:38,33]; 289 [0:29,33 0:35,31 0:37,31 0:38,33]; Void [0:29,33 0:35,31 0:37,31 0:38,33] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 3072-3135, z 9792-9855; Void rows outside these bounds belong to other squares): 289 4, Void 4. Tiles: 289 level:x,z [0:29,33 0:35,31 0:37,31 0:38,33]; Void local x,z (level: prefix only where the Void row has a level field) [0:29,33 (line 3) 0:35,31 (line 5) 0:37,31 (line 6) 0:38,33 (line 4)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bones"]
 status = "gap"
 see = "items/bones"
 impl = "content/647/maps/o48_153.jm2:1"
+note = "ours (647 o-file, impl): 4 at [0:29,33 0:35,31 0:37,31 0:38,33]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

@@ -1,0 +1,90 @@
+[[checks]]
+fact = "npc-jungle-savage"
+claim_hash = "9237a6d133"
+result = "ok"
+detail = "289 content/289/maps/n44_45.jm2 jungle_savage lines: 4 (0 5 47), 6 (0 8 27), 12 (0 21 38), 13 (0 24 19), 15 (0 29 48), 17 (0 43 43), 20 (0 46 24). That is 7 spawns, all level 0, matching '289 7' and the listed tiles plus the +1 (46,24). Code source; not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-wolf"
+claim_hash = "4059a5824a"
+result = "ok"
+detail = "289 n44_45.jm2 jungle_wolf lines: 5 (0 8 16), 8 (0 11 44), 14 (0 26 19), 18 (0 45 27), 19 (0 46 19). 5 spawns, level 0, matching claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungleforester-f"
+claim_hash = "b4088c2edd"
+result = "ok"
+detail = "289 n44_45.jm2 jungleforester_f lines: 1 (0 1 60), 23 (0 56 61). 2 spawns, level 0, matching claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungleforester-m"
+claim_hash = "17d40941ef"
+result = "ok"
+detail = "289 n44_45.jm2 jungleforester_m lines: 7 (0 8 60), 22 (0 47 61). 2 spawns, level 0, matching claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird"
+claim_hash = "e66297b76f"
+result = "ok"
+detail = "289 n44_45.jm2 oomlie_bird lines: 2 (0 3 20), 3 (0 5 30), 9 (0 11 47), 10 (0 18 31), 11 (0 21 17), 16 (0 43 24), 21 (0 47 36). 7 spawns, level 0, matching claim's tiles plus +1 (47,36)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-baby-gecko-kharazi-jungle"
+claim_hash = "590781cb8c"
+result = "ok"
+detail = "Void data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml (working tree; e235f58 not separately readable here), lines 114-118: baby_gecko_kharazi_jungle at (2841,2903), (2842,2917), (2848,2905), (2850,2914), (2854,2902). Mapsquare origin 2816,2880 gives local (25,23), (26,37), (32,25), (34,34), (38,22), matching the claim. These are the only 5 in-bounds rows; no other baby_gecko rows exist. Void rows have no level field, so no level prefix. 289 n44_45.jm2 has no baby_gecko spawn (full file read, 23 lines). Numbers checked: count 5, lines 114-118, local coords 25,23 / 26,37 / 32,25 / 34,34 / 38,22, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hunting-baby-gecko-4"
+claim_hash = "e738f35f81"
+result = "ok"
+detail = "289 content/289/maps/n44_45.jm2: no row contains hunting_baby_gecko (grep, 23 matching rows, none of them this name). Void data/area/karamja/kharazi_jungle/kharazi_jungle.npc-spawns.toml lines 114-118 are baby_gecko_kharazi_jungle at (2841,2903),(2842,2917),(2848,2905),(2850,2914),(2854,2902) = local (25,23),(26,37),(32,25),(34,34),(38,22); no hunting_baby_gecko_4 row anywhere in ~/src/void. Numbers checked: 25,23 26,37 32,25 34,34 38,22 lines 114-118 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-forester"
+claim_hash = "30df03290c"
+result = "ok"
+detail = "Void kharazi_jungle.npc-spawns.toml lines 78-79: jungle_forester at (2824,2940),(2863,2941) = local (8,60),(47,61); 2 rows. 289 n44_45.jm2: jungleforester_m at level 0 (8,60) row 7 and (47,61) row 22; no jungle_forester row. Numbers checked: 2 rows, lines 78 79, tiles 8,60 47,61, 2 rows in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-forester-2"
+claim_hash = "268854f326"
+result = "ok"
+detail = "Void lines 80-81: jungle_forester_2 at (2817,2940),(2872,2941) = local (1,60),(56,61); 2 rows. 289 n44_45.jm2: jungleforester_f at level 0 (1,60) row 1 and (56,61) row 23; no jungle_forester_2 row. Numbers checked: 2 rows, lines 80 81, tiles 1,60 56,61, 2 rows in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-wolf-kharazi-jungle"
+claim_hash = "a2f9ffb8ff"
+result = "ok"
+detail = "Void lines 64-68 (inside the square): jungle_wolf_kharazi_jungle at (2824,2896),(2827,2924),(2842,2899),(2861,2907),(2862,2899) = local (8,16),(11,44),(26,19),(45,27),(46,19); the other 11 wolf rows (lines 60-63, 69-75) are outside x 2816-2879. 289 n44_45.jm2: jungle_wolf at level 0 (8,16) row 5, (11,44) row 8, (26,19) row 14, (45,27) row 18, (46,19) row 19; no jungle_wolf_kharazi_jungle row. Numbers checked: 5 rows, lines 64-68, tiles, 5 rows in file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oomlie-bird-kharazi-jungle"
+claim_hash = "b636cdd7a3"
+result = "ok"
+detail = "Void lines 97-103 (inside the square): oomlie_bird_kharazi_jungle at (2819,2900),(2821,2910),(2827,2927),(2834,2911),(2837,2897),(2859,2904),(2863,2916) = local (3,20),(5,30),(11,47),(18,31),(21,17),(43,24),(47,36); 7 rows. Line 96 (2815,2908) and line 104 (2885,2926) are outside the square. 289 n44_45.jm2: oomlie_bird at level 0 rows 2,3,9,10,11,16,21 = (3,20),(5,30),(11,47),(18,31),(21,17),(43,24),(47,36); no oomlie_bird_kharazi_jungle row. Numbers checked: 7 rows, lines 97-103, tiles, 7 rows in file."
+checked = "2026-12-08"
+by = "haiku-5.5"

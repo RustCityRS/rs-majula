@@ -70,7 +70,17 @@ kind = "289"
 ref = "content/289/maps/n49_55.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-thug"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-thug-9"
+kind = "void"
+ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-waldo-wilderness"
 kind = "void"
 ref = "data/area/wilderness/wilderness.npc-spawns.toml@e235f58"
 
@@ -156,29 +166,30 @@ impl = "content/647/maps/l49_55.jm2:1"
 [[facts]]
 id = "npc-thug"
 section = "spawns"
-claim = "Spawns of thug: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 +3]; 289 [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 +3]"
-sources = ["s289-n"]
+claim = "Spawns of thug inside this mapsquare (world x 3136-3199, z 3520-3583; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 +3]"
+sources = ["s289-n", "void-npc-thug"]
 status = "gap"
 see = "npcs/thug"
 impl = "content/647/maps/n49_55.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 9 at [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 +3]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-thug-9"
 section = "spawns"
-claim = "Spawns of thug_9: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 +3]"
-sources = ["void-npc"]
+claim = "Spawns of thug_9 inside this mapsquare (world x 3136-3199, z 3520-3583; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,48 (line 156) 31,56 (line 157) 35,59 (line 158) 36,41 (line 159) 39,52 (line 160) 43,44 (line 161) 48,60 (line 162) 53,43 (line 163) 54,50 (line 164)]. The 289 map file for this square has no spawn named thug_9; it has rows named thug (not thug_9) at level:x,z [0:24,48 0:31,56 0:35,59 0:36,41 0:39,52 0:43,44 0:48,60 0:53,43 0:54,50] (9 rows in the file)"
+sources = ["s289-n", "void-npc-thug-9"]
 status = "gap"
 see = "npcs/thug_9"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-waldo-wilderness"
 section = "spawns"
-claim = "Spawns of waldo_wilderness: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,15]"
-sources = ["void-npc"]
+claim = "Spawns of waldo_wilderness inside this mapsquare (world x 3136-3199, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,15 (line 363)]. The 289 map file for this square has no spawn named waldo_wilderness"
+sources = ["s289-n", "void-npc-waldo-wilderness"]
 status = "gap"
 see = "npcs/waldo_wilderness"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,15"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:36,15"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

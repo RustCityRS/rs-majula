@@ -1,0 +1,144 @@
+[[checks]]
+fact = "npc-crawling-hand"
+claim_hash = "323f04fcab"
+result = "ok"
+detail = "Void npc-spawns.toml, crawling_hand rows at lines 34 (3609,9776), 37 (3612,9774), 43 (3616,9756). Only these 3 rows exist in the file. Local tiles 25,48 / 28,46 / 32,28 match. No level fields. Bounds 3584-3647 / 9728-9791 are not in the Void file; they equal mapsquare 56x64 and 152x64 and contain all 3 rows. Void code only, no 289 source cited; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-black"
+claim_hash = "8789b1dea4"
+result = "ok"
+detail = "Void npc-spawns.toml, crawling_hand_black rows at lines 36 (3617,9759) and 40 (3620,9755). Local tiles 33,31 / 36,27 match. Count 2 matches. No level fields. Bounds are arithmetic only (56x64, 152x64), not in the Void file. Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-blood"
+claim_hash = "38b7f8ba35"
+result = "ok"
+detail = "Void npc-spawns.toml, crawling_hand_blood row at line 38 (3622,9746). Local tile 38,18 matches. Count 1 matches. No level field. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-brown"
+claim_hash = "e08cdf7042"
+result = "ok"
+detail = "Void npc-spawns.toml, crawling_hand_brown rows at lines 39 (3608,9773) and 41 (3611,9771). Local tiles 24,45 / 27,43 match. Count 2 matches. No level fields. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crawling-hand-ring"
+claim_hash = "ac3b47cf27"
+result = "ok"
+detail = "Void npc-spawns.toml, crawling_hand_ring row at line 35 (3616,9751). Local tile 32,23 matches. Count 1 matches. No level field. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-meiyerditch-tunnels"
+claim_hash = "95e2ea6bba"
+result = "ok"
+detail = "Void npc-spawns.toml, fishing_spot_meiyerditch_tunnels rows at lines 62 (3618,9736), 63 (3620,9732), 64 (3624,9736), 65 (3625,9738). Local tiles 34,8 / 36,4 / 40,8 / 41,10 match. Count 4 matches. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mutated-bloodveld-meiyerditch-tunnels"
+claim_hash = "e3e05e0243"
+result = "ok"
+detail = "Void npc-spawns.toml, mutated_bloodveld_meiyerditch_tunnels rows at lines 77 (3595,9742), 78 (3597,9751), 79 (3598,9736), 80 (3604,9746). Local tiles 11,14 / 13,23 / 14,8 / 20,18 match. Count 4 matches. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mutated-bloodveld-meiyerditch-tunnels-2"
+claim_hash = "aac2e78db1"
+result = "ok"
+detail = "Void npc-spawns.toml, mutated_bloodveld_meiyerditch_tunnels_2 rows at lines 81 (3587,9737), 82 (3592,9746), 83 (3600,9740), 84 (3605,9738). Local tiles 3,9 / 8,18 / 16,12 / 21,10 match. Count 4 matches. Bounds are arithmetic only (56x64, 152x64). Void code only; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-hand-meiyerditch-tunnels"
+claim_hash = "98655ec038"
+result = "ok"
+detail = "Void npc-spawns.toml (@e235f58) lines 66-71: skeletal_hand_meiyerditch_tunnels at world (3608,9780) (3610,9777) (3613,9772) (3617,9748) (3617,9758) (3621,9751) = local x,z 24,52 26,49 29,44 33,20 33,30 37,23, matching lines 66-71 in that order. Count 6 matches 'Void 6'. All rows fall inside x 3584-3647, z 9728-9791. No level field. Numbers checked: 6, lines 66-71, tiles 24,52 26,49 29,44 33,20 33,30 37,23, bounds 3584-3647 and 9728-9791."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-hand-meiyerditch-tunnels"
+claim_hash = "0c750fac80"
+result = "ok"
+detail = "Void npc-spawns.toml (@e235f58): zombie_hand_meiyerditch_tunnels at world (3607,9776) line 72, (3610,9772) line 73, (3614,9778) line 74, (3615,9746) line 75, (3618,9753) line 76, (3619,9748) line 42 = local x,z 23,48 26,44 30,50 31,18 34,25 35,20. Count 6 matches 'Void 6'; the claim's line numbers match. All rows fall inside the square. No level field. Numbers checked: 6, lines 42 and 72-76, the six tiles, bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-logs"
+claim_hash = "a40616ea5f"
+result = "ok"
+detail = "Void meiyerditch_tunnels.item-spawns.toml (@e235f58): logs at world (3591,9743) line 5, (3592,9739) line 6, (3593,9741) line 7, each delay = 100 = local x,z 7,15 8,11 9,13. Count 3 matches 'Void 3'. Numbers checked: 3, lines 5-7, delay 100, tiles 7,15 8,11 9,13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tinderbox"
+claim_hash = "ae5b1fe221"
+result = "ok"
+detail = "Void meiyerditch_tunnels.item-spawns.toml (@e235f58): tinderbox at world (3592,9742) line 8, delay = 100 = local x,z 8,14. Count 1 matches 'Void 1'. Numbers checked: 1, line 8, delay 100, tile 8,14."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-0-56-152-cavefish"
+claim_hash = "8ac3920bd6"
+result = "ok"
+detail = "void data/area/morytania/meiyerditch/tunnels/meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named 0_56_152_cavefish and no myq4_* row in the file. fishing_spot_meiyerditch_tunnels at lines 62-65: world (3618,9736), (3620,9732), (3624,9736), (3625,9738) -> local with origin (3584,9728) = (34,8), (36,4), (40,8), (41,10). No level field on these rows. Numbers: 3584/3647/9728/9791 are the square bounds (not stated in the file; from mapsquare 56,152 x 64); 34,8 36,4 40,8 41,10 and lines 62,63,64,65 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-hand-skeletal"
+claim_hash = "fadf3fc199"
+result = "ok"
+detail = "void meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named myq4_hand_skeletal. skeletal_hand_meiyerditch_tunnels at lines 66-71: world (3608,9780), (3610,9777), (3613,9772), (3617,9748), (3617,9758), (3621,9751) -> local (24,52), (26,49), (29,44), (33,20), (33,30), (37,23). No level field. Numbers: lines 66,67,68,69,70,71 and all local coords match; bounds as in the cavefish check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-hand-zombie"
+claim_hash = "66b1b9e9ec"
+result = "ok"
+detail = "void meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named myq4_hand_zombie. zombie_hand_meiyerditch_tunnels at lines 72-76 and 42: world (3607,9776), (3610,9772), (3614,9778), (3615,9746), (3618,9753), (3619,9748) -> local (23,48), (26,44), (30,50), (31,18), (34,25), (35,20). No level field. Numbers: lines 72,73,74,75,76,42 and all local coords match; bounds as in the cavefish check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-hand-zombie-invis"
+claim_hash = "4e983ef192"
+result = "ok"
+detail = "void meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named myq4_hand_zombie_invis. crawling_hand at lines 34, 37, 43: world (3609,9776), (3612,9774), (3616,9756) -> local (25,48), (28,46), (32,28). No level field. Numbers: lines 34,37,43 and all local coords match; bounds as in the cavefish check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-mutated-bloodveld"
+claim_hash = "dad0de794e"
+result = "ok"
+detail = "void meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named myq4_mutated_bloodveld. mutated_bloodveld_meiyerditch_tunnels at lines 77-80: world (3595,9742), (3597,9751), (3598,9736), (3604,9746) -> local (11,14), (13,23), (14,8), (20,18). No level field. Numbers: lines 77,78,79,80 and all local coords match; bounds as in the cavefish check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myq4-mutated-bloodveld-strong"
+claim_hash = "8c133ed1ec"
+result = "ok"
+detail = "void meiyerditch_tunnels.npc-spawns.toml@e235f58 (working tree): no row named myq4_mutated_bloodveld_strong. mutated_bloodveld_meiyerditch_tunnels_2 at lines 81-84: world (3587,9737), (3592,9746), (3600,9740), (3605,9738) -> local (3,9), (8,18), (16,12), (21,10). No level field. Numbers: lines 81,82,83,84 and all local coords match; bounds as in the cavefish check."
+checked = "2026-12-08"
+by = "haiku-5.5"

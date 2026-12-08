@@ -65,7 +65,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-captain-marlin-red-raktuber"
+kind = "void"
+ref = "data/quest/members/hunt_for_red_raktuber/red_raktuber.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-rak-penguin-sub-captain"
 kind = "void"
 ref = "data/quest/members/hunt_for_red_raktuber/red_raktuber.npc-spawns.toml@e235f58"
 
@@ -143,18 +148,20 @@ impl = "content/647/maps/l55_90.jm2:1"
 [[facts]]
 id = "npc-captain-marlin-red-raktuber"
 section = "spawns"
-claim = "Spawns of captain_marlin_red_raktuber: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:50,42]"
-sources = ["void-npc"]
+claim = "Spawns of captain_marlin_red_raktuber inside this mapsquare (world x 3520-3583, z 5760-5823; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:50,42 (line 2)]"
+sources = ["void-npc-captain-marlin-red-raktuber"]
 status = "gap"
 see = "npcs/captain_marlin_red_raktuber"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-rak-penguin-sub-captain"
 section = "spawns"
-claim = "Spawns of peng_rak_penguin_sub_captain: 647 file 1. Tiles (level:x,z): 647 [1:50,42]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3520-3583, z 5760-5823; Void rows outside these bounds belong to other squares) have no row named peng_rak_penguin_sub_captain; it has rows named captain_marlin_red_raktuber (not peng_rak_penguin_sub_captain) at Void local x,z (level: prefix only where the Void row has a level field) [1:50,42 (line 2)]"
+sources = ["void-npc-peng-rak-penguin-sub-captain"]
+status = "gap"
 see = "npcs/peng_rak_penguin_sub_captain"
 impl = "content/647/maps/n55_90.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:50,42]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

@@ -20,7 +20,12 @@ kind = "cache"
 ref = "loc:fairykit_forest1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-fairy-henchman1-multi"
+kind = "void"
+ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fairy-very-wise"
 kind = "void"
 ref = "data/area/misthalin/zanaris/zanaris.npc-spawns.toml@e235f58"
 
@@ -53,18 +58,20 @@ impl = "content/647/maps/l38_68.jm2:1"
 [[facts]]
 id = "npc-fairy-henchman1-multi"
 section = "spawns"
-claim = "Spawns of fairy_henchman1_multi: 647 file 1. Tiles (level:x,z): 647 [0:21,43]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 4352-4415; Void rows outside these bounds belong to other squares) have no row named fairy_henchman1_multi; it has rows named fairy_very_wise (not fairy_henchman1_multi) at Void local x,z (level: prefix only where the Void row has a level field) [21,43 (line 121)]"
+sources = ["void-npc-fairy-henchman1-multi"]
+status = "gap"
 see = "npcs/fairy_henchman1_multi"
 impl = "content/647/maps/n38_68.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,43]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fairy-very-wise"
 section = "spawns"
-claim = "Spawns of fairy_very_wise: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,43]"
-sources = ["void-npc"]
+claim = "Spawns of fairy_very_wise inside this mapsquare (world x 2432-2495, z 4352-4415; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,43 (line 121)]"
+sources = ["void-npc-fairy-very-wise"]
 status = "gap"
 see = "npcs/fairy_very_wise"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

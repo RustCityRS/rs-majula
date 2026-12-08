@@ -15,7 +15,12 @@ kind = "cache"
 ref = "loc:wake2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-evq-fleet-seagull"
+kind = "void"
+ref = "data/area/fremennik_province/fremennik_isles/fremennik_fleet/fremennik_fleet.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gull-fremennik-fleet"
 kind = "void"
 ref = "data/area/fremennik_province/fremennik_isles/fremennik_fleet/fremennik_fleet.npc-spawns.toml@e235f58"
 
@@ -30,18 +35,20 @@ impl = "content/647/maps/l69_92.jm2:1"
 [[facts]]
 id = "npc-evq-fleet-seagull"
 section = "spawns"
-claim = "Spawns of evq_fleet_seagull: 647 file 2. Tiles (level:x,z): 647 [1:38,39 1:48,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4416-4479, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named evq_fleet_seagull; it has rows named gull_fremennik_fleet (not evq_fleet_seagull) at Void local x,z (level: prefix only where the Void row has a level field) [1:38,39 (line 2) 1:48,29 (line 3)]"
+sources = ["void-npc-evq-fleet-seagull"]
+status = "gap"
 see = "npcs/evq_fleet_seagull"
 impl = "content/647/maps/n69_92.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [1:38,39 1:48,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-gull-fremennik-fleet"
 section = "spawns"
-claim = "Spawns of gull_fremennik_fleet: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [1:38,39 1:48,29]"
-sources = ["void-npc"]
+claim = "Spawns of gull_fremennik_fleet inside this mapsquare (world x 4416-4479, z 5888-5951; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:38,39 (line 2) 1:48,29 (line 3)]"
+sources = ["void-npc-gull-fremennik-fleet"]
 status = "gap"
 see = "npcs/gull_fremennik_fleet"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

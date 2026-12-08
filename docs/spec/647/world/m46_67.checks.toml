@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "5a83395919"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml @ e235f58 (local main = e235f58 = origin/main, no Bash to confirm the file is clean). deadly_red_spider rows at file lines 2-12 (x,y absolute). Rows inside the square (x 2944-3007, y 4288-4351): line 9 (2952,4299)->local 8,11; line 10 (2957,4293)->13,5; line 11 (2960,4298)->16,10; line 12 (2961,4296)->17,8. Count = 4. Excluded: line 2-8 and the 2958,4287 row (y 4287 < 4288) and 2939,4300 (x < 2944), as the claim says. Numbers checked: count 4; local tiles 8,11 / 13,5 / 16,10 / 17,8 (all match after subtracting 2944 and 4288); lines 9, 10, 11, 12 (match). Void rows have no level field, so no level prefix is needed. Bounds 2944/3007/4288/4351 come from the square definition, not the Void file."
+checked = "2026-12-07"
+by = "haiku-5.5"

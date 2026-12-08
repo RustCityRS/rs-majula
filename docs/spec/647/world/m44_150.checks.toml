@@ -1,0 +1,210 @@
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "e84c36b2d0"
+result = "ok"
+detail = "289 content/289/maps/n44_150.jm2 lines 11,12,14,15,16,17,19 are giantskeleton (7). Tiles 0 24 28, 24 38, 25 43, 26 32, 27 45, 28 28, and the +1 is line 19 0 29 36. Matches the claim. 289 is later code, not 2011-dated, so not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "1a85326ad8"
+result = "ok"
+detail = "289 content/289/maps/n44_150.jm2 lines 1,2,3,4,5,9,13 are skeleton_armed (7): 0 14 57, 0 16 61, 0 18 50, 0 18 55, 0 18 58, 0 22 53, and the +1 is line 13 0 24 49. Matches. Later code, not 2011-dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-elvarg"
+claim_hash = "e455a30998"
+result = "ok"
+detail = "289 content/289/maps/n44_150.jm2 line 20 '0 36 37: elvarg' (only elvarg row, count 1; local 36,37). Void data/area/karamja/crandor/crandor_dungeon.npc-spawns.toml line 16 { id = elvarg, x = 2852, y = 9637 } -> local 36,37, count 1. Numbers 289 1, Void 1, 0:36,37, line 16 all match. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "c91010111d"
+result = "ok"
+detail = "289 lesser_demon rows lines 6,7,8,10,18 -> 0:19,2 0:21,23 0:22,10 0:23,4 0:29,12 (count 5). Void id lesser_demon only at line 5 (x=2835, y=9602 -> 19,2), count 1. Numbers 289 5, Void 1, tiles and line 5 all match. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "6fe5f4776a"
+result = "ok"
+detail = "289 n44_150.jm2 lines 21 '0 44 35: rat' and 22 '0 46 38: rat' (2 rats). Void lines 3 (rat x=2862 y=9638 -> 46,38) and 4 (rat x=2860 y=9635 -> 44,35) (2 Void rows). Numbers 2, 2, 44,35, 46,38, lines 3 and 4 all match. Bounds as above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "474972270f"
+result = "ok"
+detail = "s289-o (289 code, judged on content only): content/289/maps/o44_150.jm2 lines 1-5 are '0 40 45', '0 44 43', '0 45 28', '0 47 29', '0 47 32', each 'coins 1'. That is 5 spawns, matching the claim's 289 count of 5 and its 289 tile list. void-item-coins: data/area/karamja/crandor/crandor_dungeon.item-spawns.toml (working tree; no git access here, so I did not confirm it equals e235f58) has 4 coins spawns with delay = 100 at absolute (2861,9644) line 3, (2856,9645) line 4, (2863,9629) line 5, (2861,9628) line 6. Local coords (minus 2816, 9600) are 45,44 / 40,45 / 47,29 / 45,28, which match the claim's Void list and its line numbers 4, 6, 3, 5. Mapsquare bounds: 44*64=2816, 150*64=9600, +63 gives 2879 and 9663; all four Void coords fall inside. Numbers checked: 5 (289 count), 4 (Void count), 100 (delay), 2816, 2879, 9600, 9663 (bounds), 44 and 150 (mapsquare), 64 (tile size), line numbers 3/4/5/6, and all coordinates. Every one matches. The 'ours (647 o-file): none' note is repo state, not a cited source: no content/647 file matching o44_150 exists in this worktree."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantskeleton2"
+claim_hash = "c0b1bb1c00"
+result = "unsupported"
+detail = "289 content/289/maps/n44_150.jm2 has no row named giantskeleton2. Its giantskeleton rows (lines 11, 12, 14-17, 19) sit at 24,28 24,38 25,43 26,32 27,45 28,28 29,36 (7 rows, matching the claim's count and tiles). Void data/area/karamja/crandor/crandor_dungeon.npc-spawns.toml@e235f58 has no row named giantskeleton2. The Void rows at the claimed tiles are named skeleton_temple_of_ikov (lines 22-24: 2840,9628 2841,9643 2845,9636 = local 24,28 25,43 29,36). The two sources disagree on the name at these tiles, and neither contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "048878b72a"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml@e235f58 line 6: { id = lesser_demon_2, x = 2839, y = 9604 }, which is local 23,4 (2839-2816, 9604-9600). Only one lesser_demon_2 row exists, so the count of 1 matches. 289 n44_150.jm2 lines 6-10 list lesser_demon at 19,2 21,23 22,10 23,4 29,12 (5 rows, as the claim says), and line 10 (0 23 4) agrees on the tile. Base 2816,9600 is confirmed by Void rows matching 289 local rows (Void line 7 2838,9610 = 22,10 = 289 line 8). Bounds 2879/9663 are 2816+63 and 9600+63 from the square definition. Numbers checked: line 6, 23, 4, count 1, 5 rows, 7 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "a5cc2be3b0"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml@e235f58 line 7: { id = lesser_demon_3, x = 2838, y = 9610 }, which is local 22,10. Only one such row exists, so the count of 1 matches. 289 n44_150.jm2 line 8 lists 0 22 10 lesser_demon, which agrees on the tile. Numbers checked: line 7, 22, 10, count 1, 5 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "fe6bd2a4b8"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml@e235f58 line 8: { id = lesser_demon_4, x = 2845, y = 9612 }, which is local 29,12. Only one such row exists, so the count of 1 matches. 289 n44_150.jm2 line 18 lists 0 29 12 lesser_demon, which agrees on the tile. Numbers checked: line 8, 29, 12, count 1, 5 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "348ea7082f"
+result = "unsupported"
+detail = "289 n44_150.jm2 has no row named lesser_demon_4694. Its lesser_demon rows are at 19,2 21,23 22,10 23,4 29,12. Void crandor_dungeon.npc-spawns.toml@e235f58 has no row named lesser_demon_4694. The tile 23,4 is covered under other names: Void line 6 lesser_demon_2 (2839,9604) and 289 line 10 lesser_demon. Neither source contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "2e5b6bd736"
+result = "unsupported"
+detail = "289 n44_150.jm2 has no row named lesser_demon_4695. Its lesser_demon rows are at 19,2 21,23 22,10 23,4 29,12. Void crandor_dungeon.npc-spawns.toml@e235f58 has no row named lesser_demon_4695. The tile 22,10 is covered under other names: Void line 7 lesser_demon_3 (2838,9610) and 289 line 8 lesser_demon. Neither source contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "b4e353728d"
+result = "unsupported"
+detail = "289 n44_150.jm2 has no row named lesser_demon_4696. Its lesser_demon rows are at 19,2 21,23 22,10 23,4 29,12. Void crandor_dungeon.npc-spawns.toml@e235f58 has no row named lesser_demon_4696. The tile 29,12 is covered under other names: Void line 8 lesser_demon_4 (2845,9612) and 289 line 18 lesser_demon. Neither source contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "cc060e061d"
+result = "unsupported"
+detail = "289 n44_150.jm2 has no row named lesser_demon_4697. Its lesser_demon rows are at 19,2 21,23 22,10 23,4 29,12. Void crandor_dungeon.npc-spawns.toml@e235f58 has no row named lesser_demon_4697. The tile 21,23 is covered under other names: Void line 9 lesser_demon_5 (2837,9623) and 289 line 7 lesser_demon. Neither source contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "23a788512e"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml@e235f58 line 9: { id = lesser_demon_5, x = 2837, y = 9623 }, which is local 21,23. Only one such row exists, so the count of 1 matches. 289 n44_150.jm2 line 7 lists 0 21 23 lesser_demon, which agrees on the tile. Numbers checked: line 9, 21, 23, count 1, 5 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed2"
+claim_hash = "a21ca9fc50"
+result = "unsupported"
+detail = "289 n44_150.jm2 has no row named skeleton_armed2. Its skeleton_armed rows (lines 1-5, 9, 13) are at 14,57 16,61 18,50 18,55 18,58 22,53 24,49 (7 rows, as the claim says). Void crandor_dungeon.npc-spawns.toml@e235f58 has no row named skeleton_armed2. The Void row at 18,58 (line 17, 2834,9658) is named skeleton_axe_shield. The two sources give different names at this tile (skeleton_armed in 289, skeleton_axe_shield in Void), and neither contains the claimed id."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed3"
+claim_hash = "7a79a76c23"
+result = "wrong"
+detail = "289 content/289/maps/n44_150.jm2 has no skeleton_armed3 row. Its rows at 0 14 57 and 0 24 49 are named skeleton_armed. Void data/area/karamja/crandor/crandor_dungeon.npc-spawns.toml (read from working tree; git show e235f58 could not run, Bash disabled) lines 18-19 name the NPCs at 14,57 and 24,49 skeleton_sword_shield. No source has the name skeleton_armed3 at these tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "c850fd707f"
+result = "wrong"
+detail = "289 content/289/maps/n44_150.jm2 has no skeleton_armed4 row. Its row at 0 18 55 is named skeleton_armed. Void data/area/karamja/crandor/crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked, Bash disabled) line 20 names the NPC at 18,55 skeleton_longsword. No source has the name skeleton_armed4 at this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed5"
+claim_hash = "aa5e071f5f"
+result = "wrong"
+detail = "289 content/289/maps/n44_150.jm2 has no skeleton_armed5 row. Its row at 0 22 53 is named skeleton_armed. Void data/area/karamja/crandor/crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked, Bash disabled) line 21 names the NPC at 22,53 skeleton_flail. No source has the name skeleton_armed5 at this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-axe-shield"
+claim_hash = "07e4a9f915"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) line 17: skeleton_axe_shield at x=2834,y=9658, local 18,58. That is the only such row, so Void 1 is correct. 289 n44_150.jm2 has no skeleton_axe_shield row; it has 7 skeleton_armed rows at the listed tiles. Numbers checked: 2816, 2879, 9600, 9663 (square bounds follow from mapsquare 44,150 x 64, not written literally in the sources), 1, 18, 58, 17, 7. The 'ours: none' note is not part of the claim and was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-flail"
+claim_hash = "21230c95cf"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) line 21: skeleton_flail at x=2838,y=9653, local 22,53. That is the only such row, so Void 1 is correct. 289 n44_150.jm2 has no skeleton_flail row; it has 7 skeleton_armed rows. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 1, 22, 53, 21, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "30bb807136"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) line 20: skeleton_longsword at x=2834,y=9655, local 18,55. That is the only such row, so Void 1 is correct. 289 n44_150.jm2 has no skeleton_longsword row; it has 7 skeleton_armed rows. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 1, 18, 55, 20, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "2e0060c493"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) line 10: skeleton_mace_shield at x=2832,y=9661, local 16,61. Line 11: skeleton_mace_shield at x=2834,y=9650, local 18,50. That gives Void 2 at [16,61 (line 10) 18,50 (line 11)], as claimed. 289 n44_150.jm2 has no skeleton_mace_shield row; it has 7 skeleton_armed rows. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 2, 16, 61, 10, 18, 50, 11, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield"
+claim_hash = "59bc41a047"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) line 18: skeleton_sword_shield at x=2830,y=9657, local 14,57. Line 19: skeleton_sword_shield at x=2840,y=9649, local 24,49. That gives Void 2 at [14,57 (line 18) 24,49 (line 19)], as claimed. 289 n44_150.jm2 has no skeleton_sword_shield row; it has 7 skeleton_armed rows. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 2, 14, 57, 18, 24, 49, 19, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "f6c87ec70b"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) lines 12-15: skeleton_sword_shield_45 at 2840,9638 (local 24,38, line 12); 2842,9632 (26,32, line 13); 2843,9645 (27,45, line 14); 2844,9628 (28,28, line 15). That gives Void 4, as claimed. 289 n44_150.jm2 has no skeleton_sword_shield_45 row; its 7 giantskeleton rows at 0 24 28, 0 24 38, 0 25 43, 0 26 32, 0 27 45, 0 28 28, 0 29 36 (lines 11, 12, 14, 15, 16, 17, 19) match the claim's list. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 4, 24, 38, 12, 26, 32, 13, 27, 45, 14, 28, 28, 15, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-temple-of-ikov"
+claim_hash = "0cab640a1d"
+result = "ok"
+detail = "Void crandor_dungeon.npc-spawns.toml (working tree; e235f58 not checked) lines 22-24: skeleton_temple_of_ikov at 2840,9628 (local 24,28, line 22); 2841,9643 (25,43, line 23); 2845,9636 (29,36, line 24). That gives Void 3, as claimed. 289 n44_150.jm2 has no skeleton_temple_of_ikov row; its 7 giantskeleton rows match the claim's list. Numbers checked: 2816, 2879, 9600, 9663 (derived from mapsquare 44,150), 3, 24, 28, 22, 25, 43, 23, 29, 36, 24, 7. The 'ours: none' note was not judged."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -20,7 +20,17 @@ kind = "289"
 ref = "content/289/maps/n40_61.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-macaroni-penguin"
+kind = "void"
+ref = "data/area/fremennik_province/miscellania/miscellania.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penguin"
+kind = "void"
+ref = "data/area/fremennik_province/miscellania/miscellania.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-penguin-miscellania"
 kind = "void"
 ref = "data/area/fremennik_province/miscellania/miscellania.npc-spawns.toml@e235f58"
 
@@ -35,28 +45,31 @@ impl = "content/647/maps/l40_61.jm2:1"
 [[facts]]
 id = "npc-macaroni-penguin"
 section = "spawns"
-claim = "Spawns of macaroni_penguin: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:11,3]; Void [0:11,3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of macaroni_penguin inside this mapsquare (world x 2560-2623, z 3904-3967; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,3 (line 156)]. The 289 map file for this square has no spawn named macaroni_penguin"
+sources = ["s289-n", "void-npc-macaroni-penguin"]
 status = "gap"
 see = "npcs/macaroni_penguin"
 impl = "content/647/maps/n40_61.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:11,3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penguin"
 section = "spawns"
-claim = "Spawns of penguin: 647 file 26, 289 26. Tiles (level:x,z): 647 [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 +20]; 289 [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 +20]"
-sources = ["s289-n"]
+claim = "Spawns of penguin inside this mapsquare (world x 2560-2623, z 3904-3967; Void rows outside these bounds belong to other squares): 289 26. Tiles: 289 level:x,z [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 +20]"
+sources = ["s289-n", "void-npc-penguin"]
 status = "gap"
 see = "npcs/penguin"
 impl = "content/647/maps/n40_61.jm2:1"
+note = "ours (647 spawn file, impl): 26 at [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 +20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-penguin-miscellania"
 section = "spawns"
-claim = "Spawns of penguin_miscellania: 647 file 0, Void 26. Tiles (level:x,z): 647 none; Void [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 +20]"
-sources = ["void-npc"]
+claim = "Spawns of penguin_miscellania inside this mapsquare (world x 2560-2623, z 3904-3967; Void rows outside these bounds belong to other squares): Void 26. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,4 (line 130) 20,6 (line 131) 21,8 (line 132) 21,11 (line 133) 21,12 (line 134) 22,4 (line 135) 23,12 (line 136) 24,3 (line 137) 24,6 (line 138) 24,9 (line 139) 24,10 (line 140) 25,14 (line 141) 26,4 (line 142) 26,7 (line 143) 26,12 (line 144) 27,9 (line 145) 27,13 (line 146) 28,3 (line 147) 28,6 (line 148) 28,11 (line 149) +6 more]. The 289 map file for this square has no spawn named penguin_miscellania; it has rows named penguin (not penguin_miscellania) at level:x,z [0:19,4 0:20,6 0:21,8 0:21,11 0:21,12 0:22,4 0:23,12 0:24,3 0:24,6 0:24,9 0:24,10 0:25,14 0:26,4 0:26,7 0:26,12 0:27,9 0:27,13 0:28,3 0:28,6 0:28,11 0:30,7 0:30,10 0:30,13 0:31,4 0:33,5 0:33,7] (26 rows in the file)"
+sources = ["s289-n", "void-npc-penguin-miscellania"]
 status = "gap"
 see = "npcs/penguin_miscellania"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-fishing-spot-cavefish-shoal"
+claim_hash = "0b681112c0"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (read from the working tree; I could not check out e235f58 to confirm it matches that commit). Rows in mapsquare bounds: lines 63 (3615,5127), 64 (3623,5132), 65 (3628,5132), 66 (3637,5138). Local = world minus (3584,5120): 31,7 / 39,12 / 44,12 / 53,18. Count 4. The other 9 cavefish rows fall outside x 3584-3647 / z 5120-5183. Rows have no level field, so no prefix. Numbers checked: 4 spawns, lines 63/64/65/66, local 31,7 39,12 44,12 53,18, bounds 3584/3647/5120/5183. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-rocktail-shoal"
+claim_hash = "69c65f6ad4"
+result = "ok"
+detail = "Void living_rock_caverns.npc-spawns.toml (working tree; e235f58 not checked out). Only in-bounds row is line 75 (3631,5144), local 47,24. Other rocktail rows are outside the bounds. Count 1. No level field. Numbers checked: 1 spawn, line 75, local 47,24. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-protector"
+claim_hash = "53f5678319"
+result = "ok"
+detail = "Void living_rock_caverns.npc-spawns.toml (working tree; e235f58 not checked out). In-bounds rows: line 10 (3613,5121) local 29,1; line 11 (3615,5131) 31,11; line 12 (3623,5122) 39,2; line 13 (3628,5127) 44,7; line 14 (3638,5148) 54,28; line 15 (3642,5143) 58,23. Count 6. Other protector rows are outside the bounds. No level field. Numbers checked: 6 spawns, lines 10-15, local 29,1 31,11 39,2 44,7 54,28 58,23. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-living-rock-striker"
+claim_hash = "53418e49b7"
+result = "ok"
+detail = "Void living_rock_caverns.npc-spawns.toml (working tree; e235f58 not checked out). In-bounds rows: line 35 (3628,5122) local 44,2; line 36 (3641,5126) 57,6; line 37 (3645,5138) 61,18. Count 3. Other striker rows are outside the bounds. No level field. Numbers checked: 3 spawns, lines 35/36/37, local 44,2 57,6 61,18. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rock-critter"
+claim_hash = "0fbe95d10f"
+result = "ok"
+detail = "Void living_rock_caverns.npc-spawns.toml (working tree; e235f58 not checked out). In-bounds rows: line 56 (3630,5145) local 46,25; line 57 (3631,5132) 47,12; line 58 (3647,5147) 63,27. Count 3. Other critter rows are outside the bounds. No level field. Numbers checked: 3 spawns, lines 56/57/58, local 46,25 47,12 63,27. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-cavefish"
+claim_hash = "4457d86917"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; git show e235f58 was unavailable, so the commit was not checked directly). No row is named lrc_fishing_spot_cavefish. Rows named fishing_spot_cavefish_shoal inside world x 3584-3647, z 5120-5183 are at file lines 63 (3615,5127 -> local 31,7), 64 (3623,5132 -> 39,12), 65 (3628,5132 -> 44,12), 66 (3637,5138 -> 53,18). Other cavefish rows fall outside the square. Numbers checked: 31,7 / 39,12 / 44,12 / 53,18 and lines 63-66 all match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-fishing-spot-rocktail"
+claim_hash = "9d6f739bf4"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; git show e235f58 was unavailable, so the commit was not checked directly). No row is named lrc_fishing_spot_rocktail. The only fishing_spot_rocktail_shoal row inside world x 3584-3647, z 5120-5183 is at file line 75 (3631,5144 -> local 47,24). Other rocktail rows fall outside the square. Numbers checked: 47,24 and line 75 match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-critter"
+claim_hash = "27caa113d4"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; git show e235f58 was unavailable, so the commit was not checked directly). No row is named lrc_rock_creature_critter. Rows named rock_critter inside world x 3584-3647, z 5120-5183 are at file lines 56 (3630,5145 -> local 46,25), 57 (3631,5132 -> 47,12), 58 (3647,5147 -> 63,27). Other rock_critter rows fall outside the square. Numbers checked: 46,25 / 47,12 / 63,27 and lines 56-58 all match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-melee"
+claim_hash = "4f881133a3"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; git show e235f58 was unavailable, so the commit was not checked directly). No row is named lrc_rock_creature_melee. Rows named living_rock_protector inside world x 3584-3647, z 5120-5183 are at file lines 10 (3613,5121 -> local 29,1), 11 (3615,5131 -> 31,11), 12 (3623,5122 -> 39,2), 13 (3628,5127 -> 44,7), 14 (3638,5148 -> 54,28), 15 (3642,5143 -> 58,23). Other protector rows fall outside the square. Numbers checked: all six local coordinates and lines 10-15 match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lrc-rock-creature-ranged"
+claim_hash = "fc5fed6e31"
+result = "ok"
+detail = "Void data/area/asgarnia/dwarven_mines/living_rock_caverns/living_rock_caverns.npc-spawns.toml (working tree; git show e235f58 was unavailable, so the commit was not checked directly). No row is named lrc_rock_creature_ranged. Rows named living_rock_striker inside world x 3584-3647, z 5120-5183 are at file lines 35 (3628,5122 -> local 44,2), 36 (3641,5126 -> 57,6), 37 (3645,5138 -> 61,18). Other striker rows fall outside the square. Numbers checked: 44,2 / 57,6 / 61,18 and lines 35-37 all match. Void is later code, so no source-late check."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,386 @@
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "75e8cf806d"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 line 1 '0 3 38: giantspider1' and line 17 '0 63 12: giantspider1' match the claim: 2 spawns at level 0, tiles 3,38 and 63,12. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house-ghost"
+claim_hash = "9fbb05eca8"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 lines 18-22 are house_ghost at 1 22 28, 1 26 31, 1 29 28, 1 36 30, 1 51 28: 5 spawns, tiles as claimed. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nasty-tree"
+claim_hash = "7bf19806fc"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 lines 5-9 and 12-16 are nasty_tree at 0 31 19, 0 35 9, 0 35 14, 0 35 16, 0 36 18, 0 39 11, 0 39 20, 0 43 16, 0 48 16, 0 50 7: 10 spawns, the claimed tile list plus '+4' matches. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-questchicken"
+claim_hash = "0efec4c1ac"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 line 23 '2 38 38: questchicken' gives 1 spawn at 2:38,38, as claimed. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "343662bee1"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 line 11 '0 38 39: skeleton_unarmed' gives 1 spawn at 0:38,39, as claimed. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witch1"
+claim_hash = "40ca2d8ddf"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2:3 '0 27 42: witch1' is the only witch1 row in the file, level 0, tile [27,42]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "95c6a6081c"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2:11 '0 49 31: bucket_empty 1' is the only bucket_empty row, level 0 tile [49,31]. Void item-spawns has no bucket_empty row."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-magic-cabbage"
+claim_hash = "dda5d48291"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 lines 1-7 are the seven magic_cabbage rows, all level 0: [12,35] [13,35] [13,36] [13,37] [14,35] [14,36] [14,37]. That is 7 total, matching the claim (6 listed plus +1). Void has no magic_cabbage row in draynor.item-spawns.toml."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-armour-draynor-manor"
+claim_hash = "1c5eda5ac1"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 lines 36-39 are 4 armour_draynor_manor rows, all inside x 3072-3135, z 3328-3391. Local coords: line 36 (3113,3363) -> 41,35; line 37 (3119,3366) -> 47,38; line 38 (3105,3369, level 1) -> 1:33,41; line 39 (3114,3373, level 1) -> 1:42,45. 289 n48_52.jm2 has no armour_draynor_manor line. Numbers 4, 41, 35, 36, 47, 38, 37, 1, 33, 41, 42, 45, 39 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ava-2"
+claim_hash = "1c7497835c"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml@e235f58 has one ava_2 row inside the square (line 92, x 3093, y 3357), local 21,29. 289 n48_52.jm2 has no ava_2 line. Numbers 1, 21, 29, 92 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-draynor-manor-3"
+claim_hash = "7341e6e65d"
+result = "ok"
+detail = "289 n48_52.jm2: no line names ghost_draynor_manor_3 (grep ghost_draynor: none). Void ghost.npc-spawns.toml line 65: ghost_draynor_manor_3 x=3099,y=3356,level=1 -> 1:27,28; only row with this id. Numbers checked: count 1, level 1, 27, 28, line 65 -> all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-draynor-manor-5"
+claim_hash = "8aef7b39f2"
+result = "ok"
+detail = "289 n48_52.jm2: no line names ghost_draynor_manor_5 (grep ghost_draynor: none). Void ghost.npc-spawns.toml line 67: ghost_draynor_manor_5 x=3123,y=3357,level=1 -> 1:51,29; only row with this id. Numbers checked: count 1, level 1, 51, 29, line 67 -> all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-professor-oddenstein"
+claim_hash = "af95e9a560"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 line 24: '2 38 39: professor_oddenstein' (count 1, level 2). Void data/area/misthalin/draynor/draynor.npc-spawns.toml@e235f58 line 81: professor_oddenstein x=3110 y=3367 level=2 (count 1). Local = 3110-3072=38, 3367-3328=39, so 2:38,39. Both counts and tiles match, and the position is inside the square."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "1bef5be79d"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 lines 2 and 4: '0 27 38: rat' and '0 29 27: rat' (count 2, level 0). Void data/area/misthalin/draynor/draynor.npc-spawns.toml@e235f58 rats in the square: line 42 x=3099 y=3366 -> 27,38; line 91 x=3101 y=3355 -> 29,27; line 43 x=3102 y=3355 -> 30,27 (count 3). Local = world minus (3072,3328). Rats at lines 25-26 (z 3277/3273) fall outside the square. Rat rows have no level field, so no prefix. Claim numbers 2, 3, 27, 38, 29, 27, 30, 27 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scout-draynor"
+claim_hash = "7cff051c8a"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/draynor.npc-spawns.toml@e235f58 line 93: scout_draynor x=3072 y=3336 members=true (count 1). Local = 3072-3072=0, 3336-3328=8, so 0,8 with no level field. 289 content/289/maps/n48_52.jm2 has no scout_draynor spawn (no name lookup matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun"
+claim_hash = "673cd120fd"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/draynor.npc-spawns.toml@e235f58 line 82: tool_leprechaun x=3087 y=3352 (count 1 in the square). Local = 3087-3072=15, 3352-3328=24, so 15,24 with no level. 289 content/289/maps/n48_52.jm2 has no tool_leprechaun name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-veronica"
+claim_hash = "917a0d7eba"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/draynor.npc-spawns.toml line 80: { id = 'veronica', x = 3110, y = 3330 } = local 38,2, no level field (level 0); the only veronica row (Void 1). 289 content/289/maps/n48_52.jm2 line 10: '0 38 2: veronica'; grep finds no other veronica line (289 1, level 0, 38,2). Square bounds are not stated in either source; 3110,3330 lies inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-med-helm"
+claim_hash = "65090a6cf5"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 12: '0 50 32: bronze_med_helm 1'; the only bronze_med_helm line (289 1, 0:50,32). Void data/area/misthalin/draynor/draynor.item-spawns.toml line 12: { id = 'bronze_med_helm', x = 3120, y = 3361, delay = 230 } = local 48,33, delay 230 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "8eb81ac38a"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/draynor.item-spawns.toml line 13: { id = 'bucket', x = 3120, y = 3360, delay = 100 } = local 48,32, delay 100 (Void 1). 289 o48_52.jm2 has no row named bucket (its bucket_empty at 0:49,31 is a different item and is not counted). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-fish-food"
+claim_hash = "b28e67e7a6"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 14: '1 36 28: fish_food 1'; the only fish_food line (289 1, 1:36,28). Void draynor.item-spawns.toml line 15: { id = 'fish_food', x = 3107, y = 3356, level = 1, delay = 100 } = local 1:35,28, delay 100 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-poison"
+claim_hash = "6d9927a591"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 8: '0 25 38: poison 1'; the only poison line (289 1, 0:25,38). Void draynor.item-spawns.toml line 9: { id = 'poison', x = 3100, y = 3364, delay = 100 } = local 28,36, delay 100 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-rubber-tube"
+claim_hash = "70ce9b2aa1"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 9: '0 39 39: rubber_tube 1'; the only rubber_tube line (289 1, 0:39,39). Void draynor.item-spawns.toml line 14: { id = 'rubber_tube', x = 3112, y = 3368, delay = 100 } = local 40,40, delay 100 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-shears"
+claim_hash = "acd469f0f1"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 13: '0 54 28: shears 1'; the only shears line (289 1, 0:54,28). Void draynor.item-spawns.toml line 10: { id = 'shears', x = 3126, y = 3358, delay = 6 } = local 54,30, delay 6 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "4e4289a657"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 10: '0 48 31: spade 1'; the only spade line (289 1, 0:48,31). Void draynor.item-spawns.toml line 11: { id = 'spade', x = 3121, y = 3361, delay = 100 } = local 49,33, delay 100 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tinderbox"
+claim_hash = "0477ea0060"
+result = "ok"
+detail = "289 content/289/maps/o48_52.jm2 line 15: '2 40 41: tinderbox 1'; the only tinderbox line (289 1, 2:40,41). Void draynor.item-spawns.toml line 16: { id = 'tinderbox', x = 3112, y = 3369, level = 2, delay = 100 } = local 2:40,41, delay 100 (Void 1). Square bounds not in sources; coordinates lie inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-anma-assistant-multi"
+claim_hash = "2dde3d3bd6"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2: grep for anma finds no row, so no anma_assistant_multi spawn. Void data/area/misthalin/draynor/draynor.npc-spawns.toml line 92: ava_2 at 3093,3357 = local 21,29 (no level field); no anma_assistant_multi row in the file. Read from the working tree, not pinned commit e235f58 (Bash unavailable to diff against it)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-anma-witch-multi"
+claim_hash = "f1d6f7df3e"
+result = "ok"
+detail = "289 n48_52.jm2 line 3: '0 27 42: witch1' (only witch1 row at 27,42; grep count 1). No anma_witch_multi row. Void spawn file line 106: witch at 3099,3370 = local 27,42 (no level field). No anma_witch_multi in the file. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chicken-draynor"
+claim_hash = "46cfc4af89"
+result = "ok"
+detail = "Void spawn file line 83: chicken_draynor at 3110,3366 level 2 = local 2:38,38; the only chicken_draynor spawn row in the Void repo (the other matches are definitions and tests). 289 n48_52.jm2 line 23: '2 38 38: questchicken' (grep count 1); no chicken_draynor row. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-draynor-skeleton"
+claim_hash = "d7ee9a21dd"
+result = "ok"
+detail = "289 n48_52.jm2 line 11: '0 38 39: skeleton_unarmed' (grep count 1); no draynor_skeleton row. Void spawn file line 44: skeleton_builder at 3110,3367 = local 38,39 (no level field); no draynor_skeleton row. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ernest"
+claim_hash = "7277ee1c4b"
+result = "ok"
+detail = "Void spawn file line 84: ernest at 3110,3366 level 2 = local 2:38,38; the only ernest spawn row in the Void spawn file. 289 n48_52.jm2 line 23: '2 38 38: questchicken' (grep count 1); no ernest row. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ernest-multichicken"
+claim_hash = "166d0f44ad"
+result = "ok"
+detail = "289 n48_52.jm2 line 23: '2 38 38: questchicken' (grep count 1); no ernest_multichicken row. Void spawn file line 83: chicken_draynor at local 2:38,38; line 84: ernest at local 2:38,38; no ernest_multichicken row anywhere in the Void repo. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-draynor-possesed-basic-chair"
+claim_hash = "dfcdab5b87"
+result = "ok"
+detail = "289 n48_52.jm2: grep for fai_ and the chair name finds no row. Void: no fai_draynor_possesed_* row anywhere in ~/src/void. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-draynor-possesed-basic-stool"
+claim_hash = "f591d34922"
+result = "ok"
+detail = "289 n48_52.jm2: grep for fai_ and the stool name finds no row. Void: no fai_draynor_possesed_* row anywhere in ~/src/void. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-draynor-possesed-posh-chair"
+claim_hash = "558df5f5d9"
+result = "ok"
+detail = "289 n48_52.jm2: grep for fai_ and the posh chair name finds no row. Void: no fai_draynor_possesed_* row anywhere in ~/src/void. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-draynor-suit-of-armour-npc-south"
+claim_hash = "d465e876c4"
+result = "ok"
+detail = "289 n48_52.jm2: grep for suit_of_armour finds no row. Void spawn file: armour_draynor_manor at line 36 3113,3363 = local 41,35; line 37 3119,3366 = 47,38; line 38 3105,3369 level 1 = 1:33,41; line 39 3114,3373 level 1 = 1:42,45. No fai_draynor_suit_of_armour_npc_south anywhere in ~/src/void. Working-tree read, not pinned commit e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun"
+claim_hash = "e3a45bfa9d"
+result = "ok"
+detail = "289 content/289/maps/n48_52.jm2 (24 rows, read in full) has no farming_tools_leprechaun row. Void data/area/misthalin/draynor/draynor.npc-spawns.toml:82 is { id = \"tool_leprechaun\", x = 3087, y = 3352 }, no level field: local 3087-3072=15, 3352-3328=24, so [15,24 (line 82)]. Grep of all Void *.npc-spawns.toml files finds no farming_tools_leprechaun row. Numbers checked: 15, 24, 82. Void checkout is refs/heads/main = e235f58 (read from the working tree, not via git log)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-draynor-manor"
+claim_hash = "6cdb477271"
+result = "ok"
+detail = "289 n48_52.jm2 has no ghost_draynor_manor row; it has house_ghost rows at lines 18-22: 1 22 28, 1 26 31, 1 29 28, 1 36 30, 1 51 28 (5 rows). Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml:63 is { id = \"ghost_draynor_manor\", x = 3094, y = 3356, level = 1 }: local 22,28 at level 1, so [1:22,28 (line 63)]. It is the only exact-id row in this square. Bounds 3072-3135 / 3328-3391 match mapsquare (48,52). Numbers checked: 3072, 3135, 3328, 3391, 48, 52, 1, 22, 28, 63, 5, 289 lines 18-22."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-draynor-manor-2"
+claim_hash = "1167180e8a"
+result = "ok"
+detail = "289 n48_52.jm2 has no ghost_draynor_manor_2 row (house_ghost rows at lines 18-22 as above). Void ghost.npc-spawns.toml:64 is { id = \"ghost_draynor_manor_2\", x = 3098, y = 3359, level = 1 }: local 26,31 at level 1, so [1:26,31 (line 64)]. It is the only exact-id row in this square. Numbers checked: 64, 1, 26, 31, 5 (289 rows), 3072-3135, 3328-3391."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-draynor-manor-4"
+claim_hash = "73a8cbfd19"
+result = "ok"
+detail = "289 n48_52.jm2 has no ghost_draynor_manor_4 row (house_ghost rows at lines 18-22 as above). Void ghost.npc-spawns.toml:66 is { id = \"ghost_draynor_manor_4\", x = 3108, y = 3358, level = 1 }: local 36,30 at level 1, so [1:36,30 (line 66)]. It is the only exact-id row in this square. Numbers checked: 66, 1, 36, 30, 5 (289 rows), 3072-3135, 3328-3391."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider"
+claim_hash = "165db2e46c"
+result = "ok"
+detail = "Void data/area/misthalin/draynor/draynor.npc-spawns.toml:40 is { id = \"giant_spider\", x = 3075, y = 3366 }: local 3,38. Line 41 is { id = \"giant_spider\", x = 3135, y = 3340 }: local 63,12 (3135 is the inclusive upper bound). So Void 2 at [3,38 (line 40), 63,12 (line 41)]. Grep of all Void npc-spawns files finds no other giant_spider row inside x 3072-3135 / z 3328-3391 (edgeville rows are at z 3483+). 289 n48_52.jm2 has giantspider1 at line 1 (0 3 38) and line 17 (0 63 12), so [0:3,38 0:63,12] (2 rows) and no giant_spider row. Numbers checked: 2, 3, 38, 63, 12, 40, 41, 3072, 3135, 3328, 3391."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house-ghost2"
+claim_hash = "94c8da2e98"
+result = "ok"
+detail = "289 n48_52.jm2 has no house_ghost2 row; it has 5 house_ghost rows at lines 18-22: 1 22 28, 1 26 31, 1 29 28, 1 36 30, 1 51 28. Void has no house_ghost2 row; ghost.npc-spawns.toml:64 is ghost_draynor_manor_2 at local 26,31 level 1, so [1:26,31 (line 64)]. Numbers checked: 2, 5, 64, 1, 26, 31."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house-ghost3"
+claim_hash = "47b30c7949"
+result = "ok"
+detail = "289 n48_52.jm2 has no house_ghost3 row. Void has no house_ghost3 row; ghost.npc-spawns.toml:65 is { id = \"ghost_draynor_manor_3\", x = 3099, y = 3356, level = 1 }: local 27,28 at level 1, so [1:27,28 (line 65)]. Numbers checked: 3, 65, 1, 27, 28."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house-ghost4"
+claim_hash = "ac61802a23"
+result = "ok"
+detail = "289 n48_52.jm2 has no house_ghost4 row (5 house_ghost rows at lines 18-22 as above). Void has no house_ghost4 row; ghost.npc-spawns.toml:66 is ghost_draynor_manor_4 at local 36,30 level 1, so [1:36,30 (line 66)]. Numbers checked: 4, 66, 1, 36, 30, 5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-house-ghost5"
+claim_hash = "64fd026d33"
+result = "ok"
+detail = "289 n48_52.jm2 has no house_ghost5 row. Void has no house_ghost5 row; ghost.npc-spawns.toml:67 is { id = \"ghost_draynor_manor_5\", x = 3123, y = 3357, level = 1 }: local 51,29 at level 1, so [1:51,29 (line 67)]. Numbers checked: 5, 67, 1, 51, 29."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-maj-multi-scout3"
+claim_hash = "f9765db6c0"
+result = "ok"
+detail = "289 n48_52.jm2 has no shadow_maj_multi_scout3 row. Void has no shadow_maj_multi_scout3 row (grep of data/area/misthalin/draynor and all npc-spawns files finds none). Void draynor.npc-spawns.toml:93 is { id = \"scout_draynor\", x = 3072, y = 3336, members = true }: local 0,8, no level field, so [0,8 (line 93)]. Numbers checked: 3072, 3336, 0, 8, 93."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-builder"
+claim_hash = "57ff8cc496"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 44: { id = \"skeleton_builder\", x = 3110, y = 3367 } with no level field. Local tile = (3110-3072, 3367-3328) = 38,39. One such row in the square; the only other skeleton_builder match in void/data is in the Varrock file at x 3137+, outside the bounds. Numbers: count 1, tile 38, 39, line 44, all match. Bounds 3072-3135 and 3328-3391 are the 64-tile grid of square (48,52) and are consistent with the Void coordinates. 289 cross-check: n48_52.jm2 line 11 '0 38 39: skeleton_unarmed' (the claim's own naming note holds)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-undead-tree-draynor"
+claim_hash = "2e63072a6c"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml lines 48-57, all undead_tree_draynor with no level field, local tiles = x-3072, y-3328: line 48 (3103,3347)=31,19; line 49 (3107,3337)=35,9; line 50 (3107,3342)=35,14; line 51 (3107,3344)=35,16; line 52 (3108,3346)=36,18; line 53 (3111,3339)=39,11; line 54 (3111,3348)=39,20; line 55 (3115,3344)=43,16; line 56 (3120,3344)=48,16; line 57 (3122,3335)=50,7. Numbers: count 10, lines 48-57, all ten tiles match. Other undead_tree_draynor rows in varrock.npc-spawns.toml lines 144-147 are at x 3137+, outside the square. 289 cross-check: n48_52.jm2 lines 5-16 hold 10 '0 x y: nasty_tree' rows at the same local tiles (line 5 = 31,19 through line 16 = 50,7)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-witch"
+claim_hash = "b84f576e11"
+result = "ok"
+detail = "Void draynor.npc-spawns.toml line 106: { id = \"witch\", x = 3099, y = 3370, members = true } with no level field. Local tile = (3099-3072, 3370-3328) = 27,42. One row in the square; no other witch spawn in void/data within these bounds. Numbers: count 1, tile 27, 42, line 106, all match. 289 cross-check: n48_52.jm2 line 3 '0 27 42: witch1' (the claim's naming note holds)."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-spirit-spirit-realm"
+claim_hash = "cf71de1bb8"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml line 28: { id = 'spirit_spirit_realm', x = 3295, y = 4188, members = true }. It is the only spirit_spirit_realm row in the file, so the count is 1. The row has no level field, so no level prefix. Local x = 3295-3264 = 31 and local z = 4188-4160 = 28, both inside the square bounds. The file's '# 11842' comment is not a claim source. Read from the working tree; I could not confirm it matches commit e235f58 because Bash was unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sum2-ghost-zamorak-monk"
+claim_hash = "db77440e6c"
+result = "ok"
+detail = "Read ~/src/void/data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml (working-tree copy; git is unavailable in this session, so I could not confirm it is byte-identical to e235f58). Line 28 is `{ id = \"spirit_spirit_realm\", x = 3295, y = 4188, members = true }`. Local coords for square x 3264-3327, z 4160-4223 are 3295-3264=31 and 4188-4160=28, so [31,28] at line 28 matches. This row has no level field, so no level prefix is needed. Grep over ~/src/void finds no occurrence of sum2_ghost_zamorak_monk. Other rows in the file (e.g. edward at 3216,4184) fall outside this square's bounds. Numbers checked: 3264, 3327, 4160, 4223 (square bounds, consistent with the row's 3295/4188 falling inside), 31, 28, line 28, all found or derived as stated."
+checked = "2026-12-08"
+by = "haiku-5.5"

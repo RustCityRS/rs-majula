@@ -1,0 +1,67 @@
+[[checks]]
+fact = "npc-hauntedmine-cart1"
+claim_hash = "e66a6270db"
+result = "ok"
+detail = "289 content/289/maps/n42_70.jm2 line 3: '0 39 29: hauntedmine_cart1'. Only one hauntedmine_cart1 line in the file, so count 1 at level 0, [39,29]. Local tile is within the square (world 2727,4509)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hauntedmine-cart2"
+claim_hash = "dd62cf7c84"
+result = "ok"
+detail = "289 content/289/maps/n42_70.jm2 line 1: '0 9 18: hauntedmine_cart2'. Only one hauntedmine_cart2 line in the file, so count 1 at level 0, [9,18]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hauntedmine-cart3"
+claim_hash = "52f9d3e652"
+result = "ok"
+detail = "289 content/289/maps/n42_70.jm2 line 2: '0 27 36: hauntedmine_cart3'. Only one hauntedmine_cart3 line in the file, so count 1 at level 0, [27,36]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hauntedmine-cart4"
+claim_hash = "bd7e159f4a"
+result = "ok"
+detail = "289 content/289/maps/n42_70.jm2 line 4: '0 51 48: hauntedmine_cart4'. Only one hauntedmine_cart4 line in the file, so count 1 at level 0, [51,48]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-mine-cart-haunted-mine-2"
+claim_hash = "e696542139"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml line 22: { id = \"mine_cart_haunted_mine_2\", x = 2727, y = 4509 }. Local = (2727-2688, 4509-4480) = (39,29). Only one mine_cart_haunted_mine_2 row; no level field, so no level prefix. Number check: 2688/2751/4480/4543 are the square bounds (42*64, 70*64, +63), matching the claim; 39, 29, 22, 1 match. Read the working-tree file; commit e235f58 was not compared because Bash is unavailable. 289 n42_70.jm2 line 3 has hauntedmine_cart1 at [0:39,29], same tile, different name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mine-cart-haunted-mine-3"
+claim_hash = "58d9295e50"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml line 23: { id = \"mine_cart_haunted_mine_3\", x = 2697, y = 4498 }. Local = (2697-2688, 4498-4480) = (9,18). Only one mine_cart_haunted_mine_3 row; no level field. Number check: bounds match the square; 9, 18, 23, 1 match. Working-tree file read; commit e235f58 not compared (Bash unavailable). 289 n42_70.jm2 line 1 has hauntedmine_cart2 at [0:9,18], same tile, different name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mine-cart-haunted-mine-4"
+claim_hash = "9f7024a0d4"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml line 24: { id = \"mine_cart_haunted_mine_4\", x = 2715, y = 4516 }. Local = (2715-2688, 4516-4480) = (27,36). Only one mine_cart_haunted_mine_4 row; no level field. Number check: bounds match the square; 27, 36, 24, 1 match. Working-tree file read; commit e235f58 not compared (Bash unavailable). 289 n42_70.jm2 line 2 has hauntedmine_cart3 at [0:27,36], same tile, different name."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mine-cart-haunted-mine-5"
+claim_hash = "dbb3db6945"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml line 25: { id = \"mine_cart_haunted_mine_5\", x = 2739, y = 4528 }. Local = (2739-2688, 4528-4480) = (51,48). Only one mine_cart_haunted_mine_5 row; no level field. Number check: bounds match the square; 51, 48, 25, 1 match. Working-tree file read; commit e235f58 not compared (Bash unavailable). 289 n42_70.jm2 line 4 has hauntedmine_cart4 at [0:51,48], same tile, different name."
+checked = "2026-12-08"
+by = "haiku-5.5"

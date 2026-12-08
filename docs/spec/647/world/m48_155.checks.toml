@@ -1,0 +1,320 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls rev 533770 (2011-04-29) only gives Take as the ground-item default action and does not mention the backpack. Respawn and full-inventory parts are not in this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-red-spiders-eggs"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory (wayback 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls rev 533770 (2011-04-29) gives Take as the ground-item default action and does not mention the backpack. The KB statement is generic and is not specific to eggs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chronozon"
+claim_hash = "e830f9e604"
+result = "ok"
+detail = "s289-n content/289/maps/n48_155.jm2 line 2: 0 15 17: chronozon, the only chronozon in the file (1 spawn at 0:15,17, matching the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earthwarrior"
+claim_hash = "31ea079606"
+result = "ok"
+detail = "s289-n n48_155.jm2 has earthwarrior at lines 28 (0 46 54), 29 (0 47 51), 31 (0 48 56) and 35 (0 52 54) = 4 spawns at 46,54 47,51 48,56 52,54, matching the claimed count and tiles. The shown best-match lines omit line 35; the full file settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "31b2f583f6"
+result = "ok"
+detail = "s289-n n48_155.jm2 has giantskeleton at lines 8 (0 29 36), 10 (0 32 28), 11 (0 32 35), 15 (0 36 31), 16 (0 36 34), 21 (0 39 34), 22 (0 40 38) = 7 spawns, matching the claimed count and tiles (29,36 32,28 32,35 36,31 36,34 39,34 and 40,38 as the +1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poisonspider"
+claim_hash = "3c83207166"
+result = "ok"
+detail = "289 content/289/maps/n48_155.jm2 lines 3, 5, 6: '0 16 25: poisonspider', '0 17 23: poisonspider', '0 18 24: poisonspider' = 3 rows at level 0 (16,25), (17,23), (18,24), matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon"
+claim_hash = "94e83f8d3e"
+result = "ok"
+detail = "289 content/289/maps/n48_155.jm2 lines 1, 4, 7: black_demon at 0 12 37, 0 16 41, 0 20 38 (3 total; grep finds no other black_demon). Void data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml lines 52-54: black_demon at 3084,9957 / 3088,9961 / 3092,9958, i.e. local 12,37 / 16,41 / 20,38 (3 total, all in square). Numbers: 289 3, Void 3, all six coordinates match. Square bounds 3072-3135 / 9920-9983 are arithmetic from mapsquare 48,155 (64-tile squares); no source states them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid"
+claim_hash = "866aa1737e"
+result = "ok"
+detail = "289 n48_155.jm2 chaos_druid lines 9, 12, 13, 14, 17, 18, 19, 20, 23, 24, 25 = 11 spawns at 0 32,22 / 33,16 / 34,20 / 35,23 / 37,11 / 38,21 / 39,16 / 39,19 / 42,9 / 43,5 / 43,12 (the claim's +5 are 39,16 39,19 42,9 43,5 43,12). Void edgeville_dungeon.npc-spawns.toml plain chaos_druid rows: lines 42 (32,22), 44 (33,16), 48 (37,11), 45 (38,21) = 4. Numbers: 289 11, Void 4, all tiles and line numbers match. Bounds are arithmetic from the mapsquare id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "8c55513529"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 232-240 are deadly_red_spider at 46,30 / 46,36 / 48,32 / 50,35 / 52,31 / 53,38 / 54,28 / 55,36 / 56,34 (9 rows, all in square; the claim's line numbers match). 289 n48_155.jm2 deadly_red_spider lines 26, 27, 30, 32, 34, 36, 37, 40, 41 = 9 tiles, same coordinates. Numbers: 289 9, Void 9, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-edgeville-dungeon"
+claim_hash = "11e1a5c717"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 66: mysterious_ghost_edgeville_dungeon at (3122,9963) = local 50,43, the only Void row in the square. 289 n48_155.jm2 has no spawn with this name (its spawn names are chaos_druid, deadly_red_spider, earthwarrior, thug, etc.)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug"
+claim_hash = "ec5d5f12a1"
+result = "ok"
+detail = "289 n48_155.jm2 has exactly 9 thug lines in this square (grep of the whole file): 0 51 9, 0 55 9, 0 55 13, 0 58 10, 0 59 14, 0 60 1, 0 60 6, 0 61 8, 0 62 15. Count 9 matches '289 9' and the listed tiles. Void edgeville_dungeon.npc-spawns.toml line 38 is id thug at world 3132,9926 = local 60,6. It is the only row with id exactly 'thug'. Count 1 matches. Read from Void working tree, not pinned e235f58. Note: Void line 37 is thug_8 at local 60,1, an in-square thug-family row. No fact in this file covers thug_8."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "1f6a6e01ac"
+result = "ok"
+detail = "void edgeville_dungeon.item-spawns.toml lines 12-17 are the six bones rows inside the square: x,y 3103,9953 / 3104,9950 / 3110,9958 / 3110,9952 / 3111,9959 / 3116,9950, which are local 31,33 / 32,30 / 38,38 / 38,32 / 39,39 / 44,30. Count 6 matches. All of them have delay = 100. The other bones rows (lines 3-10, 26) fall outside the 3072-3135 / 9920-9983 bounds. 289 content/289/maps/o48_155.jm2 has bones at 0 31 33, 0 32 30, 0 38 32, 0 38 38, 0 39 39, 0 40 36, 0 44 30 and 0 55 37 (lines 1-7 and 12), so count 8 matches. The claim's 289 tile list (6 shown plus +2) matches. Working-tree copy used; e235f58 not checked. Void is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-red-spiders-eggs"
+claim_hash = "48ff194b53"
+result = "ok"
+detail = "void edgeville_dungeon.item-spawns.toml lines 18-24 are the seven red_spiders_eggs rows inside the square: 3128,9956 / 3126,9958 / 3118,9948 / 3129,9954 / 3117,9951 / 3119,9949 / 3127,9957, which are local 56,36 / 54,38 / 46,28 / 57,34 / 45,31 / 47,29 / 55,37. Count 7 matches. All have delay = 100. 289 content/289/maps/o48_155.jm2 has red_spiders_eggs at 0 45 31, 0 46 28, 0 47 29, 0 54 38, 0 56 36, 0 57 34 (lines 8-11, 13, 14), so count 6 matches. Working-tree copy used; e235f58 not checked. Void is later code, so no date check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "7716510fca"
+result = "ok"
+detail = "wiki-561410 (Wilderness, revid 561410, 2011-05-17) line 403, under the section 'Wilderness area of Edgeville dungeon': 'There are six red spider's eggs respawns in this dungeon' (the claim text matches once the wikilink is stripped). wiki-549679 (Red spiders' eggs, revid 549679, 2011-04-17) line 41: 'Edgeville Dungeon (Pay-to-play, low level Wilderness) - 6 egg spawns'. Both revids are before the 2011-05-23 build date. Numbers: six/6 in both sources match. The wiki does not name the mapsquare; the tie to (48,155) comes from the o-file header, not from the wiki."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4702"
+claim_hash = "986408f4e3"
+result = "ok"
+detail = "289 content/289/maps/n48_155.jm2 (47 rows in the file): no spawn named black_demon_4702; black_demon rows at 0 12 37, 0 16 41, 0 20 38 (3 rows), as the claim says. Void data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml, read from the working tree: no black_demon_4702 row; black_demon (no level field) at line 52 (3084,9957 = local 12,37), line 53 (3088,9961 = 16,41), line 54 (3092,9958 = 20,38), as the claim says. Caveat: the cited commit e235f58 was not read because Bash is disabled in this session; the working-tree file was used instead."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4703"
+claim_hash = "790f46ee8c"
+result = "ok"
+detail = "289 content/289/maps/n48_155.jm2 (47 rows): no spawn named black_demon_4703; black_demon rows at 0 12 37, 0 16 41, 0 20 38 (3 rows). Void edgeville_dungeon.npc-spawns.toml (working tree): no black_demon_4703 row; black_demon at lines 52, 53, 54 with local 12,37 / 16,41 / 20,38, as the claim says. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-demon-4705"
+claim_hash = "e498047146"
+result = "ok"
+detail = "289 content/289/maps/n48_155.jm2 (47 rows): no spawn named black_demon_4705; black_demon rows at 0 12 37, 0 16 41, 0 20 38 (3 rows). Void edgeville_dungeon.npc-spawns.toml (working tree): no black_demon_4705 row; black_demon at lines 52, 53, 54 with local 12,37 / 16,41 / 20,38, as the claim says. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-1"
+claim_hash = "277f513236"
+result = "ok"
+detail = "Void (working tree): chaos_druid_1 rows at line 41 (3107,9943 = 35,23), line 46 (3111,9939 = 39,19), line 50 (3114,9929 = 42,9); all inside the square's bounds, no level field; count 3 as claimed. 289 n48_155.jm2: no chaos_druid_1; chaos_druid rows at 0 32 22, 0 33 16, 0 34 20, 0 35 23, 0 37 11, 0 38 21, 0 39 16, 0 39 19, 0 42 9, 0 43 5, 0 43 12 (11 rows), as claimed. Numbers all match. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-2"
+claim_hash = "ec3252ed94"
+result = "ok"
+detail = "Void (working tree): chaos_druid_2 rows at line 43 (3106,9940 = 34,20), line 47 (3111,9936 = 39,16), line 49 (3115,9932 = 43,12), line 51 (3115,9925 = 43,5); count 4 as claimed, no level field. 289 n48_155.jm2: 11 chaos_druid rows, same list as chaos-druid-1, as claimed. Numbers all match. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid-3"
+claim_hash = "333285f2c3"
+result = "ok"
+detail = "289 n48_155.jm2: no chaos_druid_3; 11 chaos_druid rows as claimed. Void (working tree): no chaos_druid_3 row; rows named chaos_druid_2 at lines 43 (34,20), 47 (39,16), 51 (43,5), 49 (43,12), as claimed. Numbers all match. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug1"
+claim_hash = "f3de392ff8"
+result = "ok"
+detail = "289 n48_155.jm2: no di1_thug1; thug rows at 0 51 9, 0 55 9, 0 55 13, 0 58 10, 0 59 14, 0 60 1, 0 60 6, 0 61 8, 0 62 15 (9 rows), as claimed. Void (working tree): exact name 'thug' appears only at line 38 (3132,9926 = local 60,6); no di1_thug1 row, as claimed. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug2"
+claim_hash = "db16b32c85"
+result = "ok"
+detail = "289 n48_155.jm2: no di1_thug2; 9 thug rows as in di1-thug1. Void (working tree): no di1_thug2 row; thug_1 at line 39 (3133,9928 = local 61,8), as claimed. Numbers match. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug3"
+claim_hash = "7cd47b2b9c"
+result = "ok"
+detail = "289 n48_155.jm2: no di1_thug3; 9 thug rows as in di1-thug1. Void (working tree): no di1_thug3 row; thug_2 at line 35 (3130,9930 = local 58,10), as claimed. Numbers match. Caveat: commit e235f58 not read (Bash disabled); working-tree file used."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug4"
+claim_hash = "6e317c2385"
+result = "wrong"
+detail = "Claim names the spawn di1_thug4 at 0:55,9. No cited source has the name di1_thug4. 289 n48_155.jm2 line 38 has '0 55 9: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 33 has thug_3 at local 55,9 (world 3127,9929). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug5"
+claim_hash = "1064ba32b7"
+result = "wrong"
+detail = "Claim names the spawn di1_thug5 at 0:51,9. No cited source has the name di1_thug5. 289 n48_155.jm2 line 33 has '0 51 9: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 32 has thug_4 at local 51,9 (world 3123,9929). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug6"
+claim_hash = "17a462ba5f"
+result = "wrong"
+detail = "Claim names the spawn di1_thug6 at 0:55,13. No cited source has the name di1_thug6. 289 n48_155.jm2 line 39 has '0 55 13: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 34 has thug_5 at local 55,13 (world 3127,9933). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug7"
+claim_hash = "ec23f3a915"
+result = "wrong"
+detail = "Claim names the spawn di1_thug7 at 0:59,14. No cited source has the name di1_thug7. 289 n48_155.jm2 line 43 has '0 59 14: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 36 has thug_6 at local 59,14 (world 3131,9934). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug8"
+claim_hash = "60d470c8f1"
+result = "wrong"
+detail = "Claim names the spawn di1_thug8 at 0:62,15. No cited source has the name di1_thug8. 289 n48_155.jm2 line 47 has '0 62 15: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 40 has thug_7 at local 62,15 (world 3134,9935). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-di1-thug9"
+claim_hash = "b13a63c60a"
+result = "wrong"
+detail = "Claim names the spawn di1_thug9 at 0:60,1. No cited source has the name di1_thug9. 289 n48_155.jm2 line 44 has '0 60 1: thug' (same tile, name thug). Void edgeville_dungeon.npc-spawns.toml@e235f58 line 37 has thug_8 at local 60,1 (world 3132,9921). Both sources give a different name for this tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-earth-warrior"
+claim_hash = "d6d6a2e96c"
+result = "ok"
+detail = "Count 4 and tiles 46,54 47,51 48,56 52,54 match Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 55-58 (world 3118,9974 / 3119,9971 / 3120,9976 / 3124,9974). The other 7 earth_warrior rows (lines 59-65) are at z 9988-9996, outside the square. 289 n48_155.jm2 lines 28, 29, 31, 35 have earthwarrior at 0 46 54, 0 47 51, 0 48 56, 0 52 54, which matches the claimed 4 rows."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poison-spider"
+claim_hash = "875cca8eb0"
+result = "ok"
+detail = "Count 3 and tiles 16,25 (line 229), 17,23 (line 231), 18,24 (line 230) match data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58 (world 3088,9945 / 3089,9943 / 3090,9944). Other poison_spider rows (lines 252-259) are outside the square. 289 n48_155.jm2 lines 3, 5, 6 have poisonspider at 0 16 25, 0 17 23, 0 18 24."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "5b6a6e9db1"
+result = "ok"
+detail = "Count 7 and tiles 29,36 32,28 32,35 36,31 36,34 39,34 40,38 match data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58 lines 44-50 (world 3112,9958 / 3111,9954 / 3108,9954 / 3108,9951 / 3104,9948 / 3104,9955 / 3101,9956). Claimed Void line numbers are the same rows, read in reverse order. 289 n48_155.jm2 lines 8, 10, 11, 15, 16, 21, 22 have giantskeleton at the same 7 tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-1"
+claim_hash = "b654879864"
+result = "ok"
+detail = "Count 1 and tile 61,8 (line 39) match Void edgeville_dungeon.npc-spawns.toml@e235f58 (world 3133,9928). It is the only thug_1 row in the square. 289 n48_155.jm2 line 46 has '0 61 8: thug' at the same tile."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-2"
+claim_hash = "1fd2ed0854"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 35: { id = \"thug_2\", x = 3130, y = 9930 }; only one thug_2 row. Local 58,10 = (3130-3072, 9930-9920), inside bounds 3072-3135 / 9920-9983. 289 n48_155.jm2 has no thug_2 row; line 42 is '0 58 10: thug' (same tile, named thug), consistent with the claim. Claim numbers: 58, 10 derived from the Void absolute coordinates; line 35 matches; count 1 matches; 289 rows 0:51,9 0:55,9 0:55,13 0:58,10 0:59,14 0:60,1 0:60,6 0:61,8 0:62,15 (9 rows) match grep lines 33,38,39,42,43,44,45,46,47. Void line numbers and e235f58 not checked against git (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-3"
+claim_hash = "edf552a1e2"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 33: { id = \"thug_3\", x = 3127, y = 9929 }; one row. Local 55,9 = (3127-3072, 9929-9920), inside bounds. 289 n48_155.jm2 has no thug_3 row; rows named thug at the same 9 tiles as above (9 rows, grep lines 33,38,39,42-47). Numbers: 55, 9 derived; line 33, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-4"
+claim_hash = "a4b09c15fb"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 32: { id = \"thug_4\", x = 3123, y = 9929 }; one row. Local 51,9 = (3123-3072, 9929-9920), inside bounds. 289 n48_155.jm2 has no thug_4 row; rows named thug at the 9 tiles listed in the claim (grep lines 33,38,39,42-47). Numbers: 51, 9 derived; line 32, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-5"
+claim_hash = "fac11ccf0d"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 34: { id = \"thug_5\", x = 3127, y = 9933 }; one row. Local 55,13 = (3127-3072, 9933-9920), inside bounds. 289 n48_155.jm2 has no thug_5 row; rows named thug at the 9 tiles listed in the claim (grep lines 33,38,39,42-47). Numbers: 55, 13 derived; line 34, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-6"
+claim_hash = "681d5a5938"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 36: { id = \"thug_6\", x = 3131, y = 9934 }; one row. Local 59,14 = (3131-3072, 9934-9920), inside bounds. 289 n48_155.jm2 has no thug_6 row; rows named thug at the 9 tiles listed in the claim (grep lines 33,38,39,42-47). Numbers: 59, 14 derived; line 36, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-7"
+claim_hash = "644acd004f"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 40: { id = \"thug_7\", x = 3134, y = 9935 }; one row. Local 62,15 = (3134-3072, 9935-9920), inside bounds. 289 n48_155.jm2 has no thug_7 row; rows named thug at the 9 tiles listed in the claim (grep lines 33,38,39,42-47). Numbers: 62, 15 derived; line 40, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thug-8"
+claim_hash = "cd0f85314d"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml line 37: { id = \"thug_8\", x = 3132, y = 9921 }; one row. Local 60,1 = (3132-3072, 9921-9920), inside bounds. 289 n48_155.jm2 has no thug_8 row; rows named thug at the 9 tiles listed in the claim (grep lines 33,38,39,42-47). Numbers: 60, 1 derived; line 37, count 1, 9 rows match. e235f58 not checked (no shell)."
+checked = "2026-12-08"
+by = "haiku-5.5"

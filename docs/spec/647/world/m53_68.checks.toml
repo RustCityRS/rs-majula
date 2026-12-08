@@ -1,0 +1,72 @@
+[[checks]]
+fact = "npc-gnoeals"
+claim_hash = "dd0a8a1f7e"
+result = "ok"
+detail = "Void rellekka_hunter_area.npc-spawns.toml@e235f58 lines 56-60 are gnoeals rows (no level field), giving 5 rows. Local tiles from world x/y minus 3392/4352: line 56 (3421,4394)->29,42; line 57 (3425,4406)->33,54; line 58 (3433,4386)->41,34; line 59 (3435,4399)->43,47; line 60 (3444,4380)->52,28. Numbers checked: count 5, lines 56-60, and all five coordinate pairs match the claim. Source is a Void file, not dated, so no source-late check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gnoeals-2"
+claim_hash = "30c0505efb"
+result = "ok"
+detail = "Void rellekka_hunter_area.npc-spawns.toml@e235f58 lines 61-65 are gnoeals_2 rows (members = true), giving 5 rows. Local tiles from world x/y minus 3392/4352: line 61 (3416,4389)->24,37; line 62 (3419,4404)->27,52; line 63 (3423,4377)->31,25; line 64 (3432,4378)->40,26; line 65 (3432,4395)->40,43. Numbers checked: count 5, lines 61-65, and all five coordinate pairs match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yeti"
+claim_hash = "7192762dd4"
+result = "ok"
+detail = "Void rellekka_hunter_area.npc-spawns.toml@e235f58 lines 46-50 are yeti rows, giving 5 rows. Local tiles from world x/y minus 3392/4352: line 46 (3415,4394)->23,42; line 47 (3425,4390)->33,38; line 48 (3425,4403)->33,51; line 49 (3436,4382)->44,30; line 50 (3441,4397)->49,45. Numbers checked: count 5, lines 46-50, and all five coordinate pairs match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-yeti-2"
+claim_hash = "f38f8a59b9"
+result = "ok"
+detail = "Void rellekka_hunter_area.npc-spawns.toml@e235f58 lines 51-55 are yeti_2 rows (members = true), giving 5 rows. Local tiles from world x/y minus 3392/4352: line 51 (3419,4398)->27,46; line 52 (3425,4382)->33,30; line 53 (3432,4391)->40,39; line 54 (3434,4402)->42,50; line 55 (3441,4387)->49,35. Numbers checked: count 5, lines 51-55, and all five coordinate pairs match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-a-scrap-of-paper"
+claim_hash = "91e4f4f5d6"
+result = "ok"
+detail = "Void rellekka_hunter_area.item-spawns.toml@e235f58 line 3 is the only a_scrap_of_paper row: x=3428, y=4403, delay = 10, members = true. Local tile 3428-3392=36, 4403-4352=51, so 36,51. Numbers checked: count 1, line 3, delay 10, tile 36,51 all match the claim. The note's 'item name not in all.obj' was not a claim in this entry and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-glomem-gnoeals-small-nvn"
+claim_hash = "be29e92c2c"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml (working-tree copy; git show of e235f58 was not runnable in this session, so the commit match is unverified). No row named glomem_* exists in the hunter_area folder. Rows at lines 56-60 are id = \"gnoeals\" at absolute (3421,4394), (3425,4406), (3433,4386), (3435,4399), (3444,4380). Local = absolute minus (3392,4352): 29,42; 33,54; 41,34; 43,47; 52,28. Matches the claim's lines 56-60 and local coordinates. Rows carry no level field. All rows fall inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-glomem-gnoeals-small-nvp"
+claim_hash = "0d9046830f"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml (working-tree copy; commit e235f58 not separately verified). No glomem_* row exists. Rows at lines 61-65 are id = \"gnoeals_2\" (members = true) at absolute (3416,4389), (3419,4404), (3423,4377), (3432,4378), (3432,4395). Local: 24,37; 27,52; 31,25; 40,26; 40,43. Matches the claim's lines 61-65 and local coordinates. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-glomem-yeti-small-nvn"
+claim_hash = "a2c3bb45b6"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml (working-tree copy; commit e235f58 not separately verified). No glomem_* row exists. Rows at lines 51-55 are id = \"yeti_2\" (members = true) at absolute (3419,4398), (3425,4382), (3432,4391), (3434,4402), (3441,4387). Local: 27,46; 33,30; 40,39; 42,50; 49,35. Matches the claim's lines 51-55 and local coordinates. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-glomem-yeti-small-nvp"
+claim_hash = "252ed7a2ed"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/hunter_area/rellekka_hunter_area.npc-spawns.toml (working-tree copy; commit e235f58 not separately verified). No glomem_* row exists. Rows at lines 46-50 are id = \"yeti\" at absolute (3415,4394), (3425,4390), (3425,4403), (3436,4382), (3441,4397). Local: 23,42; 33,38; 33,51; 44,30; 49,45. Matches the claim's lines 46-50 and local coordinates. No level field."
+checked = "2026-12-08"
+by = "haiku-5.5"

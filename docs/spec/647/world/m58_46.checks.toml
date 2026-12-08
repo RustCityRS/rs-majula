@@ -1,0 +1,97 @@
+[[checks]]
+fact = "npc-cavey-davey"
+claim_hash = "b9057bd838"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml, line 231: cavey_davey x=3749 y=2972 (no level field). Local = (3749-3712, 2972-2944) = 37,28. Only cavey_davey row in the square, so count 1 matches. Read the working tree; refs/heads/main is e235f58, but I could not run git to confirm the tree is clean at that commit. Numbers checked: 3712, 3775, 2944, 3007, 1, 37, 28, 231 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crab-mos-le-harmless"
+claim_hash = "30475bd616"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml (e235f58, working tree), lines 103-108, no level fields: 3754,2976 -> 42,32 (l.103); 3758,2981 -> 46,37 (l.104); 3759,2959 -> 47,15 (l.105); 3764,2952 -> 52,8 (l.106); 3771,2986 -> 59,42 (l.107); 3772,2956 -> 60,12 (l.108). Other crab rows lie outside the square (e.g. l.102 3710,3057). Count 6. Numbers checked: 6, 42,32, 46,37, 47,15, 52,8, 59,42, 60,12, lines 103-108, bounds all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-mosquito"
+claim_hash = "c90eadb18e"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml, lines 136-142, no level fields: 3753,2972 -> 41,28 (l.136); 3754,2967 -> 42,23 (l.137); 3755,2965 -> 43,21 (l.138); 3755,2970 -> 43,26 (l.139); 3755,2973 -> 43,29 (l.140); 3756,2976 -> 44,32 (l.141); 3757,2974 -> 45,30 (l.142). Other giant_mosquito rows have y above 3007 or x below 3712. Count 7. Numbers checked: 7, all seven tiles, lines 136-142, bounds all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jungle-horror"
+claim_hash = "51301bf46e"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml, lines 189-194, no level fields: 3721,3005 -> 9,61 (l.189); 3723,2986 -> 11,42 (l.190); 3733,2957 -> 21,13 (l.191); 3744,2947 -> 32,3 (l.192); 3744,3002 -> 32,58 (l.193); 3774,3006 -> 62,62 (l.194). Other jungle_horror rows are at x below 3712 or y above 3007 (e.g. l.219 3760,3009). Count 6. Numbers checked: 6, all six tiles, lines 189-194, bounds all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-mos-le-harmless"
+claim_hash = "fe34a74433"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml, lines 84-87, no level fields: 3716,3005 -> 4,61 (l.84); 3724,2953 -> 12,9 (l.85); 3738,2953 -> 26,9 (l.86); 3750,2975 -> 38,31 (l.87). Other monkey rows lie outside the square (e.g. l.90 3743,3014). Count 4. Numbers checked: 4, all four tiles, lines 84-87, bounds all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snake-mos-le-harmless"
+claim_hash = "d6b0e4ead3"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml, lines 67-74, no level fields: 3725,3005 -> 13,61 (l.67); 3730,2954 -> 18,10 (l.68); 3734,2959 -> 22,15 (l.69); 3735,2989 -> 23,45 (l.70); 3744,3004 -> 32,60 (l.71); 3746,2950 -> 34,6 (l.72); 3752,2946 -> 40,2 (l.73); 3756,2999 -> 44,55 (l.74). Other snake rows are outside the square (e.g. l.66 3689,3018; l.75 3722,3014). Count 8. Numbers checked: 8, all eight tiles, lines 67-74, bounds all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-harmless-island-cave-pirate"
+claim_hash = "2f466cf62a"
+result = "unsupported"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 231 (working-tree copy; commit e235f58 not checked): { id = \"cavey_davey\", x = 3749, y = 2972, members = true }, no level field. Local 37,28 (3749-3712, 2972-2944). No harmless_island_* row exists in the file. The row and coordinates match exactly, but the cited file does not say cavey_davey is the harmless island cave pirate. The only other Void definition (mos_le_harmless.npcs.toml:151, examine 'A pirate of Mos Le'Harmless.', not cited) does not say 'cave pirate' either. Numbers checked: square bounds 3712/3775/2944/3007, line 231, coords 3749/2972, local 37/28; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-crab"
+claim_hash = "fc3f0d1f5b"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml lines 103-108 (working-tree copy; e235f58 not checked): (3754,2976)->42,32; (3758,2981)->46,37; (3759,2959)->47,15; (3764,2952)->52,8; (3771,2986)->59,42; (3772,2956)->60,12. No level fields. All other crab_mos_le_harmless rows fall outside x 3712-3775 or y 2944-3007 (lines 95-102, 109-124). Six in-square rows, matching the claim. No harmless_island_crab row exists. Numbers checked: 3712/3775/2944/3007, lines 103-108, all 12 coordinates, local values 42,32 46,37 47,15 52,8 59,42 60,12, count 6; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-jungle-horror-guard"
+claim_hash = "0dbb7036a8"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml lines 189-194 (working-tree copy; e235f58 not checked): (3721,3005)->9,61; (3723,2986)->11,42; (3733,2957)->21,13; (3744,2947)->32,3; (3744,3002)->32,58; (3774,3006)->62,62. No level fields. Lines 164-188 have x <= 3711 and lines 195-230 have y >= 3008 or are otherwise outside the square. Six in-square rows, matching the claim. No harmless_island_jungle_horror_guard row exists. Numbers checked: 3712/3775/2944/3007, lines 189-194, all 12 coordinates, local values 9,61 11,42 21,13 32,3 32,58 62,62, count 6; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-monkey"
+claim_hash = "e6293d3490"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml lines 84-87 (working-tree copy; e235f58 not checked): (3716,3005)->4,61; (3724,2953)->12,9; (3738,2953)->26,9; (3750,2975)->38,31. No level fields. Other monkey_mos_le_harmless rows (lines 80-83, 88-94) fall outside the square. Four in-square rows, matching the claim. No harmless_island_monkey row exists. Numbers checked: 3712/3775/2944/3007, lines 84-87, all 8 coordinates, local values 4,61 12,9 26,9 38,31, count 4; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-mosquito"
+claim_hash = "1f7cdd9976"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml lines 136-142 (working-tree copy; e235f58 not checked): (3753,2972)->41,28; (3754,2967)->42,23; (3755,2965)->43,21; (3755,2970)->43,26; (3755,2973)->43,29; (3756,2976)->44,32; (3757,2974)->45,30. No level fields. Other giant_mosquito rows (lines 125-135, 143-163) fall outside the square. Seven in-square rows, matching the claim and the note's count of 7. No harmless_island_mosquito row exists. Numbers checked: 3712/3775/2944/3007, lines 136-142, all 14 coordinates, local values 41,28 42,23 43,21 43,26 43,29 44,32 45,30, count 7; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-harmless-island-snake"
+claim_hash = "4887ded9ce"
+result = "ok"
+detail = "Void mos_le_harmless.npc-spawns.toml lines 67-74 (working-tree copy; e235f58 not checked): (3725,3005)->13,61; (3730,2954)->18,10; (3734,2959)->22,15; (3735,2989)->23,45; (3744,3004)->32,60; (3746,2950)->34,6; (3752,2946)->40,2; (3756,2999)->44,55. No level fields. Line 66 (y 3018) and lines 75-79 (y >= 3014) fall outside the square. Eight in-square rows, matching the claim and the note's count of 8. No harmless_island_snake row exists. Numbers checked: 3712/3775/2944/3007, lines 67-74, all 16 coordinates, local values 13,61 18,10 22,15 23,45 32,60 34,6 40,2 44,55, count 8; all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

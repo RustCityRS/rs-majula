@@ -75,7 +75,22 @@ kind = "cache"
 ref = "loc:gravel_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-larry-hazelmeres-island"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-peng-rak-multi-larry-yan"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-soldier-yanille"
+kind = "void"
+ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-yanille-soldier"
 kind = "void"
 ref = "data/area/kandarin/yanille/instance/yanille_instance.npc-spawns.toml@e235f58"
 
@@ -144,37 +159,41 @@ impl = "content/647/maps/l56_90.jm2:1"
 [[facts]]
 id = "npc-larry-hazelmeres-island"
 section = "spawns"
-claim = "Spawns of larry_hazelmeres_island: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:25,22]"
-sources = ["void-npc"]
+claim = "Spawns of larry_hazelmeres_island inside this mapsquare (world x 3584-3647, z 5760-5823; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,22 (line 50)]"
+sources = ["void-npc-larry-hazelmeres-island"]
 status = "gap"
 see = "npcs/larry_hazelmeres_island"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-peng-rak-multi-larry-yan"
 section = "spawns"
-claim = "Spawns of peng_rak_multi_larry_yan: 647 file 1. Tiles (level:x,z): 647 [0:25,22]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 5760-5823; Void rows outside these bounds belong to other squares) have no row named peng_rak_multi_larry_yan; it has rows named larry_hazelmeres_island (not peng_rak_multi_larry_yan) at Void local x,z (level: prefix only where the Void row has a level field) [25,22 (line 50)]"
+sources = ["void-npc-peng-rak-multi-larry-yan"]
+status = "gap"
 see = "npcs/peng_rak_multi_larry_yan"
 impl = "content/647/maps/n56_90.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:25,22]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-soldier-yanille"
 section = "spawns"
-claim = "Spawns of soldier_yanille: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [1:3,19 1:4,53 1:9,19 1:12,45 1:14,23 1:14,41]"
-sources = ["void-npc"]
+claim = "Spawns of soldier_yanille inside this mapsquare (world x 3584-3647, z 5760-5823; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:3,19 (line 40) 1:4,53 (line 41) 1:9,19 (line 42) 1:12,45 (line 43) 1:14,23 (line 44) 1:14,41 (line 45)]"
+sources = ["void-npc-soldier-yanille"]
 status = "gap"
 see = "npcs/soldier_yanille"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-yanille-soldier"
 section = "spawns"
-claim = "Spawns of yanille_soldier: 647 file 6. Tiles (level:x,z): 647 [1:3,19 1:4,53 1:9,19 1:12,45 1:14,23 1:14,41]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 5760-5823; Void rows outside these bounds belong to other squares) have no row named yanille_soldier; it has rows named soldier_yanille (not yanille_soldier) at Void local x,z (level: prefix only where the Void row has a level field) [1:3,19 (line 40) 1:4,53 (line 41) 1:9,19 (line 42) 1:12,45 (line 43) 1:14,23 (line 44) 1:14,41 (line 45)]"
+sources = ["void-npc-yanille-soldier"]
+status = "gap"
 see = "npcs/yanille_soldier"
 impl = "content/647/maps/n56_90.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [1:3,19 1:4,53 1:9,19 1:12,45 1:14,23 1:14,41]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

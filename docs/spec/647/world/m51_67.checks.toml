@@ -1,0 +1,176 @@
+[[checks]]
+fact = "npc-aberrant-spectre-pollninveach"
+claim_hash = "54853c959d"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml lines 89 (3283,4346 -> local 19,58) and 90 (3308,4349 -> local 44,61) are the in-bounds aberrant_spectre_pollninveach rows; lines 91-92 have z 4375 and 4363, outside the square. Count 2 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aberrant-spectre-pollninveach-2"
+claim_hash = "8e4bccb81c"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml line 93 (3288,4350 -> local 24,62) and line 94 (3296,4340 -> local 32,52) are the in-bounds aberrant_spectre_pollninveach_2 rows; lines 95-96 have z 4361 and 4355, outside the square. Count 2 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aberrant-spectre-pollninveach-3"
+claim_hash = "d0fc35caac"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml line 97 (3297,4347 -> local 33,59) and line 98 (3315,4346 -> local 51,58) are the in-bounds aberrant_spectre_pollninveach_3 rows; lines 99-100 have z 4357 and 4369, outside the square. Count 2 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aberrant-spectre-pollninveach-4"
+claim_hash = "0261154c79"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml line 101 (3279,4350 -> local 15,62) is the only in-bounds aberrant_spectre_pollninveach_4 row; lines 102-103 have z 4353 and 4366, outside the square. Count 1 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-basilisk"
+claim_hash = "6acf34ba6f"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml lines 19-30 are the 12 basilisk rows, all inside the square; local coords match: 19 (31,5), 20 (35,7), 21 (42,8), 22 (42,14), 23 (44,19), 24 (46,3), 25 (48,42), 26 (50,33), 27 (54,17), 28 (55,7), 29 (58,4), 30 (60,14). Count 12 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-basilisk-pollninveach"
+claim_hash = "f76f0d1031"
+result = "ok"
+detail = "void pollninveach_dungeon.npc-spawns.toml lines 31-37 are the 7 basilisk_pollninveach rows, all inside the square; local coords match: 31 (38,30), 32 (38,37), 33 (42,41), 34 (44,36), 35 (47,15), 36 (47,26), 37 (53,32). Count 7 matches. Read the working-tree copy; commit e235f58 was not confirmed (no git access)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth"
+claim_hash = "16ab35b955"
+result = "ok"
+detail = "Void spawn file lines 38-41 (working-tree copy): x3271 y4295 -> local 7,7; x3280 y4308 -> 16,20; x3282 y4313 -> 18,25; x3296 y4305 -> 32,17. All four match the claim and the count 4 is correct. Numbers checked: 4, lines 38/39/40/41, the four tiles. Bounds 3264, 3327, 4288, 4351 come from the mapsquare header arithmetic (51*64, 67*64, +63), not from a source line. Rows have no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-chaos-tunnels"
+claim_hash = "3b195e90e6"
+result = "ok"
+detail = "Void spawn file lines 57-60 (working-tree copy): x3267 y4291 -> local 3,3; x3267 y4314 -> 3,26; x3282 y4326 -> 18,38; x3283 y4291 -> 19,3. All four match and the count 4 is correct. Numbers checked: 4, lines 57/58/59/60, the four tiles, bounds from header arithmetic. Rows have no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-83"
+claim_hash = "ebe503c06c"
+result = "ok"
+detail = "Void spawn file lines 53-56 (working-tree copy): x3274 y4322 -> local 10,34; x3277 y4330 -> 13,42; x3286 y4317 -> 22,29; x3289 y4324 -> 25,36. All four match and the count 4 is correct. Numbers checked: 4, lines 53/54/55/56, the four tiles, bounds from header arithmetic. Rows have no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-85"
+claim_hash = "14b7814bf9"
+result = "ok"
+detail = "Void spawn file lines 47-52 (working-tree copy): x3277 y4317 -> local 13,29; x3277 y4327 -> 13,39; x3282 y4321 -> 18,33; x3283 y4332 -> 19,44; x3288 y4329 -> 24,41; x3291 y4322 -> 27,34. All six match and the count 6 is correct. Numbers checked: 6, lines 47-52, the six tiles, bounds from header arithmetic. Rows have no level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-87"
+claim_hash = "7aafd7a898"
+result = "ok"
+detail = "void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml lines 42-46 (working-tree copy read; e235f58 not checked, git unavailable). Five turoth_level_87 rows, all inside x 3264-3327, z 4288-4351, no level field. World (3274,4326)->local (10,38) line 42; (3276,4291)->(12,3) line 43; (3276,4301)->(12,13) line 44; (3285,4304)->(21,16) line 45; (3291,4311)->(27,23) line 46. Count 5 matches. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-turoth-level-88"
+claim_hash = "e015109334"
+result = "ok"
+detail = "void data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npc-spawns.toml lines 61-63 (working-tree copy read; e235f58 not checked, git unavailable). Three turoth_level_88 rows, all inside the mapsquare, no level field. World (3268,4303)->local (4,15) line 61; (3275,4306)->(11,18) line 62; (3290,4300)->(26,12) line 63. Count 3 matches. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-basilisk-1617"
+claim_hash = "66f1a4ec0e"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'basilisk_1617': no match, so no row with that name. Rows named basilisk_pollninveach at lines 31-37: 3302,4318 / 3302,4325 / 3306,4329 / 3308,4324 / 3311,4303 / 3311,4314 / 3317,4320, which are local (x-3264, z-4288) 38,30 / 38,37 / 42,41 / 44,36 / 47,15 / 47,26 / 53,32. All 7 match. Numbers in claim: 31-37 (line numbers), 38,30, 38,37, 42,41, 44,36, 47,15, 47,26, 53,32 all found. Square origin 3264/4288 is the frame used for local conversion, not a source value."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-baby"
+claim_hash = "804be070ad"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'slayer_': no match. Rows named turoth_level_83 at lines 53-56: 3274,4322 / 3277,4330 / 3286,4317 / 3289,4324, which are local 10,34 / 13,42 / 22,29 / 25,36. All match. Numbers: 53-56, 10,34, 13,42, 22,29, 25,36 all found. Frame origin 3264/4288 as above."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-child"
+claim_hash = "d9fb32a878"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'slayer_': no match. Rows named turoth_level_85 at lines 47-52: 3277,4317 / 3277,4327 / 3282,4321 / 3283,4332 / 3288,4329 / 3291,4322, which are local 13,29 / 13,39 / 18,33 / 19,44 / 24,41 / 27,34. All match. Numbers: 47-52, 13,29, 13,39, 18,33, 19,44, 24,41, 27,34 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-dad"
+claim_hash = "8d02c40977"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'slayer_': no match. Rows named turoth at lines 38-41: 3271,4295 / 3280,4308 / 3282,4313 / 3296,4305, which are local 7,7 / 16,20 / 18,25 / 32,17. All match. Numbers: 38-41, 7,7, 16,20, 18,25, 32,17 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-dad3"
+claim_hash = "a09753aa6e"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'slayer_': no match. Rows named turoth_level_88 at lines 61-63: 3268,4303 / 3275,4306 / 3290,4300, which are local 4,15 / 11,18 / 26,12. All match. Numbers: 61-63, 4,15, 11,18, 26,12 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-turoth-mum"
+claim_hash = "58af8af801"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'slayer_': no match. Rows named turoth_level_87 at lines 42-46: 3274,4326 / 3276,4291 / 3276,4301 / 3285,4304 / 3291,4311, which are local 10,38 / 12,3 / 12,13 / 21,16 / 27,23. All match. Numbers: 42-46, 10,38, 12,3, 12,13, 21,16, 27,23 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-abberant-spectre-1"
+claim_hash = "cf28516d39"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'smki_': no match. Rows named aberrant_spectre_pollninveach at lines 89-90: 3283,4346 / 3308,4349, which are local 19,58 / 44,61. All match. Lines 91-92 (aberrant_spectre_pollninveach at 3293,4375 and 3303,4363) fall outside this square and are not part of the claim. Numbers: 89, 90, 19,58, 44,61 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-abberant-spectre-2"
+claim_hash = "7efd4ac1dc"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'smki_': no match. Rows named aberrant_spectre_pollninveach_2 at lines 93-94: 3288,4350 / 3296,4340, which are local 24,62 / 32,52. All match. Numbers: 93, 94, 24,62, 32,52 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-abberant-spectre-3"
+claim_hash = "839713cafa"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'smki_': no match. Rows named aberrant_spectre_pollninveach_3 at lines 97-98: 3297,4347 / 3315,4346, which are local 33,59 / 51,58. All match. Numbers: 97, 98, 33,59, 51,58 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-smki-abberant-spectre-4"
+claim_hash = "dcf135aacd"
+result = "ok"
+detail = "Void pollninveach_dungeon.npc-spawns.toml (working-tree copy; e235f58 not git-verified). Grep for 'smki_': no match. Row named aberrant_spectre_pollninveach_4 at line 101: 3279,4350, which is local 15,62. Match. Numbers: 101, 15,62 found."
+checked = "2026-12-08"
+by = "haiku-5.5"

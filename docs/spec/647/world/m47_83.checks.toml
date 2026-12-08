@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-gorak"
+claim_hash = "22b32c314c"
+result = "ok"
+detail = "void data/area/realm/gorak_plane/gorak_plane.npc-spawns.toml (working tree; pinned commit e235f58 could not be read because git was unavailable). Numbers checked: count 11 = 11 rows with id 'gorak' (lines 2-12). Tiles, converted from world (x,y) to local (x-3008, y-5312): 3023,5339 -> 15,27; 3023,5350 -> 15,38; 3033,5343 -> 25,31; 3035,5350 -> 27,38; 3037,5330 -> 29,18; 3038,5344 -> 30,32; 3038,5361 -> 30,49; 3040,5351 -> 32,39; 3042,5347 -> 34,35; 3052,5344 -> 44,32; 3052,5353 -> 44,41. All 11 match the claim in order. All rows fall within x 3008-3071 and z 5312-5375. No level field on any row, so no level prefix. Void is later code, so no source-late judgement applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fairytale2-gorak"
+claim_hash = "655782f012"
+result = "ok"
+detail = "Void code, not wiki (no revid or timestamp). data/area/realm/gorak_plane/gorak_plane.npc-spawns.toml@e235f58 has 11 spawn rows (lines 2-12), all id 'gorak', none named fairytale2_gorak. Subtracting the square origin (3008, 5312) from each world x,y gives local x,z 15,27 / 15,38 / 25,31 / 27,38 / 29,18 / 30,32 / 30,49 / 32,39 / 34,35 / 44,32 / 44,41, matching the claim in line order. All 11 rows fall inside the square. No row has a level field, so no level prefix applies. Grep of void data/area/realm finds 'fairytale2' only in gorak_plane.objs.toml, which is an objects file, not a spawn file. Numbers checked: 11 rows, lines 2-12, the 22 local coordinates, origin 3008/5312. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

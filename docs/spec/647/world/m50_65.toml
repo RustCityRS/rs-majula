@@ -20,18 +20,14 @@ kind = "cache"
 ref = "loc:wilderness_rocks_big_sharp_02"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-edward"
 kind = "void"
 ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 81-88 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-wilderness-capeseller-5"
+kind = "void"
+ref = "data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "locs-misc_other"
@@ -53,18 +49,20 @@ impl = "content/647/maps/l50_65.jm2:1"
 [[facts]]
 id = "npc-edward"
 section = "spawns"
-claim = "Spawns of edward: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,24]"
-sources = ["void-npc"]
+claim = "Spawns of edward inside this mapsquare (world x 3200-3263, z 4160-4223; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,24 (line 27)]"
+sources = ["void-npc-edward"]
 status = "gap"
 see = "npcs/edward"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wilderness-capeseller-5"
 section = "spawns"
-claim = "Spawns of wilderness_capeseller_5: 647 file 1. Tiles (level:x,z): 647 [0:16,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3200-3263, z 4160-4223; Void rows outside these bounds belong to other squares) have no row named wilderness_capeseller_5; it has rows named edward (not wilderness_capeseller_5) at Void local x,z (level: prefix only where the Void row has a level field) [16,24 (line 27)]"
+sources = ["void-npc-wilderness-capeseller-5"]
+status = "gap"
 see = "npcs/wilderness_capeseller_5"
 impl = "content/647/maps/n50_65.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

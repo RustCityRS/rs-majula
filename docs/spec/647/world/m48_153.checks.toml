@@ -1,0 +1,114 @@
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "KB Controls - Inventory, wayback 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Wiki Game controls revid 533770 (2011-04-29) lists 'Take' as a ground-item default action but says nothing about the backpack. Respawn time and full-inventory message are not covered by these sources and are not asserted by the claim as written."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant"
+claim_hash = "d37340d133"
+result = "ok"
+detail = "s289-n content/289/maps/n48_153.jm2 lines 1-12 are all 'giant': 0 27 40, 0 28 44, 0 34 35, 0 35 43, 0 38 53, 0 39 49, 0 41 39, 0 44 40, 0 45 43, 0 45 51, 0 45 58, 0 50 52. That is 12 spawns and the tiles match the claim. 289 source: judged on content only, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "57bdcdbaa0"
+result = "ok"
+detail = "void edgeville_dungeon.item-spawns.toml@e235f58 lines 3-6 are bones inside the square: (3101,9825) = local 29,33 (line 3); (3110,9825) = 38,33 (line 4); (3107,9823) = 35,31 (line 5); (3109,9823) = 37,31 (line 6). All have level = 0 and delay = 100. Other bones rows (lines 8-16) fall outside x 3072-3135 / z 9792-9855. 289 o48_153.jm2 lines 1-4: '0 29 33: bones 1', '0 35 31: bones 1', '0 37 31: bones 1', '0 38 33: bones 1'. Numbers checked: 4 and 4 ground spawns, delay 100, coordinates 29,33 / 35,31 / 37,31 / 38,33, lines 3-6, square bounds. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hill-giant"
+claim_hash = "9d9bd9e91d"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 3-4: hill_giant at (3111,9841) = local 39,49 (line 3) and (3117,9850) = local 45,58 (line 4); 2 rows, matches claim. 289 n48_153.jm2 has 12 'giant' rows matching the listed tiles and no hill_giant row, matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-2"
+claim_hash = "29d8227fee"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 5-6: hill_giant_2 at (3117,9843) = local 45,51 (line 5) and (3099,9832) = local 27,40 (line 6); 2 rows, matches claim. 289 n48_153.jm2: 12 'giant' rows matching, no hill_giant_2 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-3"
+claim_hash = "1c37d4d296"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 7-8: hill_giant_3 at (3100,9836) = local 28,44 (line 7) and (3122,9844) = local 50,52 (line 8); 2 rows, matches claim. 289 n48_153.jm2: 12 'giant' rows matching, no hill_giant_3 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4"
+claim_hash = "37249a5476"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 9-10: hill_giant_4 at (3110,9845) = local 38,53 (line 9) and (3107,9835) = local 35,43 (line 10); 2 rows, matches claim. 289 n48_153.jm2: 12 'giant' rows matching, no hill_giant_4 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4689"
+claim_hash = "8cb5338c2f"
+result = "ok"
+detail = "289 n48_153.jm2: no hill_giant_4689 row; 12 'giant' rows at the listed tiles. Void edgeville_dungeon.npc-spawns.toml@e235f58: no hill_giant_4689 row; hill_giant_2 rows at lines 5 (local 45,51) and 6 (local 27,40), matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4690"
+claim_hash = "e95c191136"
+result = "ok"
+detail = "289 n48_153.jm2: no hill_giant_4690 row; 12 'giant' rows matching. Void edgeville_dungeon.npc-spawns.toml@e235f58: no hill_giant_4690 row; hill_giant_3 rows at line 7 (local 28,44) and line 8 (local 50,52), matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4691"
+claim_hash = "f64fda6008"
+result = "ok"
+detail = "289 n48_153.jm2: no hill_giant_4691 row; 12 'giant' rows matching. Void edgeville_dungeon.npc-spawns.toml@e235f58: no hill_giant_4691 row; hill_giant_4 rows at line 9 (local 38,53) and line 10 (local 35,43), matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4692"
+claim_hash = "122b097ab4"
+result = "ok"
+detail = "289 n48_153.jm2: no hill_giant_4692 row; 12 'giant' rows matching. Void edgeville_dungeon.npc-spawns.toml@e235f58: no hill_giant_4692 row; hill_giant_5 rows at line 11 (local 45,43) and line 12 (local 41,39), matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-4693"
+claim_hash = "8e48b84ca5"
+result = "ok"
+detail = "289 n48_153.jm2: no hill_giant_4693 row; 12 'giant' rows matching. Void edgeville_dungeon.npc-spawns.toml@e235f58: no hill_giant_4693 row; hill_giant_6 rows at line 13 (local 34,35) and line 14 (local 44,40), matches claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-5"
+claim_hash = "24d9c59051"
+result = "ok"
+detail = "Void edgeville_dungeon.npc-spawns.toml@e235f58 lines 11-12: hill_giant_5 at (3117,9835) = local 45,43 (line 11) and (3113,9831) = local 41,39 (line 12); 2 rows, matches claim. 289 n48_153.jm2: 12 'giant' rows matching, no hill_giant_5 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hill-giant-6"
+claim_hash = "44352fb2aa"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/dungeon/edgeville_dungeon.npc-spawns.toml (read from the working tree; commit e235f58 not re-verified, Bash disabled): lines 13-14 are the only hill_giant_6 rows: { id = \"hill_giant_6\", x = 3106, y = 9827 } and { id = \"hill_giant_6\", x = 3116, y = 9832 }. Local to square origin (3072, 9792): (34,35) and (44,40), no level field, count 2. s289-n n48_153.jm2 shows giant rows at 0 34 35 and 0 44 40 (same tiles, different name) and no hill_giant_6 row; this does not contradict the Void claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

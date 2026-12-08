@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-cockroach-drone"
+claim_hash = "b21a1b4376"
+result = "ok"
+detail = "void data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml, read as the working-tree copy (lines 10-60; could not confirm it equals e235f58). 51 cockroach_drone entries: 13 level 1 (lines 10-22) and 38 level 2 (lines 23-60), all inside x 3136-3199, z 4224-4287. Count 51 matches. Tile conversion is world minus (3136,4224): all 20 listed tiles match (e.g. line 10 3142,4240 -> 1:6,16; line 23 3141,4259 L2 -> 2:5,35; line 29 3145,4255 L2 -> 2:9,31). The 31 unlisted tiles are the remaining lines 26-60 and were checked against the same file. Numbers checked: 3136, 3199, 4224, 4287, 51, level 1/2, and the 20 listed tile pairs. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cockroach-soldier"
+claim_hash = "b3bb513a47"
+result = "ok"
+detail = "Same Void file, lines 93-114: 22 cockroach_soldier entries, all inside the square. Count 22 matches. Listed tiles match: line 93 3149,4249 -> 13,25; line 94 3154,4268 -> 18,44; line 102 3160,4271 L1 -> 1:24,47; line 105 3173,4268 L2 -> 2:37,44; line 111 3147,4275 L3 -> 3:11,51; line 112 3152,4279 L3 -> 3:16,55. The 2 unlisted tiles (lines 113-114, 3156,4276 L3 and 3168,4266 L3) are in bounds. Numbers checked: 3136, 3199, 4224, 4287, 22, level 1/2/3, and the 20 listed tile pairs. Working-tree copy, not confirmed as e235f58. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cockroach-worker"
+claim_hash = "95d097fa8a"
+result = "ok"
+detail = "Same Void file, lines 61-92: 32 cockroach_worker entries, all inside the square. Count 32 matches. Listed tiles match: line 61 3143,4246 L1 -> 1:7,22; line 67 3151,4230 L1 -> 1:15,6; line 73 3159,4264 L1 -> 1:23,40; line 76 3173,4234 L2 -> 2:37,10; line 79 3137,4247 L3 -> 3:1,23; line 80 3138,4271 L3 -> 3:2,47. All 20 listed tiles match. The 12 unlisted entries (lines 81-92) are in bounds and the count is consistent. Numbers checked: 3136, 3199, 4224, 4287, 32, level 1/2/3, and the 20 listed tile pairs. Working-tree copy, not confirmed as e235f58. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger-stronghold-of-player-safety"
+claim_hash = "129e6d81b5"
+result = "ok"
+detail = "Same Void file, lines 115-118, all level 2 with id mugger_stronghold_of_player_safety: 3141,4230 -> 2:5,6; 3141,4237 -> 2:5,13; 3144,4241 -> 2:8,17; 3145,4235 -> 2:9,11. Count 4 matches. Numbers checked: 4, level 2, and the 4 tile pairs. Working-tree copy, not confirmed as e235f58. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mugger-stronghold-of-player-safety-2"
+claim_hash = "7162a96550"
+result = "ok"
+detail = "Same Void file, lines 119-123, all level 2 with id mugger_stronghold_of_player_safety_2: 3141,4228 -> 2:5,4; 3141,4235 -> 2:5,11; 3141,4239 -> 2:5,15; 3142,4241 -> 2:6,17; 3144,4230 -> 2:8,6. Count 5 matches. Numbers checked: 5, level 2, and the 5 tile pairs. Working-tree copy, not confirmed as e235f58. Void source, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-sops-cockroach-large"
+claim_hash = "0944ffa7c9"
+result = "wrong"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml (working tree; e235f58 not re-checked, Bash unavailable) has no sops_cockroach_large row. The same 22 tiles are rows named cockroach_soldier, lines 93-114: level-0 rows at local 13,25 / 18,44 / 24,15 / 24,25 / 24,38 / 24,51 / 36,33 / 36,43 / 37,25 (lines 93-101), level-1 at 1:24,47 / 1:31,52 / 1:38,52 (lines 102-104), level-2 at 2:37,44 / 2:40,23 / 2:40,33 / 2:51,30 / 2:54,10 / 2:55,23 (lines 105-110), level-3 at 3:11,51 / 3:16,55 / 3:23,? (lines 111-114). Count 22 matches. Source names these spawns cockroach_soldier, not sops_cockroach_large. Void code, not a wiki source, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-cockroach-medium"
+claim_hash = "6d2c6e75a1"
+result = "wrong"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml (working tree; e235f58 not re-checked, Bash unavailable) has no sops_cockroach_medium row. The same 32 tiles are rows named cockroach_worker, lines 61-92 (level 1 at lines 61-75, level 2 at 76-78, level 3 at 79-92). Count 32 matches. Source names these spawns cockroach_worker, not sops_cockroach_medium. Void code, not a wiki source, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-cockroach-small"
+claim_hash = "c463cacc63"
+result = "wrong"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml (working tree; e235f58 not re-checked, Bash unavailable) has no sops_cockroach_small row. The same 51 tiles are rows named cockroach_drone, lines 10-60 (level 1 at lines 10-22, level 2 at lines 23-60). Count 51 matches. Source names these spawns cockroach_drone, not sops_cockroach_small. Void code, not a wiki source, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-mugger1"
+claim_hash = "02244ca251"
+result = "wrong"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml (working tree; e235f58 not re-checked, Bash unavailable) has no sops_mugger1 row. The same 4 tiles are rows named mugger_stronghold_of_player_safety, lines 115-118 (level 2, members = true; local 2:5,6 / 2:5,13 / 2:8,17 / 2:9,11). Count 4 matches. Source names these spawns mugger_stronghold_of_player_safety, not sops_mugger1. Void code, not a wiki source, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sops-mugger2"
+claim_hash = "160d18b69d"
+result = "wrong"
+detail = "Void stronghold_of_player_safety.npc-spawns.toml (working tree; e235f58 not re-checked, Bash unavailable) has no sops_mugger2 row. The same 5 tiles are rows named mugger_stronghold_of_player_safety_2, lines 119-123 (level 2, members = true; local 2:5,4 / 2:5,11 / 2:5,15 / 2:6,17 / 2:8,6). Count 5 matches. Source names these spawns mugger_stronghold_of_player_safety_2, not sops_mugger2. Void code, not a wiki source, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

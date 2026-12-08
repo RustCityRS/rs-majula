@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-shantay-guard"
+claim_hash = "4be186a2c8"
+result = "ok"
+detail = "void data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npc-spawns.toml@e235f58 line 18: { id = \"shantay_guard\", x = 3299, y = 32124 }. Local x = 3299-3264 = 35, local z = 32124-32064 = 60, so [35,60] matches. Only one shantay_guard row falls in world x 3264-3327, z 32064-32127; lines 19 (3305,3129), 20 (3307,3123) and 21 (shantay_guard_still, 3303,3118) are outside the z bounds. The row has no level field, so no level prefix. Numbers checked: 35, 60, 1, line 18 (all match). Void source is later code, so no source-late check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"

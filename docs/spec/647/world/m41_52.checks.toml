@@ -1,0 +1,266 @@
+[[checks]]
+fact = "npc-ardougne-guard"
+claim_hash = "40f4e9b8bc"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 lines 1-3 list ardougne_guard at 0 11 11, 0 12 12 and 0 13 11, which are the three claimed tiles 0:11,11 0:12,12 0:13,11. Count 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ardougnian-female1"
+claim_hash = "485c56e44d"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 line 6 lists ardougnian_female1 at 0 23 29, matching the claimed 0:23,29. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow"
+claim_hash = "a11ca996f9"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 lines 18-27 list 10 cow spawns: 33,13 34,23 36,16 40,13 40,20 40,24 42,16 46,20 47,14 48,26. This matches the claimed tiles (first six plus +4) and the count of 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer1"
+claim_hash = "e629e5a7e0"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 lines 4, 5 and 10 list farmer1 at 0 21 39, 0 22 36 and 0 28 23. This matches the claimed tiles and count of 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "2fdc7edd45"
+result = "ok"
+detail = "s289-n n41_52.jm2 lines 7-17 (full file read): sheepunsheered at level 0 (26,38) (26,47) (27,32) (28,45) (29,34) (30,29) (31,40) (32,36) (32,43) (32,50), 10 total. Claim tiles and count match. 289 is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bowl-empty"
+claim_hash = "3abf4ccc91"
+result = "ok"
+detail = "content/289/maps/o41_52.jm2 line 2: '0 43 59: bowl_empty 1' (level 0, local x 43, z 59, count 1). Local 43,59 is world 2667,3387, inside 2624-2687 / 3328-3391. The 289 file has no other bowl_empty in o41_52."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-butler-ardougne"
+claim_hash = "9d3ffda746"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml line 169: butler_ardougne at x=2671, y=3330 → local 47,2; it is the only butler_ardougne row (count 1), and it has no level field. 289 n41_52.jm2 has no butler_ardougne spawn. Void working-tree copy read, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chief-servant-ardougne"
+claim_hash = "280f0bb9b4"
+result = "ok"
+detail = "Void line 171: chief_servant_ardougne at x=2664, y=3330 → local 40,2; only row (count 1). 289 n41_52.jm2 has no chief_servant_ardougne spawn. Void working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cook-ardougne"
+claim_hash = "5400307b47"
+result = "ok"
+detail = "Void line 168: cook_ardougne at x=2669, y=3331 → local 45,3; only row (count 1). 289 n41_52.jm2 has no cook_ardougne spawn. Void working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-demon-butler-ardougne"
+claim_hash = "d2b7d2438c"
+result = "ok"
+detail = "Void line 170: demon_butler_ardougne at x=2664, y=3329 → local 40,1; only row (count 1). 289 n41_52.jm2 has no demon_butler_ardougne spawn. Void working-tree copy, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kragen-ardougne"
+claim_hash = "a405569805"
+result = "ok"
+detail = "void east_ardougne.npc-spawns.toml line 119: { id = \"kragen_ardougne\", x = 2668, y = 3374 } -> local 44,46 (2668-2624, 3374-3328). One row (Void 1). Row has no level field, so no level prefix. Inside bounds 2624-2687 / 3328-3391. 289 n41_52.jm2 (28 lines, read in full): no line named kragen_ardougne."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-maid-ardougne"
+claim_hash = "100a51c1ac"
+result = "ok"
+detail = "void east_ardougne.npc-spawns.toml line 167: { id = \"maid_ardougne\", x = 2666, y = 3330 } -> local 42,2 (2666-2624, 3330-3328). One row (Void 1). No level field. Inside bounds. 289 n41_52.jm2 (read in full): no line named maid_ardougne."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer"
+claim_hash = "488046ffdc"
+result = "ok"
+detail = "void east_ardougne.npc-spawns.toml line 110: { id = \"master_farmer\", x = 2636, y = 3364 } -> local 12,36 (2636-2624, 3364-3328). One row (Void 1). No level field. Inside bounds. 289 n41_52.jm2 (read in full): no line named master_farmer (its farmer1 and sheepunsheered lines are different names)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-milton-the-miller"
+claim_hash = "cb29029202"
+result = "ok"
+detail = "void east_ardougne.npc-spawns.toml line 82: { id = \"milton_the_miller\", x = 2633, y = 3382 } -> local 9,54 (2633-2624, 3382-3328). One row (Void 1). No level field. Inside bounds. 289 n41_52.jm2 (read in full): no line named milton_the_miller."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rick"
+claim_hash = "c98d398ff2"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml line 166: rick at 2663,3334 = local 39,6, the only rick row. Count 1 matches. 289 n41_52.jm2 has no rick spawn. Numbers 1, 39, 6, 166 match; bounds derived by subtraction. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tool-leprechaun"
+claim_hash = "2f4c054c85"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml line 149: tool_leprechaun at 2663,3374 = local 39,46, the only tool_leprechaun row (line 197 is tool_leprechaun_ardougne, a different name). Count 1 matches. 289 n41_52.jm2 has no tool_leprechaun spawn. Numbers 1, 39, 46, 149 match; bounds derived by subtraction. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bowl"
+claim_hash = "f9a13baee0"
+result = "ok"
+detail = "Void east_ardougne.item-spawns.toml line 18: bowl at 2667,3387, delay 100 = local 43,59, the only bowl row in this square. Count 1, delay 100 and line 18 match; bounds derived by subtraction. Not part of the claim: all.obj has [bowl_empty] (line 33959) but no [bowl] entry. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cooking-apple"
+claim_hash = "3afd1d63a1"
+result = "ok"
+detail = "289 o41_52.jm2 line 1: 0 24 35: cooking_apple 1, the only cooking_apple row; count 1 and level 0 match. Void east_ardougne.item-spawns.toml line 19: cooking_apple at 2645,3363, delay 100 = local 21,35; count 1 and delay 100 match. Numbers 1, 24, 35, 21, 19, 100 match; bounds derived by subtraction. Working-tree copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chosen-milton"
+claim_hash = "b0ef94e2e6"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 (read in full, rows 1-27) has no chosen_milton row. Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml (working-tree copy, not pinned at e235f58; line numbers match the claim) has no chosen_milton row. It has milton_the_miller at x=2633, y=3382, which is local 9,54, on line 82, with no level field. Numbers checked: 9,54 and line 82 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cow-default"
+claim_hash = "a00fb6e50a"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml (working-tree copy; line numbers match): 10 cow_default rows inside x 2624-2687, z 3328-3391. Local coordinates and lines: 33,13 (line 40), 34,23 (33), 36,16 (38), 40,13 (41), 40,20 (36), 40,24 (34), 42,16 (39), 46,20 (37), 47,14 (42), 48,26 (35). None has a level field. 289 n41_52.jm2 has no cow_default. It has 10 rows named cow at level 0, lines 18-27, with the same 10 tiles. Numbers checked: 10 rows, all tiles and lines match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer"
+claim_hash = "ab8beddaad"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml (working-tree copy; line numbers match): 2 farmer rows inside the square, at 2645,3367 = local 21,39 (line 195) and 2652,3351 = local 28,23 (line 196). 289 n41_52.jm2 has no farmer row. It has 3 rows named farmer1 at 0:21,39 (line 4), 0:22,36 (line 5) and 0:28,23 (line 10). Numbers checked: 2 Void rows, 3 file rows, lines 195 and 196, all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-shopkeeper-3"
+claim_hash = "d01e5038e7"
+result = "ok"
+detail = "289 n41_52.jm2 has no farming_shopkeeper_3 row; it has 3 farmer1 rows at 0:21,39, 0:22,36 and 0:28,23. Void east_ardougne.npc-spawns.toml (working-tree copy) has no farming_shopkeeper_3 row. It has richard_ardougne at 2646,3364 = local 22,36, on line 118, with no level field. Numbers checked: 3 rows, 22,36 and line 118 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farming-tools-leprechaun"
+claim_hash = "05bd1e37ec"
+result = "ok"
+detail = "289 n41_52.jm2 (read in full) has no farming_tools_leprechaun row. The claim makes no Void-side assertion."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kragen"
+claim_hash = "010ddfe8a7"
+result = "ok"
+detail = "289 n41_52.jm2 has no kragen row. Void east_ardougne.npc-spawns.toml (working-tree copy) has no kragen row. It has kragen_ardougne at 2668,3374 = local 44,46, on line 119, with no level field. Numbers checked: 44,46 and line 119 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-master-farmer-1"
+claim_hash = "7f76a63e76"
+result = "ok"
+detail = "289 n41_52.jm2 has no master_farmer_1 row. Void east_ardougne.npc-spawns.toml (working-tree copy) has no master_farmer_1 row. It has master_farmer at 2636,3364 = local 12,36, on line 110, with no level field. Numbers checked: 12,36 and line 110 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-chief-servant"
+claim_hash = "674ab4c46f"
+result = "ok"
+detail = "289 n41_52.jm2 has no poh_chief_servant row. Void east_ardougne.npc-spawns.toml (working-tree copy) has no poh_chief_servant row. It has chief_servant_ardougne at 2664,3330 = local 40,2, on line 171, with no level field. Numbers checked: 40,2 and line 171 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-servant-multi-cook-woman"
+claim_hash = "a8d44cd86a"
+result = "ok"
+detail = "289 n41_52.jm2 has no poh_servant_multi_cook_woman row. Void east_ardougne.npc-spawns.toml (working-tree copy) has no poh_servant_multi_cook_woman row. It has cook_ardougne at 2669,3331 = local 45,3, on line 168, with no level field. Numbers checked: 45,3 and line 168 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-servant-multi-demon"
+claim_hash = "286d214824"
+result = "ok"
+detail = "289 n41_52.jm2 has no poh_servant_multi_demon row. Void east_ardougne.npc-spawns.toml (working-tree copy) has no poh_servant_multi_demon row. It has demon_butler_ardougne at 2664,3329 = local 40,1, on line 170, with no level field. Numbers checked: 40,1 and line 170 both match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-servant-multi-dogsbody"
+claim_hash = "9b75632164"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 has no row named poh_servant_multi_dogsbody (case-insensitive grep for poh/dogsbody finds nothing). Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml has no poh_servant_multi_dogsbody row; line 166 is { id = rick, x = 2663, y = 3334 } = local 39,6 in square origin 2624,3328. Read from the Void working tree; git show at e235f58 was not available, though the line numbers match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-servant-multi-maitre-d-man"
+claim_hash = "aebede5c7f"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 has no row named poh_servant_multi_maitre_d_man. Void east_ardougne.npc-spawns.toml has no such row; line 169 is { id = butler_ardougne, x = 2671, y = 3330 } = local 47,2. Read from the Void working tree, not e235f58 (git show unavailable); line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-poh-servant-multi-waiter-woman"
+claim_hash = "944b251545"
+result = "ok"
+detail = "289 content/289/maps/n41_52.jm2 has no row named poh_servant_multi_waiter_woman. Void east_ardougne.npc-spawns.toml has no such row; line 167 is { id = maid_ardougne, x = 2666, y = 3330 } = local 42,2. Read from the Void working tree, not e235f58 (git show unavailable); line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-richard-ardougne"
+claim_hash = "5849f9f72e"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml: richard_ardougne appears once in the file, line 118 { id = richard_ardougne, x = 2646, y = 3364 } = local 22,36 (count 1 in square). 289 n41_52.jm2 has no richard_ardougne row; farmer1 rows are at 0:21,39 (line 4), 0:22,36 (line 5), 0:28,23 (line 10), 3 rows total (grep count). Read from the Void working tree, not e235f58 (git show unavailable); line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep"
+claim_hash = "3a4c9e6c92"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml: 10 sheep rows in square, local tiles 26,38 (line 28), 26,47 (line 24), 27,32 (line 31), 28,45 (line 25), 29,34 (line 30), 30,29 (line 32), 31,40 (line 27), 32,36 (line 29), 32,43 (line 26), 32,50 (line 23). 289 n41_52.jm2 has no sheep row; 10 sheepunsheered rows at 0:26,38 0:26,47 0:27,32 0:28,45 0:29,34 0:30,29 0:31,40 0:32,36 0:32,43 0:32,50 (grep count 10). Read from the Void working tree, not e235f58 (git show unavailable); line numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"

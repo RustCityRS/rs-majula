@@ -85,7 +85,22 @@ kind = "289"
 ref = "content/289/maps/n34_77.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-boardgames-barmaid"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-boardgames-barmaid2"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rachael-burthorpe-games-room"
+kind = "void"
+ref = "data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sam-burthorpe-games-room"
 kind = "void"
 ref = "data/area/asgarnia/burthorpe/games_room/burthorpe_games_room.npc-spawns.toml@e235f58"
 
@@ -154,37 +169,41 @@ impl = "content/647/maps/l34_77.jm2:1"
 [[facts]]
 id = "npc-boardgames-barmaid"
 section = "spawns"
-claim = "Spawns of boardgames_barmaid: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:25,14]; 289 [0:25,14]"
-sources = ["s289-n"]
+claim = "Spawns of boardgames_barmaid inside this mapsquare (world x 2176-2239, z 4928-4991; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:25,14]"
+sources = ["s289-n", "void-npc-boardgames-barmaid"]
 status = "gap"
 see = "npcs/boardgames_barmaid"
 impl = "content/647/maps/n34_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:25,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-boardgames-barmaid2"
 section = "spawns"
-claim = "Spawns of boardgames_barmaid2: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:31,30]; 289 [0:31,30]"
-sources = ["s289-n"]
+claim = "Spawns of boardgames_barmaid2 inside this mapsquare (world x 2176-2239, z 4928-4991; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:31,30]"
+sources = ["s289-n", "void-npc-boardgames-barmaid2"]
 status = "gap"
 see = "npcs/boardgames_barmaid2"
 impl = "content/647/maps/n34_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rachael-burthorpe-games-room"
 section = "spawns"
-claim = "Spawns of rachael_burthorpe_games_room: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,30]"
-sources = ["void-npc"]
+claim = "Spawns of rachael_burthorpe_games_room inside this mapsquare (world x 2176-2239, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,30 (line 3)]. The 289 map file for this square has no spawn named rachael_burthorpe_games_room; it has rows named boardgames_barmaid2 (not rachael_burthorpe_games_room) at level:x,z [0:31,30] (1 rows in the file)"
+sources = ["s289-n", "void-npc-rachael-burthorpe-games-room"]
 status = "gap"
 see = "npcs/rachael_burthorpe_games_room"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sam-burthorpe-games-room"
 section = "spawns"
-claim = "Spawns of sam_burthorpe_games_room: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:25,14]"
-sources = ["void-npc"]
+claim = "Spawns of sam_burthorpe_games_room inside this mapsquare (world x 2176-2239, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,14 (line 2)]. The 289 map file for this square has no spawn named sam_burthorpe_games_room; it has rows named boardgames_barmaid (not sam_burthorpe_games_room) at level:x,z [0:25,14] (1 rows in the file)"
+sources = ["s289-n", "void-npc-sam-burthorpe-games-room"]
 status = "gap"
 see = "npcs/sam_burthorpe_games_room"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

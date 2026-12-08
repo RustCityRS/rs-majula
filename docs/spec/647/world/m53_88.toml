@@ -20,7 +20,7 @@ kind = "cache"
 ref = "loc:di2_rocks_ice"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-mound-ice-strykewyrm"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/ice_strykewyrm_cave/ice_styrkewyrm_cave.npc-spawns.toml@e235f58"
 
@@ -44,9 +44,9 @@ impl = "content/647/maps/l53_88.jm2:1"
 [[facts]]
 id = "npc-mound-ice-strykewyrm"
 section = "spawns"
-claim = "Spawns of mound_ice_strykewyrm: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:20,43 0:21,35 0:23,22 0:27,29 0:29,42 0:31,22 +6]"
-sources = ["void-npc"]
+claim = "Spawns of mound_ice_strykewyrm inside this mapsquare (world x 3392-3455, z 5632-5695; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [20,43 (line 2) 21,35 (line 3) 23,22 (line 4) 27,29 (line 5) 29,42 (line 6) 31,22 (line 7) 31,35 (line 8) 34,47 (line 9) 38,20 (line 10) 38,28 (line 11) 40,41 (line 12) 45,33 (line 13)]"
+sources = ["void-npc-mound-ice-strykewyrm"]
 status = "gap"
 see = "npcs/mound_ice_strykewyrm"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:20,43 0:21,35 0:23,22 0:27,29 0:29,42 0:31,22 +6"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:20,43 0:21,35 0:23,22 0:27,29 0:29,42 0:31,22 +6"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

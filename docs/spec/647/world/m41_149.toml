@@ -50,9 +50,94 @@ kind = "289"
 ref = "content/289/maps/n41_149.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dog-wild"
 kind = "void"
-ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-dog-wild-2"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-fire-giant-club-small"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-spikes"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fire-giant-sword-small"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant2"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firegiant3"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-moss-giant"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-moss-giant-2"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-moss-giant-3"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-moss-giant-4"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mossgiant"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mossgiant2"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mossgiant3"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mossgiant4"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-wild-dog"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-wild-dog-1"
+kind = "void"
+ref = "data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/animal/dog/dog.npc-spawns.toml)"
 
 [[facts]]
 id = "music-music-7th-realm"
@@ -110,174 +195,188 @@ impl = "content/647/maps/l41_149.jm2:1"
 [[facts]]
 id = "npc-dog-wild"
 section = "spawns"
-claim = "Spawns of dog_wild: 647 file 16, 289 10. Tiles (level:x,z): 647 [0:18,40 0:20,51 0:21,1 0:24,52 0:35,10 0:48,33 +10]; 289 [0:18,40 0:21,1 0:24,52 0:35,10 0:48,33 0:55,52 +4]"
-sources = ["s289-n"]
+claim = "Spawns of dog_wild inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): 289 10. Tiles: 289 level:x,z [0:18,40 0:21,1 0:24,52 0:35,10 0:48,33 0:55,52 +4]"
+sources = ["s289-n", "void-npc-dog-wild"]
 status = "gap"
 see = "npcs/dog_wild"
 impl = "content/647/maps/n41_149.jm2:1"
-note = "647 spawns not in 289: 0:20,51 0:53,50 0:57,27 2:3,9 2:9,47 2:14,56"
+note = "ours (647 spawn file, impl): 16 at [0:18,40 0:20,51 0:21,1 0:24,52 0:35,10 0:48,33 +10]; 647 spawns not in 289: 0:20,51 0:53,50 0:57,27 2:3,9 2:9,47 2:14,56"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dog-wild-2"
 section = "spawns"
-claim = "Spawns of dog_wild_2: 647 file 10, 289 4. Tiles (level:x,z): 647 [0:19,7 0:33,41 0:34,10 2:8,5 2:11,23 2:12,38 +4]; 289 [2:8,5 2:14,39 2:15,56 2:17,23]"
-sources = ["s289-n"]
+claim = "Spawns of dog_wild_2 inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [2:8,5 2:14,39 2:15,56 2:17,23]"
+sources = ["s289-n", "void-npc-dog-wild-2"]
 status = "gap"
 see = "npcs/dog_wild_2"
 impl = "content/647/maps/n41_149.jm2:1"
-note = "647 spawns not in 289: 0:19,7 0:33,41 0:34,10 2:11,23 2:12,38 2:19,30"
+note = "ours (647 spawn file, impl): 10 at [0:19,7 0:33,41 0:34,10 2:8,5 2:11,23 2:12,38 +4]; 647 spawns not in 289: 0:19,7 0:33,41 0:34,10 2:11,23 2:12,38 2:19,30"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-club-small"
 section = "spawns"
-claim = "Spawns of fire_giant_club_small: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [2:4,7 2:10,41 2:11,26 2:19,27]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_club_small inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:4,7 (line 39) 2:10,41 (line 42) 2:11,26 (line 44) 2:19,27 (line 46)]. The 289 map file for this square has no spawn named fire_giant_club_small; it has rows named firegiant (not fire_giant_club_small) at level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27] (8 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-club-small"]
 status = "gap"
 see = "npcs/fire_giant_club_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-spikes"
 section = "spawns"
-claim = "Spawns of fire_giant_spikes: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:8,49 2:11,21]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_spikes inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:8,49 (line 41) 2:11,21 (line 43)]. The 289 map file for this square has no spawn named fire_giant_spikes; it has rows named firegiant (not fire_giant_spikes) at level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27] (8 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-spikes"]
 status = "gap"
 see = "npcs/fire_giant_spikes"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-fire-giant-sword-small"
 section = "spawns"
-claim = "Spawns of fire_giant_sword_small: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [2:6,15 2:16,30]"
-sources = ["void-npc"]
+claim = "Spawns of fire_giant_sword_small inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:6,15 (line 40) 2:16,30 (line 45)]. The 289 map file for this square has no spawn named fire_giant_sword_small; it has rows named firegiant (not fire_giant_sword_small) at level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27] (8 rows in the file)"
+sources = ["s289-n", "void-npc-fire-giant-sword-small"]
 status = "gap"
 see = "npcs/fire_giant_sword_small"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant"
 section = "spawns"
-claim = "Spawns of firegiant: 647 file 2, 289 8. Tiles (level:x,z): 647 [2:8,49 2:11,21]; 289 [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 +2]"
-sources = ["s289-n"]
+claim = "Spawns of firegiant inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): 289 8. Tiles: 289 level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 +2]"
+sources = ["s289-n", "void-npc-firegiant"]
 status = "gap"
 see = "npcs/firegiant"
 impl = "content/647/maps/n41_149.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 2:4,7 2:6,15 2:10,41 2:11,26 2:16,30 2:19,27"
+note = "ours (647 spawn file, impl): 2 at [2:8,49 2:11,21]; IMPL GAP: 289 spawns not in 647: 2:4,7 2:6,15 2:10,41 2:11,26 2:16,30 2:19,27"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant2"
 section = "spawns"
-claim = "Spawns of firegiant2: 647 file 4. Tiles (level:x,z): 647 [2:4,7 2:10,41 2:11,26 2:19,27]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firegiant2; it has rows named firegiant (not firegiant2) at level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27] (8 rows in the file). Void's spawn rows for this square have no row named firegiant2; it has rows named fire_giant_club_small (not firegiant2) at Void local x,z (level: prefix only where the Void row has a level field) [2:4,7 (line 39) 2:10,41 (line 42) 2:11,26 (line 44) 2:19,27 (line 46)]"
+sources = ["s289-n", "void-npc-firegiant2"]
 status = "gap"
 see = "npcs/firegiant2"
 impl = "content/647/maps/n41_149.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [2:4,7 2:10,41 2:11,26 2:19,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firegiant3"
 section = "spawns"
-claim = "Spawns of firegiant3: 647 file 2. Tiles (level:x,z): 647 [2:6,15 2:16,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firegiant3; it has rows named firegiant (not firegiant3) at level:x,z [2:4,7 2:6,15 2:8,49 2:10,41 2:11,21 2:11,26 2:16,30 2:19,27] (8 rows in the file). Void's spawn rows for this square have no row named firegiant3; it has rows named fire_giant_sword_small (not firegiant3) at Void local x,z (level: prefix only where the Void row has a level field) [2:6,15 (line 40) 2:16,30 (line 45)]"
+sources = ["s289-n", "void-npc-firegiant3"]
 status = "gap"
 see = "npcs/firegiant3"
 impl = "content/647/maps/n41_149.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [2:6,15 2:16,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-moss-giant"
 section = "spawns"
-claim = "Spawns of moss_giant: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:12,8 0:27,28 0:29,38 0:39,20 0:46,8]"
-sources = ["void-npc"]
+claim = "Spawns of moss_giant inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,8 (line 22) 27,28 (line 19) 29,38 (line 18) 39,20 (line 20) 46,8 (line 21)]. The 289 map file for this square has no spawn named moss_giant; it has rows named mossgiant (not moss_giant) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file)"
+sources = ["s289-n", "void-npc-moss-giant"]
 status = "gap"
 see = "npcs/moss_giant"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-moss-giant-2"
 section = "spawns"
-claim = "Spawns of moss_giant_2: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:16,47 0:23,18 0:49,56 0:56,8]"
-sources = ["void-npc"]
+claim = "Spawns of moss_giant_2 inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,47 (line 24) 23,18 (line 25) 49,56 (line 23) 56,8 (line 26)]. The 289 map file for this square has no spawn named moss_giant_2; it has rows named mossgiant (not moss_giant_2) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file)"
+sources = ["s289-n", "void-npc-moss-giant-2"]
 status = "gap"
 see = "npcs/moss_giant_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-moss-giant-3"
 section = "spawns"
-claim = "Spawns of moss_giant_3: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:24,1 0:30,51 0:56,58 0:58,37]"
-sources = ["void-npc"]
+claim = "Spawns of moss_giant_3 inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,1 (line 30) 30,51 (line 27) 56,58 (line 28) 58,37 (line 29)]. The 289 map file for this square has no spawn named moss_giant_3; it has rows named mossgiant (not moss_giant_3) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file)"
+sources = ["s289-n", "void-npc-moss-giant-3"]
 status = "gap"
 see = "npcs/moss_giant_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-moss-giant-4"
 section = "spawns"
-claim = "Spawns of moss_giant_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:35,12]"
-sources = ["void-npc"]
+claim = "Spawns of moss_giant_4 inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [35,12 (line 31)]. The 289 map file for this square has no spawn named moss_giant_4; it has rows named mossgiant (not moss_giant_4) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file)"
+sources = ["s289-n", "void-npc-moss-giant-4"]
 status = "gap"
 see = "npcs/moss_giant_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mossgiant"
 section = "spawns"
-claim = "Spawns of mossgiant: 647 file 5, 289 14. Tiles (level:x,z): 647 [0:12,8 0:27,28 0:29,38 0:39,20 0:46,8]; 289 [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 +8]"
-sources = ["s289-n"]
+claim = "Spawns of mossgiant inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): 289 14. Tiles: 289 level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 +8]"
+sources = ["s289-n", "void-npc-mossgiant"]
 status = "gap"
 see = "npcs/mossgiant"
 impl = "content/647/maps/n41_149.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:16,47 0:23,18 0:24,1 0:30,51 0:35,12 0:49,56 +3"
+note = "ours (647 spawn file, impl): 5 at [0:12,8 0:27,28 0:29,38 0:39,20 0:46,8]; IMPL GAP: 289 spawns not in 647: 0:16,47 0:23,18 0:24,1 0:30,51 0:35,12 0:49,56 +3"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mossgiant2"
 section = "spawns"
-claim = "Spawns of mossgiant2: 647 file 4. Tiles (level:x,z): 647 [0:16,47 0:23,18 0:49,56 0:56,8]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mossgiant2; it has rows named mossgiant (not mossgiant2) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file). Void's spawn rows for this square have no row named mossgiant2; it has rows named moss_giant_2 (not mossgiant2) at Void local x,z (level: prefix only where the Void row has a level field) [16,47 (line 24) 23,18 (line 25) 49,56 (line 23) 56,8 (line 26)]"
+sources = ["s289-n", "void-npc-mossgiant2"]
 status = "gap"
 see = "npcs/mossgiant2"
 impl = "content/647/maps/n41_149.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:16,47 0:23,18 0:49,56 0:56,8]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mossgiant3"
 section = "spawns"
-claim = "Spawns of mossgiant3: 647 file 4. Tiles (level:x,z): 647 [0:24,1 0:30,51 0:56,58 0:58,37]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mossgiant3; it has rows named mossgiant (not mossgiant3) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file). Void's spawn rows for this square have no row named mossgiant3; it has rows named moss_giant_3 (not mossgiant3) at Void local x,z (level: prefix only where the Void row has a level field) [24,1 (line 30) 30,51 (line 27) 56,58 (line 28) 58,37 (line 29)]"
+sources = ["s289-n", "void-npc-mossgiant3"]
 status = "gap"
 see = "npcs/mossgiant3"
 impl = "content/647/maps/n41_149.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:24,1 0:30,51 0:56,58 0:58,37]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mossgiant4"
 section = "spawns"
-claim = "Spawns of mossgiant4: 647 file 1. Tiles (level:x,z): 647 [0:35,12]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mossgiant4; it has rows named mossgiant (not mossgiant4) at level:x,z [0:12,8 0:16,47 0:23,18 0:24,1 0:27,28 0:29,38 0:30,51 0:35,12 0:39,20 0:46,8 0:49,56 0:56,8 0:56,58 0:58,37] (14 rows in the file). Void's spawn rows for this square have no row named mossgiant4; it has rows named moss_giant_4 (not mossgiant4) at Void local x,z (level: prefix only where the Void row has a level field) [35,12 (line 31)]"
+sources = ["s289-n", "void-npc-mossgiant4"]
 status = "gap"
 see = "npcs/mossgiant4"
 impl = "content/647/maps/n41_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:35,12]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wild-dog"
 section = "spawns"
-claim = "Spawns of wild_dog: 647 file 0, Void 16. Tiles (level:x,z): 647 none; Void [0:18,40 0:20,51 0:21,1 0:24,52 0:35,10 0:48,33 +10]"
-sources = ["void-npc"]
+claim = "Spawns of wild_dog inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 16. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,40 (brimhaven_dungeon.npc-spawns.toml:109) 20,51 (dog.npc-spawns.toml:104) 21,1 (brimhaven_dungeon.npc-spawns.toml:110) 24,52 (brimhaven_dungeon.npc-spawns.toml:111) 35,10 (brimhaven_dungeon.npc-spawns.toml:112) 48,33 (dog.npc-spawns.toml:131) 53,50 (dog.npc-spawns.toml:103) 55,52 (brimhaven_dungeon.npc-spawns.toml:113) 57,27 (dog.npc-spawns.toml:102) 58,27 (brimhaven_dungeon.npc-spawns.toml:114) 2:3,9 (dog.npc-spawns.toml:107) 2:7,47 (brimhaven_dungeon.npc-spawns.toml:115) 2:9,47 (dog.npc-spawns.toml:106) 2:10,19 (brimhaven_dungeon.npc-spawns.toml:116) 2:14,56 (dog.npc-spawns.toml:105) 2:20,31 (brimhaven_dungeon.npc-spawns.toml:117)]. The 289 map file for this square has no spawn named wild_dog; it has rows named dog_wild (not wild_dog) at level:x,z [0:18,40 0:21,1 0:24,52 0:35,10 0:48,33 0:55,52 0:58,27 2:7,47 2:10,19 2:20,31] (10 rows in the file)"
+sources = ["s289-n", "void-npc-wild-dog"]
 status = "gap"
 see = "npcs/wild_dog"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-wild-dog-1"
 section = "spawns"
-claim = "Spawns of wild_dog_1: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:19,7 0:33,41 0:34,10 2:8,5 2:11,23 2:12,38 +4]"
-sources = ["void-npc"]
+claim = "Spawns of wild_dog_1 inside this mapsquare (world x 2624-2687, z 9536-9599; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,7 (dog.npc-spawns.toml:133) 33,41 (dog.npc-spawns.toml:132) 34,10 (dog.npc-spawns.toml:134) 2:8,5 (brimhaven_dungeon.npc-spawns.toml:139) 2:11,23 (dog.npc-spawns.toml:137) 2:12,38 (dog.npc-spawns.toml:135) 2:14,39 (brimhaven_dungeon.npc-spawns.toml:140) 2:15,56 (brimhaven_dungeon.npc-spawns.toml:141) 2:17,23 (brimhaven_dungeon.npc-spawns.toml:142) 2:19,30 (dog.npc-spawns.toml:136)]. The 289 map file for this square has no spawn named wild_dog_1; it has rows named dog_wild_2 (not wild_dog_1) at level:x,z [2:8,5 2:14,39 2:15,56 2:17,23] (4 rows in the file)"
+sources = ["s289-n", "void-npc-wild-dog-1"]
 status = "gap"
 see = "npcs/wild_dog_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

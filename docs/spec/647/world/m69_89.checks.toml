@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-dagannoth-guardian-dagannoth-caves"
+claim_hash = "0a232abf62"
+result = "ok"
+detail = "Void data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58, lines 43-54: 12 rows of dagannoth_guardian_dagannoth_caves, none with a level field, so no level prefix applies. Absolute (x,y) to local (x-4416, y-5696): (4422,5742)=6,46 (line 43); (4426,5713)=10,17 (44); (4431,5722)=15,26 (45); (4433,5734)=17,38 (46); (4434,5745)=18,49 (47); (4441,5716)=25,20 (48); (4449,5731)=33,35 (49); (4451,5704)=35,8 (50); (4451,5743)=35,47 (51); (4466,5710)=50,14 (52); (4468,5728)=52,32 (53); (4470,5744)=54,48 (54). All 12 are inside x 4416-4479, z 5696-5759. Count 12 matches. Void is later code, judged only on whether it says the claim. Caveat: I read the working-tree file; Bash was unavailable, so I did not confirm the file at commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-evq-guardian"
+claim_hash = "e72027a726"
+result = "ok"
+detail = "Read ~/src/void/data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml (working-tree copy; Bash was unavailable, so I could not confirm the file matches commit e235f58). Lines 43-54 hold 12 rows, all id = dagannoth_guardian_dagannoth_caves, none with a level field. Grep of the waterbirth_island directory finds no evq_guardian row. Local coords (world x - 4416, world y - 5696) for the 12 rows: 6,46; 10,17; 15,26; 17,38; 18,49; 25,20; 33,35; 35,8; 35,47; 50,14; 52,32; 54,48 (world 4422,5742; 4426,5713; 4431,5722; 4433,5734; 4434,5745; 4441,5716; 4449,5731; 4451,5704; 4451,5743; 4466,5710; 4468,5728; 4470,5744). Numbers checked: square base 69*64=4416 and 89*64=5696 (bounds 4416-4479, 5696-5759 derived from these); line numbers 43-54; row count 12; all 12 coordinate pairs. Void code is later than the build date, so no source-late check applied."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -75,7 +75,12 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-ice-demon-ghorrock-fortress-dungeon"
+kind = "void"
+ref = "data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah4-ice-demon"
 kind = "void"
 ref = "data/area/troll_country/ghorrock/ghorrock_fortress_dungeon/ghorrock_fortress_dungeon.npc-spawns.toml@e235f58"
 
@@ -153,18 +158,20 @@ impl = "content/647/maps/l45_161.jm2:1"
 [[facts]]
 id = "npc-ice-demon-ghorrock-fortress-dungeon"
 section = "spawns"
-claim = "Spawns of ice_demon_ghorrock_fortress_dungeon: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:16,15]"
-sources = ["void-npc"]
+claim = "Spawns of ice_demon_ghorrock_fortress_dungeon inside this mapsquare (world x 2880-2943, z 10304-10367; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:16,15 (line 2)]"
+sources = ["void-npc-ice-demon-ghorrock-fortress-dungeon"]
 status = "gap"
 see = "npcs/ice_demon_ghorrock_fortress_dungeon"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mah4-ice-demon"
 section = "spawns"
-claim = "Spawns of mah4_ice_demon: 647 file 1. Tiles (level:x,z): 647 [1:16,15]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2880-2943, z 10304-10367; Void rows outside these bounds belong to other squares) have no row named mah4_ice_demon; it has rows named ice_demon_ghorrock_fortress_dungeon (not mah4_ice_demon) at Void local x,z (level: prefix only where the Void row has a level field) [1:16,15 (line 2)]"
+sources = ["void-npc-mah4-ice-demon"]
+status = "gap"
 see = "npcs/mah4_ice_demon"
 impl = "content/647/maps/n45_161.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:16,15]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

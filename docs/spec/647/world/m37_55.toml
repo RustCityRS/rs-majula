@@ -30,7 +30,42 @@ kind = "cache"
 ref = "loc:dugupsoil1_light2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-battle-tortoise"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-battle-tortoise-war2"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dashing-kebbit"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gnome-tortoise-trainer"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-huntingbeast-speedy2"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tortoise-battlefield"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tortoise-gnome-stronghold"
+kind = "void"
+ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-trainer-nacklepen"
 kind = "void"
 ref = "data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npc-spawns.toml@e235f58"
 
@@ -63,75 +98,83 @@ impl = "content/647/maps/l37_55.jm2:1"
 [[facts]]
 id = "npc-battle-tortoise"
 section = "spawns"
-claim = "Spawns of battle_tortoise: 647 file 2. Tiles (level:x,z): 647 [0:48,7 0:56,9]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named battle_tortoise; it has rows named tortoise_gnome_stronghold (not battle_tortoise) at Void local x,z (level: prefix only where the Void row has a level field) [48,7 (line 227) 56,9 (line 228)]"
+sources = ["void-npc-battle-tortoise"]
+status = "gap"
 see = "npcs/battle_tortoise"
 impl = "content/647/maps/n37_55.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:48,7 0:56,9]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-battle-tortoise-war2"
 section = "spawns"
-claim = "Spawns of battle_tortoise_war2: 647 file 1. Tiles (level:x,z): 647 [0:42,8]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named battle_tortoise_war2; it has rows named tortoise_battlefield (not battle_tortoise_war2) at Void local x,z (level: prefix only where the Void row has a level field) [42,8 (line 225)]"
+sources = ["void-npc-battle-tortoise-war2"]
+status = "gap"
 see = "npcs/battle_tortoise_war2"
 impl = "content/647/maps/n37_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,8]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dashing-kebbit"
 section = "spawns"
-claim = "Spawns of dashing_kebbit: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:2,63 0:7,58 0:12,60]"
-sources = ["void-npc"]
+claim = "Spawns of dashing_kebbit inside this mapsquare (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,63 (line 229) 7,58 (line 230) 12,60 (line 231)]"
+sources = ["void-npc-dashing-kebbit"]
 status = "gap"
 see = "npcs/dashing_kebbit"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gnome-tortoise-trainer"
 section = "spawns"
-claim = "Spawns of gnome_tortoise_trainer: 647 file 1. Tiles (level:x,z): 647 [0:53,5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named gnome_tortoise_trainer; it has rows named trainer_nacklepen (not gnome_tortoise_trainer) at Void local x,z (level: prefix only where the Void row has a level field) [53,5 (line 226)]"
+sources = ["void-npc-gnome-tortoise-trainer"]
+status = "gap"
 see = "npcs/gnome_tortoise_trainer"
 impl = "content/647/maps/n37_55.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:53,5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-huntingbeast-speedy2"
 section = "spawns"
-claim = "Spawns of huntingbeast_speedy2: 647 file 3. Tiles (level:x,z): 647 [0:2,63 0:7,58 0:12,60]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares) have no row named huntingbeast_speedy2; it has rows named dashing_kebbit (not huntingbeast_speedy2) at Void local x,z (level: prefix only where the Void row has a level field) [2,63 (line 229) 7,58 (line 230) 12,60 (line 231)]"
+sources = ["void-npc-huntingbeast-speedy2"]
+status = "gap"
 see = "npcs/huntingbeast_speedy2"
 impl = "content/647/maps/n37_55.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:2,63 0:7,58 0:12,60]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-tortoise-battlefield"
 section = "spawns"
-claim = "Spawns of tortoise_battlefield: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,8]"
-sources = ["void-npc"]
+claim = "Spawns of tortoise_battlefield inside this mapsquare (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,8 (line 225)]"
+sources = ["void-npc-tortoise-battlefield"]
 status = "gap"
 see = "npcs/tortoise_battlefield"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tortoise-gnome-stronghold"
 section = "spawns"
-claim = "Spawns of tortoise_gnome_stronghold: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:48,7 0:56,9]"
-sources = ["void-npc"]
+claim = "Spawns of tortoise_gnome_stronghold inside this mapsquare (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,7 (line 227) 56,9 (line 228)]"
+sources = ["void-npc-tortoise-gnome-stronghold"]
 status = "gap"
 see = "npcs/tortoise_gnome_stronghold"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-trainer-nacklepen"
 section = "spawns"
-claim = "Spawns of trainer_nacklepen: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:53,5]"
-sources = ["void-npc"]
+claim = "Spawns of trainer_nacklepen inside this mapsquare (world x 2368-2431, z 3520-3583; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [53,5 (line 226)]"
+sources = ["void-npc-trainer-nacklepen"]
 status = "gap"
 see = "npcs/trainer_nacklepen"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

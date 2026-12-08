@@ -1,0 +1,369 @@
+[[checks]]
+fact = "npc-carpenter"
+claim_hash = "84b75c6c3f"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml line 12: { id = 'carpenter', x = 3313, y = 2771 }. Only carpenter row in the file. 3313-3264=49, 2771-2752=19, matching [49,19] (line 12). Count 1 matches 'Void 1'. Both coordinates fall inside the square's bounds."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doorman-sophanem"
+claim_hash = "d36e8081d1"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml@e235f58 (read from the working tree copy; the e235f58 blob could not be checked): line 69 doorman_sophanem x=3294,y=2812 -> local 30,60; line 70 doorman_sophanem x=3300,y=2812 -> local 36,60; 2 rows in the square, count 2 matches. Square bounds 3264-3327 / 2752-2815 match mapsquare (51,43) x64. No level field in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-embalmer"
+claim_hash = "db017f72bb"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml line 11: { id = 'embalmer', x = 3282, y = 2766 }. Local = (3282-3264, 2766-2752) = (18,14). It is the only embalmer row, so Void 1 matches. Read from the working tree; commit e235f58 not verified (git unavailable). Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jamila"
+claim_hash = "13d97829e0"
+result = "ok"
+detail = "sophanem.npc-spawns.toml line 61: { id = 'jamila', x = 3306, y = 2781 }. Local = (42,29). Only one jamila row, so Void 1 matches. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jex"
+claim_hash = "2ae0cc2dda"
+result = "ok"
+detail = "sophanem.npc-spawns.toml line 68: { id = 'jex', x = 3302, y = 2801 }. Local = (38,49). Only one jex row, so Void 1 matches. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-klenter"
+claim_hash = "e90d7a4555"
+result = "ok"
+detail = "sophanem.npc-spawns.toml line 55: { id = 'klenter', x = 3289, y = 2783 }. Local = (25,31). Only one klenter row, so Void 1 matches. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-locust"
+claim_hash = "a936b59516"
+result = "ok"
+detail = "sophanem.npc-spawns.toml lines 17-34 are 18 locust rows. Converted to local (x-3264, y-2752): L17 (3310,2807)->46,55; L18 (3314,2806)->50,54; L19 (3316,2807)->52,55; L20 (3319,2800)->55,48; L21 (3320,2753)->56,1; L22 (3320,2765)->56,13; L23 (3320,2772)->56,20; L24 (3320,2778)->56,26; L25 (3320,2782)->56,30; L26 (3320,2786)->56,34; L27 (3320,2794)->56,42; L28 (3320,2802)->56,50; L29 (3321,2768)->57,16; L30 (3321,2790)->57,38; L31 (3321,2798)->57,46; L32 (3321,2807)->57,55; L33 (3322,2775)->58,23; L34 (3322,2783)->58,31. All 18 match the claim, Void 18. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-sophanem"
+claim_hash = "3bc5463bc6"
+result = "ok"
+detail = "sophanem.npc-spawns.toml line 3: { id = 'musician_sophanem', x = 3278, y = 2802 } gives local (14,50). Line 71: { id = 'musician_sophanem', x = 3282, y = 2798 } gives local (18,46). Two rows, so Void 2 matches. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nathifa"
+claim_hash = "647ce01c5f"
+result = "ok"
+detail = "sophanem.npc-spawns.toml line 59: { id = 'nathifa', x = 3300, y = 2760 }. Local = (36,8). Only one nathifa row, so Void 1 matches. Working tree read; commit e235f58 not verified."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-neferti-the-camel"
+claim_hash = "33c44b51e4"
+result = "ok"
+detail = "void data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml (line 56): neferti_the_camel at x=3293, y=2755, which is local [29,3]. Count 1, no level field. Read from the working tree, not commit e235f58 (no git access). Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-neite-sophanem"
+claim_hash = "e7725e0a4d"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml (line 16): neite_sophanem at x=3298, y=2757, which is local [34,5]. Count 1, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-cow"
+claim_hash = "7982af00d4"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml (line 52): plague_cow at x=3279, y=2801, which is local [15,49]. Count 1, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-cow-2"
+claim_hash = "5cf073f41d"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml (line 53): plague_cow_2 at x=3277, y=2797, which is local [13,45]. Count 1, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-cow-3"
+claim_hash = "6ca8c1c0a4"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml (line 54): plague_cow_3 at x=3279, y=2790, which is local [15,38]. Count 1, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-frog"
+claim_hash = "441f00108c"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml lines 35-51 hold 17 plague_frog rows, all in bounds, mapping to local tiles: [12,8] l35, [12,12] l36, [12,14] l37, [12,17] l38, [12,44] l39, [12,46] l40, [12,51] l41, [12,54] l42, [14,2] l43, [14,5] l44, [14,10] l45, [14,14] l46, [14,36] l47, [14,40] l48, [14,42] l49, [14,49] l50, [14,52] l51. Count 17, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-raetul"
+claim_hash = "91cac65eef"
+result = "ok"
+detail = "void sophanem.npc-spawns.toml (line 13): raetul at x=3304, y=2789, which is local [40,37]. Count 1, no level field. Working-tree read, not e235f58. Void is later code: no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rug-merchant-sophanem"
+claim_hash = "bafae07af5"
+result = "ok"
+detail = "Void kharidian_desert/kharidian_desert.npc-spawns.toml line 81: { id = 'rug_merchant_sophanem', x = 3287, y = 2813 }. Local = (3287-3264, 2813-2752) = 23,61. Only spawn of this id in all void data. Numbers checked: 1 spawn, 23, 61, line 81, bounds 3264-3327 / 2752-2815 (mapsquare 51,43). Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim. Void code: no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-siamun"
+claim_hash = "8f59ebfe1f"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml line 14: { id = 'siamun', x = 3314, y = 2784 }. Local = (3314-3264, 2784-2752) = 50,32. Only spawn of this id in void data. Numbers checked: 1 spawn, 50, 32, line 14. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-sophanem"
+claim_hash = "3e603cbd34"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml lines 4-7: slave_sophanem at (3294,2762), (3297,2798), (3304,2770), (3306,2760). Local = 30,10 / 33,46 / 40,18 / 42,8. Only these 4 rows in void data. Numbers checked: 4 spawns, lines 4/5/6/7, all four local coordinate pairs. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-sophanem-2"
+claim_hash = "cd7604caf7"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml lines 8-10: slave_sophanem_2 at (3283,2769), (3298,2793), (3306,2774). Local = 19,17 / 34,41 / 42,22. Only these 3 rows in void data. Numbers checked: 3 spawns, lines 8/9/10, all three local coordinate pairs. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard"
+claim_hash = "dab732433f"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml line 62: { id = 'sophanem_guard', x = 3304, y = 2778 }. Local = 40,26. Only spawn of this id in void data (grep for sophanem_guard\\b). Numbers checked: 1 spawn, 40, 26, line 62. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard-2"
+claim_hash = "5f693d02fe"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml lines 63-64: sophanem_guard_2 at (3289,2762), (3308,2765). Local = 25,10 / 44,13. Only these 2 rows in void data. Numbers checked: 2 spawns, lines 63/64, both local coordinate pairs. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard-3"
+claim_hash = "bac0b62d52"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml line 65: { id = 'sophanem_guard_3', x = 3305, y = 2766 }. Local = 41,14. Only spawn of this id in void data. Numbers checked: 1 spawn, 41, 14, line 65. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sophanem-guard-4"
+claim_hash = "b89bc04415"
+result = "ok"
+detail = "Void sophanem/sophanem.npc-spawns.toml lines 66-67: sophanem_guard_4 at (3285,2785), (3302,2799). Local = 21,33 / 38,47. Only these 2 rows in void data. Numbers checked: 2 spawns, lines 66/67, both local coordinate pairs. Read from the working tree, not the e235f58 blob (Bash disabled); line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sphinx"
+claim_hash = "0beb890ce9"
+result = "ok"
+detail = "void-npc-sphinx, data/area/kharidian_desert/sophanem/sophanem.npc-spawns.toml, line 15: { id = \"sphinx\", x = 3298, y = 2787 }. Count 1 matches 'Void 1'. Local tile 3298-3264=34, 2787-2752=35 matches [34,35] (line 15). Bounds 3264/3327/2752/2815 are the mapsquare frame (51*64, 43*64, +63), not in the source. Grep of void data finds no other sphinx row. Read from the working tree, not at commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-stonemason"
+claim_hash = "29ef6c356b"
+result = "ok"
+detail = "void-npc-stonemason, sophanem.npc-spawns.toml, line 58: { id = \"stonemason\", x = 3316, y = 2756 }. Count 1 matches 'Void 1'. Local 3316-3264=52, 2756-2752=4 matches [52,4] (line 58). Grep of void data finds no other stonemason row. Working tree read, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tarik"
+claim_hash = "6dd082c5e2"
+result = "ok"
+detail = "void-npc-tarik, sophanem.npc-spawns.toml, line 57: { id = \"tarik\", x = 3289, y = 2787 }. Count 1 matches 'Void 1'. Local 3289-3264=25, 2787-2752=35 matches [25,35] (line 57). Grep of void data finds no other tarik row. Working tree read, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-urbi"
+claim_hash = "2a2ea5d10d"
+result = "ok"
+detail = "void-npc-urbi, sophanem.npc-spawns.toml, line 60: { id = \"urbi\", x = 3288, y = 2806 }. Count 1 matches 'Void 1'. Local 3288-3264=24, 2806-2752=54 matches [24,54] (line 60). Grep of void data finds no other urbi row. Working tree read, not commit e235f58 (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-contact-guard-female-01-multi"
+claim_hash = "93bef58315"
+result = "ok"
+detail = "No row named contact_guard_female_01_multi in the file (grep for contact_ finds nothing). Row line 62: sophanem_guard at world 3304,2778 = local 40,26. Numbers: 40, 26, 62 match; 3264/2752 are the square origin, not in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-guard-female-02-multi"
+claim_hash = "2d5e0c23a2"
+result = "ok"
+detail = "No row named contact_guard_female_02_multi. Line 63: sophanem_guard_2 at world 3289,2762 = local 25,10. Line 64: sophanem_guard_2 at world 3308,2765 = local 44,13. Numbers: 25, 10, 44, 13, 63, 64 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-guard-male-01-multi"
+claim_hash = "d49cde9414"
+result = "ok"
+detail = "No row named contact_guard_male_01_multi. Line 65: sophanem_guard_3 at world 3305,2766 = local 41,14. Numbers: 41, 14, 65 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-guard-male-02-multi"
+claim_hash = "6baff41899"
+result = "ok"
+detail = "No row named contact_guard_male_02_multi. Line 66: sophanem_guard_4 at world 3285,2785 = local 21,33. Line 67: sophanem_guard_4 at world 3302,2799 = local 38,47. Numbers: 21, 33, 38, 47, 66, 67 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-market-baker-multi"
+claim_hash = "3828ac7301"
+result = "ok"
+detail = "No row named contact_market_baker_multi. Line 59: nathifa at world 3300,2760 = local 36,8. Numbers: 36, 8, 59 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-market-craft-multi"
+claim_hash = "29e9859f9e"
+result = "ok"
+detail = "No row named contact_market_craft_multi. Line 61: jamila at world 3306,2781 = local 42,29. Numbers: 42, 29, 61 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-market-dagger-multi"
+claim_hash = "4a9455076c"
+result = "ok"
+detail = "No row named contact_market_dagger_multi. Line 60: urbi at world 3288,2806 = local 24,54. Numbers: 24, 54, 60 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-contact-stone-mason-multi"
+claim_hash = "097202441c"
+result = "ok"
+detail = "No row named contact_stone_mason_multi. Line 58: stonemason at world 3316,2756 = local 52,4. Numbers: 52, 4, 58 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-doorman"
+claim_hash = "7fd2dfebe3"
+result = "ok"
+detail = "No row named doorman. Line 69: doorman_sophanem at world 3294,2812 = local 30,60. Line 70: doorman_sophanem at world 3300,2812 = local 36,60. Numbers: 30, 36, 60, 69, 70 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-cat"
+claim_hash = "8a733126dd"
+result = "ok"
+detail = "No row named ics_little_cat. Line 16: neite_sophanem at world 3298,2757 = local 34,5. Numbers: 34, 5, 16 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ics-little-spectre"
+claim_hash = "264d872ad5"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml line 55: { id = \"klenter\", x = 3289, y = 2783 } = local 25,31 (3289-3264, 2783-2752). No ics_little_spectre row in this file or any Void data file (Grep). Line 55 falls inside the square bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-seller6"
+claim_hash = "9e6caf8cde"
+result = "ok"
+detail = "kharidian_desert/kharidian_desert.npc-spawns.toml line 81: { id = \"rug_merchant_sophanem\", x = 3287, y = 2813 } = local 23,61 (3287-3264, 2813-2752). No magic_carpet_seller6 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-cow-1999"
+claim_hash = "6b7cd2bd2e"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml line 53: { id = \"plague_cow_2\", x = 3277, y = 2797 } = local 13,45 (3277-3264, 2797-2752). No plague_cow_1999 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plague-cow-2000"
+claim_hash = "9cc6d78850"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml line 54: { id = \"plague_cow_3\", x = 3279, y = 2790 } = local 15,38 (3279-3264, 2790-2752). No plague_cow_2000 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-sophamem"
+claim_hash = "8334800d78"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml line 3: { id = \"musician_sophanem\", x = 3278, y = 2802 } = local 14,50; line 71: { id = \"musician_sophanem\", x = 3282, y = 2798 } = local 18,46. No rest_musician_sophamem row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-1978"
+claim_hash = "759c84527a"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml lines 4-7: slave_sophanem at (3294,2762)=local 30,10; (3297,2798)=33,46; (3304,2770)=40,18; (3306,2760)=42,8. No slave_1978 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slave-1979"
+claim_hash = "b8e0b2e668"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml lines 8-10: slave_sophanem_2 at (3283,2769)=local 19,17; (3298,2793)=34,41; (3306,2774)=42,22. No slave_1979 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-tarik-4478"
+claim_hash = "af37ca2e97"
+result = "ok"
+detail = "sophanem/sophanem.npc-spawns.toml line 57: { id = \"tarik\", x = 3289, y = 2787 } = local 25,35 (3289-3264, 2787-2752). No tarik_4478 row in any Void data file (Grep)."
+checked = "2026-12-08"
+by = "haiku-5.5"

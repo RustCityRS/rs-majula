@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-ham-deacon-ham-cave"
+claim_hash = "759df67bf2"
+result = "ok"
+detail = "void ham_hideout.npc-spawns.toml line 26: { id = 'ham_deacon_ham_cave', x = 3165, y = 9628 } gives local 29,28 (3165-3136, 9628-9600). It is the only ham_deacon_ham_cave row, so the count is 1. Every row in the file lies inside x 3136-3199, z 9600-9663. Numbers checked: 1, 29, 28, 26, 3136, 3199, 9600, 9663. No level field, so no prefix. Working-tree file, not the e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-guard-ham-cave"
+claim_hash = "66bd9c3956"
+result = "ok"
+detail = "Void ham_guard_ham_cave rows: 8 (lines 3-10). Count 8 matches the claim. Local x,z (world minus 3136,9600): 22,18 (l3); 25,18 (l4); 26,37 (l5); 32,37 (l6); 41,14 (l7); 43,14 (l8); 27,28 (l9); 31,28 (l10). All 8 match the claim. All rows lie inside the square. Read from the working-tree copy of ham_hideout.npc-spawns.toml; the @e235f58 pin was not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-guard-ham-cave-2"
+claim_hash = "21f752c8eb"
+result = "ok"
+detail = "Void ham_guard_ham_cave_2 rows: 10 (lines 11-20). Count 10 matches. Local x,z: 10,20 (l11); 15,47 (l12); 17,49 (l13); 21,44 (l14); 22,22 (l15); 28,26 (l16); 30,26 (l17); 34,22 (l18); 37,48 (l19); 39,40 (l20). All 10 match the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-guard-ham-cave-3"
+claim_hash = "cfdf7caed0"
+result = "ok"
+detail = "Void ham_guard_ham_cave_3 rows: 5 (lines 21-25). Count 5 matches. Local x,z: 19,29 (l21); 22,29 (l22); 35,29 (l23); 41,17 (l24); 42,44 (l25). All 5 match the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-member-female-ham-cave"
+claim_hash = "70aad2b057"
+result = "ok"
+detail = "Void ham_member_female_ham_cave rows: 10 (lines 42-51). Count 10 matches. Local x,z: 15,24 (l42); 25,32 (l43); 28,34 (l44); 30,30 (l45); 30,36 (l46); 36,51 (l47); 38,43 (l48); 39,46 (l49); 41,30 (l50); 45,33 (l51). All 10 match the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-member-ham-cave-3"
+claim_hash = "49b92c0e44"
+result = "ok"
+detail = "Void ham_member_ham_cave_3 rows: 6 (lines 52-57). Count 6 matches. Local x,z: 26,33 (l52); 26,35 (l53); 28,31 (l54); 28,33 (l55); 30,31 (l56); 31,33 (l57). All 6 match the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ham-member-male-ham-cave"
+claim_hash = "1f1f78018f"
+result = "ok"
+detail = "Void ham_member_male_ham_cave rows: 15 (lines 27-41). Count 15 matches. Local x,z: 8,19 (l27); 14,22 (l28); 16,27 (l29); 26,36 (l30); 28,30 (l31); 30,32 (l32); 31,34 (l33); 33,32 (l34); 33,34 (l35); 36,46 (l36); 37,55 (l37); 38,18 (l38); 39,16 (l39); 42,11 (l40); 46,30 (l41). All 15 match the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jimmy-the-chisel-ham-cave"
+claim_hash = "624b630dde"
+result = "ok"
+detail = "Void jimmy_the_chisel_ham_cave rows: 1 (line 58). Count 1 matches. Local x,z: 48,10 (world 3184,9610). Matches the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-johanhus-ulsbrecht-ham-cave"
+claim_hash = "607357aad4"
+result = "ok"
+detail = "Void johanhus_ulsbrecht_ham_cave rows: 1 (line 2). Count 1 matches. Local x,z: 21,10 (world 3157,9610). Matches the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sigmund-ham-cave"
+claim_hash = "4c264dbee8"
+result = "ok"
+detail = "Void sigmund_ham_cave rows: 1 (line 59). Count 1 matches. Local x,z: 33,27 (world 3169,9627). Matches the claim. Read from the working-tree copy; @e235f58 pin not verified (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-favour-deacon"
+claim_hash = "2f1a46bc99"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (read from working tree ~/src/void; e235f58 not verified, git unavailable). Grep for 'favour' returns no matches, so no favour_deacon row. Line 26: ham_deacon_ham_cave at world 3165,9628 = local 29,28. Numbers checked: 29, 28, line 26, count 1, bounds 3136-3199 / 9600-9663 (all rows fall inside)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-guard-long-beard"
+claim_hash = "7210455ddc"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Lines 21-25 are ham_guard_ham_cave_3 at world 3155,9629 / 3158,9629 / 3171,9629 / 3177,9617 / 3178,9644 = local 19,29 / 22,29 / 35,29 / 41,17 / 42,44. Numbers checked: all five coords, lines 21-25, count 5, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-guard-male-bearded"
+claim_hash = "551200d6ba"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Lines 11-20 are ham_guard_ham_cave_2 at world (3146,9620) (3151,9647) (3153,9649) (3157,9644) (3158,9622) (3164,9626) (3166,9626) (3170,9622) (3173,9648) (3175,9640) = local 10,20 / 15,47 / 17,49 / 21,44 / 22,22 / 28,26 / 30,26 / 34,22 / 37,48 / 39,40. Numbers checked: all ten coords, lines 11-20, count 10, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-guard-male-no-beard"
+claim_hash = "12ca8ee0f9"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. ham_guard_ham_cave rows: lines 3,4,5,6,7,8,9,10 at world (3158,9618) (3161,9618) (3162,9637) (3168,9637) (3177,9614) (3179,9614) (3163,9628) (3167,9628) = local 22,18 / 25,18 / 26,37 / 32,37 / 41,14 / 43,14 / 27,28 / 31,28. Numbers checked: all eight coords, line numbers, count 8, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-jimmy"
+claim_hash = "a0442af29b"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Line 58: jimmy_the_chisel_ham_cave at world 3184,9610 = local 48,10. Numbers checked: 48, 10, line 58, count 1, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-johanhus-ulsbrecht"
+claim_hash = "f2d9eba36d"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Line 2: johanhus_ulsbrecht_ham_cave at world 3157,9610 = local 21,10. Numbers checked: 21, 10, line 2, count 1, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-male-ham-civilian"
+claim_hash = "4cf6160140"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Lines 27-41 are ham_member_male_ham_cave (15 rows) at world 3144,9619 / 3150,9622 / 3152,9627 / 3162,9636 / 3164,9630 / 3166,9632 / 3167,9634 / 3169,9632 / 3169,9634 / 3172,9646 / 3173,9655 / 3174,9618 / 3175,9616 / 3178,9611 / 3182,9630 = local 8,19 / 14,22 / 16,27 / 26,36 / 28,30 / 30,32 / 31,34 / 33,32 / 33,34 / 36,46 / 37,55 / 38,18 / 39,16 / 42,11 / 46,30. Numbers checked: all 15 coords, lines 27-41, count 15, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-favour-npc-chair"
+claim_hash = "7fd9eb510b"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No favour_ rows. Lines 52-57 are ham_member_ham_cave_3 at world 3162,9633 / 3162,9635 / 3164,9631 / 3164,9633 / 3166,9631 / 3167,9633 = local 26,33 / 26,35 / 28,31 / 28,33 / 30,31 / 31,33. Numbers checked: all six coords, lines 52-57, count 6, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-h-a-m-member-1715"
+claim_hash = "e1de0ab794"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No h_a_m or 1715 rows. Lines 42-51 are ham_member_female_ham_cave (10 rows) at world 3151,9624 / 3161,9632 / 3164,9634 / 3166,9630 / 3166,9636 / 3172,9651 / 3174,9643 / 3175,9646 / 3177,9630 / 3181,9633 = local 15,24 / 25,32 / 28,34 / 30,30 / 30,36 / 36,51 / 38,43 / 39,46 / 41,30 / 45,33. Numbers checked: all ten coords, lines 42-51, count 10, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lost-tribe-sigmund-ham"
+claim_hash = "32b63db10a"
+result = "ok"
+detail = "Void ham_hideout.npc-spawns.toml (working tree; e235f58 not verified). No lost_tribe_sigmund_ham row (grep). Line 59: sigmund_ham_cave at world 3169,9627 = local 33,27. Numbers checked: 33, 27, line 59, count 1, bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"

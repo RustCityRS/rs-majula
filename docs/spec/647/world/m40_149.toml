@@ -40,14 +40,19 @@ kind = "cache"
 ref = "loc:crate2_old"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n40_149.jm2"
+
+[[sources]]
+id = "void-npc-poison-spider"
 kind = "void"
 ref = "data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n40_149.jm2"
+id = "void-npc-poisonspider"
+kind = "void"
+ref = "data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -55,7 +60,7 @@ kind = "289"
 ref = "content/289/maps/o40_149.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-lockpick"
 kind = "void"
 ref = "data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.item-spawns.toml@e235f58"
 
@@ -106,29 +111,30 @@ impl = "content/647/maps/l40_149.jm2:1"
 [[facts]]
 id = "npc-poison-spider"
 section = "spawns"
-claim = "Spawns of poison_spider: 647 file 0, Void 18. Tiles (level:x,z): 647 none; Void [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]"
-sources = ["void-npc"]
+claim = "Spawns of poison_spider inside this mapsquare (world x 2560-2623, z 9536-9599; Void rows outside these bounds belong to other squares): Void 18. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,31 (line 2) 15,42 (line 3) 17,44 (line 4) 18,47 (line 5) 19,41 (line 6) 19,47 (line 7) 21,47 (line 8) 22,41 (line 9) 24,39 (line 10) 30,38 (line 11) 34,33 (line 12) 36,20 (line 13) 38,34 (line 14) 39,19 (line 15) 39,29 (line 16) 40,16 (line 17) 41,23 (line 18) 43,22 (line 19)]. The 289 map file for this square has no spawn named poison_spider; it has rows named poisonspider (not poison_spider) at level:x,z [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 0:21,47 0:22,41 0:24,39 0:30,38 0:34,33 0:36,20 0:38,34 0:39,19 0:39,29 0:40,16 0:41,23 0:43,22] (18 rows in the file)"
+sources = ["s289-n", "void-npc-poison-spider"]
 status = "gap"
 see = "npcs/poison_spider"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-poisonspider"
 section = "spawns"
-claim = "Spawns of poisonspider: 647 file 18, 289 18. Tiles (level:x,z): 647 [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]; 289 [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]"
-sources = ["s289-n"]
+claim = "Spawns of poisonspider inside this mapsquare (world x 2560-2623, z 9536-9599; Void rows outside these bounds belong to other squares): 289 18. Tiles: 289 level:x,z [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]"
+sources = ["s289-n", "void-npc-poisonspider"]
 status = "gap"
 see = "npcs/poisonspider"
 impl = "content/647/maps/n40_149.jm2:1"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file, impl): 18 at [0:10,31 0:15,42 0:17,44 0:18,47 0:19,41 0:19,47 +12]; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-lockpick"
 section = "spawns"
-claim = "Ground spawns of lockpick: 647 0, 289 1, Void 1. 647 has none; 289 [0:55,35]; Void [0:55,33] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of lockpick inside this mapsquare (world x 2560-2623, z 9536-9599; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:55,35]; Void local x,z (level: prefix only where the Void row has a level field) [55,33 (line 6)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-lockpick"]
 status = "gap"
 see = "items/lockpick"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:55,33 0:55,35"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:55,33 0:55,35"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -1,0 +1,128 @@
+[[checks]]
+fact = "npc-arthur-black-knights-fortress-basement"
+claim_hash = "0063513cb7"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58 line 23: arthur_black_knights_fortress_basement x=1867 y=4233. Local = (1867-1856, 4233-4224) = 11,9. Only one arthur line in this square. Count 1 matches. File has no level field, so no prefix. Void is later code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-black-knights-fortress-basement"
+claim_hash = "3c1740bc65"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58 line 28: guard_black_knights_fortress_basement x=1906 y=4270. Local = (1906-1856, 4270-4224) = 50,46. Only one guard line in this square. Count 1 matches. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-merlin-black-knights-fortress-basement"
+claim_hash = "6a4ad34097"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58 line 24: merlin_black_knights_fortress_basement x=1906 y=4281. Local = (1906-1856, 4281-4224) = 50,57. Only one merlin line in this square. Count 1 matches. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-black-knights-fortress"
+claim_hash = "70f42dae68"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml lines 20-22 (working tree, not checked at e235f58): rat_black_knights_fortress at (1866,4237), (1866,4240), (1867,4243). Local x,z with mapsquare origin 1856,4224: 10,13 / 10,16 / 11,19. Count 3 matches. Numbers checked: 3, 10,13, 10,16, 11,19, lines 20, 21, 22."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-renegade-knight-keep-le-faye"
+claim_hash = "30101635ae"
+result = "ok"
+detail = "void data/area/kandarin/catherby/catherby.npc-spawns.toml lines 47-48 (working tree, not checked at e235f58): renegade_knight_keep_le_faye at (1901,4271) level=0 and (1909,4271) level=0. Local with origin 1856,4224: 0:45,47 and 0:53,47. Level prefix 0 matches the level field. Count 2 matches. Numbers checked: 2, 0, 45,47, 53,47, lines 47, 48."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-gawain-black-knights-fortress-basement"
+claim_hash = "4817b167ef"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml line 26 (working tree, not checked at e235f58): sir_gawain_black_knights_fortress_basement at (1906,4277), no level field. Local 50,53. Count 1 matches. Numbers checked: 1, 50,53, line 26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-kay-black-knights-fortress-basement"
+claim_hash = "a6636a3e09"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml line 27 (working tree, not checked at e235f58): sir_kay_black_knights_fortress_basement at (1904,4274), no level field. Local 48,50. Count 1 matches. Numbers checked: 1, 48,50, line 27."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sir-pelleas-black-knights-fortress-basement"
+claim_hash = "3ef42d6a18"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml line 25 (working tree, not checked at e235f58): sir_pelleas_black_knights_fortress_basement at (1904,4279), no level field. Local 48,55. Count 1 matches. Numbers checked: 1, 48,55, line 25."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kr-cam-gawain-jail"
+claim_hash = "01530047ff"
+result = "ok"
+detail = "void data/area/asgarnia/black_knights_fortress/basement/black_knights_fortress_basement.npc-spawns.toml@e235f58 line 26: { id = \"sir_gawain_black_knights_fortress_basement\", x = 1906, y = 4277 } with no level field, so no prefix. Local = (1906-1856, 4277-4224) = 50,53. Grep for kr_cam_ under void data/area returns no matches. In-bounds rows in this file are lines 20-28 only. Numbers: line 26, local 50,53 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-kay-jail"
+claim_hash = "489be85888"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 line 27: { id = \"sir_kay_black_knights_fortress_basement\", x = 1904, y = 4274 } with no level field. Local = (1904-1856, 4274-4224) = 48,50. Grep for kr_cam_ under void data/area returns no matches. Numbers: line 27, local 48,50 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-cam-pelleas-jail"
+claim_hash = "8c14557ccf"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 line 25: { id = \"sir_pelleas_black_knights_fortress_basement\", x = 1904, y = 4279 } with no level field. Local = (1904-1856, 4279-4224) = 48,55. Grep for kr_cam_ under void data/area returns no matches. Numbers: line 25, local 48,55 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-keep-guard-hair"
+claim_hash = "3f9dc861d0"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 line 28: { id = \"guard_black_knights_fortress_basement\", x = 1906, y = 4270 } with no level field. Local = (1906-1856, 4270-4224) = 50,46. Grep for kr_keep_ under void data/area returns no matches. Numbers: line 28, local 50,46 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-keep-knight"
+claim_hash = "6691c3432d"
+result = "ok"
+detail = "void data/area/kandarin/catherby/catherby.npc-spawns.toml@e235f58 line 47: { id = \"renegade_knight_keep_le_faye\", x = 1901, y = 4271, level = 0 } -> local (45,47), prefix 0:. Line 48: { id = \"renegade_knight_keep_le_faye\", x = 1909, y = 4271, level = 0 } -> local (53,47), prefix 0:. Grep for kr_keep_ under void data/area returns no matches. Numbers: lines 47 and 48, levels 0, local 45,47 and 53,47 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-multi-king-arthur"
+claim_hash = "baf6bb6f0b"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 line 23: { id = \"arthur_black_knights_fortress_basement\", x = 1867, y = 4233 } with no level field. Local = (1867-1856, 4233-4224) = 11,9. Grep for kr_multi_ under void data/area returns no matches. Numbers: line 23, local 11,9 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kr-multi-merlin-jail"
+claim_hash = "4da0250634"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 line 24: { id = \"merlin_black_knights_fortress_basement\", x = 1906, y = 4281 } with no level field. Local = (1906-1856, 4281-4224) = 50,57. Grep for kr_multi_ under void data/area returns no matches. Numbers: line 24, local 50,57 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-indoors"
+claim_hash = "4fa4ac7949"
+result = "ok"
+detail = "void black_knights_fortress_basement.npc-spawns.toml@e235f58 lines 20-22: rat_black_knights_fortress at (1866,4237) -> local 10,13; (1866,4240) -> local 10,16; (1867,4243) -> local 11,19. No level fields, so no prefix. Grep for rat_indoors under void data/area returns no matches. Numbers: lines 20, 21, 22, local 10,13 / 10,16 / 11,19 found; bounds 1856-1919 and 4224-4287 are square 29,66 (29*64, 66*64, +63), not stated in the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

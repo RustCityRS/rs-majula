@@ -60,14 +60,49 @@ kind = "cache"
 ref = "loc:dugupsoil2_light"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n43_52.jm2"
+
+[[sources]]
+id = "void-npc-auguste-entrana"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-bear"
+kind = "void"
+ref = "data/entity/npc/animal/bear/bear.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-darkbear"
+kind = "void"
+ref = "data/entity/npc/animal/bear/bear.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-farming-tools-leprechaun-monk"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-francis"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-frincos"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tool-leprechaun-monastery"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zep-piccard"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "wiki-531052"
@@ -96,7 +131,7 @@ kind = "289"
 ref = "content/289/maps/o43_52.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-seaweed"
 kind = "void"
 ref = "data/area/asgarnia/entrana/entrana.item-spawns.toml@e235f58"
 
@@ -113,6 +148,11 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-vial"
+kind = "void"
+ref = "data/area/asgarnia/entrana/entrana.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-background"
@@ -179,117 +219,128 @@ impl = "content/647/maps/l43_52.jm2:1"
 [[facts]]
 id = "npc-auguste-entrana"
 section = "spawns"
-claim = "Spawns of auguste_entrana: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:56,27]"
-sources = ["void-npc"]
+claim = "Spawns of auguste_entrana inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,27 (line 27)]. The 289 map file for this square has no spawn named auguste_entrana"
+sources = ["s289-n", "void-npc-auguste-entrana"]
 status = "gap"
 see = "npcs/auguste_entrana"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-bear"
 section = "spawns"
-claim = "Spawns of black_bear: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:57,48]"
-sources = ["void-npc"]
+claim = "Spawns of black_bear inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [57,48 (line 62)]. The 289 map file for this square has no spawn named black_bear; it has rows named darkbear (not black_bear) at level:x,z [0:57,48] (1 rows in the file)"
+sources = ["s289-n", "void-npc-black-bear"]
 status = "gap"
 see = "npcs/black_bear"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-darkbear"
 section = "spawns"
-claim = "Spawns of darkbear: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:57,48]; 289 [0:57,48]"
-sources = ["s289-n"]
+claim = "Spawns of darkbear inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:57,48]"
+sources = ["s289-n", "void-npc-darkbear"]
 status = "gap"
 see = "npcs/darkbear"
 impl = "content/647/maps/n43_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:57,48]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-farming-tools-leprechaun-monk"
 section = "spawns"
-claim = "Spawns of farming_tools_leprechaun_monk: 647 file 1. Tiles (level:x,z): 647 [0:60,6]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named farming_tools_leprechaun_monk. Void's spawn rows for this square have no row named farming_tools_leprechaun_monk; it has rows named tool_leprechaun_monastery (not farming_tools_leprechaun_monk) at Void local x,z (level: prefix only where the Void row has a level field) [60,6 (line 30)]"
+sources = ["s289-n", "void-npc-farming-tools-leprechaun-monk"]
 status = "gap"
 see = "npcs/farming_tools_leprechaun_monk"
 impl = "content/647/maps/n43_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:60,6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-francis"
 section = "spawns"
-claim = "Spawns of francis: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:62,9]; Void [0:62,9]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of francis inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [62,9 (line 12)]. The 289 map file for this square has no spawn named francis"
+sources = ["s289-n", "void-npc-francis"]
 status = "gap"
 see = "npcs/francis"
 impl = "content/647/maps/n43_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:62,9]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-frincos"
 section = "spawns"
-claim = "Spawns of frincos: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:56,14]; 289 [0:56,14]; Void [0:56,14]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of frincos inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:56,14]; Void local x,z (level: prefix only where the Void row has a level field) [56,14 (line 28)]"
+sources = ["s289-n", "void-npc-frincos"]
 status = "gap"
 see = "npcs/frincos"
 impl = "content/647/maps/n43_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,14]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tool-leprechaun-monastery"
 section = "spawns"
-claim = "Spawns of tool_leprechaun_monastery: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:60,6]"
-sources = ["void-npc"]
+claim = "Spawns of tool_leprechaun_monastery inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [60,6 (line 30)]. The 289 map file for this square has no spawn named tool_leprechaun_monastery"
+sources = ["s289-n", "void-npc-tool-leprechaun-monastery"]
 status = "gap"
 see = "npcs/tool_leprechaun_monastery"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zep-piccard"
 section = "spawns"
-claim = "Spawns of zep_piccard: 647 file 1. Tiles (level:x,z): 647 [0:56,27]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zep_piccard. Void's spawn rows for this square have no row named zep_piccard; it has rows named auguste_entrana (not zep_piccard) at Void local x,z (level: prefix only where the Void row has a level field) [56,27 (line 27)]"
+sources = ["s289-n", "void-npc-zep-piccard"]
 status = "gap"
 see = "npcs/zep_piccard"
 impl = "content/647/maps/n43_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:56,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (43,52), members, at 2011 (rev 647). Entrana's north-west shore: \"There are 10 seaweed spawns on the north-west side of the island. The Telegrab spell is needed to reach 2 of them\" (2011 wiki, Entrana, rev 531052; Seaweed, rev 552690), and \"Two vials spawn in Frincos's Fabulous Herb Store\" (Vial, rev 560289). 289's 12."
-sources = ["wiki-531052", "wiki-552690", "wiki-560289", "s289-o"]
+claim = "The 2011 wiki (Entrana rev 531052; Seaweed rev 552690; Vial rev 560289) writes of these ground item spawns: \"There are 10 seaweed spawns on the north-west side of the island. The Telegrab spell is needed to reach 2 of them\" / \"Two vials spawn in Frincos's Fabulous Herb Store\""
+sources = ["wiki-531052", "wiki-552690", "wiki-560289"]
 status = "single"
 impl = "content/647/maps/o43_52.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (43,52), members, at 2011 (rev 647). Entrana's north-west shore: \"There are 10 seaweed spawns on the north-west side of the island. The Telegrab spell is needed to reach 2 of them\" (2011 wiki, Entrana, rev 531052; Seaweed, rev 552690), and \"Two vials spawn in Frincos's Fabulous Herb Store\" (Vial, rev 560289). 289's 12."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-seaweed"
 section = "spawns"
-claim = "Ground spawns of seaweed: 647 10, 289 10, Void 10. Tiles (level:x,z): 647 [0:51,54 0:52,52 0:52,57 0:53,53 0:53,56 0:55,56 +4]; 289 [0:51,54 0:52,52 0:52,57 0:53,53 0:53,56 0:55,56 +4]; Void [0:51,54 0:52,52 0:52,57 0:53,53 0:53,56 0:55,56 +4] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of seaweed inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): 289 10, Void 10. Tiles: 289 level:x,z [0:51,54 0:52,52 0:52,57 0:53,53 0:53,56 0:55,56 +4]; Void local x,z (level: prefix only where the Void row has a level field) [51,54 (line 14) 52,52 (line 13) 52,57 (line 12) 53,53 (line 11) 53,56 (line 10) 55,56 (line 9) 55,58 (line 8) 57,57 (line 7) 57,60 (line 6) 58,59 (line 5)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-seaweed"]
 status = "gap"
 see = "items/seaweed"
 impl = "content/647/maps/o43_52.jm2:1"
+note = "ours (647 o-file, impl): 10 at [0:51,54 0:52,52 0:52,57 0:53,53 0:53,56 0:55,56 +4]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-vial"
 section = "spawns"
-claim = "Ground spawns of vial: 647 0, Void 2. 647 has none; Void [0:56,15 0:57,14] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of vial inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [56,15 (line 3) 57,14 (line 4)]; Void rows give delay = 100"
+sources = ["void-item-vial"]
 status = "gap"
 see = "items/vial"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 0:56,15 0:57,14; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 0:56,15 0:57,14; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-vial-empty"
 section = "spawns"
-claim = "Ground spawns of vial_empty: 647 2, 289 2. Tiles (level:x,z): 647 [0:56,15 0:57,14]; 289 [0:56,15 0:57,14]"
+claim = "Ground spawns of vial_empty inside this mapsquare (world x 2752-2815, z 3328-3391; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [0:56,15 0:57,14]"
 sources = ["s289-o"]
 status = "gap"
 see = "items/vial_empty"
 impl = "content/647/maps/o43_52.jm2:1"
+note = "ours (647 o-file, impl): 2 at [0:56,15 0:57,14]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

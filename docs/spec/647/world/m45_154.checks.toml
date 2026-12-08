@@ -1,0 +1,43 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "74cdb6f18b"
+result = "ok"
+detail = "s289-n content/289/maps/n45_154.jm2 (full file, lines 1-6): bat lines are 0 9 51, 0 16 55, 0 54 31, 0 56 40, 0 59 36. That is 5 bats at exactly the claimed level:x,z tiles. 289 code, undated; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon"
+claim_hash = "c9723ac474"
+result = "ok"
+detail = "s289-n content/289/maps/n45_154.jm2 (full file, line 3): '0 28 49: blue_dragon' is the only blue_dragon line, so the count is 1 at level:x,z 0:28,49. 289 code, undated; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "npc-blue-dragon2"
+claim_hash = "206441aff4"
+result = "ok"
+detail = "289 content/289/maps/n45_154.jm2 line 3 is '0 28 49: blue_dragon', the only blue_dragon row, with no blue_dragon2 row (1 row). Void data/area/asgarnia/burthorpe/heroes_guild/heroes_guild.npc-spawns.toml (working tree; e235f58 not checked via git) line 2 is blue_dragon_ocean at x=2908,y=9905 = local 28,49. The file has no blue_dragon2 row. Numbers checked: 0, 28, 49, 1, 2, 3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-ocean"
+claim_hash = "c501cb5fac"
+result = "ok"
+detail = "Void heroes_guild.npc-spawns.toml (working tree; e235f58 not checked via git) line 2 is blue_dragon_ocean at x=2908,y=9905, inside the square bounds 2880-2943 / 9856-9919, local 28,49. It is the only in-bounds row, so the count is 1. 289 n45_154.jm2 line 3 is '0 28 49: blue_dragon' with no blue_dragon_ocean row. Numbers checked: 28, 49, 1, 2, 0 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "8f5a7ae472"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml (working tree; e235f58 not checked via git) has id=giant_bat rows in bounds at lines 122 (2934,9887 = 54,31), 123 (2936,9896 = 56,40), 124 (2939,9892 = 59,36), 125 (2889,9907 = 9,51), 126 (2896,9911 = 16,55). Count 5, all match the claim's local tiles and line numbers. 289 n45_154.jm2 has no giant_bat; it has bat rows at lines 1 (0 9 51), 2 (0 16 55), 4 (0 54 31), 5 (0 56 40), 6 (0 59 36), 5 rows total. Numbers checked: 5, 9, 51, 16, 55, 54, 31, 56, 40, 59, 36, 122-126, 2880-2943, 9856-9919 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

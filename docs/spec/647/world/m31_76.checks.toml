@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-gull-fishing-trawler"
+claim_hash = "5956144349"
+result = "ok"
+detail = "Numbers checked: Void count 3; local tiles 28,15 / 37,32 / 40,19; source lines 9, 10, 11. Source rows: line 9 x=2012 y=4879; line 10 x=2021 y=4896; line 11 x=2024 y=4883 (all gull_fishing_trawler, members=true). Local = x-1984, z-4864: 2012-1984=28, 4879-4864=15; 2021-1984=37, 4896-4864=32; 2024-1984=40, 4883-4864=19. In-bounds check (x 1984-2047, z 4864-4927 from mapsquare 31,76): the other gull_fishing_trawler rows have z below 4864 (lines 2-8). Level prefix: none, since the Void rows have no level field. Source: fishing_trawler.npc-spawns.toml@e235f58, read from the working-tree file (clone HEAD log entry is e235f58); git status could not be run to confirm no local modifications. Bounds 1984-2047 / 4864-4927 are the mapsquare definition, not stated in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull-fishing-trawler-2"
+claim_hash = "c7edf22e56"
+result = "ok"
+detail = "Numbers checked: Void count 2; local tiles 32,31 / 33,18; source lines 19, 20. Source rows: line 19 x=2016 y=4895; line 20 x=2017 y=4882 (both gull_fishing_trawler_2, members=true). Local = x-1984, z-4864: 2016-1984=32, 4895-4864=31; 2017-1984=33, 4882-4864=18. In-bounds check: the other gull_fishing_trawler_2 rows (lines 12-18) all have z below 4864. Level prefix: none, since the Void rows have no level field. Source: fishing_trawler.npc-spawns.toml@e235f58, read from the working-tree file (clone HEAD log entry is e235f58); git status could not be run to confirm no local modifications. Bounds 1984-2047 / 4864-4927 are the mapsquare definition, not stated in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-gull1"
+claim_hash = "d6001a5663"
+result = "ok"
+detail = "void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml (Void commit e235f58, hash found in .git refs/heads/main; the commit itself was not read). No row named gull1 exists in the file, and no gull1 match appears anywhere in ~/src/void. Rows named gull_fishing_trawler inside the square (x 1984-2047, z 4864-4927) are at lines 9, 10, 11: (2012,4879) = local 28,15; (2021,4896) = local 37,32; (2024,4883) = local 40,19. None of these rows has a level field, so no level prefix applies. Numbers: 1984/4864 are the square origin used for the local subtraction; 28/15, 37/32, 40/19 match 2012-1984, 4879-4864, 2021-1984, 4896-4864, 2024-1984, 4883-4864; line numbers 9, 10, 11 match; commit e235f58. Void code, so not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-gull2"
+claim_hash = "291dab32fe"
+result = "ok"
+detail = "void data/minigame/fishing_trawler/fishing_trawler.npc-spawns.toml (Void commit e235f58, hash found in .git refs/heads/main; the commit itself was not read). No row named gull2 exists in the file, and no gull2 match appears anywhere in ~/src/void. Rows named gull_fishing_trawler_2 inside the square (x 1984-2047, z 4864-4927) are at lines 19, 20: (2016,4895) = local 32,31; (2017,4882) = local 33,18. Neither row has a level field, so no level prefix applies. Numbers: 1984/4864 are the square origin used for the local subtraction; 32/31 match 2016-1984, 4895-4864; 33/18 match 2017-1984, 4882-4864; line numbers 19, 20 match; commit e235f58. Void code, so not source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"

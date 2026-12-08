@@ -45,14 +45,69 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n43_56.jm2"
+
+[[sources]]
+id = "void-npc-golden-sheep-rellekka"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n43_56.jm2"
+id = "void-npc-golden-sheep-rellekka-2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-golden-sheep-rellekka-3"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-golden-sheep-rellekka-4"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-lalli-rellekka"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-musician-mountain-camp"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rest-musician-golden-apple-tree"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-golden-sheepsheered"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-golden-sheepsheered2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-golden-sheepunsheered"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-golden-sheepunsheered2"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-viking-lalli-troll"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/rellekka.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-legend"
@@ -101,115 +156,125 @@ impl = "content/647/maps/l43_56.jm2:1"
 [[facts]]
 id = "npc-golden-sheep-rellekka"
 section = "spawns"
-claim = "Spawns of golden_sheep_rellekka: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:11,26 0:16,26]"
-sources = ["void-npc"]
+claim = "Spawns of golden_sheep_rellekka inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,26 (line 26) 16,26 (line 27)]. The 289 map file for this square has no spawn named golden_sheep_rellekka; it has rows named viking_golden_sheepsheered (not golden_sheep_rellekka) at level:x,z [0:11,26 0:12,22 0:16,26] (3 rows in the file)"
+sources = ["s289-n", "void-npc-golden-sheep-rellekka"]
 status = "gap"
 see = "npcs/golden_sheep_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golden-sheep-rellekka-2"
 section = "spawns"
-claim = "Spawns of golden_sheep_rellekka_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:9,24 0:14,21]"
-sources = ["void-npc"]
+claim = "Spawns of golden_sheep_rellekka_2 inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,24 (line 28) 14,21 (line 29)]. The 289 map file for this square has no spawn named golden_sheep_rellekka_2; it has rows named viking_golden_sheepunsheered (not golden_sheep_rellekka_2) at level:x,z [0:9,24 0:11,28 0:14,21 0:17,23] (4 rows in the file)"
+sources = ["s289-n", "void-npc-golden-sheep-rellekka-2"]
 status = "gap"
 see = "npcs/golden_sheep_rellekka_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golden-sheep-rellekka-3"
 section = "spawns"
-claim = "Spawns of golden_sheep_rellekka_3: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,22]"
-sources = ["void-npc"]
+claim = "Spawns of golden_sheep_rellekka_3 inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,22 (line 177)]. The 289 map file for this square has no spawn named golden_sheep_rellekka_3; it has rows named viking_golden_sheepsheered (not golden_sheep_rellekka_3) at level:x,z [0:11,26 0:12,22 0:16,26] (3 rows in the file)"
+sources = ["s289-n", "void-npc-golden-sheep-rellekka-3"]
 status = "gap"
 see = "npcs/golden_sheep_rellekka_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golden-sheep-rellekka-4"
 section = "spawns"
-claim = "Spawns of golden_sheep_rellekka_4: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:11,28 0:17,23]"
-sources = ["void-npc"]
+claim = "Spawns of golden_sheep_rellekka_4 inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,28 (line 178) 17,23 (line 179)]. The 289 map file for this square has no spawn named golden_sheep_rellekka_4; it has rows named viking_golden_sheepunsheered (not golden_sheep_rellekka_4) at level:x,z [0:9,24 0:11,28 0:14,21 0:17,23] (4 rows in the file)"
+sources = ["s289-n", "void-npc-golden-sheep-rellekka-4"]
 status = "gap"
 see = "npcs/golden_sheep_rellekka_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-lalli-rellekka"
 section = "spawns"
-claim = "Spawns of lalli_rellekka: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,38]"
-sources = ["void-npc"]
+claim = "Spawns of lalli_rellekka inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,38 (line 25)]. The 289 map file for this square has no spawn named lalli_rellekka; it has rows named viking_lalli_troll (not lalli_rellekka) at level:x,z [0:18,38] (1 rows in the file)"
+sources = ["s289-n", "void-npc-lalli-rellekka"]
 status = "gap"
 see = "npcs/lalli_rellekka"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-musician-mountain-camp"
 section = "spawns"
-claim = "Spawns of musician_mountain_camp: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:8,60]"
-sources = ["void-npc"]
+claim = "Spawns of musician_mountain_camp inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [8,60 (line 22)]. The 289 map file for this square has no spawn named musician_mountain_camp"
+sources = ["s289-n", "void-npc-musician-mountain-camp"]
 status = "gap"
 see = "npcs/musician_mountain_camp"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rest-musician-golden-apple-tree"
 section = "spawns"
-claim = "Spawns of rest_musician_golden_apple_tree: 647 file 1. Tiles (level:x,z): 647 [0:8,60]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rest_musician_golden_apple_tree. Void's spawn rows for this square have no row named rest_musician_golden_apple_tree; it has rows named musician_mountain_camp (not rest_musician_golden_apple_tree) at Void local x,z (level: prefix only where the Void row has a level field) [8,60 (line 22)]"
+sources = ["s289-n", "void-npc-rest-musician-golden-apple-tree"]
 status = "gap"
 see = "npcs/rest_musician_golden_apple_tree"
 impl = "content/647/maps/n43_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:8,60]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-golden-sheepsheered"
 section = "spawns"
-claim = "Spawns of viking_golden_sheepsheered: 647 file 2, 289 3. Tiles (level:x,z): 647 [0:11,26 0:16,26]; 289 [0:11,26 0:12,22 0:16,26]"
-sources = ["s289-n"]
+claim = "Spawns of viking_golden_sheepsheered inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:11,26 0:12,22 0:16,26]"
+sources = ["s289-n", "void-npc-viking-golden-sheepsheered"]
 status = "gap"
 see = "npcs/viking_golden_sheepsheered"
 impl = "content/647/maps/n43_56.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:12,22"
+note = "ours (647 spawn file, impl): 2 at [0:11,26 0:16,26]; IMPL GAP: 289 spawns not in 647: 0:12,22"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-golden-sheepsheered2"
 section = "spawns"
-claim = "Spawns of viking_golden_sheepsheered2: 647 file 1. Tiles (level:x,z): 647 [0:12,22]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named viking_golden_sheepsheered2; it has rows named viking_golden_sheepsheered (not viking_golden_sheepsheered2) at level:x,z [0:11,26 0:12,22 0:16,26] (3 rows in the file). Void's spawn rows for this square have no row named viking_golden_sheepsheered2; it has rows named golden_sheep_rellekka_3 (not viking_golden_sheepsheered2) at Void local x,z (level: prefix only where the Void row has a level field) [12,22 (line 177)]"
+sources = ["s289-n", "void-npc-viking-golden-sheepsheered2"]
 status = "gap"
 see = "npcs/viking_golden_sheepsheered2"
 impl = "content/647/maps/n43_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,22]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-golden-sheepunsheered"
 section = "spawns"
-claim = "Spawns of viking_golden_sheepunsheered: 647 file 2, 289 4. Tiles (level:x,z): 647 [0:9,24 0:14,21]; 289 [0:9,24 0:11,28 0:14,21 0:17,23]"
-sources = ["s289-n"]
+claim = "Spawns of viking_golden_sheepunsheered inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:9,24 0:11,28 0:14,21 0:17,23]"
+sources = ["s289-n", "void-npc-viking-golden-sheepunsheered"]
 status = "gap"
 see = "npcs/viking_golden_sheepunsheered"
 impl = "content/647/maps/n43_56.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:11,28 0:17,23"
+note = "ours (647 spawn file, impl): 2 at [0:9,24 0:14,21]; IMPL GAP: 289 spawns not in 647: 0:11,28 0:17,23"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-golden-sheepunsheered2"
 section = "spawns"
-claim = "Spawns of viking_golden_sheepunsheered2: 647 file 2. Tiles (level:x,z): 647 [0:11,28 0:17,23]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named viking_golden_sheepunsheered2; it has rows named viking_golden_sheepunsheered (not viking_golden_sheepunsheered2) at level:x,z [0:9,24 0:11,28 0:14,21 0:17,23] (4 rows in the file). Void's spawn rows for this square have no row named viking_golden_sheepunsheered2; it has rows named golden_sheep_rellekka_4 (not viking_golden_sheepunsheered2) at Void local x,z (level: prefix only where the Void row has a level field) [11,28 (line 178) 17,23 (line 179)]"
+sources = ["s289-n", "void-npc-viking-golden-sheepunsheered2"]
 status = "gap"
 see = "npcs/viking_golden_sheepunsheered2"
 impl = "content/647/maps/n43_56.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:11,28 0:17,23]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-viking-lalli-troll"
 section = "spawns"
-claim = "Spawns of viking_lalli_troll: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:18,38]; 289 [0:18,38]"
-sources = ["s289-n"]
+claim = "Spawns of viking_lalli_troll inside this mapsquare (world x 2752-2815, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:18,38]"
+sources = ["s289-n", "void-npc-viking-lalli-troll"]
 status = "gap"
 see = "npcs/viking_lalli_troll"
 impl = "content/647/maps/n43_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

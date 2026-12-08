@@ -110,14 +110,129 @@ kind = "cache"
 ref = "loc:rugcorner_verydark"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n41_50.jm2"
+
+[[sources]]
+id = "void-npc-black-eye"
 kind = "void"
 ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n41_50.jm2"
+id = "void-npc-bonafido"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-currency-the-alchemist"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-effigy"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-gummy"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-homunculus"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-homunculus-2"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-imp"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-invrigar-the-necromancer"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-irwin-feaselbaum"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-necromancer"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-no-fingers"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-the-guns"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-homonculus-multi"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-homonculus-multi2"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-barry01"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-builder01"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-builder02"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-builder03"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-efergy01-multi"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-mage01-multi"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tol-npc-mage02-multi"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-transmute-the-alchemist"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-zogre-necromancers-assistant"
+kind = "void"
+ref = "data/area/kandarin/tower_of_life/tower_of_life.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -219,230 +334,252 @@ impl = "content/647/maps/l41_50.jm2:1"
 [[facts]]
 id = "npc-black-eye"
 section = "spawns"
-claim = "Spawns of black_eye: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,29]"
-sources = ["void-npc"]
+claim = "Spawns of black_eye inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,29 (line 6)]. The 289 map file for this square has no spawn named black_eye"
+sources = ["s289-n", "void-npc-black-eye"]
 status = "gap"
 see = "npcs/black_eye"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bonafido"
 section = "spawns"
-claim = "Spawns of bonafido: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,27]"
-sources = ["void-npc"]
+claim = "Spawns of bonafido inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,27 (line 5)]. The 289 map file for this square has no spawn named bonafido"
+sources = ["s289-n", "void-npc-bonafido"]
 status = "gap"
 see = "npcs/bonafido"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-currency-the-alchemist"
 section = "spawns"
-claim = "Spawns of currency_the_alchemist: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,20]"
-sources = ["void-npc"]
+claim = "Spawns of currency_the_alchemist inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,20 (line 13)]. The 289 map file for this square has no spawn named currency_the_alchemist"
+sources = ["s289-n", "void-npc-currency-the-alchemist"]
 status = "gap"
 see = "npcs/currency_the_alchemist"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-effigy"
 section = "spawns"
-claim = "Spawns of effigy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,19]"
-sources = ["void-npc"]
+claim = "Spawns of effigy inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,19 (line 9)]. The 289 map file for this square has no spawn named effigy"
+sources = ["s289-n", "void-npc-effigy"]
 status = "gap"
 see = "npcs/effigy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-gummy"
 section = "spawns"
-claim = "Spawns of gummy: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,30]"
-sources = ["void-npc"]
+claim = "Spawns of gummy inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,30 (line 8)]. The 289 map file for this square has no spawn named gummy"
+sources = ["s289-n", "void-npc-gummy"]
 status = "gap"
 see = "npcs/gummy"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-homunculus"
 section = "spawns"
-claim = "Spawns of homunculus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:24,17]"
-sources = ["void-npc"]
+claim = "Spawns of homunculus inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:24,17 (line 10)]. The 289 map file for this square has no spawn named homunculus"
+sources = ["s289-n", "void-npc-homunculus"]
 status = "gap"
 see = "npcs/homunculus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-homunculus-2"
 section = "spawns"
-claim = "Spawns of homunculus_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:16,21]"
-sources = ["void-npc"]
+claim = "Spawns of homunculus_2 inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,21 (line 11)]. The 289 map file for this square has no spawn named homunculus_2"
+sources = ["s289-n", "void-npc-homunculus-2"]
 status = "gap"
 see = "npcs/homunculus_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-imp"
 section = "spawns"
-claim = "Spawns of imp: 647 file 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:1,3 0:1,17 0:5,33 0:6,10 0:8,3 0:9,22 +3]; 289 [0:1,3 0:1,17 0:5,33 0:6,10 0:8,2 0:9,22 +3]; Void [0:1,3 0:1,17 0:5,33 0:6,10 0:8,3 0:9,22 +3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of imp inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:1,3 0:1,17 0:5,33 0:6,10 0:8,2 0:9,22 +3]; Void local x,z (level: prefix only where the Void row has a level field) [1,3 (line 14) 1,17 (line 15) 5,33 (line 16) 6,10 (line 17) 8,3 (line 18) 9,22 (line 19) 9,43 (line 20) 15,6 (line 21) 15,30 (line 22)]"
+sources = ["s289-n", "void-npc-imp"]
 status = "gap"
 see = "npcs/imp"
 impl = "content/647/maps/n41_50.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:8,2; 647 spawns not in 289: 0:8,3"
+note = "ours (647 spawn file, impl): 9 at [0:1,3 0:1,17 0:5,33 0:6,10 0:8,3 0:9,22 +3]; IMPL GAP: 289 spawns not in 647: 0:8,2; 647 spawns not in 289: 0:8,3"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-invrigar-the-necromancer"
 section = "spawns"
-claim = "Spawns of invrigar_the_necromancer: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [1:43,41]; 289 [1:43,41]; Void [1:43,41]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of invrigar_the_necromancer inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [1:43,41]; Void local x,z (level: prefix only where the Void row has a level field) [1:43,41 (line 2)]"
+sources = ["s289-n", "void-npc-invrigar-the-necromancer"]
 status = "gap"
 see = "npcs/invrigar_the_necromancer"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:43,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-irwin-feaselbaum"
 section = "spawns"
-claim = "Spawns of irwin_feaselbaum: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:42,46]"
-sources = ["void-npc"]
+claim = "Spawns of irwin_feaselbaum inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [42,46 (line 4)]. The 289 map file for this square has no spawn named irwin_feaselbaum"
+sources = ["s289-n", "void-npc-irwin-feaselbaum"]
 status = "gap"
 see = "npcs/irwin_feaselbaum"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-necromancer"
 section = "spawns"
-claim = "Spawns of necromancer: 647 file 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:47,40]; 289 [0:47,40]; Void [0:47,40]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of necromancer inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:47,40]; Void local x,z (level: prefix only where the Void row has a level field) [47,40 (line 3)]"
+sources = ["s289-n", "void-npc-necromancer"]
 status = "gap"
 see = "npcs/necromancer"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,40]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-no-fingers"
 section = "spawns"
-claim = "Spawns of no_fingers: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:21,24]"
-sources = ["void-npc"]
+claim = "Spawns of no_fingers inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,24 (line 7)]. The 289 map file for this square has no spawn named no_fingers"
+sources = ["s289-n", "void-npc-no-fingers"]
 status = "gap"
 see = "npcs/no_fingers"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-the-guns"
 section = "spawns"
-claim = "Spawns of the_guns: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:19,26]"
-sources = ["void-npc"]
+claim = "Spawns of the_guns inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,26 (line 24)]. The 289 map file for this square has no spawn named the_guns"
+sources = ["s289-n", "void-npc-the-guns"]
 status = "gap"
 see = "npcs/the_guns"
-note = "IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:19,26"
+note = "ours (647 spawn file): none; IMPL GAP: Void spawns with no 647 or 289 spawn on the tile: 0:19,26"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-homonculus-multi"
 section = "spawns"
-claim = "Spawns of tol_homonculus_multi: 647 file 1. Tiles (level:x,z): 647 [3:24,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_homonculus_multi. Void's spawn rows for this square have no row named tol_homonculus_multi; it has rows named homunculus (not tol_homonculus_multi) at Void local x,z (level: prefix only where the Void row has a level field) [3:24,17 (line 10)]"
+sources = ["s289-n", "void-npc-tol-homonculus-multi"]
 status = "gap"
 see = "npcs/tol_homonculus_multi"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:24,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-homonculus-multi2"
 section = "spawns"
-claim = "Spawns of tol_homonculus_multi2: 647 file 1. Tiles (level:x,z): 647 [0:16,21]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_homonculus_multi2. Void's spawn rows for this square have no row named tol_homonculus_multi2; it has rows named homunculus_2 (not tol_homonculus_multi2) at Void local x,z (level: prefix only where the Void row has a level field) [16,21 (line 11)]"
+sources = ["s289-n", "void-npc-tol-homonculus-multi2"]
 status = "gap"
 see = "npcs/tol_homonculus_multi2"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,21]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-barry01"
 section = "spawns"
-claim = "Spawns of tol_npc_barry01: 647 file 1. Tiles (level:x,z): 647 [0:26,27]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_barry01. Void's spawn rows for this square have no row named tol_npc_barry01; it has rows named bonafido (not tol_npc_barry01) at Void local x,z (level: prefix only where the Void row has a level field) [26,27 (line 5)]"
+sources = ["s289-n", "void-npc-tol-npc-barry01"]
 status = "gap"
 see = "npcs/tol_npc_barry01"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,27]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-builder01"
 section = "spawns"
-claim = "Spawns of tol_npc_builder01: 647 file 1. Tiles (level:x,z): 647 [0:21,29]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_builder01. Void's spawn rows for this square have no row named tol_npc_builder01; it has rows named black_eye (not tol_npc_builder01) at Void local x,z (level: prefix only where the Void row has a level field) [21,29 (line 6)]"
+sources = ["s289-n", "void-npc-tol-npc-builder01"]
 status = "gap"
 see = "npcs/tol_npc_builder01"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,29]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-builder02"
 section = "spawns"
-claim = "Spawns of tol_npc_builder02: 647 file 1. Tiles (level:x,z): 647 [0:21,24]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_builder02. Void's spawn rows for this square have no row named tol_npc_builder02; it has rows named no_fingers (not tol_npc_builder02) at Void local x,z (level: prefix only where the Void row has a level field) [21,24 (line 7)]"
+sources = ["s289-n", "void-npc-tol-npc-builder02"]
 status = "gap"
 see = "npcs/tol_npc_builder02"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,24]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-builder03"
 section = "spawns"
-claim = "Spawns of tol_npc_builder03: 647 file 1. Tiles (level:x,z): 647 [0:21,30]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_builder03. Void's spawn rows for this square have no row named tol_npc_builder03; it has rows named gummy (not tol_npc_builder03) at Void local x,z (level: prefix only where the Void row has a level field) [21,30 (line 8)]"
+sources = ["s289-n", "void-npc-tol-npc-builder03"]
 status = "gap"
 see = "npcs/tol_npc_builder03"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:21,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-efergy01-multi"
 section = "spawns"
-claim = "Spawns of tol_npc_efergy01_multi: 647 file 1. Tiles (level:x,z): 647 [0:15,19]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_efergy01_multi. Void's spawn rows for this square have no row named tol_npc_efergy01_multi; it has rows named effigy (not tol_npc_efergy01_multi) at Void local x,z (level: prefix only where the Void row has a level field) [15,19 (line 9)]"
+sources = ["s289-n", "void-npc-tol-npc-efergy01-multi"]
 status = "gap"
 see = "npcs/tol_npc_efergy01_multi"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-mage01-multi"
 section = "spawns"
-claim = "Spawns of tol_npc_mage01_multi: 647 file 1. Tiles (level:x,z): 647 [0:14,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_mage01_multi. Void's spawn rows for this square have no row named tol_npc_mage01_multi; it has rows named transmute_the_alchemist (not tol_npc_mage01_multi) at Void local x,z (level: prefix only where the Void row has a level field) [14,20 (line 12)]"
+sources = ["s289-n", "void-npc-tol-npc-mage01-multi"]
 status = "gap"
 see = "npcs/tol_npc_mage01_multi"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:14,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tol-npc-mage02-multi"
 section = "spawns"
-claim = "Spawns of tol_npc_mage02_multi: 647 file 1. Tiles (level:x,z): 647 [0:16,20]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named tol_npc_mage02_multi. Void's spawn rows for this square have no row named tol_npc_mage02_multi; it has rows named currency_the_alchemist (not tol_npc_mage02_multi) at Void local x,z (level: prefix only where the Void row has a level field) [16,20 (line 13)]"
+sources = ["s289-n", "void-npc-tol-npc-mage02-multi"]
 status = "gap"
 see = "npcs/tol_npc_mage02_multi"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:16,20]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-transmute-the-alchemist"
 section = "spawns"
-claim = "Spawns of transmute_the_alchemist: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:14,20]"
-sources = ["void-npc"]
+claim = "Spawns of transmute_the_alchemist inside this mapsquare (world x 2624-2687, z 3200-3263; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [14,20 (line 12)]. The 289 map file for this square has no spawn named transmute_the_alchemist"
+sources = ["s289-n", "void-npc-transmute-the-alchemist"]
 status = "gap"
 see = "npcs/transmute_the_alchemist"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-zogre-necromancers-assistant"
 section = "spawns"
-claim = "Spawns of zogre_necromancers_assistant: 647 file 1. Tiles (level:x,z): 647 [0:42,46]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named zogre_necromancers_assistant. Void's spawn rows for this square have no row named zogre_necromancers_assistant; it has rows named irwin_feaselbaum (not zogre_necromancers_assistant) at Void local x,z (level: prefix only where the Void row has a level field) [42,46 (line 4)]"
+sources = ["s289-n", "void-npc-zogre-necromancers-assistant"]
 status = "gap"
 see = "npcs/zogre_necromancers_assistant"
 impl = "content/647/maps/n41_50.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:42,46]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

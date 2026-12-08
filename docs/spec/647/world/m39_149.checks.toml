@@ -1,0 +1,98 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "c1a09b7ef1"
+result = "ok"
+detail = "289 content/289/maps/n39_149.jm2 lines 12, 14, 15: bat at 0 44 30, 0 46 21, 0 47 28 (3 rows, same tiles as claim). Void bat.npc-spawns.toml has no bat rows inside x 2496-2559, z 9536-9599. Void lists giant_bat at these same three tiles (see npc-giant-bat), so the species here differs between 289 and Void; this claim only states the 289 rows."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golrie-waterfall-quest"
+claim_hash = "243f4348d2"
+result = "ok"
+detail = "289 n39_149.jm2 line 5: 0 19 45: golrie_waterfall_quest. It is the only golrie_waterfall_quest row, count 1, tile 0:19,45."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "a4095307d4"
+result = "ok"
+detail = "289 n39_149.jm2 line 11: 0 43 30: zombie_armed. It is the only zombie_armed row, count 1, tile 0:43,30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed"
+claim_hash = "31bfd2d585"
+result = "ok"
+detail = "289 n39_149.jm2 lines 13 (0 45 33) and 16 (0 52 31): zombie_unarmed. Count 2, tiles 0:45,33 and 0:52,31, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hobgoblin-unarmed"
+claim_hash = "34d129dbd2"
+result = "ok"
+detail = "289 n39_149.jm2 contains 9 hobgoblin_unarmed rows (lines 1, 2, 3, 4, 6, 7, 8, 9, 10) at 17,33; 19,32; 19,35; 19,37; 23,25; 23,35; 26,25; 33,19; 37,20, level 0. Void gnome_village_dungeon.npc-spawns.toml contains 9 hobgoblin_unarmed rows (lines 12-20) at the same tiles. Numbers checked: 289 count 9, Void count 9, the '+3' elided tiles (26,25; 33,19; 37,20), lines 12-20."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "b32b73229d"
+result = "ok"
+detail = "Void bat.npc-spawns.toml lines 164-166 are giant_bat at (2540,9566), (2542,9557), (2543,9564), which are local (44,30), (46,21), (47,28) in this square. Count is 3, matching 'Void 3'. 289 n39_149.jm2 lines 12, 14, 15 are named bat at those tiles, which the claim already notes."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-golrie"
+claim_hash = "a893f0fb27"
+result = "ok"
+detail = "Void gnome_village_dungeon.npc-spawns.toml line 21 is golrie at (2515,9581), local (19,45). It is the only golrie row, so count 1 matches. 289 n39_149.jm2 line 5 is golrie_waterfall_quest at 0 19 45."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hobgoblin"
+claim_hash = "26719ca24f"
+result = "ok"
+detail = "Void gnome_village_dungeon.npc-spawns.toml lines 12-20 are hobgoblin_unarmed at local (19,37), (19,35), (23,35), (17,33), (19,32), (23,25), (26,25), (33,19), (37,20). Those match the claimed lines 12-20 and the nine tiles. The 10309-instance rows at x 2576-2581 (lines 3-9) are outside this square and are excluded. No row is named hobgoblin. 289 n39_149.jm2 lines 1-4 and 6-10 are hobgoblin_unarmed at the same nine tiles, count 9. The claim's 'no spawn named hobgoblin' holds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie"
+claim_hash = "7f2bede2cf"
+result = "ok"
+detail = "Void gnome_village_dungeon.npc-spawns.toml line 11 is zombie at (2541,9569), local (45,33). It is the only zombie row, count 1. 289 n39_149.jm2 lines 13 and 16 are zombie_unarmed at 0 45 33 and 0 52 31, matching the claim's rows. No row is named zombie."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armour-green-shorts"
+claim_hash = "8b90be7a54"
+result = "ok"
+detail = "Void gnome_village_dungeon.npc-spawns.toml line 22 is zombie_armour_green_shorts at (2548,9567), local (52,31). It is the only such row, count 1. 289 n39_149.jm2 line 16 is zombie_unarmed at 0 52 31, matching the claim's 289 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-green-shorts-sword"
+claim_hash = "3725cc3d01"
+result = "ok"
+detail = "Void gnome_village_dungeon.npc-spawns.toml line 23 is zombie_green_shorts_sword at (2539,9566), local (43,30). It is the only such row, count 1. 289 n39_149.jm2 line 11 is zombie_armed at 0 43 30, matching the claim's 289 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed3"
+claim_hash = "71803e8484"
+result = "ok"
+detail = "289 n39_149.jm2 has no zombie_unarmed3 row. Its zombie_unarmed rows are at 0 45 33 and 0 52 31 (lines 13, 16), count 2 as claimed. Void gnome_village_dungeon.npc-spawns.toml has no zombie_unarmed3 row. Line 22 is zombie_armour_green_shorts at local (52,31), matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-gull-battle-of-the-archipelago"
+claim_hash = "142c608dab"
+result = "ok"
+detail = "Void npc-spawns.toml (working-tree copy, pin e235f58 not verified) lines 2-6 list gull_battle_of_the_archipelago at (1617,5021), (1623,5030), (1630,5033), (1638,5033), (1646,5026), all level = 1. Local x,z = world minus (1600,4992): 17,29 / 23,38 / 30,41 / 38,41 / 46,34, matching the claim. Count 5 matches. Level prefix 1: is correct because the rows have a level field. Bounds 1600-1663 and 4992-5055 are not written in the source; they are the square definition, and all five spawns fall inside them. Void source, so not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jack-battle-of-the-archipelago"
+claim_hash = "6adf9b26c2"
+result = "ok"
+detail = "Void npc-spawns.toml (working-tree copy, pin e235f58 not verified) line 7: jack_battle_of_the_archipelago at (1631,5026), level = 1. Local x,z = 31,34, matching the claim. Count 1 matches. Line 7 matches. Level prefix 1: is correct because the row has a level field. Bounds 1600-1663 and 4992-5055 are the square definition, not written in the source; the spawn falls inside them. Void source, so not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-hayos-rocko-npc-cutscene-seagull"
+claim_hash = "680c516261"
+result = "ok"
+detail = "Read void data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml (working tree; commit e235f58 not separately confirmed). No row named hayos_rocko_npc_cutscene_seagull exists (Grep for hayos_rocko in rocking_out returned no matches). Five rows named gull_battle_of_the_archipelago, level = 1, at lines 2-6: (1617,5021), (1623,5030), (1630,5033), (1638,5033), (1646,5026). Converted with square origin 1600,4992: local 17,29 / 23,38 / 30,41 / 38,41 / 46,34. All match the claim. Numbers checked: 1600, 1663, 4992, 5055 (square bounds), 17, 29, 23, 38, 30, 41, 38, 41, 46, 34, lines 2-6, level 1. All match. Void is later code, so no source-late finding."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hayos-rocko-npc-rabid-jack"
+claim_hash = "6e1a7932d4"
+result = "ok"
+detail = "Read void data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml (working tree; commit e235f58 not separately confirmed). No row named hayos_rocko_npc_rabid_jack exists (Grep for hayos_rocko in rocking_out returned no matches). One row named jack_battle_of_the_archipelago, level = 1, at line 7: (1631,5026). Converted with square origin 1600,4992: local 31,34. Matches the claim. Numbers checked: 1600, 1663, 4992, 5055 (square bounds), 31, 34, line 7, level 1. All match. Void is later code, so no source-late finding."
+checked = "2026-12-08"
+by = "haiku-5.5"

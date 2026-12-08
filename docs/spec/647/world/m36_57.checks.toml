@@ -1,0 +1,160 @@
+[[checks]]
+fact = "npc-arnold-lydspor"
+claim_hash = "cf64189d09"
+result = "ok"
+detail = "Void data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml line 9: { id = \"arnold_lydspor\", x = 2330, y = 3691 }, the only arnold_lydspor row. Numbers: 2304/2367/3648/3711 are the bounds of mapsquare (36,57) (36*64, 57*64, +63). Local x 2330-2304=26, z 3691-3648=43. Count 1 matches. No level field, so no prefix. Void is a later-code source, so no source-late check applies. Read the working copy at ~/src/void; could not run git to confirm the e235f58 blob (Bash disabled); the line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-devin-mendelberg-piscatoris"
+claim_hash = "1c75771d22"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml line 10: { id = \"devin_mendelberg_piscatoris\", x = 2313, y = 3686 }, the only row. Local 2313-2304=9, 3686-3648=38. Count 1 matches. Bounds 2304/2367/3648/3711 = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-harpoon-small-net-piscatoris"
+claim_hash = "c065f72fbd"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml lines 3, 4, 5, 6, 15, 16 (6 rows): line 3 (2311,3704)->7,56; line 4 (2326,3700)->22,52; line 5 (2343,3702)->39,54; line 6 (2347,3702)->43,54; line 15 (2314,3703)->10,55; line 16 (2349,3702)->45,54. Count 6 matches. Local = world minus (2304,3648). Bounds 2304/2367/3648/3711 = mapsquare (36,57). Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-franklin-caranos"
+claim_hash = "45caf2cb38"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml line 8: { id = \"franklin_caranos\", x = 2344, y = 3667 }, the only row. Local 2344-2304=40, 3667-3648=19. Count 1 matches. Bounds = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-george-laxmeister"
+claim_hash = "d7a010a830"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml line 11: { id = \"george_laxmeister\", x = 2323, y = 3684 }, the only row. Local 2323-2304=19, 3684-3648=36. Count 1 matches. Bounds = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herman-caranos"
+claim_hash = "4165aeb2f7"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml line 7: { id = \"herman_caranos\", x = 2354, y = 3683 }, the only row. Local 2354-2304=50, 3683-3648=35. Count 1 matches. Bounds = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ramara-du-croissant"
+claim_hash = "c92d1742a5"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml line 12: { id = \"ramara_du_croissant\", x = 2344, y = 3678 }, the only row. Local 2344-2304=40, 3678-3648=30. Count 1 matches. Bounds = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mage-piscatoris"
+claim_hash = "81d2e48be7"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml lines 17-27 (11 rows, all skeleton_mage_piscatoris): 17 (2316,3685)->12,37; 18 (2316,3687)->12,39; 19 (2317,3689)->13,41; 20 (2320,3689)->16,41; 21 (2321,3679)->17,31; 22 (2321,3685)->17,37; 23 (2321,3687)->17,39; 24 (2325,3671)->21,23; 25 (2331,3666)->27,18; 26 (2331,3671)->27,23; 27 (2333,3671)->29,23. Count 11 matches. Bounds = mapsquare (36,57). No level field. Working copy read; e235f58 blob not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-piscatoris"
+claim_hash = "2e5eb6b368"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml (working tree, not checked against e235f58) line 13: { id = wise_old_man_piscatoris, x = 2345, y = 3651, members = true }. Local = (2345-2304, 3651-3648) = 41,3. Only one such row, so Void 1. No level field. Numbers: 1 (count) matches; 41 and 3 match the tile; line 13 matches. The bounds 2304-2367 / 3648-3711 come from the mapsquare frame, not the file; the row lies inside them. Void is not 2011 code, so this is judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-wise-old-man-piscatoris-2"
+claim_hash = "0f965f0b0b"
+result = "ok"
+detail = "Void piscatoris.npc-spawns.toml (working tree, not checked against e235f58) line 14: { id = wise_old_man_piscatoris_2, x = 2353, y = 3683, members = true }. Local = (2353-2304, 3683-3648) = 49,35. Only one such row, so Void 1. No level field. Numbers: 1 (count) matches; 49 and 35 match the tile; line 14 matches. The bounds 2304-2367 / 3648-3711 come from the mapsquare frame, not the file; the row lies inside them. Void is not 2011 code, so this is judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-fishing-spot-3848"
+claim_hash = "f11e48b163"
+result = "wrong"
+detail = "Void data/area/kandarin/piscatoris/piscatoris.npc-spawns.toml (working-tree copy; commit e235f58 not verified) has no fishing_spot_3848 row. The six tiles hold fishing_spot_harpoon_small_net_piscatoris: lines 3 (7,56), 15 (10,55), 4 (22,52), 5 (39,54), 6 (43,54), 16 (45,54). Count of 6 and all tile coordinates match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-arnold"
+claim_hash = "f24af48406"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_arnold row. Line 9 at local 26,43 (world 2330,3691) is arnold_lydspor. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-colonist-1"
+claim_hash = "e701cbacb0"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_colonist_1 row. Line 10 at local 9,38 (world 2313,3686) is devin_mendelberg_piscatoris. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-colonist-2"
+claim_hash = "2539d0c8d9"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_colonist_2 row. Line 11 at local 19,36 (world 2323,3684) is george_laxmeister. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-colonist-3"
+claim_hash = "23f1269330"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_colonist_3 row. Line 12 at local 40,30 (world 2344,3678) is ramara_du_croissant. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-franklin"
+claim_hash = "d4fc97ebca"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_franklin row. Line 8 at local 40,19 (world 2344,3667) is franklin_caranos. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-herman"
+claim_hash = "32cfac11cc"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_herman row. Line 7 at local 50,35 (world 2354,3683) is herman_caranos. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-multioutside"
+claim_hash = "d9d965b29a"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_multioutside row. Line 13 at local 41,3 (world 2345,3651) is wise_old_man_piscatoris. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-skeleton-training"
+claim_hash = "33dcd496f9"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_skeleton_training row. Lines 17-27 hold 11 skeleton_mage_piscatoris rows at local 12,37; 12,39; 13,41; 16,41; 17,31; 17,37; 17,39; 21,23; 27,18; 27,23; 29,23. Count of 11 and all tile coordinates match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-wom-office"
+claim_hash = "b3494dcdc7"
+result = "wrong"
+detail = "Void piscatoris.npc-spawns.toml (working-tree copy; e235f58 not verified) has no swan_wom_office row. Line 14 at local 49,35 (world 2353,3683) is wise_old_man_piscatoris_2. Count of 1 and tile match; only the id differs."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -75,14 +75,39 @@ kind = "cache"
 ref = "loc:dugupsoil1_grey"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n52_54.jm2"
+
+[[sources]]
+id = "void-npc-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-firedup-tender2"
+kind = "void"
+ref = "data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-odd-old-man-silvarea"
+kind = "void"
+ref = "data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rag2-odd-old-man-multi"
+kind = "void"
+ref = "data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-squire-fyre-silvarea"
+kind = "void"
+ref = "data/area/misthalin/varrock/silvarea/silvarea.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-parade"
@@ -158,57 +183,62 @@ impl = "content/647/maps/l52_54.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 0, Void 13. Tiles (level:x,z): 647 none; Void [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]"
-sources = ["void-npc"]
+claim = "Spawns of bat inside this mapsquare (world x 3328-3391, z 3456-3519; Void rows outside these bounds belong to other squares): Void 13. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,22 (line 25) 15,28 (line 26) 17,28 (line 27) 22,37 (line 28) 25,38 (line 29) 33,28 (line 30) 36,33 (line 31) 42,41 (line 32) 51,22 (line 33) 51,28 (line 34) 59,27 (line 35) 60,38 (line 36) 61,27 (line 37)]. The 289 map file for this square has no spawn named bat; it has rows named small_bat (not bat) at level:x,z [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 0:36,33 0:42,41 0:51,22 0:51,28 0:59,27 0:60,38 0:61,27] (13 rows in the file)"
+sources = ["s289-n", "void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file): none; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-firedup-tender2"
 section = "spawns"
-claim = "Spawns of firedup_tender2: 647 file 1. Tiles (level:x,z): 647 [0:18,57]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named firedup_tender2. Void's spawn rows for this square have no row named firedup_tender2; it has rows named squire_fyre_silvarea (not firedup_tender2) at Void local x,z (level: prefix only where the Void row has a level field) [18,57 (line 2)]"
+sources = ["s289-n", "void-npc-firedup-tender2"]
 status = "gap"
 see = "npcs/firedup_tender2"
 impl = "content/647/maps/n52_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,57]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-odd-old-man-silvarea"
 section = "spawns"
-claim = "Spawns of odd_old_man_silvarea: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:33,49]"
-sources = ["void-npc"]
+claim = "Spawns of odd_old_man_silvarea inside this mapsquare (world x 3328-3391, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [33,49 (line 3)]. The 289 map file for this square has no spawn named odd_old_man_silvarea"
+sources = ["s289-n", "void-npc-odd-old-man-silvarea"]
 status = "gap"
 see = "npcs/odd_old_man_silvarea"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rag2-odd-old-man-multi"
 section = "spawns"
-claim = "Spawns of rag2_odd_old_man_multi: 647 file 1. Tiles (level:x,z): 647 [0:33,49]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named rag2_odd_old_man_multi. Void's spawn rows for this square have no row named rag2_odd_old_man_multi; it has rows named odd_old_man_silvarea (not rag2_odd_old_man_multi) at Void local x,z (level: prefix only where the Void row has a level field) [33,49 (line 3)]"
+sources = ["s289-n", "void-npc-rag2-odd-old-man-multi"]
 status = "gap"
 see = "npcs/rag2_odd_old_man_multi"
 impl = "content/647/maps/n52_54.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:33,49]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-small-bat"
 section = "spawns"
-claim = "Spawns of small_bat: 647 file 13, 289 13. Tiles (level:x,z): 647 [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]; 289 [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]"
-sources = ["s289-n"]
+claim = "Spawns of small_bat inside this mapsquare (world x 3328-3391, z 3456-3519; Void rows outside these bounds belong to other squares): 289 13. Tiles: 289 level:x,z [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]"
+sources = ["s289-n", "void-npc-small-bat"]
 status = "gap"
 see = "npcs/small_bat"
 impl = "content/647/maps/n52_54.jm2:1"
+note = "ours (647 spawn file, impl): 13 at [0:13,22 0:15,28 0:17,28 0:22,37 0:25,38 0:33,28 +7]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-squire-fyre-silvarea"
 section = "spawns"
-claim = "Spawns of squire_fyre_silvarea: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,57]"
-sources = ["void-npc"]
+claim = "Spawns of squire_fyre_silvarea inside this mapsquare (world x 3328-3391, z 3456-3519; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,57 (line 2)]. The 289 map file for this square has no spawn named squire_fyre_silvarea"
+sources = ["s289-n", "void-npc-squire-fyre-silvarea"]
 status = "gap"
 see = "npcs/squire_fyre_silvarea"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

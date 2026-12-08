@@ -47,7 +47,7 @@ kind = "289"
 ref = "content/289/maps/o49_153.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-brass-necklace"
 kind = "void"
 ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
 
@@ -64,6 +64,31 @@ kind = "wiki"
 ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "void-item-coins"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-gold-bar"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-gold-necklace"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-gold-ore"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-ruby-ring"
+kind = "void"
+ref = "data/area/misthalin/varrock/varrock.item-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-cellar-song"
@@ -112,70 +137,77 @@ impl = "content/647/maps/l49_153.jm2:1"
 [[facts]]
 id = "ground-provenance"
 section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (49,153), Misthalin, at 2011 (rev 647). Edgeville Dungeon: \"There are 7 coins that spawn in the Edgeville Dungeon\" (2011 wiki, Coins, rev 526060), and its necklaces, gold bar, gold ore and ruby ring: 289's 12, on the tiles Void-634 has."
-sources = ["wiki-526060", "s289-o"]
+claim = "The 2011 wiki (Coins rev 526060) writes of these ground item spawns: \"There are 7 coins that spawn in the Edgeville Dungeon\""
+sources = ["wiki-526060"]
 status = "single"
 impl = "content/647/maps/o49_153.jm2:1"
-needs = "check each quoted wiki line against the revision"
+note = "the o-file header ties these wiki lines to this square (the wiki gives no mapsquare): Ground item spawns of mapsquare (49,153), Misthalin, at 2011 (rev 647). Edgeville Dungeon: \"There are 7 coins that spawn in the Edgeville Dungeon\" (2011 wiki, Coins, rev 526060), and its necklaces, gold bar, gold ore and ruby ring: 289's 12, on the tiles Void-634 has."
+needs = "a second 2011 source naming these spawns"
 
 [[facts]]
 id = "item-brass-necklace"
 section = "spawns"
-claim = "Ground spawns of brass_necklace: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:55,28]; 289 [0:55,28]; Void [0:55,28] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of brass_necklace inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:55,28]; Void local x,z (level: prefix only where the Void row has a level field) [55,28 (line 3)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-brass-necklace"]
 status = "gap"
 see = "items/brass_necklace"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:55,28]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-coins"
 section = "spawns"
-claim = "Ground spawns of coins: 647 7, 289 7, Void 7. Tiles (level:x,z): 647 [0:52,27 0:52,28 0:53,27 0:54,27 0:55,29 0:59,28 +1]; 289 [0:52,27 0:52,28 0:53,27 0:54,27 0:55,29 0:59,28 +1]; Void [0:52,27 0:52,28 0:53,27 0:54,27 0:55,29 0:59,28 +1] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of coins inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 7, Void 7. Tiles: 289 level:x,z [0:52,27 0:52,28 0:53,27 0:54,27 0:55,29 0:59,28 +1]; Void local x,z (level: prefix only where the Void row has a level field) [52,27 (line 9) 52,28 (line 8) 53,27 (line 10) 54,27 (line 11) 55,29 (line 12) 59,28 (line 13) 59,42 (line 14)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-coins"]
 status = "gap"
 see = "items/coins"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 7 at [0:52,27 0:52,28 0:53,27 0:54,27 0:55,29 0:59,28 +1]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-gold-bar"
 section = "spawns"
-claim = "Ground spawns of gold_bar: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:56,30]; 289 [0:56,30]; Void [0:56,30] respawn delay 1450 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of gold_bar inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:56,30]; Void local x,z (level: prefix only where the Void row has a level field) [56,30 (line 6)]; Void rows give delay = 1450"
+sources = ["s289-o", "void-item-gold-bar"]
 status = "gap"
 see = "items/gold_bar"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:56,30]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-gold-necklace"
 section = "spawns"
-claim = "Ground spawns of gold_necklace: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:56,29]; 289 [0:56,29]; Void [0:56,29] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of gold_necklace inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:56,29]; Void local x,z (level: prefix only where the Void row has a level field) [56,29 (line 4)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-gold-necklace"]
 status = "gap"
 see = "items/gold_necklace"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:56,29]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-gold-ore"
 section = "spawns"
-claim = "Ground spawns of gold_ore: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:59,29]; 289 [0:59,29]; Void [0:59,29] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of gold_ore inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:59,29]; Void local x,z (level: prefix only where the Void row has a level field) [59,29 (line 5)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-gold-ore"]
 status = "gap"
 see = "items/gold_ore"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:59,29]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-ruby-ring"
 section = "spawns"
-claim = "Ground spawns of ruby_ring: 647 1, 289 1, Void 1. Tiles (level:x,z): 647 [0:60,30]; 289 [0:60,30]; Void [0:60,30] respawn delay 500 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of ruby_ring inside this mapsquare (world x 3136-3199, z 9792-9855; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:60,30]; Void local x,z (level: prefix only where the Void row has a level field) [60,30 (line 7)]; Void rows give delay = 500"
+sources = ["s289-o", "void-item-ruby-ring"]
 status = "gap"
 see = "items/ruby_ring"
 impl = "content/647/maps/o49_153.jm2:1"
+note = "ours (647 o-file, impl): 1 at [0:60,30]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

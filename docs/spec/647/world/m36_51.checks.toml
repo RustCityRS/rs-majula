@@ -1,0 +1,34 @@
+[[checks]]
+fact = "npc-direwolf"
+claim_hash = "fec277b291"
+result = "ok"
+detail = "289 content/289/maps/n36_51.jm2 lines 1,2,3,4,8,9 give 6 direwolf spawns at (7,7),(13,7),(16,2),(31,12),(35,8),(35,15), all inside the square, matching the claim's count and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "80b70d8091"
+result = "ok"
+detail = "289 content/289/maps/n36_51.jm2 has 10 deadly_red_spider lines (lines 5, 6, 7, 10-16 = 0:33,47 0:33,50 0:34,46 0:37,45 0:38,47 0:39,45 0:40,54 0:41,46 0:41,48 0:46,46); the claim's '289 10' and '+4' tail match. Void data/area/kandarin/arandar/arandar.npc-spawns.toml (working tree, not verified at e235f58) has 7 deadly_red_spider rows at lines 8-14, world (2338,3310) (2341,3309) (2343,3309) (2344,3318) (2345,3310) (2345,3312) (2350,3310); minus origin (2304,3264) gives local 34,46 37,45 39,45 40,54 41,46 41,48 46,46, matching the claim's 'Void 7' and its line refs. Numbers: 10, 7, 33, 47, 50, 34, 46, 37, 45, 38, 39, 40, 54, 41, 48, 46, 0 (level) all found. Bounds 2304/2367/3264/3327 are not stated in either source; they are the mapsquare filter (n36_51 = 36*64, 51*64) and the Void rows fall inside them. 289 and Void are later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-red-spiders-eggs"
+claim_hash = "d45d521e7e"
+result = "ok"
+detail = "289 content/289/maps/o36_51.jm2 has 6 red_spiders_eggs 1 lines (0:32,52 0:34,49 0:35,45 0:36,48 0:39,49 0:42,46), matching '289 6' and the tile list. Void data/area/kandarin/arandar/arandar.item-spawns.toml (working tree, not verified at e235f58) has 3 red_spiders_eggs rows with delay = 65: lines 3-5, world (2339,3309) (2340,3312) (2336,3316); minus origin (2304,3264) gives local 35,45 36,48 32,52, matching 'Void 3', the line refs, and delay 65. Numbers: 6, 3, 32, 52, 34, 49, 35, 45, 36, 48, 39, 42, 46, 65, 1 (the 289 count field) all found. Bounds not stated in sources (see npc-deadly-red-spider). 289 and Void are later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-dire-wolf"
+claim_hash = "dbd0445c4c"
+result = "ok"
+detail = "Void data/area/kandarin/arandar/arandar.npc-spawns.toml (working-tree copy; the @e235f58 commit could not be checked here) has 6 dire_wolf spawns at absolute (x,y): (2311,3271), (2317,3271), (2320,3266), (2335,3276), (2339,3272), (2339,3279), on file lines 2-7. All are inside the square (x 2304-2367, z 3264-3327). Minus base (2304,3264) they give local tiles 7,7 / 13,7 / 16,2 / 31,12 / 35,8 / 35,15, matching the claim. Void rows have no level field, so no level prefix, as the claim says. No other dire_wolf rows in the file. The 289 map content/289/maps/n36_51.jm2 has 6 'direwolf' rows at 0 7 7, 0 13 7, 0 16 2, 0 31 12, 0 35 8, 0 35 15 (lines 1, 2, 3, 4, 8, 9), matching the claim's 289 description. Numbers: bounds 2304/2367/3264/3327 (all spawns inside), count 6 (6 Void, 6 289), tiles 7,7 13,7 16,2 31,12 35,8 35,15 (all match), level 0 (289 only, not in Void)."
+checked = "2026-12-08"
+by = "haiku-5.5"

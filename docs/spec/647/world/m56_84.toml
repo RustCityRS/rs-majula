@@ -30,7 +30,12 @@ kind = "cache"
 ref = "loc:short_grass_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-jelly-8599"
+kind = "void"
+ref = "data/minigame/soul_wars/tutorial/soul_wars_tutorial.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-soul-wars-jelly"
 kind = "void"
 ref = "data/minigame/soul_wars/tutorial/soul_wars_tutorial.npc-spawns.toml@e235f58"
 
@@ -63,18 +68,20 @@ impl = "content/647/maps/l56_84.jm2:1"
 [[facts]]
 id = "npc-jelly-8599"
 section = "spawns"
-claim = "Spawns of jelly_8599: 647 file 12. Tiles (level:x,z): 647 [0:19,7 0:22,10 0:24,6 0:26,8 0:30,7 0:35,8 +6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3584-3647, z 5376-5439; Void rows outside these bounds belong to other squares) have no row named jelly_8599; it has rows named soul_wars_jelly (not jelly_8599) at Void local x,z (level: prefix only where the Void row has a level field) [19,7 (line 2) 22,10 (line 3) 24,6 (line 4) 26,8 (line 5) 30,7 (line 6) 35,8 (line 7) 35,51 (line 8) 36,54 (line 9) 40,50 (line 10) 41,53 (line 11) 47,50 (line 12) 47,54 (line 13)]"
+sources = ["void-npc-jelly-8599"]
+status = "gap"
 see = "npcs/jelly_8599"
 impl = "content/647/maps/n56_84.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:19,7 0:22,10 0:24,6 0:26,8 0:30,7 0:35,8 +6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-soul-wars-jelly"
 section = "spawns"
-claim = "Spawns of soul_wars_jelly: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:19,7 0:22,10 0:24,6 0:26,8 0:30,7 0:35,8 +6]"
-sources = ["void-npc"]
+claim = "Spawns of soul_wars_jelly inside this mapsquare (world x 3584-3647, z 5376-5439; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [19,7 (line 2) 22,10 (line 3) 24,6 (line 4) 26,8 (line 5) 30,7 (line 6) 35,8 (line 7) 35,51 (line 8) 36,54 (line 9) 40,50 (line 10) 41,53 (line 11) 47,50 (line 12) 47,54 (line 13)]"
+sources = ["void-npc-soul-wars-jelly"]
 status = "gap"
 see = "npcs/soul_wars_jelly"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

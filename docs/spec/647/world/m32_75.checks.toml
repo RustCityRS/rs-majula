@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-cosmic-being-cosmic-entity-plane"
+claim_hash = "f8dd14f79b"
+result = "ok"
+detail = "Void data/area/realm/cosmic_entity_plane/cosmic_entity_plane.npc-spawns.toml line 2: { id = 'cosmic_being_cosmic_entity_plane', x = 2090, y = 4829 }, no level field. Local x = 2090-2048 = 42, local z = 4829-4800 = 29, both inside the square. Count 1 (single row). Read from the working tree, not blob e235f58 (Bash disabled, so git show could not run)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shooting-star"
+claim_hash = "95f33fd6fc"
+result = "ok"
+detail = "Void data/area/realm/dream_world/dream_world.npc-spawns.toml line 12: { id = 'shooting_star', x = 2058, y = 4828, level = 2, members = true }. Local x = 2058-2048 = 10, local z = 4828-4800 = 28, level 2, both inside the square. Count 1 (only shooting_star row in the file). Working tree read, not blob e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fairytale2-cosmic-entity"
+claim_hash = "2eccac2ff6"
+result = "ok"
+detail = "Void data/area/realm/cosmic_entity_plane/cosmic_entity_plane.npc-spawns.toml, line 2: { id = \"cosmic_being_cosmic_entity_plane\", x = 2090, y = 4829 }, no level field. Local = (2090-2048, 4829-4800) = (42,29), matching [42,29 (line 2)]. Grep of all of void data/ finds no 'fairytale2_cosmic_entity'. Read from the working tree, not pinned commit e235f58 (git not available in this session to check the pin)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shootingstar-cosmic-entity-npc"
+claim_hash = "77c6c436ca"
+result = "ok"
+detail = "Void data/area/realm/dream_world/dream_world.npc-spawns.toml, line 12: { id = \"shooting_star\", x = 2058, y = 4828, level = 2, members = true }. Local = (2058-2048, 4828-4800) = (10,28), level 2 gives the '2:' prefix, matching [2:10,28 (line 12)]. Grep of all of void data/ finds no 'shootingstar_cosmic_entity_npc'. Read from the working tree, not pinned commit e235f58 (git not available in this session to check the pin)."
+checked = "2026-12-08"
+by = "haiku-5.5"

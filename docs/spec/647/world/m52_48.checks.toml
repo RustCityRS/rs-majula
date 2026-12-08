@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-desert-phoenix"
+claim_hash = "5882b0d384"
+result = "ok"
+detail = "Void e235f58 (main HEAD; read from working tree) data/area/kharidian_desert/kharidian_desert.npc-spawns.toml line 32: { id = \"desert_phoenix\", x = 3347, y = 3114, members = true }. It is the only desert_phoenix row in the file, so Void 1 matches. Local tile = (3347-3328, 3114-3072) = (19, 42), matching [19,42]. The row has no level field, so no level prefix, as the claim says. Bounds check: 3347 is within 3328-3391 and 3114 within 3072-3135. The bounds values themselves are not written in the Void file; they come from the mapsquare frame. No Void row lies outside the bounds that would change the count. Numbers checked: 3328, 3391, 3072, 3135 (bounds, arithmetic only, not literal in source), 3347, 3114, 19, 42, 1, line 32. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-golem-phoenix"
+claim_hash = "496888b6c5"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml (working-tree copy; the cited commit e235f58 could not be checked because git was unavailable). Line 32: { id = \"desert_phoenix\", x = 3347, y = 3114, members = true }. Local offset from the square origin (3328, 3072) is [19,42], which matches the claim. The row has no level field, so no level prefix. Grep of all of ~/src/void finds no golem_phoenix anywhere, so the 'no golem_phoenix row' part holds. The square bounds 3328/3391/3072/3135 are not in the Void file; they follow from the mapsquare arithmetic (52*64=3328, 48*64=3072, +63) and do not conflict with the source. Void is code, so this is not a source-late case."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,178 @@
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "a26f873605"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 lines 5,7,8,10,13,15,16,17,18 are giantskeleton: 9 spawns at 0:13,35 0:17,33 0:21,35 0:24,34 0:29,36 0:33,38 0:34,32 0:36,29 0:36,34. Matches the claim's count of 9 and its first six tiles plus +3. 289 is later code; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ikov-guardianfemale"
+claim_hash = "339e830f95"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 line 4 (0 12 54) and line 9 (0 22 50) are ikov_guardianfemale: 2 spawns at 0:12,54 and 0:22,50, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ikov-guardianmale"
+claim_hash = "9868aeb000"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 lines 6 (0 14 43), 11 (0 24 45), 12 (0 25 56) are ikov_guardianmale: 3 spawns at 0:14,43 0:24,45 0:25,56, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ikov-winelda"
+claim_hash = "85bfeb81bb"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 line 14 (0 32 19) is ikov_winelda: 1 spawn at 0:32,19, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "65d285d024"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 lines 1-3 are lesser_demon at 0:6,11 0:7,24 0:8,18: 3 spawns, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "366b12fcd8"
+result = "ok"
+detail = "content/289/maps/n41_154.jm2 line 19: '0 40 21: skeleton_armed'. It is the only skeleton_armed line in the file, so 289 count 1 at [0:40,21] matches. 289 source, not dated, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "e2b93be25d"
+result = "ok"
+detail = "content/289/maps/o41_154.jm2 line 2: '0 9 52: bucket_empty 1'. Only bucket_empty line in the file, so 289 count 1 at [0:9,52] matches. 289 source, not dated, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ikov-shinykey"
+claim_hash = "a19f2f6cca"
+result = "ok"
+detail = "content/289/maps/o41_154.jm2 line 1: '0 4 3: ikov_shinykey 1'. Only ikov_shinykey line in the file, so 289 count 1 at [0:4,3] matches. 289 source, not dated, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-ikov-staffofarmardyl"
+claim_hash = "68c91e07a8"
+result = "ok"
+detail = "content/289/maps/o41_154.jm2 line 3: '0 14 50: ikov_staffofarmardyl 1'. Only ikov_staffofarmardyl line in the file, so 289 count 1 at [0:14,50] matches. 289 source, not dated, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-giantskeleton2"
+claim_hash = "80d1fe6054"
+result = "unsupported"
+detail = "No source names giantskeleton2. Void area temple_of_ikov.npc-spawns.toml lines 13-16 place skeleton_temple_of_ikov at local 17,33 / 24,34 / 33,38 / 34,32, so the tiles match. 289 n41_154.jm2 rows 7, 10, 15, 16 place giantskeleton at the same four tiles. The two sources disagree on the name (giantskeleton vs skeleton_temple_of_ikov), and the id giantskeleton2 appears in neither. Grep of n41_154.jm2 for giantskeleton2 returns nothing."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guardian-of-armadyl-temple-of-ikov"
+claim_hash = "f591733bcb"
+result = "unresolved"
+detail = "Void area temple_of_ikov.npc-spawns.toml lines 2-7 contain 6 guardian_of_armadyl_temple_of_ikov rows, which convert to local 14,43 / 15,55 / 24,45 / 25,49 / 25,56 / 26,41 (count and tiles match the claim). 289 n41_154.jm2 has no guardian_of_armadyl_temple_of_ikov. It has ikov_guardianmale at 14,43 (row 6), 24,45 (row 11) and 25,56 (row 12), and has no row at 15,55, 25,49 or 26,41. Two sources disagree on the id and tile set and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guardian-of-armadyl-temple-of-ikov-2"
+claim_hash = "3072abb97f"
+result = "unresolved"
+detail = "Void area temple_of_ikov.npc-spawns.toml lines 8-11 contain 4 guardian_of_armadyl_temple_of_ikov_2 rows, which convert to local 12,54 / 13,41 / 19,57 / 22,50 (count and tiles match the claim). 289 n41_154.jm2 has ikov_guardianfemale at 12,54 (row 4) and 22,50 (row 9), and has no row at 13,41 or 19,57. The id and tile set disagree between sources and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "37afb67b9f"
+result = "unresolved"
+detail = "Void quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml line 3 has lesser_demon_3 at 2631,9880, which is local 7,24 (count 1 and tile match). 289 n41_154.jm2 row 2 has lesser_demon at 7,24. The id differs (lesser_demon vs lesser_demon_3) and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "d258f4cd13"
+result = "unresolved"
+detail = "Void quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml line 4 has lesser_demon_4 at 2632,9874, which is local 8,18 (count 1 and tile match). 289 n41_154.jm2 row 3 has lesser_demon at 8,18. The id differs (lesser_demon vs lesser_demon_4) and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "7fddb21baf"
+result = "unsupported"
+detail = "No source names lesser_demon_4695. Void quest file line 3 has lesser_demon_3 at local 7,24, and 289 n41_154.jm2 row 2 has lesser_demon at 7,24. The 4695 id appears in neither source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "2e6d6f6022"
+result = "unsupported"
+detail = "No source names lesser_demon_4696. Void quest file line 4 has lesser_demon_4 at local 8,18, and 289 n41_154.jm2 row 3 has lesser_demon at 8,18. The 4696 id appears in neither source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "ab52673149"
+result = "unsupported"
+detail = "No source names lesser_demon_4697. Void quest file line 5 has lesser_demon_5 at local 6,11, and 289 n41_154.jm2 row 1 has lesser_demon at 6,11. The 4697 id appears in neither source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "1973d591ab"
+result = "unresolved"
+detail = "Void quest/members/temple_of_ikov/temple_of_ikov.npc-spawns.toml line 5 has lesser_demon_5 at 2630,9867, which is local 6,11 (count 1 and tile match). 289 n41_154.jm2 row 1 has lesser_demon at 6,11. The id differs (lesser_demon vs lesser_demon_5) and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "7e59cbabff"
+result = "unresolved"
+detail = "Void area temple_of_ikov.npc-spawns.toml line 26 has skeleton_mace_shield at 2664,9877, which is local 40,21 (count 1 and tile match). 289 n41_154.jm2 row 19 has skeleton_armed at 40,21. The id differs (skeleton_armed vs skeleton_mace_shield) and no third source settles it."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "988f587df3"
+result = "ok"
+detail = "Void data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml (working-tree copy, not checked at e235f58) lines 27-36 list skeleton_sword_shield_45 at 10 world coords; 5 fall in x 2624-2687, z 9856-9919: 2637,9891 (local 13,35, line 32); 2645,9891 (21,35, line 33); 2653,9892 (29,36, line 34); 2660,9885 (36,29, line 35); 2660,9890 (36,34, line 36). Count 5 matches. The other 5 rows are outside the square (z 9820-9831). The 289 file has giantskeleton at the same tiles, but the claim is about Void data, so that does not contradict it. Numbers checked: 5 (count), 13,35 / 21,35 / 29,36 / 36,29 / 36,34 (local tiles). Void rows have no level field, so no level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-temple-of-ikov"
+claim_hash = "c55fac76c9"
+result = "ok"
+detail = "Void data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml (working-tree copy) lines 13-16 list skeleton_temple_of_ikov at 2641,9889 (local 17,33, line 13); 2648,9890 (24,34, line 14); 2657,9894 (33,38, line 15); 2658,9888 (34,32, line 16). All 4 fall inside the square; count 4 matches. Numbers checked: 4 (count), 17,33 / 24,34 / 33,38 / 34,32 (local tiles). No level field, so no level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-winelda-temple-of-ikov"
+claim_hash = "5820ca3d59"
+result = "ok"
+detail = "Void data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml (working-tree copy) line 12 lists winelda_temple_of_ikov at 2656,9875 (local 32,19), inside the square. Count 1 matches. Numbers checked: 1 (count), 32,19 (local tile). No level field, so no level prefix."
+checked = "2026-12-08"
+by = "haiku-5.5"

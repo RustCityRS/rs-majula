@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-crocodile-kharidian-desert"
+claim_hash = "3209206abd"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 lines 41-46 are 6 crocodile_kharidian_desert rows inside x 3200-3263, z 2816-2879: (3251,2837) line 41 -> 51,21; (3252,2831) line 42 -> 52,15; (3253,2843) line 43 -> 53,27; (3254,2870) line 44 -> 54,54; (3255,2851) line 45 -> 55,35; (3255,2859) line 46 -> 55,43. Line 47 (3253,2885) is outside the z range. Numbers checked: 6 rows, tiles 51,21 52,15 53,27 54,54 55,35 55,43, lines 41-46, bounds 3200-3263 and 2816-2879. No level field on these rows, so no level prefix. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jackal"
+claim_hash = "736f586103"
+result = "ok"
+detail = "void data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58: 13 jackal rows inside x 3200-3263, z 2816-2879. Lines 3-15 (line 16 is not a jackal row; lines 17 onward are at x 3306+ or 3265+ and outside). Mapping to local x,z: line 3 (3238,2845) -> 38,29; line 4 (3240,2845) -> 40,29; line 5 (3241,2843) -> 41,27; line 6 (3241,2847) -> 41,31; line 7 (3212,2863) -> 12,47; line 8 (3213,2866) -> 13,50; line 9 (3215,2863) -> 15,47; line 10 (3216,2865) -> 16,49; line 11 (3216,2868) -> 16,52; line 12 (3218,2831) -> 18,15; line 13 (3220,2830) -> 20,14; line 14 (3220,2833) -> 20,17; line 15 (3221,2831) -> 21,15. Numbers checked: 13 rows, line numbers 3-15, bounds 3200-3263 and 2816-2879, all 13 tile pairs. All match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-kharidian-desert"
+claim_hash = "61ebe8f23d"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 line 84: monkey_kharidian_desert at (3243,2820), inside x 3200-3263, z 2816-2879 -> local 43,4. Line 82 (3288,2816) is outside the x range. Numbers checked: 1 row, tile 43,4, line 84, bounds 3200-3263 and 2816-2879. All match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture-agility-pyramid"
+claim_hash = "8393593fc9"
+result = "ok"
+detail = "void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58: line 85 (3215,2841) -> 15,25; line 86 (3217,2845) -> 17,29; line 87 (3220,2841) -> 20,25. Lines 88-90 (x 3295-3301) are outside the x range. Numbers checked: 3 rows, tiles 15,25 17,29 20,25, lines 85-87, bounds 3200-3263 and 2816-2879. All match. No level field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ics-little-jackal"
+claim_hash = "9a4eb37b65"
+result = "ok"
+detail = "Void data/entity/npc/animal/dog/dog.npc-spawns.toml@e235f58 places jackal (not 'ics_little_jackal') at lines 3-15 with local coords 38,29 / 40,29 / 41,27 / 41,31 / 12,47 / 13,50 / 15,47 / 16,49 / 16,52 / 18,15 / 20,14 / 20,17 / 21,15. That is 13 rows, all inside the square; the claim lists 12,47 13,50 15,47 16,49 16,52 18,15 and 7 more, which are the same set. Name differs; placement and count (13) match. Void code, no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-magic-carpet-multi-monkey1"
+claim_hash = "e6e981237e"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 line 84 places monkey_kharidian_desert (not 'magic_carpet_multi_monkey1') at 3243,2820 = local 43,4. It is the only row in the square; the magic_carpet_monkey row at line 83 is at x=3347 (outside). Name differs; placement and count (1) match. Void code, no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vulture"
+claim_hash = "0907816c3e"
+result = "ok"
+detail = "Void data/area/kharidian_desert/kharidian_desert.npc-spawns.toml@e235f58 lines 85-87 place vulture_agility_pyramid (not 'vulture') at 3215,2841 / 3217,2845 / 3220,2841 = local 15,25 / 17,29 / 20,25. Lines 88-90 are at x>=3295 (outside). Count 3 matches. Name differs; placement matches. Void code, no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-crocodile"
+claim_hash = "f91bbc81c4"
+result = "ok"
+detail = "Void source data/area/kharidian_desert/kharidian_desert.npc-spawns.toml, commit e235f58 (the clone's HEAD per .git/logs/HEAD; read from the working tree because Bash was unavailable, so the blob was not diffed against e235f58 directly). Grep for 'crocodile' finds no row with id 'crocodile'. Every match is id = \"crocodile_kharidian_desert\" (members = true). Rows at lines 41-46 are (3251,2837), (3252,2831), (3253,2843), (3254,2870), (3255,2851), (3255,2859). Subtracting the square origin (3200, 2816) gives local 51,21 / 52,15 / 53,27 / 54,54 / 55,35 / 55,43, matching the claim. Rows at lines 47-68 (for example 3253,2885 and 3257,2892) fall outside z 2816-2879 and belong to other squares. None of the matched rows has a level field, so no level prefix applies. Numbers checked: lines 41-46; local 51,21 52,15 53,27 54,54 55,35 55,43; square bounds 3200, 3263, 2816, 2879 (bounds from the task, not the source); source coords 3251-3255, 2831-2870."
+checked = "2026-12-08"
+by = "haiku-5.5"

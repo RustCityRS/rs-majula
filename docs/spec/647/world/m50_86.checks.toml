@@ -1,0 +1,265 @@
+[[checks]]
+fact = "npc-boulder"
+claim_hash = "b158d635d5"
+result = "ok"
+detail = "crab.npc-spawns.toml (working tree of ~/src/void, not checked at e235f58): boulder rows at lines 138-141 are (3203,5538), (3204,5543), (3206,5530), (3207,5535). Minus base (3200,5504) these give local 3,34 / 4,39 / 6,26 / 7,31, matching the claim. No other boulder row falls in z 5504-5567 (the other boulder rows are at z 5472-5494). Numbers: count 4, lines 138/139/140/141, tiles 3,34 4,39 6,26 7,31, base 3200/5504 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-boulder-light"
+claim_hash = "78c05a357f"
+result = "ok"
+detail = "crab.npc-spawns.toml (working tree): boulder_light rows at lines 142-143 are (3203,5530) and (3208,5532), giving local 3,26 and 8,28 against base (3200,5504). The rows have level fields absent, as the claim says. No other boulder_light row in z 5504-5567 (the others are at z 5475-5493). Numbers: count 2, lines 142/143, tiles 3,26 8,28 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "0fdd549ca8"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): deadly_red_spider rows at lines 370-379 are (3257,5551) (3257,5555) (3257,5561) (3258,5558) (3258,5559) (3259,5551) (3259,5554) (3259,5556) (3259,5561) (3261,5560). Local values 57,47 57,51 57,57 58,54 58,55 59,47 59,50 59,52 59,57 61,56 match the claim, line for line. Numbers: count 10, lines 370-379, all tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant"
+claim_hash = "e062a5a6e9"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): fire_giant rows at lines 89-91 are (3203,5516) (3206,5515) (3210,5521), giving local 3,12 6,11 10,17 against base (3200,5504). No other fire_giant row (the id fire_giant exactly) sits in z 5504-5567. Numbers: count 3, lines 89/90/91, tiles 3,12 6,11 10,17 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "a7ea819dd7"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): fire_giant_club_small rows at lines 93-99 are (3245,5518) (3245,5522) (3245,5535) (3249,5515) (3250,5539) (3256,5540) (3257,5524), giving local 45,14 45,18 45,31 49,11 50,35 56,36 57,20. Line 92 (z 5497) is outside the square and is correctly excluded. Numbers: count 7, lines 93-99, all tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "74377b11fd"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): fire_giant_spikes rows at lines 40-43 are (3206,5512) (3210,5516) (3213,5519) (3256,5514), giving local 6,8 10,12 13,15 56,10 against base (3200,5504). Lines 37-39 (z 5494-5499) are outside the square and are correctly excluded. Numbers: count 4, lines 40/41/42/43, all tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant"
+claim_hash = "026991219c"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): ice_giant rows at lines 47-50 are (3207,5561) (3209,5551) (3212,5548) (3222,5550), giving local 7,57 9,47 12,44 22,46 against base (3200,5504). Lines 44-46 (z 5444-5445) are outside the square. Numbers: count 4, lines 47/48/49/50, all tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light"
+claim_hash = "ecf68c1b40"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): ice_giant_light rows at lines 282-283 are (3212,5560) (3215,5554), giving local 12,56 15,50 against base (3200,5504). Lines 279-281 (z 5442-5450) are outside the square. Numbers: count 2, lines 282/283, tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-giant-light-hair"
+claim_hash = "89dea6d426"
+result = "ok"
+detail = "chaos_tunnels.npc-spawns.toml (working tree): ice_giant_light_hair rows at lines 286-287 are (3215,5547) (3222,5555), giving local 15,43 22,51 against base (3200,5504). Lines 284-285 (z 5442, 5447) are outside the square. Numbers: count 2, lines 286/287, tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant"
+claim_hash = "4a5a302c9e"
+result = "ok"
+detail = "Numbers: count 5; lines 11-15; tiles 33,59 35,52 43,54 44,46 49,45. Void rows in square (x 3200-3263, z 5504-5567): line 11 moss_giant 3233,5563 -> 33,59; line 12 3235,5556 -> 35,52; line 13 3243,5558 -> 43,54; line 14 3244,5550 -> 44,46; line 15 3249,5549 -> 49,45. Local = (x-3200, y-5504). Lines 3-9 (z<5504) are outside. No level fields, so no prefix. Read working-tree file, not the e235f58 blob (git not available)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-moss-giant-5"
+claim_hash = "6769f48cc4"
+result = "ok"
+detail = "Numbers: count 5; lines 288, 18, 16, 19, 17; tiles 37,55 39,49 39,55 44,50 49,55. Void rows: line 288 moss_giant_5 3237,5559 -> 37,55; line 18 3239,5553 -> 39,49; line 16 3239,5559 -> 39,55; line 19 3244,5554 -> 44,50; line 17 3249,5559 -> 49,55. Local = (x-3200, y-5504). No level fields. Read working-tree file, not the e235f58 blob (git not available)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-mage"
+claim_hash = "15774d82d4"
+result = "ok"
+detail = "Numbers: count 6; lines 426-431; tiles 20,34 22,17 34,8 34,18 37,40 38,27. Void rows: line 426 zamorak_mage 3220,5538 -> 20,34; line 427 3222,5521 -> 22,17; line 428 3234,5512 -> 34,8; line 429 3234,5522 -> 34,18; line 430 3237,5544 -> 37,40; line 431 3238,5531 -> 38,27. Lines 423-425 (z 5461-5466) are outside. Local = (x-3200, y-5504). No level fields. Read working-tree file, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-mage-fancy"
+claim_hash = "01b8ae694c"
+result = "ok"
+detail = "Numbers: count 9; lines 414-422; tiles 18,33 20,20 23,8 24,13 26,37 29,40 37,6 37,21 38,28. Void rows: line 414 3218,5537 -> 18,33; 415 3220,5524 -> 20,20; 416 3223,5512 -> 23,8; 417 3224,5517 -> 24,13; 418 3226,5541 -> 26,37; 419 3229,5544 -> 29,40; 420 3237,5510 -> 37,6; 421 3237,5525 -> 37,21; 422 3238,5532 -> 38,28. Lines 412-413 (z 5456-5462) are outside. Local = (x-3200, y-5504). Read working-tree file, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-ranger"
+claim_hash = "42dbe203a4"
+result = "ok"
+detail = "Numbers: count 4; lines 405-408; tiles 23,36 32,21 37,8 37,24. Void rows: line 405 zamorak_ranger 3223,5540 -> 23,36; line 406 3232,5525 -> 32,21; line 407 3237,5512 -> 37,8; line 408 3237,5528 -> 37,24. Local = (x-3200, y-5504). No level fields. Read working-tree file, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-ranger-coat"
+claim_hash = "647a7c57cc"
+result = "ok"
+detail = "Numbers: count 3; lines 409-411; tiles 25,6 25,35 35,6. Void rows: line 409 zamorak_ranger_coat 3225,5510 -> 25,6; line 410 3225,5539 -> 25,35; line 411 3235,5510 -> 35,6. Local = (x-3200, y-5504). No level fields. Read working-tree file, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-warrior-kite"
+claim_hash = "2890722020"
+result = "ok"
+detail = "Numbers: count 7; lines 387-393; tiles 16,26 16,30 22,21 24,5 28,6 34,42 36,26. Void rows: line 387 zamorak_warrior_kite 3216,5530 -> 16,26; 388 3216,5534 -> 16,30; 389 3222,5525 -> 22,21; 390 3224,5509 -> 24,5; 391 3228,5510 -> 28,6; 392 3234,5546 -> 34,42; 393 3236,5530 -> 36,26. Lines 380-386 are outside (x<3200 or z<5504). Local = (x-3200, y-5504). Read working-tree file, not e235f58 blob."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zamorak-warrior-square"
+claim_hash = "39d41cc523"
+result = "ok"
+detail = "void e235f58 data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml lines 400-404 are the 5 zamorak_warrior_square rows inside x 3200-3263, z 5504-5567: (3217,5529), (3218,5534), (3226,5512), (3235,5519), (3240,5511). Local offsets from (3200,5504) are 17,25 / 18,30 / 26,8 / 35,15 / 40,7, matching the claim. Lines 394-399 fall outside the square (z 5453-5486). Rows have no level field, so no level prefix. Other void file ourania_cave.npc-spawns.toml line 5 (3271,4838) is outside the square. Working tree read; .git/logs/HEAD shows only the clone at e235f58, so it is taken as that commit. The bounds 3200/3263/5504/5567 come from the claim header, not from the source; the source's coordinates fall inside them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "cbc2e596ea"
+result = "ok"
+detail = "void e235f58 data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml (read from the ~/src/void working tree; line numbers match the claim): no id 'firegiant'. fire_giant_spikes rows inside the square at line 40 (3206,5512 = local 6,8), line 41 (3210,5516 = 10,12), line 42 (3213,5519 = 13,15), line 43 (3256,5514 = 56,10). Lines 37-39 (z 5494-5498, 5499) are outside the square. No level fields. Numbers: the 3200-3263 / 5504-5567 bounds come from the square header and are not in the Void file; in-square row selection was checked against them. Line numbers and local coords all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "8696f254e8"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'firegiant2'. fire_giant_club_small rows inside the square at line 93 (3245,5518 = 45,14), 94 (3245,5522 = 45,18), 95 (3245,5535 = 45,31), 96 (3249,5515 = 49,11), 97 (3250,5539 = 50,35), 98 (3256,5540 = 56,36), 99 (3257,5524 = 57,20). Line 92 (3234,5497) is outside. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant-big"
+claim_hash = "9626278827"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'firegiant_big'. fire_giant rows inside the square at line 89 (3203,5516 = 3,12), 90 (3206,5515 = 6,11), 91 (3210,5521 = 10,17). No other fire_giant rows in the file are inside the square. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rockcrab-hidden"
+claim_hash = "da1d1a2bfd"
+result = "ok"
+detail = "void e235f58 data/entity/npc/animal/crab/crab.npc-spawns.toml: no id 'giant_rockcrab_hidden'. boulder rows inside the square at line 138 (3203,5538 = 3,34), 139 (3204,5543 = 4,39), 140 (3206,5530 = 6,26), 141 (3207,5535 = 7,31). Other boulder rows in the Chaos Tunnels block (lines 128-137) have z 5472-5494, outside the square. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rockcrab-hidden-deeper"
+claim_hash = "18eff1da44"
+result = "ok"
+detail = "void e235f58 data/entity/npc/animal/crab/crab.npc-spawns.toml: no id 'giant_rockcrab_hidden_deeper'. boulder_light rows inside the square at line 142 (3203,5530 = 3,26) and line 143 (3208,5532 = 8,28). Other boulder_light rows (lines 111-122, 133-137) are outside the square by x or z. No level fields on these two rows. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant"
+claim_hash = "c6f9f6a102"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'icegiant'. ice_giant rows inside the square at line 47 (3207,5561 = 7,57), 48 (3209,5551 = 9,47), 49 (3212,5548 = 12,44), 50 (3222,5550 = 22,46). Lines 44-46 (z 5444-5445) are outside. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant2"
+claim_hash = "c261d78aa9"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'icegiant2'. ice_giant_light rows inside the square at line 282 (3212,5560 = 12,56) and line 283 (3215,5554 = 15,50). Lines 279-281 (z 5442-5450) are outside. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icegiant3"
+claim_hash = "8645b527dd"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'icegiant3'. ice_giant_light_hair rows inside the square at line 286 (3215,5547 = 15,43) and line 287 (3222,5555 = 22,51). Lines 284-285 (z 5442, 5447) are outside. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lunar-mossgiant"
+claim_hash = "47089bdea2"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'lunar_mossgiant'. moss_giant_5 rows inside the square at line 16 (3239,5559 = 39,55), 17 (3249,5559 = 49,55), 18 (3239,5553 = 39,49), 19 (3244,5554 = 44,50), 288 (3237,5559 = 37,55). These are all five moss_giant_5 rows in the file. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mossgiant"
+claim_hash = "c1c83a014e"
+result = "ok"
+detail = "void e235f58 chaos_tunnels.npc-spawns.toml: no id 'mossgiant'. moss_giant rows inside the square at line 11 (3233,5563 = 33,59), 12 (3235,5556 = 35,52), 13 (3243,5558 = 43,54), 14 (3244,5550 = 44,46), 15 (3249,5549 = 49,45). Lines 3-9 (z 5481-5495) are outside. No level fields. Bounds are from the square header, as above. All numbers match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-mage"
+claim_hash = "ae9ce42b6c"
+result = "ok"
+detail = "Void data/area/wilderness/chaos_tunnels/chaos_tunnels.npc-spawns.toml lines 412-422 hold 11 zamorak_mage_fancy rows. The 9 rows the claim lists map to local (x,z) as 18,33=3218,5537 (line 414); 20,20=3220,5524 (415); 23,8=3223,5512 (416); 24,13=3224,5517 (417); 26,37=3226,5541 (418); 29,40=3229,5544 (419); 37,6=3237,5510 (420); 37,21=3237,5525 (421); 38,28=3238,5532 (422). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-mage2"
+claim_hash = "e5c61467a6"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 423-431 hold zamorak_mage rows. The 6 listed rows map to local (x,z) as 20,34=3220,5538 (line 426); 22,17=3222,5521 (427); 34,8=3234,5512 (428); 34,18=3234,5522 (429); 37,40=3237,5544 (430); 38,27=3238,5531 (431). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-melee"
+claim_hash = "b3cc8d8e63"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 380-393 hold zamorak_warrior_kite rows. The 7 listed rows map to local (x,z) as 16,26=3216,5530 (line 387); 16,30=3216,5534 (388); 22,21=3222,5525 (389); 24,5=3224,5509 (390); 28,6=3228,5510 (391); 34,42=3234,5546 (392); 36,26=3236,5530 (393). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-melee2"
+claim_hash = "b34bd9ecbf"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 394-404 hold zamorak_warrior_square rows. The 5 listed rows map to local (x,z) as 17,25=3217,5529 (line 400); 18,30=3218,5534 (401); 26,8=3226,5512 (402); 35,15=3235,5519 (403); 40,7=3240,5511 (404). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-ranger"
+claim_hash = "c02c6da6ab"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 405-408 hold zamorak_ranger rows. The 4 listed rows map to local (x,z) as 23,36=3223,5540 (line 405); 32,21=3232,5525 (406); 37,8=3237,5512 (407); 37,24=3237,5528 (408). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rc-zmi-ranger2"
+claim_hash = "127ad65bc7"
+result = "ok"
+detail = "Void chaos_tunnels.npc-spawns.toml lines 409-411 hold zamorak_ranger_coat rows. The 3 listed rows map to local (x,z) as 25,6=3225,5510 (line 409); 25,35=3225,5539 (410); 35,6=3235,5510 (411). Rows have no level field. A repo-wide grep for rc_zmi finds no file. The read was of the working tree, not a pinned @e235f58 checkout; the cited line numbers all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

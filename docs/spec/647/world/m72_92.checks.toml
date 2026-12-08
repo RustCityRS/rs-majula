@@ -1,0 +1,33 @@
+[[checks]]
+fact = "npc-chief-thief-robin"
+claim_hash = "0c60a2a289"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml line 7: { id = \"chief_thief_robin\", x = 4663, y = 5904 }. Inside world x 4608-4671, z 5888-5951 it is the only chief_thief_robin row (other rows at lines 6, 8, 9 are outside). Local = (4663-4608, 5904-5888) = (55,16). Numbers checked: 1 spawn, 55, 16, line 7, 4608, 4671, 5888, 5951 all match. Void source only; not dated (code, not 2011)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guildmaster-darren"
+claim_hash = "e9f3591d2f"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml line 3: { id = \"guildmaster_darren\", x = 4662, y = 5903 }. Inside world x 4608-4671, z 5888-5951 it is the only guildmaster_darren row (lines 2, 4, 5 are outside). Local = (4662-4608, 5903-5888) = (54,15). Numbers checked: 1 spawn, 54, 15, line 3, 4608, 4671, 5888, 5951 all match. Void source only; not dated (code, not 2011)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-thigui-guildmaster"
+claim_hash = "e2e5900f5f"
+result = "ok"
+detail = "Void file data/area/misthalin/lumbridge/thieves_guild/thieves_guild.npc-spawns.toml, read from the working tree (Bash was disabled, so I could not confirm it matches commit e235f58). Line 3 is { id = guildmaster_darren, x = 4662, y = 5903 }, which is local (4662-4608, 5903-5888) = 54,15, inside the square. The other guildmaster_darren rows (lines 2, 4) fall outside x 4608-4671 or z 5888-5951. No row named thigui_guildmaster in this file; a Grep of ~/src/void for thigui_(guildmaster|robin) found nothing. No level field, so no prefix. The square bounds 4608/4671/5888/5951 come from the task's square definition, not from the file."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thigui-robin"
+claim_hash = "86e07eb0b5"
+result = "ok"
+detail = "Same Void file, working-tree read (git unavailable, so commit e235f58 unconfirmed). Line 7 is { id = chief_thief_robin, x = 4663, y = 5904 }, which is local (4663-4608, 5904-5888) = 55,16, inside the square. The other chief_thief_robin rows (lines 6, 8, 9) fall outside the bounds. No row named thigui_robin in this file or elsewhere in ~/src/void. No level field, so no prefix. The square bounds 4608/4671/5888/5951 come from the task's square definition, not from the file."
+checked = "2026-12-08"
+by = "haiku-5.5"

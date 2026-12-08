@@ -40,12 +40,72 @@ kind = "cache"
 ref = "loc:di2_eagles_peak_entrance_light"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-desert-eagle"
 kind = "void"
 ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "void-item"
+id = "void-npc-eagle-2"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-eagle-guard"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-eagle-todesert"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-eagle-tojungle"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-eagle-topolar"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-eaglepeak-nickolaus"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-eagle"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-karamjan-jungle-eagle-peak"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nickolaus"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-polar-eagle"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-roots-eagle-tokaramja"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-coins"
+kind = "void"
+ref = "data/quest/members/eagles_peak/eagels_peak.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-feathered-journal"
 kind = "void"
 ref = "data/quest/members/eagles_peak/eagels_peak.item-spawns.toml@e235f58"
 
@@ -105,133 +165,145 @@ impl = "content/647/maps/l31_77.jm2:1"
 [[facts]]
 id = "npc-desert-eagle"
 section = "spawns"
-claim = "Spawns of desert_eagle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:35,29]"
-sources = ["void-npc"]
+claim = "Spawns of desert_eagle inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:35,29 (line 19)]"
+sources = ["void-npc-desert-eagle"]
 status = "gap"
 see = "npcs/desert_eagle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-eagle-2"
 section = "spawns"
-claim = "Spawns of eagle_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:23,26]"
-sources = ["void-npc"]
+claim = "Spawns of eagle_2 inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:23,26 (line 22)]"
+sources = ["void-npc-eagle-2"]
 status = "gap"
 see = "npcs/eagle_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-eaglepeak-eagle-guard"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_guard: 647 file 1. Tiles (level:x,z): 647 [3:23,26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_guard; it has rows named eagle_2 (not eaglepeak_eagle_guard) at Void local x,z (level: prefix only where the Void row has a level field) [3:23,26 (line 22)]"
+sources = ["void-npc-eaglepeak-eagle-guard"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_guard"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:23,26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-eagle-todesert"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_todesert: 647 file 1. Tiles (level:x,z): 647 [3:35,29]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_todesert; it has rows named desert_eagle (not eaglepeak_eagle_todesert) at Void local x,z (level: prefix only where the Void row has a level field) [3:35,29 (line 19)]"
+sources = ["void-npc-eaglepeak-eagle-todesert"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_todesert"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:35,29]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-eagle-tojungle"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_tojungle: 647 file 1. Tiles (level:x,z): 647 [3:39,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_tojungle; it has rows named jungle_eagle (not eaglepeak_eagle_tojungle) at Void local x,z (level: prefix only where the Void row has a level field) [3:39,33 (line 20)]"
+sources = ["void-npc-eaglepeak-eagle-tojungle"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_tojungle"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:39,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-eagle-topolar"
 section = "spawns"
-claim = "Spawns of eaglepeak_eagle_topolar: 647 file 1. Tiles (level:x,z): 647 [3:42,35]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named eaglepeak_eagle_topolar; it has rows named polar_eagle (not eaglepeak_eagle_topolar) at Void local x,z (level: prefix only where the Void row has a level field) [3:42,35 (line 21)]"
+sources = ["void-npc-eaglepeak-eagle-topolar"]
+status = "gap"
 see = "npcs/eaglepeak_eagle_topolar"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:42,35]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-eaglepeak-nickolaus"
 section = "spawns"
-claim = "Spawns of eaglepeak_nickolaus: 647 file 1. Tiles (level:x,z): 647 [3:22,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named eaglepeak_nickolaus; it has rows named nickolaus (not eaglepeak_nickolaus) at Void local x,z (level: prefix only where the Void row has a level field) [3:22,31 (line 17)]"
+sources = ["void-npc-eaglepeak-nickolaus"]
+status = "gap"
 see = "npcs/eaglepeak_nickolaus"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:22,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jungle-eagle"
 section = "spawns"
-claim = "Spawns of jungle_eagle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:39,33]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_eagle inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:39,33 (line 20)]"
+sources = ["void-npc-jungle-eagle"]
 status = "gap"
 see = "npcs/jungle_eagle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-karamjan-jungle-eagle-peak"
 section = "spawns"
-claim = "Spawns of karamjan_jungle_eagle_peak: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:35,33]"
-sources = ["void-npc"]
+claim = "Spawns of karamjan_jungle_eagle_peak inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:35,33 (line 25)]"
+sources = ["void-npc-karamjan-jungle-eagle-peak"]
 status = "gap"
 see = "npcs/karamjan_jungle_eagle_peak"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nickolaus"
 section = "spawns"
-claim = "Spawns of nickolaus: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:22,31]"
-sources = ["void-npc"]
+claim = "Spawns of nickolaus inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:22,31 (line 17)]"
+sources = ["void-npc-nickolaus"]
 status = "gap"
 see = "npcs/nickolaus"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-polar-eagle"
 section = "spawns"
-claim = "Spawns of polar_eagle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [3:42,35]"
-sources = ["void-npc"]
+claim = "Spawns of polar_eagle inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:42,35 (line 21)]"
+sources = ["void-npc-polar-eagle"]
 status = "gap"
 see = "npcs/polar_eagle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-roots-eagle-tokaramja"
 section = "spawns"
-claim = "Spawns of roots_eagle_tokaramja: 647 file 1. Tiles (level:x,z): 647 [3:35,33]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares) have no row named roots_eagle_tokaramja; it has rows named karamjan_jungle_eagle_peak (not roots_eagle_tokaramja) at Void local x,z (level: prefix only where the Void row has a level field) [3:35,33 (line 25)]"
+sources = ["void-npc-roots-eagle-tokaramja"]
+status = "gap"
 see = "npcs/roots_eagle_tokaramja"
 impl = "content/647/maps/n31_77.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [3:35,33]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "item-coins"
 section = "spawns"
-claim = "Ground spawns of coins: 647 0, Void 2. 647 has none; Void [3:33,21 3:36,20] respawn delay 100 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of coins inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:33,21 (line 5) 3:36,20 (line 4)]; Void rows give delay = 100"
+sources = ["void-item-coins"]
 status = "gap"
 see = "items/coins"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 3:33,21 3:36,20"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 3:33,21 3:36,20"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-feathered-journal"
 section = "spawns"
-claim = "Ground spawns of feathered_journal: 647 0, Void 1. 647 has none; Void [3:20,55] respawn delay 60 ticks (Void's unit)"
-sources = ["void-item"]
+claim = "Ground spawns of feathered_journal inside this mapsquare (world x 1984-2047, z 4928-4991; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:20,55 (line 3)]; Void rows give delay = 60"
+sources = ["void-item-feathered-journal"]
 status = "gap"
 see = "items/feathered_journal"
-note = "IMPL GAP: ground spawn(s) in Void missing from 647: 3:20,55; item name not in all.obj"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in Void missing from 647: 3:20,55; item name not in all.obj"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

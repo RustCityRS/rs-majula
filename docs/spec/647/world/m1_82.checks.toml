@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "5e14de7ae4"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml: 16 smuggler_dungeoneering rows fall in world x 64-127, z 5248-5311, at lines 93-108 (72,5301; 73,5253; 73,5269; 73,5285; 87,5253; 87,5269; 87,5285; 87,5301; 103,5253; 103,5269; 103,5285; 103,5301; 119,5253; 119,5269; 119,5285; 119,5301). Subtracting origin (64,5248) gives local 8,53; 9,5; 9,21; 9,37; 23,5; 23,21; 23,37; 23,53; 39,5; 39,21; 39,37; 39,53; 55,5; 55,21; 55,37; 55,53, matching every claimed tile. Rows rows have no level field. Rows 89-92 (y=5189) and 109-112 (y=5317) are outside the square. Caveat: Bash was unavailable, so I read the working tree at ~/src/void via Grep, not the commit e235f58; the line numbers are from the working tree and were not checked against that commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "8906553cec"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, lines 93-108: all 16 rows are id 'smuggler_dungeoneering' with no level field. Absolute (x,y) map to local (x-64, z-5248): 72,5301->8,53 (l93); 73,5253->9,5 (l94); 73,5269->9,21 (l95); 73,5285->9,37 (l96); 87,5253->23,5 (l97); 87,5269->23,21 (l98); 87,5285->23,37 (l99); 87,5301->23,53 (l100); 103,5253->39,5 (l101); 103,5269->39,21 (l102); 103,5285->39,37 (l103); 103,5301->39,53 (l104); 119,5253->55,5 (l105); 119,5269->55,21 (l106); 119,5285->55,37 (l107); 119,5301->55,53 (l108). All match the claim's 16 local coordinates and line numbers. Grep of ~/src/void for 'rand_smuggler' returns no files. Read from the working tree; the e235f58 blob was not checked because git commands were unavailable in this session."
+checked = "2026-12-08"
+by = "haiku-5.5"

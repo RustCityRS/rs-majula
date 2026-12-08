@@ -1,0 +1,57 @@
+[[checks]]
+fact = "npc-guarddog"
+claim_hash = "0e31eea62a"
+result = "ok"
+detail = "289 content/289/maps/n41_54.jm2 (full file, no revid/date): guarddog on lines 1-5 and 10-14, i.e. 10 entries at 0:1,46 0:4,28 0:7,16 0:12,47 0:21,32 0:35,22 0:41,15 0:42,50 0:45,32 0:50,48. The count of 10 and the tile list both match. Lines 6-9 are mcgruborforester, not guarddog."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcgruborforester"
+claim_hash = "e13c2becea"
+result = "ok"
+detail = "289 content/289/maps/n41_54.jm2 (full file, no revid/date): mcgruborforester on lines 6-9 at 0:24,13 0:25,12 0:26,12 0:27,13, which is 4 entries and matches the claim's count and tiles. No other mcgruborforester entries in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-tramp-mcgrubors-wood"
+claim_hash = "e13168fea4"
+result = "ok"
+detail = "Void mcgrubors_wood.npc-spawns.toml line 3: { id = tramp_mcgrubors_wood, x = 2683, y = 3484, members = true }, local 59,28 (2683-2624, 3484-3456), within the square; 1 row in square; no level field. 289 n41_54.jm2 has no tramp entry (full file read). Numbers checked: 59, 28, line 3, count 1 match. Void source read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-dwellberries"
+claim_hash = "a256403d8f"
+result = "ok"
+detail = "289 o41_54.jm2 full file, level 0 dwellberries 1 at 9,40 (line 1), 14,23 (line 2), 21,42 (line 3), 40,20 (line 4), 43,38 (line 5): 5 ground spawns, matching the claimed tiles and count. Void mcgrubors_wood.item-spawns.toml, 5 rows, each delay = 100: line 3 (2664,3476) = 40,20; line 4 (2667,3494) = 43,38; line 5 (2638,3479) = 14,23; line 6 (2633,3496) = 9,40; line 7 (2645,3498) = 21,42. Tiles and line numbers match the claim. Numbers checked: 5 (289), 5 (Void), delay 100, tile coordinates, lines 3-7 (Void) and 2-5 (289 file line offsets as cited) match. Void source read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-forester-mcgrubors-wood"
+claim_hash = "2861ea35a0"
+result = "ok"
+detail = "Void data/area/kandarin/catherby/mcgrubors_wood/mcgrubors_wood.npc-spawns.toml line 2: { id = \"forester_mcgrubors_wood\", x = 2650, y = 3468 }. Local 2650-2624=26, 3468-3456=12, so 26,12 on line 2, as claimed; it is the only forester row. 289 content/289/maps/n41_54.jm2 lines 6-9 are 0 24 13, 0 25 12, 0 26 12, 0 27 13 named mcgruborforester; the file is 14 lines with 4 such rows and no forester_mcgrubors_wood row. Numbers checked: 2624-2687 and 3456-3519 (41*64, 54*64 bounds), 1, 26, 12, line 2, 4 rows, 24/25/26/27, 13/12/12/13. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-dog"
+claim_hash = "1757e0cb65"
+result = "ok"
+detail = "Void dog.npc-spawns.toml lines 78-87 (McGrubor's Wood block) plus mcgrubors_wood.npc-spawns.toml line 4 (guard_dog 2629,3475) give 11 guard_dog spawns in the square. Local coords, each checked as world minus 2624 / minus 3456: line 80 2625,3502 -> 1,46; line 78 2628,3484 -> 4,28; line 4 2629,3475 -> 5,19; line 79 2631,3472 -> 7,16; line 81 2636,3503 -> 12,47; line 87 2645,3488 -> 21,32; line 82 2659,3478 -> 35,22; line 83 2665,3471 -> 41,15; line 85 2666,3506 -> 42,50; line 84 2669,3488 -> 45,32; line 86 2674,3504 -> 50,48. All match the claim. 289 content/289/maps/n41_54.jm2 lines 1-5 and 10-14 are guarddog at 1 46, 4 28, 7 16, 12 47, 21 32, 35 22, 41 15, 42 50, 45 32, 50 48: 10 rows, all matching. Numbers checked: 11, 10, 2624-2687, 3456-3519, and all 22 coordinate pairs. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pillory-tramp-thrower-seers"
+claim_hash = "01bbbd1c24"
+result = "ok"
+detail = "Void mcgrubors_wood.npc-spawns.toml line 3: { id = \"tramp_mcgrubors_wood\", x = 2683, y = 3484, members = true }. Local 2683-2624=59, 3484-3456=28, so 59,28 on line 3, as claimed. No row named pillory_tramp_thrower_seers in the Void file. 289 content/289/maps/n41_54.jm2 (14 lines) has no pillory_tramp_thrower_seers row. Numbers checked: line 3, 59, 28. Void read from working tree, not e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

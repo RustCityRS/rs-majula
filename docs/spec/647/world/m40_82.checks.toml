@@ -1,0 +1,64 @@
+[[checks]]
+fact = "npc-private-paldo-barbarian-assault-lobby"
+claim_hash = "c966acc517"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 2: { id = \"private_paldo_barbarian_assault_lobby\", x = 2589, y = 5256 }. Local = (2589-2560, 5256-5248) = (29,8). Count 1 row. The row has no level field, so no level prefix. Mapsquare bounds x 2560-2623, z 5248-5311 contain it. Numbers checked: 1, 29, 8, line 2, 2560, 2623, 5248, 5311. Working tree read; e235f58 not confirmed (Bash disabled). Void is later code, so no source-late judgement applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-paldon"
+claim_hash = "117c9bd2b6"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 5: { id = \"private_paldon\", x = 2580, y = 5293 }. Local = (2580-2560, 5293-5248) = (20,45). Count 1 row. No level field. Inside the mapsquare bounds. Numbers checked: 1, 20, 45, line 5, 2560, 2623, 5248, 5311. Working tree read; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-pendron"
+claim_hash = "c4c732c49c"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 3: { id = \"private_pendron\", x = 2603, y = 5293 }. Local = (2603-2560, 5293-5248) = (43,45). Count 1 row. No level field. Inside the mapsquare bounds. Numbers checked: 1, 43, 45, line 3, 2560, 2623, 5248, 5311. Working tree read; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-private-pierreb"
+claim_hash = "2554084f02"
+result = "ok"
+detail = "Void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 4: { id = \"private_pierreb\", x = 2593, y = 5283 }. Local = (2593-2560, 5283-5248) = (33,35). Count 1 row. No level field. Inside the mapsquare bounds. Numbers checked: 1, 33, 35, line 4, 2560, 2623, 5248, 5311. Working tree read; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-02"
+claim_hash = "feee5c78d9"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 2: { id = \"private_paldo_barbarian_assault_lobby\", x = 2589, y = 5256 }. No row named barbassault_barbarian_army_02 in the 4-row file. 2589-2560=29, 5256-5248=8, matching [29,8]. No level field, so no prefix. Checked the working tree; could not check commit e235f58 (Bash disabled), so the commit content is unverified. World bounds 2560-2623 / 5248-5311 come from the claim, and the row lies inside them."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-03"
+claim_hash = "f2cf4682c0"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 3: { id = \"private_pendron\", x = 2603, y = 5293 }. No row named barbassault_barbarian_army_03 in the 4-row file. 2603-2560=43, 5293-5248=45, matching [43,45]. No level field. Working tree checked; commit e235f58 unverified (Bash disabled). Row lies inside the claimed bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-04"
+claim_hash = "4f039e453f"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 4: { id = \"private_pierreb\", x = 2593, y = 5283 }. No row named barbassault_barbarian_army_04 in the 4-row file. 2593-2560=33, 5283-5248=35, matching [33,35]. No level field. Working tree checked; commit e235f58 unverified (Bash disabled). Row lies inside the claimed bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-barbassault-barbarian-army-05"
+claim_hash = "0db0d3c9dc"
+result = "ok"
+detail = "void data/minigame/barbarian_assault/barbarian_assault_lobby.npc-spawns.toml line 5: { id = \"private_paldon\", x = 2580, y = 5293 }. No row named barbassault_barbarian_army_05 in the 4-row file. 2580-2560=20, 5293-5248=45, matching [20,45]. No level field. Working tree checked; commit e235f58 unverified (Bash disabled). Row lies inside the claimed bounds."
+checked = "2026-12-08"
+by = "haiku-5.5"

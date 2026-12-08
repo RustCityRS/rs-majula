@@ -1,0 +1,113 @@
+[[checks]]
+fact = "npc-digworkman2"
+claim_hash = "9740febb78"
+result = "ok"
+detail = "content/289/maps/n52_152.jm2 line 1: '0 24 29: digworkman2'. Only digworkman2 row in the file, so 1 spawn at [0:24,29], as claimed. 289 code, judged on content only. Our 647 spawn at [0:23,28] is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-arcenia-root"
+claim_hash = "f6477046d6"
+result = "ok"
+detail = "content/289/maps/o52_152.jm2 arcenia_root rows: line 2 '0 20 27', line 5 '0 23 32', line 10 '0 37 37', line 14 '0 41 43'; total 4, matching the claimed tiles in order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "603ddd1f88"
+result = "ok"
+detail = "content/289/maps/o52_152.jm2 bones rows: (37,22), (39,21), (40,23), (41,25), (44,25), (48,30), (56,25), (56,28), (57,21), (57,26), (58,20); total 11. The claim lists the first six plus +5, which gives 11 and matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket-empty"
+claim_hash = "06445c42a6"
+result = "ok"
+detail = "content/289/maps/o52_152.jm2 bucket_empty rows: line 6 '0 27 32', line 7 '0 28 27', line 8 '0 30 29'; total 3, matching the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-pickaxe"
+claim_hash = "1c69d63733"
+result = "ok"
+detail = "content/289/maps/o52_152.jm2 iron_pickaxe rows: line 1 '0 20 26', line 3 '0 21 25', line 4 '0 23 24'; total 3, matching the claimed tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-zarosstonetablet"
+claim_hash = "700da08cd6"
+result = "ok"
+detail = "s289-o content/289/maps/o52_152.jm2 line 16 reads '0 46 19: zarosstonetablet 1' (confirmed by grep of the full file). That is one ground spawn of zarosstonetablet at level 0, x 46, z 19, matching the claim's count (1) and tile (0:46,19). 289 source, later code cited to fill the gap; judged on content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-doug-deeping"
+claim_hash = "919f7d060e"
+result = "ok"
+detail = "Void dig_site_caves.npc-spawns.toml@e235f58 line 23: doug_deeping at 3351,9756 = local 23,28 (in square). Lines 24 and 25 are outside z/x bounds. Count inside = 1. 289 content/289/maps/n52_152.jm2 (full file, 11 lines: digworkman2 and skeleton_unarmed only) has no doug_deeping. Numbers checked: 1, 23, 28, line 23, 3328-3391, 9728-9791."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "33a2887397"
+result = "ok"
+detail = "Void dig_site_caves.npc-spawns.toml@e235f58 lines 2-4: skeleton_helmet at 3368,9748 (local 40,20), 3378,9757 (local 50,29), 3383,9746 (local 55,18). Lines 5-10 are outside the z bounds or x range. Count inside = 3. 289 n52_152.jm2 has no skeleton_helmet (only skeleton_unarmed). Numbers checked: 3, 40, 20 (line 2), 50, 29 (line 3), 55, 18 (line 4)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "665858b785"
+result = "ok"
+detail = "Void dig_site_caves.npc-spawns.toml@e235f58 line 17: skeleton_shield at 3377,9743 = local 49,15; line 18: 3377,9754 = local 49,26. Lines 19-22 are outside the z bounds or x range. Count inside = 2. 289 n52_152.jm2 has no skeleton_shield. Numbers checked: 2, 49, 15 (line 17), 49, 26 (line 18)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "01f6ef3a30"
+result = "ok"
+detail = "Void dig_site_caves.npc-spawns.toml@e235f58 line 26: skeleton_shield_helmet at 3373,9748 = local 45,20; line 27: 3378,9748 = local 50,20; line 28: 3382,9753 = local 54,25. Lines 29-34 are outside the z bounds or x range. Count inside = 3. 289 n52_152.jm2 has no skeleton_shield_helmet. Numbers checked: 3, 45, 20 (line 26), 50, 20 (line 27), 54, 25 (line 28)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "8f3b294628"
+result = "ok"
+detail = "289 n52_152.jm2 lines 2-11: 10 skeleton_unarmed spawns, local x,z 41,21 / 46,21 / 49,24 / 50,16 / 50,27 / 51,21 / 51,30 / 53,29 / 55,26 / 56,19 (the claim lists 6 and +4, total 10). Void dig_site_caves.npc-spawns.toml@e235f58 lines 11 and 12: skeleton_unarmed at 3376,9751 = local 48,23 and 3380,9756 = local 52,28. Lines 13-16 are outside the z bounds. Count inside Void = 2. Numbers checked: 289 count 10, Void count 2, 41, 21, 46, 21, 49, 24, 50, 16, 50, 27, 51, 21, +4 (total 10), 48, 23 (line 11), 52, 28 (line 12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "b1c91cf42f"
+result = "ok"
+detail = "289 content/289/maps/n52_152.jm2 (full file, lines 1-11): line 1 digworkman2, lines 2-11 skeleton_unarmed, no skeleton_unagressive2 row. Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: no skeleton_unagressive2 row. Lines 2, 3, 4 are skeleton_helmet at world 3368,9748 / 3378,9757 / 3383,9746, which are local 40,20 / 50,29 / 55,18 from origin 3328,9728. Numbers checked: 40,20; 50,29; 55,18; lines 2,3,4. Void code source, so no revid or date applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "4732b149c2"
+result = "ok"
+detail = "289 content/289/maps/n52_152.jm2 (full file, lines 1-11): all spawns are skeleton_unarmed or digworkman2, no skeleton_unarmed3 row. Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: line 11 skeleton_unarmed at world 3376,9751 = local 48,23; line 12 skeleton_unarmed at world 3380,9756 = local 52,28. No skeleton_unarmed3 row. Numbers checked: 48,23; 52,28; lines 11,12. Void code source, so no revid or date applies."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "0cffe19edc"
+result = "ok"
+detail = "289 content/289/maps/n52_152.jm2 (full file, lines 1-11): all spawns are skeleton_unarmed or digworkman2, no skeleton_unarmed4 row. Void data/area/misthalin/varrock/digsite/dig_site_caves.npc-spawns.toml@e235f58: line 17 skeleton_shield at world 3377,9743 = local 49,15; line 18 skeleton_shield at world 3377,9754 = local 49,26. No skeleton_unarmed4 row. Numbers checked: 49,15; 49,26; lines 17,18. Void code source, so no revid or date applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

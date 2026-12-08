@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "55c0f5ec26"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (main = e235f58): lines 53-68 are smuggler_dungeoneering rows, 16 in total, at x 73/87/103/119 and y 4997/5013/5029/5045. All sit inside x 64-127 and z 4992-5055. Local coordinates (x-64, y-4992) give 9,5 9,21 9,37 9,53 23,5 23,21 23,37 23,53 39,5 39,21 39,37 39,53 55,5 55,21 55,37 55,53, matching every tile listed with its line number. Lines 69-72 (y 5061) are outside the square and correctly excluded. These rows have no level field. Numbers checked: 16, 64, 127, 4992, 5055, lines 53-68 and each local coordinate, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "a3ff0436ba"
+result = "unsupported"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 53-68 hold 16 rows, all id = \"smuggler_dungeoneering\", not rand_smuggler. Local coords match the claim: 9,5 9,21 9,37 9,53 23,5 23,21 23,37 23,53 39,5 39,21 39,37 39,53 55,5 55,21 55,37 55,53 (absolute x 73/87/103/119, y 4997-5045 step 16, base 64,4992). Grep for rand_smuggler across ~/src/void returns 0 matches, so the source does not name rand_smuggler or equate it with smuggler_dungeoneering. Caveat: the file was read from the working tree; git was unavailable, so commit e235f58 was not checked directly (line numbers 53-68 match the claim's listing)."
+checked = "2026-12-08"
+by = "haiku-5.5"

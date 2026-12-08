@@ -1,0 +1,81 @@
+[[checks]]
+fact = "npc-chinchompa"
+claim_hash = "2243069a34"
+result = "ok"
+detail = "Void piscatoris_hunter_area.npc-spawns.toml lines 29-39 are the 11 chinchompa rows inside the square. World (x,z) minus (2304,3584) gives the claimed local tiles: l29 (2314,3596)->10,12; l30 (2316,3606)->12,22; l31 (2320,3599)->16,15; l32 (2321,3611)->17,27; l33 (2330,3622)->26,38; l34 (2332,3626)->28,42; l35 (2334,3591)->30,7; l36 (2339,3593)->35,9; l37 (2339,3615)->35,31; l38 (2341,3618)->37,34; l39 (2342,3590)->38,6. Lines 18-28 (z 3534-3569) fall outside the square and are excluded, as the claim says. Numbers checked: count 11 and line numbers 29-39 match. The bounds 2304/2367/3584/3647 are the mapsquare frame and do not appear in the Void file; they are used only for the local conversion. Read from the working tree; e235f58 not re-checked because Bash is disabled. Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-copper-longtail"
+claim_hash = "a720969de0"
+result = "ok"
+detail = "Void piscatoris_hunter_area.npc-spawns.toml lines 3-17 are the 15 copper_longtail rows, all inside the square. World minus (2304,3584) gives the claimed tiles: l3 1,9; l4 3,12; l5 5,9; l6 6,3; l7 9,0; l8 11,3; l9 37,15; l10 37,20; l11 41,17; l12 48,0; l13 50,3; l14 53,0; l15 56,7; l16 58,4; l17 60,7. Numbers checked: count 15 and line numbers 3-17 match. Bounds are the mapsquare frame, not in the Void file. Working tree read; e235f58 not re-checked (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kathy-corkat-piscatoris"
+claim_hash = "7918b45ac0"
+result = "ok"
+detail = "Void piscatoris_hunter_area.npc-spawns.toml line 2 is the only kathy_corkat_piscatoris row: (2357,3640). Minus (2304,3584) gives 53,56, as claimed. Numbers checked: count 1, line 2, tile 53,56 all match. Bounds are the mapsquare frame, not in the Void file. Working tree read; e235f58 not re-checked (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-prickly-kebbit"
+claim_hash = "900db00690"
+result = "ok"
+detail = "Void piscatoris_hunter_area.npc-spawns.toml lines 81-100 are the 20 prickly_kebbit rows, all inside the square. Minus (2304,3584) gives the claimed tiles: l81 3,21; l82 3,22; l83 3,36; l84 3,37; l85 4,58; l86 6,58; l87 15,11; l88 16,11; l89 17,59; l90 17,60; l91 19,30; l92 19,44; l93 20,30; l94 20,44; l95 23,51; l96 24,51; l97 32,47; l98 32,48; l99 38,57; l100 39,57. Numbers checked: count 20 and line numbers 81-100 match. Bounds are the mapsquare frame, not in the Void file. Working tree read; e235f58 not re-checked (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ruby-harvest"
+claim_hash = "a9dab826e9"
+result = "ok"
+detail = "Void piscatoris_hunter_area.npc-spawns.toml lines 65-80 are the 16 ruby_harvest rows inside the square; lines 40-64 fall outside it (z below 3584, e.g. lines 43 and 59 at z 3582/3583). Minus (2304,3584) gives the claimed tiles: l65 4,14; l66 7,27; l67 11,29; l68 12,19; l69 15,13; l70 17,2; l71 17,21; l72 20,10; l73 20,28; l74 22,16; l75 24,14; l76 29,16; l77 30,2; l78 34,7; l79 34,15; l80 38,31. Numbers checked: count 16 and line numbers 65-80 match. Bounds are the mapsquare frame, not in the Void file. Working tree read; e235f58 not re-checked (Bash disabled). Void is later code, so no source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-butterfly-ruby"
+claim_hash = "0fc36a673d"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (read from working tree; not confirmed against e235f58): no row named butterfly_ruby. Lines 65-80 are ruby_harvest rows inside the square, giving local x,z 4,14 7,27 11,29 12,19 15,13 17,2 17,21 20,10 20,28 22,16 24,14 29,16 30,2 34,7 34,15 38,31, all matching the claim. Lines 40-64 are ruby_harvest but outside z 3584-3647. Numbers: 2304, 2367, 3584, 3647 (bounds from spec, not in source, not contradicted); 4,14 7,27 11,29 12,19 15,13 17,2 17,21 20,10 20,28 22,16 24,14 29,16 30,2 34,7 34,15 38,31 (local coords, all match); lines 65-80 (match)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-bird-woodland"
+claim_hash = "64d8d98d50"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (read from working tree; not confirmed against e235f58): no row named hunting_bird_woodland. Lines 3-17 are copper_longtail rows inside the square, giving local x,z 1,9 3,12 5,9 6,3 9,0 11,3 37,15 37,20 41,17 48,0 50,3 53,0 56,7 58,4 60,7, all matching the claim. Numbers: 2304, 2367, 3584, 3647 (bounds from spec, not in source, not contradicted); all 15 local coords match; lines 3-17 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-chinchompa"
+claim_hash = "9efce4143b"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (read from working tree; not confirmed against e235f58): no row named hunting_chinchompa. Lines 29-39 are chinchompa rows inside the square, giving local x,z 10,12 12,22 16,15 17,27 26,38 28,42 30,7 35,9 35,31 37,34 38,6, all matching the claim. Lines 18-28 are chinchompa but outside z 3584-3647. Numbers: 2304, 2367, 3584, 3647 (bounds from spec, not in source, not contradicted); all 11 local coords match; lines 29-39 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-huntingbeast-spiky"
+claim_hash = "340b143945"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (read from working tree; not confirmed against e235f58): no row named huntingbeast_spiky. Lines 81-100 are prickly_kebbit rows inside the square, giving local x,z 3,21 3,22 3,36 3,37 4,58 6,58 15,11 16,11 17,59 17,60 19,30 19,44 20,30 20,44 23,51 24,51 32,47 32,48 38,57 39,57, all matching the claim. Numbers: 2304, 2367, 3584, 3647 (bounds from spec, not in source, not contradicted); all 20 local coords match; lines 81-100 match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swan-boatwoman-2"
+claim_hash = "0925ff3bbe"
+result = "ok"
+detail = "void data/area/kandarin/piscatoris/hunter_area/piscatoris_hunter_area.npc-spawns.toml (read from working tree; not confirmed against e235f58): no row named swan_boatwoman_2. Line 2 is kathy_corkat_piscatoris at world 2357,3640, which is local 53,56 and matches the claim. Numbers: 2304, 2367, 3584, 3647 (bounds from spec, not in source, not contradicted); 53,56 (local, matches); line 2 (matches)."
+checked = "2026-12-08"
+by = "haiku-5.5"

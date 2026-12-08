@@ -1,0 +1,33 @@
+[[checks]]
+fact = "item-bronze-med-helm"
+claim_hash = "9eb594976a"
+result = "ok"
+detail = "289 content/289/maps/o48_152.jm2 line 1 is '0 4 49: bronze_med_helm 1' = one ground spawn at local 0:4,49, matching the claim's count and tile. This is later 289 code only, so it does not settle the May 2011 gap; no Void or wiki source is cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "b8a2cecdac"
+result = "ok"
+detail = "289 content/289/maps/n48_152.jm2 lines 1-6, 9, 12, 13 place 9 rats at 0 21,26 / 27,27 / 27,37 / 29,20 / 31,36 / 32,32 / 39,24 / 41,26 / 44,26, matching the claimed tiles. Void data/quest/members/monkey_madness/gnome_glider_hangar.npc-spawns.toml@e235f58 lines 3-11 hold 9 rat entries; with origin 3072,9728 they are local 27,37 (l3) 31,36 (l4) 32,32 (l5) 21,26 (l6) 27,27 (l7) 41,26 (l8) 44,26 (l9) 39,24 (l10) 29,20 (l11), matching the claim. Numbers: 289 count 9 = 9 rats found; Void count 9 = 9 found; delay not in this claim. Mapsquare bounds 3072-3135 / 9728-9791 are the header definition (48*64=3072, 152*64=9728), not in these sources; all listed coordinates fall inside them. 289 and Void are later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "4e13833d60"
+result = "ok"
+detail = "289 content/289/maps/n48_152.jm2 lines 7, 8, 10, 11 place spiders at 0 38,17 / 39,18 / 40,20 / 40,21, matching the claimed tiles. Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58 lines 37-40 (Draynor Manor Dungeon block) are x,y 3110,9745 / 3111,9746 / 3112,9748 / 3112,9749, which with origin 3072,9728 are local 38,17 / 39,18 / 40,20 / 40,21, matching the claim. Numbers: 289 count 4 = 4 found; Void count 4 = 4 found. Mapsquare bounds are the header definition (not in these sources); all coordinates fall inside them. 289 and Void are later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-oil-can"
+claim_hash = "4231d7d175"
+result = "ok"
+detail = "289 content/289/maps/o48_152.jm2 line 2 is 0 20 27: oil_can 1, matching the ground spawn at 0:20,27. Void data/quest/members/monkey_madness/gnome_glider_hangar.item-spawns.toml@e235f58 line 3 is { id = oil_can, x = 3092, y = 9755, delay = 100 }; with origin 3072,9728 that is local 20,27, and delay = 100 matches the claim. Numbers: 289 count 1 = 1 found; Void count 1 = 1 found; delay 100 = 100 found. Mapsquare bounds are the header definition (not in these sources); the coordinate falls inside them. 289 and Void are later code, judged on content only. The 647 gap in the note is not part of the source claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"

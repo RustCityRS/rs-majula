@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-iron-dragon"
+claim_hash = "41106f0e3e"
+result = "ok"
+detail = "289 content/289/maps/n42_147.jm2 lines 2,3,4,6,7,8,9,11,13,14,15,16,17 give iron_dragon at level 0 in the square: 13 tiles, matching '289 13'. The 13 tiles are 16,23 16,49 17,16 26,12 26,41 26,52 34,16 36,27 42,29 44,51 48,16 50,32 51,42, matching the claim's 289 list. Void data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 has 17 iron_dragon rows in bounds: lines 52-64 (13) and 88-91 (4). Local coords (x-2688, z-9408) match every claimed Void pair, including the line numbers. Numbers checked: 13 (289 count), 17 (Void count), 2688/2751/9408/9471 (square bounds from the mapsquare name, not in the sources; all Void coords fall inside them). Both sources are later code (289 and Void), so this confirms what the code contains, not a May 2011 spawn; the fact stays gap for the 2011 check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-steel-dragon"
+claim_hash = "d308b65429"
+result = "ok"
+detail = "289 content/289/maps/n42_147.jm2 lines 1,5,10,12 give steel_dragon at level 0: 4 tiles, matching '289 4'. The tiles are 14,39 24,27 35,50 38,37, matching the claim. Void data/area/karamja/brimhaven/dungeon/brimhaven_dungeon.npc-spawns.toml@e235f58 has 7 steel_dragon rows in bounds: lines 65-68 and 92-94. Local coords (x-2688, z-9408) give 24,27 (line 65), 14,39 (line 66), 35,50 (line 67), 38,37 (line 68), 14,37 (line 92), 24,29 (line 93), 38,35 (line 94), matching every claimed Void pair. Numbers checked: 4 (289 count), 7 (Void count), 2688/2751/9408/9471 (square bounds from the mapsquare name, not in the sources; all Void coords fall inside them). Both sources are later code (289 and Void), so this confirms what the code contains, not a May 2011 spawn; the fact stays gap for the 2011 check."
+checked = "2026-12-07"
+by = "haiku-5.5"

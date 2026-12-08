@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-mm-warehouse-spider"
+claim_hash = "a0a24ef44b"
+result = "ok"
+detail = "289 content/289/maps/n43_143.jm2 (later code, not dated): mm_warehouse_spider on lines 1,9,17,18,23,28,31,32,33,35,36,37,40,41,42,44,45,46,47,51,52,56 = 22 spawns. Tiles 0 9 37, 0 12 43, 0 15 11, 0 16 35, 0 17 41, 0 18 49 match the claim's listed tiles. Judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-zombie-monkey-large"
+claim_hash = "d26672ee6d"
+result = "ok"
+detail = "289 content/289/maps/n43_143.jm2 (later code, not dated): mm_zombie_monkey_large on lines 3,5,7,16,22 = 0 9 45, 0 11 49, 0 12 39, 0 14 47, 0 17 38. Count 5 and all 5 tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-zombie-monkey-large-guard"
+claim_hash = "539c39707f"
+result = "ok"
+detail = "289 content/289/maps/n43_143.jm2 (later code, not dated): mm_zombie_monkey_large_guard on lines 21,24,29,60,61,62,63 = 0 16 51, 0 17 50, 0 18 50, 0 56 39, 0 56 58, 0 57 41, 0 57 56. Count 7; the six listed tiles plus +1 (0 57 56) match. The note's 647 mismatches are not part of the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mm-zombie-monkey-small"
+claim_hash = "22c95fcb09"
+result = "ok"
+detail = "289 content/289/maps/n43_143.jm2 (later code, not dated): mm_zombie_monkey_small has 29 lines (2,4,6,8,10,11,12,13,14,15,19,20,25,26,27,30,34,38,39,43,48,49,50,53,54,55,57,58,59). First six tiles 0 9 41, 0 9 52, 0 11 53, 0 12 41, 0 12 45, 0 13 36 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mm-ancient-monkey-skull"
+claim_hash = "ef6e7f0ab2"
+result = "ok"
+detail = "289 content/289/maps/o43_143.jm2 (later code, not dated) line 1: '0 17 51: mm_ancient_monkey_skull 1'. Count 1, tile 0:17,51 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "item-monkey-skull"
+claim_hash = "39a3a9c2a1"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.item-spawns.toml line 15 (comment # 11151) is one ground spawn { id = monkey_skull, x = 2769, y = 9203, delay = 200, members = true }. Local 17,51 matches the claimed tile and line 15; delay 200 matches. Count 1 matches. Void is later code. Read from working tree; commit e235f58 not verified. The claim's note that the item name is not in all.obj was not checked against that file and is not part of the checked claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-monkey-zombie-large"
+claim_hash = "2b62a163a8"
+result = "ok"
+detail = "Void data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml lines 108-114: 7 monkey_zombie_large rows, all inside the square. Local tiles (x-2752, y-9152): 16,51 17,50 18,50 56,39 56,42 56,56 56,58, matching the claim. Numbers: count 7 = 7, line range 108-114, all 7 tiles match. 289 n43_143.jm2 has no monkey_zombie_* spawn name. It has mm_zombie_monkey_large_guard on lines 21, 24, 29, 60, 61, 62, 63 at 16,51 17,50 18,50 56,39 56,58 57,41 57,56, matching the claim's 7 rows. The claim's 'ours (647 spawn file): none' note is not in the cited sources and was not checked. Void was read from the working tree, not pinned e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-zombie-medium"
+claim_hash = "0b4d9f4370"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml lines 103-107: 5 monkey_zombie_medium rows inside the square. Local tiles: 9,45 11,49 12,39 14,47 17,38, matching the claim. The Void tunnels file also has monkey_zombie_medium rows, but all have y <= 9147, below the square's z floor of 9152, so they are excluded. 289 n43_143.jm2 has no monkey_zombie_medium name. It has mm_zombie_monkey_large on lines 3, 5, 7, 16, 22 at 9,45 11,49 12,39 14,47 17,38, matching the claim's 5 rows. Numbers: count 5 = 5, line range 103-107, all 5 tiles match. The 'ours' note is not in the cited sources and was not checked. Void was read from the working tree."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monkey-zombie-small"
+claim_hash = "741ca027e2"
+result = "ok"
+detail = "Void ape_atoll.npc-spawns.toml lines 115-143: 29 monkey_zombie_small rows inside the square. Local tiles, in line order: 9,41 9,52 11,53 12,41 12,45 13,36 13,50 13,51 14,39 14,44 16,45 16,49 18,36 18,40 18,47 19,43 30,41 33,48 34,52 38,42 46,44 46,47 46,52 48,44 48,46 48,51 54,49 55,48 55,50. The claim's per-line tiles and the '+9 more' tail (lines 135-143) all match. Numbers: count 29 = 29, line range 115-143 matches. 289 n43_143.jm2 has no monkey_zombie_small name. It has 29 mm_zombie_monkey_small rows (lines 2, 4, 6, 8, 10, 11, 12, 13, 14, 15, 19, 20, 25, 26, 27, 30, 34, 38, 39, 43, 48, 49, 50, 53, 54, 55, 57, 58, 59), and their coordinates match the claim's list. The 'ours' note is not in the cited sources and was not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-ape-atoll"
+claim_hash = "05b29600f3"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml lines 139-160: 22 spider_ape_atoll rows inside the square (Temple of Marimbo Dungeon block, z 9162-9205). Local tiles match the claim's per-line list, including the '+2 more' tail (lines 159-160: 48,10 and 49,46). The other spider_ape_atoll blocks in that file (Ape Atoll Dungeon, Jungle demon lair, Marim) are outside the z range or the x range and are excluded. Numbers: count 22 = 22, line range 139-160 matches. 289 n43_143.jm2 has no spider_ape_atoll name. It has 22 mm_warehouse_spider rows (lines 1, 9, 17, 18, 23, 28, 31, 32, 33, 35, 36, 37, 40, 41, 42, 44, 45, 46, 47, 51, 52, 56), and their coordinates match the claim's list (including 9,37 on line 1). The 'ours' note is not in the cited sources and was not checked. Void was read from the working tree."
+checked = "2026-12-08"
+by = "haiku-5.5"

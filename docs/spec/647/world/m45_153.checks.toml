@@ -1,0 +1,456 @@
+[[checks]]
+fact = "take-blue-dragon-scale"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback Controls - Inventory, 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29): primary click on a ground item is 'Take', no backpack wording. Respawn and full-inventory parts of the note are not in the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-bones"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback Controls - Inventory, 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29): primary click on a ground item is 'Take', no backpack wording. Respawn and full-inventory parts of the note are not in the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-coins"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "kb-controls-inventory (wayback Controls - Inventory, 2010-01-24, 20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki-game-controls-533770 (revid 533770, 2011-04-29): primary click on a ground item is 'Take', no backpack wording. Respawn and full-inventory parts of the note are not in the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-aggressive-black-knight"
+claim_hash = "e34150821f"
+result = "ok"
+detail = "content/289/maps/n45_153.jm2 lines 42 (0 50 30), 55 (0 59 20), 56 (0 63 9) are the only aggressive_black_knight lines. Count 3 and tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon"
+claim_hash = "443434c685"
+result = "ok"
+detail = "content/289/maps/n45_153.jm2 babybluedragon lines 10 (0 12 7), 18 (0 24 4), 24 (0 29 14), 27 (0 31 5), 28 (0 31 16), 33 (0 37 9). Count 6 and all six tiles match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-bat"
+claim_hash = "07d6a44422"
+result = "ok"
+detail = "content/289/maps/n45_153.jm2 bat lines 20 (0 24 40), 23 (0 28 38), 25 (0 29 45), 30 (0 34 36), 31 (0 34 48), 34 (0 39 39), 37 (0 41 34), 38 (0 42 42), 39 (0 45 38). Count 9. The first six tiles match the claim; the remaining three are the +3 in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "46a1e1eb8a"
+result = "ok"
+detail = "289 content/289/maps/n45_153.jm2 line 2: 0 4 44: skeleton_armed. It is the only skeleton_armed row in the file (1 spawn, level 0, local 4,44, matches the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon"
+claim_hash = "a1c8dd830e"
+result = "ok"
+detail = "289 n45_153.jm2 blue_dragon at 0 17 5 (line 14), 0 19 10 (line 15) and 0 24 10 (line 19): count 3, matches '289 3'. Void taverley_dungeon.npc-spawns.toml line 51 (blue_dragon 2899,9802 = 19,10) is the only in-bounds blue_dragon row: count 1, matches 'Void 1'. Line 43 (979,4506) is outside the square. Numbers checked: 3, 1, 17,5, 19,10, 24,10, line 51, 0:. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid"
+claim_hash = "524a548270"
+result = "ok"
+detail = "289 n45_153.jm2 chaos_druid lines 41, 45, 47, 51, 52, 53 = 0:49,56 0:51,54 0:52,60 0:56,54 0:56,60 0:57,57 (6). Void taverley_dungeon.npc-spawns.toml lines 9-14 at x,y 2929/9848, 2931/9846, 2932/9852, 2936/9846, 2936/9852, 2937/9849 = local 49,56 51,54 52,60 56,54 56,60 57,57 (6, in bounds). Numbers checked: 6, 6, 49,56, 51,54, 52,60, 56,54, 56,60, 57,57."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "c82cba93c2"
+result = "ok"
+detail = "289 n45_153.jm2 ghost lines 8, 12, 16, 17, 21, 22, 26, 29, 32, 35, 36, 48, 50, 54 = 14 tiles, including 0:8,57 0:14,57 0:20,27 0:21,56 0:25,59 0:27,26. Void ghost.npc-spawns.toml plain 'ghost' rows in bounds are lines 30 (2900,9819 = 20,27) and 31 (2915,9851 = 35,59), so 2. Numbers checked: 14, 2, 20,27, 35,59, 8,57, 14,57, 21,56, 25,59, 27,26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon"
+claim_hash = "bde5ccd8df"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml (working tree copy): id 'lesser_demon' inside the square only at line 15 (2931,9807 -> local 51,15). Count 1. Lines 16-19 are lesser_demon_2..5, not this id. 289 n45_153.jm2 has exactly 5 lesser_demon entries: lines 40 (46,10), 43 (51,6), 44 (51,15), 46 (52,18), 49 (56,1). Numbers checked: 5, 1, 46, 10, 51, 6, 51, 15, 52, 18, 56, 1, line 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed"
+claim_hash = "229da86969"
+result = "ok"
+detail = "289 n45_153.jm2 skeleton_unarmed lines 1, 3, 4, 5, 6, 7 = 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29: count 6, matching the claimed list. Void skeleton.npc-spawns.toml line 86: skeleton_unarmed at 2886,9816 = 6,24; the only skeleton_unarmed row in the square, count 1. Numbers checked: 289 6, Void 1, tiles, line 86 - all match. Note: 289 line 2 (skeleton_armed at 4,44) is not an unarmed spawn and is correctly excluded."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "5d066dc958"
+result = "ok"
+detail = "289 n45_153.jm2 spider lines 9, 11, 13 = 0 11 42, 0 13 36, 0 16 41: count 3 (the whole file has no other spider). Void spider.npc-spawns.toml lines 162-164: 2891,9834 = 11,42 (line 162); 2893,9828 = 13,36 (line 163); 2896,9833 = 16,41 (line 164); count 3 in the square. Numbers checked: 289 3, Void 3, lines 162-164, tiles - all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-blue-dragon-scale"
+claim_hash = "a50578040f"
+result = "ok"
+detail = "289 o45_153.jm2 blue_dragon_scale lines 1, 3, 4, 10, 14 = 0 22 14, 0 25 9, 0 26 4, 0 28 13, 0 30 17: count 5. Void taverley_dungeon.item-spawns.toml lines 33-37 (blue_dragon_scale, delay = 25): 26,4 line 33; 25,9 line 34; 22,14 line 35; 30,17 line 36; 28,13 line 37. Numbers checked: 289 5, Void 5, delay 25, lines 33-37, tiles - all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "1dbbbf6b20"
+result = "ok"
+detail = "289 o45_153.jm2 bones lines 2, 5, 6, 8, 9, 12, 15, 18, 20, 23-29, 31-33 = 19 entries, including the claimed first six and the 13 listed as +13. Void taverley_dungeon.item-spawns.toml bones rows in the square are lines 15-32 (delay = 100): 18 entries. Each claimed Void tile matches its line: 24,34 l15; 26,31 l17; 26,33 l16; 27,32 l18; 28,2 l32; 30,5 l31; 30,33 l19; 34,4 l30; 37,4 l29; 45,10 l27; 45,12 l28; 46,10 l26; 47,13 l25; 49,15 l24; 50,2 l23; 52,0 l22; 58,0 l20; 58,4 l21. Numbers checked: 289 19, Void 18, delay 100, line numbers - all match. Not part of the claim: 289 has bones at 44,9, 44,12, 46,9 and 55,7 that Void lacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "b12738625a"
+result = "ok"
+detail = "289 o45_153.jm2 coins lines 7, 11, 13, 16, 17, 19, 21, 22, 30 = 9 entries: 27,15; 29,8; 30,11; 32,9; 33,14; 34,57; 37,58; 42,27; 54,42. Void taverley_dungeon.item-spawns.toml coins rows in the square: lines 11-14 and 38-42 (delay = 100), 9 entries. Each claimed Void tile matches its line: 27,15 l40; 29,8 l38; 30,11 l42; 32,9 l39; 33,14 l41; 34,57 l11; 37,58 l12; 42,27 l14; 54,42 l13. Numbers checked: 289 9, Void 9, delay 100, line numbers - all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "e81bb92226"
+result = "ok"
+detail = "wiki-556784 (Taverley Dungeon, revid 556784, 2011-05-16) line 57: 'several spawns of blue dragon scales'. wiki-526060 (Coins, revid 526060, 2011-05-21) line 153: 'There are a few coin spawns in Taverley Dungeon near ghosts.' Both quoted phrases appear verbatim and both revids are before the 2011-05-23 build date. wiki-522510 (Blue dragon scale, revid 522510, 2011-04-14) contains neither quote (lines 20-21 give 12 respawns inside the dungeon and 7 spawns outside), but it does not contradict the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-baby-blue-dragon"
+claim_hash = "c3ab262b6b"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml@e235f58: baby_blue_dragon rows in bounds are line 34 (x 2911, y 9797 = local 31,5) and line 35 (x 2911, y 9808 = local 31,16); count 2. Rows at lines 28 and 30 are outside z 9792-9855. 289 content/289/maps/n45_153.jm2: no baby_blue_dragon; babybluedragon at 0 12 7, 0 24 4, 0 29 14, 0 31 5, 0 31 16, 0 37 9 (6 rows). Numbers checked: 2880-2943, 9792-9855, 2, 31,5, 34, 31,16, 35, 6. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-blue-dragon-1"
+claim_hash = "4c1abb6722"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml@e235f58: baby_blue_dragon_1 rows in bounds are line 31 (x 2892, y 9799 = local 12,7) and line 33 (x 2909, y 9806 = local 29,14); count 2. Rows at line 28 (2895,9769) and the other baby_blue_dragon_1 rows are outside z 9792-9855. 289 n45_153.jm2: no baby_blue_dragon_1; babybluedragon at 6 tiles as listed (0 12 7, 0 24 4, 0 29 14, 0 31 5, 0 31 16, 0 37 9). Numbers checked: 2, 12,7, 29,14, lines 31 and 33, 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-baby-blue-dragon-2"
+claim_hash = "a9e2788aa1"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml@e235f58: baby_blue_dragon_2 rows in bounds are line 32 (x 2904, y 9796 = local 24,4) and line 36 (x 2917, y 9801 = local 37,9); count 2. Line 30 (2900,9764) is outside z bounds. 289 n45_153.jm2: no baby_blue_dragon_2; babybluedragon at 6 tiles as listed. Numbers checked: 2, 24,4, 37,9, lines 32 and 36, 6 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon2"
+claim_hash = "e9acdaddbd"
+result = "ok"
+detail = "289 n45_153.jm2: no spawn named babybluedragon2; rows are named babybluedragon at 0 12 7, 0 24 4, 0 29 14, 0 31 5, 0 31 16, 0 37 9 (6 rows). Void taverley_dungeon.npc-spawns.toml@e235f58: no babybluedragon2 row; rows named baby_blue_dragon_1 in bounds at line 31 (local 12,7) and line 33 (local 29,14). All statements in the claim match. The 'ours' note was not part of the checked claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-babybluedragon3"
+claim_hash = "db0c25b1b0"
+result = "ok"
+detail = "289 n45_153.jm2: no spawn named babybluedragon3; rows are named babybluedragon at 6 tiles (0 12 7, 0 24 4, 0 29 14, 0 31 5, 0 31 16, 0 37 9). Void taverley_dungeon.npc-spawns.toml@e235f58: no babybluedragon3 row; rows named baby_blue_dragon_2 in bounds at line 32 (local 24,4) and line 36 (local 37,9). All statements in the claim match. The 'ours' note was not part of the checked claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight-1"
+claim_hash = "1a4d8418e5"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/dungeon/black_knight_base.npc-spawns.toml@e235f58: black_knight_1 rows in bounds are line 44 (x 2939, y 9812 = local 59,20) and line 45 (x 2943, y 9801 = local 63,9); count 2. All other black_knight_1 rows have z 9677-9710, outside the square. 289 n45_153.jm2: no black_knight_1; aggressive_black_knight at 0 50 30 (line 42), 0 59 20 (line 55), 0 63 9 (line 56) = 3 rows. Numbers checked: 2, 59,20, 63,9, lines 44 and 45, 3 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon3"
+claim_hash = "8b1883602b"
+result = "ok"
+detail = "289 n45_153.jm2: no blue_dragon3; blue_dragon at 0 17 5 (line 14), 0 19 10 (line 15), 0 24 10 (line 19) = 3 rows. Void taverley_dungeon.npc-spawns.toml@e235f58: no blue_dragon3 row; blue_dragon_purple in bounds at line 50 (x 2897, y 9797 = local 17,5), the only in-bounds row with that name. Numbers checked: 3 rows, 17,5, 19,10, 24,10, line 50. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon4"
+claim_hash = "2c79c51dbd"
+result = "ok"
+detail = "289 n45_153.jm2: no blue_dragon4; blue_dragon at 0 17 5 (line 14), 0 19 10 (line 15), 0 24 10 (line 19) = 3 rows. Void taverley_dungeon.npc-spawns.toml@e235f58: no blue_dragon4 row; blue_dragon_turquoise in bounds at line 52 (x 2904, y 9802 = local 24,10). Numbers checked: 3 rows, 24,10, line 52. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-purple"
+claim_hash = "8fd57278a5"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml@e235f58: blue_dragon_purple in bounds at line 50 (x 2897, y 9797 = local 17,5); count 1 (line 41 is at x 967, outside the square). 289 n45_153.jm2: no blue_dragon_purple; blue_dragon at 0 17 5, 0 19 10, 0 24 10 = 3 rows. Numbers checked: 1, 17,5, line 50, 3 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blue-dragon-turquoise"
+claim_hash = "98c66781a5"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml@e235f58: blue_dragon_turquoise in bounds at line 52 (x 2904, y 9802 = local 24,10); count 1 (line 42 is at x 975, outside the square). 289 n45_153.jm2: no blue_dragon_turquoise; blue_dragon at 0 17 5, 0 19 10, 0 24 10 = 3 rows. Numbers checked: 1, 24,10, line 52, 3 rows. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost2"
+claim_hash = "6423dce98e"
+result = "wrong"
+detail = "Void e235f58 (read from working tree): no spawn named ghost2; Taverley Dungeon rows are named ghost_2 at line 32 (x 2907, z 9818 = local 27,26) and line 33 (x 2909, z 9848 = local 29,56). Count 2 in this square matches. 289 n45_153.jm2: no ghost2 row; rows named ghost at 0 27 26 and 0 29 56 (lines 22, 26). Only the name differs; the tiles match Void's ghost_2."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost3"
+claim_hash = "fa36501b2f"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost3; rows named ghost_3 at line 34 (x 2905, z 9851 = local 25,59) and line 35 (x 2912, z 9820 = local 32,28). Count 2 matches. 289 n45_153.jm2: no ghost3 row; rows named ghost at 0 25 59 (line 21) and 0 32 28 (line 29). Name differs only; tiles match Void's ghost_3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost4"
+claim_hash = "5542d9c9bf"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost4; rows named ghost_4 at line 36 (x 2901, z 9848 = local 21,56) and line 37 (x 2920, z 9818 = local 40,26). Count 2 matches. 289 n45_153.jm2: no ghost4 row; rows named ghost at 0 21 56 (line 17) and 0 40 26 (line 35). Name differs only; tiles match Void's ghost_4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost5"
+claim_hash = "1643575063"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost5; rows named ghost_5 at line 38 (x 2894, z 9849 = local 14,57) and line 39 (x 2936, z 9829 = local 56,37). Count 2 matches. 289 n45_153.jm2: no ghost5 row; rows named ghost at 0 14 57 (line 12) and 0 56 37 (line 50). Name differs only; tiles match Void's ghost_5."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost6"
+claim_hash = "6c7c05a8cd"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost6; rows named ghost_6 at line 40 (x 2888, z 9849 = local 8,57) and line 41 (x 2938, z 9836 = local 58,44). Count 2 matches. 289 n45_153.jm2: no ghost6 row; rows named ghost at 0 8 57 (line 8) and 0 58 44 (line 54). Name differs only; tiles match Void's ghost_6."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost7"
+claim_hash = "15136b1f43"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost7; row named ghost_7 at line 42 (x 2933, z 9838 = local 53,46). Count 1 matches. 289 n45_153.jm2: no ghost7 row; ghost at 0 53 46 (line 48). Name differs only; tile matches Void's ghost_7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost8"
+claim_hash = "b47611dd29"
+result = "wrong"
+detail = "Void e235f58 (working tree): no spawn named ghost8; row named ghost_8 at line 43 (x 2920, z 9848 = local 40,56). Count 1 matches. 289 n45_153.jm2: no ghost8 row; ghost at 0 40 56 (line 36). Name differs only; tile matches Void's ghost_8."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-2"
+claim_hash = "79459161ce"
+result = "ok"
+detail = "Void e235f58 (working tree) ghost.npc-spawns.toml: ghost_2 rows at line 32 (2907,9818 = local 27,26) and line 33 (2909,9848 = local 29,56), both inside x 2880-2943, z 9792-9855; count 2 matches 'Void 2'. Numbers checked: 2, 27, 26, 29, 56, 32, 33. 289 n45_153.jm2 has 14 ghost rows (lines 8,12,16,17,21,22,26,29,32,35,36,48,50,54) and no ghost_2, matching the claim's list."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-3"
+claim_hash = "76c06e0b6a"
+result = "ok"
+detail = "Void e235f58 (working tree) ghost.npc-spawns.toml: ghost_3 rows at line 34 (2905,9851 = local 25,59) and line 35 (2912,9820 = local 32,28), both inside the square; count 2 matches. Numbers checked: 2, 25, 59, 32, 28, 34, 35. 289 n45_153.jm2 has the 14 ghost rows listed and no ghost_3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-4"
+claim_hash = "28a52fb6b5"
+result = "ok"
+detail = "Void e235f58 (working tree) ghost.npc-spawns.toml: ghost_4 rows at line 36 (2901,9848 = local 21,56) and line 37 (2920,9818 = local 40,26), both inside the square; count 2 matches. Numbers checked: 2, 21, 56, 40, 26, 36, 37. 289 n45_153.jm2 has the 14 ghost rows listed and no ghost_4."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-5"
+claim_hash = "6b28bc1b50"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml lines 38-39 (ghost_5 at 2894,9849 and 2936,9829; Taverley Dungeon section) fall in the square and give local 14,57 and 56,37. Count 2 matches. Square bounds 2880-2943 / 9792-9855 are 64x45 and 64x153. Read from working tree ~/src/void, not diffed against pinned e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-6"
+claim_hash = "2c633f0b02"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml lines 40-41 (ghost_6 at 2888,9849 and 2938,9836) give local 8,57 and 58,44. Count 2 matches. Other ghost_6 rows (lines 14, 15, 59) are outside the square. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-7"
+claim_hash = "830508510d"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml line 42 (ghost_7 at 2933,9838) gives local 53,46. Count 1 matches. Other ghost_7 rows (lines 16, 17, 28, 60) are outside the square. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-8"
+claim_hash = "06cb0f7d1d"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml line 43 (ghost_8 at 2920,9848) gives local 40,56. Count 1 matches. Other ghost_8 rows (lines 18, 19, 54, 61) are outside the square. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-bat"
+claim_hash = "0430fac4e6"
+result = "ok"
+detail = "Void data/entity/npc/animal/bat/bat.npc-spawns.toml lines 128-136 (giant_bat under 11673 Taverley Dungeon) give local 24,40 / 28,38 / 29,45 / 34,36 / 34,48 / 39,39 / 41,34 / 42,42 / 45,38. Count 9 matches. No other giant_bat rows fall in the square. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-2"
+claim_hash = "fb8555c5cb"
+result = "ok"
+detail = "Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 16 (lesser_demon_2 at 2932,9810) gives local 52,18. Count 1 matches. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-3"
+claim_hash = "5dd3e958dc"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 17 (lesser_demon_3 at 2926,9802) gives local 46,10. Count 1 matches. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4"
+claim_hash = "be5afa9ecf"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml line 18 (lesser_demon_4 at 2931,9798) gives local 51,6. Count 1 matches. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4694"
+claim_hash = "e0a39f45ac"
+result = "ok"
+detail = "289 content/289/maps/n45_153.jm2 has lesser_demon at 0:46,10 / 0:51,6 / 0:51,15 / 0:52,18 / 0:56,1 (5 rows) and no lesser_demon_4694 name. Void grep over ~/src/void/data finds no lesser_demon_4694 or lesser_demon_4695. Void taverley_dungeon.npc-spawns.toml line 16 has lesser_demon_2 at 52,18. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4695"
+claim_hash = "00bfc3dd8d"
+result = "ok"
+detail = "289 n45_153.jm2 has the same 5 lesser_demon rows and no lesser_demon_4695 name. Void grep finds no lesser_demon_4695. Void taverley_dungeon.npc-spawns.toml line 17 has lesser_demon_3 at 46,10. Working tree only, not diffed against e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4696"
+claim_hash = "a10a40aaca"
+result = "ok"
+detail = "289 content/289/maps/n45_153.jm2 (full 56-row file read): no row named lesser_demon_4696; lesser_demon rows at 0 46 10, 0 51 6, 0 51 15, 0 52 18, 0 56 1 (5 rows). Void data/area/asgarnia/taverley/dungeon/taverley_dungeon.npc-spawns.toml line 18 is lesser_demon_4 at 2931,9798 = local 51,6; no lesser_demon_4696 row. Numbers checked: 5, 46,10, 51,6, 51,15, 52,18, 56,1, line 18. Bounds 2880-2943/9792-9855 are not stated in either source; they follow from the square name n45_153 (45x64, 153x64) and the Void tiles lie inside them. Read from the working tree, not the @e235f58 commit."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-4697"
+claim_hash = "8b610bf694"
+result = "ok"
+detail = "289 content/289/maps/n45_153.jm2 (full file): no row named lesser_demon_4697; lesser_demon rows at 0 46 10, 0 51 6, 0 51 15, 0 52 18, 0 56 1 (5 rows). Void taverley_dungeon.npc-spawns.toml line 19 is lesser_demon_5 at 2936,9793 = local 56,1; no lesser_demon_4697 row. Numbers checked: 5, 56,1, line 19. Bounds derived from square name n45_153, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lesser-demon-5"
+claim_hash = "33d462b0ae"
+result = "ok"
+detail = "Void taverley_dungeon.npc-spawns.toml: lesser_demon_5 appears once in the file, line 19, at 2936,9793 = local 56,1, inside the square. 289 content/289/maps/n45_153.jm2 (full file): no row named lesser_demon_5; lesser_demon rows at 0 46 10, 0 51 6, 0 51 15, 0 52 18, 0 56 1 (5 rows). Numbers checked: 1, 56,1, line 19, 5. Bounds derived from square name n45_153, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet"
+claim_hash = "434fe4abe1"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml: skeleton_helmet in the square at line 84 (2885,9823 = local 5,31) and line 85 (2886,9812 = local 6,20); other skeleton_helmet rows (lines 63, 67) are outside the bounds; a whole-data grep found no other in-square skeleton_helmet. 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_helmet; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 2, 5,31, 6,20, 6 rows, lines 84, 85. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "e359e3499c"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: skeleton_mace_shield in the square only at line 82 (2884,9836 = local 4,44); lines 54, 64, 68, 71 are outside the bounds. 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_mace_shield; the only skeleton_armed row is line 2, 0 4 44 (1 row). Numbers checked: 1, 4,44, line 82, 1 row. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield"
+claim_hash = "08b2d554b7"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: skeleton_shield in the square at line 81 (2882,9826 = local 2,34) and line 83 (2885,9819 = local 5,27); lines 52 and 69 are outside the bounds (2 in square). 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_shield; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 2, 2,34, 5,27, line 81, line 83, 6 rows. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet"
+claim_hash = "f1d11dc224"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: skeleton_shield_helmet in the square only at line 87 (2887,9821 = local 7,29); line 66 is outside the bounds. skeleton_shield_helmet_1 rows (lines 59, 61, 73, 76, 79) are a different id. 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_shield_helmet; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 1, 7,29, line 87, 6 rows. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive2"
+claim_hash = "e4f6c5fb67"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: no row named skeleton_unagressive2 anywhere in the file; skeleton_helmet rows in the square at line 84 (local 5,31) and line 85 (local 6,20). 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_unagressive2; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 5,31, 6,20, lines 84, 85, 6 rows. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed3"
+claim_hash = "c54854c61b"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: no row named skeleton_unarmed3; skeleton_unarmed in the square only at line 86 (2886,9816 = local 6,24). Other skeleton_unarmed_1 rows (lines 57, 60, 75, 78) are a different id and outside the bounds. 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_unarmed3; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 6,24, line 86, 6 rows, 1 row. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed4"
+claim_hash = "b6c0c15068"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml: no row named skeleton_unarmed4; skeleton_shield rows in the square at line 81 (local 2,34) and line 83 (local 5,27). 289 content/289/maps/n45_153.jm2 (full file): no row named skeleton_unarmed4; skeleton_unarmed rows at 0 2 34, 0 5 27, 0 5 31, 0 6 20, 0 6 24, 0 7 29 (6 rows). Numbers checked: 2,34, 5,27, lines 81, 83, 6 rows. Bounds derived from square name, not stated in sources. Read from the working tree, not @e235f58."
+checked = "2026-12-08"
+by = "haiku-5.5"

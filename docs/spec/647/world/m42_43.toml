@@ -100,9 +100,104 @@ kind = "289"
 ref = "content/289/maps/n42_43.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-apmeken-monkey-target-multi"
 kind = "void"
-ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58 (+1 more)"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bird-green"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jungle-spider-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kruk"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-bird-blue"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-snake"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-jungle-spider"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-kruk"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-monkey-child"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-monkeys-aunt"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-monkeys-uncle"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-ravine-archer"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-warehouse-spider"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-monkey-archer-ape-atoll-2"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-child-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-monkey-knife-fighter-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-snake-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58 (+1 more: data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml)"
+
+[[sources]]
+id = "void-npc-the-monkeys-aunt-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-the-monkeys-uncle-ape-atoll"
+kind = "void"
+ref = "data/area/kandarin/ape_atoll/ape_atoll.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "area-multiway"
@@ -195,190 +290,209 @@ impl = "content/647/maps/l42_43.jm2:1"
 [[facts]]
 id = "npc-apmeken-monkey-target-multi"
 section = "spawns"
-claim = "Spawns of apmeken_monkey_target_multi: 647 file 6. Tiles (level:x,z): 647 [0:61,44 0:61,47 0:63,49 1:61,46 1:62,49 2:60,47]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named apmeken_monkey_target_multi. Void's spawn rows for this square have no row named apmeken_monkey_target_multi; it has rows named monkey_knife_fighter_ape_atoll (not apmeken_monkey_target_multi) at Void local x,z (level: prefix only where the Void row has a level field) [61,44 (line 11) 61,47 (line 12) 63,49 (line 13) 1:61,46 (line 14) 1:62,49 (line 15) 2:60,47 (line 16)]"
+sources = ["s289-n", "void-npc-apmeken-monkey-target-multi"]
 status = "gap"
 see = "npcs/apmeken_monkey_target_multi"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:61,44 0:61,47 0:63,49 1:61,46 1:62,49 2:60,47]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bird-green"
 section = "spawns"
-claim = "Spawns of bird_green: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:6,9 0:10,36 0:35,53]"
-sources = ["void-npc"]
+claim = "Spawns of bird_green inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [6,9 (line 162) 10,36 (line 163) 35,53 (line 164)]. The 289 map file for this square has no spawn named bird_green; it has rows named mm_jungle_bird_blue (not bird_green) at level:x,z [0:6,9 0:10,36 0:35,53] (3 rows in the file)"
+sources = ["s289-n", "void-npc-bird-green"]
 status = "gap"
 see = "npcs/bird_green"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jungle-spider-ape-atoll"
 section = "spawns"
-claim = "Spawns of jungle_spider_ape_atoll: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38]"
-sources = ["void-npc"]
+claim = "Spawns of jungle_spider_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,24 (line 189) 16,17 (line 190) 17,33 (line 191) 26,29 (line 192) 34,38 (line 193)]. The 289 map file for this square has no spawn named jungle_spider_ape_atoll; it has rows named mm_jungle_spider (not jungle_spider_ape_atoll) at level:x,z [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38] (5 rows in the file)"
+sources = ["s289-n", "void-npc-jungle-spider-ape-atoll"]
 status = "gap"
 see = "npcs/jungle_spider_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kruk"
 section = "spawns"
-claim = "Spawns of kruk: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:38,13]"
-sources = ["void-npc"]
+claim = "Spawns of kruk inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [38,13 (line 45)]. The 289 map file for this square has no spawn named kruk; it has rows named mm_kruk (not kruk) at level:x,z [0:38,13] (1 rows in the file)"
+sources = ["s289-n", "void-npc-kruk"]
 status = "gap"
 see = "npcs/kruk"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-bird-blue"
 section = "spawns"
-claim = "Spawns of mm_jungle_bird_blue: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:6,9 0:10,36 0:35,53]; 289 [0:6,9 0:10,36 0:35,53]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_bird_blue inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:6,9 0:10,36 0:35,53]"
+sources = ["s289-n", "void-npc-mm-jungle-bird-blue"]
 status = "gap"
 see = "npcs/mm_jungle_bird_blue"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:6,9 0:10,36 0:35,53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-snake"
 section = "spawns"
-claim = "Spawns of mm_jungle_snake: 647 file 6, 289 6. Tiles (level:x,z): 647 [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39]; 289 [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_snake inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 6. Tiles: 289 level:x,z [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39]"
+sources = ["s289-n", "void-npc-mm-jungle-snake"]
 status = "gap"
 see = "npcs/mm_jungle_snake"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 6 at [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-jungle-spider"
 section = "spawns"
-claim = "Spawns of mm_jungle_spider: 647 file 5, 289 5. Tiles (level:x,z): 647 [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38]; 289 [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38]"
-sources = ["s289-n"]
+claim = "Spawns of mm_jungle_spider inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 5. Tiles: 289 level:x,z [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38]"
+sources = ["s289-n", "void-npc-mm-jungle-spider"]
 status = "gap"
 see = "npcs/mm_jungle_spider"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [0:12,24 0:16,17 0:17,33 0:26,29 0:34,38]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-kruk"
 section = "spawns"
-claim = "Spawns of mm_kruk: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:38,13]; 289 [0:38,13]"
-sources = ["s289-n"]
+claim = "Spawns of mm_kruk inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:38,13]"
+sources = ["s289-n", "void-npc-mm-kruk"]
 status = "gap"
 see = "npcs/mm_kruk"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:38,13]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-monkey-child"
 section = "spawns"
-claim = "Spawns of mm_monkey_child: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:55,43]; 289 [0:55,43]"
-sources = ["s289-n"]
+claim = "Spawns of mm_monkey_child inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:55,43]"
+sources = ["s289-n", "void-npc-mm-monkey-child"]
 status = "gap"
 see = "npcs/mm_monkey_child"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:55,43]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-monkeys-aunt"
 section = "spawns"
-claim = "Spawns of mm_monkeys_aunt: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:50,42]; 289 [0:50,42]"
-sources = ["s289-n"]
+claim = "Spawns of mm_monkeys_aunt inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:50,42]"
+sources = ["s289-n", "void-npc-mm-monkeys-aunt"]
 status = "gap"
 see = "npcs/mm_monkeys_aunt"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-monkeys-uncle"
 section = "spawns"
-claim = "Spawns of mm_monkeys_uncle: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:49,41]; 289 [1:49,41]"
-sources = ["s289-n"]
+claim = "Spawns of mm_monkeys_uncle inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:49,41]"
+sources = ["s289-n", "void-npc-mm-monkeys-uncle"]
 status = "gap"
 see = "npcs/mm_monkeys_uncle"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:49,41]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-ravine-archer"
 section = "spawns"
-claim = "Spawns of mm_ravine_archer: 647 file 12, 289 12. Tiles (level:x,z): 647 [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 +6]; 289 [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 +6]"
-sources = ["s289-n"]
+claim = "Spawns of mm_ravine_archer inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 12. Tiles: 289 level:x,z [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 +6]"
+sources = ["s289-n", "void-npc-mm-ravine-archer"]
 status = "gap"
 see = "npcs/mm_ravine_archer"
 impl = "content/647/maps/n42_43.jm2:1"
+note = "ours (647 spawn file, impl): 12 at [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 +6]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-warehouse-spider"
 section = "spawns"
-claim = "Spawns of mm_warehouse_spider: 647 file 4, 289 2. Tiles (level:x,z): 647 [0:46,40 0:61,16 1:46,40 2:61,16]; 289 [1:46,40 2:61,16]"
-sources = ["s289-n"]
+claim = "Spawns of mm_warehouse_spider inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): 289 2. Tiles: 289 level:x,z [1:46,40 2:61,16]"
+sources = ["s289-n", "void-npc-mm-warehouse-spider"]
 status = "gap"
 see = "npcs/mm_warehouse_spider"
 impl = "content/647/maps/n42_43.jm2:1"
-note = "647 spawns not in 289: 0:46,40 0:61,16"
+note = "ours (647 spawn file, impl): 4 at [0:46,40 0:61,16 1:46,40 2:61,16]; 647 spawns not in 289: 0:46,40 0:61,16"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-archer-ape-atoll-2"
 section = "spawns"
-claim = "Spawns of monkey_archer_ape_atoll_2: 647 file 0, Void 12. Tiles (level:x,z): 647 none; Void [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 +6]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_archer_ape_atoll_2 inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 12. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [25,1 (line 59) 25,3 (line 60) 25,5 (line 61) 25,7 (line 62) 25,9 (line 63) 27,11 (line 64) 39,11 (line 65) 41,1 (line 66) 41,3 (line 67) 41,5 (line 68) 41,7 (line 69) 41,9 (line 70)]. The 289 map file for this square has no spawn named monkey_archer_ape_atoll_2; it has rows named mm_ravine_archer (not monkey_archer_ape_atoll_2) at level:x,z [0:25,1 0:25,3 0:25,5 0:25,7 0:25,9 0:27,11 0:39,11 0:41,1 0:41,3 0:41,5 0:41,7 0:41,9] (12 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-archer-ape-atoll-2"]
 status = "gap"
 see = "npcs/monkey_archer_ape_atoll_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-child-ape-atoll"
 section = "spawns"
-claim = "Spawns of monkey_child_ape_atoll: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:55,43]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_child_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [55,43 (line 50)]. The 289 map file for this square has no spawn named monkey_child_ape_atoll; it has rows named mm_monkey_child (not monkey_child_ape_atoll) at level:x,z [0:55,43] (1 rows in the file)"
+sources = ["s289-n", "void-npc-monkey-child-ape-atoll"]
 status = "gap"
 see = "npcs/monkey_child_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-monkey-knife-fighter-ape-atoll"
 section = "spawns"
-claim = "Spawns of monkey_knife_fighter_ape_atoll: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:61,44 0:61,47 0:63,49 1:61,46 1:62,49 2:60,47]"
-sources = ["void-npc"]
+claim = "Spawns of monkey_knife_fighter_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [61,44 (line 11) 61,47 (line 12) 63,49 (line 13) 1:61,46 (line 14) 1:62,49 (line 15) 2:60,47 (line 16)]. The 289 map file for this square has no spawn named monkey_knife_fighter_ape_atoll"
+sources = ["s289-n", "void-npc-monkey-knife-fighter-ape-atoll"]
 status = "gap"
 see = "npcs/monkey_knife_fighter_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-snake-ape-atoll"
 section = "spawns"
-claim = "Spawns of snake_ape_atoll: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39]"
-sources = ["void-npc"]
+claim = "Spawns of snake_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,10 (line 205) 14,28 (line 206) 15,17 (line 207) 27,30 (line 208) 36,35 (line 209) 39,39 (line 210)]. The 289 map file for this square has no spawn named snake_ape_atoll; it has rows named mm_jungle_snake (not snake_ape_atoll) at level:x,z [0:13,10 0:14,28 0:15,17 0:27,30 0:36,35 0:39,39] (6 rows in the file)"
+sources = ["s289-n", "void-npc-snake-ape-atoll"]
 status = "gap"
 see = "npcs/snake_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-ape-atoll"
 section = "spawns"
-claim = "Spawns of spider_ape_atoll: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:46,40 0:61,16 1:46,40 2:61,16]"
-sources = ["void-npc"]
+claim = "Spawns of spider_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [46,40 (spider.npc-spawns.toml:81) 61,16 (spider.npc-spawns.toml:82) 1:46,40 (ape_atoll.npc-spawns.toml:145) 2:61,16 (ape_atoll.npc-spawns.toml:146)]. The 289 map file for this square has no spawn named spider_ape_atoll; it has rows named mm_warehouse_spider (not spider_ape_atoll) at level:x,z [1:46,40 2:61,16] (2 rows in the file)"
+sources = ["s289-n", "void-npc-spider-ape-atoll"]
 status = "gap"
 see = "npcs/spider_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-the-monkeys-aunt-ape-atoll"
 section = "spawns"
-claim = "Spawns of the_monkeys_aunt_ape_atoll: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,42]"
-sources = ["void-npc"]
+claim = "Spawns of the_monkeys_aunt_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,42 (line 52)]. The 289 map file for this square has no spawn named the_monkeys_aunt_ape_atoll; it has rows named mm_monkeys_aunt (not the_monkeys_aunt_ape_atoll) at level:x,z [0:50,42] (1 rows in the file)"
+sources = ["s289-n", "void-npc-the-monkeys-aunt-ape-atoll"]
 status = "gap"
 see = "npcs/the_monkeys_aunt_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-the-monkeys-uncle-ape-atoll"
 section = "spawns"
-claim = "Spawns of the_monkeys_uncle_ape_atoll: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:49,41]"
-sources = ["void-npc"]
+claim = "Spawns of the_monkeys_uncle_ape_atoll inside this mapsquare (world x 2688-2751, z 2752-2815; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:49,41 (line 51)]. The 289 map file for this square has no spawn named the_monkeys_uncle_ape_atoll; it has rows named mm_monkeys_uncle (not the_monkeys_uncle_ape_atoll) at level:x,z [1:49,41] (1 rows in the file)"
+sources = ["s289-n", "void-npc-the-monkeys-uncle-ape-atoll"]
 status = "gap"
 see = "npcs/the_monkeys_uncle_ape_atoll"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

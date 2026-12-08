@@ -1,0 +1,65 @@
+[[checks]]
+fact = "npc-eagle"
+claim_hash = "650347e19e"
+result = "ok"
+detail = "Void data/quest/members/eagles_peak/eagels_peak.npc-spawns.toml (ref e235f58, working-tree copy read; no Bash to confirm commit). Rows with id 'eagle' are lines 13-16: (2319,3477) = local 15,21; (2323,3485) = 19,29; (2334,3485) = 30,29; (2334,3495) = 30,39. Count 4, all inside x 2304-2367 / z 3456-3519. No level fields on these rows. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ferret"
+claim_hash = "599870f26d"
+result = "ok"
+detail = "Void eagels_peak.npc-spawns.toml (ref e235f58) lines 4-12, id 'ferret', nine rows, all inside the square. Local x,z from world x-2304, z-3456: (2305,3516) 1,60 line 4; (2309,3515) 5,59 line 5; (2311,3506) 7,50 line 6; (2311,3519) 7,63 line 7; (2313,3510) 9,54 line 8; (2316,3500) 12,44 line 9; (2316,3511) 12,55 line 10; (2317,3505) 13,49 line 11; (2319,3518) 15,62 line 12. Count 9, matches the claim. No level fields. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-piscatoris"
+claim_hash = "709982effa"
+result = "ok"
+detail = "Void eagels_peak.npc-spawns.toml (ref e235f58) line 3: { id = musician_piscatoris, x = 2363, y = 3492, direction = WEST, members = true }. Local 59,36 (2363-2304, 3492-3456). Count 1, inside the square. No level field. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-nickolaus-2"
+claim_hash = "a861dd2ade"
+result = "ok"
+detail = "Void eagels_peak.npc-spawns.toml (ref e235f58) line 18: { id = nickolaus_2, x = 2318, y = 3503, members = true }. Local 14,47 (2318-2304, 3503-3456). Count 1, inside the square. No level field. Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-eagle-winged"
+claim_hash = "245cb5d476"
+result = "ok"
+detail = "Void eagles_peak.npc-spawns.toml@e235f58 (26-line file, read in full). No row has id eagle_winged. Rows with id eagle sit at file lines 13-16: (2319,3477) (2323,3485) (2334,3485) (2334,3495). Local x,z from the square origin (2304,3456): [15,21] [19,29] [30,29] [30,39], matching the claim. No eagle row has a level field, so no level prefix is needed. Numbers: 2304/3456 = 36*64 and 54*64 (square origin); 2367/3519 = origin+63 (square bounds, from the square definition, not in the source file); all four rows fall inside the bounds; line numbers 13, 14, 15, 16 match; local coords 15,21 / 19,29 / 30,29 / 30,39 match. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-eaglepeak-nickolaus-campsite"
+claim_hash = "99cdeed32d"
+result = "ok"
+detail = "Void eagles_peak.npc-spawns.toml@e235f58, file line 18: { id = nickolaus_2, x = 2318, y = 3503, members = true }. No row has id eaglepeak_nickolaus_campsite. Local coords: 2318-2304 = 14, 3503-3456 = 47, giving [14,47] as claimed. No level field on that row, so no level prefix. Numbers: line 18, 14, 47 match; bounds 2304-2367 / 3456-3519 are the square definition (36*64, 54*64, origin+63), not in the file; the row lies inside them. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-hunting-ferret"
+claim_hash = "a2abe76fe1"
+result = "ok"
+detail = "Void eagles_peak.npc-spawns.toml@e235f58: no row has id hunting_ferret. Nine rows have id ferret at file lines 4-12, converting to local [x,z] from origin (2304,3456): line 4 (2305,3516)->[1,60]; line 5 (2309,3515)->[5,59]; line 6 (2311,3506)->[7,50]; line 7 (2311,3519)->[7,63]; line 8 (2313,3510)->[9,54]; line 9 (2316,3500)->[12,44]; line 10 (2316,3511)->[12,55]; line 11 (2317,3505)->[13,49]; line 12 (2319,3518)->[15,62]. All match the claim's lines and coordinates. No ferret row has a level field. Numbers: lines 4-12 and all 18 local coordinates match; bounds are the square definition (origin 2304,3456; max 2367,3519), and every row lies inside them. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-eagles-peak"
+claim_hash = "99fda3baf4"
+result = "ok"
+detail = "Void eagles_peak.npc-spawns.toml@e235f58, file line 3: { id = musician_piscatoris, x = 2363, y = 3492, direction = WEST, members = true }. No row has id rest_musician_eagles_peak. Local coords: 2363-2304 = 59, 3492-3456 = 36, giving [59,36] as claimed. The row has no level field. Numbers: line 3, 59, 36 match; bounds are the square definition (origin 2304,3456; max 2367,3519), and the row lies inside them. Void is later code, judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

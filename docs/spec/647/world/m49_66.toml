@@ -55,18 +55,54 @@ kind = "cache"
 ref = "loc:crystal_inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-cockroach-drone"
 kind = "void"
 ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
 
-[[facts]]
-id = "area-wilderness"
-section = "areas"
-claim = "Wilderness: levels 89-96 on 4096 tile(s) of the ground floor strip (level = (z - zone start z)/8 + 1), per our wilderness_zones table."
-status = "unknown"
-impl = "content/647/scripts/areas/area_wilderness/configs/wilderness_zones.dbrow:1"
-needs = "a May 2011 source (wiki Wilderness revision or recording) for where the wilderness level starts and ends on this square; the zone table is our script, not the cache"
-sources = []
+[[sources]]
+id = "void-npc-cockroach-soldier"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-cockroach-worker"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mugger-stronghold-of-player-safety"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mugger-stronghold-of-player-safety-2"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-cockroach-large"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-cockroach-medium"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-cockroach-small"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-mugger1"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-sops-mugger2"
+kind = "void"
+ref = "data/area/misthalin/barbarian_village/stronghold_of_player_safety/stronghold_of_player_safety.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-incarceration"
@@ -133,94 +169,104 @@ impl = "content/647/maps/l49_66.jm2:1"
 [[facts]]
 id = "npc-cockroach-drone"
 section = "spawns"
-claim = "Spawns of cockroach_drone: 647 file 0, Void 51. Tiles (level:x,z): 647 none; Void [1:6,16 1:7,7 1:7,12 1:9,17 1:10,6 1:10,11 +45]"
-sources = ["void-npc"]
+claim = "Spawns of cockroach_drone inside this mapsquare (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares): Void 51. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:6,16 (line 10) 1:7,7 (line 11) 1:7,12 (line 12) 1:9,17 (line 13) 1:10,6 (line 14) 1:10,11 (line 15) 1:10,16 (line 16) 1:23,11 (line 17) 1:23,16 (line 18) 1:24,6 (line 19) 1:27,5 (line 20) 1:27,11 (line 21) 1:27,16 (line 22) 2:5,35 (line 23) 2:5,41 (line 24) 2:5,45 (line 25) 2:6,26 (line 26) 2:6,31 (line 27) 2:9,27 (line 28) 2:9,31 (line 29) +31 more]"
+sources = ["void-npc-cockroach-drone"]
 status = "gap"
 see = "npcs/cockroach_drone"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cockroach-soldier"
 section = "spawns"
-claim = "Spawns of cockroach_soldier: 647 file 0, Void 22. Tiles (level:x,z): 647 none; Void [0:13,25 0:18,44 0:24,15 0:24,25 0:24,38 0:24,51 +16]"
-sources = ["void-npc"]
+claim = "Spawns of cockroach_soldier inside this mapsquare (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares): Void 22. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,25 (line 93) 18,44 (line 94) 24,15 (line 95) 24,25 (line 96) 24,38 (line 97) 24,51 (line 98) 36,33 (line 99) 36,43 (line 100) 37,25 (line 101) 1:24,47 (line 102) 1:31,52 (line 103) 1:38,52 (line 104) 2:37,44 (line 105) 2:40,23 (line 106) 2:40,33 (line 107) 2:51,30 (line 108) 2:54,10 (line 109) 2:55,23 (line 110) 3:11,51 (line 111) 3:16,55 (line 112) +2 more]"
+sources = ["void-npc-cockroach-soldier"]
 status = "gap"
 see = "npcs/cockroach_soldier"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-cockroach-worker"
 section = "spawns"
-claim = "Spawns of cockroach_worker: 647 file 0, Void 32. Tiles (level:x,z): 647 none; Void [1:7,22 1:8,35 1:8,40 1:8,46 1:9,51 1:14,47 +26]"
-sources = ["void-npc"]
+claim = "Spawns of cockroach_worker inside this mapsquare (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares): Void 32. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:7,22 (line 61) 1:8,35 (line 62) 1:8,40 (line 63) 1:8,46 (line 64) 1:9,51 (line 65) 1:14,47 (line 66) 1:15,6 (line 67) 1:15,21 (line 68) 1:15,33 (line 69) 1:16,41 (line 70) 1:18,12 (line 71) 1:18,27 (line 72) 1:23,40 (line 73) 1:24,35 (line 74) 1:26,22 (line 75) 2:37,10 (line 76) 2:40,16 (line 77) 2:53,7 (line 78) 3:1,23 (line 79) 3:2,47 (line 80) +12 more]"
+sources = ["void-npc-cockroach-worker"]
 status = "gap"
 see = "npcs/cockroach_worker"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mugger-stronghold-of-player-safety"
 section = "spawns"
-claim = "Spawns of mugger_stronghold_of_player_safety: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [2:5,6 2:5,13 2:8,17 2:9,11]"
-sources = ["void-npc"]
+claim = "Spawns of mugger_stronghold_of_player_safety inside this mapsquare (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:5,6 (line 115) 2:5,13 (line 116) 2:8,17 (line 117) 2:9,11 (line 118)]"
+sources = ["void-npc-mugger-stronghold-of-player-safety"]
 status = "gap"
 see = "npcs/mugger_stronghold_of_player_safety"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mugger-stronghold-of-player-safety-2"
 section = "spawns"
-claim = "Spawns of mugger_stronghold_of_player_safety_2: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [2:5,4 2:5,11 2:5,15 2:6,17 2:8,6]"
-sources = ["void-npc"]
+claim = "Spawns of mugger_stronghold_of_player_safety_2 inside this mapsquare (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2:5,4 (line 119) 2:5,11 (line 120) 2:5,15 (line 121) 2:6,17 (line 122) 2:8,6 (line 123)]"
+sources = ["void-npc-mugger-stronghold-of-player-safety-2"]
 status = "gap"
 see = "npcs/mugger_stronghold_of_player_safety_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-sops-cockroach-large"
 section = "spawns"
-claim = "Spawns of sops_cockroach_large: 647 file 22. Tiles (level:x,z): 647 [0:13,25 0:18,44 0:24,15 0:24,25 0:24,38 0:24,51 +16]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_cockroach_large; it has rows named cockroach_soldier (not sops_cockroach_large) at Void local x,z (level: prefix only where the Void row has a level field) [13,25 (line 93) 18,44 (line 94) 24,15 (line 95) 24,25 (line 96) 24,38 (line 97) 24,51 (line 98) 36,33 (line 99) 36,43 (line 100) 37,25 (line 101) 1:24,47 (line 102) 1:31,52 (line 103) 1:38,52 (line 104) 2:37,44 (line 105) 2:40,23 (line 106) 2:40,33 (line 107) 2:51,30 (line 108) 2:54,10 (line 109) 2:55,23 (line 110) 3:11,51 (line 111) 3:16,55 (line 112) +2 more]"
+sources = ["void-npc-sops-cockroach-large"]
+status = "gap"
 see = "npcs/sops_cockroach_large"
 impl = "content/647/maps/n49_66.jm2:1"
+note = "ours (647 spawn file, impl): 22 at [0:13,25 0:18,44 0:24,15 0:24,25 0:24,38 0:24,51 +16]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-cockroach-medium"
 section = "spawns"
-claim = "Spawns of sops_cockroach_medium: 647 file 32. Tiles (level:x,z): 647 [1:7,22 1:8,35 1:8,40 1:8,46 1:9,51 1:14,47 +26]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_cockroach_medium; it has rows named cockroach_worker (not sops_cockroach_medium) at Void local x,z (level: prefix only where the Void row has a level field) [1:7,22 (line 61) 1:8,35 (line 62) 1:8,40 (line 63) 1:8,46 (line 64) 1:9,51 (line 65) 1:14,47 (line 66) 1:15,6 (line 67) 1:15,21 (line 68) 1:15,33 (line 69) 1:16,41 (line 70) 1:18,12 (line 71) 1:18,27 (line 72) 1:23,40 (line 73) 1:24,35 (line 74) 1:26,22 (line 75) 2:37,10 (line 76) 2:40,16 (line 77) 2:53,7 (line 78) 3:1,23 (line 79) 3:2,47 (line 80) +12 more]"
+sources = ["void-npc-sops-cockroach-medium"]
+status = "gap"
 see = "npcs/sops_cockroach_medium"
 impl = "content/647/maps/n49_66.jm2:1"
+note = "ours (647 spawn file, impl): 32 at [1:7,22 1:8,35 1:8,40 1:8,46 1:9,51 1:14,47 +26]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-cockroach-small"
 section = "spawns"
-claim = "Spawns of sops_cockroach_small: 647 file 51. Tiles (level:x,z): 647 [1:6,16 1:7,7 1:7,12 1:9,17 1:10,6 1:10,11 +45]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_cockroach_small; it has rows named cockroach_drone (not sops_cockroach_small) at Void local x,z (level: prefix only where the Void row has a level field) [1:6,16 (line 10) 1:7,7 (line 11) 1:7,12 (line 12) 1:9,17 (line 13) 1:10,6 (line 14) 1:10,11 (line 15) 1:10,16 (line 16) 1:23,11 (line 17) 1:23,16 (line 18) 1:24,6 (line 19) 1:27,5 (line 20) 1:27,11 (line 21) 1:27,16 (line 22) 2:5,35 (line 23) 2:5,41 (line 24) 2:5,45 (line 25) 2:6,26 (line 26) 2:6,31 (line 27) 2:9,27 (line 28) 2:9,31 (line 29) +31 more]"
+sources = ["void-npc-sops-cockroach-small"]
+status = "gap"
 see = "npcs/sops_cockroach_small"
 impl = "content/647/maps/n49_66.jm2:1"
+note = "ours (647 spawn file, impl): 51 at [1:6,16 1:7,7 1:7,12 1:9,17 1:10,6 1:10,11 +45]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-mugger1"
 section = "spawns"
-claim = "Spawns of sops_mugger1: 647 file 4. Tiles (level:x,z): 647 [2:5,6 2:5,13 2:8,17 2:9,11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_mugger1; it has rows named mugger_stronghold_of_player_safety (not sops_mugger1) at Void local x,z (level: prefix only where the Void row has a level field) [2:5,6 (line 115) 2:5,13 (line 116) 2:8,17 (line 117) 2:9,11 (line 118)]"
+sources = ["void-npc-sops-mugger1"]
+status = "gap"
 see = "npcs/sops_mugger1"
 impl = "content/647/maps/n49_66.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [2:5,6 2:5,13 2:8,17 2:9,11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-sops-mugger2"
 section = "spawns"
-claim = "Spawns of sops_mugger2: 647 file 5. Tiles (level:x,z): 647 [2:5,4 2:5,11 2:5,15 2:6,17 2:8,6]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3136-3199, z 4224-4287; Void rows outside these bounds belong to other squares) have no row named sops_mugger2; it has rows named mugger_stronghold_of_player_safety_2 (not sops_mugger2) at Void local x,z (level: prefix only where the Void row has a level field) [2:5,4 (line 119) 2:5,11 (line 120) 2:5,15 (line 121) 2:6,17 (line 122) 2:8,6 (line 123)]"
+sources = ["void-npc-sops-mugger2"]
+status = "gap"
 see = "npcs/sops_mugger2"
 impl = "content/647/maps/n49_66.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [2:5,4 2:5,11 2:5,15 2:6,17 2:8,6]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

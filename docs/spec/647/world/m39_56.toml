@@ -90,7 +90,22 @@ kind = "289"
 ref = "content/289/maps/n39_56.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-horror-girlfriend-prequest"
+kind = "void"
+ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-lighthousekeeeper-well"
+kind = "void"
+ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jossik"
+kind = "void"
+ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-larrissa"
 kind = "void"
 ref = "data/area/fremennik_province/lighthouse/lighthouse.npc-spawns.toml@e235f58"
 
@@ -186,37 +201,41 @@ impl = "content/647/maps/l39_56.jm2:1"
 [[facts]]
 id = "npc-horror-girlfriend-prequest"
 section = "spawns"
-claim = "Spawns of horror_girlfriend_prequest: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:12,51]; 289 [0:12,51]"
-sources = ["s289-n"]
+claim = "Spawns of horror_girlfriend_prequest inside this mapsquare (world x 2496-2559, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:12,51]"
+sources = ["s289-n", "void-npc-horror-girlfriend-prequest"]
 status = "gap"
 see = "npcs/horror_girlfriend_prequest"
 impl = "content/647/maps/n39_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:12,51]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-horror-lighthousekeeeper-well"
 section = "spawns"
-claim = "Spawns of horror_lighthousekeeeper_well: 647 file 1, 289 1. Tiles (level:x,z): 647 [1:13,55]; 289 [1:13,55]"
-sources = ["s289-n"]
+claim = "Spawns of horror_lighthousekeeeper_well inside this mapsquare (world x 2496-2559, z 3584-3647; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [1:13,55]"
+sources = ["s289-n", "void-npc-horror-lighthousekeeeper-well"]
 status = "gap"
 see = "npcs/horror_lighthousekeeeper_well"
 impl = "content/647/maps/n39_56.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:13,55]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-jossik"
 section = "spawns"
-claim = "Spawns of jossik: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:13,55]"
-sources = ["void-npc"]
+claim = "Spawns of jossik inside this mapsquare (world x 2496-2559, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:13,55 (line 2)]. The 289 map file for this square has no spawn named jossik; it has rows named horror_lighthousekeeeper_well (not jossik) at level:x,z [1:13,55] (1 rows in the file)"
+sources = ["s289-n", "void-npc-jossik"]
 status = "gap"
 see = "npcs/jossik"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-larrissa"
 section = "spawns"
-claim = "Spawns of larrissa: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:12,51]"
-sources = ["void-npc"]
+claim = "Spawns of larrissa inside this mapsquare (world x 2496-2559, z 3584-3647; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,51 (line 3)]. The 289 map file for this square has no spawn named larrissa; it has rows named horror_girlfriend_prequest (not larrissa) at level:x,z [0:12,51] (1 rows in the file)"
+sources = ["s289-n", "void-npc-larrissa"]
 status = "gap"
 see = "npcs/larrissa"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

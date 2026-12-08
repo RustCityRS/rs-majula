@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-magic-construct-dungeoneering"
+claim_hash = "545fc94e37"
+result = "ok"
+detail = "Void source data/skill/dungeoneering/dungeoneering.npc-spawns.toml (checked in the working tree at ~/src/void, not at commit e235f58; I could not run git show because Bash is disabled in this session). magic_construct_dungeoneering rows with x = 379 and y in 4480-4543 are lines 17 (y 4483), 18 (y 4499), 19 (y 4515) and 20 (y 4531), so the count is 4. Local coordinates by subtracting the square origin (320, 4480): x 379-320 = 59; z 4483-4480 = 3, 4499-4480 = 19, 4515-4480 = 35, 4531-4480 = 51, giving 59,3 / 59,19 / 59,35 / 59,51 as claimed. The rows have no level field, so no level prefix applies. The next magic_construct row is y 4547, outside the square; no other magic_construct rows fall in range. Numbers checked: 4 (count), 320-383 and 4480-4543 (square bounds, from the task header and not stated in the Void file; they only decide which rows count), 379, 4483, 4499, 4515, 4531, 4547, 59, 3, 19, 35, 51, lines 17-20. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-bc-golem-active"
+claim_hash = "56cacf4a83"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (working tree; could not run git to confirm commit e235f58 because Bash is unavailable). No spawn row is named rand_bc_golem_active; grep for rand_bc_golem/bc_golem across ~/src/void finds it only in data/skill/dungeoneering/monster/dungeon_monster.npcs.toml as NPC definitions (rand_bc_golem_broken_arm, _broken_head, _broken_leg, _dormant), not in spawns. Rows at x=379 (local x 59) with y=4483, 4499, 4515, 4531 (local z 3, 19, 35, 51) are at lines 17, 18, 19, 20 and are magic_construct_dungeoneering; none has a level field. Rows at y=4451 and 4547 fall outside the square, consistent with the claim. Numbers checked: 59 = 379-320, 3/19/35/51 = 4483/4499/4515/4531 minus 4480, 4 rows, lines 17-20, x=379 and the y values all match. Square bounds 320/383/4480/4543 are not in the source; they come from the square definition. Void is code, so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

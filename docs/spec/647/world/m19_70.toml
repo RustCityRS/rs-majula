@@ -20,7 +20,47 @@ kind = "cache"
 ref = "loc:ahoy_skeleton_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-black-demon"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-1"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-2"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-3"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-4"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-4702"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-4703"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-4704"
+kind = "void"
+ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-black-demon-4705"
 kind = "void"
 ref = "data/area/wilderness/chaos_tunnels/resource_dungeon/chaos_tunnels_resource_dungeon.npc-spawns.toml@e235f58"
 
@@ -44,85 +84,94 @@ impl = "content/647/maps/l19_70.jm2:1"
 [[facts]]
 id = "npc-black-demon"
 section = "spawns"
-claim = "Spawns of black_demon: 647 file 3, Void 3. Tiles (level:x,z): 647 [0:16,33 0:37,40 0:39,30]; Void [0:16,33 0:37,40 0:39,30]"
-sources = ["void-npc"]
+claim = "Spawns of black_demon inside this mapsquare (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [16,33 (line 8) 37,40 (line 9) 39,30 (line 10)]"
+sources = ["void-npc-black-demon"]
 status = "gap"
 see = "npcs/black_demon"
 impl = "content/647/maps/n19_70.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:16,33 0:37,40 0:39,30]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-demon-1"
 section = "spawns"
-claim = "Spawns of black_demon_1: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:44,27]"
-sources = ["void-npc"]
+claim = "Spawns of black_demon_1 inside this mapsquare (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [44,27 (line 2)]"
+sources = ["void-npc-black-demon-1"]
 status = "gap"
 see = "npcs/black_demon_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-demon-2"
 section = "spawns"
-claim = "Spawns of black_demon_2: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:17,28 0:33,31]"
-sources = ["void-npc"]
+claim = "Spawns of black_demon_2 inside this mapsquare (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,28 (line 3) 33,31 (line 4)]"
+sources = ["void-npc-black-demon-2"]
 status = "gap"
 see = "npcs/black_demon_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-demon-3"
 section = "spawns"
-claim = "Spawns of black_demon_3: 647 file 0, Void 2. Tiles (level:x,z): 647 none; Void [0:23,26 0:33,24]"
-sources = ["void-npc"]
+claim = "Spawns of black_demon_3 inside this mapsquare (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares): Void 2. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [23,26 (line 5) 33,24 (line 6)]"
+sources = ["void-npc-black-demon-3"]
 status = "gap"
 see = "npcs/black_demon_3"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-demon-4"
 section = "spawns"
-claim = "Spawns of black_demon_4: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:26,31]"
-sources = ["void-npc"]
+claim = "Spawns of black_demon_4 inside this mapsquare (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [26,31 (line 7)]"
+sources = ["void-npc-black-demon-4"]
 status = "gap"
 see = "npcs/black_demon_4"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-black-demon-4702"
 section = "spawns"
-claim = "Spawns of black_demon_4702: 647 file 1. Tiles (level:x,z): 647 [0:44,27]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named black_demon_4702; it has rows named black_demon_1 (not black_demon_4702) at Void local x,z (level: prefix only where the Void row has a level field) [44,27 (line 2)]"
+sources = ["void-npc-black-demon-4702"]
+status = "gap"
 see = "npcs/black_demon_4702"
 impl = "content/647/maps/n19_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:44,27]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-demon-4703"
 section = "spawns"
-claim = "Spawns of black_demon_4703: 647 file 2. Tiles (level:x,z): 647 [0:17,28 0:33,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named black_demon_4703; it has rows named black_demon_2 (not black_demon_4703) at Void local x,z (level: prefix only where the Void row has a level field) [17,28 (line 3) 33,31 (line 4)]"
+sources = ["void-npc-black-demon-4703"]
+status = "gap"
 see = "npcs/black_demon_4703"
 impl = "content/647/maps/n19_70.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:17,28 0:33,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-demon-4704"
 section = "spawns"
-claim = "Spawns of black_demon_4704: 647 file 2. Tiles (level:x,z): 647 [0:23,26 0:33,24]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named black_demon_4704; it has rows named black_demon_3 (not black_demon_4704) at Void local x,z (level: prefix only where the Void row has a level field) [23,26 (line 5) 33,24 (line 6)]"
+sources = ["void-npc-black-demon-4704"]
+status = "gap"
 see = "npcs/black_demon_4704"
 impl = "content/647/maps/n19_70.jm2:1"
+note = "ours (647 spawn file, impl): 2 at [0:23,26 0:33,24]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-black-demon-4705"
 section = "spawns"
-claim = "Spawns of black_demon_4705: 647 file 1. Tiles (level:x,z): 647 [0:26,31]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1216-1279, z 4480-4543; Void rows outside these bounds belong to other squares) have no row named black_demon_4705; it has rows named black_demon_4 (not black_demon_4705) at Void local x,z (level: prefix only where the Void row has a level field) [26,31 (line 7)]"
+sources = ["void-npc-black-demon-4705"]
+status = "gap"
 see = "npcs/black_demon_4705"
 impl = "content/647/maps/n19_70.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:26,31]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

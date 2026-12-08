@@ -1,0 +1,345 @@
+[[checks]]
+fact = "npc-0-40-52-freshfish"
+claim_hash = "c38323ba53"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 line 4 '0 1 46: 0_40_52_freshfish' and line 9 '0 6 42: 0_40_52_freshfish'. Two spawns at the claimed tiles. No Void rows for this spawn. 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker1"
+claim_hash = "92140df45e"
+result = "ok"
+detail = "289 n40_52.jm2 line 26 '0 54 2: banker1' (count 1, tile 0:54,2). No Void rows for banker1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker2"
+claim_hash = "2c824fa613"
+result = "ok"
+detail = "289 n40_52.jm2 lines 27 '0 56 2: banker2' and 28 '0 59 2: banker2' (count 2, tiles 0:56,2 and 0:59,2). No Void rows for banker2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edmond"
+claim_hash = "b466c4ea08"
+result = "ok"
+detail = "289 n40_52.jm2 line 11 '0 8 6: edmond' (count 1, tile 0:8,6)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-man"
+claim_hash = "a8c8f7add3"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 line 10: '0 7 56: man' (one spawn, level 0, local 7,56). It is the only 'man' line in the file. No Void man spawn falls inside this square: Void rows at (2603,3421) and others lie outside z 3328-3391."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mournertwa"
+claim_hash = "13f34c8518"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 line 17: '0 22 1: mournertwa' (one spawn, level 0, local 22,1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plaguesheep-1"
+claim_hash = "d44aa6a954"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 lines 20-22: '0 49 16: plaguesheep_1', '0 50 15: plaguesheep_1', '0 50 17: plaguesheep_1'. Count is 3 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plaguesheep-2"
+claim_hash = "c64d078f0a"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 lines 29-31: '0 61 39: plaguesheep_2', '0 62 38: plaguesheep_2', '0 63 39: plaguesheep_2'. Count is 3 and tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plaguesheep-3"
+claim_hash = "bd3313113e"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 lines 1, 5, 6 read '0 0 61', '0 1 60', '0 1 62' with plaguesheep_3 (3 spawns, all in the 64x64 square). Matches claim tiles [0:0,61 0:1,60 0:1,62]. Full-file grep confirms no other plaguesheep_3 line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-plaguesheep-4"
+claim_hash = "1edf82f302"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 lines 23, 24, 25 read '0 50 63', '0 51 62', '0 52 63' with plaguesheep_4 (3 spawns). Matches claim tiles [0:50,63 0:51,62 0:52,63]. The 647 mismatch in the note is outside this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cattleprod"
+claim_hash = "d0c4584b7b"
+result = "ok"
+detail = "289 content/289/maps/o40_52.jm2 line 3: '0 44 29: cattleprod 1'. Level 0, x 44, z 29, matching 289 1 at [0:44,29]. 289 judged on content only, not as source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-elena-picture"
+claim_hash = "8a285c6380"
+result = "ok"
+detail = "289 content/289/maps/o40_52.jm2 line 2: '0 16 6: elena_picture 1'. Level 0, x 16, z 6, matching 289 1 at [0:16,6]. 289 judged on content only, not as source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-alrena"
+claim_hash = "7fa481f1a5"
+result = "ok"
+detail = "289 content/289/maps/n40_52.jm2 line 15 '0 13 5: alrena' (1 spawn, level 0, 13,5). Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml line 16 alrena x=2573 y=3333 gives local 13,5 (2573-2560, 3333-3328), 1 spawn in the square, no level field. Numbers checked: 1, 1, 0, 13, 5, 16 all match. Void read from working copy; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-chaos-druid"
+claim_hash = "643c88dd04"
+result = "ok"
+detail = "289 n40_52.jm2 lines 2, 3, 7, 8 are chaos_druid at 0 1 27, 0 1 29, 0 3 27, 0 3 30 (4 spawns). Void east_ardougne.npc-spawns.toml lines 83-86 are chaos_druid at 2561,3355 / 2561,3357 / 2563,3355 / 2563,3358 = local 1,27 / 1,29 / 3,27 / 3,30 (4 spawns). Numbers checked: 4, 4, 0, 1, 3, 27, 29, 30, 83, 84, 85, 86 all match. Void read from working copy; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-elena2"
+claim_hash = "e0b9ec41ed"
+result = "ok"
+detail = "289 n40_52.jm2 line 18 '0 32 8: elena2' (1 spawn). Void east_ardougne.npc-spawns.toml line 17 elena2 at 2592,3336 = local 32,8 (1 spawn). Numbers checked: 1, 1, 0, 32, 8, 17 all match. Void read from working copy; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-brumty"
+claim_hash = "12ed0c4d9f"
+result = "unresolved"
+detail = "289 n40_52.jm2 line 19 '0 40 30: farmer_brumty' puts the spawn at 40,30. Void east_ardougne.npc-spawns.toml line 134 farmer_brumty at 2593,3358 = local 33,30. Each source matches the claim's own tile, but the two sources place the single spawn at different x (40 vs 33). No other source settles it. Numbers checked: 1, 1, 0, 40, 30, 33, 30, 134 match their sources. Void read from working copy; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishermans-wife"
+claim_hash = "65008389f0"
+result = "ok"
+detail = "Void data/area/kandarin/fishing_guild/fishing_guild.npc-spawns.toml line 111 fishermans_wife at 2618,3385 = local 58,57 (2618-2560, 3385-3328), the only one in the file. No fishermans_wife in 289 n40_52.jm2. Numbers checked: 1, 58, 57, 111 all match. Void read from working copy; e235f58 not confirmed (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-guard-ardougne"
+claim_hash = "18b3e5abc3"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml lines 153-155: guard_ardougne at (2613,3340), (2617,3338), (2622,3338), giving local (53,12), (57,10), (62,10). Lines 156+ are at x>=2651, outside the square. Count 3 is correct. 289 content/289/maps/n40_52.jm2 contains no guard_ardougne name (full-file grep)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-fishing-guild"
+claim_hash = "a7282566ef"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml line 15: musician_fishing_guild at (2605,3385), local (45,57). It is the only such spawn row. Count 1 is correct. 289 n40_52.jm2 has no musician_ name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-1-2"
+claim_hash = "d2ed8304d0"
+result = "ok"
+detail = "Void east_ardougne.npc-spawns.toml line 173: sick_looking_sheep_1_2 x=2597 y=3362 -> local 37,34 (2597-2560, 3362-3328); only row for this id; count 1. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 1, 37, 34, 173, 2597, 3362, 2560, 3328, 2623, 3391. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-2"
+claim_hash = "9e7d07bd93"
+result = "ok"
+detail = "Void lines 138-140: sick_looking_sheep_2 at (2616,3370)->56,42; (2617,3371)->57,43; (2618,3370)->58,42; count 3. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 3, 56, 42, 57, 43, 58, 138, 139, 140. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-2-2"
+claim_hash = "f15b40d300"
+result = "ok"
+detail = "Void line 174: sick_looking_sheep_2_2 at (2598,3361)->38,33; count 1. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 1, 38, 33, 174. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-3-2"
+claim_hash = "f8986f33f7"
+result = "ok"
+detail = "Void line 175: sick_looking_sheep_3_2 at (2597,3360)->37,32; count 1. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 1, 37, 32, 175. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-4"
+claim_hash = "8e8bae6d30"
+result = "ok"
+detail = "Void lines 146-148: sick_looking_sheep_4 at (2610,3385)->50,57; (2611,3384)->51,56; (2612,3385)->52,57; count 3. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 3, 50, 57, 51, 56, 52, 146, 147, 148. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-4-2"
+claim_hash = "c268584530"
+result = "ok"
+detail = "Void line 176: sick_looking_sheep_4_2 at (2596,3359)->36,31; count 1. 289 n40_52.jm2 has no sick_looking match. Numbers checked: 1, 36, 31, 176. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-warrior-woman"
+claim_hash = "5d1c1cadd8"
+result = "ok"
+detail = "289 n40_52.jm2 warrior_woman lines 12, 13, 14, 16 at level 0: '0 9 59', '0 12 55', '0 12 60', '0 15 56'; count 4. Void lines 76-79: (2569,3387)->9,59; (2572,3383)->12,55; (2572,3388)->12,60; (2575,3384)->15,56; count 4. Void lines 73-74 and 80-81 fall outside the square (z<3328 or x>2623). Numbers checked: 289 count 4, Void count 4, levels 0, 9, 59, 12, 55, 60, 15, 56, lines 76-79. Void read from working tree, not e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-spade"
+claim_hash = "6fc1971970"
+result = "ok"
+detail = "289 content/289/maps/o40_52.jm2 line 1: '0 14 3: spade 1' (level 0, x 14, z 3, one spade). Void data/area/kandarin/ardougne/east_ardougne.item-spawns.toml@e235f58 line 10: { id = \"spade\", x = 2566, y = 3330, delay = 100 }, local 6,2 from square origin 2560,3328; no level field. Numbers checked: 1, 1, 0, 14, 3, 6, 2, 100, line 10; 6 and 2 are derived from the Void coordinates, bounds 2560-2623 and 3328-3391 contain 2566,3330."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bucket"
+claim_hash = "dfe8734b05"
+result = "ok"
+detail = "Void east_ardougne.item-spawns.toml line 9: bucket at (2564,3332) -> 4,4, delay = 100; only bucket row in bounds. Numbers checked: 4,4, line 9, delay 100, Void 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-picture-plague-city"
+claim_hash = "b5c11b32fc"
+result = "ok"
+detail = "Void east_ardougne.item-spawns.toml line 8: picture_plague_city at (2576,3334) -> 16,6, delay = 1; only row in bounds. Numbers checked: 16,6, line 8, delay 1, Void 1. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ardougne-guard"
+claim_hash = "daf24d9231"
+result = "ok"
+detail = "289 n40_52.jm2 has no ardougne_guard row (31 rows, none so named). Void east_ardougne.npc-spawns.toml has guard_ardougne at line 153 (2613,3340 -> local 53,12), line 154 (2617,3338 -> 57,10), line 155 (2622,3338 -> 62,10); all in bounds, no level field. 2651+ rows are outside bounds. Count 3 matches. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-3"
+claim_hash = "1e2acdd366"
+result = "ok"
+detail = "289 n40_52.jm2 has no banker_3; it has banker1 at line 26 (0 54 2) only, 1 row. Void line 12 banker_3 at (2614,3330) -> local 54,2, in bounds; the other banker_3 rows (lines 19-20, x=2657) are outside. Count 1 matches. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-banker-4"
+claim_hash = "ee9a4c51de"
+result = "ok"
+detail = "289 n40_52.jm2 has no banker_4; banker2 at lines 27-28 (0 56 2, 0 59 2), 2 rows. Void banker_4 at line 13 (2618,3330 -> 58,2), line 14 (2619,3330 -> 59,2), line 178 (2616,3330 -> 56,2): 3 in bounds, matching the claim's 3. Lines 15-21 outside bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edmond-ardougne"
+claim_hash = "3371f4ab9a"
+result = "ok"
+detail = "289 n40_52.jm2 has no edmond_ardougne; edmond at line 11 (0 8 6), 1 row. Void line 163 edmond_ardougne at (2568,3334) -> local 8,6, 1 in bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-edmond-top"
+claim_hash = "c3c9a801e7"
+result = "ok"
+detail = "289 n40_52.jm2 has no edmond_top; edmond at line 11 (0 8 6), 1 row. Void has no edmond_top row; its edmond_ardougne row is at line 163 (2568,3334) -> 8,6. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-ardougne"
+claim_hash = "cec67f320b"
+result = "ok"
+detail = "289 n40_52.jm2 has no fishing_spot_ardougne; 0_40_52_freshfish at lines 4 and 9 (0 1 46, 0 6 42), 2 rows. Void fishing_spot_ardougne at line 151 (2561,3374) -> 1,46 and line 152 (2566,3370) -> 6,42, both in bounds; count 2 matches. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herder-plaguesheep-1-enclosure"
+claim_hash = "faaeef92bc"
+result = "ok"
+detail = "289 n40_52.jm2 has no herder_plaguesheep_1_enclosure. Void has no such row; sick_looking_sheep_1_2 at line 173 (2597,3362) -> local 37,34, in bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herder-plaguesheep-2-enclosure"
+claim_hash = "f35fc49159"
+result = "ok"
+detail = "289 n40_52.jm2 has no herder_plaguesheep_2_enclosure. Void has no such row; sick_looking_sheep_2_2 at line 174 (2598,3361) -> local 38,33, in bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herder-plaguesheep-3-enclosure"
+claim_hash = "15c8bd6406"
+result = "ok"
+detail = "289 n40_52.jm2 has no herder_plaguesheep_3_enclosure. Void has no such row; sick_looking_sheep_3_2 at line 175 (2597,3360) -> local 37,32, in bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-herder-plaguesheep-4-enclosure"
+claim_hash = "1eafbb3508"
+result = "ok"
+detail = "289 n40_52.jm2 has no herder_plaguesheep_4_enclosure. Void has no such row; sick_looking_sheep_4_2 at line 176 (2596,3359) -> local 36,31, in bounds. Working-tree read; e235f58 not checked."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mourner-vial-2"
+claim_hash = "7dd6d9e5d6"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/west/west_ardougne.npc-spawns.toml@e235f58 line 32: { id = 'mourner_vial_2', x = 2582, y = 3329 }. Local to mapsquare origin (2560,3328) = 22,1. It is the only mourner_vial_2 spawn row in the Void data tree, so the count of 1 holds. The row has no level field, so no level prefix. 289 content/289/maps/n40_52.jm2: no spawn named mourner_vial_2 (grep finds none); line 17 is '0 22 1: mournertwa', 1 row. Numbers checked: count 1; tile 22,1; line 32; origin 2560,3328; 289 line 17; 289 row count 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-fishing-guild"
+claim_hash = "6ae60a4880"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml@e235f58 line 15: { id = 'musician_fishing_guild', x = 2605, y = 3385 }. Local to origin (2560,3328) = 45,57, which matches the claim. No rest_musician_fishing_guild row exists anywhere in the Void data tree (grep for 'rest_musician' finds nothing). 289 content/289/maps/n40_52.jm2: grep for 'rest_musician' finds no match, so there is no such spawn. Numbers checked: line 15; tile 45,57; origin 2560,3328; the 289 check is a zero count."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-1"
+claim_hash = "64b2bfa0f3"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml@e235f58 lines 135-137: sick_looking_sheep_1 at (2609,3344), (2610,3343), (2610,3345). Local to origin (2560,3328): 49,16 / 50,15 / 50,17, matching the claim. These are the only sick_looking_sheep_1 rows (the _1_2 and _1_3 ids are different spawns). Count 3 matches. 289 content/289/maps/n40_52.jm2 lines 20-22: '0 49 16', '0 50 15', '0 50 17' with plaguesheep_1, 3 rows, matching. Numbers checked: count 3; lines 135, 136, 137; tiles 49,16 / 50,15 / 50,17; origin 2560,3328; 289 lines 20-22; 289 row count 3."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sick-looking-sheep-3"
+claim_hash = "67038f01c4"
+result = "ok"
+detail = "Void data/area/kandarin/ardougne/east_ardougne.npc-spawns.toml@e235f58 lines 141-143: sick_looking_sheep_3 at (2560,3389), (2561,3388), (2561,3390). Local to origin (2560,3328): 0,61 / 1,60 / 1,62, matching the claim. These are the only sick_looking_sheep_3 rows (the _3_2 id is a different spawn). Count 3 matches. 289 content/289/maps/n40_52.jm2 lines 1, 5, 6: '0 0 61', '0 1 60', '0 1 62' with plaguesheep_3, 3 rows, matching. Numbers checked: count 3; lines 141, 142, 143; tiles 0,61 / 1,60 / 1,62; origin 2560,3328; 289 lines 1, 5, 6; 289 row count 3."
+checked = "2026-12-08"
+by = "haiku-5.5"

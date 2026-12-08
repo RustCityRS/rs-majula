@@ -40,7 +40,22 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-abyssal-demon-9086"
+kind = "void"
+ref = "data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-abyssal-demon-dragon-forge"
+kind = "void"
+ref = "data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-kuradal"
+kind = "void"
+ref = "data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-slayer-master-6-kuradal"
 kind = "void"
 ref = "data/area/kandarin/ancient_cavern/dragon_forge/dragon_forge.npc-spawns.toml@e235f58"
 
@@ -82,37 +97,41 @@ impl = "content/647/maps/l26_82.jm2:1"
 [[facts]]
 id = "npc-abyssal-demon-9086"
 section = "spawns"
-claim = "Spawns of abyssal_demon_9086: 647 file 1. Tiles (level:x,z): 647 [1:19,40]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named abyssal_demon_9086; it has rows named abyssal_demon_dragon_forge (not abyssal_demon_9086) at Void local x,z (level: prefix only where the Void row has a level field) [1:19,40 (line 3)]"
+sources = ["void-npc-abyssal-demon-9086"]
+status = "gap"
 see = "npcs/abyssal_demon_9086"
 impl = "content/647/maps/n26_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:19,40]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-abyssal-demon-dragon-forge"
 section = "spawns"
-claim = "Spawns of abyssal_demon_dragon_forge: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:19,40]"
-sources = ["void-npc"]
+claim = "Spawns of abyssal_demon_dragon_forge inside this mapsquare (world x 1664-1727, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:19,40 (line 3)]"
+sources = ["void-npc-abyssal-demon-dragon-forge"]
 status = "gap"
 see = "npcs/abyssal_demon_dragon_forge"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-kuradal"
 section = "spawns"
-claim = "Spawns of kuradal: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:24,39]"
-sources = ["void-npc"]
+claim = "Spawns of kuradal inside this mapsquare (world x 1664-1727, z 5248-5311; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:24,39 (line 2)]"
+sources = ["void-npc-kuradal"]
 status = "gap"
 see = "npcs/kuradal"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-slayer-master-6-kuradal"
 section = "spawns"
-claim = "Spawns of slayer_master_6_kuradal: 647 file 1. Tiles (level:x,z): 647 [1:24,39]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1664-1727, z 5248-5311; Void rows outside these bounds belong to other squares) have no row named slayer_master_6_kuradal; it has rows named kuradal (not slayer_master_6_kuradal) at Void local x,z (level: prefix only where the Void row has a level field) [1:24,39 (line 2)]"
+sources = ["void-npc-slayer-master-6-kuradal"]
+status = "gap"
 see = "npcs/slayer_master_6_kuradal"
 impl = "content/647/maps/n26_82.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:24,39]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

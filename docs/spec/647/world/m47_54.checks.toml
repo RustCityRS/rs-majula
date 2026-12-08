@@ -1,0 +1,402 @@
+[[checks]]
+fact = "npc-aggressive-black-knight"
+claim_hash = "3e0916c828"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 has 15 aggressive_black_knight lines: 11,12,15,17,18,19,21,22 (level 0), 32,33,34,35 (level 1), 40,41,42 (level 2). Level-0 tiles 14,57 15,61 19,56 20,58 21,61 22,46 match the claim; the +9 tail is consistent with the remaining 9 lines (23,46 24,47 and the level 1/2 ones). No Void source is cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fortressguard"
+claim_hash = "2e1ee7e94e"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 lines 1, 3, 6, 7, 8, 10 are fortressguard at level 0 tiles (0,61), (5,59), (7,58), (8,57), (9,58), (10,60). That is 6 spawns, matching the claim count and tile list. No other fortressguard lines in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fortwitch"
+claim_hash = "58e42fe87d"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 line 14: 0 19 50 fortwitch. Only fortwitch line in the file, so count 1 at 0:19,50 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-greldo"
+claim_hash = "0d5ad72b17"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 line 20: 0 22 49 greldo. Only greldo line in the file, so count 1 at 0:22,49 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grillknight"
+claim_hash = "607f0dd54d"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 line 16: 0 20 52 grillknight. Only grillknight line in the file, so count 1 at 0:20,52 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mcannonguard"
+claim_hash = "3c7f392e3c"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 lines 2, 4, 9, 13 are mcannonguard at level 0 tiles (1,2), (7,3), (10,0), (19,1). That is 4 spawns, matching the claim count and tile list. The claim's 'ours' note (3 spawns, missing 0:1,2) is a note, not a claim, and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk"
+claim_hash = "77a0bc5b98"
+result = "ok"
+detail = "289 content/289/maps/n47_54.jm2 lines 23, 24, 25, 28, 36, 38 name 'monk' at 0:37,28; 0:37,41; 0:42,35; 0:46,35; 1:37,36; 1:48,41. That is 6 spawns, all the 'monk' names in the file (Grep). Matches claim tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-questscorpionc"
+claim_hash = "6af7c89e85"
+result = "ok"
+detail = "289 n47_54.jm2 line 39: '1 50 32: questscorpionc' (level 1, tile 1:50,32, count 1). Void edgeville.npc-spawns.toml has no questscorpionc and the claim does not cite Void."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "65ff84fcad"
+result = "ok"
+detail = "content/289/maps/n47_54.jm2 (worktree and main checkout both): line 26 '0 42 62: sheepunsheered', line 27 '0 44 63: sheepunsheered', line 29 '0 46 61: sheepunsheered'. Three spawns at level 0 (42,62), (44,63), (46,61), all inside x 3008-3071, z 3456-3519. Matches claim '289 3' and the tile list. 289 source is later code, judged on content only, not on date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-monkrobebottom"
+claim_hash = "87d05e32f3"
+result = "ok"
+detail = "content/289/maps/o47_54.jm2 line 2: '1 51 32: monkrobebottom 1'. One ground spawn at level 1, local (51,32). Matches claim '289 1' and tile [1:51,32]. 289 source is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-monkrobetop"
+claim_hash = "6b4b7abbc3"
+result = "ok"
+detail = "content/289/maps/o47_54.jm2 line 1: '1 51 31: monkrobetop 1'. One ground spawn at level 1, local (51,31). Matches claim '289 1' and tile [1:51,31]. 289 source is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-abbot-langley"
+claim_hash = "3d8fb7e2d6"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 78: abbot_langley x=3058 y=3484, no level field, so local 50,28 (Void 1). 289 content/289/maps/n47_54.jm2 line 30: '0 50 28: abbot_langley' (289 1, level 0). A grep of all Void data/ finds abbot_langley only in this row. Numbers checked: 1, 1, 0, 50, 28, 78 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-althric"
+claim_hash = "038c81022c"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 35: brother_althric x=3049 y=3504, local 41,48 (Void 1). A full grep of 289 content/289/maps/n47_54.jm2 finds no brother_althric, which matches 'no spawn named'. Numbers checked: 1, 41, 48, 35 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-bordiss"
+claim_hash = "350a4fdc13"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 77: brother_bordiss x=3049 y=3505 (members), local 41,49 (Void 1). A full grep of 289 content/289/maps/n47_54.jm2 finds no brother_bordiss. Numbers checked: 1, 41, 49, 77 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-fintan"
+claim_hash = "f323007f1f"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 81: brother_fintan x=3036 y=3517 (members), local 28,61 (Void 1). A full grep of 289 content/289/maps/n47_54.jm2 finds no brother_fintan. Numbers checked: 1, 28, 61, 81 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-brother-jered"
+claim_hash = "ad4049f6e5"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 79: brother_jered x=3046 y=3488 level=1, local 1:38,32 (Void 1). 289 content/289/maps/n47_54.jm2 line 37: '1 38 32: brother_jered' (289 1). Numbers checked: 1, 1, 38, 32, 79 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-captain-korasi-edgeville"
+claim_hash = "1c1b895eed"
+result = "ok"
+detail = "void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 line 30: captain_korasi_edgeville x=3015 y=3517 (members), local 7,61 (Void 1). A full grep of 289 content/289/maps/n47_54.jm2 finds no captain_korasi_edgeville. Numbers checked: 1, 7, 61, 30 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-old"
+claim_hash = "75a79c6a8b"
+result = "ok"
+detail = "void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58 line 59: dwarf_dwarven_mines_old x=3023 y=3458 (Ice Mountain section), local 15,2 (Void 1; the other Void match in that file is dwarf_dwarven_mines_pickaxe_green). A full grep of 289 content/289/maps/n47_54.jm2 finds no dwarf_dwarven_mines_old. Numbers checked: 1, 15, 2, 59 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-pickaxe-green"
+claim_hash = "ada1ec73da"
+result = "ok"
+detail = "void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml@e235f58 line 60: dwarf_dwarven_mines_pickaxe_green x=3024 y=3463 (Ice Mountain section), local 16,7 (Void 1). A full grep of 289 content/289/maps/n47_54.jm2 finds no dwarf_dwarven_mines_pickaxe_green. Numbers checked: 1, 16, 7, 60 all found. Void is later code and is not judged for source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-wrench-green"
+claim_hash = "36695d8012"
+result = "ok"
+detail = "Void dwarf.npc-spawns.toml line 61: { id = 'dwarf_dwarven_mines_wrench_green', x = 3030, y = 3464 }. Local = (22,8). Count 1 matches (only row in void/data). 289 n47_54.jm2 has no dwarf_dwarven_mines_wrench_green name. Numbers checked: 3030, 3464, 3008, 3456, 22, 8, line 61 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-jessika-edgeville"
+claim_hash = "380a532a05"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 31: jessika_edgeville x=3014 y=3516, no level field, so local [6,60]; one row (Void 1). 289 n47_54.jm2 has no jessika_edgeville line. Later code, not 2011 evidence; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-musician-edgeville"
+claim_hash = "21026c2e45"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 3: musician_edgeville x=3057 y=3472 direction SOUTH, so local [49,16]; one row (Void 1). 289 n47_54.jm2 has no musician_edgeville line. Later code; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mysterious-ghost-edgeville"
+claim_hash = "d8d70e46a8"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 34: mysterious_ghost_edgeville x=3052 y=3496 level=1, so local 1:[44,40]; one row (Void 1). 289 n47_54.jm2 has no mysterious_ghost_edgeville line. Later code; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oracle"
+claim_hash = "cae83df4a2"
+result = "ok"
+detail = "289 n47_54.jm2 line 5: '0 7 48: oracle' (only oracle line, so 289 1; local 0:[7,48]). Void edgeville.npc-spawns.toml@e235f58 line 69: oracle x=3013 y=3501, so local [5,45]; one row (Void 1). Later code; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-oziach"
+claim_hash = "a889a4510c"
+result = "ok"
+detail = "289 n47_54.jm2 line 31: '0 61 61: oziach' (only oziach line, so 289 1; local 0:[61,61]). Void edgeville.npc-spawns.toml@e235f58 line 70: oziach x=3068 y=3516, so local [60,60]; one row (Void 1). Later code; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-edgeville"
+claim_hash = "52ecfc3877"
+result = "ok"
+detail = "Void edgeville.npc-spawns.toml@e235f58 line 50: ram_edgeville x=3052 y=3516 members=true, so local [44,60]; one row (Void 1). 289 n47_54.jm2 has no ram_edgeville line. Later code; status stays gap."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-monks-robe-bottom"
+claim_hash = "2c18a8f948"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.item-spawns.toml@e235f58 line 5: { id = 'monks_robe_bottom', x = 3059, y = 3488, level = 1, delay = 100 }; local 3059-3008=51, 3488-3456=32; level 1; delay = 100. This is the only monks_robe_bottom row in the file, so count 1. Numbers checked: 1 (count), 51, 32, level 1, delay 100, line 5. The 'item name not in all.obj' note was not part of the claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-monks-robe-top"
+claim_hash = "c9116304e2"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.item-spawns.toml@e235f58 line 4: { id = 'monks_robe_top', x = 3059, y = 3487, level = 1, delay = 100 }; local 3059-3008=51, 3487-3456=31; level 1; delay = 100. This is the only monks_robe_top row in the file, so count 1. Numbers checked: 1 (count), 51, 31, level 1, delay 100, line 4. The 'item name not in all.obj' note was not part of the claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-black-guard-5"
+claim_hash = "4436cb7f06"
+result = "ok"
+detail = "Void data/area/misthalin/ice_mountain/ice_mountain.npc-spawns.toml lines 7-9 hold 3 black_guard_5 rows at (3015,3459), (3018,3456), (3027,3457), which are local (7,3), (10,0), (19,1) for origin (3008,3456). Claim count 3 and tiles match. The 289 file n47_54.jm2 has no black_guard_5 and 4 mcannonguard rows at lines 2, 4, 9, 13 = 0:1,2 0:7,3 0:10,0 0:19,1, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-black-knight"
+claim_hash = "43c82125d1"
+result = "ok"
+detail = "Void data/area/asgarnia/black_knights_fortress/black_knight.npc-spawns.toml lines 2-16 hold 15 black_knight rows, all inside the square. Local coordinates and levels match the claim for every line 2-16 (for example line 4 = 3022,3513 = 14,57; line 10 = level 1 3015,3515 = 1:7,59; line 16 = level 2 3026,3507 = 2:18,51). Count 15 matches. The 289 file has no black_knight and 15 aggressive_black_knight rows at lines 11, 12, 15, 17, 18, 19, 21, 22, 32, 33, 34, 35, 40, 41, 42, with coordinates matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-dwarf-dwarven-mines-red"
+claim_hash = "59303abc98"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 58 is dwarf_dwarven_mines_red at (3009,3458) = local (1,2), the only such row in Void data. Count 1 and line 58 match. The 289 file has no dwarf_dwarven_mines_red; it has 4 mcannonguard rows (lines 2, 4, 9, 13) as the claim says."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-05"
+claim_hash = "dc4ad29d36"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 60 is dwarf_dwarven_mines_pickaxe_green at (3024,3463) = local (16,7), the only such row. A grep of all Void data finds no fai_dwarf_worker_05 row. The 289 file n47_54.jm2 has no fai_dwarf_worker_05 (checked all 42 lines)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-06"
+claim_hash = "997af8c333"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 61 is dwarf_dwarven_mines_wrench_green at (3030,3464) = local (22,8), the only such row. A grep of all Void data finds no fai_dwarf_worker_06 row. The 289 file has no fai_dwarf_worker_06 (checked all 42 lines)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-07"
+claim_hash = "d4f57b9078"
+result = "ok"
+detail = "The 289 file n47_54.jm2 has no fai_dwarf_worker_07 and 4 mcannonguard rows at lines 2, 4, 9, 13 = 0:1,2 0:7,3 0:10,0 0:19,1, as the claim says. Void dwarf.npc-spawns.toml line 58 is dwarf_dwarven_mines_red at local (1,2), the only such row. A grep of all Void data finds no fai_dwarf_worker_07 row."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fai-dwarf-worker-08"
+claim_hash = "702a89d1f0"
+result = "ok"
+detail = "Void data/entity/npc/humanoid/dwarf/dwarf.npc-spawns.toml line 59 is dwarf_dwarven_mines_old at (3023,3458) = local (15,2), the only such row. A grep of all Void data finds no fai_dwarf_worker_08 row. The 289 file has no fai_dwarf_worker_08."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firedup-tender7"
+claim_hash = "4ee3b96bf4"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml line 81 is brother_fintan at (3036,3517) = local (28,61), matching the claim's line and tile. A grep of all Void data finds no firedup_tender7 row. The 289 file has no firedup_tender7."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fortress-guard"
+claim_hash = "89c1e2fa97"
+result = "ok"
+detail = "The 289 file n47_54.jm2 has no fortress_guard. It has 6 fortressguard rows at lines 1, 3, 6, 7, 8, 10 = 0:0,61 0:5,59 0:7,58 0:8,57 0:9,58 0:10,60, as the claim says. A grep of Void spawn files finds no fortress_guard spawn row (fortress_guard appears only in combat and npcs definitions)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-bordiss-in-monastery"
+claim_hash = "a71af44c9c"
+result = "ok"
+detail = "289 n47_54.jm2: full-file read, no icemt_bordiss_in_monastery and no bordiss rows (grep of 'bordiss' and 'icemt' empty). Void edgeville.npc-spawns.toml line 77: brother_bordiss, x=3049 y=3505 members=true, no level field -> local 41,49 (3049-3008, 3505-3456). Numbers checked: 41, 49, line 77 all match. Void file read from working tree, pin e235f58 not confirmed (git unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-icemt-monk"
+claim_hash = "17c31d19d6"
+result = "ok"
+detail = "289 n47_54.jm2 lines 23,24,25,28 (level 0) and 36,38 (level 1): monk at 0 37 28, 0 37 41, 0 42 35, 0 46 35, 1 37 36, 1 48 41 = 6 rows; no icemt_monk. Void lines 71-76: monk_edgeville at local 37,28 / 37,41 / 42,35 / 46,35 / 1:37,36 (line 75) / 1:48,41 (line 76) = 6 rows; no icemt_monk. Numbers checked: 6 rows, all coordinates, levels and line numbers match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kharid-scorpion-edgeville"
+claim_hash = "ec9626875f"
+result = "ok"
+detail = "Void lines 1-83, in-square rows: kharid_scorpion_edgeville at 3058,3488 level=1 (line 43) -> 1:50,32; count 1. 289 line 39: 1 50 32: questscorpionc; no kharid_scorpion_edgeville in 289. Numbers checked: count 1, 1:50,32, line 43, 1 row in 289 all match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-monk-edgeville"
+claim_hash = "610eec4048"
+result = "ok"
+detail = "Void lines 71-76: 6 in-square monk_edgeville rows (37,28; 37,41; 42,35; 46,35; 1:37,36; 1:48,41), count 6 matches. 289 lines 23,24,25,28,36,38: 6 monk rows at the same coordinates, no monk_edgeville. Numbers checked: 6, all coordinates, levels and line numbers match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-npc-2386"
+claim_hash = "63f425e023"
+result = "ok"
+detail = "289 full file: no npc_2386. Void line 34: mysterious_ghost_edgeville at 3052,3496 level=1 members=true -> 1:44,40; no npc_2386 in Void. Numbers checked: 1:44,40 and line 34 match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-5170"
+claim_hash = "39fc27a7a6"
+result = "ok"
+detail = "289 full file: no ram_5170. Void line 50: ram_edgeville at 3052,3516 members=true -> 44,60; no ram_5170 in Void. Numbers checked: 44,60 and line 50 match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-ice-mountain-east"
+claim_hash = "f7af154fac"
+result = "ok"
+detail = "289 full file: no rest_musician_ice_mountain_east. Void line 3: musician_edgeville at 3057,3472 direction=SOUTH -> 49,16; no rest_musician_ice_mountain_east in Void. Numbers checked: 49,16 and line 3 match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5162"
+claim_hash = "1a65ef8268"
+result = "ok"
+detail = "289 full file: no sheep_5162; sheepunsheered at 0 42 62, 0 44 63, 0 46 61 = 3 rows (lines 26, 27, 29). Void line 47: sheep_light_monastery_1 at 3052,3519 -> 44,63; no sheep_5162 in Void. Numbers checked: 3 rows, coordinates, line 47 match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5163"
+claim_hash = "52b50ec1e8"
+result = "ok"
+detail = "289 full file: no sheep_5163; sheepunsheered 3 rows at 0 42 62, 0 44 63, 0 46 61 (lines 26, 27, 29). Void lines 48-49: sheep_light_monastery_2 at 3050,3518 -> 42,62 and 3054,3517 -> 46,61; 2 rows. Numbers checked: 3 and 2 row counts, all coordinates and line numbers match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-monastery-1"
+claim_hash = "2c1f8cbbc6"
+result = "ok"
+detail = "Void line 47: sheep_light_monastery_1 at 3052,3519 members=true -> 44,63; count 1 in square. 289 full file: no sheep_light_monastery_1; sheepunsheered 3 rows at 0 42 62, 0 44 63, 0 46 61 (lines 26, 27, 29). Numbers checked: count 1, 44,63, line 47, 3 rows match. Void read from working tree, pin e235f58 not confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-monastery-2"
+claim_hash = "d0fed30a3f"
+result = "ok"
+detail = "Void data/area/misthalin/edgeville/edgeville.npc-spawns.toml@e235f58 lines 48 and 49 are two rows named sheep_light_monastery_2: (3050,3518) and (3054,3517). Subtracting the square origin (3008,3456) gives local (42,62) and (46,61), matching the claim. Neither row has a level field, so no prefix. Grep of void data finds no other spawn file with this row. 289 content/289/maps/n47_54.jm2 has no sheep_light_monastery_2; it has sheepunsheered at lines 26 (0 42 62), 27 (0 44 63) and 29 (0 46 61), i.e. 3 rows, as claimed. Numbers checked: bounds 3008/3071/3456/3519 (square origin; 47*64=3008, 54*64=3456), count 2, tiles 42,62,46,61 (void lines 48, 49), 289 rows 0:42,62 / 0:44,63 / 0:46,61 (jm2 lines 26, 27, 29), 3 rows. All match. Void source is later code and is judged on content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-jessika-fort"
+claim_hash = "6e0d2e68fa"
+result = "ok"
+detail = "Grep of ~/src/void/data finds no vkq2_ name anywhere. Void edgeville.npc-spawns.toml line 31 is jessika_edgeville at (3014,3516), i.e. local (6,60) after subtracting (3008,3456), matching the claim. The 289 content/289/maps/n47_54.jm2 has no vkq2_jessika_fort (grep of content/289 for vkq2_ finds nothing); its rows for this square are fortressguard at 0 10 60 (line 10), aggressive_black_knight at 1 15 60 (line 34) and 2 6 60 (line 40). Numbers checked: local 6 and 60, void line 31, bounds 3008/3456 (square origin). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vkq2-korasi-fort"
+claim_hash = "d2a0f24a30"
+result = "ok"
+detail = "Grep of ~/src/void/data finds no vkq2_ name anywhere. Void edgeville.npc-spawns.toml line 30 is captain_korasi_edgeville at (3015,3517), i.e. local (7,61) after subtracting (3008,3456), matching the claim. The 289 content/289/maps/n47_54.jm2 has no vkq2_korasi_fort; its rows are fortressguard at 0 0 61 (line 1), aggressive_black_knight at 0 15 61 (line 12) and 0 21 61 (line 18). Numbers checked: local 7 and 61, void line 30, bounds 3008/3456 (square origin). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"

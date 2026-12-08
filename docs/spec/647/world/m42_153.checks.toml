@@ -1,0 +1,39 @@
+[[checks]]
+fact = "npc-king-dragon"
+claim_hash = "6ab58be659"
+result = "ok"
+detail = "s289-n content/289/maps/n42_153.jm2 (full file read), line 6: '0 28 25: king_dragon'. One spawn at level 0, local 28,25, matching the claim's count of 1 and tile [0:28,25]. 289 is exempt from source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-coins"
+claim_hash = "22bba71033"
+result = "ok"
+detail = "s289-o content/289/maps/o42_153.jm2 (full file read): 9 coins rows at level 0, local x,z 27,27 (coins 1); 28,24 (coins 1); 29,29 (coins 2); 30,30 (coins 1); 32,23 (coins 1); 33,26 (coins 3); 33,27 (coins 1); 33,29 (coins 7); 34,24 (coins 1). That matches the claim's count of 289 9 and its tile list (+3 = 33,27 33,29 34,24). Quantities are not part of the claim. 289 is exempt from source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-gold-ring"
+claim_hash = "4b2f96020d"
+result = "ok"
+detail = "s289-o content/289/maps/o42_153.jm2 (full file read), line 2: '0 27 28: gold_ring 1'. One ground spawn at level 0, local 27,28, matching the claim's count of 1 and tile [0:27,28]. 289 is exempt from source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-uncut-sapphire"
+claim_hash = "d732490ab4"
+result = "ok"
+detail = "s289-o content/289/maps/o42_153.jm2 (full file read), line 5: '0 30 24: uncut_sapphire 1'. One ground spawn at level 0, local 30,24, matching the claim's count of 1 and tile [0:30,24]. 289 is exempt from source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ice-spider"
+claim_hash = "13368c781b"
+result = "ok"
+detail = "289 content/289/maps/n42_153.jm2 lines 1-10 hold 9 ice_spider rows at level 0: 0 2,15 / 0 5,24 / 0 7,34 / 0 8,47 / 0 20,50 / 0 31,53 / 0 43,53 / 0 56,48 / 0 57,37 (line 6 is king_dragon, excluded). Void data/area/kandarin/temple_of_ikov/temple_of_ikov.npc-spawns.toml lines 17-25 hold 9 ice_spider rows at world (2690,9807), (2693,9816), (2695,9826), (2696,9839), (2708,9842), (2719,9845), (2731,9845), (2744,9840), (2745,9829); minus origin (2688,9792) these give local 2,15 / 5,24 / 7,34 / 8,47 / 20,50 / 31,53 / 43,53 / 56,48 / 57,37, all inside the square. Numbers checked: 289 count 9 (match), Void count 9 (match), 289 level 0 (match), tile coordinates 9 of 9 (match). Caveat: Void file read from working tree, not commit e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -70,7 +70,12 @@ kind = "cache"
 ref = "loc:dugupsoil1_light"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-agilityarena-non-combat-bat"
+kind = "void"
+ref = "data/area/karamja/brimhaven/agility_arena/agility_arena.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-giant-bat-agility-arena"
 kind = "void"
 ref = "data/area/karamja/brimhaven/agility_arena/agility_arena.npc-spawns.toml@e235f58"
 
@@ -139,18 +144,20 @@ impl = "content/647/maps/l43_149.jm2:1"
 [[facts]]
 id = "npc-agilityarena-non-combat-bat"
 section = "spawns"
-claim = "Spawns of agilityarena_non_combat_bat: 647 file 17. Tiles (level:x,z): 647 [3:2,49 3:3,12 3:4,5 3:5,53 3:6,16 3:11,4 +11]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2752-2815, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named agilityarena_non_combat_bat; it has rows named giant_bat_agility_arena (not agilityarena_non_combat_bat) at Void local x,z (level: prefix only where the Void row has a level field) [3:2,49 (line 2) 3:3,12 (line 3) 3:4,5 (line 4) 3:5,53 (line 5) 3:6,16 (line 6) 3:11,4 (line 7) 3:12,60 (line 8) 3:13,50 (line 9) 3:14,15 (line 10) 3:30,4 (line 11) 3:36,4 (line 12) 3:37,12 (line 13) 3:41,2 (line 14) 3:42,59 (line 15) 3:48,60 (line 16) 3:49,58 (line 17) 3:59,54 (line 18)]"
+sources = ["void-npc-agilityarena-non-combat-bat"]
+status = "gap"
 see = "npcs/agilityarena_non_combat_bat"
 impl = "content/647/maps/n43_149.jm2:1"
+note = "ours (647 spawn file, impl): 17 at [3:2,49 3:3,12 3:4,5 3:5,53 3:6,16 3:11,4 +11]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-giant-bat-agility-arena"
 section = "spawns"
-claim = "Spawns of giant_bat_agility_arena: 647 file 0, Void 17. Tiles (level:x,z): 647 none; Void [3:2,49 3:3,12 3:4,5 3:5,53 3:6,16 3:11,4 +11]"
-sources = ["void-npc"]
+claim = "Spawns of giant_bat_agility_arena inside this mapsquare (world x 2752-2815, z 9536-9599; Void rows outside these bounds belong to other squares): Void 17. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [3:2,49 (line 2) 3:3,12 (line 3) 3:4,5 (line 4) 3:5,53 (line 5) 3:6,16 (line 6) 3:11,4 (line 7) 3:12,60 (line 8) 3:13,50 (line 9) 3:14,15 (line 10) 3:30,4 (line 11) 3:36,4 (line 12) 3:37,12 (line 13) 3:41,2 (line 14) 3:42,59 (line 15) 3:48,60 (line 16) 3:49,58 (line 17) 3:59,54 (line 18)]"
+sources = ["void-npc-giant-bat-agility-arena"]
 status = "gap"
 see = "npcs/giant_bat_agility_arena"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

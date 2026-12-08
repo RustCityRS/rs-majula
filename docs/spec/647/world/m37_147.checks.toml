@@ -1,0 +1,47 @@
+[[checks]]
+fact = "npc-goblin"
+claim_hash = "ea315fc8ff"
+result = "ok"
+detail = "content/289/maps/n37_147.jm2 lines 5,8,9,10,12,14 list goblin at 0 12 48, 0 15 23, 0 17 58, 0 18 43, 0 21 16, 0 29 2; full file has 18 'goblin' rows (lines 5,8,9,10,12,14,16,18,22,23,24,25,26,29,30,31,32,36), matching the count and tile list. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-armed"
+claim_hash = "6647a0ea95"
+result = "ok"
+detail = "content/289/maps/n37_147.jm2 lines 6,7,1 list goblin_armed at 0 13 27, 0 13 39, 0 1 41; full file has 13 'goblin_armed' rows (lines 1,2,3,4,6,7,11,15,17,20,21,27,33), matching the count and tile list. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-goblin-guard"
+claim_hash = "996774d167"
+result = "ok"
+detail = "content/289/maps/n37_147.jm2 line 13 lists goblin_guard at 0 23 50; it is the only goblin_guard row in the file, matching count 1. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "c2e19d80c2"
+result = "ok"
+detail = "content/289/maps/n37_147.jm2 lines 19,28,34 list rat at 0 35 12, 0 50 46, 0 57 59; full file has 4 'rat' rows (lines 19,28,34,35), including 0 58 3 at line 35, matching count 4 and the tile list. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "ceae7569db"
+result = "ok"
+detail = "content/289/maps/o37_147.jm2 lines 1,4,16 list 'bones 1' at 0 3 53, 0 5 52, 0 35 52; full file has 24 'bones 1' rows (lines 1-19 and 21-25; line 20 is the hammer), matching count 24. The first six tiles (0 3 53, 0 4 1, 0 4 3, 0 5 52, 0 6 2, 0 7 1) are in the file. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-hammer"
+claim_hash = "1f4e888bfe"
+result = "ok"
+detail = "content/289/maps/o37_147.jm2 line 20 lists 'hammer 1' at 0 47 39; it is the only hammer row in the file, matching count 1. 289 code, not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"

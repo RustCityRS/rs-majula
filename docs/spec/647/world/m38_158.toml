@@ -40,9 +40,44 @@ kind = "cache"
 ref = "loc:ahoy_skeleton_1"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-dagannoth-egg"
 kind = "void"
-ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58 (+2 more)"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dagannoth-waterbirth-melee-90"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-egg1"
+kind = "void"
+ref = "data/area/fremennik_province/waterbirth_island/waterbirth_island.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-dungeon-dagganoth-mainroom"
+kind = "void"
+ref = "data/entity/npc/monster/dagannoth/dagannoth.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-horror-rockcrab-small-inactive"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rock-1"
+kind = "void"
+ref = "data/entity/npc/animal/crab/crab.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-the-monsters-below"
@@ -91,75 +126,83 @@ impl = "content/647/maps/l38_158.jm2:1"
 [[facts]]
 id = "npc-dagannoth-egg"
 section = "spawns"
-claim = "Spawns of dagannoth_egg: 647 file 0, Void 31. Tiles (level:x,z): 647 none; Void [0:12,25 0:15,52 0:16,54 0:17,55 0:19,22 0:20,21 +25]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_egg inside this mapsquare (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares): Void 31. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [12,25 (line 9) 15,52 (line 35) 16,54 (line 34) 17,55 (line 33) 19,22 (line 11) 20,21 (line 12) 20,24 (line 10) 22,14 (line 15) 22,17 (line 14) 22,20 (line 13) 26,35 (line 37) 26,36 (line 36) 27,15 (line 16) 27,57 (line 32) 28,57 (line 31) 30,16 (line 17) 33,13 (line 18) 34,29 (line 38) 35,29 (line 39) 37,13 (line 19) +11 more]"
+sources = ["void-npc-dagannoth-egg"]
 status = "gap"
 see = "npcs/dagannoth_egg"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dagannoth-waterbirth-melee-90"
 section = "spawns"
-claim = "Spawns of dagannoth_waterbirth_melee_90: 647 file 0, Void 54. Tiles (level:x,z): 647 none; Void [0:11,38 0:12,29 0:13,42 0:15,28 0:19,34 0:19,49 +48]"
-sources = ["void-npc"]
+claim = "Spawns of dagannoth_waterbirth_melee_90 inside this mapsquare (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares): Void 54. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,38 (line 43) 12,29 (line 44) 13,42 (line 45) 15,28 (line 46) 19,34 (line 47) 19,49 (line 48) 22,33 (line 49) 22,37 (line 50) 23,43 (line 51) 24,24 (line 52) 25,29 (line 53) 26,44 (line 54) 27,24 (line 55) 28,19 (line 56) 29,26 (line 57) 29,51 (line 58) 31,22 (line 59) 31,46 (line 60) 32,19 (line 61) 32,49 (line 62) +34 more]"
+sources = ["void-npc-dagannoth-waterbirth-melee-90"]
 status = "gap"
 see = "npcs/dagannoth_waterbirth_melee_90"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-dungeon-dagganoth-egg1"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_egg1: 647 file 31. Tiles (level:x,z): 647 [0:12,25 0:15,52 0:16,54 0:17,55 0:19,22 0:20,21 +25]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_egg1; it has rows named dagannoth_egg (not dungeon_dagganoth_egg1) at Void local x,z (level: prefix only where the Void row has a level field) [12,25 (line 9) 15,52 (line 35) 16,54 (line 34) 17,55 (line 33) 19,22 (line 11) 20,21 (line 12) 20,24 (line 10) 22,14 (line 15) 22,17 (line 14) 22,20 (line 13) 26,35 (line 37) 26,36 (line 36) 27,15 (line 16) 27,57 (line 32) 28,57 (line 31) 30,16 (line 17) 33,13 (line 18) 34,29 (line 38) 35,29 (line 39) 37,13 (line 19) +11 more]"
+sources = ["void-npc-dungeon-dagganoth-egg1"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_egg1"
 impl = "content/647/maps/n38_158.jm2:1"
+note = "ours (647 spawn file, impl): 31 at [0:12,25 0:15,52 0:16,54 0:17,55 0:19,22 0:20,21 +25]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-dungeon-dagganoth-mainroom"
 section = "spawns"
-claim = "Spawns of dungeon_dagganoth_mainroom: 647 file 54. Tiles (level:x,z): 647 [0:11,38 0:12,29 0:13,42 0:15,28 0:19,34 0:19,49 +48]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named dungeon_dagganoth_mainroom; it has rows named dagannoth_waterbirth_melee_90 (not dungeon_dagganoth_mainroom) at Void local x,z (level: prefix only where the Void row has a level field) [11,38 (line 43) 12,29 (line 44) 13,42 (line 45) 15,28 (line 46) 19,34 (line 47) 19,49 (line 48) 22,33 (line 49) 22,37 (line 50) 23,43 (line 51) 24,24 (line 52) 25,29 (line 53) 26,44 (line 54) 27,24 (line 55) 28,19 (line 56) 29,26 (line 57) 29,51 (line 58) 31,22 (line 59) 31,46 (line 60) 32,19 (line 61) 32,49 (line 62) +34 more]"
+sources = ["void-npc-dungeon-dagganoth-mainroom"]
+status = "gap"
 see = "npcs/dungeon_dagganoth_mainroom"
 impl = "content/647/maps/n38_158.jm2:1"
+note = "ours (647 spawn file, impl): 54 at [0:11,38 0:12,29 0:13,42 0:15,28 0:19,34 0:19,49 +48]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-horror-rockcrab-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_inactive: 647 file 7. Tiles (level:x,z): 647 [0:10,47 0:17,48 0:19,53 0:23,52 0:24,49 0:27,54 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named horror_rockcrab_inactive; it has rows named rock (not horror_rockcrab_inactive) at Void local x,z (level: prefix only where the Void row has a level field) [10,47 (line 8) 17,48 (line 11) 19,53 (line 13) 23,52 (line 15) 24,49 (line 16) 27,54 (line 18) 28,41 (line 19)]"
+sources = ["void-npc-horror-rockcrab-inactive"]
+status = "gap"
 see = "npcs/horror_rockcrab_inactive"
 impl = "content/647/maps/n38_158.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:10,47 0:17,48 0:19,53 0:23,52 0:24,49 0:27,54 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-horror-rockcrab-small-inactive"
 section = "spawns"
-claim = "Spawns of horror_rockcrab_small_inactive: 647 file 11. Tiles (level:x,z): 647 [0:11,46 0:11,47 0:17,52 0:22,47 0:26,48 0:28,43 +5]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares) have no row named horror_rockcrab_small_inactive; it has rows named rock_1 (not horror_rockcrab_small_inactive) at Void local x,z (level: prefix only where the Void row has a level field) [11,46 (line 9) 11,47 (line 10) 17,52 (line 12) 22,47 (line 14) 26,48 (line 17) 28,43 (line 20) 29,42 (line 21) 32,53 (line 22) 32,55 (line 23) 38,52 (line 24) 40,50 (line 25)]"
+sources = ["void-npc-horror-rockcrab-small-inactive"]
+status = "gap"
 see = "npcs/horror_rockcrab_small_inactive"
 impl = "content/647/maps/n38_158.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:11,46 0:11,47 0:17,52 0:22,47 0:26,48 0:28,43 +5]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-rock"
 section = "spawns"
-claim = "Spawns of rock: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:10,47 0:17,48 0:19,53 0:23,52 0:24,49 0:27,54 +1]"
-sources = ["void-npc"]
+claim = "Spawns of rock inside this mapsquare (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [10,47 (line 8) 17,48 (line 11) 19,53 (line 13) 23,52 (line 15) 24,49 (line 16) 27,54 (line 18) 28,41 (line 19)]"
+sources = ["void-npc-rock"]
 status = "gap"
 see = "npcs/rock"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rock-1"
 section = "spawns"
-claim = "Spawns of rock_1: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:11,46 0:11,47 0:17,52 0:22,47 0:26,48 0:28,43 +5]"
-sources = ["void-npc"]
+claim = "Spawns of rock_1 inside this mapsquare (world x 2432-2495, z 10112-10175; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [11,46 (line 9) 11,47 (line 10) 17,52 (line 12) 22,47 (line 14) 26,48 (line 17) 28,43 (line 20) 29,42 (line 21) 32,53 (line 22) 32,55 (line 23) 38,52 (line 24) 40,50 (line 25)]"
+sources = ["void-npc-rock-1"]
 status = "gap"
 see = "npcs/rock_1"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

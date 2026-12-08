@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "702ef569ec"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml (read from the working tree; I could not run git to confirm the pinned commit e235f58). Lines 166-168: x=423, y=4422 / 4438 / 4454 for poltergeist_dungeoneering. Local x = 423-384 = 39; local z = 4422-4416 = 6, 4438-4416 = 22, 4454-4416 = 38, all inside z 4416-4479. Three spawns in range (count 3). Neighbouring rows at y=4390 and y=4486 fall outside this mapsquare. The Void row has no level field, so no level prefix. Numbers checked: 384, 447, 4416, 4479, 39, 6, 22, 38, 3, lines 166, 167, 168, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "acedc49b78"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml lines 166, 167, 168 are { id = 'poltergeist_dungeoneering', x = 423, y = 4422 }, { x = 423, y = 4438 }, { x = 423, y = 4454 }. Local coords (x-384, y-4416) give 39,6 / 39,22 / 39,38 in the square x 384-447, z 4416-4479. These are the only rows in that square. A whole-repo Grep for rand_ghost_with_key_ghost in ~/src/void returned no matches. Caveat: the pinned commit e235f58 could not be read (git show needs Bash, which is disabled), so this check used the working-tree copy, whose line numbers and rows match the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

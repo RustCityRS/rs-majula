@@ -55,14 +55,44 @@ kind = "cache"
 ref = "loc:00"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n43_71.jm2"
+
+[[sources]]
+id = "void-npc-corpse-abandoned-mine"
 kind = "void"
 ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n43_71.jm2"
+id = "void-npc-hauntedmine-suprise-ghost-hidden"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-haze-abandoned-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-iron-pickaxe-abandoned-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-possessed-pickaxe-stationary"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-rat"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-skeletal-miner-sitting"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -70,7 +100,27 @@ kind = "289"
 ref = "content/289/maps/o43_71.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bronze-dagger"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-bronze-pickaxe"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-bronze-spear"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-steel-longsword"
+kind = "void"
+ref = "data/quest/members/haunted_mine/abandoned_mine.item-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-item-steel-pickaxe"
 kind = "void"
 ref = "data/quest/members/haunted_mine/abandoned_mine.item-spawns.toml@e235f58"
 
@@ -130,117 +180,123 @@ impl = "content/647/maps/l43_71.jm2:1"
 [[facts]]
 id = "npc-corpse-abandoned-mine"
 section = "spawns"
-claim = "Spawns of corpse_abandoned_mine: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 +1]"
-sources = ["void-npc"]
+claim = "Spawns of corpse_abandoned_mine inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [48,29 (line 46) 49,36 (line 47) 50,36 (line 48) 55,28 (line 49) 58,29 (line 50) 59,23 (line 51) 61,27 (line 52)]. The 289 map file for this square has no spawn named corpse_abandoned_mine; it has rows named skeletal_miner_sitting (not corpse_abandoned_mine) at level:x,z [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 0:61,27] (7 rows in the file)"
+sources = ["s289-n", "void-npc-corpse-abandoned-mine"]
 status = "gap"
 see = "npcs/corpse_abandoned_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hauntedmine-suprise-ghost-hidden"
 section = "spawns"
-claim = "Spawns of hauntedmine_suprise_ghost_hidden: 647 file 9, 289 9. Tiles (level:x,z): 647 [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 +3]; 289 [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 +3]"
-sources = ["s289-n"]
+claim = "Spawns of hauntedmine_suprise_ghost_hidden inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 9. Tiles: 289 level:x,z [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 +3]"
+sources = ["s289-n", "void-npc-hauntedmine-suprise-ghost-hidden"]
 status = "gap"
 see = "npcs/hauntedmine_suprise_ghost_hidden"
 impl = "content/647/maps/n43_71.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-haze-abandoned-mine"
 section = "spawns"
-claim = "Spawns of haze_abandoned_mine: 647 file 0, Void 9. Tiles (level:x,z): 647 none; Void [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 +3]"
-sources = ["void-npc"]
+claim = "Spawns of haze_abandoned_mine inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): Void 9. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [34,27 (line 23) 39,16 (line 24) 40,23 (line 25) 44,43 (line 26) 46,48 (line 27) 46,52 (line 28) 50,47 (line 29) 56,53 (line 30) 56,57 (line 31)]. The 289 map file for this square has no spawn named haze_abandoned_mine; it has rows named hauntedmine_suprise_ghost_hidden (not haze_abandoned_mine) at level:x,z [0:34,27 0:39,16 0:40,23 0:44,43 0:46,48 0:46,52 0:50,47 0:56,53 0:56,57] (9 rows in the file)"
+sources = ["s289-n", "void-npc-haze-abandoned-mine"]
 status = "gap"
 see = "npcs/haze_abandoned_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-iron-pickaxe-abandoned-mine"
 section = "spawns"
-claim = "Spawns of iron_pickaxe_abandoned_mine: 647 file 0, Void 6. Tiles (level:x,z): 647 none; Void [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:40,53]"
-sources = ["void-npc"]
+claim = "Spawns of iron_pickaxe_abandoned_mine inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): Void 6. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,49 (line 16) 18,47 (line 17) 22,48 (line 18) 31,47 (line 19) 33,50 (line 20) 40,53 (line 21)]. The 289 map file for this square has no spawn named iron_pickaxe_abandoned_mine; it has rows named possessed_pickaxe_stationary (not iron_pickaxe_abandoned_mine) at level:x,z [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:33,54 0:40,53] (7 rows in the file)"
+sources = ["s289-n", "void-npc-iron-pickaxe-abandoned-mine"]
 status = "gap"
 see = "npcs/iron_pickaxe_abandoned_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-possessed-pickaxe-stationary"
 section = "spawns"
-claim = "Spawns of possessed_pickaxe_stationary: 647 file 6, 289 7. Tiles (level:x,z): 647 [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:40,53]; 289 [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:33,54 +1]"
-sources = ["s289-n"]
+claim = "Spawns of possessed_pickaxe_stationary inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:33,54 +1]"
+sources = ["s289-n", "void-npc-possessed-pickaxe-stationary"]
 status = "gap"
 see = "npcs/possessed_pickaxe_stationary"
 impl = "content/647/maps/n43_71.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:33,54"
+note = "ours (647 spawn file, impl): 6 at [0:17,49 0:18,47 0:22,48 0:31,47 0:33,50 0:40,53]; IMPL GAP: 289 spawns not in 647: 0:33,54"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-rat"
 section = "spawns"
-claim = "Spawns of rat: 647 file 9, 289 9, Void 9. Tiles (level:x,z): 647 [0:24,33 0:25,38 0:28,48 0:31,49 0:33,36 0:34,34 +3]; 289 [0:24,33 0:25,38 0:28,48 0:31,49 0:33,36 0:34,34 +3]; Void [0:24,33 0:25,38 0:28,48 0:31,49 0:33,36 0:34,34 +3]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of rat inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 9, Void 9. Tiles: 289 level:x,z [0:24,33 0:25,38 0:28,48 0:31,49 0:33,36 0:34,34 +3]; Void local x,z (level: prefix only where the Void row has a level field) [24,33 (line 13) 25,38 (line 10) 28,48 (line 7) 31,49 (line 8) 33,36 (line 11) 34,34 (line 14) 35,35 (line 12) 50,55 (line 9) 60,33 (line 15)]"
+sources = ["s289-n", "void-npc-rat"]
 status = "gap"
 see = "npcs/rat"
 impl = "content/647/maps/n43_71.jm2:1"
+note = "ours (647 spawn file, impl): 9 at [0:24,33 0:25,38 0:28,48 0:31,49 0:33,36 0:34,34 +3]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-skeletal-miner-sitting"
 section = "spawns"
-claim = "Spawns of skeletal_miner_sitting: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 +1]; 289 [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 +1]"
-sources = ["s289-n"]
+claim = "Spawns of skeletal_miner_sitting inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 +1]"
+sources = ["s289-n", "void-npc-skeletal-miner-sitting"]
 status = "gap"
 see = "npcs/skeletal_miner_sitting"
 impl = "content/647/maps/n43_71.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:48,29 0:49,36 0:50,36 0:55,28 0:58,29 0:59,23 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-bronze-dagger"
 section = "spawns"
-claim = "Ground spawns of bronze_dagger: 647 0, 289 2, Void 2. 647 has none; 289 [0:49,28 0:54,25]; Void [0:49,28 0:54,25] respawn delay 230 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bronze_dagger inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:49,28 0:54,25]; Void local x,z (level: prefix only where the Void row has a level field) [49,28 (line 6) 54,25 (line 7)]; Void rows give delay = 230"
+sources = ["s289-o", "void-item-bronze-dagger"]
 status = "gap"
 see = "items/bronze_dagger"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:49,28 0:54,25"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:49,28 0:54,25"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-bronze-pickaxe"
 section = "spawns"
-claim = "Ground spawns of bronze_pickaxe: 647 0, 289 2, Void 2. 647 has none; 289 [0:43,35 0:59,28]; Void [0:43,35 0:59,28] respawn delay 228 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bronze_pickaxe inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 2, Void 2. Tiles: 289 level:x,z [0:43,35 0:59,28]; Void local x,z (level: prefix only where the Void row has a level field) [43,35 (line 3) 59,28 (line 4)]; Void rows give delay = 228"
+sources = ["s289-o", "void-item-bronze-pickaxe"]
 status = "gap"
 see = "items/bronze_pickaxe"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:43,35 0:59,28"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:43,35 0:59,28"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-bronze-spear"
 section = "spawns"
-claim = "Ground spawns of bronze_spear: 647 0, 289 1, Void 1. 647 has none; 289 [0:56,28]; Void [0:56,28] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bronze_spear inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:56,28]; Void local x,z (level: prefix only where the Void row has a level field) [56,28 (line 8)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bronze-spear"]
 status = "gap"
 see = "items/bronze_spear"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:56,28"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:56,28"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-steel-longsword"
 section = "spawns"
-claim = "Ground spawns of steel_longsword: 647 0, 289 1, Void 1. 647 has none; 289 [0:60,22]; Void [0:60,22] respawn delay 1000 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of steel_longsword inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:60,22]; Void local x,z (level: prefix only where the Void row has a level field) [60,22 (line 9)]; Void rows give delay = 1000"
+sources = ["s289-o", "void-item-steel-longsword"]
 status = "gap"
 see = "items/steel_longsword"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:60,22"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:60,22"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[facts]]
 id = "item-steel-pickaxe"
 section = "spawns"
-claim = "Ground spawns of steel_pickaxe: 647 0, 289 1, Void 1. 647 has none; 289 [0:60,27]; Void [0:60,27] respawn delay 1000 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of steel_pickaxe inside this mapsquare (world x 2752-2815, z 4544-4607; Void rows outside these bounds belong to other squares): 289 1, Void 1. Tiles: 289 level:x,z [0:60,27]; Void local x,z (level: prefix only where the Void row has a level field) [60,27 (line 5)]; Void rows give delay = 1000"
+sources = ["s289-o", "void-item-steel-pickaxe"]
 status = "gap"
 see = "items/steel_pickaxe"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:60,27"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:60,27"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

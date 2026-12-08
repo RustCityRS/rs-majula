@@ -1,0 +1,82 @@
+[[checks]]
+fact = "npc-black-knight-titan"
+claim_hash = "003524ae25"
+result = "ok"
+detail = "289 content/289/maps/n43_73.jm2 line 10: '0 39 50: black_knight_titan' (one spawn, level 0, local 39,50). Not source-late: 289 is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fisher-king"
+claim_hash = "2b5e385f21"
+result = "ok"
+detail = "289 content/289/maps/n43_73.jm2 line 12: '1 10 16: fisher_king' (one spawn, level 1, local 10,16)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grail-fisherman"
+claim_hash = "05a681e0eb"
+result = "ok"
+detail = "289 content/289/maps/n43_73.jm2 line 11: '0 50 34: grail_fisherman' (one spawn, level 0, local 50,34)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grail-maiden"
+claim_hash = "a025db8ee8"
+result = "ok"
+detail = "289 content/289/maps/n43_73.jm2 lines 1, 2, 4, 5: '0 8 16', '0 11 18', '0 14 8', '0 17 14' grail_maiden (four spawns, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-unhappy-peasant"
+claim_hash = "6883e7563e"
+result = "ok"
+detail = "289 content/289/maps/n43_73.jm2 lines 3, 6, 7, 8, 9: '0 13 50', '0 24 46', '0 25 31', '0 36 49', '0 37 26' unhappy_peasant (five spawns, level 0)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-magic-whistle"
+claim_hash = "c51330e5eb"
+result = "ok"
+detail = "289 content/289/maps/o43_73.jm2 lines 1-4: '0 3 56', '0 9 17', '0 54 38', '1 10 5' magic_whistle 1 (four ground spawns, matching the four claimed tiles)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "npc-fisherman-fisher-realm"
+claim_hash = "c8b2925188"
+result = "ok"
+detail = "Void data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml line 65: { id = \"fisherman_fisher_realm\", x = 2802, y = 4706 } (no level field, so no prefix). Local = 2802-2752=50, 4706-4672=34, matching 50,34. Only fisherman row in the square, so Void count 1 matches. Void lines 32-55 (x 2631-2679) fall outside the square and are excluded. 289 n43_73.jm2 row 11 is '0 50 34: grail_fisherman'; no fisherman_fisher_realm row in the shown rows, and the row count of 1 for grail_fisherman matches. Numbers: 1 (count), 50, 34 (local), 65 (line), 11 (289 row), 0 (level), 289 row count 1, bounds 2752/2815/4672/4735 (square frame = 43*64, 73*64, not a source value). Caveat: I read the working-tree copy of the Void file; I could not check it against commit e235f58 (Bash unavailable)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grail-maiden-fisher-realm"
+claim_hash = "4290a9e19a"
+result = "ok"
+detail = "Void npc-spawns.toml lines 56-59: grail_maiden_fisher_realm at (2760,4688), (2763,4690), (2766,4680), (2769,4686), no level field. Local = (8,16), (11,18), (14,8), (17,14), matching the claim. Void lines 32-37 (x 2631-2641) are outside the square and excluded. Count 4 matches. 289 n43_73.jm2 rows 1, 2, 4, 5 are '0 8 16', '0 11 18', '0 14 8', '0 17 14' named grail_maiden, so the 289 part matches (4 rows). Numbers: 4 (count), 8,16 / 11,18 / 14,8 / 17,14 (local), 56, 57, 58, 59 (lines), 0 (level), 289 row count 4, bounds 2752/2815/4672/4735 (square frame, not a source value). Caveat: working-tree copy of the Void file read; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peasant-fisher-realm"
+claim_hash = "9fb4945d09"
+result = "ok"
+detail = "Void npc-spawns.toml lines 60-64: peasant_fisher_realm at (2765,4722), (2776,4718), (2777,4703), (2788,4721), (2789,4698), no level field. Local = (13,50), (24,46), (25,31), (36,49), (37,26), matching the claim. Lines 39-43 (peasant_fisher_realm_2, x 2637-2661) are a different id and outside the square. Count 5 matches. 289 n43_73.jm2 rows 3, 6, 7, 8, 9 are unhappy_peasant at '0 13 50', '0 24 46', '0 25 31', '0 36 49', '0 37 26', so the 289 part matches (5 rows). Numbers: 5 (count), 13,50 / 24,46 / 25,31 / 36,49 / 37,26 (local), 60-64 (lines), 0 (level), 289 row count 5, bounds 2752/2815/4672/4735 (square frame, not a source value). Caveat: working-tree copy of the Void file read; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-the-fisher-king-fisher-realm"
+claim_hash = "268df0a66d"
+result = "ok"
+detail = "Void npc-spawns.toml line 66: { id = \"the_fisher_king_fisher_realm\", x = 2762, y = 4688, level = 1 }. Local = 2762-2752=10, 4688-4672=16, level 1, matching '1:10,16'. Count 1 matches. 289 n43_73.jm2 row 12 is '1 10 16: fisher_king', so the 289 part matches (1 row). Numbers: 1 (count), 10,16 (local), 1 (level), 66 (line), 289 row count 1, bounds 2752/2815/4672/4735 (square frame, not a source value). Caveat: working-tree copy of the Void file read; commit e235f58 not verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

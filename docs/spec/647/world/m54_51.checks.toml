@@ -1,0 +1,153 @@
+[[checks]]
+fact = "npc-mort-afflicted-man"
+claim_hash = "c26a84b4cc"
+result = "ok"
+detail = "289 content/289/maps/n54_51.jm2 lines 1, 4, 13, 38, 44, 52, 56: 7 entries named mort_afflicted_man at level 0 tiles 10,42; 15,21; 23,36; 43,34; 46,13; 55,36; 61,21. Matches claim's 7 and tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mort-afflicted-man2"
+claim_hash = "3b0ba71778"
+result = "ok"
+detail = "289 n54_51.jm2 lines 3, 7, 29, 34, 45: 5 entries named mort_afflicted_man2 at level 0 tiles 13,44; 18,29; 35,27; 40,7; 47,24. Matches claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mort-afflicted-woman"
+claim_hash = "2807abf8d8"
+result = "ok"
+detail = "289 n54_51.jm2 lines 2, 9, 16, 20, 24, 33, 46, 49, 51: 9 entries named mort_afflicted_woman at level 0 tiles 10,45; 20,24; 25,41; 29,7; 32,20; 39,21; 47,38; 50,40; 53,20. Count 9 and first six tiles match; +3 are 47,38, 50,40, 53,20."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mort-afflicted-woman2"
+claim_hash = "f9cad92325"
+result = "ok"
+detail = "289 n54_51.jm2 lines 5, 8, 10, 15, 22, 32, 47, 54: 8 entries named mort_afflicted_woman2 at level 0 tiles 16,40; 19,10; 21,44; 25,13; 31,13; 37,35; 48,17; 59,38. Count 8 and first six tiles match; +2 are 48,17 and 59,38."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-razmire-keelgan-afflicted"
+claim_hash = "1eddc63e28"
+result = "ok"
+detail = "289 content/289/maps/n54_51.jm2 line 27: '0 33 32: razmire_keelgan_afflicted'. It is the only razmire_keelgan_afflicted row in the file, so the claim of 289 count 1 at 0:33,32 matches. 289 source, judged on content only; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadeshadow-level1"
+claim_hash = "ca329f6c66"
+result = "ok"
+detail = "289 content/289/maps/n54_51.jm2 has 25 shadeshadow_level1 rows, at lines 6, 11, 12, 14, 17, 18, 19, 21, 23, 25, 26, 28, 30, 31, 35, 37, 39, 40, 41, 42, 43, 48, 50, 53, 55. The first six tiles are 0 18 16, 0 22 43, 0 23 19, 0 24 7, 0 26 38, 0 27 19, so the claim of 289 count 25 with those tiles and +19 matches. 289 source, judged on content only; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ulsquire-shauncy-afflicted"
+claim_hash = "d008b4c355"
+result = "ok"
+detail = "289 content/289/maps/n54_51.jm2 line 36: '0 40 25: ulsquire_shauncy_afflicted'. It is the only such row, so the claim of 289 count 1 at 0:40,25 matches. 289 source, judged on content only; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial-empty"
+claim_hash = "b1d1224b09"
+result = "ok"
+detail = "289 content/289/maps/o54_51.jm2 lines 2-3: '0 25 14: vial_empty 1' and '0 25 15: vial_empty 1', so 289 count 2 at 0:25,14 0:25,15 matches. 289 source, judged on content only; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-razmire-keelgan"
+claim_hash = "16f1b2600d"
+result = "ok"
+detail = "Numbers checked: 1; tile 32,32; line 57. void npc-spawns line 57 is the single id='razmire_keelgan' row at world (3488,3296), local 32,32. 289 n54_51.jm2 has no line named 'razmire_keelgan'; its only related line is razmire_keelgan_afflicted at line 27 (0 33 32)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-smashed-glass"
+claim_hash = "fdee11a9bf"
+result = "ok"
+detail = "Numbers checked: 3 (289), 3 (Void), tiles 25,13 26,12 26,15, delay 100, lines 3-5 and 4. 289 o54_51.jm2 lines 1,4,5 are smashed_glass at 0 25 13, 0 26 12, 0 26 15 (count 3). void mort_ton.item-spawns.toml lines 3-5 are smashed_glass rows at world (3482,3276) = local 26,12 (line 3), (3481,3277) = 25,13 (line 4), (3482,3279) = 26,15 (line 5), each with delay = 100. Count 3 matches. Judged as code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-vial"
+claim_hash = "0e29022fce"
+result = "ok"
+detail = "void data/area/morytania/mort_ton/mort_ton.item-spawns.toml (main ref = e235f58, read from the working tree; git was unavailable, so the pinned commit itself was not diffed) lines 6-7: { id = \"vial\", x = 3481, y = 3278, delay = 100, members = true } and { id = \"vial\", x = 3481, y = 3279, delay = 100, members = true }. Local = world - base (3456, 3264): x 3481-3456 = 25; y 3278-3264 = 14 and 3279-3264 = 15, so 25,14 (line 6) and 25,15 (line 7); both delay = 100. No level field, so no level prefix. These are the only vial rows in the file. Numbers checked: 25, 14, 15, 100, 3456, 3264, lines 6 and 7 all match. Void source is later code; judged on content only. Not checked: the 'item name not in all.obj' note, which is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-afflicted"
+claim_hash = "f645f74990"
+result = "ok"
+detail = "Void mort_ton.npc-spawns.toml (e235f58, read from working tree): 7 rows id=afflicted at lines 27-33; world to local gives 10,42; 15,21; 23,36; 43,34; 46,13; 55,36; 61,21, all matching the claim (count 7). Rows carry no level field, so no prefix. 289 n54_51.jm2: 7 rows mort_afflicted_man (lines 1,4,13,38,44,52,56) at 0 10 42, 0 15 21, 0 23 36, 0 43 34, 0 46 13, 0 55 36, 0 61 21 (count 7, all matching). No row named afflicted in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afflicted-2"
+claim_hash = "8225d16dbc"
+result = "ok"
+detail = "Void npc-spawns: 9 rows id=afflicted_2 at lines 34-42; local 10,45; 20,24; 25,41; 29,7; 32,20; 39,21; 47,38; 50,40; 53,20, all matching (count 9). 289 n54_51.jm2: 9 rows mort_afflicted_woman (lines 2,9,16,20,24,33,46,49,51) at the same coordinates (count 9). No row named afflicted_2 in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afflicted-3"
+claim_hash = "6b40b0064d"
+result = "ok"
+detail = "Void npc-spawns: 5 rows id=afflicted_3 at lines 43-47; local 13,44; 18,29; 35,27; 40,7; 47,24, all matching (count 5). 289 n54_51.jm2: 5 rows mort_afflicted_man2 (lines 3,7,29,34,45) at 0 13 44, 0 18 29, 0 35 27, 0 40 7, 0 47 24 (count 5, all matching)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-afflicted-4"
+claim_hash = "8f41bd4163"
+result = "ok"
+detail = "Void npc-spawns: 8 rows id=afflicted_4 at lines 48-55; local 16,40; 19,10; 21,44; 25,13; 31,13; 37,35; 48,17; 59,38, all matching (count 8). 289 n54_51.jm2: 8 rows mort_afflicted_woman2 (lines 5,8,10,15,22,32,47,54) at the same coordinates (count 8)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-loar-shadow"
+claim_hash = "22dfbb53f5"
+result = "ok"
+detail = "Void npc-spawns: 25 rows id=loar_shadow at lines 2-26. Claim lists 20 coordinates plus 5 more; all 25 match local coordinates (e.g. line 2 gives 18,16; line 20 gives 45,33; line 26 gives 51,37 ... line 25 gives 60,51). Count 25. 289 n54_51.jm2: 25 rows shadeshadow_level1 (lines 6,11,12,14,17,18,19,21,23,25,26,28,30,31,35,37,39,40,41,42,43,48,50,53,55) at matching coordinates (count 25). No row named loar_shadow in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shades-razmire-multinpc"
+claim_hash = "887ffdb5f3"
+result = "ok"
+detail = "Void npc-spawns (full file read): no row named shades_razmire_multinpc. One row razmire_keelgan at line 57, local 32,32 (world 3488,3296). 289 n54_51.jm2: no row containing shades_ (grep). The 289 row near this spot is razmire_keelgan_afflicted at 0 33 32 (line 27), which the claim does not cite."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shades-ulsquire-multinpc"
+claim_hash = "81c824f39f"
+result = "ok"
+detail = "Void npc-spawns: no row named shades_ulsquire_multinpc. One row ulsquire_shauncy at line 56, local 40,25 (world 3496,3289). 289 n54_51.jm2: no row named shades_ulsquire_multinpc; one row ulsquire_shauncy_afflicted at 0 40 25 (line 36), count 1."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ulsquire-shauncy"
+claim_hash = "1e3ec75c45"
+result = "ok"
+detail = "Void npc-spawns: 1 row id=ulsquire_shauncy at line 56, local 40,25 (world 3496,3289), count 1. 289 n54_51.jm2: 1 row ulsquire_shauncy_afflicted at 0 40 25 (line 36), count 1. No row named ulsquire_shauncy in 289."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,216 @@
+[[checks]]
+fact = "npc-black-unicorn"
+claim_hash = "e34f16ae86"
+result = "ok"
+detail = "s289-n content/289/maps/n50_57.jm2 (whole file, lines 1-12): 12 black_unicorn spawns at 0 9,24 / 13,25 / 14,22 / 15,29 / 16,35 / 18,27 / 20,33 / 22,37 / 38,20 / 40,22 / 40,25 / 44,22, matching the claimed count of 12 and the listed tiles. The lines shown in the source only covered 3 of them, so the full file was opened. The Void black_unicorn rows (x 3072-3132) are outside this square, so none apply here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-mysterious-ghost-wilderness-3"
+claim_hash = "5d0adf2813"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.npc-spawns.toml line 263: mysterious_ghost_wilderness_3 at x=3218,y=3677 -> local 18,29 (3218-3200, 3677-3648). The other mysterious_ghost rows (lines 261, 262, 264, 265) fall outside x 3200-3263 / z 3648-3711, so Void 1 holds. 289 content/289/maps/n50_57.jm2 read in full (lines 1-18): no spawn named mysterious_ghost_wilderness_3. Numbers checked: 18, 29, line 263, Void count 1. Void copy read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "b4b26114b4"
+result = "ok"
+detail = "289 n50_57.jm2 lines 13-18 (level 0): 51 29, 52 25, 52 28, 57 20, 60 22, 61 25, all 'rat', 6 total; whole file read, no other rat rows. Void wilderness.npc-spawns.toml lines 129-134 (rat): 3251,3677->51,29 (line 129); 3252,3676->52,28 (line 130); 3252,3673->52,25 (line 131); 3261,3673->61,25 (line 132); 3260,3670->60,22 (line 133); 3257,3668->57,20 (line 134). 6 in square; the rows at 3247/3250/3248 y=3728-3730 are outside z 3648-3711. Numbers checked: 289 count 6, Void count 6, all 6 tile pairs, lines 129-134. Void copy read from working tree, not verified at e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-blue-maid-axe"
+claim_hash = "f33fa405bd"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_blue_maid_axe (full read, black_unicorn and rat only). Void zombie.npc-spawns.toml line 50: zombie_blue_maid_axe x=3229,y=3678, local 29,30; it is the only such row, so count 1. All rows in the file with this name fall inside x 3200-3263, z 3648-3711. Numbers checked: 1, 29, 30, 50 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-axe"
+claim_hash = "aaaf6720fd"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_grey_axe. Void zombie.npc-spawns.toml: line 46 zombie_grey_axe x=3223,y=3675, local 23,27; line 56 zombie_grey_axe x=3237,y=3692, local 37,44; these are the only two rows, count 2. Numbers checked: 2, 23, 27, 46, 37, 44, 56 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-maid"
+claim_hash = "0cba5b68cf"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_grey_maid. Void zombie.npc-spawns.toml: line 48 x=3226,y=3688, local 26,40; line 60 x=3242,y=3685, local 42,37; line 61 x=3243,y=3692, local 43,44; these are the only three rows, count 3. Numbers checked: 3, 26, 40, 48, 42, 37, 60, 43, 44, 61 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-maid-axe"
+claim_hash = "2af616ed27"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_red_maid_axe. Void zombie.npc-spawns.toml: line 51 zombie_red_maid_axe x=3232,y=3685, local 32,37; the only such row, count 1. Numbers checked: 1, 32, 37, 51 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-outfit"
+claim_hash = "3ea62df406"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_red_outfit. Void zombie.npc-spawns.toml: line 45 x=3219,y=3686, local 19,38; line 49 x=3227,y=3673, local 27,25; line 55 x=3237,y=3687, local 37,39; line 57 x=3238,y=3696, local 38,48; line 58 x=3240,y=3690, local 40,42; these are the only five rows, count 5. Numbers checked: 5, 19, 38, 45, 27, 25, 49, 37, 39, 55, 38, 48, 57, 40, 42, 58 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-sword"
+claim_hash = "f4516e5168"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_red_sword. Void zombie.npc-spawns.toml: line 43 zombie_red_sword x=3214,y=3686, local 14,38; the only such row, count 1. Numbers checked: 1, 14, 38, 43 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-yellow-maid"
+claim_hash = "c02be844a7"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_yellow_maid. Void zombie.npc-spawns.toml: line 42 x=3214,y=3668, local 14,20; line 44 x=3218,y=3691, local 18,43; line 59 x=3241,y=3694, local 41,46; these are the only three rows, count 3. Numbers checked: 3, 14, 20, 42, 18, 43, 44, 41, 46, 59 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-yellow-shirt"
+claim_hash = "9e4aa30e53"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_yellow_shirt. Void zombie.npc-spawns.toml: line 41 x=3213,y=3684, local 13,36; line 52 x=3233,y=3679, local 33,31; line 53 x=3234,y=3695, local 34,47; line 54 x=3236,y=3690, local 36,42; these are the only four rows, count 4. Numbers checked: 4, 13, 36, 41, 33, 31, 52, 34, 47, 53, 36, 42, 54 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-yellow-shirt-sword"
+claim_hash = "43927ca634"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2: no zombie_yellow_shirt_sword. Void zombie.npc-spawns.toml: line 47 zombie_yellow_shirt_sword x=3224,y=3695, local 24,47; the only such row, count 1. Numbers checked: 1, 24, 47 all match. Working-tree copy, revision e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-crossbow"
+claim_hash = "043171d817"
+result = "ok"
+detail = "Void data/area/wilderness/wilderness.item-spawns.toml line 131: { id = 'crossbow', x = 3235, y = 3673, delay = 500 }. Only crossbow row in the file. Local = (3235-3200, 3673-3648) = 35,25, inside the square. Numbers: count 1, local 35,25, line 131, delay 500; all match. Source is the working-tree copy of the file (Bash unavailable, so commit e235f58 was not separately checked)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-dagger"
+claim_hash = "00421fcd7d"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 128: { id = 'iron_dagger', x = 3217, y = 3693, delay = 500 }. Local = 17,45. The other iron_dagger row (line 205, x 3279, y 3938) is outside the square and excluded. Numbers: count 1, local 17,45, line 128, delay 500; all match. Working-tree copy read; e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-iron-med-helm"
+claim_hash = "aa61c8ce64"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 130: { id = 'iron_med_helm', x = 3239, y = 3694, delay = 500 }. Local = 39,46. Numbers: count 1, local 39,46, line 130, delay 500; all match. Working-tree copy read; e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-plank"
+claim_hash = "27bae7eedb"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 119-123, all plank rows with delay 100: line 119 (3215,3669)=15,21; line 120 (3209,3681)=9,33; line 121 (3215,3680)=15,32; line 122 (3244,3679)=44,31; line 123 (3232,3690)=32,42. Plank rows at lines 171-172 (x 3275, 3291) are outside the square. Numbers: count 5, the five local tiles, lines 119-123, delay 100; all match. Working-tree copy read; e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-dagger"
+claim_hash = "e5f3352504"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml line 129: { id = 'steel_dagger', x = 3219, y = 3685, delay = 1000 }. Local = 19,37. Numbers: count 1, local 19,37, line 129, delay 1000; all match. Working-tree copy read; e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-tile"
+claim_hash = "ad6ff69df7"
+result = "ok"
+detail = "Void wilderness.item-spawns.toml lines 124-127, all tile rows with delay 100: line 124 (3226,3670)=26,22; line 125 (3210,3684)=10,36; line 126 (3245,3682)=45,34; line 127 (3235,3698)=35,50. Tile rows at lines 173-176 (x 3271 and up) are outside the square. Numbers: count 4, the four local tiles, lines 124-127, delay 100; all match. Working-tree copy read; e235f58 not separately checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie2-rural1"
+claim_hash = "29730448d1"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file, 18 spawn lines, all black_unicorn or rat) has no zombie2_rural1. Void zombie.npc-spawns.toml lines 41, 52, 53, 54 are zombie_yellow_shirt at x,y 3213,3684 / 3233,3679 / 3234,3695 / 3236,3690, which is local 13,36 / 33,31 / 34,47 / 36,42 (world minus 3200, 3648). No zombie2_rural1 row in the Void file. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie2-rural2"
+claim_hash = "5aa7ba6ceb"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie2_rural2. Void zombie.npc-spawns.toml lines 45, 49, 55, 57, 58 are zombie_red_outfit at 3219,3686 / 3227,3673 / 3237,3687 / 3238,3696 / 3240,3690, which is local 19,38 / 27,25 / 37,39 / 38,48 / 40,42. No zombie2_rural2 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie2-rural3"
+claim_hash = "805bf7189c"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie2_rural3. Void zombie.npc-spawns.toml lines 42, 44, 59 are zombie_yellow_maid at 3214,3668 / 3218,3691 / 3241,3694, which is local 14,20 / 18,43 / 41,46. No zombie2_rural3 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie2-rural4"
+claim_hash = "7dd6fa6577"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie2_rural4. Void zombie.npc-spawns.toml lines 48, 60, 61 are zombie_grey_maid at 3226,3688 / 3242,3685 / 3243,3692, which is local 26,40 / 42,37 / 43,44. No zombie2_rural4 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-rural1"
+claim_hash = "6f941e8fe5"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie_armed_rural1. Void zombie.npc-spawns.toml line 47 is zombie_yellow_shirt_sword at 3224,3695, which is local 24,47. No zombie_armed_rural1 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-rural2"
+claim_hash = "50f21d36e7"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie_armed_rural2. Void zombie.npc-spawns.toml line 43 is zombie_red_sword at 3214,3686, which is local 14,38. No zombie_armed_rural2 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-rural3"
+claim_hash = "527d19bb7c"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie_armed_rural3. Void zombie.npc-spawns.toml lines 46, 56 are zombie_grey_axe at 3223,3675 / 3237,3692, which is local 23,27 / 37,44. No zombie_armed_rural3 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-rural4"
+claim_hash = "cd233f22aa"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie_armed_rural4. Void zombie.npc-spawns.toml line 51 is zombie_red_maid_axe at 3232,3685, which is local 32,37. No zombie_armed_rural4 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-rural5"
+claim_hash = "3fbd9b94b5"
+result = "ok"
+detail = "289 content/289/maps/n50_57.jm2 (full file) has no zombie_armed_rural5. Void zombie.npc-spawns.toml line 50 is zombie_blue_maid_axe at 3229,3678, which is local 29,30. No zombie_armed_rural5 row. Void commit e235f58 not re-verified."
+checked = "2026-12-08"
+by = "haiku-5.5"

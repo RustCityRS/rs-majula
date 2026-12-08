@@ -1,0 +1,80 @@
+[[checks]]
+fact = "npc-cave-goblin-tears-of-guthix-cavern"
+claim_hash = "4eb4ae7af5"
+result = "ok"
+detail = "Void npc-spawns lines 14-16: cave_goblin_tears_of_guthix_cavern at 3227,9528 (line 14), 3229,9529 (line 15), 3231,9527 (line 16), all level 2 = local 2:27,56 / 2:29,57 / 2:31,55. Count 3 matches. Numbers checked: 3, 2, 27, 56, 14, 29, 57, 15, 31, 55, 16. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-darve-tears-of-guthix-cavern"
+claim_hash = "0287dc41e2"
+result = "ok"
+detail = "Void npc-spawns line 13: darve_tears_of_guthix_cavern at 3230,9528, level 2 = local 2:30,56. Count 1 matches. Numbers checked: 1, 2, 30, 56, 13. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-juna"
+claim_hash = "9e8549a7d3"
+result = "ok"
+detail = "Void npc-spawns line 17: juna at 3252,9517, level 1 = local 1:52,45. Count 1 matches. Numbers checked: 1, 52, 45, 17. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-light-creature"
+claim_hash = "2a423af4a4"
+result = "ok"
+detail = "Void npc-spawns lines 2-10: light_creature at x 3224-3226 and y 9516-9518, all level 2 = local 2:24-26,44-46 (9 rows, one per tile). Count 9 matches. Numbers checked: 9, 2, 24, 25, 26, 44, 45, 46, lines 2-10. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-movario-tears-of-guthix-cavern"
+claim_hash = "7b2f8bc6b5"
+result = "ok"
+detail = "Void npc-spawns line 12: movario_tears_of_guthix_cavern at 3228,9527, level 2 = local 2:28,55. Count 1 matches. Numbers checked: 1, 2, 28, 55, 12. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zanik-tears-of-guthix-cavern"
+claim_hash = "58c52b3a89"
+result = "ok"
+detail = "Void npc-spawns line 11: zanik_tears_of_guthix_cavern at 3251,9517, level 2 = local 2:51,45. Count 1 matches. Numbers checked: 1, 2, 51, 45, 11. Source is the working-tree copy; commit e235f58 not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-chosen-zanik-84-with-juna"
+claim_hash = "8389654b38"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml, working-tree file read (commit e235f58 not verified). Grep over ~/src/void finds no row named chosen_zanik_84_with_juna. Line 11 is { id = \"zanik_tears_of_guthix_cavern\", x = 3251, y = 9517, level = 2 }, which is local 51,45 at level 2 and inside the square bounds. No timestamp in source (void code, not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-cave-goblin-multi"
+claim_hash = "91f2205d8d"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml, working-tree file read (commit e235f58 not verified). Grep over ~/src/void finds no row named luc2_cave_goblin_multi. Line 14: cave_goblin_tears_of_guthix_cavern x=3227 y=9528 level=2 = local 27,56. Line 15: x=3229 y=9529 level=2 = local 29,57. Line 16: x=3231 y=9527 level=2 = local 31,55. All inside the square bounds. No timestamp in source (void code, not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-darve-multi"
+claim_hash = "c99e4618b0"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml, working-tree file read (commit e235f58 not verified). Grep over ~/src/void finds no row named luc2_darve_multi. Line 13: { id = \"darve_tears_of_guthix_cavern\", x = 3230, y = 9528, level = 2 } = local 30,56 at level 2, inside the square bounds. No timestamp in source (void code, not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-luc2-movario-multi"
+claim_hash = "3166789908"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/chasm_of_tears/chasm_of_tears.npc-spawns.toml, working-tree file read (commit e235f58 not verified). Grep over ~/src/void finds no row named luc2_movario_multi. Line 12: { id = \"movario_tears_of_guthix_cavern\", x = 3228, y = 9527, level = 2 } = local 28,55 at level 2, inside the square bounds. No timestamp in source (void code, not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"

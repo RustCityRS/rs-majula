@@ -1,0 +1,122 @@
+[[checks]]
+fact = "npc-0-53-51-slimey-eel"
+claim_hash = "bd76147119"
+result = "ok"
+detail = "content/289/maps/n53_51.jm2 lines 16 (0 45 8), 22 (0 47 12), 24 (0 48 7), 25 (0 48 16), 26 (0 51 8), 28 (0 53 10) each name 0_53_51_slimey_eel: 6 entries at exactly the claimed tiles. 289 is later code, so no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-swamp"
+claim_hash = "709eafa664"
+result = "ok"
+detail = "289 n53_51.jm2 lines 1, 2, 7, 9, 14, 17, 18, 20, 33, 34, 36, 42 name mmsnailpoint_swamp: 12 entries. First six tiles 29,27 31,35 34,44 37,35 40,23 45,38 match the claim; the remaining six 46,26 46,47 55,20 55,22 56,36 62,45 match its +6. 289 is later code, no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailpoint-yellow"
+claim_hash = "ce7adabab6"
+result = "ok"
+detail = "289 n53_51.jm2 lines 5, 13, 31, 40 name mmsnailpoint_yellow at 34,11 39,45 55,3 60,43: 4 entries matching the claim exactly. 289 is later code, no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-orange"
+claim_hash = "df718e12a2"
+result = "ok"
+detail = "289 n53_51.jm2 lines 11, 12, 23, 35, 37 name mmsnailround_orange at 38,46 38,47 47,48 56,4 58,44: 5 entries matching the claim exactly. 289 is later code, no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-swamp"
+claim_hash = "787dedf448"
+result = "ok"
+detail = "289 n53_51.jm2 lines 4, 8, 10, 15, 19, 27, 30, 38, 39 name mmsnailround_swamp: 9 entries. First six tiles 33,53 35,55 38,27 42,22 46,30 51,42 match; the +3 tiles 53,22 59,27 59,45 match. 289 is later code, no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mmsnailround-yellow"
+claim_hash = "3d22272c28"
+result = "ok"
+detail = "289 n53_51.jm2 lines 3, 6, 21, 29, 32, 41 name mmsnailround_yellow at 33,14 34,13 46,48 53,20 55,5 60,44: 6 entries matching the claim exactly. 289 is later code, no date applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-bill-blakey"
+claim_hash = "58c72268d5"
+result = "ok"
+detail = "Void npc-spawns.toml line 3: bill_blakey at (3424,3320) = local (32,56); it is the only bill_blakey row in the file. 289 n53_51.jm2 has no bill_blakey row (all 42 lines read). Numbers checked: 1, 32, 56, line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-swamp-tar"
+claim_hash = "38b3b68160"
+result = "ok"
+detail = "Void item-spawns.toml swamp_tar rows in the square, all delay = 100: lines 3-12 at (3428,3322)->(36,58) line 3; (3424,3287)->(32,23) line 4; (3434,3277)->(42,13) line 5; (3428,3292)->(36,28) line 6; (3451,3320)->(59,56) line 7; (3435,3311)->(43,47) line 8; (3436,3298)->(44,34) line 9; (3442,3289)->(50,25) line 10; (3446,3279)->(54,15) line 11; (3447,3268)->(55,4) line 12. Count 10 matches. Lines 14-70 are outside the square. docs/Floor-Items.md says *.item-spawns.toml are floor (ground) items. 289 o53_51.jm2 lines 1-10 hold swamp_tar 1 at (32,23) (36,28) (36,58) (42,13) (43,47) (44,34) (50,25) (54,15) (55,4) (59,56); count 10 matches. The 289 o-file's ground-spawn meaning was not confirmed from the repo; the rows are item-name rows. Numbers checked: 10, 10, delay 100, the tile pairs, lines 3-12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-bark-blamish-snail"
+claim_hash = "bcfd3aefc2"
+result = "ok"
+detail = "Void data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58 lines 256-260 are bark_blamish_snail at world (3430,3310), (3430,3311), (3439,3312), (3448,3268), (3450,3308), which is local (38,46), (38,47), (47,48), (56,4), (58,44) from base 3392/3264. That is 5 rows, no level field, all inside the square; lines 261 and 262 fall outside it. 289 content/289/maps/n53_51.jm2 lines 11, 12, 23, 35, 37 are mmsnailround_orange at 0 38 46, 0 38 47, 0 47 48, 0 56 4, 0 58 44. The 289 file has no bark_blamish_snail row. Numbers: 5 rows, lines 256-260, local tiles 38,46 / 38,47 / 47,48 / 56,4 / 58,44, 5 mmsnailround_orange rows, lines 11/12/23/35/37 all match. Bounds 3392/3264 are 53*64 and 51*64 framing, not source facts. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-mort-myre-swamp-south"
+claim_hash = "21e8b28926"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 lines 320-325 are fishing_spot_mort_myre_swamp_south at world (3437,3272), (3439,3276), (3440,3271), (3440,3280), (3443,3272), (3445,3274), which is local (45,8), (47,12), (48,7), (48,16), (51,8), (53,10). That is 6 rows, all in the square. 289 n53_51.jm2 lines 16, 22, 24, 25, 26, 28 are 0_53_51_slimey_eel at 0 45 8, 0 47 12, 0 48 7, 0 48 16, 0 51 8, 0 53 10. The 289 file has no fishing_spot_mort_myre_swamp_south row. Numbers: 6 rows, lines 320-325, tiles all match, 6 rows in the file all match. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myre-blamish-snail"
+claim_hash = "24b6010e70"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 lines 178-186 are myre_blamish_snail at world (3425,3317), (3427,3319), (3430,3291), (3434,3286), (3438,3294), (3443,3306), (3445,3286), (3451,3291), (3451,3309), which is local (33,53), (35,55), (38,27), (42,22), (46,30), (51,42), (53,22), (59,27), (59,45). That is 9 rows, all in the square; other myre_blamish_snail rows in the file are outside the bounds. 289 n53_51.jm2 lines 4, 8, 10, 15, 19, 27, 30, 38, 39 are mmsnailround_swamp at 0 33 53, 0 35 55, 0 38 27, 0 42 22, 0 46 30, 0 51 42, 0 53 22, 0 59 27, 0 59 45. The 289 file has no myre_blamish_snail row. Numbers: 9 rows, lines 178-186, all 9 tiles, all 9 file rows match. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-myre-blamish-snail-2"
+claim_hash = "e3b082c2d1"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 lines 266-277 are myre_blamish_snail_2 at world (3421,3291), (3423,3299), (3426,3308), (3429,3299), (3432,3287), (3437,3302), (3438,3290), (3438,3311), (3447,3284), (3447,3286), (3448,3300), (3454,3309), which is local (29,27), (31,35), (34,44), (37,35), (40,23), (45,38), (46,26), (46,47), (55,20), (55,22), (56,36), (62,45). That is 12 rows, all in the square. 289 n53_51.jm2 lines 1, 2, 7, 9, 14, 17, 18, 20, 33, 34, 36, 42 are mmsnailpoint_swamp at the same 12 local tiles. The 289 file has no myre_blamish_snail_2 row. Numbers: 12 rows, lines 266-277, all 12 tiles, all 12 file rows match. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail"
+claim_hash = "34bb2af07f"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 lines 229-234 are ochre_blamish_snail at world (3425,3278), (3426,3277), (3438,3312), (3445,3284), (3447,3269), (3452,3308), which is local (33,14), (34,13), (46,48), (53,20), (55,5), (60,44). That is 6 rows, all in the square. 289 n53_51.jm2 lines 3, 6, 21, 29, 32, 41 are mmsnailround_yellow at 0 33 14, 0 34 13, 0 46 48, 0 53 20, 0 55 5, 0 60 44. The 289 file has no ochre_blamish_snail row. Numbers: 6 rows, lines 229-234, all 6 tiles, all 6 file rows match. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ochre-blamish-snail-2"
+claim_hash = "e39e8d3659"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 lines 293-296 are ochre_blamish_snail_2 at world (3426,3275), (3431,3309), (3447,3267), (3452,3307), which is local (34,11), (39,45), (55,3), (60,43). That is 4 rows, all in the square. 289 n53_51.jm2 lines 5, 13, 31, 40 are mmsnailpoint_yellow at 0 34 11, 0 39 45, 0 55 3, 0 60 43. The 289 file has no ochre_blamish_snail_2 row. Numbers: 4 rows, lines 293-296, all 4 tiles, all 4 file rows match. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rest-musician-mort-myre"
+claim_hash = "448937ce44"
+result = "ok"
+detail = "Void npc-spawns.toml@e235f58 has no rest_musician_mort_myre row anywhere in the file. Line 3 is bill_blakey at world (3424,3320), which is local (32,56), and it is the only bill_blakey row. 289 n53_51.jm2 has no rest_musician_mort_myre row (all 42 rows read). The claim's text on absence and on the bill_blakey row at [32,56] (line 3) matches both sources. The '1 at [0:32,56]' note is about our 647 file and is not part of this check. Bounds are 53*64 and 51*64 framing. Both sources are code (not source-late)."
+checked = "2026-12-08"
+by = "haiku-5.5"

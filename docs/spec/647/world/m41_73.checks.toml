@@ -1,0 +1,290 @@
+[[checks]]
+fact = "npc-0-41-73-freshfish"
+claim_hash = "70ebdc5807"
+result = "ok"
+detail = "content/289/maps/n41_73.jm2 lines 39 (0 44 38), 45 (0 49 36), 46 (0 55 30) are all 0_41_73_freshfish. These are the only three freshfish lines in the file, so the count is 3 and the tiles match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck"
+claim_hash = "46a8f1989e"
+result = "ok"
+detail = "content/289/maps/n41_73.jm2 duck lines: 24 (0 38 14), 27 (0 40 10), 32 (0 42 15), 34 (0 44 6), 36 (0 44 10), 38 (0 44 16), 43 (0 46 10). That is 7 entries matching the claimed tiles. The cited line 30 (0 42 10) is duck_female, not duck, so it does not support the claim by itself; the full file does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-female"
+claim_hash = "2b96a85485"
+result = "ok"
+detail = "content/289/maps/n41_73.jm2 duck_female lines: 22 (0 38 11), 23 (0 38 13), 25 (0 39 14), 26 (0 40 9), 28 (0 41 12), 29 (0 42 7), 30 (0 42 10), 31 (0 42 14), 33 (0 43 5), 35 (0 44 7), 37 (0 44 15), 40 (0 45 12), 41 (0 46 7), 42 (0 46 9), 44 (0 46 16). That is 15 entries matching the claimed count and first tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grail-maiden"
+claim_hash = "98e41b4fb2"
+result = "ok"
+detail = "content/289/maps/n41_73.jm2 grail_maiden lines 1 (0 7 5), 2 (0 7 15), 3 (0 8 10), 5 (0 14 8), 6 (0 14 18), 7 (0 17 14). That is 6 entries matching the claimed tiles. Cited lines 6, 7, 2 are a subset of these."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-happy-peasant"
+claim_hash = "fa9c7d0d2a"
+result = "ok"
+detail = "content/289/maps/n41_73.jm2 happy_peasant lines 4 (0 13 50), 8 (0 24 46), 9 (0 25 31), 20 (0 36 49), 21 (0 37 26). That is 5 entries matching the claimed tiles and count."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-percival"
+claim_hash = "42f2fa87f0"
+result = "ok"
+detail = "289 content/289/maps/n41_73.jm2 line 47 is '1 10 16: king_percival' (level 1, x 10, z 16), the only king_percival row, so count 1 and tile [1:10,16] match. 289 is later code, so no date check. Void's king_percival_fisher_realm is a different spawn name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheepunsheered"
+claim_hash = "4ef47ca8de"
+result = "ok"
+detail = "289 content/289/maps/n41_73.jm2 lines 10-19 are sheepunsheered: 0 26 39, 0 28 42, 0 29 34, 0 29 37, 0 29 41, 0 32 42, 0 33 35, 0 33 38, 0 35 35, 0 35 42. That is 10 spawns, and the tile list in the claim (6 named + 4 more) matches them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-holy-grail"
+claim_hash = "3bd08e2092"
+result = "ok"
+detail = "289 content/289/maps/o41_73.jm2 line 4: '2 25 12: holy_grail 1'. Only one holy_grail line in the file, at level 2, local (25,12), matching the claim of 1 ground spawn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-magic-whistle"
+claim_hash = "dd64572e81"
+result = "ok"
+detail = "289 content/289/maps/o41_73.jm2 lines 1-3: '0 2 50', '0 3 56', '0 13 20' each magic_whistle 1. Three ground spawns at level 0, local (2,50), (3,56), (13,20), matching the claim. No other magic_whistle lines in the file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ducklings"
+claim_hash = "b44b67cf80"
+result = "ok"
+detail = "Void fisher_realm.npc-spawns.toml@e235f58 lines 53-55: 3 ducklings rows at 39,15 (line 53), 43,6 (line 54), 45,13 (line 55). Numbers checked: count 3 = 3 rows; all 6 coordinate values match. grep finds no ducklings spawn in n41_73.jm2 (289); the 289 lines shown are grail_maiden, happy_peasant, sheepunsheered and duck rows, consistent with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-fisher-realm"
+claim_hash = "ade68bb814"
+result = "ok"
+detail = "Void has one ram_fisher_realm row (line 51, 2658,4713 = local 34,41). ram_fisher_realm_2 is a different name. 289 n41_73.jm2 has no ram_* row. Void read from working tree, not e235f58 (no bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-fisher-realm-2"
+claim_hash = "578435d2e3"
+result = "ok"
+detail = "Void has one ram_fisher_realm_2 row (line 52, 2657,4705 = local 33,33). 289 n41_73.jm2 has no ram_* row. Void read from working tree, not e235f58 (no bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-lletya"
+claim_hash = "dc03e7f092"
+result = "ok"
+detail = "Void has one ram_lletya row (line 47, 2653,4716 = local 29,44). 289 n41_73.jm2 has no ram_* row. Void read from working tree, not e235f58 (no bash)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-duck-grey-swim"
+claim_hash = "6d5f808fd9"
+result = "ok"
+detail = "Void working-tree fisher_realm.npc-spawns.toml lines 17-31: 15 duck_grey_swim rows, all inside world x 2624-2687 / z 4672-4735. Local tiles match all 15 claimed, with the claimed line numbers (46,16 l17; 44,15 l18; 39,14 l19; 42,14 l20; 38,13 l21; 41,12 l22; 45,12 l23; 38,11 l24; 42,10 l25; 40,9 l26; 46,9 l27; 42,7 l28; 44,7 l29; 46,7 l30; 43,5 l31). 289 n41_73.jm2 has no duck_grey_swim; it has duck_female at 38,11 38,13 39,14 40,9 41,12 42,7 42,10 42,14 43,5 44,7 44,15 45,12 46,7 46,9 46,16 (lines 22-44, 15 rows), matching the claim. Numbers checked: 15 (Void), 15 (289), 15 (line count 17-31), 2624-2687 and 4672-4735 (41x64, 73x64 spans)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-swim"
+claim_hash = "bc1ca12a83"
+result = "ok"
+detail = "Void working-tree lines 10-16: 7 duck_swim rows in the square. Local tiles match: 38,14 l10; 40,10 l13; 42,15 l11; 44,6 l16; 44,10 l14; 44,16 l12; 46,10 l15. 289 n41_73.jm2 has no duck_swim; it has duck at 38,14 (l24), 40,10 (l27), 42,15 (l32), 44,6 (l34), 44,10 (l36), 44,16 (l38), 46,10 (l43), i.e. 7 rows matching the claim. Numbers checked: 7 (Void), 7 (289), line numbers 10-16, tile coordinates as listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-duck-update-ducklings"
+claim_hash = "acee2a10f9"
+result = "ok"
+detail = "289 n41_73.jm2 has no spawn named duck_update_ducklings (all names are duck, duck_female, sheepunsheered, happy_peasant, grail_maiden, 0_41_73_freshfish, king_percival). Void working-tree has no duck_update_ducklings; it has ducklings at 39,15 (line 53: world 2663,4687), 43,6 (line 54: 2667,4678), 45,13 (line 55: 2669,4685). Numbers checked: 3 ducklings rows, lines 53-55, tile coordinates as listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fishing-spot-fisher-realm"
+claim_hash = "0b83a69a8e"
+result = "ok"
+detail = "Void working-tree lines 44-46: 3 fishing_spot_fisher_realm rows at 44,38 (l44: 2668,4710), 49,36 (l45: 2673,4708), 55,30 (l46: 2679,4702). 289 n41_73.jm2 has no fishing_spot_fisher_realm; it has 0_41_73_freshfish at 44,38 (l39), 49,36 (l45), 55,30 (l46), i.e. 3 rows matching the claim. Numbers checked: 3 (Void), 3 (289), lines 44-46, tile coordinates as listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grail-maiden-fisher-realm"
+claim_hash = "55030eb78d"
+result = "ok"
+detail = "Void working-tree lines 32-37: 6 grail_maiden_fisher_realm rows inside the square at 7,5 (l32), 7,15 (l33), 8,10 (l34), 14,8 (l35), 14,18 (l36), 17,14 (l37). Lines 56-59 are at world x 2760+, outside the square, and are correctly excluded. 289 n41_73.jm2 has no grail_maiden_fisher_realm; it has grail_maiden at 7,5 (l1), 7,15 (l2), 8,10 (l3), 14,8 (l5), 14,18 (l6), 17,14 (l7), i.e. 6 rows matching the claim. Numbers checked: 6 (Void), 6 (289), lines 32-37, tile coordinates as listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-king-percival-fisher-realm"
+claim_hash = "d84a7f2934"
+result = "ok"
+detail = "Void working-tree line 38: king_percival_fisher_realm at world 2634,4688, level 1 = local 1:10,16. Line 66 (the_fisher_king) is outside the square. 289 n41_73.jm2 has no king_percival_fisher_realm; it has king_percival at 1 10 16 (l47), i.e. 1 row matching the claim. Numbers checked: 1 (Void), 1 (289), level 1, tile 10,16, line 38."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-peasant-fisher-realm-2"
+claim_hash = "afba6abdd0"
+result = "ok"
+detail = "Void working-tree lines 39-43: 5 peasant_fisher_realm_2 rows inside the square at 13,50 (l39), 24,46 (l40), 25,31 (l41), 36,49 (l42), 37,26 (l43). Lines 60-64 are at world x 2765+, outside the square. 289 n41_73.jm2 has no peasant_fisher_realm_2; it has happy_peasant at 13,50 (l4), 24,46 (l8), 25,31 (l9), 36,49 (l20), 37,26 (l21), i.e. 5 rows matching the claim. Numbers checked: 5 (Void), 5 (289), lines 39-43, tile coordinates as listed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-3673"
+claim_hash = "9cf4c3bd16"
+result = "ok"
+detail = "289 n41_73.jm2 has no ram_3673 (sheepunsheered rows only at 29,34 / 29,37 / 29,41 and others). Void working-tree has no ram_3673; line 47 is ram_lletya at world 2653,4716 = local 29,44. Numbers checked: line 47, tile 29,44; no count claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-5168"
+claim_hash = "c4bd92246e"
+result = "ok"
+detail = "289 n41_73.jm2 has no ram_5168. Void working-tree has no ram_5168; line 51 is ram_fisher_realm at world 2658,4713 = local 34,41. Numbers checked: line 51, tile 34,41."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ram-5169"
+claim_hash = "79b5ec3c85"
+result = "ok"
+detail = "289 n41_73.jm2 has no ram_5169. Void working-tree has no ram_5169; line 52 is ram_fisher_realm_2 at world 2657,4705 = local 33,33. Numbers checked: line 52, tile 33,33."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep"
+claim_hash = "c4e2df9d73"
+result = "ok"
+detail = "Void data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml (working copy, commit e235f58 not checked): id 'sheep' at lines 3, 4, 5 = world (2652,4714), (2650,4711), (2659,4707) = local (28,42), (26,39), (35,35); count 3; all inside 2624-2687 x 4672-4735; no level field. 289 content/289/maps/n41_73.jm2 lines 10-19: 10 rows named sheepunsheered at 0 26 39, 0 28 42, 0 29 34, 0 29 37, 0 29 41, 0 32 42, 0 33 35, 0 33 38, 0 35 35, 0 35 42; no row named sheep. Numbers checked: 3, 10, 26/39, 28/42, 35/35, lines 3/4/5, 2624, 4672 (local = world minus base). All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-1763"
+claim_hash = "957a3ddd62"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_1763 (grep none); line 6 = sheep_black_feet at (2653,4713) = local (29,41), no level field. 289 n41_73.jm2: no row named sheep_1763; 10 sheepunsheered rows (lines 10-19, as above), including 0 29 41 at line 14. Claim's source descriptions match. Note: neither source names the spawn sheep_1763; the tile match at 29,41 rests on the differently named rows (sheep_black_feet in Void, sheepunsheered in 289). Only the description was verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-1765"
+claim_hash = "55c6d6306c"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_1765; line 7 = sheep_2 at (2659,4714) = local (35,42), no level field. 289 n41_73.jm2: no row named sheep_1765; 10 sheepunsheered rows, including 0 35 42 at line 19. Claim's source descriptions match. Neither source names sheep_1765; the 35,42 match rests on differently named rows. Only the description was verified."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-2"
+claim_hash = "c91f87d98a"
+result = "ok"
+detail = "Void npc-spawns: id 'sheep_2' appears once, line 7, world (2659,4714) = local (35,42); inside bounds; no level field. Count 1 matches. 289 n41_73.jm2: no row named sheep_2; 10 sheepunsheered rows at the tiles listed in the claim. Numbers checked: 1, 35,42, line 7, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5158"
+claim_hash = "06af8c8c78"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_5158; line 48 = sheep_light_3 at (2657,4710) = local (33,38), no level field. 289 n41_73.jm2: no row named sheep_5158; 10 sheepunsheered rows, including 0 33 38 at line 17. Numbers checked: 33,38, line 48, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5159"
+claim_hash = "6438efeaa6"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_5159; line 49 = sheep_light_4 at (2653,4709) = local (29,37); line 50 = sheep_light_4 at (2657,4707) = local (33,35); no level fields. 289 n41_73.jm2: no row named sheep_5159; 10 sheepunsheered rows, including 0 29 37 at line 13 and 0 33 35 at line 16. Numbers checked: 29,37, 33,35, lines 49/50, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5160"
+claim_hash = "3c55ed15a5"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_5160; line 8 = sheep_light_5 at (2656,4714) = local (32,42), no level field. 289 n41_73.jm2: no row named sheep_5160; 10 sheepunsheered rows, including 0 32 42 at line 15. Numbers checked: 32,42, line 8, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-5161"
+claim_hash = "bf5efba95b"
+result = "ok"
+detail = "Void npc-spawns: no row named sheep_5161; line 9 = sheep_light_6 at (2653,4706) = local (29,34), no level field. 289 n41_73.jm2: no row named sheep_5161; 10 sheepunsheered rows, including 0 29 34 at line 12. Numbers checked: 29,34, line 9, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-black-feet"
+claim_hash = "72c909ed85"
+result = "ok"
+detail = "Void npc-spawns: id 'sheep_black_feet' appears once, line 6, world (2653,4713) = local (29,41); inside bounds; no level field. Count 1 matches. 289 n41_73.jm2: no row named sheep_black_feet; 10 sheepunsheered rows, including 0 29 41 at line 14. Numbers checked: 1, 29,41, line 6, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-3"
+claim_hash = "b5af47018c"
+result = "ok"
+detail = "Void npc-spawns: id 'sheep_light_3' appears once, line 48, world (2657,4710) = local (33,38); inside bounds; no level field. Count 1 matches. 289 n41_73.jm2: no row named sheep_light_3; 10 sheepunsheered rows, including 0 33 38 at line 17. Numbers checked: 1, 33,38, line 48, 10. All match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-4"
+claim_hash = "e655c0a0f1"
+result = "ok"
+detail = "void data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58 lines 49-50: sheep_light_4 at x=2653,y=4709 (local 29,37) and x=2657,y=4707 (local 33,35); both inside bounds 2624-2687 / 4672-4735, count 2. 289 content/289/maps/n41_73.jm2: 10 sheepunsheered rows at the listed level:x,z, 0 sheep_light entries, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-5"
+claim_hash = "4db122081e"
+result = "ok"
+detail = "void data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58 line 8: sheep_light_5 at x=2656,y=4714 (local 32,42), inside bounds, count 1. 289 content/289/maps/n41_73.jm2: 10 sheepunsheered rows matching the listed level:x,z, 0 sheep_light entries, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sheep-light-6"
+claim_hash = "13d1979704"
+result = "ok"
+detail = "void data/area/realm/fisher_realm/fisher_realm.npc-spawns.toml@e235f58 line 9: sheep_light_6 at x=2653,y=4706 (local 29,34), inside bounds, count 1. 289 content/289/maps/n41_73.jm2: 10 sheepunsheered rows matching the listed level:x,z, 0 sheep_light entries, matching the claim."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,433 @@
+[[checks]]
+fact = "take-bodyrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "Claim is the backpack part only. kb-controls-inventory (wayback 2010-01-24, 20100124163844) line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29) has no backpack statement for ground takes; its ground-item line only reads 'Take the most expensive (in shop value) item from the pile.' Respawn time and full-inventory message are not covered by any cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "take-mindrune"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "Claim is the backpack part only. kb-controls-inventory (wayback 2010-01-24, 20100124163844) line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' wiki Game controls revid 533770 (2011-04-29) has no backpack statement for ground takes; its ground-item line only reads 'Take the most expensive (in shop value) item from the pile.' Respawn time and full-inventory message are not covered by any cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat"
+claim_hash = "06c3282cdd"
+result = "ok"
+detail = "289 n50_154.jm2 has 4 'giantrat' lines: line 29 = 0 33 10, line 43 = 0 44 10, line 52 = 0 52 14, line 16 = 0 20 7 (4 spawns, tiles match the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantrat1"
+claim_hash = "5a0fbeca77"
+result = "ok"
+detail = "289 n50_154.jm2 has 4 'giantrat1' lines: line 20 = 0 23 4, line 33 = 0 37 12, line 35 = 0 39 8, line 47 = 0 48 11 (4 spawns, tiles match the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider1"
+claim_hash = "3002ae53f6"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2, full file read: giantspider1 at line 14 (0 19 30) and line 19 (0 21 30). Exactly 2 entries, matching '289 2 [0:19,30 0:21,30]'. 289 is later code, judged on content only; no dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantspider2"
+claim_hash = "86052c3cde"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2, full file read: giantspider2 at line 9 (0 17 30), line 10 (0 17 33), line 17 (0 20 32). Exactly 3 entries, matching '289 3 [0:17,30 0:17,33 0:20,32]'. Content only; no dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed"
+claim_hash = "bcef763f6c"
+result = "ok"
+detail = "289 n50_154.jm2 full file: skeleton_armed at line 5 (0 10 52) and line 6 (0 11 50), 2 total, matching '289 2 [0:10,52 0:11,50]'. Line 21 is zombie_armed and is not counted. Content only; no dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive"
+claim_hash = "3384d134fb"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2 full file: skeleton_unagressive at line 48 (0 48 58), line 51 (0 51 60), line 56 (0 54 60). Exactly 3 entries, matching '289 3 [0:48,58 0:51,60 0:54,60]'. Content only; no dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed"
+claim_hash = "1aa33d3a91"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2 full file: zombie_armed at line 21 (0 24 50), line 24 (0 26 47), line 27 (0 30 47), line 28 (0 30 50). Exactly 4 entries, matching '289 4 [0:24,50 0:26,47 0:30,47 0:30,50]'. Content only; no dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed"
+claim_hash = "95ca44cf6d"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2 contains exactly two zombie_unarmed spawns: line 40 '0 43 37: zombie_unarmed' and line 58 '0 59 35: zombie_unarmed'. Both are level 0 and match the claimed tiles 0:43,37 and 0:59,35. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bodyrune"
+claim_hash = "6af6564308"
+result = "ok"
+detail = "289 content/289/maps/o50_154.jm2 line 2: '0 26 54: bodyrune 1'. One bodyrune ground spawn at level 0, local [26,54]. Full-file grep for 'rune' finds only this line and the mindrune line, so the count is 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-mindrune"
+claim_hash = "8ead2ef88f"
+result = "ok"
+detail = "289 content/289/maps/o50_154.jm2 line 1: '0 24 54: mindrune 1'. One mindrune ground spawn at level 0, local [24,54]. Full-file grep for 'rune' finds only this line and the bodyrune line, so the count is 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost"
+claim_hash = "4c0de9d416"
+result = "ok"
+detail = "289 n50_154.jm2 lines 36 '0 39 59: ghost', 37 '0 41 57: ghost', 41 '0 43 59: ghost' = 3 ghosts in square at level 0 tiles 39,59 / 41,57 / 43,59. Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml (working tree, not pinned to e235f58) line 52 ghost x=3241,y=9913 = local 41,57; the only other in-square rows are lines 53 and 54 (ghost_5, ghost_8), so the ghost row count in square is 1. Numbers checked: 3200-3263 bounds, 9856-9919 bounds, 3, 1, 0, 39, 59, 41, 57, 43, 59, 52 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-grimesquit-varrock-sewers"
+claim_hash = "514a0f9c9a"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml (commit e235f58) line 50: grimesquit_varrock_sewers at x=3243, y=9866 (members=true), local 43,10. Only row with that id; matches 'Void 1' and line 50. Grep of the 289 file finds no grimesquit_varrock_sewers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-phingspet-varrock-sewers"
+claim_hash = "f8aa2aae1d"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml (commit e235f58) line 51: phingspet_varrock_sewers at x=3245, y=9868 (members=true), local 45,12. Only row with that id; matches 'Void 1' and line 51. Grep of the 289 file finds no phingspet_varrock_sewers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "3786152883"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml (commit e235f58) rat rows in bounds (x 3200-3263, z 9856-9919): lines 11-33, 23 rows. Lines 41-46 (x 3269-3277) are outside the bounds. Local tiles match the claim: 18,8 (l20), 18,13 (l18), 19,11 (l19), 20,3 (l21), 21,16 (l17), 25,7 (l22), 26,6 (l23), 29,11 (l24), 30,9 (l25), 34,9 (l26), 35,8 (l27), 37,8 (l28), 38,7 (l29), 42,37 (l12), 42,39 (l11), 44,7 (l30), 44,19 (l16), 44,30 (l15), 46,8 (l31), 51,37 (l13), 52,36 (l14), 53,11 (l32), 55,13 (l33). Count 23 = 'Void 23'. 289 n50_154.jm2 has 23 rat rows in bounds (lines 11, 12, 13, 15, 18, 22, 23, 25, 26, 30, 31, 32, 34, 38, 39, 42, 44, 45, 46, 49, 53, 54, 57), including 0 18 8, 0 18 13, 0 19 11, 0 20 3, 0 21 16, 0 25 7 as claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-scorpion"
+claim_hash = "d049f0c439"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/scorpion/scorpion.npc-spawns.toml (commit e235f58) lines 83 and 84 (Varrock Sewers block): scorpion at 3251,9908 (local 51,52) and 3253,9903 (local 53,47). Both in bounds; matches 'Void 2' and lines 83/84. 289 n50_154.jm2 lines 50 and 55 have scorpion at 0 51 52 and 0 53 47; 289 line 5 is skeleton_armed, not a scorpion."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider"
+claim_hash = "171ebbeb83"
+result = "ok"
+detail = "289 n50_154.jm2 grep 'spider' (exact id) gives 9 spider lines: 0 5 21, 0 6 24, 0 10 31, 0 10 37, 0 12 32, 0 12 35, 0 61 13, 0 62 12, 0 62 14 (count 9, matches claim). Void spider.npc-spawns.toml lines 217-224 are in bounds: 3206,9880 / 3210,9887 / 3210,9893 / 3212,9888 / 3212,9891 / 3261,9870 / 3262,9869 / 3262,9870 = local 6,24 / 10,31 / 10,37 / 12,32 / 12,35 / 61,14 / 62,13 / 62,14 (count 8, matches claim). Poison and deadly_red spiders are different ids and excluded. Void read from working tree, not checked against e235f58."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-blue-skirt-sword-2"
+claim_hash = "f2f904766f"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_blue_skirt_sword_2. Void rows named zombie_blue_skirt_sword_2 are line 13 (x=3096, y=9672, outside the square), line 27 (x=3229, y=9903, local (29,47), inside) and line 85 (x=3130, y=9860, outside), so 1 in bounds. Void read from working tree, not e235f58 (Bash disabled)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "6580e3d9b5"
+result = "ok"
+detail = "wiki-560031 (Varrock Sewers, revid 560031, 2011-04-17 per source header), full text line 66: '*Mind rune - Respawns in the area inhabited by level 24 zombies.' Line 67 has the same wording for the body rune. Numbers: revid 560031 and level 24 match. Caveat: the wiki names no mapsquare; the link to (50,154) comes only from the o-file header, which is not a cited source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-1st4h-giantspider1"
+claim_hash = "2f68869c56"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named 1st4h_giantspider1. giantspider1 rows are line 14 (0 19 30) and line 19 (0 21 30), so 2 rows. Void data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml: no row named 1st4h_giantspider1. giant_spider_lumbridge rows are line 34 (3219,9886 = local 19,30) and line 35 (3221,9886 = local 21,30). Void rows have no level field. Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost5"
+claim_hash = "7c89ea67cc"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named ghost5. ghost rows are line 36 (0 39 59), line 37 (0 41 57) and line 41 (0 43 59), so 3 rows. Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 53: ghost_5 at (3239,9915) = local 39,59; no row named ghost5. Void rows have no level field. Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost8"
+claim_hash = "542085a61e"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named ghost8. ghost rows are line 36 (0 39 59), line 37 (0 41 57) and line 41 (0 43 59), so 3 rows. Void data/entity/npc/monster/undead/ghost/ghost.npc-spawns.toml line 54: ghost_8 at (3243,9915) = local 43,59; no row named ghost8. Void rows have no level field. Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-5"
+claim_hash = "899f25d1de"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_5 rows inside x 3200-3263, z 9856-9919 are only line 53 (3239,9915) = local 39,59, so 1 spawn. Other ghost_5 rows (lines 22, 27, 38, 39) are outside the bounds. 289 content/289/maps/n50_154.jm2: no row named ghost_5; ghost rows are lines 36, 37, 41 at (0 39 59), (0 41 57), (0 43 59), so 3 rows. Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-ghost-8"
+claim_hash = "51bf252f47"
+result = "ok"
+detail = "Void ghost.npc-spawns.toml: ghost_8 rows inside x 3200-3263, z 9856-9919 are only line 54 (3243,9915) = local 43,59, so 1 spawn. Other ghost_8 rows (lines 18, 19, 43, 61) are outside the bounds. 289 content/289/maps/n50_154.jm2: no row named ghost_8; ghost rows are lines 36, 37, 41 at (0 39 59), (0 41 57), (0 43 59), so 3 rows. Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-12348"
+claim_hash = "1813c79f03"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named giant_rat_12348. giantrat rows are line 16 (0 20 7), line 29 (0 33 10), line 43 (0 44 10) and line 52 (0 52 14), so 4 rows. Void data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml: no row named giant_rat_12348. giant_rat_lumbridge_swamp rows are line 36 (3220,9863 = local 20,7) and line 37 (3233,9866 = local 33,10). Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8828"
+claim_hash = "7a1fa7e860"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named giant_rat_8828. giantrat1 rows are line 20 (0 23 4), line 33 (0 37 12), line 35 (0 39 8) and line 47 (0 48 11), so 4 rows. Void data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml: no row named giant_rat_8828. giant_rat_dark row is line 38 (3239,9864 = local 39,8). Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-8829"
+claim_hash = "7f6d256744"
+result = "ok"
+detail = "289 content/289/maps/n50_154.jm2: no row named giant_rat_8829. giantrat1 rows are line 20 (0 23 4), line 33 (0 37 12), line 35 (0 39 8) and line 47 (0 48 11), so 4 rows. Void data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml: no row named giant_rat_8829. giant_rat_dark_injured row is line 39 (3223,9860 = local 23,4). Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark"
+claim_hash = "7a0fff63de"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml: giant_rat_dark rows inside x 3200-3263, z 9856-9919 are only line 38 (3239,9864) = local 39,8, so 1 spawn. Line 47 (3279,9894) is outside the bounds. 289 content/289/maps/n50_154.jm2: no row named giant_rat_dark; giantrat1 rows are lines 20, 33, 35, 47 at (0 23 4), (0 37 12), (0 39 8), (0 48 11). Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-dark-injured"
+claim_hash = "731db8ae39"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml: giant_rat_dark_injured rows inside x 3200-3263, z 9856-9919 are only line 39 (3223,9860) = local 23,4, so 1 spawn. 289 content/289/maps/n50_154.jm2: no row named giant_rat_dark_injured; giantrat1 rows are lines 20, 33, 35, 47 at (0 23 4), (0 37 12), (0 39 8), (0 48 11). Read from the ~/src/void working tree; commit e235f58 was not checked (no git access in this session)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-rat-lumbridge-swamp"
+claim_hash = "79c2115a1f"
+result = "ok"
+detail = "Void data/area/misthalin/varrock/sewer/varrock_sewer.npc-spawns.toml@e235f58: the only giant_rat_lumbridge_swamp rows are line 36 (x=3220,y=9863 = local 20,7) and line 37 (x=3233,y=9866 = local 33,10), both inside 3200-3263 / 9856-9919, so Void 2. 289 content/289/maps/n50_154.jm2: giantrat rows at line 16 (0 20 7), line 29 (0 33 10), line 43 (0 44 10), line 52 (0 52 14), 4 rows; no giant_rat_lumbridge_swamp (whole-file grep: 0 matches). Numbers checked: 2, 20,7, 33,10, 36, 37, 4, 44,10, 52,14 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider-lumbridge"
+claim_hash = "cf2b05b71b"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml@e235f58: giant_spider_lumbridge at line 34 (x=3219,y=9886 = local 19,30) and line 35 (x=3221,y=9886 = local 21,30); no other rows in the square, so Void 2. 289 n50_154.jm2: giantspider1 at line 14 (0 19 30) and line 19 (0 21 30), 2 rows; no giant_spider_lumbridge (whole-file grep: 0). Numbers checked: 2, 19,30, 21,30, 34, 35, 3200, 9856 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giant-spider-mid"
+claim_hash = "fb8b19d19d"
+result = "ok"
+detail = "Void varrock_sewer.npc-spawns.toml@e235f58: giant_spider_mid at line 8 (x=3217,y=9889 = local 17,33), line 9 (x=3220,y=9888 = local 20,32), line 10 (x=3217,y=9886 = local 17,30); Void 3. 289 n50_154.jm2: giantspider2 at line 9 (0 17 30), line 10 (0 17 33), line 17 (0 20 32), 3 rows; no giant_spider_mid (whole-file grep: 0). Numbers checked: 3, 17,30, 17,33, 20,32, lines 8, 9, 10 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-armed4"
+claim_hash = "11d6c4988b"
+result = "ok"
+detail = "Void data/entity/npc/monster/undead/skeleton/skeleton.npc-spawns.toml@e235f58: no skeleton_armed4 row anywhere in the file; the square's only skeleton_longsword row is line 72 (x=3211,y=9906 = local 11,50). 289 n50_154.jm2: no skeleton_armed4 (whole-file grep: 0); skeleton_armed at line 5 (0 10 52) and line 6 (0 11 50), 2 rows. Numbers checked: 2, 10,52, 11,50, 72 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-helmet-1"
+claim_hash = "b002022c8c"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: skeleton_helmet_1 rows inside 3200-3263 / 9856-9919 are only line 74 (x=3251,y=9916 = local 51,60); the other skeleton_helmet_1 rows (lines 58, 62, 77) are at x<3200 or x>3263. So Void 1. 289 n50_154.jm2: no skeleton_helmet_1 (whole-file grep: 0); skeleton_unagressive at line 48 (0 48 58), line 51 (0 51 60), line 56 (0 54 60), 3 rows. Numbers checked: 1, 51,60, 74, 48,58, 54,60, 3 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-longsword"
+claim_hash = "8670d1da1e"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: skeleton_longsword rows inside the square are only line 72 (x=3211,y=9906 = local 11,50); line 56 (x=3144) is outside, so Void 1. 289 n50_154.jm2: no skeleton_longsword (whole-file grep: 0); skeleton_armed at line 5 (0 10 52) and line 6 (0 11 50), 2 rows. Numbers checked: 1, 11,50, 72, 2, 10,52 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mace-shield"
+claim_hash = "dbf19608ba"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: skeleton_mace_shield rows inside the square are only line 71 (x=3210,y=9908 = local 10,52); lines 54, 64, 68 are at x<3200. So Void 1. 289 n50_154.jm2: no skeleton_mace_shield (whole-file grep: 0); skeleton_armed at line 5 (0 10 52) and line 6 (0 11 50), 2 rows. Numbers checked: 1, 10,52, 71, 2, 11,50 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-shield-helmet-1"
+claim_hash = "f2b12adf46"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: skeleton_shield_helmet_1 rows inside the square are only line 73 (x=3248,y=9914 = local 48,58); lines 59, 61 are at x<3200 and lines 76, 79 at x>3263. So Void 1. 289 n50_154.jm2: no skeleton_shield_helmet_1 (whole-file grep: 0); skeleton_unagressive at line 48 (0 48 58), line 51 (0 51 60), line 56 (0 54 60), 3 rows. Numbers checked: 1, 48,58, 73, 3, 51,60, 54,60 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unagressive3"
+claim_hash = "81ae93cfc9"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: no skeleton_unagressive3 row in the file; the square's skeleton_unarmed_1 row is line 75 (x=3254,y=9916 = local 54,60). 289 n50_154.jm2: no skeleton_unagressive3 (whole-file grep: 0); skeleton_unagressive at line 48 (0 48 58), line 51 (0 51 60), line 56 (0 54 60), 3 rows. Numbers checked: 3, 54,60, 75, 1, 0 48,58 found (1 row at 0:54,60 in ours is not a source for this check)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed2"
+claim_hash = "da389a90fd"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml@e235f58: no skeleton_unarmed2 row in the file; the square's skeleton_helmet_1 row is line 74 (x=3251,y=9916 = local 51,60). 289 n50_154.jm2: no skeleton_unarmed2 (whole-file grep: 0); skeleton_unagressive at line 48 (0 48 58), line 51 (0 51 60), line 56 (0 54 60), 3 rows. Numbers checked: 3, 51,60, 74 all found."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-unarmed-1"
+claim_hash = "ee201d6390"
+result = "ok"
+detail = "Void skeleton.npc-spawns.toml line 75: skeleton_unarmed_1 at world 3254,9916 = local 54,60 (square origin 3200,9856). The other two skeleton_unarmed_1 rows (lines 57, 60 at x 3094/3098; line 78 at x 3275) are outside x 3200-3263, so Void 1 holds. 289 n50_154.jm2 has no skeleton_unarmed_1 (grep). It has skeleton_unagressive at 0 48 58, 0 51 60, 0 54 60 (3 rows, lines 48, 51, 56). Numbers checked: 54, 60, 75, 1, 3, 48, 58, 51, 289 level 0. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-grimesquit"
+claim_hash = "488bdcacd9"
+result = "ok"
+detail = "289 n50_154.jm2 has no vc_grimesquit (grep). Void varrock_sewer.npc-spawns.toml line 50: grimesquit_varrock_sewers at world 3243,9866 = local 43,10. Numbers checked: 43, 10, 50, and the 647 note 1 at 0:43,10 (not a claim of this check). All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-vc-phingspet"
+claim_hash = "40a7cfa92b"
+result = "ok"
+detail = "289 n50_154.jm2 has no vc_phingspet (grep). Void varrock_sewer.npc-spawns.toml line 51: phingspet_varrock_sewers at world 3245,9868 = local 45,12. Numbers checked: 45, 12, 51. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer1"
+claim_hash = "f5c8b7be25"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_armed_sewer1 (grep). It has zombie_armed (4 rows, grep count) at 0 24 50, 0 26 47, 0 30 47, 0 30 50 (lines 21, 24, 27, 28). Void zombie.npc-spawns.toml line 25: zombie_tan_trousers_axe_2 at world 3224,9906 = local 24,50. No zombie_armed_sewer1 anywhere in Void data (grep). Numbers checked: 24, 50, 25, 4, 26, 47, 30, 47, 30, 50, 0. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer2"
+claim_hash = "93d78d6ee8"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_armed_sewer2 (grep). It has zombie_armed at 0 24 50, 0 26 47, 0 30 47, 0 30 50 (4 rows, lines 21, 24, 27, 28). Void zombie.npc-spawns.toml line 26: zombie_tan_shorts_axe at world 3226,9903 = local 26,47. No zombie_armed_sewer2 in Void data (grep). Numbers checked: 26, 47, 26, 4. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer3"
+claim_hash = "afa1e9e5ed"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_armed_sewer3 (grep). It has zombie_armed at 0 24 50, 0 26 47, 0 30 47, 0 30 50 (4 rows). Void zombie.npc-spawns.toml line 28: zombie_red_skirt_sword at world 3230,9906 = local 30,50. No zombie_armed_sewer3 in Void data (grep). Numbers checked: 30, 50, 28, 4. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-armed-sewer4"
+claim_hash = "888b2b6f6c"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_armed_sewer4 (grep). Void zombie.npc-spawns.toml line 27: zombie_blue_skirt_sword_2 at world 3229,9903 = local 29,47. No zombie_armed_sewer4 in Void data (grep). Numbers checked: 29, 47, 27. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-grey-shorts"
+claim_hash = "0dbb241977"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_grey_shorts (grep). It has zombie_unarmed at 0 43 37 and 0 59 35 (2 rows, lines 40 and 58). Void zombie.npc-spawns.toml line 87: zombie_grey_shorts at world 3259,9891 = local 59,35. The other zombie_grey_shorts row (line 11, x 3086) is outside the square, so Void 1 holds. Numbers checked: 59, 35, 87, 1, 2, 43, 37, 0. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-skirt"
+claim_hash = "e38843f3a7"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_red_skirt (grep). It has zombie_unarmed at 0 43 37 and 0 59 35 (2 rows). Void zombie.npc-spawns.toml line 86: zombie_red_skirt at world 3243,9893 = local 43,37. The other zombie_red_skirt row (line 8, x 3122) is outside the square, so Void 1 holds. Numbers checked: 43, 37, 86, 1, 2. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-red-skirt-sword"
+claim_hash = "d0171f9324"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_red_skirt_sword (grep). It has zombie_armed at 0 24 50, 0 26 47, 0 30 47, 0 30 50 (4 rows). Void zombie.npc-spawns.toml line 28: zombie_red_skirt_sword at world 3230,9906 = local 30,50. The other zombie_red_skirt_sword row (line 84, x 3126) is outside the square, so Void 1 holds. Numbers checked: 30, 50, 28, 1, 4. All match. Void and 289 are later code, so no source-late."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-shorts-axe"
+claim_hash = "71f792e236"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 26: { id = 'zombie_tan_shorts_axe', x = 3226, y = 9903 } -> local (3226-3200, 9903-9856) = 26,47; the only zombie_tan_shorts_axe inside the square (line 82 at 3119,9862 is outside). 289 n50_154.jm2 has no zombie_tan_shorts_axe; it has zombie_armed at 0 24 50 (line 21), 0 26 47 (line 24), 0 30 47 (line 27), 0 30 50 (line 28), 4 rows. Numbers checked: 1 (Void count), 26,47 (tile), line 26, 0:24,50 / 0:26,47 / 0:30,47 / 0:30,50 (4 rows), 3200-3263 and 9856-9919 bounds: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-tan-trousers-axe-2"
+claim_hash = "02aea9ba5c"
+result = "ok"
+detail = "Void zombie.npc-spawns.toml line 25: { id = 'zombie_tan_trousers_axe_2', x = 3224, y = 9906 } -> local 24,50; the only zombie_tan_trousers_axe_2 inside the square (line 10 at 3124,9662 and line 83 at 3124,9861 are outside). 289 n50_154.jm2 has no zombie_tan_trousers_axe_2; it has zombie_armed at 0 24 50 (line 21), 0 26 47 (line 24), 0 30 47 (line 27), 0 30 50 (line 28), 4 rows. Numbers checked: 1, 24,50, line 25, 0:24,50 / 0:26,47 / 0:30,47 / 0:30,50, 4 rows: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-sewer2"
+claim_hash = "6580d2a9b7"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_unarmed_sewer2; zombie_unarmed at 0 43 37 (line 40) and 0 59 35 (line 58), 2 rows. Void zombie.npc-spawns.toml has no zombie_unarmed_sewer2; line 87 { id = 'zombie_grey_shorts', x = 3259, y = 9891 } -> local 59,35 (the only in-square zombie_grey_shorts; line 11 at 3086,9674 is outside). Numbers checked: 0:43,37 / 0:59,35 (2 rows), line 87, 59,35: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-zombie-unarmed-sewer4"
+claim_hash = "0a414ca260"
+result = "ok"
+detail = "289 n50_154.jm2 has no zombie_unarmed_sewer4; zombie_unarmed at 0 43 37 (line 40) and 0 59 35 (line 58), 2 rows. Void zombie.npc-spawns.toml has no zombie_unarmed_sewer4; line 86 { id = 'zombie_red_skirt', x = 3243, y = 9893 } -> local 43,37 (the only in-square zombie_red_skirt; line 84 is zombie_red_skirt_sword, a different name). Numbers checked: 0:43,37 / 0:59,35 (2 rows), line 86, 43,37: all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

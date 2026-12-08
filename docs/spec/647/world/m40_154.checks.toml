@@ -1,0 +1,114 @@
+[[checks]]
+fact = "npc-bat"
+claim_hash = "f241bba355"
+result = "ok"
+detail = "289 content/289/maps/n40_154.jm2 line 7 is the only bat: '0 9 30: bat' (level 0, x 9, z 30). Matches count 1 and tile 0:9,30. 289 is later code, not a 2011 source; judged on what the code says only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant"
+claim_hash = "b660a0f52a"
+result = "ok"
+detail = "289 content/289/maps/n40_154.jm2 level-0 'firegiant' lines: 1 (0 2 30), 2 (0 5 31), 5 (0 8 33), 10 (0 13 39), 13 (0 15 35), 16 (0 17 34), 17 (0 17 41), 18 (0 18 39), 20 (0 20 34), 21 (0 21 39). Total 10, matching the claim. The first six tiles plus '+4' match. Later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-giantskeleton"
+claim_hash = "80baeac619"
+result = "ok"
+detail = "289 content/289/maps/n40_154.jm2 lines 25, 27, 28: '0 26 28', '0 28 27', '0 29 30' giantskeleton. Total 3, matching the claim tiles. Later code, not 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletonmage"
+claim_hash = "341c224f4e"
+result = "ok"
+detail = "content/289/maps/n40_154.jm2 (289 code, not source-late) has four skeletonmage spawns at level 0: line 24 '0 25 22', line 26 '0 28 24', line 29 '0 30 26', line 30 '0 32 28'. That matches the claimed count of 4 and the tiles [0:25,22 0:28,24 0:30,26 0:32,28]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-baxtorian-key-waterfall-quest"
+claim_hash = "e6ca33ad15"
+result = "ok"
+detail = "content/289/maps/o40_154.jm2 (289 code, not source-late) line 1 reads '0 9 41: baxtorian_key_waterfall_quest 1'. That matches the claimed count of 1 ground spawn at level 0, tile 9,41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "a59b4f4de7"
+result = "ok"
+detail = "Void (working-tree copy; blob e235f58 not read): rat rows in bounds are lines 5-13 (line 3 at world x 2542 is outside the square), 9 total, at local (8,42), (6,35), (6,21), (24,40), (14,33), (12,9), (23,19), (46,41), (44,34), matching the claim's line refs and tiles. 289 n40_154.jm2 has rat at 0 6 21 (line 3), 0 6 35 (line 4), 0 8 42 (line 6), 0 12 9 (line 8), 0 14 33 (line 12), 0 23 19 (line 22), 0 24 40 (line 23), 0 44 34 (line 31), 0 46 41 (line 32), so 9. The claim's '289 9' and 'Void 9' both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-shadow-spider"
+claim_hash = "ec3d3ce02c"
+result = "ok"
+detail = "Void (working-tree copy; blob e235f58 not read): shadow_spider at lines 25-29 = local (12,19), (14,20), (16,19), (16,21), (20,20). Count 5. 289 n40_154.jm2 has shadow_spider at 0 12 19 (line 9), 0 14 20 (line 11), 0 16 19 (line 14), 0 16 21 (line 15), 0 20 20 (line 19). Count 5. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-fire-giant-club-small"
+claim_hash = "99dde4e73a"
+result = "ok"
+detail = "void data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npc-spawns.toml lines 18-21 (working-tree copy; e235f58 is on void main) list fire_giant_club_small at world (2565,9887), (2569,9886), (2573,9895), (2580,9890) = local (5,31), (9,30), (13,39), (20,34) with origin 2560,9856. Numbers: count 4 = 'Void 4'; lines 18, 19, 20, 21 match; tiles 5,31 9,30 13,39 20,34 match; bounds 2560-2623 / 9856-9919. 289 n40_154.jm2 has no fire_giant_club_small, consistent with the gap statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-spikes"
+claim_hash = "35ae5ca580"
+result = "ok"
+detail = "void waterfall_dungeon.npc-spawns.toml lines 14-17 (working-tree copy; e235f58 is on void main) list fire_giant_spikes at world (2568,9889), (2577,9890), (2577,9897), (2581,9895) = local (8,33), (17,34), (17,41), (21,39) with origin 2560,9856. Numbers: count 4 = 'Void 4'; lines 14, 15, 16, 17 match; tiles 8,33 17,34 17,41 21,39 match; bounds 2560-2623 / 9856-9919. 289 n40_154.jm2 has no fire_giant_spikes, consistent with the gap statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-fire-giant-sword-small"
+claim_hash = "4d76d2bcc0"
+result = "ok"
+detail = "void waterfall_dungeon.npc-spawns.toml lines 22-24 (working-tree copy; e235f58 is on void main) list fire_giant_sword_small at world (2562,9886), (2575,9891), (2578,9895) = local (2,30), (15,35), (18,39) with origin 2560,9856. Numbers: count 3 = 'Void 3'; lines 22, 23, 24 match; tiles 2,30 15,35 18,39 match; bounds 2560-2623 / 9856-9919. 289 n40_154.jm2 has no fire_giant_sword_small, consistent with the gap statement."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant2"
+claim_hash = "c06e0225c8"
+result = "unresolved"
+detail = "Neither source contains the name firegiant2. Void waterfall_dungeon.npc-spawns.toml lines 18-21 place fire_giant_club_small at local (5,31), (9,30), (13,39), (20,34) (count 4 matches). 289 n40_154.jm2 places firegiant at 5,31 (line 2), 13,39 (line 10), 20,34 (line 20), but places bat at 9,30 (line 7). So the 9,30 tile conflicts between Void (fire_giant_club_small) and 289 (bat); no third source settles it. The name firegiant2 is not supported by either source."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-firegiant3"
+claim_hash = "5d01b6a3b8"
+result = "unsupported"
+detail = "The name firegiant3 is not in void waterfall_dungeon.npc-spawns.toml or 289 n40_154.jm2. Void lines 22-24 place fire_giant_sword_small at local (2,30), (15,35), (18,39) (count 3 matches). 289 places firegiant at the same three tiles (lines 1, 13, 18), with no conflict on those tiles. Only the name firegiant3 is unsupported by the cited sources."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-mage-waterfall-dungeon"
+claim_hash = "0dee1e566b"
+result = "ok"
+detail = "void waterfall_dungeon.npc-spawns.toml lines 33-36 (working-tree copy; e235f58 is on void main) list skeleton_mage_waterfall_dungeon at world (2585,9878), (2588,9880), (2590,9882), (2592,9884) = local (25,22), (28,24), (30,26), (32,28) with origin 2560,9856. Numbers: count 4 = 'Void 4'; lines 33, 34, 35, 36 match; tiles match; bounds 2560-2623 / 9856-9919. 289 skeletonmage rows at lines 24, 26, 29, 30 agree on the same four tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeleton-sword-shield-45"
+claim_hash = "bc52a1df3b"
+result = "ok"
+detail = "void waterfall_dungeon.npc-spawns.toml lines 30-32 (working-tree copy; e235f58 is on void main) list skeleton_sword_shield_45 at world (2586,9884), (2588,9883), (2589,9886) = local (26,28), (28,27), (29,30) with origin 2560,9856. Numbers: count 3 = 'Void 3'; lines 30, 31, 32 match; tiles match; bounds 2560-2623 / 9856-9919. 289 giantskeleton rows at lines 25, 27, 28 agree on the same three tiles."
+checked = "2026-12-08"
+by = "haiku-5.5"

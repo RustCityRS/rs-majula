@@ -1,0 +1,15 @@
+[[checks]]
+fact = "npc-deadly-red-spider"
+claim_hash = "eaffd5bfdb"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58 (read from the working tree at ~/src/void; the pinned commit could not be checked, no shell). Line 8: { id = \"deadly_red_spider\", x = 2958, y = 4287 }, which is local 2958-2944=14, 4287-4224=63 -> 14,63. The other 10 deadly_red_spider rows (lines 2-7, 9-12) fall outside x 2944-3007 / z 4224-4287, so the count is 1. Numbers checked: count 1; line 8; local 14,63; bounds 2944/3007/4224/4287 are the mapsquare frame in the claim and do not appear in the source, the local offsets are consistent with them. Void code, not a 2011 source; the fact's own status is gap (needs a May 2011 source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "2f44fa311c"
+result = "ok"
+detail = "void data/area/realm/spirit_realm/spirit_realm.npc-spawns.toml@e235f58 (read from the working tree at ~/src/void; the pinned commit could not be checked, no shell). Line 24: rat x=2960, y=4280 -> local 16,56; line 25: rat x=2963, y=4279 -> local 19,55; line 26: rat x=2961, y=4278 -> local 17,54. All three are inside x 2944-3007 / z 4224-4287, so the count is 3. Numbers checked: count 3; lines 24, 25, 26; local 16,56 / 17,54 / 19,55; bounds 2944/3007/4224/4287 are the mapsquare frame in the claim and do not appear in the source, the local offsets are consistent with them. Void code, not a 2011 source; the fact's own status is gap (needs a May 2011 source)."
+checked = "2026-12-07"
+by = "haiku-5.5"

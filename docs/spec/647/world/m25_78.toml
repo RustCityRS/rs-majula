@@ -10,44 +10,63 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-gull-battle-of-the-archipelago"
+kind = "void"
+ref = "data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hayos-rocko-npc-cutscene-seagull"
+kind = "void"
+ref = "data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hayos-rocko-npc-rabid-jack"
+kind = "void"
+ref = "data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-jack-battle-of-the-archipelago"
 kind = "void"
 ref = "data/quest/members/rocking_out/battle_of_the_archipelago/battle_of_the_archipelago.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "npc-gull-battle-of-the-archipelago"
 section = "spawns"
-claim = "Spawns of gull_battle_of_the_archipelago: 647 file 0, Void 5. Tiles (level:x,z): 647 none; Void [1:17,29 1:23,38 1:30,41 1:38,41 1:46,34]"
-sources = ["void-npc"]
+claim = "Spawns of gull_battle_of_the_archipelago inside this mapsquare (world x 1600-1663, z 4992-5055; Void rows outside these bounds belong to other squares): Void 5. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:17,29 (line 2) 1:23,38 (line 3) 1:30,41 (line 4) 1:38,41 (line 5) 1:46,34 (line 6)]"
+sources = ["void-npc-gull-battle-of-the-archipelago"]
 status = "gap"
 see = "npcs/gull_battle_of_the_archipelago"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hayos-rocko-npc-cutscene-seagull"
 section = "spawns"
-claim = "Spawns of hayos_rocko_npc_cutscene_seagull: 647 file 5. Tiles (level:x,z): 647 [1:17,29 1:23,38 1:30,41 1:38,41 1:46,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4992-5055; Void rows outside these bounds belong to other squares) have no row named hayos_rocko_npc_cutscene_seagull; it has rows named gull_battle_of_the_archipelago (not hayos_rocko_npc_cutscene_seagull) at Void local x,z (level: prefix only where the Void row has a level field) [1:17,29 (line 2) 1:23,38 (line 3) 1:30,41 (line 4) 1:38,41 (line 5) 1:46,34 (line 6)]"
+sources = ["void-npc-hayos-rocko-npc-cutscene-seagull"]
+status = "gap"
 see = "npcs/hayos_rocko_npc_cutscene_seagull"
 impl = "content/647/maps/n25_78.jm2:1"
+note = "ours (647 spawn file, impl): 5 at [1:17,29 1:23,38 1:30,41 1:38,41 1:46,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-hayos-rocko-npc-rabid-jack"
 section = "spawns"
-claim = "Spawns of hayos_rocko_npc_rabid_jack: 647 file 1. Tiles (level:x,z): 647 [1:31,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 1600-1663, z 4992-5055; Void rows outside these bounds belong to other squares) have no row named hayos_rocko_npc_rabid_jack; it has rows named jack_battle_of_the_archipelago (not hayos_rocko_npc_rabid_jack) at Void local x,z (level: prefix only where the Void row has a level field) [1:31,34 (line 7)]"
+sources = ["void-npc-hayos-rocko-npc-rabid-jack"]
+status = "gap"
 see = "npcs/hayos_rocko_npc_rabid_jack"
 impl = "content/647/maps/n25_78.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [1:31,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-jack-battle-of-the-archipelago"
 section = "spawns"
-claim = "Spawns of jack_battle_of_the_archipelago: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [1:31,34]"
-sources = ["void-npc"]
+claim = "Spawns of jack_battle_of_the_archipelago inside this mapsquare (world x 1600-1663, z 4992-5055; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1:31,34 (line 7)]"
+sources = ["void-npc-jack-battle-of-the-archipelago"]
 status = "gap"
 see = "npcs/jack_battle_of_the_archipelago"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

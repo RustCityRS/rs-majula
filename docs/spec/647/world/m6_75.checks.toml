@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-poltergeist-dungeoneering"
+claim_hash = "8bd7cecff0"
+result = "ok"
+detail = "Void data/skill/dungeoneering/dungeoneering.npc-spawns.toml@e235f58 (read from the working tree, not the commit; Bash was unavailable so I could not run git show): exactly 3 poltergeist_dungeoneering rows fall in the mapsquare, at lines 187, 188 and 189: {x=423,y=4806}, {x=423,y=4822}, {x=423,y=4838}. Local coords (world minus 384 and 4800): 39,6 / 39,22 / 39,38. Rows have no level field, so no level prefix. All 35 poltergeist rows are at lines 155-189; the others are outside z 4800-4863. Numbers checked: 3 (count) ok; 39,6 / 39,22 / 39,38 ok; lines 187 / 188 / 189 ok; 423 and the y values match the local conversion. The bounds 384-447 and 4800-4863 are the mapsquare bounds from the brief, not values stated in the source; the source's world coordinates fall inside them. Void is later code, so this checks only that the code states the spawns."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-ghost-with-key-ghost"
+claim_hash = "5057f4d8f3"
+result = "ok"
+detail = "Source void-npc-rand-ghost-with-key-ghost (data/skill/dungeoneering/dungeoneering.npc-spawns.toml, read from the working tree, not at e235f58; Bash is disabled so I could not check out or diff that commit). Lines 187-189 are poltergeist_dungeoneering at x=423, y=4806 / 4822 / 4838, which is local x,z 39,6 / 39,22 / 39,38 for square 6,75 (423-384=39; 4806-4800=6, 4822-4800=22, 4838-4800=38). The file has no row named rand_ghost_with_key_ghost. A repo-wide search of ~/src/void for rand_ghost_with_key_ghost returned no files. The claim has no level field to prefix, and the file has none. Not checked: the square bounds 384-447 and 4800-4863 are mapsquare arithmetic (6*64, 75*64) and do not appear in the spawn file; they are not spawn facts. The line numbers 187, 188 and 189 were confirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

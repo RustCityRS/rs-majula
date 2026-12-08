@@ -1,0 +1,32 @@
+[[checks]]
+fact = "npc-trader-crewmember-grey"
+claim_hash = "06f949d296"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 9: { id = \"trader_crewmember_grey\", x = 3671, y = 2930, members = true }. It is the only trader_crewmember_grey row in the file, so the count is 1. Local x,z = 3671-3648 = 23 and 2930-2880 = 50, using the square bounds from the claim. The row has no level field, so there is no level prefix, matching the claim's [23,50 (line 9)]. Checked against working tree; e235f58 not checked directly (Bash unavailable). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-trader-crewmember-purple"
+claim_hash = "524bddb583"
+result = "ok"
+detail = "Void data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 10: { id = \"trader_crewmember_purple\", x = 3672, y = 2930, members = true }. It is the only trader_crewmember_purple row in the file, so the count is 1. Local x,z = 3672-3648 = 24 and 2930-2880 = 50. The row has no level field, so there is no level prefix, matching the claim's [24,50 (line 10)]. Checked against working tree; e235f58 not checked directly (Bash unavailable). Void is later code, judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-man2"
+claim_hash = "c6e34884ab"
+result = "ok"
+detail = "Grep of ~/src/void finds no row named sailing_transport_trader_stan_crew* anywhere. data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 9 is { id = \"trader_crewmember_grey\", x = 3671, y = 2930 }, which is local [23,50] (3671-3648, 2930-2880) and inside the square bounds. No level field on that row, so no level prefix. Checked the working-tree file, not e235f58 (Bash was unavailable, so git show could not run), so the commit match is unconfirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-sailing-transport-trader-stan-crew-woman2"
+claim_hash = "03d571210b"
+result = "ok"
+detail = "Grep of ~/src/void finds no row named sailing_transport_trader_stan_crew* anywhere. data/area/morytania/mos_le_harmless/mos_le_harmless.npc-spawns.toml line 10 is { id = \"trader_crewmember_purple\", x = 3672, y = 2930 }, which is local [24,50] (3672-3648, 2930-2880) and inside the square bounds. No level field on that row, so no level prefix. Checked the working-tree file, not e235f58 (Bash was unavailable, so git show could not run), so the commit match is unconfirmed."
+checked = "2026-12-08"
+by = "haiku-5.5"

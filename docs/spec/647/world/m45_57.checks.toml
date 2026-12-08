@@ -1,0 +1,121 @@
+[[checks]]
+fact = "npc-eadgar-troll-thistle"
+claim_hash = "02324f1d72"
+result = "ok"
+detail = "289 content/289/maps/n45_57.jm2 line 5: '0 11 28: eadgar_troll_thistle'. Only one eadgar_troll_thistle line in the file, so count 1 and tile level 0 x 11 z 28 match. 289 is later code, so this fills the gap but is not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-mountain-goat"
+claim_hash = "7cdab69755"
+result = "ok"
+detail = "289 n45_57.jm2 troll_mountain_goat lines 1, 3, 6, 7, 10: '0 5 22', '0 8 27', '0 12 37', '0 13 30', '0 20 23'. That is 5 spawns at the listed tiles. 289 is later code, so this fills the gap but is not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-thrower1"
+claim_hash = "bfffd4dce1"
+result = "ok"
+detail = "289 n45_57.jm2 line 11: '0 22 48: troll_thrower1'. One spawn at level 0 x 22 z 48, as claimed. 289 is later code, so this fills the gap but is not 2011 evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-thrower2"
+claim_hash = "9c1464c690"
+result = "ok"
+detail = "content/289/maps/n45_57.jm2 line 9: '0 18 50: troll_thrower2' (level 0, x 18, z 50). It is the only troll_thrower2 line, so the count of 1 matches. Source is 289 code, cited on purpose; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-thrower3"
+claim_hash = "cd20c8e8bf"
+result = "ok"
+detail = "content/289/maps/n45_57.jm2 line 8: '0 13 52: troll_thrower3' (level 0, x 13, z 52). It is the only troll_thrower3 line, so the count of 1 matches. Source is 289 code, cited on purpose; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-thrower4"
+claim_hash = "5cc60e9fbe"
+result = "ok"
+detail = "content/289/maps/n45_57.jm2 line 4: '0 9 51: troll_thrower4' (level 0, x 9, z 51). It is the only troll_thrower4 line, so the count of 1 matches. Source is 289 code, cited on purpose; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-troll-thrower5"
+claim_hash = "daa9712429"
+result = "ok"
+detail = "content/289/maps/n45_57.jm2 line 2: '0 6 50: troll_thrower5' (level 0, x 6, z 50). It is the only troll_thrower5 line, so the count of 1 matches. Source is 289 code, cited on purpose; judged on content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-egg"
+claim_hash = "8997e52c72"
+result = "ok"
+detail = "Void trollheim.npc-spawns.toml@e235f58 line 7: { id = \"egg\", x = 2938, y = 3678 }. Only one egg row. Local coords by subtracting the square origin from the claim header (2880, 3648): 2938-2880=58, 3678-3648=30, so [58,30]. Void has no level field. Void line 7 matches. 289 n45_57.jm2 has no egg spawn, as claimed. Numbers checked: 1, 58, 30, line 7, 2880, 2943, 3648, 3711. Void rows are absolute, so 58 and 30 are arithmetic, not literal. Not source-late (code source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-firedup-tender11"
+claim_hash = "a7dfa6df97"
+result = "ok"
+detail = "289 content/289/maps/n45_57.jm2 has 11 rows (lines 1-11) and none is named firedup_tender11. Void data/area/troll_country/trollheim/trollheim.npc-spawns.toml (working tree, not confirmed at e235f58) has no firedup_tender11 row anywhere in data/. Void has an egg row at x=2938, y=3678 (line 7), which is local 58,30 with no level field, as claimed."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thistle"
+claim_hash = "dfa190294c"
+result = "ok"
+detail = "Void thistle row at x=2891, y=3676 (line 9), local 11,28, the only Void thistle row in the square. 289 n45_57.jm2 line 5 is 0 11 28: eadgar_troll_thistle, one row, no row named thistle. Bounds 2880-2943 and 3648-3711 are not in the sources; they match the square coordinates."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thrower-troll-trollheim"
+claim_hash = "f42d60848b"
+result = "ok"
+detail = "Void thrower_troll_trollheim row at x=2902, y=3696 (line 6), local 22,48. 289 n45_57.jm2 line 11 is 0 22 48: troll_thrower1, one row, no row named thrower_troll_trollheim. Bounds not in sources (see preface)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thrower-troll-trollheim-grey"
+claim_hash = "cd67fe6b70"
+result = "ok"
+detail = "Void thrower_troll_trollheim_grey row at x=2893, y=3700 (line 4), local 13,52. 289 n45_57.jm2 line 8 is 0 13 52: troll_thrower3, one row, no row named thrower_troll_trollheim_grey. Bounds not in sources (see preface)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thrower-troll-trollheim-large"
+claim_hash = "fc4d663267"
+result = "ok"
+detail = "Void thrower_troll_trollheim_large row at x=2898, y=3698 (line 5), local 18,50. 289 n45_57.jm2 line 9 is 0 18 50: troll_thrower2, one row, no row named thrower_troll_trollheim_large. Bounds not in sources (see preface)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thrower-troll-trollheim-large-2"
+claim_hash = "c67863d898"
+result = "ok"
+detail = "Void thrower_troll_trollheim_large_2 row at x=2889, y=3699 (line 3), local 9,51. 289 n45_57.jm2 line 4 is 0 9 51: troll_thrower4, one row, no row named thrower_troll_trollheim_large_2. Bounds not in sources (see preface)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-thrower-troll-trollheim-large-3"
+claim_hash = "879aaf1329"
+result = "ok"
+detail = "Void thrower_troll_trollheim_large_3 row at x=2886, y=3698 (line 2), local 6,50. 289 n45_57.jm2 line 2 is 0 6 50: troll_thrower5, one row, no row named thrower_troll_trollheim_large_3. Bounds not in sources (see preface)."
+checked = "2026-12-08"
+by = "haiku-5.5"

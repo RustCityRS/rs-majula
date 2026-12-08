@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-bat-pen-swept-away"
+claim_hash = "7c315634c8"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 4: { id = \"bat_pen_swept_away\", x = 3222, y = 4513 }. Local x = 3222-3200 = 22, z = 4513-4480 = 33 -> [22,33]. Count 1 (one row). Row is inside the square. No level field, so no prefix. Void is later code, so not source-late. Git was unavailable this session; I read the working-tree copy, whose line numbers match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-blackbird-pen-swept-away"
+claim_hash = "a6b091a1c3"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 5: { id = \"blackbird_pen_swept_away\", x = 3231, y = 4513 }. Local 3231-3200 = 31, 4513-4480 = 33 -> [31,33]. Count 1. Inside the square. No level field. Not source-late (Void is later code). Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-holding-pen-swept-away"
+claim_hash = "ab3439e443"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 3: { id = \"holding_pen_swept_away\", x = 3231, y = 4523 }. Local 3231-3200 = 31, 4523-4480 = 43 -> [31,43]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-lottie-swept-away"
+claim_hash = "b41acea121"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 11: { id = \"lottie_swept_away\", x = 3222, y = 4523 }. Local 3222-3200 = 22, 4523-4480 = 43 -> [22,43]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rat-pen-swept-away"
+claim_hash = "f982301761"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 6: { id = \"rat_pen_swept_away\", x = 3240, y = 4513 }. Local 3240-3200 = 40, 4513-4480 = 33 -> [40,33]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-reptile-pen-swept-away"
+claim_hash = "61d57dea9a"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 9: { id = \"reptile_pen_swept_away\", x = 3240, y = 4503 }. Local 3240-3200 = 40, 4503-4480 = 23 -> [40,23]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-snail-pen-swept-away"
+claim_hash = "12dff6175d"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 7: { id = \"snail_pen_swept_away\", x = 3222, y = 4504 }. Local 3222-3200 = 22, 4504-4480 = 24 -> [22,24]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-spider-pen-swept-away"
+claim_hash = "da289dd1ba"
+result = "ok"
+detail = "void data/quest/free/swept_away/swept_away.npc-spawns.toml@e235f58 line 8: { id = \"spider_pen_swept_away\", x = 3231, y = 4504 }. Local 3231-3200 = 31, 4504-4480 = 24 -> [31,24]. Count 1. Inside the square. No level field. Not source-late. Working-tree copy read; git unavailable this session."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-swept-lottie"
+claim_hash = "6404873c7b"
+result = "ok"
+detail = "Void data/quest/free/swept_away/swept_away.npc-spawns.toml line 11: { id = \"lottie_swept_away\", x = 3222, y = 4523 }. No row named swept_lottie in the file. Local [22,43] = 3222-3200, 4523-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-a"
+claim_hash = "9b9a0168ec"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 3: { id = \"holding_pen_swept_away\", x = 3231, y = 4523 }. No row named swept_puzzle2_creature_a. Local [31,43] = 3231-3200, 4523-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-b"
+claim_hash = "697747bc23"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 4: { id = \"bat_pen_swept_away\", x = 3222, y = 4513 }. No row named swept_puzzle2_creature_b. Local [22,33] = 3222-3200, 4513-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-c"
+claim_hash = "5cf0c29e6c"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 5: { id = \"blackbird_pen_swept_away\", x = 3231, y = 4513 }. No row named swept_puzzle2_creature_c. Local [31,33] = 3231-3200, 4513-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-d"
+claim_hash = "571fc94ec3"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 6: { id = \"rat_pen_swept_away\", x = 3240, y = 4513 }. No row named swept_puzzle2_creature_d. Local [40,33] = 3240-3200, 4513-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-e"
+claim_hash = "d374d67f4c"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 7: { id = \"snail_pen_swept_away\", x = 3222, y = 4504 }. No row named swept_puzzle2_creature_e. Local [22,24] = 3222-3200, 4504-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-f"
+claim_hash = "3828ba1c93"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 8: { id = \"spider_pen_swept_away\", x = 3231, y = 4504 }. No row named swept_puzzle2_creature_f. Local [31,24] = 3231-3200, 4504-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-swept-puzzle2-creature-g"
+claim_hash = "9a9545726d"
+result = "ok"
+detail = "Void swept_away.npc-spawns.toml line 9: { id = \"reptile_pen_swept_away\", x = 3240, y = 4503 }. No row named swept_puzzle2_creature_g. Local [40,23] = 3240-3200, 4503-4480. Read from the Void working tree; the e235f58 commit was not checked because Bash is unavailable."
+checked = "2026-12-08"
+by = "haiku-5.5"

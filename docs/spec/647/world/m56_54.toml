@@ -40,14 +40,54 @@ kind = "cache"
 ref = "loc:swamp_moss_covered_rock_1"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml@e235f58 (+3 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n56_54.jm2"
+
+[[sources]]
+id = "void-npc-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-leech-chaos-tunnels"
+kind = "void"
+ref = "data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nasty-tree-swamp"
+kind = "void"
+ref = "data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-small-bat"
+kind = "void"
+ref = "data/entity/npc/animal/bat/bat.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-spider-haunted-woods"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tree-haunted-woods"
+kind = "void"
+ref = "data/area/morytania/haunted_woods/haunted_woods.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vampire"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vampire-juve"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-vampire-spider"
+kind = "void"
+ref = "data/entity/npc/monster/reptile/spider/spider.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-deadlands"
@@ -105,95 +145,103 @@ impl = "content/647/maps/l56_54.jm2:1"
 [[facts]]
 id = "npc-bat"
 section = "spawns"
-claim = "Spawns of bat: 647 file 0, Void 10. Tiles (level:x,z): 647 none; Void [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 +4]"
-sources = ["void-npc"]
+claim = "Spawns of bat inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): Void 10. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,16 (line 20) 14,53 (line 17) 15,30 (line 12) 23,6 (line 19) 27,43 (line 13) 29,26 (line 14) 43,55 (line 22) 44,17 (line 15) 52,10 (line 16) 55,54 (line 23)]. The 289 map file for this square has no spawn named bat; it has rows named small_bat (not bat) at level:x,z [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 0:43,55 0:44,17 0:52,10 0:55,54] (10 rows in the file)"
+sources = ["s289-n", "void-npc-bat"]
 status = "gap"
 see = "npcs/bat"
-note = "members npc (skipped on a free world)"
+note = "ours (647 spawn file): none; all.npc members=yes, so a free world skips it (cache, not Void or 289)"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-leech-chaos-tunnels"
 section = "spawns"
-claim = "Spawns of leech_chaos_tunnels: 647 file 0, Void 15. Tiles (level:x,z): 647 none; Void [0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 +9]"
-sources = ["void-npc"]
+claim = "Spawns of leech_chaos_tunnels inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): Void 15. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [4,5 (line 13) 5,37 (line 14) 6,53 (line 15) 12,20 (line 16) 15,27 (line 17) 23,4 (line 18) 29,43 (line 19) 30,59 (line 20) 36,16 (line 21) 39,48 (line 22) 42,19 (line 23) 42,35 (line 24) 45,55 (line 25) 49,7 (line 26) 60,42 (line 27)]. The 289 map file for this square has no spawn named leech_chaos_tunnels; it has rows named vampire_leech (not leech_chaos_tunnels) at level:x,z [0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 0:29,43 0:30,59 0:36,16 0:39,48 0:42,19 0:42,35 0:45,55 0:49,7 0:60,42] (15 rows in the file)"
+sources = ["s289-n", "void-npc-leech-chaos-tunnels"]
 status = "gap"
 see = "npcs/leech_chaos_tunnels"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nasty-tree-swamp"
 section = "spawns"
-claim = "Spawns of nasty_tree_swamp: 647 file 11, 289 11. Tiles (level:x,z): 647 [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 +5]; 289 [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 +5]"
-sources = ["s289-n"]
+claim = "Spawns of nasty_tree_swamp inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): 289 11. Tiles: 289 level:x,z [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 +5]"
+sources = ["s289-n", "void-npc-nasty-tree-swamp"]
 status = "gap"
 see = "npcs/nasty_tree_swamp"
 impl = "content/647/maps/n56_54.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 +5]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-small-bat"
 section = "spawns"
-claim = "Spawns of small_bat: 647 file 10, 289 10. Tiles (level:x,z): 647 [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 +4]; 289 [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 +4]"
-sources = ["s289-n"]
+claim = "Spawns of small_bat inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): 289 10. Tiles: 289 level:x,z [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 +4]"
+sources = ["s289-n", "void-npc-small-bat"]
 status = "gap"
 see = "npcs/small_bat"
 impl = "content/647/maps/n56_54.jm2:1"
+note = "ours (647 spawn file, impl): 10 at [0:4,16 0:14,53 0:15,30 0:23,6 0:27,43 0:29,26 +4]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-spider-haunted-woods"
 section = "spawns"
-claim = "Spawns of spider_haunted_woods: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:13,33 0:27,6 0:36,44 0:52,28]"
-sources = ["void-npc"]
+claim = "Spawns of spider_haunted_woods inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [13,33 (line 54) 27,6 (line 55) 36,44 (line 56) 52,28 (line 57)]. The 289 map file for this square has no spawn named spider_haunted_woods; it has rows named vampire_spider (not spider_haunted_woods) at level:x,z [0:13,33 0:27,6 0:36,44 0:52,28] (4 rows in the file)"
+sources = ["s289-n", "void-npc-spider-haunted-woods"]
 status = "gap"
 see = "npcs/spider_haunted_woods"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tree-haunted-woods"
 section = "spawns"
-claim = "Spawns of tree_haunted_woods: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 +5]"
-sources = ["void-npc"]
+claim = "Spawns of tree_haunted_woods inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,26 (line 32) 12,21 (line 33) 16,50 (line 34) 23,41 (line 35) 26,9 (line 36) 29,35 (line 37) 33,58 (line 38) 35,46 (line 39) 44,20 (line 40) 45,53 (line 41) 46,33 (line 42)]. The 289 map file for this square has no spawn named tree_haunted_woods; it has rows named nasty_tree_swamp (not tree_haunted_woods) at level:x,z [0:2,26 0:12,21 0:16,50 0:23,41 0:26,9 0:29,35 0:33,58 0:35,46 0:44,20 0:45,53 0:46,33] (11 rows in the file)"
+sources = ["s289-n", "void-npc-tree-haunted-woods"]
 status = "gap"
 see = "npcs/tree_haunted_woods"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vampire"
 section = "spawns"
-claim = "Spawns of vampire: 647 file 0, Void 17. Tiles (level:x,z): 647 none; Void [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 +11]"
-sources = ["void-npc"]
+claim = "Spawns of vampire inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): Void 17. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [1,22 (line 350) 2,24 (line 351) 2,40 (line 352) 8,21 (line 353) 9,2 (line 354) 9,52 (line 355) 11,35 (line 356) 13,23 (line 357) 23,10 (line 358) 33,21 (line 359) 34,58 (line 360) 47,15 (line 361) 47,43 (line 362) 48,3 (line 363) 48,19 (line 364) 54,16 (line 365) 62,11 (line 366)]. The 289 map file for this square has no spawn named vampire; it has rows named vampire_juve (not vampire) at level:x,z [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 0:11,35 0:13,23 0:23,10 0:33,21 0:34,58 0:47,15 0:47,43 0:48,3 0:48,19 0:54,16 0:62,11] (17 rows in the file)"
+sources = ["s289-n", "void-npc-vampire"]
 status = "gap"
 see = "npcs/vampire"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vampire-juve"
 section = "spawns"
-claim = "Spawns of vampire_juve: 647 file 17, 289 17. Tiles (level:x,z): 647 [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 +11]; 289 [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 +11]"
-sources = ["s289-n"]
+claim = "Spawns of vampire_juve inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): 289 17. Tiles: 289 level:x,z [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 +11]"
+sources = ["s289-n", "void-npc-vampire-juve"]
 status = "gap"
 see = "npcs/vampire_juve"
 impl = "content/647/maps/n56_54.jm2:1"
+note = "ours (647 spawn file, impl): 17 at [0:1,22 0:2,24 0:2,40 0:8,21 0:9,2 0:9,52 +11]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vampire-leech"
 section = "spawns"
-claim = "Spawns of vampire_leech: 647 file 0, 289 15. Tiles (level:x,z): 647 none; 289 [0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 +9]"
+claim = "Spawns of vampire_leech inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): 289 15. Tiles: 289 level:x,z [0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 +9]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/vampire_leech"
-note = "IMPL GAP: 289 spawns not in 647: 0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 +9"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:4,5 0:5,37 0:6,53 0:12,20 0:15,27 0:23,4 +9"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-vampire-spider"
 section = "spawns"
-claim = "Spawns of vampire_spider: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:13,33 0:27,6 0:36,44 0:52,28]; 289 [0:13,33 0:27,6 0:36,44 0:52,28]"
-sources = ["s289-n"]
+claim = "Spawns of vampire_spider inside this mapsquare (world x 3584-3647, z 3456-3519; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:13,33 0:27,6 0:36,44 0:52,28]"
+sources = ["s289-n", "void-npc-vampire-spider"]
 status = "gap"
 see = "npcs/vampire_spider"
 impl = "content/647/maps/n56_54.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:13,33 0:27,6 0:36,44 0:52,28]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

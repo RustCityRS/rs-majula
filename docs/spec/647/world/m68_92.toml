@@ -50,7 +50,12 @@ kind = "cache"
 ref = "loc:inviswall"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-eir-fremennik-spiritual-realm"
+kind = "void"
+ref = "data/area/fremennik_province/rellekka/fremennik_spiritual_realm/fremennik_spiritual_realm.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-evq-hall-valkyrie"
 kind = "void"
 ref = "data/area/fremennik_province/rellekka/fremennik_spiritual_realm/fremennik_spiritual_realm.npc-spawns.toml@e235f58"
 
@@ -119,18 +124,20 @@ impl = "content/647/maps/l68_92.jm2:1"
 [[facts]]
 id = "npc-eir-fremennik-spiritual-realm"
 section = "spawns"
-claim = "Spawns of eir_fremennik_spiritual_realm: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:31,34]"
-sources = ["void-npc"]
+claim = "Spawns of eir_fremennik_spiritual_realm inside this mapsquare (world x 4352-4415, z 5888-5951; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 2)]"
+sources = ["void-npc-eir-fremennik-spiritual-realm"]
 status = "gap"
 see = "npcs/eir_fremennik_spiritual_realm"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-evq-hall-valkyrie"
 section = "spawns"
-claim = "Spawns of evq_hall_valkyrie: 647 file 1. Tiles (level:x,z): 647 [0:31,34]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 4352-4415, z 5888-5951; Void rows outside these bounds belong to other squares) have no row named evq_hall_valkyrie; it has rows named eir_fremennik_spiritual_realm (not evq_hall_valkyrie) at Void local x,z (level: prefix only where the Void row has a level field) [31,34 (line 2)]"
+sources = ["void-npc-evq-hall-valkyrie"]
+status = "gap"
 see = "npcs/evq_hall_valkyrie"
 impl = "content/647/maps/n68_92.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:31,34]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []

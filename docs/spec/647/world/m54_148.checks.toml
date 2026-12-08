@@ -1,0 +1,97 @@
+[[checks]]
+fact = "take-cactus-potato"
+claim_hash = "310c06560f"
+result = "ok"
+detail = "wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive 20100124163844), line 45: 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' Predates the 2011-05-23 build. Wiki Game controls revid 533770 (2011-04-29) does not address pickup. Respawn time and full-inventory message are not part of this claim and no cited source covers them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-lord"
+claim_hash = "cbbf746475"
+result = "ok"
+detail = "s289-n n54_148.jm2 (full file): kalphite_lord at 2 49 21 (line 31) and 2 55 27 (line 35), 2 in total. Cited source is 289 only. Code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-lord-chamber"
+claim_hash = "9bba1e2368"
+result = "ok"
+detail = "s289-n n54_148.jm2 (full file): kalphite_lord_chamber at 0 39 17 (line 7) and 0 40 30 (line 9), 2 in total. Cited source is 289 only. Code only, not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-cactus-potato"
+claim_hash = "4e4fec45c4"
+result = "ok"
+detail = "s289-o o54_148.jm2 (full file): 8 cactus_potato ground spawns (quantity 1): 0 10 20 / 0 13 30 / 0 17 38 / 0 23 10 / 0 29 46 / 2 4 8 / 2 4 12 / 2 9 3. Count and tiles match the claim (2:4,8 and +2 = 2:4,12 and 2:9,3). Code only, not a 2011 source; the fact's status is gap, so this does not settle 2011."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kalphite-larva"
+claim_hash = "37f66a1175"
+result = "ok"
+detail = "void kalphite_hive.npc-spawns.toml@e235f58 lines 37-42: six kalphite_larva with no level field at local 16,18 19,32 28,38 35,26 37,20 39,36. Count 6 matches. 289 n54_148.jm2 lines 1,3,4,5,6,8 (level 0) plus 14,16,22,33 (level 2) give 10 total, matching the claim's 289 count of 10 and its listed level-0 tiles."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-queen"
+claim_hash = "e7ed1dc0d0"
+result = "ok"
+detail = "void kalphite_hive.npc-spawns.toml@e235f58 line 36: kalphite_queen at 3474,9496 (local 18,24). Count 1 matches. 289 n54_148.jm2 line 2: 0 18 24 kalphite_queen, count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-soldier"
+claim_hash = "e7419233b7"
+result = "ok"
+detail = "void kalphite_hive.npc-spawns.toml@e235f58 lines 16-22: seven kalphite_soldier at level 2, local 38,19 21,29 13,9 11,17 10,4 9,14 7,9. Count 7 matches. 289 n54_148.jm2 lines 10,11,13,15,17,19,25 are kalphite_soldier, count 7, matching the claim's tile list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-worker"
+claim_hash = "fbfe745446"
+result = "ok"
+detail = "void kalphite_hive.npc-spawns.toml@e235f58 lines 3-15: thirteen kalphite_worker at level 2, local 52,53 49,48 47,55 44,48 43,39 41,4 39,29 37,38 32,18 26,54 23,6 16,44 9,30. Count 13 matches. 289 n54_148.jm2 lines 12,18,20,21,23,24,26,27,28,29,30,32,34 are kalphite_worker, count 13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-potato-cactus"
+claim_hash = "61765d5e62"
+result = "ok"
+detail = "void data/area/kharidian_desert/kalphite_hive/kalphite_hive.item-spawns.toml@e235f58 lines 3-11: eight potato_cactus, all delay = 65. Lines 3-5 are level 2 at local 4,12 5,8 9,5. Lines 7-11 have no level at local 24,11 13,20 13,26 18,37 31,45. Count 8 and delay 65 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ground-provenance"
+claim_hash = "fddabdbe9d"
+result = "ok"
+detail = "Potato cactus rev 547854 (2011-05-11) lines 37-38 contain both quotes: '1st level – 3 spawn in the south-west room where the Kalphite Soldiers are found' and '2nd level – 7 spawn on the west wall next to the lethal Kalphite Queen'. Numbers in claim: 3 and 7; source: 3 and 7, match. Kalphite Hive rev 539108 (2011-05-02) does not contain these exact quotes; it says 'Three Potato cactus spawn in a chamber on this level' (line 27) and 'Seven Potato cactus spawn on this level' (line 34), which agree on the counts. The wiki calls these Potato cactus spawns, not 'ground item spawns'; the square link is from the o-file note, not the wiki. Both revids are before the 2011-05-23 build date."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-kalphite-guardian"
+claim_hash = "bd74277772"
+result = "unresolved"
+detail = "Void data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml, read from the working tree (could not confirm the @e235f58 blob; no shell): line 23 kalphite_guardian x=3511,y=9499,level=2 = local 55,27; line 24 kalphite_guardian x=3505,y=9493,level=2 = local 49,21. Those are the only two kalphite_guardian rows inside the square; lines 28-29 (3545,9507 and 3556,9503) are outside it. The claim's Void count (2), tiles, levels and line numbers match. 289 content/289/maps/n54_148.jm2 has no kalphite_guardian row; lines 31 and 35 are '2 49 21: kalphite_lord' and '2 55 27: kalphite_lord', so 289 gives a different NPC name at the same two tiles. No 2011 source is cited for this spawn, and no third source settles the name, so it stays unresolved. Neither source is 2011; both were judged on their content only."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-kalphite-guardian-2"
+claim_hash = "43508d8191"
+result = "unresolved"
+detail = "Void data/area/kharidian_desert/kalphite_hive/kalphite_hive.npc-spawns.toml, read from the working tree (could not confirm the @e235f58 blob; no shell): line 25 kalphite_guardian_2 x=3496,y=9502 (no level field) = local 40,30; line 26 kalphite_guardian_2 x=3495,y=9489 (no level field) = local 39,17. The claim's Void count (2), tiles, line numbers and 'no level prefix' all match. 289 content/289/maps/n54_148.jm2 has no kalphite_guardian_2 row; line 7 '0 39 17: kalphite_lord_chamber' and line 9 '0 40 30: kalphite_lord_chamber' give a different NPC name at the same two tiles, with level 0. No 2011 source is cited and no third source settles the name, so it stays unresolved. Neither source is 2011; both were judged on their content only."
+checked = "2026-12-08"
+by = "haiku-5.5"

@@ -1,0 +1,24 @@
+[[checks]]
+fact = "npc-terror-dog"
+claim_hash = "3b1c7b2e8b"
+result = "ok"
+detail = "Void spawns file lair_of_tarn_razorlor.npc-spawns.toml, lines 29-32 (working tree, not checked out at e235f58; git was unavailable): terror_dog at x,y 3146,4648 / 3148,4645 / 3151,4653 / 3152,4647. Local (minus 3136, 4608): 10,40 / 12,37 / 15,45 / 16,39, matching the claim's tiles and line numbers. Count 4 matches. All rows fall inside x 3136-3199, z 4608-4671. No level field on these rows, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-terror-dog-2"
+claim_hash = "2bfb4dcf24"
+result = "ok"
+detail = "Void spawns file lair_of_tarn_razorlor.npc-spawns.toml, lines 33-37 (working tree, not checked out at e235f58; git was unavailable): terror_dog_2 at x,y 3140,4647 / 3140,4653 / 3146,4656 / 3158,4647 / 3158,4653. Local (minus 3136, 4608): 4,39 / 4,45 / 10,48 / 22,39 / 22,45, matching the claim's tiles and line numbers. Count 5 matches. All rows fall inside the mapsquare bounds. No level field on these rows, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-ft3-terror-dog-large-cutscene"
+claim_hash = "e6b7ded617"
+result = "ok"
+detail = "Void data/area/morytania/lair_of_tarn_razorlor/lair_of_tarn_razorlor.npc-spawns.toml lines 29-32 (working tree read; e235f58 not checked directly, Bash unavailable): id terror_dog at x,y 3146,4648 / 3148,4645 / 3151,4653 / 3152,4647 = local 10,40 / 12,37 / 15,45 / 16,39 (square origin 3136,4608). None of these rows has a level field, so no level prefix. Grep of void data for ft3_terror returns no files, so no ft3_terror_dog_large_cutscene row exists. Other rows in the file are terror_dog_2 (members=true) at x 3140-3158, outside the claim's listed rows. Numbers checked: 10,40; 12,37; 15,45; 16,39; lines 29,30,31,32; origin 3136,4608; all match the source."
+checked = "2026-12-08"
+by = "haiku-5.5"

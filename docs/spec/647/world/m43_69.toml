@@ -70,7 +70,32 @@ kind = "289"
 ref = "content/289/maps/n43_69.jm2"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-crane-posessed-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hauntedmine-boss-cart"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hauntedmine-boss-key"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-innocent-looking-key-haunted-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-loading-crane-haunted-mine"
+kind = "void"
+ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mine-cart-haunted-mine"
 kind = "void"
 ref = "data/quest/members/haunted_mine/haunted_mine.npc-spawns.toml@e235f58"
 
@@ -130,56 +155,62 @@ impl = "content/647/maps/l43_69.jm2:1"
 [[facts]]
 id = "npc-crane-posessed-mine"
 section = "spawns"
-claim = "Spawns of crane_posessed_mine: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:30,42 0:35,30 0:35,35 0:41,42]; 289 [0:30,42 0:35,30 0:35,35 0:41,42]"
-sources = ["s289-n"]
+claim = "Spawns of crane_posessed_mine inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:30,42 0:35,30 0:35,35 0:41,42]"
+sources = ["s289-n", "void-npc-crane-posessed-mine"]
 status = "gap"
 see = "npcs/crane_posessed_mine"
 impl = "content/647/maps/n43_69.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:30,42 0:35,30 0:35,35 0:41,42]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hauntedmine-boss-cart"
 section = "spawns"
-claim = "Spawns of hauntedmine_boss_cart: 647 file 7, 289 7. Tiles (level:x,z): 647 [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 +1]; 289 [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 +1]"
-sources = ["s289-n"]
+claim = "Spawns of hauntedmine_boss_cart inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): 289 7. Tiles: 289 level:x,z [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 +1]"
+sources = ["s289-n", "void-npc-hauntedmine-boss-cart"]
 status = "gap"
 see = "npcs/hauntedmine_boss_cart"
 impl = "content/647/maps/n43_69.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 +1]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hauntedmine-boss-key"
 section = "spawns"
-claim = "Spawns of hauntedmine_boss_key: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:36,39]; 289 [0:36,39]"
-sources = ["s289-n"]
+claim = "Spawns of hauntedmine_boss_key inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:36,39]"
+sources = ["s289-n", "void-npc-hauntedmine-boss-key"]
 status = "gap"
 see = "npcs/hauntedmine_boss_key"
 impl = "content/647/maps/n43_69.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:36,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-innocent-looking-key-haunted-mine"
 section = "spawns"
-claim = "Spawns of innocent_looking_key_haunted_mine: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:36,39]"
-sources = ["void-npc"]
+claim = "Spawns of innocent_looking_key_haunted_mine inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [36,39 (line 14)]. The 289 map file for this square has no spawn named innocent_looking_key_haunted_mine; it has rows named hauntedmine_boss_key (not innocent_looking_key_haunted_mine) at level:x,z [0:36,39] (1 rows in the file)"
+sources = ["s289-n", "void-npc-innocent-looking-key-haunted-mine"]
 status = "gap"
 see = "npcs/innocent_looking_key_haunted_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-loading-crane-haunted-mine"
 section = "spawns"
-claim = "Spawns of loading_crane_haunted_mine: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:30,42 0:35,30 0:35,35 0:41,42]"
-sources = ["void-npc"]
+claim = "Spawns of loading_crane_haunted_mine inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [30,42 (line 10) 35,30 (line 11) 35,35 (line 12) 41,42 (line 13)]. The 289 map file for this square has no spawn named loading_crane_haunted_mine; it has rows named crane_posessed_mine (not loading_crane_haunted_mine) at level:x,z [0:30,42 0:35,30 0:35,35 0:41,42] (4 rows in the file)"
+sources = ["s289-n", "void-npc-loading-crane-haunted-mine"]
 status = "gap"
 see = "npcs/loading_crane_haunted_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mine-cart-haunted-mine"
 section = "spawns"
-claim = "Spawns of mine_cart_haunted_mine: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 +1]"
-sources = ["void-npc"]
+claim = "Spawns of mine_cart_haunted_mine inside this mapsquare (world x 2752-2815, z 4416-4479; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,46 (line 15) 31,30 (line 16) 33,31 (line 17) 33,40 (line 18) 39,31 (line 19) 39,40 (line 20) 41,30 (line 21)]. The 289 map file for this square has no spawn named mine_cart_haunted_mine; it has rows named hauntedmine_boss_cart (not mine_cart_haunted_mine) at level:x,z [0:29,46 0:31,30 0:33,31 0:33,40 0:39,31 0:39,40 0:41,30] (7 rows in the file)"
+sources = ["s289-n", "void-npc-mine-cart-haunted-mine"]
 status = "gap"
 see = "npcs/mine_cart_haunted_mine"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

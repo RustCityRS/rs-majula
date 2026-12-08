@@ -20,14 +20,79 @@ kind = "cache"
 ref = "loc:swamp_moss_covered_rock_1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n54_52.jm2"
+
+[[sources]]
+id = "void-npc-blood-blamish-snail-2"
 kind = "void"
 ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n54_52.jm2"
+id = "void-npc-bruise-blamish-snail"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-bruise-blamish-snail-2"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghast"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ghast-invis"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailpoint-blue"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailpoint-red-black"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailpoint-yellow"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailround-blue"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailround-swamp"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mmsnailround-yellow"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-myre-blamish-snail"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ochre-blamish-snail"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-ochre-blamish-snail-2"
+kind = "void"
+ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -35,7 +100,7 @@ kind = "289"
 ref = "content/289/maps/o54_52.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-swamp-tar"
 kind = "void"
 ref = "data/area/morytania/mort_myre_swamp/mort_myre_swamp.item-spawns.toml@e235f58"
 
@@ -68,142 +133,156 @@ impl = "content/647/maps/l54_52.jm2:1"
 [[facts]]
 id = "npc-blood-blamish-snail-2"
 section = "spawns"
-claim = "Spawns of blood_blamish_snail_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:15,18]"
-sources = ["void-npc"]
+claim = "Spawns of blood_blamish_snail_2 inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [15,18 (line 290)]. The 289 map file for this square has no spawn named blood_blamish_snail_2; it has rows named mmsnailpoint_red+black (not blood_blamish_snail_2) at level:x,z [0:15,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-blood-blamish-snail-2"]
 status = "gap"
 see = "npcs/blood_blamish_snail_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bruise-blamish-snail"
 section = "spawns"
-claim = "Spawns of bruise_blamish_snail: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:18,19]"
-sources = ["void-npc"]
+claim = "Spawns of bruise_blamish_snail inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [18,19 (line 253)]. The 289 map file for this square has no spawn named bruise_blamish_snail; it has rows named mmsnailround_blue (not bruise_blamish_snail) at level:x,z [0:18,19] (1 rows in the file)"
+sources = ["s289-n", "void-npc-bruise-blamish-snail"]
 status = "gap"
 see = "npcs/bruise_blamish_snail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-bruise-blamish-snail-2"
 section = "spawns"
-claim = "Spawns of bruise_blamish_snail_2: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:17,18]"
-sources = ["void-npc"]
+claim = "Spawns of bruise_blamish_snail_2 inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [17,18 (line 307)]. The 289 map file for this square has no spawn named bruise_blamish_snail_2; it has rows named mmsnailpoint_blue (not bruise_blamish_snail_2) at level:x,z [0:17,18] (1 rows in the file)"
+sources = ["s289-n", "void-npc-bruise-blamish-snail-2"]
 status = "gap"
 see = "npcs/bruise_blamish_snail_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghast"
 section = "spawns"
-claim = "Spawns of ghast: 647 file 0, Void 59. Tiles (level:x,z): 647 none; Void [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 +53]"
-sources = ["void-npc"]
+claim = "Spawns of ghast inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 59. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [0,15 (line 74) 0,38 (line 75) 0,62 (line 76) 1,23 (line 77) 1,28 (line 78) 1,42 (line 79) 1,50 (line 80) 2,12 (line 81) 4,47 (line 82) 7,8 (line 83) 7,13 (line 84) 7,25 (line 85) 8,44 (line 86) 8,52 (line 87) 9,31 (line 88) 10,4 (line 89) 11,52 (line 90) 12,20 (line 91) 13,40 (line 92) 13,62 (line 93) +39 more]. The 289 map file for this square has no spawn named ghast; it has rows named ghast_invis (not ghast) at level:x,z [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 0:1,50 0:2,12 0:4,47 0:7,8 0:7,13 0:7,25 0:8,44 0:8,52 0:9,31 0:10,4 0:11,52 0:12,20 0:13,40 0:13,62 0:14,53 0:16,34 0:17,24 0:18,52 0:18,59 0:19,45 0:21,26 0:22,0 0:26,15 0:29,45 0:30,1 0:30,52 0:31,40 0:32,15 0:32,22 0:32,29 0:35,48 0:35,53 0:35,60 0:36,32 +19] (59 rows in the file)"
+sources = ["s289-n", "void-npc-ghast"]
 status = "gap"
 see = "npcs/ghast"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ghast-invis"
 section = "spawns"
-claim = "Spawns of ghast_invis: 647 file 59, 289 59. Tiles (level:x,z): 647 [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 +53]; 289 [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 +53]"
-sources = ["s289-n"]
+claim = "Spawns of ghast_invis inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 59. Tiles: 289 level:x,z [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 +53]"
+sources = ["s289-n", "void-npc-ghast-invis"]
 status = "gap"
 see = "npcs/ghast_invis"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 59 at [0:0,15 0:0,38 0:0,62 0:1,23 0:1,28 0:1,42 +53]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailpoint-blue"
 section = "spawns"
-claim = "Spawns of mmsnailpoint_blue: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:17,18]; 289 [0:17,18]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailpoint_blue inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:17,18]"
+sources = ["s289-n", "void-npc-mmsnailpoint-blue"]
 status = "gap"
 see = "npcs/mmsnailpoint_blue"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:17,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailpoint-red-black"
 section = "spawns"
-claim = "Spawns of mmsnailpoint_red+black: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:15,18]; 289 [0:15,18]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailpoint_red+black inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:15,18]"
+sources = ["s289-n", "void-npc-mmsnailpoint-red-black"]
 status = "gap"
 see = "npcs/mmsnailpoint_red+black"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:15,18]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailpoint-yellow"
 section = "spawns"
-claim = "Spawns of mmsnailpoint_yellow: 647 file 3, 289 3. Tiles (level:x,z): 647 [0:7,29 0:17,20 0:21,39]; 289 [0:7,29 0:17,20 0:21,39]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailpoint_yellow inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 3. Tiles: 289 level:x,z [0:7,29 0:17,20 0:21,39]"
+sources = ["s289-n", "void-npc-mmsnailpoint-yellow"]
 status = "gap"
 see = "npcs/mmsnailpoint_yellow"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:7,29 0:17,20 0:21,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailround-blue"
 section = "spawns"
-claim = "Spawns of mmsnailround_blue: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:18,19]; 289 [0:18,19]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailround_blue inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:18,19]"
+sources = ["s289-n", "void-npc-mmsnailround-blue"]
 status = "gap"
 see = "npcs/mmsnailround_blue"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:18,19]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailround-swamp"
 section = "spawns"
-claim = "Spawns of mmsnailround_swamp: 647 file 11, 289 11. Tiles (level:x,z): 647 [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 +5]; 289 [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 +5]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailround_swamp inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 11. Tiles: 289 level:x,z [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 +5]"
+sources = ["s289-n", "void-npc-mmsnailround-swamp"]
 status = "gap"
 see = "npcs/mmsnailround_swamp"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 11 at [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 +5]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mmsnailround-yellow"
 section = "spawns"
-claim = "Spawns of mmsnailround_yellow: 647 file 4, 289 4. Tiles (level:x,z): 647 [0:21,40 0:24,35 0:38,61 0:40,58]; 289 [0:21,40 0:24,35 0:38,61 0:40,58]"
-sources = ["s289-n"]
+claim = "Spawns of mmsnailround_yellow inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:21,40 0:24,35 0:38,61 0:40,58]"
+sources = ["s289-n", "void-npc-mmsnailround-yellow"]
 status = "gap"
 see = "npcs/mmsnailround_yellow"
 impl = "content/647/maps/n54_52.jm2:1"
+note = "ours (647 spawn file, impl): 4 at [0:21,40 0:24,35 0:38,61 0:40,58]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-myre-blamish-snail"
 section = "spawns"
-claim = "Spawns of myre_blamish_snail: 647 file 0, Void 11. Tiles (level:x,z): 647 none; Void [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 +5]"
-sources = ["void-npc"]
+claim = "Spawns of myre_blamish_snail inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 11. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [2,19 (line 198) 7,18 (line 199) 10,36 (line 200) 11,17 (line 201) 22,43 (line 202) 31,50 (line 203) 38,52 (line 204) 42,54 (line 205) 45,54 (line 206) 47,52 (line 207) 50,54 (line 208)]. The 289 map file for this square has no spawn named myre_blamish_snail; it has rows named mmsnailround_swamp (not myre_blamish_snail) at level:x,z [0:2,19 0:7,18 0:10,36 0:11,17 0:22,43 0:31,50 0:38,52 0:42,54 0:45,54 0:47,52 0:50,54] (11 rows in the file)"
+sources = ["s289-n", "void-npc-myre-blamish-snail"]
 status = "gap"
 see = "npcs/myre_blamish_snail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ochre-blamish-snail"
 section = "spawns"
-claim = "Spawns of ochre_blamish_snail: 647 file 0, Void 4. Tiles (level:x,z): 647 none; Void [0:21,40 0:24,35 0:38,61 0:40,58]"
-sources = ["void-npc"]
+claim = "Spawns of ochre_blamish_snail inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 4. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [21,40 (line 241) 24,35 (line 242) 38,61 (line 243) 40,58 (line 244)]. The 289 map file for this square has no spawn named ochre_blamish_snail; it has rows named mmsnailround_yellow (not ochre_blamish_snail) at level:x,z [0:21,40 0:24,35 0:38,61 0:40,58] (4 rows in the file)"
+sources = ["s289-n", "void-npc-ochre-blamish-snail"]
 status = "gap"
 see = "npcs/ochre_blamish_snail"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-ochre-blamish-snail-2"
 section = "spawns"
-claim = "Spawns of ochre_blamish_snail_2: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:7,29 0:17,20 0:21,39]"
-sources = ["void-npc"]
+claim = "Spawns of ochre_blamish_snail_2 inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,29 (line 300) 17,20 (line 301) 21,39 (line 302)]. The 289 map file for this square has no spawn named ochre_blamish_snail_2; it has rows named mmsnailpoint_yellow (not ochre_blamish_snail_2) at level:x,z [0:7,29 0:17,20 0:21,39] (3 rows in the file)"
+sources = ["s289-n", "void-npc-ochre-blamish-snail-2"]
 status = "gap"
 see = "npcs/ochre_blamish_snail_2"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "item-swamp-tar"
 section = "spawns"
-claim = "Ground spawns of swamp_tar: 647 0, 289 8, Void 8. 647 has none; 289 [0:2,39 0:3,46 0:4,26 0:6,22 0:11,48 0:13,33 +2]; Void [0:2,39 0:3,46 0:4,26 0:6,22 0:11,48 0:13,33 +2] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of swamp_tar inside this mapsquare (world x 3456-3519, z 3328-3391; Void rows outside these bounds belong to other squares): 289 8, Void 8. Tiles: 289 level:x,z [0:2,39 0:3,46 0:4,26 0:6,22 0:11,48 0:13,33 +2]; Void local x,z (level: prefix only where the Void row has a level field) [2,39 (line 47) 3,46 (line 49) 4,26 (line 45) 6,22 (line 46) 11,48 (line 48) 13,33 (line 44) 15,15 (line 43) 20,36 (line 50)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-swamp-tar"]
 status = "gap"
 see = "items/swamp_tar"
-note = "IMPL GAP: ground spawn(s) in 289 missing from 647: 0:2,39 0:3,46 0:4,26 0:6,22 0:11,48 0:13,33 +2"
+note = "ours (647 o-file): none; IMPL GAP: ground spawn(s) in 289 missing from 647: 0:2,39 0:3,46 0:4,26 0:6,22 0:11,48 0:13,33 +2"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"

@@ -45,7 +45,52 @@ kind = "cache"
 ref = "loc:fishing_point_icon"
 
 [[sources]]
-id = "void-npc"
+id = "void-npc-0-52-149-freshfish"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elid-ranging-target-multinpc"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elid-waterspirit"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elid-waterspirit-male"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elid-waterspirit-sitting"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-fishing-spot-river-elid-cave"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-hallak-river-elid-cave"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-nirrie-river-elid-cave"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-target-river-elid-cave"
+kind = "void"
+ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-tirrie-river-elid-cave"
 kind = "void"
 ref = "data/area/kharidian_desert/river_elid_cave/river_elid_cave.npc-spawns.toml@e235f58"
 
@@ -87,94 +132,104 @@ impl = "content/647/maps/l52_149.jm2:1"
 [[facts]]
 id = "npc-0-52-149-freshfish"
 section = "spawns"
-claim = "Spawns of 0_52_149_freshfish: 647 file 7. Tiles (level:x,z): 647 [0:22,31 0:26,30 0:28,30 0:32,31 0:34,52 0:43,40 +1]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named 0_52_149_freshfish; it has rows named fishing_spot_river_elid_cave (not 0_52_149_freshfish) at Void local x,z (level: prefix only where the Void row has a level field) [22,31 (line 2) 26,30 (line 3) 28,30 (line 4) 32,31 (line 5) 34,52 (line 6) 43,40 (line 7) 43,42 (line 8)]"
+sources = ["void-npc-0-52-149-freshfish"]
+status = "gap"
 see = "npcs/0_52_149_freshfish"
 impl = "content/647/maps/n52_149.jm2:1"
+note = "ours (647 spawn file, impl): 7 at [0:22,31 0:26,30 0:28,30 0:32,31 0:34,52 0:43,40 +1]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-elid-ranging-target-multinpc"
 section = "spawns"
-claim = "Spawns of elid_ranging_target_multinpc: 647 file 1. Tiles (level:x,z): 647 [0:51,20]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named elid_ranging_target_multinpc; it has rows named target_river_elid_cave (not elid_ranging_target_multinpc) at Void local x,z (level: prefix only where the Void row has a level field) [51,20 (line 12)]"
+sources = ["void-npc-elid-ranging-target-multinpc"]
+status = "gap"
 see = "npcs/elid_ranging_target_multinpc"
 impl = "content/647/maps/n52_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:51,20]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-elid-waterspirit"
 section = "spawns"
-claim = "Spawns of elid_waterspirit: 647 file 1. Tiles (level:x,z): 647 [0:39,50]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named elid_waterspirit; it has rows named nirrie_river_elid_cave (not elid_waterspirit) at Void local x,z (level: prefix only where the Void row has a level field) [39,50 (line 9)]"
+sources = ["void-npc-elid-waterspirit"]
+status = "gap"
 see = "npcs/elid_waterspirit"
 impl = "content/647/maps/n52_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:39,50]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-elid-waterspirit-male"
 section = "spawns"
-claim = "Spawns of elid_waterspirit_male: 647 file 1. Tiles (level:x,z): 647 [0:40,49]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named elid_waterspirit_male; it has rows named hallak_river_elid_cave (not elid_waterspirit_male) at Void local x,z (level: prefix only where the Void row has a level field) [40,49 (line 11)]"
+sources = ["void-npc-elid-waterspirit-male"]
+status = "gap"
 see = "npcs/elid_waterspirit_male"
 impl = "content/647/maps/n52_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,49]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-elid-waterspirit-sitting"
 section = "spawns"
-claim = "Spawns of elid_waterspirit_sitting: 647 file 1. Tiles (level:x,z): 647 [0:40,51]"
-status = "unknown"
+claim = "Void's spawn rows for this square (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares) have no row named elid_waterspirit_sitting; it has rows named tirrie_river_elid_cave (not elid_waterspirit_sitting) at Void local x,z (level: prefix only where the Void row has a level field) [40,51 (line 10)]"
+sources = ["void-npc-elid-waterspirit-sitting"]
+status = "gap"
 see = "npcs/elid_waterspirit_sitting"
 impl = "content/647/maps/n52_149.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:40,51]; content/289/maps has no n file for this square"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-sources = []
 
 [[facts]]
 id = "npc-fishing-spot-river-elid-cave"
 section = "spawns"
-claim = "Spawns of fishing_spot_river_elid_cave: 647 file 0, Void 7. Tiles (level:x,z): 647 none; Void [0:22,31 0:26,30 0:28,30 0:32,31 0:34,52 0:43,40 +1]"
-sources = ["void-npc"]
+claim = "Spawns of fishing_spot_river_elid_cave inside this mapsquare (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares): Void 7. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [22,31 (line 2) 26,30 (line 3) 28,30 (line 4) 32,31 (line 5) 34,52 (line 6) 43,40 (line 7) 43,42 (line 8)]"
+sources = ["void-npc-fishing-spot-river-elid-cave"]
 status = "gap"
 see = "npcs/fishing_spot_river_elid_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-hallak-river-elid-cave"
 section = "spawns"
-claim = "Spawns of hallak_river_elid_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,49]"
-sources = ["void-npc"]
+claim = "Spawns of hallak_river_elid_cave inside this mapsquare (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,49 (line 11)]"
+sources = ["void-npc-hallak-river-elid-cave"]
 status = "gap"
 see = "npcs/hallak_river_elid_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-nirrie-river-elid-cave"
 section = "spawns"
-claim = "Spawns of nirrie_river_elid_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:39,50]"
-sources = ["void-npc"]
+claim = "Spawns of nirrie_river_elid_cave inside this mapsquare (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [39,50 (line 9)]"
+sources = ["void-npc-nirrie-river-elid-cave"]
 status = "gap"
 see = "npcs/nirrie_river_elid_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-target-river-elid-cave"
 section = "spawns"
-claim = "Spawns of target_river_elid_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:51,20]"
-sources = ["void-npc"]
+claim = "Spawns of target_river_elid_cave inside this mapsquare (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [51,20 (line 12)]"
+sources = ["void-npc-target-river-elid-cave"]
 status = "gap"
 see = "npcs/target_river_elid_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-tirrie-river-elid-cave"
 section = "spawns"
-claim = "Spawns of tirrie_river_elid_cave: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:40,51]"
-sources = ["void-npc"]
+claim = "Spawns of tirrie_river_elid_cave inside this mapsquare (world x 3328-3391, z 9536-9599; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [40,51 (line 10)]"
+sources = ["void-npc-tirrie-river-elid-cave"]
 status = "gap"
 see = "npcs/tirrie_river_elid_cave"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

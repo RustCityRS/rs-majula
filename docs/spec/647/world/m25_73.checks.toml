@@ -1,0 +1,129 @@
+[[checks]]
+fact = "npc-farmer-blinkin-minesweeper"
+claim_hash = "d8eec86927"
+result = "ok"
+detail = "Void data/minigame/vinesweeper/vinesweeper.npc-spawns.toml line 34: { id = farmer_blinkin_minesweeper, x = 1631, y = 4701, members = true }. Local 31,29 = 1631-1600, 4701-4672. Numbers: count 1 (one row with this id) ✓; local 31 and 29 ✓; line 34 ✓. World bounds 1600/1663/4672/4735 are not printed in the file; the file's rows (x 1605-1658, z 4678-4730) all fall inside them, so none is excluded. Read the working-tree copy at ~/src/void; git show of e235f58 was not run (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-minesweeper"
+claim_hash = "d4653ae40f"
+result = "ok"
+detail = "Void vinesweeper.npc-spawns.toml lines 10-19: (1608,4695) (1608,4717) (1611,4706) (1622,4684) (1622,4728) (1641,4695) (1641,4717) (1654,4728) (1655,4684) (1655,4706), giving local 8,23 / 8,45 / 11,34 / 22,12 / 22,56 / 41,23 / 41,45 / 54,56 / 55,12 / 55,34, all matching the claim. Numbers: count 10 ✓; all ten local pairs ✓; line numbers 10-19 ✓. World bounds not printed in the file; all rows lie inside them. Working-tree copy read; e235f58 not checked via git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-minesweeper-2"
+claim_hash = "2668da3c23"
+result = "ok"
+detail = "Void vinesweeper.npc-spawns.toml lines 20-27: (1611,4684) (1619,4695) (1619,4717) (1644,4684) (1644,4706) (1644,4728) (1652,4695) (1652,4717), giving local 11,12 / 19,23 / 19,45 / 44,12 / 44,34 / 44,56 / 52,23 / 52,45, all matching the claim. Numbers: count 8 ✓; all eight local pairs ✓; line numbers 20-27 ✓. World bounds not printed in the file; all rows lie inside them. Working-tree copy read; e235f58 not checked via git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-farmer-minesweeper-3"
+claim_hash = "34f5674de7"
+result = "ok"
+detail = "Void vinesweeper.npc-spawns.toml lines 28-33: (1611,4728) (1621,4706) (1630,4695) (1630,4717) (1633,4684) (1633,4728), giving local 11,56 / 21,34 / 30,23 / 30,45 / 33,12 / 33,56, all matching the claim. Numbers: count 6 ✓; all six local pairs ✓; line numbers 28-33 ✓. World bounds not printed in the file; all rows lie inside them. Working-tree copy read; e235f58 not checked via git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-mrs-winkin-minesweeper"
+claim_hash = "ba522cd398"
+result = "ok"
+detail = "Void vinesweeper.npc-spawns.toml line 35: { id = mrs_winkin_minesweeper, x = 1631, y = 4706 }, giving local 31,34 (1631-1600, 4706-4672). Numbers: count 1 ✓; local 31 and 34 ✓; line 35 ✓. World bounds not printed in the file; the row lies inside them. Working-tree copy read; e235f58 not checked via git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-minesweeper"
+claim_hash = "76d5361857"
+result = "ok"
+detail = "Void vinesweeper.npc-spawns.toml lines 2-4: (1615,4678) (1631,4730) (1658,4705), giving local 15,6 / 31,58 / 58,33, all matching the claim. Numbers: count 3 ✓; all three local pairs ✓; line numbers 2-4 ✓. World bounds not printed in the file; all rows lie inside them. Working-tree copy read; e235f58 not checked via git (Bash unavailable)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-minesweeper-2"
+claim_hash = "c572ab82c2"
+result = "ok"
+detail = "void data/minigame/vinesweeper/vinesweeper.npc-spawns.toml lines 5-7 (working-tree copy read; the e235f58 blob was not checked, Bash unavailable): rabbit_minesweeper_2 at 1606,4702 (line 5), 1633,4678 (line 6), 1649,4730 (line 7). Minus mapsquare base 1600,4672 gives local 6,30 / 33,6 / 49,58. All 3 rows are inside 1600-1663, 4672-4735. Row has no level field, so no prefix. Numbers in claim: 3 (count, matches 3 rows), 6,30, 33,6, 49,58, lines 5,6,7, bounds 1600,1663,4672,4735, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-minesweeper-3"
+claim_hash = "0f6c8bd35c"
+result = "ok"
+detail = "void data/minigame/vinesweeper/vinesweeper.npc-spawns.toml lines 8-9 (working-tree copy read; e235f58 blob not checked): rabbit_minesweeper_3 at 1605,4720 (line 8) and 1658,4687 (line 9). Local 5,48 and 58,15. Both inside the mapsquare bounds. No level field. Numbers in claim: 2 (count, matches 2 rows), 5,48, 58,15, lines 8,9, bounds, all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rabbit-7125"
+claim_hash = "a46671cac4"
+result = "ok"
+detail = "Void data/minigame/vinesweeper/vinesweeper.npc-spawns.toml (working tree; pin e235f58 not re-checked, no git access): no row named rabbit_7125 (grep of the file and the vinesweeper dir finds none). rabbit_minesweeper rows at lines 2, 3, 4: (1615,4678), (1631,4730), (1658,4705) = local 15,6 / 31,58 / 58,33. Row count 3. Numbers: 7125 (absent from source, as claimed), 1600/1663/4672/4735 (square bounds from the spec, not in source; all rows fall inside them), 2, 3, 4 (line numbers), 15, 6, 31, 58, 33 (local coords, match), 3 (count, matches)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-7126"
+claim_hash = "d00e062f61"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_7126 row. rabbit_minesweeper_2 rows at lines 5, 6, 7: (1606,4702), (1633,4678), (1649,4730) = local 6,30 / 33,6 / 49,58. Row count 3. Numbers: 7126, 1600/1663/4672/4735 (spec bounds; rows inside them), 5, 6, 7, 6, 30, 33, 6, 49, 58, 3 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-7127"
+claim_hash = "df22b231d2"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_7127 row. rabbit_minesweeper_3 rows at lines 8, 9: (1605,4720), (1658,4687) = local 5,48 / 58,15. Row count 2. Numbers: 7127, 1600/1663/4672/4735 (spec bounds; rows inside them), 8, 9, 5, 48, 58, 15, 2 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-blinkin"
+claim_hash = "c9f4f2e214"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_blinkin row. farmer_blinkin_minesweeper at line 34: (1631,4701, members=true) = local 31,29. Numbers: 31, 29, 34, 1600/1663/4672/4735 (spec bounds; row inside them) all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-mrs-winkin"
+claim_hash = "d9bd6245db"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_mrs_winkin row. mrs_winkin_minesweeper at line 35: (1631,4706) = local 31,34. Numbers: 31, 34, 35, 1600/1663/4672/4735 (spec bounds; row inside them) all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-npc-farmer01"
+claim_hash = "36719ae36c"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_npc_farmer01 row (no rabbit_npc_* rows exist). farmer_minesweeper rows at lines 10-19, 10 rows: (1608,4695) 8,23; (1608,4717) 8,45; (1611,4706) 11,34; (1622,4684) 22,12; (1622,4728) 22,56; (1641,4695) 41,23; (1641,4717) 41,45; (1654,4728) 54,56; (1655,4684) 55,12; (1655,4706) 55,34. All 10 claimed coords and line numbers match. Numbers: 10 (count), 1600/1663/4672/4735 (spec bounds; rows inside them), 8, 23, 45, 11, 34, 22, 12, 56, 41, 54, 55 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-npc-farmer02"
+claim_hash = "ec1d67b6d2"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_npc_farmer02 row. farmer_minesweeper_2 rows at lines 20-27, 8 rows: (1611,4684) 11,12; (1619,4695) 19,23; (1619,4717) 19,45; (1644,4684) 44,12; (1644,4706) 44,34; (1644,4728) 44,56; (1652,4695) 52,23; (1652,4717) 52,45. All 8 claimed coords and line numbers match. Numbers: 8 (count), 1600/1663/4672/4735 (spec bounds; rows inside them), 11, 12, 19, 23, 45, 44, 34, 56, 52 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rabbit-npc-farmer03"
+claim_hash = "900a78c526"
+result = "ok"
+detail = "Void npc-spawns.toml (working tree; pin e235f58 not re-checked): no rabbit_npc_farmer03 row. farmer_minesweeper_3 rows at lines 28-33, 6 rows: (1611,4728) 11,56; (1621,4706) 21,34; (1630,4695) 30,23; (1630,4717) 30,45; (1633,4684) 33,12; (1633,4728) 33,56. All 6 claimed coords and line numbers match. Numbers: 6 (count), 1600/1663/4672/4735 (spec bounds; rows inside them), 11, 56, 21, 34, 30, 23, 45, 33, 12 all match."
+checked = "2026-12-08"
+by = "haiku-5.5"

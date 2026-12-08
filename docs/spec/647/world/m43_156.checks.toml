@@ -1,0 +1,145 @@
+[[checks]]
+fact = "npc-cave-crawler"
+claim_hash = "e6e3bc3f75"
+result = "ok"
+detail = "void e235f58 data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml: cave_crawler rows inside x 2752-2815, z 9984-10047 are line 11 (2784,9998 -> local 32,14) and line 16 (2795,9994 -> local 43,10). Count 2. No other cave_crawler row in the square. Numbers checked: 2, 32,14, 43,10, lines 11 and 16."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-blue"
+claim_hash = "2a119b5043"
+result = "ok"
+detail = "void e235f58 cave_crawler.npc-spawns.toml: cave_crawler_blue rows in the square are line 9 (2781,10000 -> local 29,16), line 12 (2785,9992 -> local 33,8) and line 14 (2790,9994 -> local 38,10). Count 3. Numbers checked: 3, 29,16, 33,8, 38,10, lines 9, 12 and 14."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-green"
+claim_hash = "be394dadfd"
+result = "ok"
+detail = "void e235f58 cave_crawler.npc-spawns.toml: cave_crawler_green rows in the square are line 10 (2782,9995 -> local 30,11) and line 15 (2793,9998 -> local 41,14). Count 2. Numbers checked: 2, 30,11, 41,14, lines 10 and 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-red"
+claim_hash = "873241eff9"
+result = "ok"
+detail = "void e235f58 cave_crawler.npc-spawns.toml: cave_crawler_red row in the square is line 13 (2787,9996 -> local 35,12). Count 1. Numbers checked: 1, 35,12, line 13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cockatrice"
+claim_hash = "110940d2e3"
+result = "ok"
+detail = "void e235f58 data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml: cockatrice rows, lines 15-21: (2785,10035 -> 33,51), (2786,10038 -> 34,54), (2789,10032 -> 37,48), (2791,10036 -> 39,52), (2795,10033 -> 43,49), (2797,10036 -> 45,52), (2799,10031 -> 47,47). Count 7. A search of all Void *.toml spawn rows in the square finds no other cockatrice. Numbers checked: 7, all seven local pairs, lines 15-21."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-large"
+claim_hash = "733effd771"
+result = "ok"
+detail = "void e235f58 fremennik_dungeon.npc-spawns.toml: pyrefiend_large rows in the square are line 44 (2758,10004 -> local 6,20), line 45 (2760,10009 -> 8,25), line 46 (2761,9998 -> 9,14) and line 47 (2765,10002 -> 13,18). Count 4. Numbers checked: 4, 6,20, 8,25, 9,14, 13,18, lines 44-47."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-medium"
+claim_hash = "e616c3b7df"
+result = "ok"
+detail = "Void data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml lines 48-50: pyrefiend_medium at world (2758,10001), (2763,9999), (2763,10007) = local (6,17), (11,15), (11,23). 3 spawns, no level field. Numbers checked: 3, 6,17, 11,15, 11,23, lines 48/49/50 all match. Read from the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-small"
+claim_hash = "c0be004b7c"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml lines 54-56: pyrefiend_small at world (2760,10007), (2761,10003), (2765,10005) = local (8,23), (9,19), (13,21). 3 spawns, no level field. Numbers checked: 3, 8,23, 9,19, 13,21, lines 54/55/56 all match. Read from the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-tiny"
+claim_hash = "1407b7695e"
+result = "ok"
+detail = "Void fremennik_dungeon.npc-spawns.toml lines 51-53: pyrefiend_tiny at world (2757,10008), (2758,10012), (2763,10001) = local (5,24), (6,28), (11,17). 3 spawns, no level field. Numbers checked: 3, 5,24, 6,28, 11,17, lines 51/52/53 all match. Read from the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-rockslug"
+claim_hash = "ffdecdd6b3"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/swamp/lumbridge_swamp.npc-spawns.toml lines 31-37: rockslug at world (2793,10016), (2795,10017), (2798,10018), (2800,10020), (2801,10015), (2803,10017), (2804,10019) = local (41,32), (43,33), (46,34), (48,36), (49,31), (51,33), (52,35). 7 spawns, no level field. Numbers checked: 7, all 14 local coordinates, lines 31-37 all match. Read from the working tree, not the e235f58 commit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-cave-crawler-1601"
+claim_hash = "e3b4bea235"
+result = "ok"
+detail = "void data/entity/npc/monster/cave/cave_crawler/cave_crawler.npc-spawns.toml@e235f58 (working tree): no row named cave_crawler_1601 (1601 absent from file). Line 13 is cave_crawler_red at x=2787,y=9996 = local 35,12 (2787-2752, 9996-9984), the only red row in the square bounds. Void-only, no date check (later code)."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1602"
+claim_hash = "6b270e73a3"
+result = "ok"
+detail = "void cave_crawler.npc-spawns.toml@e235f58 (working tree): no row named cave_crawler_1602. cave_crawler_blue rows in bounds at line 9 (2781,10000 = 29,16), line 12 (2785,9992 = 33,8), line 14 (2790,9994 = 38,10). Line 20 blue is outside the bounds (Lumbridge). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-cave-crawler-1603"
+claim_hash = "e285d3e039"
+result = "ok"
+detail = "void cave_crawler.npc-spawns.toml@e235f58 (working tree): no row named cave_crawler_1603. cave_crawler_green rows in bounds at line 10 (2782,9995 = 30,11) and line 15 (2793,9998 = 41,14). Line 3 green is outside the bounds (Dorgesh-Kaan). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend"
+claim_hash = "3b8f2a7930"
+result = "ok"
+detail = "void data/area/fremennik_province/rellekka/fremennik_dungeon/fremennik_dungeon.npc-spawns.toml@e235f58 (working tree): no row named pyrefiend. pyrefiend_large at line 44 (2758,10004 = 6,20), line 45 (2760,10009 = 8,25), line 46 (2761,9998 = 9,14), line 47 (2765,10002 = 13,18). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1634"
+claim_hash = "91fc01c758"
+result = "ok"
+detail = "fremennik_dungeon.npc-spawns.toml@e235f58 (working tree): no row named pyrefiend_1634. pyrefiend_medium at line 48 (2758,10001 = 6,17), line 49 (2763,9999 = 11,15), line 50 (2763,10007 = 11,23). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1635"
+claim_hash = "0f1eb0f165"
+result = "ok"
+detail = "fremennik_dungeon.npc-spawns.toml@e235f58 (working tree): no row named pyrefiend_1635. pyrefiend_tiny at line 51 (2757,10008 = 5,24), line 52 (2758,10012 = 6,28), line 53 (2763,10001 = 11,17). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-pyrefiend-1636"
+claim_hash = "fc0bfa6107"
+result = "ok"
+detail = "fremennik_dungeon.npc-spawns.toml@e235f58 (working tree): no row named pyrefiend_1636. pyrefiend_small at line 54 (2760,10007 = 8,23), line 55 (2761,10003 = 9,19), line 56 (2765,10005 = 13,21). Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-slayer-cockatrice"
+claim_hash = "c4bf8c8625"
+result = "ok"
+detail = "fremennik_dungeon.npc-spawns.toml@e235f58 (working tree): no row named slayer_cockatrice. cockatrice rows at lines 15-21: 2785,10035 = 33,51; 2786,10038 = 34,54; 2789,10032 = 37,48; 2791,10036 = 39,52; 2795,10033 = 43,49; 2797,10036 = 45,52; 2799,10031 = 47,47. Seven rows, matching the claim. Void-only, no date check."
+checked = "2026-12-08"
+by = "haiku-5.5"

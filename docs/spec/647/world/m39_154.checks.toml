@@ -1,0 +1,7 @@
+[[checks]]
+fact = "npc-rat"
+claim_hash = "51d32cca2f"
+result = "ok"
+detail = "s289-n (content/289/maps/n39_154.jm2 line 1): '0 46 41: rat' gives one rat at level 0, x 46, z 41, matching 289 count 1 and tile 0:46,41. void-npc-rat (waterfall_dungeon.npc-spawns.toml line 3): { id = \"rat\", x = 2542, y = 9897 } gives local 2542-2496 = 46, 9897-9856 = 41, inside the mapsquare, matching Void count 1 and tile 46,41 (line 3). The other Void rat rows (lines 5-13) fall outside x 2496-2559 / z 9856-9919, and the Void row has no level field. Numbers checked: 289 count 1, Void count 1, level 0, tile 46,41, Void line 3, bounds 2496-2559 and 9856-9919 (derived from 39*64 and 154*64). No revid or timestamp applies: 289 and Void sources are cited as later code."
+checked = "2026-12-07"
+by = "haiku-5.5"

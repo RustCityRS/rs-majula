@@ -1,0 +1,98 @@
+[[checks]]
+fact = "npc-hauntedmine-suprise-ghost-hidden"
+claim_hash = "cd658a6ac1"
+result = "ok"
+detail = "content/289/maps/n43_71.jm2 lines 12, 15, 16, 18, 19, 20, 24, 27, 28 = hauntedmine_suprise_ghost_hidden, 9 spawns at level 0 tiles (34,27) (39,16) (40,23) (44,43) (46,48) (46,52) (50,47) (56,53) (56,57)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-possessed-pickaxe-stationary"
+claim_hash = "b587cb16f8"
+result = "ok"
+detail = "content/289/maps/n43_71.jm2 lines 1, 2, 3, 7, 10, 11, 17 = possessed_pickaxe_stationary, 7 spawns at level 0: (17,49) (18,47) (22,48) (31,47) (33,50) (33,54) (40,53)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-skeletal-miner-sitting"
+claim_hash = "3562037fab"
+result = "ok"
+detail = "content/289/maps/n43_71.jm2 lines 21, 22, 23, 26, 29, 30, 32 = skeletal_miner_sitting, 7 spawns at level 0: (48,29) (49,36) (50,36) (55,28) (58,29) (59,23) (61,27)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rat"
+claim_hash = "1cb1a0530d"
+result = "ok"
+detail = "Void abandoned_mine.npc-spawns.toml (working tree, not verified at e235f58): 9 rat entries inside the square = local 24,33 (line 13) 25,38 (line 10) 28,48 (line 7) 31,49 (line 8) 33,36 (line 11) 34,34 (line 14) 35,35 (line 12) 50,55 (line 9) 60,33 (line 15). The three rats at z 4526-4531 are outside the square. 289 n43_71.jm2 has 9 rat lines: 4 (24,33), 5 (25,38), 6 (28,48), 8 (31,49), 9 (33,36), 13 (34,34), 14 (35,35), 25 (50,55), 31 (60,33). Counts 9 and 9 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-dagger"
+claim_hash = "640290e0a3"
+result = "ok"
+detail = "Void abandoned_mine.item-spawns.toml (working tree, not verified at e235f58): bronze_dagger at world (2801,4572) delay 230 = local 49,28 (line 6), and (2806,4569) delay 230 = local 54,25 (line 7). Count 2, delay 230 matches. 289 o43_71.jm2 lines 2-3: bronze_dagger at 0 49 28 and 0 54 25. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-pickaxe"
+claim_hash = "29042e8429"
+result = "ok"
+detail = "Void abandoned_mine.item-spawns.toml (working tree, not verified at e235f58): bronze_pickaxe at (2795,4579) delay 228 = local 43,35 (line 3), and (2811,4572) delay 228 = local 59,28 (line 4). Count 2, delay 228 matches. 289 o43_71.jm2 lines 1 and 5: bronze_pickaxe at 0 43 35 and 0 59 28. Count 2 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bronze-spear"
+claim_hash = "14d4f16c5f"
+result = "ok"
+detail = "Void abandoned_mine.item-spawns.toml (working tree, not verified at e235f58): bronze_spear at (2808,4572) delay 100 = local 56,28 (line 8). Count 1, delay 100 matches. 289 o43_71.jm2 line 4: bronze_spear at 0 56 28. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-longsword"
+claim_hash = "6e85317c03"
+result = "ok"
+detail = "Void abandoned_mine.item-spawns.toml (working tree, not verified at e235f58): steel_longsword at (2812,4566) delay 1000 = local 60,22 (line 9). Count 1, delay 1000 matches. 289 o43_71.jm2 line 6: steel_longsword at 0 60 22. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-steel-pickaxe"
+claim_hash = "8ea6fb7067"
+result = "ok"
+detail = "Void abandoned_mine.item-spawns.toml (working tree, not verified at e235f58): steel_pickaxe at (2812,4571) delay 1000 = local 60,27 (line 5). Count 1, delay 1000 matches. 289 o43_71.jm2 line 7: steel_pickaxe at 0 60 27. Count 1 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-corpse-abandoned-mine"
+claim_hash = "97d6a4e342"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml (working copy; the e235f58 revision was not confirmed, since git is unavailable in this session). Rows with id corpse_abandoned_mine inside world x 2752-2815, z 4544-4607: 7 rows at lines 46-52: (2800,4573) (2801,4580) (2802,4580) (2807,4572) (2810,4573) (2811,4567) (2813,4571). Local x,z = (48,29) (49,36) (50,36) (55,28) (58,29) (59,23) (61,27), which matches the claim. Count 7 matches. Void rows have no level field, so no level prefix. Other corpse rows (z 4490-4532) fall outside the bounds. Numbers checked: bounds 2752/2815/4544/4607 (from claim), count 7, and all 14 local coordinates. The 289 file s289-n has no corpse_abandoned_mine row; it has skeletal_miner_sitting at the same 7 tiles, which the claim already states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-haze-abandoned-mine"
+claim_hash = "0e0ac8633e"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml (working copy; e235f58 not confirmed, as above). Rows with id haze_abandoned_mine inside world x 2752-2815, z 4544-4607: 9 rows at lines 23-31: (2786,4571) (2791,4560) (2792,4567) (2796,4587) (2798,4592) (2798,4596) (2802,4591) (2808,4597) (2808,4601). Local x,z = (34,27) (39,16) (40,23) (44,43) (46,48) (46,52) (50,47) (56,53) (56,57), which matches the claim. Count 9 matches. No level field. Numbers checked: bounds, count 9, and all 18 local coordinates. The 289 file s289-n has no haze_abandoned_mine row; it has hauntedmine_suprise_ghost_hidden at the same 9 tiles, as the claim states."
+checked = "2026-12-08"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "npc-iron-pickaxe-abandoned-mine"
+claim_hash = "f6467de8db"
+result = "ok"
+detail = "Void data/quest/members/haunted_mine/abandoned_mine.npc-spawns.toml (working copy; e235f58 not confirmed, as above). Rows with id iron_pickaxe_abandoned_mine inside world x 2752-2815, z 4544-4607: 6 rows at lines 16-21: (2769,4593) (2770,4591) (2774,4592) (2783,4591) (2785,4594) (2792,4597). Local x,z = (17,49) (18,47) (22,48) (31,47) (33,50) (40,53), which matches the claim. Count 6 matches. No level field. Numbers checked: bounds, count 6, and all 12 local coordinates. The 289 file s289-n has no iron_pickaxe_abandoned_mine row; it has possessed_pickaxe_stationary at the same 6 tiles plus (33,54), which lies outside the Void set. The claim does not list (33,54), and it is correct not to."
+checked = "2026-12-08"
+by = "haiku-5.5"

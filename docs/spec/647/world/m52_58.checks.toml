@@ -1,0 +1,23 @@
+[[checks]]
+fact = "npc-gull-wilderness"
+claim_hash = "3ebd785a17"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.npc-spawns.toml line 375: { id = \"gull_wilderness\", x = 3381, y = 3756 }. Local = (3381-3328, 3756-3712) = (53,44), inside the square (x 3328-3391, z 3712-3775). The other three gull_wilderness rows (lines 372-374: z 3612, 3631, 3629) are outside this square. Count 1 is correct. Checked the working-tree copy of ~/src/void; I could not confirm it equals commit e235f58 because I had no git access."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-bones"
+claim_hash = "e7223572b9"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml line 208: { id = \"bones\", x = 3334, y = 3753, delay = 100 }. Local = (3334-3328, 3753-3712) = (6,41), inside the square. delay = 100 matches. It is the only bones row in the square. Checked the working-tree copy of ~/src/void; I could not confirm it equals commit e235f58 because I had no git access."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "item-skull"
+claim_hash = "f79881d19d"
+result = "ok"
+detail = "void data/area/wilderness/wilderness.item-spawns.toml line 207: { id = \"skull\", x = 3335, y = 3752, delay = 100 }. Local = (3335-3328, 3752-3712) = (7,40), inside the square. delay = 100 matches. It is the only skull row in the square. Checked the working-tree copy of ~/src/void; I could not confirm it equals commit e235f58 because I had no git access."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,16 @@
+[[checks]]
+fact = "npc-sir-vant-lumbridge-cellar"
+claim_hash = "3bb3bb0255"
+result = "ok"
+detail = "void data/area/misthalin/lumbridge/cellar/lumbridge_cellar.npc-spawns.toml line 2: { id = \"sir_vant_lumbridge_cellar\", x = 2524, y = 5005 }. The file has exactly one spawn row (line 1 'spawns = [', line 3 ']'), so Void 1. Local x = 2524-2496 = 28, local z = 5005-4992 = 13, so [28,13] at line 2. The row has no level field, so no level prefix. Numbers checked: 1, 28, 13, 2 match; mapsquare bounds 2496/2559/4992/5055 are from the spec's mapsquare definition, and 2524/5005 fall inside them. Caveat: read from the working tree copy; the commit e235f58 was not checked (git show unavailable in this session). Void is later code, so only the content was judged, not its date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "npc-tutorial2-knight-relaxed"
+claim_hash = "63f12c3c01"
+result = "ok"
+detail = "Void file data/area/misthalin/lumbridge/cellar/lumbridge_cellar.npc-spawns.toml line 2: { id = \"sir_vant_lumbridge_cellar\", x = 2524, y = 5005 }. Local x = 2524-2496 = 28, local z = 5005-4992 = 13, so [28,13] on line 2. A Grep of all of ~/src/void for tutorial2_knight_relaxed returns no match. A Grep of all *spawns* files for x 2500-2559 with y 4992-5055 returns only this row, so no other in-bounds Void spawn rows exist. Caveat: the file was read from the working tree, not at commit e235f58, because Bash is disabled in this session and git show could not be run. Source is later code (void), so no source-late check applies."
+checked = "2026-12-08"
+by = "haiku-5.5"

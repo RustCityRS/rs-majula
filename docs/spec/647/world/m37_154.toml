@@ -60,14 +60,24 @@ kind = "cache"
 ref = "loc:gnome_glidercrashed"
 
 [[sources]]
-id = "void-npc"
-kind = "void"
-ref = "data/quest/members/monkey_madness/gnome_glider_handle/gnome_glider_handle.npc-spawns.toml@e235f58 (+1 more)"
-
-[[sources]]
 id = "s289-n"
 kind = "289"
 ref = "content/289/maps/n37_154.jm2"
+
+[[sources]]
+id = "void-npc-bonzara-gnome-glider-handle"
+kind = "void"
+ref = "data/quest/members/monkey_madness/gnome_glider_handle/gnome_glider_handle.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-daero"
+kind = "void"
+ref = "data/quest/members/monkey_madness/gnome_glider_hangar.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mm-bonzara"
+kind = "void"
+ref = "data/quest/members/monkey_madness/gnome_glider_handle/gnome_glider_handle.npc-spawns.toml@e235f58"
 
 [[facts]]
 id = "music-music-technology"
@@ -134,48 +144,51 @@ impl = "content/647/maps/l37_154.jm2:1"
 [[facts]]
 id = "npc-bonzara-gnome-glider-handle"
 section = "spawns"
-claim = "Spawns of bonzara_gnome_glider_handle: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:47,54]"
-sources = ["void-npc"]
+claim = "Spawns of bonzara_gnome_glider_handle inside this mapsquare (world x 2368-2431, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [47,54 (line 2)]. The 289 map file for this square has no spawn named bonzara_gnome_glider_handle; it has rows named mm_bonzara (not bonzara_gnome_glider_handle) at level:x,z [0:47,54] (1 rows in the file)"
+sources = ["s289-n", "void-npc-bonzara-gnome-glider-handle"]
 status = "gap"
 see = "npcs/bonzara_gnome_glider_handle"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-daero"
 section = "spawns"
-claim = "Spawns of daero: 647 file 1, Void 1. Tiles (level:x,z): 647 [0:24,39]; Void [0:24,39]"
-sources = ["s289-n", "void-npc"]
+claim = "Spawns of daero inside this mapsquare (world x 2368-2431, z 9856-9919; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [24,39 (line 13)]. The 289 map file for this square has no spawn named daero; it has rows named mm_waydar (not daero) at level:x,z [0:24,39] (1 rows in the file)"
+sources = ["s289-n", "void-npc-daero"]
 status = "gap"
 see = "npcs/daero"
 impl = "content/647/maps/n37_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:24,39]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-bonzara"
 section = "spawns"
-claim = "Spawns of mm_bonzara: 647 file 1, 289 1. Tiles (level:x,z): 647 [0:47,54]; 289 [0:47,54]"
-sources = ["s289-n"]
+claim = "Spawns of mm_bonzara inside this mapsquare (world x 2368-2431, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:47,54]"
+sources = ["s289-n", "void-npc-mm-bonzara"]
 status = "gap"
 see = "npcs/mm_bonzara"
 impl = "content/647/maps/n37_154.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:47,54]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-daero"
 section = "spawns"
-claim = "Spawns of mm_daero: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:24,34]"
+claim = "Spawns of mm_daero inside this mapsquare (world x 2368-2431, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:24,34]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mm_daero"
-note = "IMPL GAP: 289 spawns not in 647: 0:24,34; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:24,34; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mm-waydar"
 section = "spawns"
-claim = "Spawns of mm_waydar: 647 file 0, 289 1. Tiles (level:x,z): 647 none; 289 [0:24,39]"
+claim = "Spawns of mm_waydar inside this mapsquare (world x 2368-2431, z 9856-9919; Void rows outside these bounds belong to other squares): 289 1. Tiles: 289 level:x,z [0:24,39]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/mm_waydar"
-note = "IMPL GAP: 289 spawns not in 647: 0:24,39; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:24,39; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"

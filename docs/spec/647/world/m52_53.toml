@@ -75,14 +75,69 @@ kind = "cache"
 ref = "loc:rubble_1"
 
 [[sources]]
-id = "void-npc"
+id = "s289-n"
+kind = "289"
+ref = "content/289/maps/n52_53.jm2"
+
+[[sources]]
+id = "void-npc-assassin-digsite"
 kind = "void"
 ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
 
 [[sources]]
-id = "s289-n"
-kind = "289"
-ref = "content/289/maps/n52_53.jm2"
+id = "void-npc-digsite-student-blue"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-digsite-student-orange"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-digsite-student-purple"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-digsite-workman"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-digsite-workman-dirty"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-elissa-digsite"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-golem-elissa"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-mah4-devious-assassin-multi"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-student"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-student2"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
+
+[[sources]]
+id = "void-npc-student3"
+kind = "void"
+ref = "data/area/misthalin/varrock/digsite/digsite.npc-spawns.toml@e235f58"
 
 [[sources]]
 id = "s289-o"
@@ -90,7 +145,7 @@ kind = "289"
 ref = "content/289/maps/o52_53.jm2"
 
 [[sources]]
-id = "void-item"
+id = "void-item-bones"
 kind = "void"
 ref = "data/area/misthalin/varrock/digsite/digsite.item-spawns.toml@e235f58"
 
@@ -182,156 +237,158 @@ impl = "content/647/maps/l52_53.jm2:1"
 [[facts]]
 id = "npc-assassin-digsite"
 section = "spawns"
-claim = "Spawns of assassin_digsite: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,50]"
-sources = ["void-npc"]
+claim = "Spawns of assassin_digsite inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,50 (line 4)]. The 289 map file for this square has no spawn named assassin_digsite"
+sources = ["s289-n", "void-npc-assassin-digsite"]
 status = "gap"
 see = "npcs/assassin_digsite"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digsite-student-blue"
 section = "spawns"
-claim = "Spawns of digsite_student_blue: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:7,17]"
-sources = ["void-npc"]
+claim = "Spawns of digsite_student_blue inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [7,17 (line 5)]. The 289 map file for this square has no spawn named digsite_student_blue"
+sources = ["s289-n", "void-npc-digsite-student-blue"]
 status = "gap"
 see = "npcs/digsite_student_blue"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digsite-student-orange"
 section = "spawns"
-claim = "Spawns of digsite_student_orange: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:50,8]"
-sources = ["void-npc"]
+claim = "Spawns of digsite_student_orange inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [50,8 (line 6)]. The 289 map file for this square has no spawn named digsite_student_orange"
+sources = ["s289-n", "void-npc-digsite-student-orange"]
 status = "gap"
 see = "npcs/digsite_student_orange"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digsite-student-purple"
 section = "spawns"
-claim = "Spawns of digsite_student_purple: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:29,34]"
-sources = ["void-npc"]
+claim = "Spawns of digsite_student_purple inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [29,34 (line 7)]. The 289 map file for this square has no spawn named digsite_student_purple"
+sources = ["s289-n", "void-npc-digsite-student-purple"]
 status = "gap"
 see = "npcs/digsite_student_purple"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digsite-workman"
 section = "spawns"
-claim = "Spawns of digsite_workman: 647 file 3. Tiles (level:x,z): 647 [0:9,22 0:30,31 0:48,50]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named digsite_workman. Void's spawn rows for this square have no row named digsite_workman; it has rows named digsite_workman_dirty (not digsite_workman) at Void local x,z (level: prefix only where the Void row has a level field) [9,22 (line 8) 30,31 (line 9) 48,50 (line 10)]"
+sources = ["s289-n", "void-npc-digsite-workman"]
 status = "gap"
 see = "npcs/digsite_workman"
 impl = "content/647/maps/n52_53.jm2:1"
+note = "ours (647 spawn file, impl): 3 at [0:9,22 0:30,31 0:48,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digsite-workman-dirty"
 section = "spawns"
-claim = "Spawns of digsite_workman_dirty: 647 file 0, Void 3. Tiles (level:x,z): 647 none; Void [0:9,22 0:30,31 0:48,50]"
-sources = ["void-npc"]
+claim = "Spawns of digsite_workman_dirty inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 3. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [9,22 (line 8) 30,31 (line 9) 48,50 (line 10)]. The 289 map file for this square has no spawn named digsite_workman_dirty"
+sources = ["s289-n", "void-npc-digsite-workman-dirty"]
 status = "gap"
 see = "npcs/digsite_workman_dirty"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-digworkman1"
 section = "spawns"
-claim = "Spawns of digworkman1: 647 file 0, 289 15. Tiles (level:x,z): 647 none; 289 [0:19,20 0:20,36 0:22,9 0:26,16 0:29,23 0:31,4 +9]"
+claim = "Spawns of digworkman1 inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): 289 15. Tiles: 289 level:x,z [0:19,20 0:20,36 0:22,9 0:26,16 0:29,23 0:31,4 +9]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/digworkman1"
-note = "IMPL GAP: 289 spawns not in 647: 0:19,20 0:20,36 0:22,9 0:26,16 0:29,23 0:31,4 +9; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:19,20 0:20,36 0:22,9 0:26,16 0:29,23 0:31,4 +9; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-elissa-digsite"
 section = "spawns"
-claim = "Spawns of elissa_digsite: 647 file 0, Void 1. Tiles (level:x,z): 647 none; Void [0:52,50]"
-sources = ["void-npc"]
+claim = "Spawns of elissa_digsite inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): Void 1. Tiles: Void local x,z (level: prefix only where the Void row has a level field) [52,50 (line 3)]. The 289 map file for this square has no spawn named elissa_digsite"
+sources = ["s289-n", "void-npc-elissa-digsite"]
 status = "gap"
 see = "npcs/elissa_digsite"
+note = "ours (647 spawn file): none"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-golem-elissa"
 section = "spawns"
-claim = "Spawns of golem_elissa: 647 file 1. Tiles (level:x,z): 647 [0:52,50]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named golem_elissa. Void's spawn rows for this square have no row named golem_elissa; it has rows named elissa_digsite (not golem_elissa) at Void local x,z (level: prefix only where the Void row has a level field) [52,50 (line 3)]"
+sources = ["s289-n", "void-npc-golem-elissa"]
 status = "gap"
 see = "npcs/golem_elissa"
 impl = "content/647/maps/n52_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:52,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-mah4-devious-assassin-multi"
 section = "spawns"
-claim = "Spawns of mah4_devious_assassin_multi: 647 file 1. Tiles (level:x,z): 647 [0:50,50]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named mah4_devious_assassin_multi. Void's spawn rows for this square have no row named mah4_devious_assassin_multi; it has rows named assassin_digsite (not mah4_devious_assassin_multi) at Void local x,z (level: prefix only where the Void row has a level field) [50,50 (line 4)]"
+sources = ["s289-n", "void-npc-mah4-devious-assassin-multi"]
 status = "gap"
 see = "npcs/mah4_devious_assassin_multi"
 impl = "content/647/maps/n52_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:50,50]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-student"
 section = "spawns"
-claim = "Spawns of student: 647 file 1. Tiles (level:x,z): 647 [0:7,17]"
-sources = ["s289-n"]
+claim = "The 289 map file for this square has no spawn named student. Void's spawn rows for this square have no row named student; it has rows named digsite_student_blue (not student) at Void local x,z (level: prefix only where the Void row has a level field) [7,17 (line 5)]"
+sources = ["s289-n", "void-npc-student"]
 status = "gap"
 see = "npcs/student"
 impl = "content/647/maps/n52_53.jm2:1"
+note = "ours (647 spawn file, impl): 1 at [0:7,17]"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-student1"
 section = "spawns"
-claim = "Spawns of student1: 647 file 0, 289 4. Tiles (level:x,z): 647 none; 289 [0:28,14 0:31,9 0:35,5 0:45,20]"
+claim = "Spawns of student1 inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:28,14 0:31,9 0:35,5 0:45,20]"
 sources = ["s289-n"]
 status = "gap"
 see = "npcs/student1"
-note = "IMPL GAP: 289 spawns not in 647: 0:28,14 0:31,9 0:35,5 0:45,20; npc name not in all.npc"
+note = "ours (647 spawn file): none; IMPL GAP: 289 spawns not in 647: 0:28,14 0:31,9 0:35,5 0:45,20; npc name not in all.npc"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-student2"
 section = "spawns"
-claim = "Spawns of student2: 647 file 1, 289 4. Tiles (level:x,z): 647 [0:29,34]; 289 [0:20,32 0:30,28 0:36,18 0:39,40]"
-sources = ["s289-n"]
+claim = "Spawns of student2 inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:20,32 0:30,28 0:36,18 0:39,40]"
+sources = ["s289-n", "void-npc-student2"]
 status = "gap"
 see = "npcs/student2"
 impl = "content/647/maps/n52_53.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:20,32 0:30,28 0:36,18 0:39,40; 647 spawns not in 289: 0:29,34"
+note = "ours (647 spawn file, impl): 1 at [0:29,34]; IMPL GAP: 289 spawns not in 647: 0:20,32 0:30,28 0:36,18 0:39,40; 647 spawns not in 289: 0:29,34"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
 
 [[facts]]
 id = "npc-student3"
 section = "spawns"
-claim = "Spawns of student3: 647 file 1, 289 4. Tiles (level:x,z): 647 [0:50,8]; 289 [0:21,18 0:32,17 0:42,24 0:45,40]"
-sources = ["s289-n"]
+claim = "Spawns of student3 inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): 289 4. Tiles: 289 level:x,z [0:21,18 0:32,17 0:42,24 0:45,40]"
+sources = ["s289-n", "void-npc-student3"]
 status = "gap"
 see = "npcs/student3"
 impl = "content/647/maps/n52_53.jm2:1"
-note = "IMPL GAP: 289 spawns not in 647: 0:21,18 0:32,17 0:42,24 0:45,40; 647 spawns not in 289: 0:50,8"
+note = "ours (647 spawn file, impl): 1 at [0:50,8]; IMPL GAP: 289 spawns not in 647: 0:21,18 0:32,17 0:42,24 0:45,40; 647 spawns not in 289: 0:50,8"
 needs = "a May 2011 source for this spawn (wiki location/monster page revision before 2011-05-23, or a recording); 289/Void are not 2011"
-
-[[facts]]
-id = "ground-provenance"
-section = "spawns"
-claim = "Provenance written in the 647 o-file header: Ground item spawns of mapsquare (52,53), the Kharidian Desert and the Digsite, at 2011 (rev 647). The Digsite: 5 bones, 289's, on Void-634's tiles. No 2011 source names them."
-sources = ["s289-o"]
-status = "gap"
-impl = "content/647/maps/o52_53.jm2:1"
-needs = "check each quoted wiki line against the revision"
 
 [[facts]]
 id = "item-bones"
 section = "spawns"
-claim = "Ground spawns of bones: 647 5, 289 5, Void 5. Tiles (level:x,z): 647 [0:26,34 0:29,36 0:33,19 0:40,19 0:41,20]; 289 [0:26,34 0:29,36 0:33,19 0:40,19 0:41,20]; Void [0:26,34 0:29,36 0:33,19 0:40,19 0:41,20] respawn delay 100 ticks (Void's unit)"
-sources = ["s289-o", "void-item"]
+claim = "Ground spawns of bones inside this mapsquare (world x 3328-3391, z 3392-3455; Void rows outside these bounds belong to other squares): 289 5, Void 5. Tiles: 289 level:x,z [0:26,34 0:29,36 0:33,19 0:40,19 0:41,20]; Void local x,z (level: prefix only where the Void row has a level field) [26,34 (line 8) 29,36 (line 9) 33,19 (line 7) 40,19 (line 6) 41,20 (line 5)]; Void rows give delay = 100"
+sources = ["s289-o", "void-item-bones"]
 status = "gap"
 see = "items/bones"
 impl = "content/647/maps/o52_53.jm2:1"
+note = "ours (647 o-file, impl): 5 at [0:26,34 0:29,36 0:33,19 0:40,19 0:41,20]"
 needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 
 [[interactions]]

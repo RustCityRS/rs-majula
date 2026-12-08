@@ -1,0 +1,17 @@
+[[checks]]
+fact = "npc-smuggler-dungeoneering"
+claim_hash = "eb3f516980"
+result = "ok"
+detail = "void data/skill/dungeoneering/dungeoneering.npc-spawns.toml, lines 149-152: smuggler_dungeoneering at (x,y) = (73,5573), (87,5573), (103,5573), (119,5573). Local x,z = world - (64,5568) gives [9,5], [23,5], [39,5], [55,5], matching the claim. Only these four rows fall inside x 64-127, z 5568-5631, so 'Void 4' is correct (rows 133-148 have y 5509-5557, below the square; rows 153+ are behemoth or poltergeist rows). No level field on these rows. Caveat: I read the working-tree file, not the e235f58 blob (no git access in this session), so the commit is unverified. Void is later code, used only for the gap; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "npc-rand-smuggler"
+claim_hash = "0b5160f54d"
+result = "ok"
+detail = "Checked the Void working-tree copy of data/skill/dungeoneering/dungeoneering.npc-spawns.toml, not the pinned commit e235f58 (Bash unavailable). Lines 149-152 hold smuggler_dungeoneering rows at (x,y) = (73,5573), (87,5573), (103,5573), (119,5573). Subtracting the square origin (64,5568) gives local (9,5), (23,5), (39,5), (55,5), matching the claim. No other row in this file falls within z 5568-5631 for this square (the nearest are y 5557 and y 5509, outside it). A Grep for rand_smuggler across ~/src/void returns no matches. data/skill/dungeoneering/dungeoneering.npcs.toml defines [smuggler_dungeoneering] id = 11226 and no rand_smuggler entry. Numbers checked: 64, 127, 5568, 5631 (bounds), 9/23/39/55 and 5 (local), 149-152 (lines), 73/87/103/119 and 5573 (world coords), 11226 (id, not in claim). All appear in the source."
+checked = "2026-12-08"
+by = "haiku-5.5"
