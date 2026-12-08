@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use rs_crypto::isaac::IsaacPair;
 
+use crate::game::{self, Len, Reply};
 use crate::login::{self, Account, Denied, Login, LoginRequest};
 use crate::store::Games;
 
@@ -275,22 +276,74 @@ impl Session {
         }
     }
 
-    /// Logs what the client sends once logged in, with the opcode ISAAC gives.
+    /// One whole game packet: deciphers its opcode, answers it, and logs
+    /// what isn't understood yet. Without a known length the rest of the
+    /// bytes can't be framed, so they are logged and dropped.
     fn game_packet(&mut self, b: &[u8]) -> Step {
-        if b.is_empty() {
+        let Some(&first) = b.first() else {
+            return Step::More;
+        };
+        let Some(isaac) = self.isaac.as_mut() else {
+            return Step::close(b.len(), "no cipher");
+        };
+        let opcode = first.wrapping_sub(isaac.decode.poll_next_value() as u8);
+        let Some(len) = game::c2s_len(self.game, opcode) else {
+            isaac.decode.take_next_value();
+            tracing::info!(
+                game = ?self.game,
+                opcode,
+                bytes = %b.iter().take(64).map(|c| format!("{c:02x}")).collect::<String>(),
+                "funorb: unknown game packet"
+            );
+            return Step::Took(b.len(), None);
+        };
+        let (head, size) = match len {
+            Len::Fixed(n) => (1, Some(n)),
+            Len::Byte => (2, b.get(1).map(|&n| n as usize)),
+            Len::Short => (
+                3,
+                b.get(1..3)
+                    .map(|n| u16::from_be_bytes([n[0], n[1]]) as usize),
+            ),
+        };
+        let Some(size) = size else {
+            return Step::More;
+        };
+        if b.len() < head + size {
             return Step::More;
         }
-        let opcode = self
-            .isaac
-            .as_mut()
-            .map(|i| b[0].wrapping_sub(i.decode.take_next_value() as u8));
-        tracing::info!(
-            game = ?self.game,
-            ?opcode,
-            bytes = %b.iter().take(64).map(|c| format!("{c:02x}")).collect::<String>(),
-            "funorb: game bytes"
-        );
-        Step::Took(b.len(), None)
+        isaac.decode.take_next_value();
+        let payload = &b[head..head + size];
+        let taken = head + size;
+        match game::handle(self.game, opcode, payload) {
+            Reply::Disconnect => Step::close(taken, "client disconnected"),
+            Reply::Send(packets) => {
+                if opcode != 0 {
+                    tracing::info!(
+                        game = ?self.game,
+                        opcode,
+                        replies = ?packets.iter().map(|p| p.0).collect::<Vec<_>>(),
+                        "funorb: answered game packet"
+                    );
+                }
+                let mut out = Vec::new();
+                for (op, len, body) in packets {
+                    out.extend(game::frame(op, len, &body, isaac.encode.take_next_value()));
+                }
+                Step::Took(taken, Some(Event::Send(out)))
+            }
+            Reply::None => {
+                if opcode != 0 {
+                    tracing::info!(
+                        game = ?self.game,
+                        opcode,
+                        payload = %payload.iter().take(64).map(|c| format!("{c:02x}")).collect::<String>(),
+                        "funorb: unhandled game packet"
+                    );
+                }
+                Step::Took(taken, None)
+            }
+        }
     }
 }
 
@@ -475,7 +528,23 @@ mod tests {
         };
         let reply = s.login_checked(request, Ok(account));
         assert!(matches!(&reply[..], [Event::Send(r)] if r[0] == 0));
-        assert_eq!(s.feed(&games, &[1, 2, 3]), vec![]);
+
+        // The client ciphers with the seeds, the server answers with seeds + 50.
+        let mut client = rs_crypto::isaac::IsaacPair::from_client_seeds(&request.seeds);
+        let (send, recv) = (&mut client.decode, &mut client.encode);
+        // Arcanists after login: achievements (type 2), then profile get, in one frame.
+        let mut bytes = vec![4u8.wrapping_add(send.take_next_value() as u8), 1, 2];
+        bytes.extend([6u8.wrapping_add(send.take_next_value() as u8), 1, 0]);
+        let (a, b) = bytes.split_at(4);
+        let mut events = s.feed(&games, a);
+        events.extend(s.feed(&games, b));
+        let [Event::Send(ach), Event::Send(profile)] = &events[..] else {
+            panic!("{events:?}")
+        };
+        assert_eq!(ach[0].wrapping_sub(recv.take_next_value() as u8), 3);
+        assert_eq!(&ach[1..], &[1, 2]);
+        assert_eq!(profile[0].wrapping_sub(recv.take_next_value() as u8), 5);
+        assert_eq!(&profile[1..], &[6, 0, 0, 0x41, 0xd9, 0x12, 0xff]);
     }
 
     /// Prefetch (type 0) replies carry 0x80 on the compression byte; urgent (type 1) ones do not.
