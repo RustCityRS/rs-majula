@@ -174,7 +174,7 @@ fn a_rimmington_yew_gives_yew_logs() {
 #[cfg(since_647)]
 #[test]
 fn the_updated_oak_and_yew_fall_to_their_stumps() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let hatchet = engine.cache.objs.get_by_debugname("dragon_axe").unwrap().id;
