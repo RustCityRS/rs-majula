@@ -427,7 +427,7 @@ fn the_mime_s_audience_faces_the_stage() {
 #[cfg(rev = "647")]
 #[test]
 fn a_converted_frog_token_opens_as_a_gift_too() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "frogkeeper");
         let token = obj(engine, "macro_frog_token");
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
