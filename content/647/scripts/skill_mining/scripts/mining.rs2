@@ -6,6 +6,28 @@
 [oploc1,_mining_rock_fast] @mining_firstswing(get_ore_fast);
 [oploc3,_mining_rock_fast] @mining_continue(get_ore_fast);
 
+// 2011's Al Kharid silver rock that gives its ore once to each player (2011 wiki, Exhausted silver
+// rock, rev 531296: "respawning is independent for individual players"; the rock never respawns,
+// and to other players it looks as if a player mining it is mining an empty rock). It is the
+// multiloc loc_2311 at (3292, 3299), shown as the silver rock rocks_37670 until the varbit
+// mining_alkharid_silver_exhausted is set, then as the bare rocks_37669 with no Mine option. The
+// client sends loc_2311, not the loc it shows, so the ops sit on loc_2311.
+// The client shows no Mine option once it is spent, so this only answers a click it should not
+// have sent (the empty-rock line is 289's).
+[oploc1,loc_2311]
+if (%mining_alkharid_silver_exhausted = 1) {
+    mes("There is no ore currently available in this rock.");
+    return;
+}
+@mining_firstswing(get_ore_normal);
+
+[oploc3,loc_2311]
+if (%mining_alkharid_silver_exhausted = 1) {
+    mes("There is no ore currently available in this rock.");
+    return;
+}
+@mining_continue(get_ore_normal);
+
 // Essence mine
 [oploc1,blankrunestone] @mining_firstswing(get_ore_essence);
 [oploc3,blankrunestone] @mining_continue(get_ore_essence);
@@ -75,7 +97,7 @@ if ($pickaxe = null) {
     ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
     return;
 }
-def_int $mining_rate = oc_param($pickaxe, mining_rate);
+def_int $mining_rate = ~mining_pickaxe_rate($pickaxe);
 if (%action_delay < map_clock) {
     %action_delay = calc(map_clock + $mining_rate);
     p_oploc(1);
@@ -112,7 +134,7 @@ if ($pickaxe = null) {
     ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
     return;
 }
-def_int $mining_rate = oc_param($pickaxe, mining_rate);
+def_int $mining_rate = ~mining_pickaxe_rate($pickaxe);
 
 // sounds and skill anim is based off https://youtu.be/ix4_VVi9Xm4
 // 289 plays `mine_quick` on every swing. The 2011 swing animations carry the
@@ -164,7 +186,12 @@ if (random($chance) = ^true) {
     // deplete
     def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
     // Temp note: dur does not need updated
-    loc_change(loc_param(next_loc_stage_mining), $respawn);
+    if (loc_type = loc_2311) {
+        // The silver rock that is spent for this player only: no respawn, and no change for others.
+        %mining_alkharid_silver_exhausted = 1;
+    } else {
+        loc_change(loc_param(next_loc_stage_mining), $respawn);
+    }
     // 289 plays `mine` here ("Sudden says its mine"); its 2011 id is not known.
     anim(null, 0);
     // The 'perfect' gold rocks in Family Crest are the same ID as regular gold rocks, so check to 
@@ -283,3 +310,23 @@ if ($rand < 10) return (uncut_ruby);
 if ($rand < 26) return (uncut_emerald);
 if ($rand < 58) return (uncut_sapphire);
 else return(null);
+
+#testscript
+
+// 2011's Al Kharid silver rock, the multiloc loc_2311 at (3292, 3299): a level-99 miner gets the
+// silver ore (40 xp, the Task "Hi Ho, Silver") and the rock turns bare for them alone.
+[label,test_mining_the_al_kharid_silver_rock_is_spent_once]
+setup_player("test_player")
+p_telejump(0_51_51_28_36);
+stat_add(mining, 98, 0);
+inv_add(inv, bronze_pickaxe, 1);
+assert_eq(%mining_alkharid_silver_exhausted, 0)
+assert_eq(%task_lumbridge_hi_ho_silver, 0)
+test_op(oploc1, loc_2311, 0_51_51_28_35);
+wait_for("mes", 10);
+assert_called_with("mes", "You swing your pick at the rock.");
+wait_for("mes", 100);
+assert_called_with("mes", "You manage to mine some silver.");
+assert_eq(inv_total(inv, silver_ore), 1)
+assert_eq(%mining_alkharid_silver_exhausted, 1)
+assert_eq(%task_lumbridge_hi_ho_silver, 1)
