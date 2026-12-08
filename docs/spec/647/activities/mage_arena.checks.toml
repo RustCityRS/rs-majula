@@ -23,22 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-shops"
-claim_hash = "d6e921e560"
-result = "ok"
-detail = "wiki Mage Arena revid 541573 (2011-05-12), before build date. Shops section, dump line 80: Lundail's Arena-side Rune Shop run by Lundail, supplies runes. Line 82: after stepping into Sparkling pool, Chamber guardian shop sells 3 god staves for 80,000 coins each, no purchase limit, more than one of each staff possible."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-trivia"
-claim_hash = "834c9afc91"
-result = "ok"
-detail = "wiki Mage Arena revid 541573 (2011-05-12), before build date. Trivia lines 111-112: Kolodion before an update transformed Jogre, large spider, ghost, demon, 'This is not the case any more'; since the update on 1 February the Mage arena bank is the only one of its kind inside the wilderness; Wilderness Volcano and Fist of Guthix bank removed and replaced."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "list-class"
 claim_hash = "9c98ee0f16"
 result = "ok"
@@ -46,10 +30,27 @@ detail = "wiki Activities revid 517517 (2011-05-22). Heading '==Player versus pl
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "wiki-rewards"
 claim_hash = "2a88003398"
 result = "ok"
-detail = "wiki Mage Arena revid 541573 (2011-05-12), section ==Rewards== (full text lines 67-70). The claim matches verbatim: line 67 (Kolodion defeated, teleported out, congratulates, asks to choose God), line 68 (Sparkling pool, Chamber guardian, 3 god statues, pray, God capes), line 69 (God staves from the guardian, 100 casts, 80,000 coins for other staves), line 70 (cape/staff wield restriction, Void Knight Mace, Charge at 80+ Magic, change by praying). The only difference is wiki link markup such as [[Gods#Major Gods|God]]. Revid date is before build date 2011-05-23."
+detail = "wiki-mage_arena revid 541573 (2011-05-12), full text lines 67-70; the claim matches these lines. Numbers in claim: 3 god statues (line 68: '3 god statues'); 100 times / 100 casts (line 69: 'cast 100 times inside the arena', 'spent the runes for 100 casts'); 80,000 coins (line 69: '80,000 coins'); level 80+ Magic (line 70: 'level 80+ Magic'). All found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-shops"
+claim_hash = "d6e921e560"
+result = "ok"
+detail = "wiki-mage_arena revid 541573 (2011-05-12), full text lines 80 and 82; the claim matches these lines. Numbers in claim: 3 god staves (line 82: 'sells the 3 god staves'); 80,000 coins each (line 82: '80,000 coins each'). Both found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia"
+claim_hash = "834c9afc91"
+result = "ok"
+detail = "wiki-mage_arena revid 541573 (2011-05-12), full text lines 111-112; the claim matches both bullets. Numbers in claim: 1 February (line 112: 'the update on 1 February'). Found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

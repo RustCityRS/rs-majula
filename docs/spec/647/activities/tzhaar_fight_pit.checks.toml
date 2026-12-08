@@ -31,14 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-history"
-claim_hash = "8404879b83"
-result = "ok"
-detail = "wiki TzHaar Fight Pit revid 559413 (2011-04-28): line 42 'The TzHaar massacre occurred here on 13 May 2008, the day that TokTz-Ket-Dill was released. It was possible to attack other players in the Fight Pits waiting room, and players would lose their items if they died. This was fixed later in the day... Rangers and mages... only gravestones appeared. It was later referred to as the TzHaar massacre, based on the Falador Massacre.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-trivia"
 claim_hash = "c73f98a1e4"
 result = "ok"
@@ -59,22 +51,6 @@ fact = "kbase-safety"
 claim_hash = "da2a467e6a"
 result = "ok"
 detail = "wayback-tzhaar_fight_pit, capture 20110104002505 (2011-01-04), line 38: \"Please note this is a 'Safe' activity. If you die during this activity, you will retain all of your items.\" Line 50 also says you will not lose items if you die in the Fight Pits."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-location"
-claim_hash = "24552f68ed"
-result = "ok"
-detail = "wayback-tzhaar_fight_pit, capture 20110104002505 (2011-01-04), line 45: \"The TzHaar city is located deep under the volcano on Karamja. To get there, locate the volcano dungeon and go down into it. Once down you should immediately see another dungeon entrance, made from a lava-like material. On entering this, you will be in the TzHaar area. From the entrance, head south to the crossroads, then keep walking west, past the bank and Fight Cave entrance, to the second activity star, the Fight Pits.\""
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-rewards"
-claim_hash = "9cd8f8b618"
-result = "ok"
-detail = "wayback-tzhaar_fight_pit, capture 20110104002505 (2011-01-04), line 64: \"The reward from the Fight Pits is Champion status! You will have the 'red skull' mark to show everyone else. If you are the champion and leave the pits (by passing through the fire wall), you will be rewarded a variable amount of 'TokKul' which is the currency the TzHaar use.\" Line 65 points to the Tzhaar Rewards Page for item lists and Tokkul information."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -103,17 +79,42 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-requirements"
-claim_hash = "d18dfcc0be"
+fact = "wiki-history"
+claim_hash = "8404879b83"
 result = "ok"
-detail = "wayback kbase guid tzhaar_fight_pit, capture 20110104002505 (2011-01-04), line 47 under 'Requirements': 'There are no quest requirements for the Fight Pits. However, a high combat level is advised if you wish to be the last man standing.' Exact match."
+detail = "wiki TzHaar Fight Pit revid 559413 (2011-04-28), wiki dump line 42, matches the claim sentence for sentence: 13 May 2008, TokTz-Ket-Dill release day, attacks in the waiting room, item loss on death, fixed later that day, bug-abuse bans, rangers and mages attacking waiting players with only gravestones showing, and the 'TzHaar massacre' name based on the Falador Massacre. Numbers: 13 and 2008 in the claim, 13 May 2008 in the source, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "a71963850e"
+result = "ok"
+detail = "wayback capture 20110104002505 (2011-01-04, before build 2011-05-23), page text line 45 matches the claim word for word: TzHaar city under the volcano on Karamja, volcano dungeon, lava-like dungeon entrance, south to the crossroads, west past the bank and Fight Cave entrance, to the second activity star, the Fight Pits. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "9f447b4a74"
+result = "ok"
+detail = "wayback capture 20110104002505 (2011-01-04), page text line 47 matches: no quest requirements for the Fight Pits; a high combat level is advised to be the last man standing. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "5f5dea0bcd"
+claim_hash = "8e9a8e7037"
 result = "ok"
-detail = "wayback capture 20110104002505 (2011-01-04), full page text. 'Recommended Items' heading is line 48. Lines 49-52 give 'basically safe player-killing', 'You will not lose items if you die in the Fight Pits', food, antipoison, Prayer restore and the Tactics section. 'Fighting in the Pits' and 'Viewing orb interface' are at lines 53-54. Lines 55-62 give the aim of the game, the waiting-area start rule, viewing orbs, Tzhaar-Mej-Kah's signal, teams, multicombat, and the Tz-Kih/Tz-Kek/Tok-Xil waves. Every phrase of the claim appears in that order."
+detail = "wayback capture 20110104002505 (2011-01-04), page text lines 49-52 (recommended items), 53-62 (Fighting in the Pits: viewing orbs, waiting area with two or more people, Tzhaar-Mej-Kah's signal, teams, Tz-Kih/Tz-Kek/Tok-Xil waves) all match the claim. Numbers in the claim: 22 (Tz-Kih, line 62), 45 (Tz-Kek, line 62), 90 (Tok-Xil, line 62), 1 (\"1's\", line 62), two (line 56). All match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-rewards"
+claim_hash = "c71983fcbf"
+result = "ok"
+detail = "wayback capture 20110104002505 (2011-01-04), page text lines 64-65 match: Champion status with the 'red skull' mark; leaving past the fire wall gives a variable amount of TokKul; link to the Tzhaar Rewards Page for items and Tokkul. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

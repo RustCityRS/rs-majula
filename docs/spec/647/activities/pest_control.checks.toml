@@ -15,14 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-participation"
-claim_hash = "c24c04a755"
-result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17). Line 37: 500 damage needed for commendation points; barricade/gate repair counts as 50 damage; no-combat player must repair 10 barricades/gates; 50 damage from gates on any level boat. Line 39: 'Experience-wise, in-game, you earn 1/8 of your points of damage as exp. 2000 points of damage = 250 exp.' (2000/8 = 250)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-restrictions"
 claim_hash = "57b9d110f9"
 result = "ok"
@@ -31,34 +23,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-winning"
-claim_hash = "434e94cec5"
-result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17). Lines 78-80: two ways to win, with '# Keep the Void Knight alive for 20 minutes (very difficult and ''rarely'' done).' Line 81: 'Destroy all 4 portals before the Void Knight is killed (very commonly done). Many games are won in 2 minutes...' and the rest of the claim, including 'less than 1/2 health'. The claim writes the italic 'rarely' without markup; this is formatting only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-strategies"
 claim_hash = "06529237ec"
 result = "ok"
 detail = "wiki Pest Control revid 546966 (2011-05-17), dump lines 161-164: '*Purple - Range Attacks Eg. Bows, Crossbows, Throwing knives etc.'; '*Red - Melee Attacks (crush) Good weapons include warhammers, mauls and maces.'; '*Yellow - Melee Attacks (stab/slash) Good weapons include daggers, scimitars and abyssal whips.'; '*Blue - Any Magic Attacks.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-rewards"
-claim_hash = "7330c1b583"
-result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17), dump lines 177-179: 'Boat #1: 2 points per game won.'; 'Boat #2: 3 points per game won.'; 'Boat #3: 4 points per game won.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-worlds"
-claim_hash = "910ec71536"
-result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17), wikitext lines 191-194 under ==Worlds==: '*World 53', '*World 69', '*World 115', '*World 144 (usually crowded, sometimes full)'. Revid is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -95,15 +63,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "24a1be799d"
-result = "ok"
-detail = "Wayback capture 20110104002234 (2011-01-04), page lines 45-54: 'The journey starts in Port Sarim.' (45); boat 'just south of the Lady Lumbridge', speak with the Squire, offer to go to the Outpost (46); 'sail the long journey to the outpost south of Ape Atoll' (47); 'standing on the north dock of the outpost' (48); map (49); welcome, shops and bank, archery store with javelins and arrowheads up to rune, smithy fixing broken tools and Barrows armour like Bob in Lumbridge, Magic shop selling runes (50-54). Capture is before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-class"
 claim_hash = "9a9274095d"
 result = "ok"
@@ -111,11 +70,20 @@ detail = "wiki Activities revid 517517 (2011-05-22). Section '==Player versus pl
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "wiki-intro"
 claim_hash = "a328f09f8b"
 result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17), lines 18 and 20-22. Every clause matches: co-op members-only combat activity; defend the Void Knight while destroying portals; some players at the Knight and some at each portal; played in Guthix's name; run by the Void Knights; landers to islands under invasion; three landers gated by combat level; official worlds 53, 69, 115, 144; Quiet Before the Swarm requirement; 'safe' activity; death keeps items and respawns on lander; LP, prayer, special attack and run energy restored, with arrows and runes NOT returned; all stats restored; potion boosts do not carry over."
+detail = "wiki Pest Control revid 546966 (2011-05-17, before build 2011-05-23). Lines 18, 20, 22 match the claim. Numbers checked: worlds 53, 69, 115, 144 (line 20); 'three landers' (line 20); 'at least one game' (line 20). All present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-participation"
+claim_hash = "c24c04a755"
+result = "ok"
+detail = "wiki revid 546966 (2011-05-17). Line 37: 500 points of damage, repair = 50 points of damage, 10 barricades/gates with no combat, 50 points from gates on any level boat. Line 39: 1/8 of points of damage as exp, 2000 points = 250 exp. Numbers checked: 500, 50, 10, 1/8, 2000, 250. All present."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -123,30 +91,63 @@ by = "haiku-5.5"
 fact = "wiki-location"
 claim_hash = "9fdeffa374"
 result = "ok"
-detail = "wiki Pest Control revid 546966 (2011-05-17). Line 48: docks of Port Sarim south of the Lady Lumbridge ship, Squire, Outpost question, right-click 'Travel'. Line 50: explorer's ring 3 to cabbage patch, fairy ring A-I-Q to Mudskipper Point, Amulet of Glory to Draynor, walking from Falador or Lumbridge, Call to Arms scroll to the Outpost. Line 52: Ardougne, boat to Brimhaven, Charter Ship to Port Sarim, ship next to Squire's ship. Line 54: Ghosts Ahoy, ectophial to Ectofuntus, Port Phasmatys charter 1300 gp. Line 56: Al Kharid, Shantay Pass, outlaw, Port Sarim jail, picklock, dock."
+detail = "wiki revid 546966 (2011-05-17). Line 48: Squire, Void Knights' Outpost, right-click Travel. Line 50: explorer's ring 3, cabbage patch, fairy ring A-I-Q to Mudskipper Point, Amulet of Glory to Draynor, walk from Falador/Lumbridge, Call to Arms scroll. Line 52: Ardougne, boat to Brimhaven, Charter Ship, next to Squire's ship. Line 54: Ghosts Ahoy, ectophial, Ectofuntus, Port Phasmatys, 1300 gp. Line 56: Shantay Pass, Port Sarim jail. Numbers checked: 3, A-I-Q, 1300. All present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-winning"
+claim_hash = "434e94cec5"
+result = "ok"
+detail = "wiki revid 546966 (2011-05-17). Line 80: 'Keep the Void Knight alive for 20 minutes (very difficult and rarely done)'. Line 81: 'Destroy all 4 portals before the Void Knight is killed (very commonly done)', 'Many games are won in 2 minutes', 'can easily be killed even in two minutes', 'less than 1/2 health'. Numbers checked: 2 ways, 20, 4, 2, 1/2. All present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "7330c1b583"
+result = "ok"
+detail = "wiki revid 546966 (2011-05-17). Lines 177-179: Boat #1 2 points per game won; Boat #2 3 points; Boat #3 4 points. Numbers checked: boats 1, 2, 3; points 2, 3, 4. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-worlds"
+claim_hash = "910ec71536"
+result = "ok"
+detail = "wiki revid 546966 (2011-05-17). Lines 191-193: '*World 53', '*World 69', '*World 115'. Line 194: '*World 144 (usually crowded, sometimes full)'. Numbers checked: 53, 69, 115, 144. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "c5579590ff"
+result = "ok"
+detail = "wayback-pest_control: capture 20110104002234 (2011-01-04, before build 2011-05-23). Full text lines 43-54 under heading 'Location' match the claim: 'Where to start' (44), 'The journey starts in Port Sarim.' (45), boat/Squire/Void Knights' Outpost (46), outpost south of Ape Atoll (47), north dock and 'Void Knight Outpost map' (48-49), shops/bank/archery/smithy/Bob in Lumbridge/Magic shop (50-54). Heading 'Requirements' at line 55. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements"
-claim_hash = "aeb2bc3ddc"
+claim_hash = "7229755bb9"
 result = "ok"
-detail = "Wayback capture 20110104002234 (2011-01-04), Knowledge Base 'Requirements', lines 56-59: three difficulty levels; novice lander combat level 40; intermediate 70; veteran 100."
+detail = "wayback-pest_control: capture 20110104002234 (2011-01-04, before build 2011-05-23). Full text lines 55-59 under heading 'Requirements' match: 'Pest Control has three different difficulty levels.' (56); novice lander at least combat level 40 (57); intermediate lander at least 70 (58); veteran lander at least 100 (59). Heading 'Recommended Items' at line 60. Numbers in claim: three, 40, 70, 100 all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "0cd281f6a9"
+claim_hash = "e90f181979"
 result = "ok"
-detail = "Wayback capture 20110104002234 (2011-01-04), 'Recommended Items' lines 60-64: armour recommended; mage runes and ranger ammo; runes and ammo not returned; food recommended; respawn without item loss; hammer and hatchet recommended, with walls/gates lost, hatchet for logs and hammer for gate/fence; cannons not allowed. Lines 65-103 ('Holding back the Hordes' through 'Defending') match the claim's text: portal locations and boarding (5-minute leave, 25 full), 4 portals, shields and blue portal, 20-minute defence, the creature descriptions, and the attacking and defending advice."
+detail = "wayback-pest_control: capture 20110104002234 (2011-01-04, before build 2011-05-23). Full text lines 60-103 match the claim sentence by sentence, from 'Recommended Items' to just before 'Rewards' (104). Covers armour/runes/ammunition (61), food/respawn (62), hammer and hatchet (63), cannons (64), 'Holding back the Hordes' and 'Portal locations' headings (65-66), lander with five minutes / five or more / twenty-five people (67), battle begun, aim, creature count (68), 4 portals, creatures, attack and defend well (69), magical field and blue portal (70), chat box (71), twenty minutes (72), Pests, Note on Commendations (74-75), brawler/defiler/ravager/shifter/spinner/splatter/torcher (76-89), Attacking and Defending (90-103, including 500 life points healed per portal at line 96). Numbers in claim: 4, five, five, twenty-five, twenty, 500 all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "131c1e5e5d"
+claim_hash = "321374c5bb"
 result = "ok"
-detail = "Wayback capture 20110104002234 (2011-01-04). Lines 105-115: two win conditions; 2/3/4 Commendations by lander; under 500 damage gives none, repairing barriers adds 50; coins 10x combat level; 500-point cap; trade at Void Knights (training only at level 25+); 100-trade gives extra 10%, 10-trade gives 1%; Conquest commendations match. Lines 116-138: Void Knight mace stats and the 10% magic note, matching the table values. Lines 139-255: armour requirement, set effects, and item tables for top, robe, gloves, melee/mage/ranger helms and deflector, plus footnotes. Lines 256-276: seal text (eight charges) and table. All match the claim."
+detail = "wayback-pest_control: capture 20110104002234 (2011-01-04, before build 2011-05-23). Lines 105-276 match: two ways to win (105-107), Commendations for novice 2 (109), intermediate 3 (110), veteran 4 (111); 500 life point damage minimum and +50 for repairing barriers (112); coins = ten times combat level (113); maximum 500 points, level 25 training (114); 100 and 10 Commendations trade-in bonuses 10% and 1% (115); Void Knight mace stats (123-138) with level 42 and 22 Prayer requirement (118); armour set effects 10%, 30%, 10% (142-144); top/robe/gloves/helms/deflector/seal tables (149-276) match the claim row by row; deflector needs 1250 ranks (255); seal eight charges (257). The claim stops at the seal table (276); the next lines are the page footer (277 onward), which the claim does not include. Numbers in claim: 2, 3, 4, 500, 50, ten, 500, 25, 100, 10, 1, 10, 42, 22, 10, 30, 10, 45, 30, 15, 6, 4, 30, 10, 1250, eight, 1, 0 all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -23,42 +23,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-requirements"
-claim_hash = "50c2194594"
-result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Requirements== lines 7-12: Completed Lunar Diplomacy; 70 Magic; 60 Agility; 60 Crafting; 60 Farming; 50 Construction."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-earning_produce_points"
-claim_hash = "13f04b265e"
-result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Earning Produce Points== lines 35-39: fertile soil 20; cure plant 20; fence beams from lunar lumber with Plank make 20; bundle of 5 livid wrapped with String jewellery 120; Energise Pauline with Energy Transfer 100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-maximum_produce_points"
-claim_hash = "26049dbadc"
-result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Maximum Produce Points==: per-cycle lines 114-118 match exactly (cure 300/150 at 66 Magic; bundle 480/240 at 80; fertile 300/150 at 83; fence 200/100 at 86; energise 300/150 at 91). Per-rune lines 124-128 match exactly (20, 60, 4, 6.6, 16.6)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-rewards"
 claim_hash = "310cf2fc43"
 result = "ok"
 detail = "wiki Livid Farm revid 540880 (2011-05-18), line 264: 'The Livid Farm offers a variety of new spells for the Lunar spellbook and temporary boosts known as wishes.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-trivia"
-claim_hash = "b03709d79d"
-result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18), Trivia section, lines 448-449: '*While it requires 5 livid plants to make a bundle, the bundles of livids in the deposit cart are in bundles of 6.' and '*The costs of the livid farm spells were decreased by 20% in an update on 19 April 2011.' Both match the claim. The source predates the build date of 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -70,11 +38,28 @@ detail = "wiki Activities revid 517517 (2011-05-22, before build 2011-05-23). Th
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
-fact = "wiki-earning_experience"
-claim_hash = "a95d464703"
+fact = "wiki-requirements"
+claim_hash = "50c2194594"
 result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18, before build 2011-05-23). Section 'Earning Experience' (lines 130-228) matches the claim. Table rows: Cure Plant 66/60/91.8 (lines 141-146); String Jewellery 80/83/270 (148-153); Fertile Soil 83/87/91.8 (155-160); Plank Make 86/90/54.6 (162-167); Energy Transfer 91/100/169.7 (169-174), with the notes. Prose matches lines 177, 179, 181 and 206 (91 Magic, 663,920 Production Points). Exp Chart matches lines 189-204: 33048, 6552, 12960, 6109, 44844, 103513. Overall Exp matches lines 214-227: 1,570,000 / 1,150,000 / 450,000 / 230,000 / 210,000."
+detail = "wiki Livid Farm revid 540880 (2011-05-18, before build 2011-05-23), lines 7-12: 'Completed [[Lunar Diplomacy]]', '70 Magic', '60 Agility', '60 Crafting', '60 Farming', '50 Construction'. Numbers checked: 70, 60, 60, 60, 50 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-earning_produce_points"
+claim_hash = "13f04b265e"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), lines 35-39: Fertile soil 20 Produce Points; Cure plant 20; fence beams via lunar lumber fenceposts with Plank make 20; deposit a bundle of 5 livid wrapped with String jewellery 120; Energise Pauline with Energy Transfer 100. Numbers checked: 20, 20, 20, 5, 120, 100 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-maximum_produce_points"
+claim_hash = "26049dbadc"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), lines 114-118 and 124-128: Cure plant 20 x 3 casts x 5 rounds = 300 (150 if <66 Magic); Bundle 120 x 2 x 2 = 480 (240 if <80); Fertile 20 x 3 x 5 = 300 (150 if <83); Fence 20 x 2 x 5 = 200 (100 if <86); Energise 100 x 1 x 3 = 300 (150 if <91). Per rune: cure 20, bundle 60, fertile 4, fence 6.6, energise 16.6, all present. Numbers checked: 20, 3, 5, 300, 150, 66, 120, 2, 2, 480, 240, 80, 83, 20, 200, 100, 86, 100, 1, 3, 91, 4, 6.6, 16.6, 60 all present."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,6 +67,22 @@ by = "haiku-5.5"
 fact = "wiki-experience_costs"
 claim_hash = "9e949c86e0"
 result = "ok"
-detail = "wiki Livid Farm revid 540880 (2011-05-18, before build 2011-05-23). Section 'Experience costs' (lines 376-442). Both prose paragraphs match word for word (lines 378 and 380). Table rows match on level, magic xp and skill xp: Fertile Soil 83/87/91.8 (lines 395-399); Cure Plant 66/60/91.8 (405-409); String Jewellery 80/83/270 (415-419); Plank make 86/90/54.6 (425-429); Energy transfer 91/100/169.7 (435-439). The cost and loss columns are #expr/Coins/formatnum templates over live rune prices, which the [GE price] placeholder covers, so they are not judged."
+detail = "wiki Livid Farm revid 540880 (2011-05-18), lines 378 and 380: mud battlestaff, Staff of earth with Tome of frost, Staff of earth alone as compromise (water runes used in one spell), Law staff reducing Energy Transfer cost, and the 'Loss Per exp ... total exp' note all match. Table rows (lines 393-441): Fertile Soil 83 / 87 / 91.8; Cure Plant 66 / 60 / 91.8; String Jewellery 80 / 83 / 270; Plank make 86 / 90 / 54.6; Energy transfer 91 / 100 / 169.7. Cost and loss columns are {{Exchange:...|View=price}} / {{Coins}} live-price templates, matching the [GE price] and () placeholders. Numbers checked: 83, 87, 91.8, 66, 60, 80, 83, 270, 86, 90, 54.6, 91, 100, 169.7 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia"
+claim_hash = "b03709d79d"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), lines 448-449: 'While it requires 5 livid plants to make a bundle, the bundles of livids in the deposit cart are in bundles of 6.' and 'The costs of the livid farm spells were decreased by 20% in an Update:Holly and Hawthorn (Easter 2011) update on 19 April 2011.' Numbers checked: 5, 6, 20, 19 April 2011 all present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-earning_experience"
+claim_hash = "7be2f4c42d"
+result = "ok"
+detail = "Source wiki-livid_farm, revid 540880, 2011-05-18 (before build 2011-05-23). Section 'Earning Experience' at wikitext lines 130-181 and the Exp Chart at 183-205 match the claim. Table rows (lines 141-174): Cure Plant 66 / 60 Magic / 91.8 Farming, 3 per round; String Jewellery 80 / 83 Magic / 270 Crafting, twice per round, 2 of 5 rounds; Fertile Soil 83 / 87 Magic / 91.8 Farming, 3 per round; Plank Make 86 / 90 Magic / 54.6 Construction, 2 planks per round, Dream Mentor note; Energy Transfer 91 / 100 Magic / 169.7 Agility, once per round, 3 of 5 rounds. Line 177: no Magic XP below the level, but the Farming/Construction/Crafting/Agility part is still earned. Line 179: no extra XP from Penance Horn. Line 181: maximum-activities-per-cycle calculation. Exp Chart (lines 189-204): 15 cures/fertile soils -> 33048 Farming/hr; 10 plank make -> 6552 Construction/hr; 48 (24 bundle rounds) string jewellery -> 12960 Crafting/hr; 36 energy transfer -> 6109 Agility/hr; spells total 44844 Magic/hr (level 91); total 103513 XP/hr. Line 206: at least 91 Magic, Vengeance Group unlocked at 663,920 points. Overall Exp table (lines 214-227): Magic 1,570,000; Farming 1,150,000; Crafting 450,000; Construction 230,000; Agility 210,000. Numbers checked: 66, 60, 91.8, 80, 83, 270, 87, 86, 90, 54.6, 91, 100, 169.7, 15, 33048, 10, 6552, 48, 24, 12960, 36, 6109, 44844, 103513, 663920, 1570000, 1150000, 450000, 230000, 210000 all found in the source with the same values."
 checked = "2026-12-07"
 by = "haiku-5.5"

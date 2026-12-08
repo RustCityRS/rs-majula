@@ -23,10 +23,18 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "list-class"
+claim_hash = "4daee7b8ee"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22), Skill table (line 175-178): 'Ranging activity' row has activity classification 'Safe' (line 177). The table header at line 111 is '!Activity classification'. Full text line 177 confirms the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-intro"
 claim_hash = "6cf8fd12fe"
 result = "ok"
-detail = "wiki Ranging Guild revid 549149 (2011-05-10), line 13, matches the full claim: location east of Hemenster/north of Ardougne, members only, 40 Ranged required, two Activities and several shops, tannery, Combat bracelet teleport outside."
+detail = "wiki-ranging_activity, Ranging Guild revid 549149, 2011-05-10 (before build). Full text line 13 matches the claim verbatim. Numbers: 40 (40 Ranged) appears in the source as '40 [[Ranged]]'. Only number in claim: 40, matched."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -34,14 +42,6 @@ by = "haiku-5.5"
 fact = "wiki-trivia"
 claim_hash = "c17bdf6828"
 result = "ok"
-detail = "wiki Ranging Guild revid 549149 (2011-05-10). Line 95: 'Getting 1,000 tickets at the Ranging Guild is one of the medium Seers' Village Tasks.' Lines 96-101 match each remaining trivia item: free arrows (96), Dwarf Multicannon at the towers (97), tower defeated after 2 archers (98), Dark Bow sound in the Archery Competition (99), Zanik (100), Fletching Cape of Achievement moved (101)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "list-class"
-claim_hash = "4daee7b8ee"
-result = "ok"
-detail = "wiki Activities revid 517517 (2011-05-22), Skill table (line 175-178): 'Ranging activity' row has activity classification 'Safe' (line 177). The table header at line 111 is '!Activity classification'. Full text line 177 confirms the claim."
+detail = "wiki-ranging_activity, revid 549149, 2011-05-10. Lines 95-101 match the seven bullets in order: 95 (1,000 tickets, medium Seers' Village Tasks), 96 (free arrows), 97 (Dwarf Multicannon), 98 (kills 2 archers), 99 (Dark Bow fires 1 arrow, hear 2 arrows), 100 (Zanik), 101 (Fletching cape). Numbers in claim: 1,000 (line 95), 2 (kills 2 archers, line 98), 2 (sound of 2 arrows, line 99), 1 (fires 1 arrow, line 99), 99 (Fletching, line 101). All matched."
 checked = "2026-12-07"
 by = "haiku-5.5"

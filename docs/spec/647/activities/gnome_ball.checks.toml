@@ -47,14 +47,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-rewards"
-claim_hash = "6b7441ddbd"
-result = "ok"
-detail = "wiki Gnome Ball revid 534428 (2011-05-17), '==Rewards==' lines 32-38: line 32 'When players reach 5 points they win the game.'; line 33 'First - 4 Agility and Ranged experience.'; line 34 'Second - 5 ...'; line 35 'Third - 6 ...'; line 36 'Fourth - 7 ...'; line 37 'Fifth - 5 Agility and Ranged experience, plus 25 experience bonus.'; line 38 'When five points are obtained, players may talk to the Gnome Ball referee to receive a gnomeball.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-trivia"
 claim_hash = "706ee8d42e"
 result = "ok"
@@ -67,5 +59,13 @@ fact = "list-class"
 claim_hash = "6b177017a1"
 result = "ok"
 detail = "wiki Activities revid 517517 (2011-05-22), full text wiki-517517.txt line 141: the row for [[Gnome Ball]] (m) under the '==Skill==' section (starts line 105, next section '==Combat skilling==' at line 235) reads '|Dangerous (players may take a small amount of damage that could result in death)'. Matches the claim exactly. Revid date 2011-05-22 is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "6b7441ddbd"
+result = "ok"
+detail = "wiki Gnome Ball revid 534428, 2011-05-17 (before build 2011-05-23). Full text lines 32-38 under '==Rewards==' match every sentence: '* When players reach 5 points they win the game.' (l.32); '** First - 4 Agility and Ranged experience.' (l.33); '** Second - 5 Agility and Ranged experience.' (l.34); '** Third - 6 Agility and Ranged experience.' (l.35); '** Fourth - 7 Agility and Ranged experience.' (l.36); '** Fifth - 5 Agility and Ranged experience, plus 25 experience bonus.' (l.37); '* When five points are obtained, players may talk to the Gnome Ball referee to receive a [[gnomeball]].' (l.38). Numbers checked: 5 (points), 4, 5, 6, 7 (First-Fourth), 5 and 25 (Fifth), five (l.38). All present with the same values."
 checked = "2026-12-07"
 by = "haiku-5.5"

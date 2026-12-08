@@ -23,53 +23,12 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "8788514867"
-result = "ok"
-detail = "wiki The Great Orb Project revid 557309 (2011-05-18) line 5 contains every sentence of the claim: shortened to GOP, Runecrafting activity in the Runecrafting Guild, released 12 August 2008, two teams gathering orbs near altars, level 50 Runecrafting and Rune Mysteries quest, worlds 60 (members) and 61 (free players)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-location"
-claim_hash = "2b753f5f8f"
-result = "ok"
-detail = "wiki The Great Orb Project revid 557309 (2011-05-18): line 13 cabbage teleport from Explorer's ring 3 near Draynor Village; line 14 Amulet of Glory to Draynor marketplace; line 15 fairy ring code DIS behind the Wizard's tower; line 16 East teleport on second floor of Wizards' Guild to the tower; line 17 Runecrafting guild teleport tablet, purchasable with activity tokens. All five bullets match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-gameplay_mechanics"
-claim_hash = "8ab9199620"
-result = "ok"
-detail = "wiki The Great Orb Project revid 557309 (2011-05-18): line 134 tapping moves an orb 2 squares; line 135 first player controls orb and holds it, other team members blocked until release; line 136 pushing far at Water altar returns orb one step from boundary; line 137 repelling far enough makes orb inaccessible in parts of Water, Earth and Fire altars. All four bullets match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-rewards"
-claim_hash = "f32130ac84"
-result = "ok"
-detail = "wiki The Great Orb Project revid 557309 (2011-05-18): line 140 gives the token amounts (100 per won altar, 10 per lost, 25 per tied, 200/150 majority bonus, 100/75 split, max 1,000 members / 750 free) and the essence-per-round sentence; line 142 gives the participation note (attracting/repelling at least one orb; barriers do not count); line 144 gives the Elriss trade list and that only essence and talismans are tradeable. All match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kbase-safety"
 claim_hash = "15b67c0d5b"
 result = "ok"
 detail = "wayback capture 20110104002125 (2011-01-04) of runescape.com kbase the_great_orb_project line 38: 'Please note this is a 'Safe' activity. There is nothing to kill you here, unless you are poisoned.' Capture is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-location"
-claim_hash = "e891091d50"
-result = "ok"
-detail = "Only source wayback-great_orb_project (capture 20110104002125, 2011-01-04, before build 2011-05-23). Full text lines 44-46 match the claim: heading 'Location of the Runecrafting Guild' (line 44), portal on the first floor of the Wizards' Tower and the purple-colour sentence (line 45), and the Lumbridge/Draynor walk plus explorer's ring cabbage-port to Port Sarim (line 46, including the 'the the Tasks' wording)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
 
 [[checks]]
 fact = "list-class"
@@ -79,26 +38,68 @@ detail = "wiki-activities-list revid 517517 (2011-05-22, before build 2011-05-23
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "8788514867"
+result = "ok"
+detail = "wiki The Great Orb Project, revid 557309, 2011-05-18 (before build 2011-05-23), wikitext line 5: released 12 August 2008; Runecrafting Guild; two teams gathering orbs near Runecrafting altars; level 50 Runecrafting; Rune Mysteries quest; worlds 60 (members) and 61 (free). Numbers checked: 12, 2008, 50, 60, 61 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-location"
+claim_hash = "2b753f5f8f"
+result = "ok"
+detail = "wiki revid 557309, 2011-05-18, wikitext lines 13-17: cabbage teleport from Explorer's ring 3 to near Draynor Village (l.13); Amulet of Glory to Draynor marketplace (l.14); fairy ring code DIS to behind the Wizard's tower (l.15); East teleport on second floor of Wizards' Guild to tower (l.16); Runecrafting guild teleport tablet into the Guild, purchasable with activity tokens (l.17; tablet costs 15 tokens at l.290-294). Numbers checked: ring 3, DIS, 15 (not in claim) all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-gameplay_mechanics"
+claim_hash = "8ab9199620"
+result = "ok"
+detail = "wiki revid 557309, 2011-05-18, wikitext lines 134-137: tapping moves an orb 2 squares (l.134); first player to touch controls the orb, others on team cannot attract/repel it until release, and a team member may take control if held too long (l.135); pushing an orb far at the Water altar returns it one step from the activity boundaries (l.136); repelling far enough makes orbs inaccessible in parts of Water, Earth and Fire altars (l.137). Numbers checked: 2 squares, one step match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "f32130ac84"
+result = "ok"
+detail = "wiki revid 557309, 2011-05-18, wikitext lines 140-144: essence after each round plus guild tokens at end (l.140); 100 tokens per altar won, 10 per altar lost, 25 per tied altar (l.140); majority bonus 200 members / 150 free (l.140); tied majority split 100 members / 75 free (l.140); max 1,000 members / 750 free (l.140); participation requires attracting/repelling at least one orb, barriers do not count (l.142); tokens traded with Wizard Elriss for robes, teleport tablets, essence, talismans, staves; only essence and talismans tradeable (l.144). Numbers checked: 100, 10, 25, 200, 150, 100, 75, 1000 (written 1,000), 750 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-trivia"
 claim_hash = "234c180715"
 result = "ok"
-detail = "wiki-great_orb_project revid 557309 (2011-05-18, before build 2011-05-23). Under '== Trivia ==' (line 311): line 313 (glitch with everybody leaving at rotation), line 314 ('first skill-related activity that free players can play'), line 315 (Portal references, 'HUGE FAILURE'), line 316 (simultaneous games at same altar), line 317 (barrier over fire), line 318 (tiaras with talismans, no extra XP), line 319 (no skillcape emote), line 320 (tokens on Wizard Elriss). All items match the claim text."
+detail = "wiki revid 557309, 2011-05-18, wikitext lines 313-320: rotation glitch leaving 1 player, extremely rare, not fixed (l.313); first skill-related activity free players can play (l.314); Portal references and Vief's 'HUGE FAILURE' line (l.315); simultaneous games at same altar, copy altar (l.316); barrier over fire puts it out (l.317); tiaras with talismans, no extra XP (l.318); no skillcape emote while playing (l.319); tokens on Elriss get 'I'm sorry, I have no use for that.' (l.320). Numbers checked: 1 player, 1 minute-free items all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "4cf3925e61"
+result = "ok"
+detail = "wayback capture 20110104002125 (2011-01-04, before build 2011-05-23). Heading 'Location' (full text line 43) and 'Location of the Runecrafting Guild' (line 44) are present. Line 45: portal on the first floor of the Wizards' Tower; purple-colour remark. Line 46: teleport to Lumbridge, walk west to Draynor Village, meander south; cabbage-port via explorer's ring to Port Sarim cabbage patch; 'Tasks in the Lumbridge/Draynor set'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements"
-claim_hash = "8aa2704c9a"
+claim_hash = "4923603bf6"
 result = "ok"
-detail = "wayback capture 20110104002125 (2011-01-04, before build 2011-05-23), Requirements section, line 48: 'You must have completed Rune Mysteries and have a Runecrafting level of 50 or greater.'"
+detail = "wayback capture 20110104002125 (2011-01-04, before build 2011-05-23). Line 48: 'You must have completed Rune Mysteries and have a Runecrafting level of 50 or greater.' Numbers in claim: 50; source: 50. Match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "0f1a897ed0"
+claim_hash = "26a2bef667"
 result = "ok"
-detail = "wayback capture 20110104002125 (2011-01-04, before build 2011-05-23). Page has 'Requirements' (line 47) and 'Recommended Items' (line 49) headings; line 50: 'You do not need any specific equipment to play The Great Orb Project other than the wands given to you by the wizards running the experiments.' Matches the claim."
+detail = "wayback capture 20110104002125 (2011-01-04, before build 2011-05-23). Every sentence of the claim matches the lines shown: lines 50-53 (recommended items, Taking part), 56-62 (repeller, attractor, barrier generator, swap wands), 63-70 (portal 20 seconds; six free / eight members altars; Air, Mind, Water, Earth, Fire, Body, Chaos and Nature members-only), 71-76 (orb meter, Elriss, one-square move for opponents' orbs, last thirty seconds, two-minute rounds), 78-84 (double rune XP; Win 100, Draw 25, Loss 10 tokens; further 200 tokens), 86-89 (robe text; gloves +2, robes +3, skirts +3), 96-159 (gloves, hat, skirt and robe bonus tables, all rows match), 161-162 (staves text), 169-184 (staff row: +0, -1, +7, +5, +0, +2, +3, +1, +15, +0, +0, +33, +0, N/A), 186-195 (teleport tablets, omni-talisman, Korvak, rune altar map). Numbers in claim (100, 25, 10, 200, 20 seconds, 6, 8, two minutes, thirty seconds, one square, +2, +3, +4, +5, the table values, -1, +7, +5, +2, +3, +1, +15, +33) all found in source. Claim ends at line 195; lines 196 onward (Development Team) are not part of the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

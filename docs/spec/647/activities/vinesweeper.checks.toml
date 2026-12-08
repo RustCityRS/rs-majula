@@ -7,38 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "f891bd073e"
-result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 3: \"Winkin's Farm is a Farming/Hunter-based, members-only Activity released on 19 February 2008. Official worlds for this activity are 51 and 78.\" Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-requirements"
-claim_hash = "e5710f9929"
-result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), lines 8-10: Spade (or 5 coins to buy one; the Tool Leprechaun can store a spade); 3,500 coins to rent a set of 10 flags, possibly more in case you lose a flag. First 10 flags are free.; 'Or, 50 points per flag.' Exact match. Lines 29 and 172 are consistent, with flag replacement at 500 coins and 50 points."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-points"
-claim_hash = "88d23f8f66"
-result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), Points table lines 53-74: digging empty spot = 1 per square uncovered; farmer digs up your seed = varies from 1+; farmer digs up someone else's seed (Note 1) = 0+; digging up seed = -10 (penalty); farmer digs up empty spot = flag lost; rabbit finds your flag = flag lost. Line 76: points spent by trading with Mrs. Winkin inside the house. Line 78: Note 1 is 'You have to be close to the spot where the flag is planted'. All match. Rabbit text also at line 34."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-farming_experience"
-claim_hash = "1a08b094be"
-result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 81: 'One farming experience costs from 1 point (at level 40+) to 7.75 points (below level 40.) A player would need around 101.01m vinesweeper points ... in this case a player would need around 13.16 million points.' Line 83: 'You only get farming experience for trading in points.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kbase-members"
 claim_hash = "087a36133f"
 result = "ok"
@@ -55,35 +23,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "18c26ce73b"
-result = "ok"
-detail = "wayback capture 20110104002511 (2011-01-04), before build date 2011-05-23. Lines 43-44 state both sentences: Tool Leprechaun at any Farming patch teleports the player to Winkin's Farm, and the exit portal back to the Farming patch is north-east of the farmhouse."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-desc"
 claim_hash = "764031dbe9"
 result = "ok"
 detail = "wiki Activities revid 517517 (2011-05-22), line 203: 'A minesweeper-like game where players are rewarded with farming experience or seeds.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-requirements"
-claim_hash = "c2578107d0"
-result = "ok"
-detail = "Knowledge Base guide (wayback capture 20110104002511, 2011-01-04). Requirements text matches lines 46-48 (super compost needs Garden of Tranquillity; spade and coins, ogleroots found while playing; no Summoning familiars/pouches/pets). Items/flags/ogleroot text matches lines 52-56 (spade 5 coins from Mrs Winkin; ten free flags, max ten, replacement 500 coins, trade points for flags; ogleroot found and bought from Blinkin, shrinks rabbits). Sweeping for Seeds text matches lines 58-67 (field and farmhouse, flags, adjacent holes clear, numbers, farmers vs rabbits, ogleroot gives 30 Hunter XP, seed destruction, Investigate, points)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-rewards"
-claim_hash = "61c66624e5"
-result = "ok"
-detail = "Knowledge Base guide (wayback capture 20110104002511, 2011-01-04). Lines 69-70 match: tomato seeds 10 points, spirit seeds 55,000 points, flags 50 points, super compost 5,000 points with Garden of Tranquillity, Farming XP option, exit portal north-east of farmhouse, unspent points saved and return to the Farming patch. Credits match lines 71-75 (Danny J; Hayo K, Jeff K; Chris L; Adam B)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -103,11 +46,44 @@ detail = "wiki-activities-list, Activities revid 517517 (2011-05-22), full text 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "f891bd073e"
+result = "ok"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 3: 'Winkin's Farm is a Farming/Hunter-based, members-only Activity released on 19 February 2008. Official worlds for this activity are 51 and 78.' Numbers 19, 2008, 51, 78 all found on line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "e5710f9929"
+result = "ok"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), lines 8-10: '* [[Spade]] (or 5 coins to buy one; the [[Tool Leprechaun]] can store a spade)', '* 3,500 coins to rent a set of 10 flags, possibly more in case you lose a flag. First 10 flags are free.', '* Or, 50 points per flag.' Numbers 5, 3,500, 10, 50 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-points"
+claim_hash = "88d23f8f66"
+result = "ok"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), full text lines 53-78: wikitable rows 'Digging up empty spot | 1 per square uncovered', 'Farmer digs up your seed | Varies from 1+', 'Farmer digs up someone else's seed Note 1 | 0+', 'Digging up seed | -10 (penalty)', 'Farmer digs up empty spot | Flag lost', 'Rabbit finds your flag | Flag lost'; line 76: 'Points can be spent by trading with [[Mrs. Winkin]] inside the house.'; line 78: 'Note 1 You have to be close to the spot where the flag is planted'. Numbers 1, 1+, 0+, -10 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-farming_experience"
+claim_hash = "1a08b094be"
+result = "ok"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 81: 'One farming experience costs from 1 point (at level 40+) to 7.75 points (below level 40.) A player would need around 101.01m vinesweeper points to get 1-99 farming in one exchange unless the game automatically changed the rates while exchanging; in this case a player would need around 13.16 million points.' Line 83: 'You only get farming experience for trading in points.' Numbers 1, 40, 7.75, 101.01m, 1-99, 13.16 million all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-trivia-01"
 claim_hash = "e014b35935"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 519: 'Vinesweeper is similar to minesweeper, a computer game.' Line 44 also says the activity is based on Minesweeper."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 519: '* Vinesweeper is similar to [[Wikipedia:Minesweeper (computer game)|minesweeper]], a computer game.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -115,7 +91,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-02"
 claim_hash = "e07eb04465"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 521: 'The house in the farm is similar to that of the Hobbit holes in The Lord of the Rings.'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 521: '* The house in the farm is similar to that of the [http://www.ourhobbithole.com/ Hobbit holes] in [[Wikipedia:The Lord of the Rings|The Lord of the Rings]].'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -123,7 +99,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-03"
 claim_hash = "96aac2657f"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 522: names 'Winkin' (Mrs. and absent Mr.) and Farmer 'Blinkin', the Wynken, Blynken, and Nod poem reference, and the 'Home of Love - Nursery Rhymes' link all match."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 522: 'The main NPCs bear the names Winkin (the Mrs. and absent Mr.) and Farmer Blinkin. This is a reference to a bedtime poem about three fishermen named Wynken, Blynken, and Nod who sail into the sky in a wooden shoe. The poem alludes to a sleeping child and, specifically, the world of dreams. Now Winkin' and Blinkin' are two little eyes and Nod is a little one's head. And the wooden shoe that sailed the skies is a wee one's trundle bed. Full text at Home of Love - Nursery Rhymes.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -131,7 +107,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-04"
 claim_hash = "ae1d7f4017"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 523: 'When you examine the entrance portal is says: Gnome sweet Gnome?, a pun on Home! Sweet Home!'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 523: '* When you examine the entrance portal is says: Gnome sweet Gnome?, a pun on [[Wikipedia:Home! Sweet Home!|Home! Sweet Home!]]'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -139,7 +115,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-05"
 claim_hash = "ca66897848"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 524: Peter Rabbit description, Mr. McGregor's garden, and 'The Tale of Mrs. Tiggy-Winkle (name similar to Mrs. Winkin)' all match."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 524: 'The Tale of Peter Rabbit is a children's book about a rabbit sneaking into Mr. McGregor's garden and eating as many vegetables as he can before being chased around. He is also in another book The Tale of Mrs. Tiggy-Winkle (name similar to Mrs. Winkin).'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -147,7 +123,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-06"
 claim_hash = "8104546a8b"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 525: 'During the quest Grim Tales it is possible to find Mr. Winkin imprisoned near the Witch's Experiments.'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21, before build 2011-05-23), line 525: '* During the quest [[Grim Tales]] it is possible to find Mr. Winkin imprisoned near the Witch's Experiments.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -155,7 +131,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-07"
 claim_hash = "9c18ecf840"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 526: 'You are not able to enter Vinesweeper - even after the Christmas Event - with an Ice amulet.'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 526: 'You are not able to enter Vinesweeper - even after the Christmas Event - with an Ice amulet.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -163,7 +139,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-08"
 claim_hash = "6e4a2d9680"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 527: 'It is very difficult to completely solve the entire game as dug up holes will eventually reset.'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 527: 'It is very difficult to completely solve the entire game as dug up holes will eventually reset.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -171,7 +147,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-09"
 claim_hash = "44f625efa7"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 528: Cap and Goggles, Double Eye Patches, Runecrafter hat, and the 'You get some mud in your eye and it stings! You have no idea what is in the hole.' message all match."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 528: 'If you are wearing a Cap and Goggles, Double Eye Patches, or a Runecrafter hat, with the goggles on, you can still get the message, You get some mud in your eye and it stings! You have no idea what is in the hole.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -179,7 +155,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-10"
 claim_hash = "65c8a1259e"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 529: 'It is possible to trade while playing the activity, so it is useful for giving items to a friend who would normally be far away.'"
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 529: 'It is possible to trade while playing the activity, so it is useful for giving items to a friend who would normally be far away.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -187,7 +163,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-11"
 claim_hash = "ba762ef073"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360, 2011-05-21 (before build date 2011-05-23). Line 530 says: \"Although Tool Leprechaun prohibit familiars from entering the activity, it is possible to smuggle one in if the familiar \"Cannot join you at the moment.\", when you are standing in a location too small for it to fit.\" Matches the claim."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 530: 'Although Tool Leprechaun prohibit familiars from entering the activity, it is possible to smuggle one in if the familiar Cannot join you at the moment., when you are standing in a location too small for it to fit.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -195,7 +171,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-12"
 claim_hash = "7ae2c5cf20"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360, 2011-05-21 (before build date 2011-05-23). Line 531 says: \"The game text: \"You add a flag to the patch.\", and \"You feed an ogleroot to one of the rabbits and it starts to disappear...\", show up past the game filter.\" Matches the claim."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 531: 'The game text: You add a flag to the patch., and You feed an ogleroot to one of the rabbits and it starts to disappear..., show up past the game filter.' Matches the claim word for word. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -203,6 +179,31 @@ by = "haiku-5.5"
 fact = "wiki-trivia-13"
 claim_hash = "5ba4d2cc75"
 result = "ok"
-detail = "wiki Vinesweeper revid 560360, 2011-05-21 (before build date 2011-05-23). Line 532 says: \"If you climb over the stile, and choose the spot ahead to dig, you can't, as it says: \"You can't dig here. You need to be in the farmyard.\".\" Matches the claim."
+detail = "wiki Vinesweeper revid 560360 (2011-05-21), line 532: 'If you climb over the stile, and choose the spot ahead to dig, you can't, as it says: You can't dig here. You need to be in the farmyard..' Matches the claim word for word. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "603cf50184"
+result = "ok"
+detail = "wayback capture 20110104002511 (2011-01-04, before build 2011-05-23), text lines 43-44. Line 43: 'have a quick chat with a Tool Leprechaun at any Farming patch', 'teleport you to Winkin's Farm'. Line 44: 'leave Winkin's Farm and exit the activity area at any time, by going back through the portal to the Farming patch you arrived from. The exit portal is to the north-east of the farmhouse.' No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "47ac3ef03d"
+result = "ok"
+detail = "wayback capture 20110104002511 (2011-01-04, before build 2011-05-23), full text lines 46-67. Super compost needs Garden of Tranquillity (l.46); spade and coins, ogleroots found while playing (l.47); no Summoning familiars/pouches/pets (l.48); spade sold by Mrs Winkin for 5 coins (l.52); first ten flags free, replacement 500 coins each, trade points for flags, max ten at once (l.54); ogleroot section (ll.55-56) matches; Sweeping for Seeds intro (ll.57-58) matches; flag and farmer/rabbit mechanics, 'eight holes' (l.62), 500 coins (l.64), 30 Hunter XP (l.64), 'three squares' (l.65), Investigate (l.66), points (l.67) all match. Numbers checked: 46 n/a, 5 coins (l.52), 10 flags (l.54, l.59), 500 (l.54, l.59, l.64), 8 holes (l.62), 30 Hunter XP (l.64), 3 squares (l.65). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-rewards"
+claim_hash = "34ce824149"
+result = "ok"
+detail = "wayback capture 20110104002511 (2011-01-04, before build 2011-05-23), lines 69-75 and 70. Tomato seeds 10 points each, spirit seeds 55,000 points each (l.69); flags 50 points per flag (l.69); super compost potions 5,000 points with Garden of Tranquillity (l.69); exchange points for Farming XP (l.69); exit portal north-east of farmhouse and points saved until return (l.70); development team Danny J, Hayo K, Jeff K, Chris L, Adam B (ll.72-75). Numbers checked: 10, 55,000, 50, 5,000 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

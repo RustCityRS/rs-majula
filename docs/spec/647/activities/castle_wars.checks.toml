@@ -15,14 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "18842e5e9f"
-result = "ok"
-detail = "wiki Castle Wars revid 524664 (2011-05-20) line 15: released 13 December 2004, similar to Capture the flag, official worlds 15, 24, 52, 59 and 82 with 15 and 24 main worlds, high-level alchemy spectators. Line 17: voted most popular PvP activity in a poll in January 2009."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kbase-members"
 claim_hash = "087a36133f"
 result = "ok"
@@ -39,39 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "144bfdff62"
-result = "ok"
-detail = "wayback castle_wars capture 20110104001844 (2011-01-04) line 45: 'The Castle Wars Arena is located west of Yanille.' Line 46: ring of duelling teleports directly there; fairy ring to BKP, just south of Castle Wars; Ardougne Teleport and Watchtower Teleport get within walking distance."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-requirements"
-claim_hash = "6a54de8a47"
-result = "ok"
-detail = "wayback castle_wars capture 20110104001844 (2011-01-04) line 48: 'There are no requirements to join in - just turn up and choose a side! Make sure you are not wearing a helmet or cape, though.' Matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-recommended_items"
-claim_hash = "30e410f869"
-result = "ok"
-detail = "wayback castle_wars capture 20110104001844 (2011-01-04) lines 50-52: recommended armour, weaponry and potions; Castle Wars bracelet increases bandage potency; 'Note: Non-combat items are not allowed in the arena, e.g. food.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-game_interface"
-claim_hash = "8e083d5658"
-result = "ok"
-detail = "wayback-castle_wars, capture 20110104001844 (2011-01-04). Lines 122-145 match: overlay and multiple states, green = safe / red = sabotaged, yellow third state for a dropped flag (122); icon table Saradomin and Zamorak flag status Safe/Taken (126-131); main gate green health bar turning red (132-133); side door Locked/Unlocked (134-136); tunnel 1 and 2 Collapsed/Cleared (137-139); catapult Operational/Damaged (140-142); time remaining '-' '-' (143-145)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-class"
 claim_hash = "9a9274095d"
 result = "ok"
@@ -79,26 +38,68 @@ detail = "wiki Activities revid 517517 (2011-05-22), wiki-517517.txt: the 'Playe
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "18842e5e9f"
+result = "ok"
+detail = "wiki Castle Wars revid 524664 (2011-05-20, before build 2011-05-23), wikitext line 15: members-only, released 13 December 2004, similar to Capture the flag, official worlds 15, 24, 52, 59 and 82 with 15 and 24 the main worlds, high-level alchemy casters spectate. Line 17: In January 2009 voted most popular PvP activity in a poll. Numbers 13, 2004, 15, 24, 52, 59, 82, 2009 all found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-restrictions"
 claim_hash = "a7e40db4dc"
 result = "ok"
-detail = "wiki Castle Wars revid 524664 (2011-05-20), wiki-524664.txt 'Restrictions' section (line 50): line 53 gives combat items (potions, runes, armour except helmets/capes), the Castle Wars ticket rule, no food, bandages heal 10% max LP / cure poison / ~30% energy, no non-combat spells such as Alchemy. Line 55 gives arrows not returned, projectile pickup, Animal Magnetism/Lanthus/Ava's Device, runes not supplied. Line 59 gives the wrong-portal transformations (hare, sheep, imp), the rabbit/sheep/imp task and menu restrictions, the reversion when the game starts, and Void Knight Equipment counting as a Guthix symbol. Every sentence of the claim is in these lines."
+detail = "wiki Castle Wars revid 524664 (2011-05-20, before build 2011-05-23). Line 53: combat items allowed into waiting area, tickets may be brought in, food not allowed, bandages heal 10% of max LP, cure poison, approx 30% energy, non-combat spells (Alchemy) not usable. Line 55: arrows not returned unlike Duel Arena, projectiles left to player, Lanthus gives Ava's Device after Animal Magnetism, runes not supplied unlike Fist of Guthix. Line 59: god symbol/armour wrong-portal transforms (Saradomin hare, Guthix sheep, Zamorak imp), rabbit/sheep/imp cannot perform tasks or view menus other than chat/music/settings, normal again when waiting period elapses, Void Knight Equipment counts as Guthix symbol. Numbers 10 and 30 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "4e6d267a5a"
+result = "ok"
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04, before build 2011-05-23), full text line 45: 'The Castle Wars Arena is located west of Yanille.' Line 46: ring of duelling teleports directly there; fairy ring network to BKP, just south of Castle Wars; Ardougne Teleport and Watchtower Teleport get within walking distance. Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "ec6f75dcda"
+result = "ok"
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04), full text line 48: 'There are no requirements to join in - just turn up and choose a side! Make sure you are not wearing a helmet or cape, though.' Numbers: none in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-recommended_items"
+claim_hash = "f19438721a"
+result = "ok"
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04), full text lines 50-52: armour/weaponry/potions paragraph, Castle Wars bracelet increases bandage potency, 'Note: Non-combat items are not allowed in the arena, e.g. food.' Numbers: none in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-joining_a_match"
-claim_hash = "33194e01f6"
+claim_hash = "1d6ec291ed"
 result = "ok"
-detail = "Knowledge Base guide, wayback capture 20110104001844 (2011-01-04), wayback-castle_wars text: 'Joining a Match' lines 53-58 (waiting area, Lanthus/manual, red/blue/green portals and team assignment, god-item transformations to imp/rabbit/sheep, 20-minute matches with 5-minute intervals, message at top of screen); lines 61-62 (starting room bandages heal 100 LP/30% energy/cure poison, tinderbox, two-minute rule, team-only starting room); lines 63-64 (flag area); lines 65-88 (storeroom items table: bucket, climbing rope, barricade x10, explosive potion, toolkit, pickaxe, rock, flare, bandage, tinderbox); lines 91-92 (ground floor and routes); lines 107-120 (siege weapons, catapult, ballista ammo 100, platform directions). Wording matches the claim."
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04), full text lines 54-120 match the claim in order: lines 55-56 (Lanthus, manual, red/blue/green portals), 57 (god item form change: imp, rabbit, sheep), 58 (viewing orb; matches last twenty minutes, five minute interval), 61-62 (starting room; 100 life points, 30%, tinderbox; left within first two minutes), 64 (flag area), 66-88 (storeroom items table incl. barricades up to ten, toolkit, pickaxe, flare, bandage, tinderbox), 89-106 (maps, three entrances, three above-ground routes, two trapdoors, two ladders, four tunnels), 108 (catapult per team, eight ballista platforms), 111-114 (catapult on first floor), 118 (four parts, 100 ballista ammo, three or four directions), 119-120. Every number in the claim (twenty, five, two, 100, 30, ten, three, four, eight, two, first floor) is found in these lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-game_interface"
+claim_hash = "8f6ccb907f"
+result = "ok"
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04), full text lines 122-145: overlay description, green safe/red sabotaged, yellow dropped flag state, flag status Safe/Taken, main gate green-to-red health bar, side door Locked/Unlocked, tunnel icons Collapsed/Cleared, catapult Operational/Damaged, Time remaining icon. Numbers: none in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "fe039a7832"
+claim_hash = "d2fd3a50d0"
 result = "ok"
-detail = "Knowledge Base guide, wayback capture 20110104001844 (2011-01-04), wayback-castle_wars text lines 147-243: two tickets for a win, one for a tie; every ticket cost in the table matches (basic decorative 5/8/6/4/6, detailed 50/80/60/40/60, intricate 500/800/600/800/600, profound 650/1100/800/800/800, halos 300, faithful shield 200, team hood/cape 10, cape items 2, ballista parts 2, ballista ammo 4, potion sets 1). Footnotes 1-4 (+10/+15/+20/+25% damage, barricade/ballista bonuses, catapult/ballista immunity), *, ~, #, + and the potion-set contents match lines 232-242."
+detail = "wayback-castle_wars capture 20110104001844 (2011-01-04), full text lines 147-243 match the claim in order. Numbers checked against lines: twenty minutes (147); two tickets for winners, one for tie (147); ticket costs lines 151-225 (5, 8, 6, 4, 6, 50, 80, 60, 40, 60, 500, 800, 600, 800, 600, 650, 1100, 800, 800, 800, 300, 300, 300, 200, 10, 10, 10, 10, 2, 2, 2, 2, 2, 2, 2, 2, 4, 1, 1, 1); bonuses +10%, +15%, +10%, +20%, +10%, +25%, +10% (lines 232-235); cape thresholds 500, 1,000, 5,000 (line 237); 100 bits of ammo (line 238). Each number in the claim is found in these lines."
 checked = "2026-12-07"
 by = "haiku-5.5"

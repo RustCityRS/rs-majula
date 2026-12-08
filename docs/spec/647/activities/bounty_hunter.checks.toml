@@ -1,8 +1,16 @@
 [[checks]]
+fact = "wiki-intro"
+claim_hash = "c782fe9e3d"
+result = "ok"
+detail = "wiki-bounty_hunter revid 522983, 2011-04-01. Full text lines 2-13 match the claim: hatnote 'For the new Bounty Hunter worlds, see Bounty worlds'; P2P/F2P player-killing activity; released after the old player-killing removal, 'back in 10 December 2007'; 'On 6 May 2009 ... re-released as Bounty worlds'; entry rule; 'reduced the number of Bounty Hunter worlds'; 'As of 19 February 2008 ... special single ... PvP combat zone'; 'As of 27 February 2009, players are unable to play Bounty Hunter' (line 11, not in the shown lines); forums and front news post citation; 'On 25 March 2009, Mod Mark posted ... before it was changed on 10 December' with 'December of 2007 updates' and 'only difference being the drops' (line 13). Numbers in claim (10 December 2007, 6 May 2009, 19 February 2008, 27 February 2009, 25 March 2009, 10 December, 2007, 2009, 2008) all found in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "status-bounty_worlds_historical"
 claim_hash = "ebe1b75535"
 result = "ok"
-detail = "wiki-bounty_worlds_historical, revid 523000, 2011-04-24 (before build 2011-05-23). Line 1 is the hatnote 'For the former player-killing activity Bounty Hunter'; line 2 is {{Historical article|Bounty worlds}}, so the page is marked historical. Line 4 lead: Bounty Worlds (also called Bounty Hunter Worlds, BW or BH) were themed worlds where PvP is allowed in the Wilderness only; released 6 May 2009 as the re-work of Bounty Hunter; removed on 1 February 2011 as part of the Wilderness and Free Trade Vote. The claim is cut off at 'On ...' in the toml, so the text after that is not checked."
+detail = "wiki-bounty_worlds_historical revid 523000, 2011-04-24. Line 2 carries the {{Historical article|Bounty worlds}} template; line 1 hatnote 'For the former player-killing activity Bounty Hunter, see Bounty Hunter'; line 4: Bounty Worlds also called Bounty Hunter Worlds, BW or BH; PvP allowed in the Wilderness only; released 6 May 2009 as the re-work of Bounty Hunter, which replaced player-killing removed in the 10 December 2007 updates; 'on 1 February 2011, removed as part of the Wilderness and Free Trade Vote'. Numbers in the shown claim (6 May 2009, 10 December 2007, 1 February 2011) all found in source. Note: the claim ends with an elision 'On ...' that has no checkable content; judged only on the text shown."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -10,14 +18,6 @@ by = "haiku-5.5"
 fact = "status-bounty_hunter_historical"
 claim_hash = "828811e09d"
 result = "ok"
-detail = "wiki-bounty_hunter_historical, revid 522983, 2011-04-01 (before build 2011-05-23). Line 1 is {{Historical article|The Bounty Hunter activity|...}}, so the page is marked historical. Lines 2, 4 and 6 match the claim text: the hatnote 'For the new Bounty Hunter worlds, see Bounty worlds'; the BH lead (player-killing activity for P2P and F2P, released as replacement for old-style player killing, revamped since 10 December 2007); 6 May 2009 re-release as Bounty worlds; entry requires being in the designated area first. The claim is cut off at 'Jagex has ...' in the toml, so the text after that is not checked."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-intro"
-claim_hash = "c782fe9e3d"
-result = "ok"
-detail = "wiki Bounty Hunter (historical), revid 522983, dated 2011-04-01, before build 2011-05-23, so not source-late. Every sub-claim is in the full text file. 'For the new Bounty Hunter worlds, see Bounty worlds' is line 2. 'P2P and F2P player-killing activity', 'replacement for removal of old-style player killing' and 'revamped and modified... since 10 December 2007' are line 4. 'On 6 May 2009 re-released as Bounty worlds' and 'must be in the designated area prior to entering the world' are line 6. 'Jagex has reduced the number of worlds... condensed' and 'As of 19 February 2008... special single... PvP combat zone' are line 9. 'As of 27 February 2009, players are unable to play' and 'Jagex is fixing some bugs... forums and in the front news post' are line 11. 'On 25 March 2009, Mod Mark posted...', 'current wilderness levels', 'before it was changed on 10 December' and 'only difference being the drops' are line 13."
+detail = "wiki-bounty_hunter revid 522983, 2011-04-01. Line 1 carries the {{Historical article|The Bounty Hunter activity}} template. The claim text matches lines 2-9 of the full text: hatnote; BH as a player-killing activity for P2P and F2P; released as replacement for old player-killing, 'back in 10 December 2007'; line 6 '6 May 2009 ... re-released as Bounty worlds' and entry rule; line 9 'Jagex has reduced ...' (claim elided at 'Jagex has ...'). Numbers in the shown claim (10 December 2007, 6 May 2009, 2007, 2009) all found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

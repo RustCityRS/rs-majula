@@ -23,37 +23,12 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "c5bf7d804b"
-result = "ok"
-detail = "wiki Rogues' Den revid 550514 (2011-05-21) line 3: maze with traps and obstacles to a safe at the end; thieving used to open the safe; entry needs level 50 Agility and level 50 Thieving; 'It is also recommended that Auto retaliate is turned off when playing Rogues' Den.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-rewards"
-claim_hash = "c7588a47f0"
-result = "ok"
-detail = "wiki Rogues' Den revid 550514 (2011-05-21) lines 172-175 (Rewards section): Agility and Thieving XP based on maze progress; XP awarded on quit via gem or send-back, with only success and quitting showing the amount; Rogue Kit transforms into spade, chisel, rope or tinderbox, stackable; Full Rogue armour untradeable, storable in a Player-owned House, +26 to all Defence bonuses; trap chance of getting nothing. All match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kbase-members"
 claim_hash = "087a36133f"
 result = "ok"
 detail = "wayback capture 20110104020659 (2011-01-04) line 37: 'The Rogues' Den is only accessible to RuneScape Members . Please subscribe to get this feature.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-location"
-claim_hash = "7c4c4e8b38"
-result = "ok"
-detail = "wayback capture 20110104020659 (2011-01-04): line 46 (under the Toad and Chicken pub in Burthorpe; trapdoor behind the bar; first door leads to main/safe area); line 47 ('Here you will find three characters to talk to: Brian O'Richard, Martin Thwait and Emerald Benedict'); line 48 (Brian owns the maze, gives gem); line 49 (Martin owns Lost and Found, sells stethoscopes); line 50 (Emerald Benedict is a banker). All match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
 
 [[checks]]
 fact = "list-class"
@@ -63,26 +38,52 @@ detail = "wiki-activities-list revid 517517 (2011-05-22, before build 2011-05-23
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "c5bf7d804b"
+result = "ok"
+detail = "wiki Rogues' Den revid 550514 (2011-05-21), line 3 matches the claim: Activity, maze with traps and obstacles, safe at the end, thieving to open it, 'at least level 50 Agility and level 50 Thieving', Auto retaliate recommended off. Numbers 50 and 50 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-trivia"
 claim_hash = "d496fb606b"
 result = "ok"
-detail = "wiki-rogues_den revid 550514 (2011-05-21, before build). Under ==Trivia== (line 187), bullets at lines 188-195 match the claim point for point: Brian O'Richard/Crystal Maze text (188), Rogue armour in POH (189), Rogue kits (190), bank via Emerald Benedict (191), knob puzzle reverse order (192), saw-blade glitch 'fixed by Jagex' (193), fire light (194), bank for cooking (195). Wiki links were stripped in the comparison; the wording is otherwise identical."
+detail = "wiki Rogues' Den revid 550514 (2011-05-21), lines 188-195 match each bullet: Brian O'Richard/Richard O'Brien/harmonica/Mummsie, Rogue armour storable in player-owned houses, Rogue kits, banking via Emerald Benedict, knob puzzle reverse order with 'usually only 3 moves' (line 192), saw-blade glitch fixed by Jagex, fire lighting under Emerald Benedict, bank used for cooking. Number 3 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "e933465a57"
+result = "ok"
+detail = "wiki Rogues' Den revid 550514 (2011-05-21, before build 2011-05-23). Lines 172-175 match each sentence. Numbers: 26 is stated at line 174 ('They add +26 to all Defence bonuses'), confirmed in the full text. Per-piece Defence values at lines 178-182 (mask +5, body +10, trousers +7, gloves +2, boots +2) also sum to 26. No other numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "20d5d1a2a8"
+result = "ok"
+detail = "wayback capture 20110104020659 (2011-01-04, before build 2011-05-23). Line 45 'Map of Burthorpe'; line 46 pub/trapdoor/main-safe area; line 47 'Here you will find three characters to talk to: Brian O'Richard, Martin Thwait and Emerald Benedict' (not in the best-match lines; found in the full text); line 48 Brian owner and gem; line 49 Martin Lost and Found, stethoscopes, Thieving - Extra Features page; line 50 Emerald Benedict banker. Number: 'three' matches line 47."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements"
-claim_hash = "e3a6dc2a82"
+claim_hash = "06536ea133"
 result = "ok"
-detail = "wayback capture 20110104020659 (2011-01-04, before build). Requirements lines 52-53: 'at least 50 Agility and 50 Thieving' and '80 Thieving is necessary' match. The rest of the claim is the guide body in other sections (Introduction, The Maze, Thieving Obstacles, Puzzle Doors, guards, safes), at lines 55-87, and each sentence matches its line (e.g. 59 grill/gem/banker, 62 point drain, 65-73 Agility obstacles, 75-79 Thieving obstacles and 80-level lock, 81-82 puzzle doors, 83 failure, 85 flash powder, 87 safe). The claim's 'Requirements' label covers only lines 52-53; the rest sits under other headings of the same guide."
+detail = "wayback capture 20110104020659 (2011-01-04, before build 2011-05-23). Lines 52-63 match the requirements, introduction, maze and viewing-area text. Agility obstacles match lines 65-73: contortion bars 5 (l.65), pendulum 3 (l.66), log 4 (l.67), blade jump 3 (l.68), ledge 4 with 7 on a later ledge (l.69), blade jump 3 (l.70), sawblade 3 (l.71), instant-fail blades (l.72-73). Thieving obstacles match lines 75-79: floor traps and walls 1 point each (l.75-78), level 80 Thieving shortcut (l.79), lock pick 10 points (l.79). Puzzle doors (l.81-82), fail/teleport and XP kept (l.83), guards (l.84), flash powder (l.85), safes (l.86-87). Numbers checked: 50, 50, 80, 5, 3, 4, 3, 4, 7, 3, 3, 1, 1, 1, 1, 80, 10 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "1cb99386f0"
+claim_hash = "1705f9a0fe"
 result = "ok"
-detail = "wayback capture 20110104020659 (2011-01-04, before build). Rewards text matches lines 89-91 (teleport/XP, fail-final-safe warning, rogue armour untradable with Defence stats) and 171-172 (rogue kit: spade, chisel, rope, tinderbox). The armour table matches lines 96-170: mask (+5 x5 at 102-106, N/A), top (+10 x5 at 117-121, +5 at 122, N/A), trousers (+7 x5 at 132-136, N/A), gloves (+2 x6 at 147-152, N/A), boots (+2 x5 at 162-166, N/A). Attack columns are all +0."
+detail = "wayback capture 20110104020659 (2011-01-04, before build 2011-05-23). Lines 89-91: teleported out and congratulated by Brian (l.89), XP in Thieving and Agility rising with progress (l.89), final safe can give no loot and persistence (l.90), rogue armour untradable and Defence-only stats (l.91). Armour table lines 96-170 match claim numbers for mask (0x5, 5x5, 0x3, N/A), top (0x5, 10x5, 5, 0, 0, N/A), trousers (0x5, 7x5, 0x3, N/A), gloves (0x5, 2x5, 2, 0, 0, N/A), boots (0x5, 2x5, 0x3, N/A). Rogue kit stackable (l.171) and spade/chisel/rope/tinderbox (l.172)."
 checked = "2026-12-07"
 by = "haiku-5.5"

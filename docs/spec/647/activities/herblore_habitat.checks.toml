@@ -15,22 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "da2bde98e3"
-result = "ok"
-detail = "wiki Herblore Habitat revid 536973 (2011-05-19), line 3: text matches the claim, including members activity, release 24 November 2010, south-east Karamja, Jade vine, Papa Mambo, Farming and Construction, Hunter, and Juju potions with Herblore."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-requirements"
-claim_hash = "152b06b226"
-result = "ok"
-detail = "wiki Herblore Habitat revid 536973 (2011-05-19), line 6: the 'Requirements' text matches the claim (54 Farming/70 Hunter/54 Herblore minimum; 80 Farming/81 Hunter/75 Herblore/55 Agility highest; Construction 80 or payment, 56 recommended; tool leprechaun; no quest requirements). Line 624 is consistent with 55 Agility, 81 Hunter, 77 Farming, 54 Herblore, 80 Construction optional."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-rewards"
 claim_hash = "2b6466d61d"
 result = "ok"
@@ -39,17 +23,33 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-weekly_experience"
-claim_hash = "5292db7747"
-result = "ok"
-detail = "wiki Herblore Habitat revid 536973 (2011-05-19): line 610 covers one-of-each-jadinko reward, Wednesday 00:00 UTC reset matching penguin's and the circus' (italicised in line 610 of the full text), and the farming/hunter/herblore choice at twice the shattered heart rocks XP. Line 612 covers the God jadinko bonus at 50% and the 'Papa Mamba' message and claim-after-10 wording. Line 614 gives 'Experience = 2x^2 - 4x + 200, where x is the skill level'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "list-class"
 claim_hash = "03b6f1d7f1"
 result = "ok"
 detail = "wiki-activities-list, revid 517517 (2011-05-22, before build date 2011-05-23). The 'not recognised as official activities by Jagex' table (full text lines 206-217) has the row '[[Herblore Habitat]] (m) | Safe | Farming, Herblore, Hunter | Farm and make potions to enable you hunt Jadinko's.' The classification cell reads 'Safe'. Lines 206 and 13 of the best-match list agree with the section heading and the Safe definition."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "da2bde98e3"
+result = "ok"
+detail = "wiki-herblore_habitat revid 536973 (2011-05-19, before build 2011-05-23), line 3: 'released on 24 November 2010', 'members activity', south-east Karamja, Jade vine grown by Papa Mambo, Farming and Construction, Jadinkos caught with Hunter for their vines, Juju potions with Herblore. Numbers in claim: 24 (November), 2010; both present in line 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "152b06b226"
+result = "ok"
+detail = "wiki-herblore_habitat revid 536973 (2011-05-19, before build 2011-05-23), section 'Requirements', line 6: 54 Farming, 70 Hunter, 54 Herblore minimum; 80 Farming, 81 Hunter, 75 Herblore, 55 Agility highest; Construction 80 required (avoidable by cash or assistance); at least 56 Construction recommended; money, hatchet and farming tools in a tool leprechaun; no quest requirements. Numbers in claim: 54, 70, 54, 80, 81, 75, 55, 80, 56; all present in line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weekly_experience"
+claim_hash = "5292db7747"
+result = "ok"
+detail = "wiki-herblore_habitat revid 536973 (2011-05-19, before build 2011-05-23), section 'Weekly experience': line 610 (regular reward, reset 'Wednesday 00:00 UTC' same as penguin's and circus', farming/hunter/herblore choice, twice the shattered heart rocks xp); line 612 (God jadinko reward at 50% of regular, God-before-regular case, 'all 10 regular jadinkos'). The formula 'Experience = 2x^2 - 4x + 200, where x is the skill level' is in line 614 of the full text, not in the lines shown. Numbers in claim: 00:00 UTC, 50%, 10, 2, 4, 200, x^2; all present in lines 610, 612, 614."
 checked = "2026-12-07"
 by = "haiku-5.5"

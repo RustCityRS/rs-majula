@@ -23,26 +23,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-location"
-claim_hash = "bfd191a881"
-result = "ok"
-detail = "wiki Impetuous Impulses revid 537808 (2011-05-22) line 27 (section 'Location') matches the claim exactly: stable Zanaris portal, random wheat-field portals, Wandering impling, farmer's affinity for 30 minutes, implings' wander radius. Full source opened."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-world_hopping"
 claim_hash = "d93772562f"
 result = "ok"
 detail = "wiki Impetuous Impulses revid 537808 (2011-05-22) lines 116-119 (section 'World Hopping') match the claim exactly. Full source opened."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-rewards"
-claim_hash = "e6c06713cf"
-result = "ok"
-detail = "wiki Impetuous Impulses revid 537808 (2011-05-22): line 126 and line 144 match the text; the Elnock's Exchange table lines 130-142 matches all four rows (3 Baby, 2 Young, 1 Gourmet -> Imp repellent; 3 Gourmet, 2 Earth, 1 Essence -> Magic butterfly net; 3 Essence, 2 Eclectic, 1 Nature -> Jar Generator; 1 Any impling type -> 3 Impling jars). Full source opened."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -55,43 +39,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "5ee2c2dfd0"
-result = "ok"
-detail = "wayback-impetuous_impulses capture 20110103223206 (2011-01-03, before build). Full text line 46: 'There is a permanent crop circle in Zanaris. To gain access to this portal you must have reached a certain point in the Lost City quest.' Lines 47-48 match the random crop circle, 'Centre of crop circle', 30-minute farming affinity and wander/net/jars/barehanded sentences."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-the_implings"
-claim_hash = "e698bbde28"
-result = "ok"
-detail = "wayback-impetuous_impulses capture 20110103223206 (2011-01-03, before build). Lines 86-152 match the maze/world experience table row for row (Baby 17/20/25 through Kingly 91/434/617) and the note 'You can only catch pirate implings if you have completed Rocking Out' (line 152)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-class"
 claim_hash = "d232a9891f"
 result = "ok"
 detail = "wiki Activities revid 517517 (2011-05-22), section ==Skill==, table row 'Impetuous Impulses (m)' (line 157-159): activity classification column reads 'Depends on area'; skill column reads Hunter. Header column '!Activity classification' at line 111."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-intro"
-claim_hash = "fc6a9dcb05"
-result = "ok"
-detail = "wiki Impetuous Impulses revid 537808 (2011-05-22), lines 1, 3, 5. Line 1: solo activity released on 11 June 2007; Hunter captures Implings; track to Puro-Puro via crop circle portals or search RuneScape; 'Safe' activity when going to Puro-Puro, not die unless poisoned before starting; high Hunter, Strength, Agility, Thieving required for greater success. Line 3: Magic box denies entrance with the quoted chatbox message. Line 5: Mod Maylea development diary 28 October 2009, update 22 February 2010 with Spirit, Zombie, Kingly and more XP. All sentences match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-strategy"
-claim_hash = "0e7e9fc95d"
-result = "ok"
-detail = "wiki Impetuous Impulses revid 537808 (2011-05-22), ==Strategy== lines 83, 85, 87, 89, 91, 93. Line 83: popular for high Hunters, crowded 4 P.M.-10 P.M. EST weekdays, off-peak more profitable, advice to play off-peak. Line 85: pan camera down, third path from wall, turn 90 degrees at corner. Line 87: maximise run energy, spottier cape, boots of lightness, Penance gloves, energy potions, strange fruit, Explorer's ring, Spa salt-water bath in Oo'glog 10-15 minutes requiring As a First Resort..., Rest, Agility lowers run energy decrease and speeds recharge. Line 89: Bind, Snare, Entangle; brief immunity after release. Line 91: pre-update double catch now nearly impossible (underlined), bind impling for a friend. Line 93: two strategies, over a million per hour at Hunter 83+, largely luck-based, dry spells. All sentences match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -103,26 +54,76 @@ detail = "wiki Impetuous Impulses revid 537808 (2011-05-22), ===One World=== bul
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "fc6a9dcb05"
+result = "ok"
+detail = "wiki revid 537808, 2011-05-22 (before build 2011-05-23). Wikitext lines 1, 3, 5 match the claim. Numbers in claim: 11 June 2007, 28 October 2009, 22 February 2010, three (new implings). All found in lines 1 and 5. Line 3 has the Magic box message text, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-location"
+claim_hash = "bfd191a881"
+result = "ok"
+detail = "wiki revid 537808, 2011-05-22 (before build 2011-05-23). Wikitext line 27 matches the claim word for word. Numbers in claim: 30 (minutes, farmer's affinity). Found in line 27."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-strategy"
+claim_hash = "0e7e9fc95d"
+result = "ok"
+detail = "wiki revid 537808, 2011-05-22 (before build 2011-05-23). Wikitext lines 83, 85, 87, 89, 91, 93 together match every sentence of the claim. Numbers in claim: 4:00 P.M., 10:00 P.M., third path (line 85), 90 degrees (line 85), 10 and 15 minutes (line 87), 2 players (line 91), Hunter level 83 (line 93), over a million (line 93). All found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "e6c06713cf"
+result = "ok"
+detail = "wiki revid 537808, 2011-05-22 (before build 2011-05-23). Lines 126 and 144 match the claim. The Elnock's Exchange table (lines 130-142) matches: 3 Baby, 2 Young, 1 Gourmet = Imp repellent; 3 Gourmet, 2 Earth, 1 Essence = Magic butterfly net; 3 Essence, 2 Eclectic, 1 Nature = Jar Generator; 1 Any impling type = 3 Impling jars. Numbers in claim: 3, 2, 1, 3, 2, 1, 3, 2, 1, 1, 3. All found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "59fc449abc"
+result = "ok"
+detail = "wayback http://www.runescape.com/kbase/guid/impetuous_impulses, capture 20110103223206 (2011-01-03, before build 2011-05-23). Full page text lines 44-48 match the claim: two ways to find portals (line 45); permanent crop circle in Zanaris needing a point in Lost City (line 46); random wheat-field crop circles with 'Centre of crop circle' option, reappearing elsewhere, farming affinity boost and faster wheat passage for thirty minutes after arriving outside Zanaris (line 47); implings outside Puro-Puro caught with net/jars or barehanded (line 48). Numbers: 'two' (ways), 'thirty' (minutes). Both found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "kbase-requirements"
-claim_hash = "aab15a49eb"
+claim_hash = "6ff4df5574"
 result = "ok"
-detail = "Knowledge Base guide wayback capture 20110103223206 (2011-01-03), ==Requirements== lines 50-53: 50 Hunter level 17 to capture implings, higher Hunter more types; 51 Strength advantage pushing through magical wheat in the maze; 52 higher Thieving prevents imp defenders freeing trapped implings, higher Agility captures barehanded outside Puro-Puro; 53 useful to have completed Lost City for guaranteed access to Puro-Puro. All sentences match."
+detail = "wayback http://www.runescape.com/kbase/guid/impetuous_impulses, capture 20110103223206 (2011-01-03, before build 2011-05-23). Lines 50-53 match: Hunter level of 17 to capture implings (line 50); higher Hunter level unlocks more impling types (line 50); Strength helps push through wheat/chase in maze (line 51); higher Thieving stops imp defenders freeing implings, higher Agility helps barehanded capture outside Puro-Puro (line 52); completing Lost City gives guaranteed access to Puro-Puro (line 53). Numbers: 17 (line 50) matches claim 17."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "012c52c458"
+claim_hash = "201141abda"
 result = "ok"
-detail = "Knowledge Base guide wayback capture 20110103223206 (2011-01-03), ==Recommended Items== line 55: no equipment needed, supplied by Elnock Inquisitor; butterfly jars useful in case of running out of magical impling jars; outside Puro-Puro jars and net not needed but easier with them (travel tires implings); barehanded gets easier with Agility. Claim text matches line 55 verbatim."
+detail = "wayback http://www.runescape.com/kbase/guid/impetuous_impulses, capture 20110103223206 (2011-01-03, before build 2011-05-23). Full page text lines 55-84 match the claim, including: no equipment needed, supplied by Elnock Inquisitor (line 55); Elnock's ten jars per day and storage of up to 127 jars (line 59); no time limit (line 60); push-through magical wheat with the 'Push-through Magical wheat' option and an empty minimap (lines 62-63); capture needs empty impling jar plus butterfly net (normal or magical) (line 65); claiming rewards by clicking the jar, Spirit summoning-charm exception (line 66); imps pick pockets, imp repellent, one minute after repellent turn-away, two minutes after a steal or failed steal (lines 68-69); crop circle in the centre returns you (line 70); implings in RuneScape, catch without jar or net, impling jars from butterfly jars with refined imp repellent (lines 72-74); anchovy oil from 8 anchovies, sieve from the Chemist, flowers from Farming or mithril seeds, lamp oil still in Rimmington, butterfly jar on still gives impling jar (lines 75-79). Numbers: ten (line 59), 127 (line 59), 8 (line 75), one minute (line 69), two minutes (line 69). All found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-the_implings"
+claim_hash = "7c5c1aa03f"
+result = "ok"
+detail = "wayback http://www.runescape.com/kbase/guid/impetuous_impulses, capture 20110103223206 (2011-01-03, before build 2011-05-23). Table lines 96-152 match every row (level / maze xp / world xp): Baby 17/20/25; Young 22/48/65; Gourmet 28/82/113; Earth 36/126/177; Essence 42/160/225; Eclectic 50/205/289; Spirit 54/227/321; Nature 58/250/353; Magpie 65/289/409; Ninja 74/339/481; Pirate 76/350/497; Dragon 83/390/553; Zombie 87/412/585; Kingly 91/434/617. Note at line 86 on maze vs world xp, and footnote at line 152 that pirate implings need Rocking Out completed. Numbers: all 42 table values checked against lines 97-151 and match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "fbb9035e2f"
+claim_hash = "0069c1713b"
 result = "ok"
-detail = "Knowledge Base guide wayback capture 20110103223206 (2011-01-03), ==Rewards== lines 154-162: 154 trade with Elnock via right-click 'Trade' and trade window; 155 any captured impling for 3 jars or combinations; 156 3 baby + 2 young + 1 gourmet = imp repellent; 157 3 gourmet + 2 earth + 1 essence = magic butterfly net; 158 3 essence + 2 eclectic + 1 nature = jar generator; 159 imp repellent reduces imp defenders rescuing; 160 magic butterfly nets increase netting success; 161 jar generators give free jars, limited charges, disappear when exhausted, trade Elnock for another; 162 looting: baby impling bowstring, gourmet food, nature seeds, dragon arrow components, Kingly clothing. All sentences match."
+detail = "wayback http://www.runescape.com/kbase/guid/impetuous_impulses, capture 20110103223206 (2011-01-03, before build 2011-05-23). Lines 154-162 match: trade via right-click 'Trade' (line 154); any captured impling for 3 jars (line 155); combinations at lines 156-158: 3 baby + 2 young + 1 gourmet = imp repellent; 3 gourmet + 2 earth + 1 essence = magic butterfly net; 3 essence + 2 eclectic + 1 nature = jar generator; imp repellent and magic butterfly net effects (lines 159-160); jar generator free jars, limited charges, trade with Elnock for another (line 161); loot carry types incl. baby bowstring, gourmet food, nature seeds, dragon arrow components, kingly clothing (line 162). Numbers: 3 jars (155), 3/2/1 combination counts (156-158), all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

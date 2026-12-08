@@ -47,10 +47,10 @@ status = "settled"
 [[facts]]
 id = "engine-multiway"
 section = "areas"
-claim = "Engine references to multiway: none."
+claim = "Engine references to multiway: rs-engine/src/active_player.rs:958, rs-engine/src/active_player.rs:961, rs-engine/src/active_player.rs:962, rs-engine/src/active_player.rs:1001, rs-engine/src/phases/npc.rs:743."
 status = "unknown"
 needs = "Not a 2011 claim: pointer for the build waves."
-impl = "IMPL GAP: engine does not read multiway zones"
+impl = "rs-engine/src/active_player.rs:958"
 sources = []
 
 [[interactions]]
@@ -81,6 +81,6 @@ element = "area:multiway"
 action = "walk into a multi-combat zone"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "our zones are not marked: the engine has no per-tile multiway data, only the [area,multiway] trigger"
+impl = "rs-engine/src/active_player.rs:958"
 needs = "Which map squares 2011 marked multi-combat (wiki Multicombat area page list, recording)."
 sources = []

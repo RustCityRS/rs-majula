@@ -31,14 +31,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-rewards"
-claim_hash = "df577a746d"
-result = "ok"
-detail = "wiki Shades of Mort'ton (activity) revid 553027 (2011-05-17): line 9 covers sacred oil sale value, Vyre corpses at the Columbarium (Legacy of Seergaze) and Serum 207 to 208 at the temple; line 11 covers Crafting/Prayer/Firemaking XP, Combat and Herblore XP, clue scrolls from shade keys, 12 XP/s with flamtaer hammer, and the quest requirement; line 13 covers the shade key as the intended primary reward and unlocking catacomb chests."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "kbase-members"
 claim_hash = "087a36133f"
 result = "ok"
@@ -64,49 +56,58 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-mort_ton_notes"
-claim_hash = "a7c00ce784"
+fact = "wiki-rewards"
+claim_hash = "df577a746d"
 result = "ok"
-detail = "wiki Shades of Mort'ton (activity) revid 553027 (2011-05-17, before build). Full text: line 21 requires Priest in Peril and Shades of Mort'ton; line 23 says Nature Spirit need not be completed and gives the southern morytania route (east swamp, wall of weeds, winding path, no monks gate); line 25 names Fairytale II and In Aid of the Myreque as easier access; line 27 recommends Serum 208 on Razmire and Ulsquire and completing In Aid of the Myreque for the Burgh de Rott bank; line 29 says the official world is world 88 (also line 3 caption)."
+detail = "wiki Shades of Mort'ton (activity), revid 553027, 2011-05-17 (before build 2011-05-23). wiki-553027.txt lines 9 (sacred oil sells high, cremating, Vyre corpses/Columbarium/Legacy of Seergaze, Serum 207 to 208), 11 (Crafting/Prayer/Firemaking, possibly Combat/Herblore, clue scrolls, cheapest large Crafting by temple repair, around 12 xp/sec with flamtaer hammer, quest required), 13 (shade key is primary reward, unlocks chests, see unlocking chests). Numbers in claim: 207, 208, 12 (all match source)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "d0f03ec040"
+fact = "wiki-mort_ton_notes"
+claim_hash = "a7c00ce784"
 result = "ok"
-detail = "Wayback capture 20110104002246 (2011-01-04, before build), page text lines 44-54: Priest In Peril to enter Morytania; head west out of Canifis and south-west to the gate passable with Nature Spirit completed or started; run south past ghasts to a wooden bridge, then the winding path to Mort'ton (lines 45-46). Shortcut after In Search of the Myreque and Priest In Peril: trapdoor behind Hair of the Dog tavern, Myreque hideout, underground passage, large wooden doors into Mort Myre Swamp (line 51); south to wooden bridge, climb tree, 'Climb down' option, boat to East of Mort'ton free, 10 gp to Cyreg Paddlehorn for return (lines 52-53); blessed silver sickle and pouch note (line 54)."
+detail = "wiki Shades of Mort'ton (activity), revid 553027, 2011-05-17 (before build 2011-05-23). wiki-553027.txt line 21 (requires Priest in Peril and Shades of Mort'ton), 23 (Nature Spirit not required, roundabout route, wall of weeds, no monks gate), 25 (Fairytale II and In Aid of the Myreque shortcuts), 27 (Serum 208 on Razmire and Ulsquire, In Aid of the Myreque recommended, Burgh de Rott bank), 29 (official world is world 88). Numbers in claim: 208, 88 (both match source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "020b3e9dcd"
+result = "ok"
+detail = "wayback capture 20110104002246 (2011-01-04, before build 2011-05-23), full text lines 45-54. Every sentence matches, including the 'Normal route' / 'Myreque shortcut route' / 'Shortcut' headings, the Priest In Peril and In Search of the Myreque quest requirements, the trapdoor/Hair of the Dog route, the ghast warning and the boat. Numbers in claim: 10 (gold pieces to Cyreg Paddlehorn, line 53), matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements"
-claim_hash = "e13da72f43"
+claim_hash = "82d78ace3a"
 result = "ok"
-detail = "Wayback capture 20110104002246 (2011-01-04, before build), page text line 56: 'You will need to have completed the Shades of Mort'ton Quest.'"
+detail = "wayback capture 20110104002246 (2011-01-04), full text line 56: 'You will need to have completed the Shades of Mort'ton Quest .' Matches exactly. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "cade69994f"
+claim_hash = "a2e41679fd"
 result = "ok"
-detail = "Wayback capture 20110104002246 (2011-01-04, before build), page text lines 58-90: nearest bank in Canifis and Burgh de Rott bank for In Aid of the Myreque (line 58); pyre-log resource table (lines 59-83): Hammer from most general stores (one hammer), olive oil from Razmire's General Store, swamp paste from Razmire's Builders' Store (at least 20; swamp tar and flour alternative south of Lumbridge), limestone mined west of the Monk of Zamorak Temple (around 5), limestone bricks (around 5), beams (around 5), flamtaer hammer note; buying via Razmire with permanent or temporary serum (lines 84-85); temple in north-east corner, Sanctity above 10% to light the altar, olive oil to sacred oil (lines 86-89); Sanctity from defending and loar kills, salve amulet note (line 90)."
+detail = "wayback capture 20110104002246 (2011-01-04), full text lines 58-90. All sentences and table rows match, including the Razmire shop items, the swamp paste recipe, the temple rebuilding steps and the Holy Fire Altar sacred oil step. Numbers in claim: 20 ('Take at least 20', line 71), 5 ('Take around 5', lines 75, 79, 82), 10% Sanctity (line 89). All found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-the_shades"
-claim_hash = "cd57153359"
+claim_hash = "d04bedb50e"
 result = "ok"
-detail = "Wayback capture 20110104002246 (2011-01-04, before build), page text lines 91-132 and 255 onward: shade table loar 40 all over Mort'ton, phrin 60 small room on entering the tomb, riyl 80 behind steel door, asyn 100 large area behind black door, fiyr 120 behind silver door (lines 96-110); bronze key from cremating a level 40 loar (line 111); doors bronze/iron/silver/black (lines 112-115); tinderbox, sacred oil at Sanctity above 10%, pyre logs, shade remains (lines 119-130); 10 Firemaking XP for making pyre logs (line 132). Burning table lines 140-255 match the claim's doses, levels, shade types and XP values for every log type; prayer XP table lines 196-255 matches every cell."
+detail = "wayback capture 20110104002246 (2011-01-04), full text lines 92-255. Prose and tomb locations match (lines 98-110), door list (lines 112-115), sacred oil, pyre log and shade remains rows (lines 122-129), and the 10 Firemaking XP line (line 132). Numbers in claim: combat levels 40/60/80/100/120 (lines 97, 100, 103, 106, 109); level 40 loar key (line 111); 10% Sanctity (line 123); 10 Firemaking XP (line 132). Every row of the firemaking table (lines 141-189) and the prayer table (lines 197-255) matches cell for cell: wood level, doses, shade list, firemaking xp, and per-shade prayer xp."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "9102f0d0fb"
+claim_hash = "d7da999824"
 result = "ok"
-detail = "Wayback capture 20110104002246 (2011-01-04, before build), page text lines 257-282: shade key or coins after cremation and tomb access (line 257); possible loot lists for Bronze (line 260), Steel (262), Black (264), Silver (266) match the claim word for word; fine cloth text (268-269) and splitbark armour text (271-273) match; splitbark stats table (lines 282-377) matches every row, including helm, body, legs, gauntlets and boots values, and the bark note (378)."
+detail = "wayback capture 20110104002246 (2011-01-04), full text lines 257-378. Rewards prose (line 257), Bronze/Steel/Black/Silver loot lists (lines 260, 262, 264, 266), fine cloth text (lines 268-269), splitbark prose (lines 271-273) and all five splitbark stat rows (lines 282-377) match. Numbers in claim: clue levels 1/2/3 (lines 260, 262, 264, 266); Defence 40 and Magic 40 (line 273); prices 6,000gp, 37,000gp, 32,000gp, 1000gp (lines 285, 305, 325, 345, 363); bark and fine cloth counts 2/2, 4/4, 3/3, 1/1, 1/1 (lines 283-363); bonus values (lines 286-376); 3%/1%/0%, 6%/3%/0%, 4%/2%/0%, 1%, 0%, 1%/0% (lines 299-301, 319-321, 339-341). All found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

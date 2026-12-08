@@ -23,14 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-intro"
-claim_hash = "494fe34c98"
-result = "ok"
-detail = "wiki Stealing Creation revid 555284 (2011-05-20): line 7 'The official worlds for Stealing Creation are 158 and 164.'; line 9 'The unofficial world for Anti - Fighting Stealing Creation games are 99.'; line 11 safe activity / no items / bank deposit box adjacent to entrance; line 13 'Warning: On death ... keep the highest-valued clay item. No gravestones spawn in the activity.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-location"
 claim_hash = "35e2336099"
 result = "ok"
@@ -43,38 +35,6 @@ fact = "wiki-requirements"
 claim_hash = "9c2fcfe12b"
 result = "ok"
 detail = "wiki Stealing Creation revid 555284 (2011-05-20): line 25 'This activity is only available to members.'; line 26 'Currently, the activity can be played in any members world.'; line 27 'The player is not allowed to bring any items or worn equipment into the activity; all items are provided and made in-game.'; line 28 'There are no level requirements to participate.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-clay_item_requirements"
-claim_hash = "21cf7c3c1a"
-result = "ok"
-detail = "wiki Stealing Creation revid 555284 (2011-05-20), lines 31-35 under '===Clay/Item requirements===': class 1 usable by anyone; class 2 needs level 20; class 3 needs level 40; class 4 needs level 60; class 5 needs level 80, each 'in the relevant skill to be collected/transformed/wielded'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-gameplay"
-claim_hash = "5201a194c0"
-result = "ok"
-detail = "wiki Stealing Creation revid 555284 (2011-05-20), line 127: goal is to gain as many points as possible; two teams (blue and red, by cape colour); winning team granted a 10% point bonus; sacred clay processed into items, deposited at base for points. Line 129: players can group with clans or others; activity benefits all player types; higher-levelled players have a definite advantage."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-rewards"
-claim_hash = "c26c80f7df"
-result = "ok"
-detail = "wiki Stealing Creation revid 555284 (2011-05-20), lines 146-176 table: 0-19,999 = 1 per 1,000 points (rounded down); 20,000-21,999 = 20; 22,000-25,999 = 21; 26,000-33,999 = 22; 34,000-49,999 = 23; 50,000-81,999 = 24; 82,000-145,999 = 25; 146,000+ = 26. Line 178: Volatile tool, Proto-tool, Sacred Clay Armour and Weapons purchasable; rewards lose charges and crumble, except Sacred Clay Armour which runs out of charges."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-trivia"
-claim_hash = "e7836f8e2a"
-result = "ok"
-detail = "wiki-stealing_creation revid 555284 (2011-05-20, before build 2011-05-23). Trivia lines 181-184 state the claim: Thieving and combat XP possible at first release, then removed; kill counted in next game if game ends before death animation finishes; Items Kept on Death shows skulled with no visible skull; reward items look like class 5 items."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -95,15 +55,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-location"
-claim_hash = "d3b9c9636f"
-result = "ok"
-detail = "wayback capture 20110104002323 (2011-01-04, before build). Lines 47-49: mystics' camp just south of the volcano, games necklace teleport; alternatively a walk through the lower Wilderness from Edgeville or Varrock; revenants may attack, so pack valuables in the bank."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-class"
 claim_hash = "502f941d15"
 result = "ok"
@@ -112,25 +63,74 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "kbase-requirements"
-claim_hash = "ec002d3aa0"
+fact = "wiki-intro"
+claim_hash = "494fe34c98"
 result = "ok"
-detail = "wayback capture 20110104002323 (2011-01-04, before build). Lines 51-52 state both sentences: 'There are no specific requirements to play Stealing Creation - regardless of your levels, you can help your team be victorious! Of course, because this is a skill- and combat-based activity, having higher levels across a number of skills will be advantageous.' and 'Note that you will not earn any experience for anything you do in a game of Stealing Creation.'"
+detail = "wiki revid 555284 (2011-05-20), full text lines 7-13: 'official worlds ... are 158 and 164' (l.7); 'unofficial world for Anti - Fighting Stealing Creation games are 99' (l.9); safe activity, no items brought, bank deposit box at entrance (l.11); death loses items except with Protect Item, keep highest-valued clay item, no gravestones (l.13). Numbers checked: 158, 164, 99 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-clay_item_requirements"
+claim_hash = "21cf7c3c1a"
+result = "ok"
+detail = "wiki revid 555284 (2011-05-20), full text lines 30-35, section 'Clay/Item requirements': class 1 anyone (l.31); class 2 level 20 (l.32); class 3 level 40 (l.33); class 4 level 60 (l.34); class 5 level 80 (l.35). Numbers checked: 20, 40, 60, 80 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-gameplay"
+claim_hash = "5201a194c0"
+result = "ok"
+detail = "wiki revid 555284 (2011-05-20), full text lines 127-129, section 'Gameplay': two teams, blue and red capes; winning team granted 10% point bonus (l.127); sacred clay 'building blocks used by gods to create worlds' (l.127); clans / group play, benefits all player types, higher levels have definite advantage (l.129). Numbers checked: 10% matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "c26c80f7df"
+result = "ok"
+detail = "wiki revid 555284 (2011-05-20), full text lines 146-178: table rows 0-19,999 = 1 per 1,000 (rounded down) (l.151-154); 20,000-21,999 = 20; 22,000-25,999 = 21; 26,000-33,999 = 22; 34,000-49,999 = 23; 50,000-81,999 = 24; 82,000-145,999 = 25; 146,000+ = 26 (l.155-175). Paragraph l.178: Volatile Tool, Proto-tool, Sacred Clay Armour and Weapons; rewards lose charges and crumble, Sacred Clay Armour runs out of charges. Numbers checked: 0, 19,999, 1, 1,000, 20,000, 21,999, 20, 22,000, 25,999, 21, 26,000, 33,999, 22, 34,000, 49,999, 23, 50,000, 81,999, 24, 82,000, 145,999, 25, 146,000, 26 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia"
+claim_hash = "e7836f8e2a"
+result = "ok"
+detail = "wiki revid 555284 (2011-05-20), full text lines 181-184, section 'Trivia': Thieving and combat XP once possible, then removed (l.181); kill counted in next game if game ends before death animation (l.182); Items Kept on Death shows skulled with no skull visible (l.183); reward items look similar to class 5 items (l.184). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "3ecae924b3"
+result = "ok"
+detail = "wayback-stealing_creation capture 20110104002323 (2011-01-04, before build 2011-05-23). Lines 47-49 match: 'just south of the volcano... games necklace teleport'; 'brisk walk through the lower reaches of the Wilderness from either Edgeville or Varrock'; 'attacked by revenants... pack any valuables safely in your bank'. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "d1ee142727"
+result = "ok"
+detail = "wayback-stealing_creation capture 20110104002323 (2011-01-04, before build 2011-05-23). Lines 51-52 match: 'no specific requirements... regardless of your levels'; 'skill- and combat-based activity, having higher levels... advantageous'; 'will not earn any experience'. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-requirements-recommended_item"
-claim_hash = "061fa92662"
+claim_hash = "f979c1e23b"
 result = "ok"
-detail = "wayback capture 20110104002323 (2011-01-04, before build). Line 53 'Recommended Items' and line 54 'You cannot take any items into Stealing Creation, so there is no need to prepare any equipment.' Claim's remaining text is covered by lines 55-59 (Using Sacred Clay, clan paragraph at 57, 'After a short wait...' at 58, 'Graph showing the types of clay available' at 59) and lines 60-92 (portals, kilns, clay classes and levels, tools, food heal amounts, potion doses), all matching the claim text."
+detail = "wayback-stealing_creation capture 20110104002323 (2011-01-04, before build 2011-05-23). Lines 54-92 match, and full text lines 58-59 (not in the shown lines) match: 'After a short wait... transported to the Primordial Realm'; 'Graph showing the types of clay available'. Numbers checked: class levels 20/40/60/80 (lines 66, 79-84); classes 1-5; food heal 40/80/120/160/200 (lines 87-91); potion doses 1 and 5 (line 92); four tools (lines 71-78); 'Up to three clans' (line 57)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-fighting_with_clay"
-claim_hash = "ec44b71f39"
+claim_hash = "ffc43ab08e"
 result = "ok"
-detail = "wayback capture 20110104002323 (2011-01-04, before build). Lines 95-163 match the claim's text: Securing Resources (96-97), Combat (99-101), Pickpocketing (103-104), Fog Banks (107), Altars (109-110), Summoning Familiars (112-113), Winning the Game and point table (115-131), Rewards table (134-153), Volatile Tool including 'ten times' at 156, Morphic Tool (158-159), Sacred Clay Armour and Weapons (161-163), and the Melee/Mage/Ranger equipment stat tables (164-382)."
+detail = "wayback-stealing_creation capture 20110104002323 (2011-01-04, before build 2011-05-23). Lines 94-161 match. Numbers checked: four barriers (96); level 138 and level 10 (100); 0.5 per life point (130); 15 per class x3 and 30 per class (120-126); 20 levels below, 79, 99 (104); 20 minutes (117); 10% bonus (116); 120% (155); ten times (156); bags of 1/6/12/18/24 items and 25/37/58/93/139 levels (113); reward table 0-19,999 / 1 per 1,000 / 20,000-21,999=20 / 22,000-25,999=21 / 26,000-33,999=22 / 34,000-49,999=23 / 50,000-81,999=24 / 82,000-145,999=25 / 146,000+=26 and 20 Reward Points recharge (137-153); all melee, mage, and ranger stat table rows (172-382) match the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

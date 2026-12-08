@@ -39,39 +39,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-reward_tokens"
-claim_hash = "a740385279"
-result = "ok"
-detail = "wiki Gnome Restaurant revid 534447 (2011-05-16): line 515 'Players receive points for completing a delivery. Every easy delivery gives one point. Hard deliveries earn 3 points.'; line 516 'After obtaining 12 points, players receive a Reward Token.'; line 517 'After that, every 12 points earned gives an additional food item to be delivered. Players can have up to 10 items of food delivered to them at once.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-location"
-claim_hash = "e85b90ca0b"
-result = "ok"
-detail = "wayback capture 20110104014335 (2011-01-04), lines 45-47: 'To start this task, you need to locate Aluft Gianne Jr in the north-west corner of the first floor in the Grand Tree.' 'The Grand Tree is located in the Tree Gnome Stronghold, north west of East Ardougne.' 'Those who have completed The Grand Tree will find access to the glider network is not only beneficial to delivery, but also getting back to the Grand Tree to take another order.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-requirements"
-claim_hash = "4007480153"
-result = "ok"
-detail = "Wayback capture 20110104014335 (2011-01-04, before build 2011-05-23), full text lines 49-50: 'at least level 29 Cooking to complete the training section', 'level 29 Cooking will mean you can play most of this task', '42 Cooking or more ... make everything on the gnome menu', and 'Although not a requirement to play, having completed The Grand Tree will give a massive advantage when delivering hard orders'. Every part of the claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-recommended_items"
-claim_hash = "ca8e631673"
-result = "ok"
-detail = "Wayback capture 20110104014335 (2011-01-04, before build 2011-05-23), full text lines 52-57. Line 52: keep weight down for energy. Line 53: cookbook is vital. Line 54: 'buy another cheaply from Hudo's food shop, just north of Gianne Sr.' Line 55: cocktail book advice. Line 56: 'buy another cheaply from the food shop, near Blurberry's bar.' Line 57: buy supplies/tins/dough at gnome shops; pay for ships/gates. The page states both cookbook-replacement locations in separate sentences, and the claim quotes both, so no conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "list-class"
 claim_hash = "53248948d6"
 result = "ok"
@@ -79,11 +46,20 @@ detail = "wiki Activities revid 517517 (2011-05-22), Skill table (==Skill== at l
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "wiki-how_to_play"
 claim_hash = "79cda6d231"
 result = "ok"
-detail = "wiki Gnome Restaurant revid 534447 (2011-05-16): line 5 gives the Jr location (north of the bank, west side, first floor), the tutorial, Sr one platform east of Junior with four dishes, and Blurberry on the same floor, south-east, with four cocktails. Line 7 gives the 6-minute easy and 11-minute hard limits and the delivery box refresh. Line 9 gives the 5-minute hard-job penalty and the easy-job-is-about-twice-as-fast remark. Line 11 gives prepared-by-player only, 20 items stored in bank, and Jr being close to a bank."
+detail = "wiki Gnome Restaurant revid 534447, 2011-05-16. Cache lines 5, 7, 9, 11 match the claim. Numbers in claim: 6 min (easy), 11 min (hard), 5 min penalty, four dishes, four cocktails, 20 items, twice as fast. Source has 6, 11, 5, four, four, 20, twice. All match. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-reward_tokens"
+claim_hash = "a740385279"
+result = "ok"
+detail = "wiki Gnome Restaurant revid 534447, 2011-05-16. Lines 515, 516, 517 match. Numbers in claim: 1 point (easy), 3 points (hard), 12 points (token), 12 points (extra item), 10 items. Source has the same numbers. Revid date is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -91,22 +67,47 @@ by = "haiku-5.5"
 fact = "wiki-trivia"
 claim_hash = "82a48d5dc5"
 result = "ok"
-detail = "wiki Gnome Restaurant revid 534447 (2011-05-16), Trivia lines 772-778: line 772 covers the earlier drink/dish version, coins, and 7 August 2006 change. Line 773 covers the skip-by-gnome-token exploit and the Nov-Dec 2008 fix. Line 774 covers the Hazelmere/While Guthix Sleeps wording. Line 775 covers the Hazelmere 'nods in thanks' change. Line 776 covers the 12 December 2002 launch and the August 2006 designation. Line 777 covers dropping the box before expiry. Line 778 covers the easy-order 1 or 0 coin tip glitch. Every bullet matches."
+detail = "wiki Gnome Restaurant revid 534447, 2011-05-16. Lines 772-778 match each bullet, including the gnome token skip bug (line 773, fixed November-December 2008). Numbers in claim: 7 August 2006, November-December 2008, 12 December 2002, August 2006, 1 or 0 coins. Source has the same numbers. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "e4754eedd4"
+result = "ok"
+detail = "wayback capture 20110104014335 (2011-01-04, before build 2011-05-23). Lines 45-47 match: locate Aluft Gianne Jr in the north-west corner of the first floor in the Grand Tree; Grand Tree in the Tree Gnome Stronghold, north west of East Ardougne; glider network benefit for those who completed The Grand Tree. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "afac9bc9d0"
+result = "ok"
+detail = "wayback capture 20110104014335 (2011-01-04). Lines 49-50 match. Numbers: 29 Cooking (source 'level 29 Cooking') and 42 Cooking (source '42 Cooking or more') both found. Glider/Grand Tree advantage sentence matches line 50."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-recommended_items"
+claim_hash = "dcab3abee5"
+result = "ok"
+detail = "wayback capture 20110104014335 (2011-01-04). Lines 52-57 match, including line 56 (full text file): 'If you have lost your cookbook, you can buy another cheaply from the food shop, near Blurberry's bar.' Line 54: Hudo's food shop, just north of Gianne Sr. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-cooking_and_delivery"
-claim_hash = "ae0512b55b"
+claim_hash = "29f6f8d2f2"
 result = "ok"
-detail = "Knowledge Base guide, wayback capture 20110104014335 (2011-01-04), page text: lines 60-64 (recommendations, order irrelevant, map, Gianne Sr training and cookbook), lines 65-69 (crunchies at levels 10 and 16, battas at levels 26 and 29), lines 71-78 (Blurberry training, Heckel Funch, drinks at levels 6, 8, 18, 20), lines 80-89 (delivery service, easy 5-6 min, hard ~10 min, basket and chat timer, 5-min hard penalty, 1-2 min easy penalty, log-out timer, 12 credits, 1 credit easy, 3 credits hard, token maximum 120). All clauses match."
+detail = "wayback capture 20110104014335 (2011-01-04). Lines 60-89 match. Numbers: trainer levels 10, 16, 26, 29 (lines 66-69); cocktail levels 6, 8, 18, 20 (lines 74-77); easy order 5-6 minutes and 1 credit (lines 82, 87); hard order around ten minutes and 3 credits (lines 83, 88); turn-down wait five minutes and easy 1-2 minutes (line 85); 12 credits (line 86, 89); max 10 items and 120 credits (line 89). All found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "kbase-rewards"
-claim_hash = "23f364e8e8"
+claim_hash = "e14adb1621"
 result = "ok"
-detail = "Knowledge Base guide, wayback capture 20110104014335 (2011-01-04), page text: lines 91-96 (cooking XP and items, 12-credit reward token, one token and one use, check/activate, 'maximum of ten items', terrorchick style delivery, ten free slots), lines 98-111 (hard tips: mint cake restores 100% run energy at line 100, goggles at 102, scarf at 104, grand seed pod destroyed on use and tradeable at 106, squash costs 5 Farming levels at 109, launch gives 100 Farming XP at 110, neither works in deep Wilderness at 111). All clauses match."
+detail = "wayback capture 20110104014335 (2011-01-04). Lines 91-111 match. Numbers: 12 credits per token (lines 93-94), 1 token at a time (line 93), maximum ten items (lines 94, 96), 100% run energy (line 100), 5 Farming levels lost (line 109), 100 Farming experience (line 110). All found in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

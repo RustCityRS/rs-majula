@@ -1,12 +1,4 @@
 [[checks]]
-fact = "wiki-requirements"
-claim_hash = "2cff116e40"
-result = "ok"
-detail = "wiki Agility Pyramid revid 518205, 2011-05-11 (before build 2011-05-23). Dump lines 10-11 under the Requirements heading: 'Level 30 Agility' and 'Ability to survive Desert heat'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-location"
 claim_hash = "1581957268"
 result = "ok"
@@ -23,17 +15,25 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wiki-reward"
-claim_hash = "e15d085e24"
-result = "ok"
-detail = "wiki Agility Pyramid revid 518205, 2011-05-11 (before build 2011-05-23). Dump line 128: 'Pyramid top - Simon Templeton will exchange 1,000 coins for each gold artefact.' Dump line 129: '300xp additional Agility experience - for completing the entire course.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wiki-intro"
 claim_hash = "86852f42bf"
 result = "ok"
 detail = "wiki Agility Pyramid revid 518205, dated 2011-05-11 (before build 2011-05-23). Line 7 of the full text states the same content: 'The Agility Pyramid is a dangerous Agility training area located between Sophanem and Nardah. Here, players have to climb up to the top of the pyramid, retrieve a Pyramid top artefact, and slide down to the bottom to hand it to Simon Templeton. After getting to the Agility Pyramid, players should talk to Simon Templeton to learn what they need to do.' Differences are wiki link markup only and the {{Relativelocation}} wrapper, which is a navbox template (lines 1-6). The fact is single-sourced, so the spec's needs note still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "2cff116e40"
+result = "ok"
+detail = "wiki Agility Pyramid, revid 518205 (2011-05-11, before build date 2011-05-23). Lines 10-11 of the wiki dump: '* Level 30 [[Agility]]' and '* Ability to survive [[Desert heat]]'. Numbers in claim: 30 (level), matches line 10. Line 55 also says level 30 agility for the wall climb."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-reward"
+claim_hash = "e15d085e24"
+result = "ok"
+detail = "wiki Agility Pyramid, revid 518205 (2011-05-11, before build date 2011-05-23). Line 128: 'Pyramid top - Simon Templeton will exchange 1,000 coins for each gold artefact.' Line 129: '300xp additional Agility experience - for completing the entire course.' Numbers in claim: 1,000 (matches line 128), 300 (matches line 129)."
 checked = "2026-12-07"
 by = "haiku-5.5"

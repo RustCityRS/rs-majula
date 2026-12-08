@@ -7,26 +7,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "list-desc"
-claim_hash = "bac5a6846f"
-result = "ok"
-detail = "wiki Activities revid 517517 (2011-05-22), line 173: 'Advance through 8 rooms, avoiding traps, and defending yourself from the pyramid's inhabitants in an attempt to loot treasure.' Same row as Pyramid Plunder (line 170)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "list-skills"
 claim_hash = "61df6bc395"
 result = "ok"
 detail = "wiki Activities revid 517517 (2011-05-22), line 172: skill cell for the Pyramid Plunder row is '[[Thieving]]'. Only Thieving is listed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-requirements"
-claim_hash = "edea99b6fd"
-result = "ok"
-detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), line 15 (Icthlarin's Little Helper, Sophanem access, Pharaoh's sceptre alternative, Rings of duelling, Ring of kinship) and line 17 (Thieving 21 minimum, 51 recommended, 91 for maximum XP, Contact! bank, The Feud / Magic carpet fee, ring of charos(a) 75gp). Matches the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -37,31 +21,6 @@ result = "ok"
 detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), lines 20-28: sceptre teleport to Jalsavrah (before Icthlarin's Little Helper); magic carpet from Shantay Pass; Shantay Pass routes via Amulet of glory, Ring of duelling, Broomstick to Al Kharid; player house in Pollnivneach; Ring of slaying to Sumona; Camulet; Fairy Ring code DLQ. Matches the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-experience"
-claim_hash = "23e533eb4f"
-result = "ok"
-detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), lines 163-166 under 'A typical player with 61 Thieving will gain the following experience in 5 minutes': '*840 (chests)', '*1200 (6 urns in level 4)', '*3900 (13 urns in level 5)', '*270 (opening doors to next level)'. All four values match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-introduction"
-claim_hash = "9678f0a48f"
-result = "ok"
-detail = "wayback capture 20110104013243 (2011-01-04), lines 41-43: 'Raiding the tomb' heading (41); 'Tomb raiders: they get everywhere... Guardian Mummy of the Tomb of Kings in Sophanem... budding archeologists... his master's tomb' (42); 'Pyramid Plunder is a Thieving-based game... eight chambers... cunning beast... as many traps as he could find' (43)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-location"
-claim_hash = "7d10617dd5"
-result = "ok"
-detail = "wayback capture 20110104013243 (2011-01-04), lines 45-48: 'The Pyramid's location' heading (45); Icthlarin's Little Helper required for Sophanem access (46); trek from Shantay Pass with desert clothes, waterskin and knife to get water from cacti (47); Ali Morrisane's flying carpets from Pollnivneach for 200 coins (48)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
 
 [[checks]]
 fact = "list-class"
@@ -80,10 +39,34 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "list-desc"
+claim_hash = "bac5a6846f"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22), line 173: 'Advance through 8 rooms, avoiding traps, and defending yourself from the pyramid's inhabitants in an attempt to loot treasure.' Same wording. Numbers: 8 (line 173). Page body line 11 also says 'eight rooms'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "edea99b6fd"
+result = "ok"
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17). Line 15: Icthlarin's Little Helper, Sophanem access, Pharaoh's sceptre instead of quest, Rings of duelling for banking, Ring of kinship teleports near a bank with unlimited charges. Line 17: 21 Thieving to play, 51 recommended, Contact! strongly encouraged, The Feud lowers magic carpet fee, ring of charos(a) gives 75gp with the miniquest requirement, 91 Thieving for max experience. Numbers: 21, 51, 91, 75 all found (lines 15, 17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-experience"
+claim_hash = "23e533eb4f"
+result = "ok"
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Experience section: line 163 '*840 (chests)', line 164 '*1200 (6 urns in level 4)', line 165 '*3900 (13 urns in level 5)', line 166 '*270 (opening doors to next level)'. Numbers: 840, 1200, 6, 4, 3900, 13, 5, 270 all found in lines 163-166."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "wiki-thieving_experience"
 claim_hash = "5d07687552"
 result = "ok"
-detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), full text lines 174-264. Every row of the 'Pyramid Plunder thieving experience' table (lines 186-256) matches the claim for Levels 21, 31, 41, 51, 61, 71, 81, 91 (columns Room, Check Urn, Search Urn with parenthesised charm XP, Gold Chest, Sarcophagus with parenthesised Strength XP, Door with parenthesised lockpick XP, Trap). Footnotes 1-4 (lines 259-262) and the paragraph on World 64 and mummy XP (line 264) also match."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), 'Thieving experience' table lines 175-257: all eight rows (Level 21 to Level 91, rooms #1-#8) match cell for cell, including check urn 20..275, search urn 60 (40)..825 (550), gold chest 40..550, sarcophagus 0 (20 str)..0 (275 str) with N/A (N/A) at level 91, door 40 (20) and 10 per door, trap 10. Footnotes 1-4 at lines 259-262 match (2/3rds charming, 2 no chest XP with swarm, 3 sarcophagi give Strength, 4 lock pick is 1/2). Lines 264: World 64 and mummy release reduce XP for all players. Numbers: 21, 31, 41, 51, 61, 71, 81, 91, 20-825, 550, 10, 2/3, 1/2, 64, footnotes 1-4 all found."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -91,31 +74,7 @@ by = "haiku-5.5"
 fact = "wiki-rewards"
 claim_hash = "aaf27a1b10"
 result = "ok"
-detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), full text lines 266-314. Line 268 matches the Simon Templeton / crack in the wall / Jaleustrophos teleport / noted artefacts text. Coin table lines 272-307 matches every cell (Comb Ivory 50; Seal Stone 150, Gold 750; Scarab Pottery 75, Stone 175, Gold 1000; Statuette Pottery 100, Stone 200, Gold 1250, Jewelled 7500). Line 311 has the 15 March 2011 Ring of Wealth jewelled statuette text (7.5k GE) and the sceptre reset text in past tense ('used to be expelled'). Lines 313-314 have the later change where only the finder is expelled and the mummy shouts at remaining players."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-requirements"
-claim_hash = "ba90ba03a8"
-result = "ok"
-detail = "Knowledge Base guide wayback capture 20110104013243 (2011-01-04), page text lines 50-51: 'You must have a Thieving level of 21 to enter the Pyramid of Jalsavrah.' and 'Each chamber requires successively greater Thieving levels, so to enter the second treasure chamber you will need 31 Thieving, the third chamber requires 41 Thieving, and so on. The eighth chamber requires a Thieving level of 91 to enter.' Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-requirements-recommended_item"
-claim_hash = "b578570030"
-result = "ok"
-detail = "Knowledge Base guide wayback capture 20110104013243 (2011-01-04), page text lines 53-66. The Recommended Items text (lines 53-55: food, antipoison, snakes/charming, lockpick), the Plundering the Pyramid text (lines 57-66: Tarik, four doors with one authentic, Guardian Mummy, 'I know what I'm doing' prompt, five minutes, urn/chest/sarcophagus check against Thieving, spear trap, sarcophagus mummies, four doors with one leading on, time bar, transport outside, Simon Templeton, Dealing with Scabaras sale of noted pottery/stone/ivory) all match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kbase-rewards"
-claim_hash = "caa47fcbc1"
-result = "ok"
-detail = "Knowledge Base guide wayback capture 20110104013243 (2011-01-04), page text lines 70-92. The value table (lines 70-87: Ivory comb 50, Pottery scarab 75, Pottery statuette 100, Stone seal 150, Stone scarab 175, Stone statuette 200, Gold seal 750, Gold scarab 1000, Gold statuette 1250) and the paragraphs on the jewelled golden sceptre, the three pyramids (Jalsavrah, Jaleustrophos, Jaldraocht with Ancient Magicks / Desert Treasure), and the recharge amounts (24 pottery or ivory, 12 stone, 6 gold; three charges) at lines 88-92 all match the claim."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17). Line 268: trinkets traded to Simon Templeton at Agility Pyramid near Sophanem, crack in wall behind bank, Jaleustrophos teleport from sceptre, noted artefacts after Dealing with Scabaras, noted gold not accepted. Table lines 272-307: Comb ivory 50; Seal stone 150, gold 750; Scarab pottery 75, stone 175, gold 1000; Statuette pottery 100, stone 200, gold 1250, jewelled 7500 (GE price templates are the live price template matches). Line 311: 15th March 2011 Ring of Wealth update, jewelled statuette recharges sceptre or sells for 7.5k gp, sceptre reset behaviour. Lines 313-314: changed behaviour, other players remain, mummy shouts. Numbers: 50, 150, 750, 75, 175, 1000, 100, 200, 1250, 7500, 15 March 2011, 7.5k all found."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -123,7 +82,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-01"
 claim_hash = "3e6b047d5b"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17, before build 2011-05-23), line 327: the bullet matches the claim verbatim (Grand Gold Chest 'Anyone lost an ark?', Ark of the Covenant / Raiders allusions, 'Phew, no evil ghosts in there')."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Trivia line 327: examining Grand Gold Chest says 'Anyone lost an ark?', allusion to Ark of the Covenant with the 10 Commandments, Raiders of the Lost Ark; after looting and examining, 'Phew, no evil ghosts in there'. Numbers: 10 found."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -131,7 +90,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-02"
 claim_hash = "64db52be8f"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 328: matches the claim verbatim (sarcophagus animation continues outside the pyramid; a mummy may appear outside)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Trivia line 328: opening a sarcophagus as the game ends continues the animation outside the pyramid, and a mummy may appear and attack outside."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -139,7 +98,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-03"
 claim_hash = "a4dd8341b5"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 330: matches the claim verbatim (Dwarven Consortium and Diango's Workshop, 2005 Christmas event, visible from room 3 entrance with Orb of Occulus)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Trivia line 330: Dwarven Consortium and Diango's Workshop from the 2005 Christmas event can be seen from the entrance of room 3 with the Orb of Oculus. Numbers: 2005, 3 found."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -147,7 +106,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-04"
 claim_hash = "fb18dae9e6"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 331: matches the claim verbatim (Waterbirth Island dungeon viewable from the entrance room using the Orb of Oculus)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Trivia line 331: Waterbirth Island dungeon is viewable from the entrance room using the Orb of Oculus."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -155,7 +114,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-05"
 claim_hash = "bc17cba18e"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 332: matches the claim verbatim (Dragonkin Castle from Tail of Two Cats visible NW of room 1 using the Orb of Oculus)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), Trivia line 332: The Dragonkin Castle from Tail of Two Cats can be seen NW of room 1 using the Orb of Oculus. Numbers: 1 found."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -163,7 +122,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-06"
 claim_hash = "f765934ebb"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 333: matches the claim verbatim (Pyramid Plunder dungeon seen from the Waterbirth dungeon room with 10 rock lobsters, northeast corner)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 333 says exactly the claim: 'You can see the Pyramid Plunder dungeon from the Waterbirth dungeon room with 10 rock lobsters, northeast corner.' Numbers: 10 (matches)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -171,7 +130,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-07"
 claim_hash = "2210ec0034"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 334: matches the claim verbatim (Eye of Horus in entry area of the first, fourth and fifth tombs; not all tombs have one)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 334 says exactly the claim (Eye of Horus in first, fourth and fifth tomb entry areas; not all tombs have one). Numbers: none beyond ordinal words, which match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -179,7 +138,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-08"
 claim_hash = "dd2c59b236"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 335: matches the claim verbatim (runes for Cure Me from the lunar spellbook could be used, but it slows you down as the effect only works once)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 335 says exactly the claim (Lunar cure me runes; effect only works once). Numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -187,7 +146,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-09"
 claim_hash = "167661fd37"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 336: matches the claim verbatim (Room 3 has 12 urns instead of 13; not known whether this is a design mistake)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 336 says exactly the claim: 'Room 3 only has 12 urns instead of 13. It is not known if this is a mistake in the design of the room.' Also line 80: 'Each room has 13 urns, except for Room 3 which only has 12 urns.' Numbers: 3, 12, 13 (all match)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -195,7 +154,7 @@ by = "haiku-5.5"
 fact = "wiki-trivia-10"
 claim_hash = "c3c1234f73"
 result = "ok"
-detail = "wiki-pyramid_plunder revid 548712 (2011-05-17), line 337: matches the claim verbatim (Room 8 has four tomb doors, no room after it, and the doors work like the exit door)."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 337 says exactly the claim: 'Room 8 has four tomb doors, like the other rooms. However, there is no room after this room, and clicking on any of these doors works like clicking on the exit door.' Numbers: 8, four (match)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -203,6 +162,47 @@ by = "haiku-5.5"
 fact = "wiki-trivia-11"
 claim_hash = "cee7947e0a"
 result = "ok"
-detail = "wiki Pyramid Plunder revid 548712 (2011-05-17, before build 2011-05-23), raw wikitext line 338: players wishing to exit the tomb early by clicking a door no longer get the 'Are you sure wish to leave' screen after 'Click to continue', due to the 6th October 2010 update (the source's '[[Update:The Void Stares Back|update]]' link is the same update). Matches the claim."
+detail = "wiki Pyramid Plunder revid 548712 (2011-05-17), wiki-548712.txt line 338 says exactly the claim (no 'Are you sure wish to leave' screen after the 6th October 2010 update). Numbers: 6th October 2010 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-introduction"
+claim_hash = "5ad90f8678"
+result = "ok"
+detail = "wayback capture 20110104013243 (2011-01-04, before build 2011-05-23), full text lines 40-43: heading 'Introduction' (l.40), 'Raiding the tomb' (l.41), 'Tomb raiders: they get everywhere...' (l.42), 'Pyramid Plunder is a Thieving-based game ... eight chambers ... as many traps as he could find.' (l.43). Heading 'Location' follows at l.44. Numbers in claim: 'eight' (l.43), matches. No other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "b15623d4b5"
+result = "ok"
+detail = "wayback capture 20110104013243 (2011-01-04), full text lines 45-48: 'The Pyramid's location' (l.45), 'As the pyramid is located in Sophanem, you must have started Icthlarin's Little Helper...' (l.46), 'There are several ways of getting to Sophanem... Shantay Pass... desert clothes, a waterskin and a knife (to extract water from cacti along the way).' (l.47), 'Otherwise, you can catch one of Ali Morrisane's flying carpets from Pollnivneach for the small fee of 200 coins.' (l.48). Numbers in claim: 200 (l.48), matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "556983df75"
+result = "ok"
+detail = "wayback capture 20110104013243 (2011-01-04), full text lines 50-51: 'You must have a Thieving level of 21 to enter the Pyramid of Jalsavrah.' (l.50); 'Each chamber requires successively greater Thieving levels, so to enter the second treasure chamber you will need 31 Thieving, the third chamber requires 41 Thieving, and so on. The eighth chamber requires a Thieving level of 91 to enter.' (l.51). Numbers in claim: 21, 31, 41, 91 all match l.50-51."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements-recommended_item"
+claim_hash = "cd2bd99db3"
+result = "ok"
+detail = "wayback capture 20110104013243 (2011-01-04), full text lines 53-66 (the heading 'Recommended Items' l.52 to 'Rewards' l.67). Every sentence of the claim matches in order: l.53 (food, antipoison, poisoned traps), l.54 (urns, snakes, charm), l.55 (lockpick, doors), l.56 'Plundering the Pyramid', l.57 (Tarik, real entrance), l.58 (four doors, one on each side, Guardian Mummy in centre), l.59 (Guardian Mummy explains; 'I know what I'm doing - let's get on with it'; first chamber), l.60 (five minutes; urns, chests, sarcophagi; pottery/ivory then stone then gold), l.61 (deactivate trap; small damage; pushed back), l.62 (check against Thieving level; several times), l.63 (mummy in sarcophagus; combat level), l.64 (four doors in treasure room; only one leads on; dead ends), l.65 (time bar/hourglass top-right; five minutes; Simon Templeton at Agility Pyramid), l.66 (Dealing with Scabaras; noted pottery, stone, ivory). Numbers in claim: four (l.58, l.64), five (l.60, l.65), one (l.58). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-rewards"
+claim_hash = "d3c6fe9897"
+result = "ok"
+detail = "wayback capture 20110104013243 (2011-01-04), full text lines 68-92: table l.68-87 (Ivory comb 50; Pottery scarab 75; Pottery statuette 100; Stone seal 150; Stone scarab 175; Stone statuette 200; Gold seal 750; Gold scarab 1000; Gold statuette 1250); l.88 (jewelled golden sceptre, three great pyramids Jalsavrah, Jaleustrophos, Jaldraocht); l.89 (Jalsavrah teleport to Guardian Mummy); l.90 (Jaleustrophos is the Agility Pyramid, near Simon Templeton's camp); l.91 (Jaldraocht, Ancient Magicks, Desert Treasure); l.92 (sceptre holds three charges; 24 pottery or ivory, 12 stone, 6 gold artefacts to recharge). Numbers in claim: 50, 75, 100, 150, 175, 200, 750, 1000, 1250, three, 24, 12, 6 all match. Note: the claim's range runs to 'end of the guide', and the credits block (l.93-97, Development Team) follows l.92 but is not in the claim text; the claim's quoted body text itself matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

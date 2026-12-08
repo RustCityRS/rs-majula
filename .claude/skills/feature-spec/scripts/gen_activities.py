@@ -250,11 +250,15 @@ def kbase_facts(w, slug_, key, members_hint=None):
             continue
         sec = {"requirements": "requirements", "rewards": "rewards", "location": "areas", "reward": "rewards"}.get(hd.lower().split()[0], "other")
         inner = re.split(r"\s(?=(?:Recommended [Ii]tems|Recommended [Ss]kills|Items [Nn]eeded|Useful [Ii]tems)\b)", txt)
-        w.fact(f"kbase-{slug(hd)[:40]}", sec, f"Knowledge Base guide, section '{hd}': {inner[0].strip()}", [sid], "single",
+        subs = [re.match(r"(Recommended [Ii]tems|Recommended [Ss]kills|Items [Nn]eeded|Useful [Ii]tems)", p).group(1) for p in inner[1:]]
+        # The index line lists only top-level headings; the text up to the next one can hold
+        # sub-headings the index leaves out, so say where the quoted text starts and stops.
+        after = f"the heading '{spans[n + 1][0]}'" if n + 1 < len(spans) else "the end of the guide"
+        stops = [f"the heading '{s}'" for s in subs] + [after]
+        w.fact(f"kbase-{slug(hd)[:40]}", sec, f"Knowledge Base guide, text from the heading '{hd}' up to {stops[0]}: {inner[0].strip()}", [sid], "single",
                needs="A second dated source (wiki mirror page, RuneHQ, recording).")
-        for part in inner[1:]:
-            sub = re.match(r"(Recommended [Ii]tems|Recommended [Ss]kills|Items [Nn]eeded|Useful [Ii]tems)", part).group(1)
-            w.fact(f"kbase-{slug(hd)[:24]}-{slug(sub)[:16]}", sec, f"Knowledge Base guide, section '{hd}', '{sub}': {part[len(sub):].strip()}", [sid], "single",
+        for i, (sub, part) in enumerate(zip(subs, inner[1:])):
+            w.fact(f"kbase-{slug(hd)[:24]}-{slug(sub)[:16]}", sec, f"Knowledge Base guide, text from the heading '{sub}' (under '{hd}') up to {stops[i + 1]}: {part[len(sub):].strip()}", [sid], "single",
                    needs="A second dated source (wiki mirror page, RuneHQ, recording).")
     if not spans:
         w.fact("kbase-text", "other", f"Knowledge Base guide text: {body[:1300]}", [sid], "single", needs="A second dated source.")
