@@ -24,6 +24,8 @@ pub struct Credentials {
     pub last_login_ipv4: Option<i64>,
     pub member: bool,
     pub jcoins: i32,
+    /// The lobby's email status (0-4, `account_details.email_status`); 0 without a row.
+    pub email_status: i16,
 }
 
 /// A player's current mute and ban, from [`Db::sanctions`].
@@ -90,7 +92,8 @@ impl Db {
                     ", ms!("prev.created_at"), " AS last_login_ms,
                     CASE WHEN family(prev.ip) = 4 THEN prev.ip - '0.0.0.0'::inet END AS last_login_ipv4,
                     coalesce(d.subscribed OR d.members_until > now(), false) AS member,
-                    coalesce(d.jcoins, 0) AS jcoins
+                    coalesce(d.jcoins, 0) AS jcoins,
+                    coalesce(d.email_status, 0::smallint) AS email_status
              FROM players
              LEFT JOIN account_details d ON d.player_id = players.id
              LEFT JOIN LATERAL (SELECT l.created_at, l.ip FROM login_logs l
