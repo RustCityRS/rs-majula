@@ -476,3 +476,51 @@ mod home_teleport {
         });
     }
 }
+
+/// Wind Strike on a cow in the field east of Lumbridge castle takes life
+/// points off it. 647's cache has no ids 91 and 92 (289's windstrike_travel
+/// and windstrike_impact), and most other elemental spell graphics have no
+/// 647 name either, so they resolve to null; the cast must still land.
+#[cfg(since_647)]
+#[test]
+fn wind_strike_hurts_a_cow() {
+    use rs_pack::types::NpcStat;
+    const COW: u16 = 12362;
+    runner::on_loaded_engine(|engine| {
+        let mut client = caster(engine, "cowstriker", 99, &[("airrune", 100), ("mindrune", 100)]);
+        let (nid, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .filter(|n| n.npc.uid.id() == TypeId::new(COW))
+            .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
+            .find(|(_, c)| (3256..3265).contains(&c.x()) && (3256..3297).contains(&c.z()))
+            .map(|(nid, c)| (nid, c.x(), c.z()))
+            .expect("a cow in the Lumbridge field");
+        engine.harness_telejump(client.pid, x - 2, 0, z);
+        // 289's single-combat check reads a new player's first ticks as
+        // "I'm already under attack!" (see combat_fight.rs).
+        ticks(engine, &mut client, 10);
+        let hp = |engine: &Engine| {
+            engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]
+        };
+        let full = hp(engine);
+        let mut errors = Vec::new();
+        for _ in 0..20 {
+            client.op_npc_t(nid, com("magic:sb0"), u16::MAX, TypeId::NULL);
+            let packets = ticks(engine, &mut client, 8);
+            errors.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, t)| t)
+                    .filter(|t| t.starts_with("script error")),
+            );
+            if hp(engine) < full {
+                break;
+            }
+        }
+        assert!(errors.is_empty(), "script errors: {errors:?}");
+        assert!(hp(engine) < full, "a Wind Strike hit");
+    });
+}
