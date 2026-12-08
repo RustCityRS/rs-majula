@@ -752,6 +752,11 @@ fn open_ground(squares: (u16, u16, u16, u16)) -> (u16, u8, u16) {
 #[cfg(rev = "647")]
 #[test]
 fn the_god_wars_dungeon_and_kuradal_s_dungeon_have_no_random_events() {
+    // Both dungeons are members' squares, which a free world does not load (free2play.csv):
+    // no free player stands in them, so the free binary has nothing to check here.
+    if !crate::MEMBERS {
+        return;
+    }
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "delver");
         for (name, squares) in [("godwars", (44, 45, 82, 83)), ("kuradal", (26, 27, 82, 83))] {
