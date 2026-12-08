@@ -53,15 +53,20 @@ const SERVER_NAME: &[u8] = b"FunOrb";
 pub mod games {
     pub const ARCANISTS: u16 = 19;
     pub const ARMIES_OF_GIELINOR: u16 = 68;
+    pub const DUNGEON_ASSAULT: u16 = 32;
+    pub const KICKABOUT: u16 = 69;
+    pub const BACHELOR_FRIDGE: u16 = 70;
+    pub const STEEL_SENTINELS: u16 = 71;
 }
 
 /// A server packet: opcode before ISAAC, length kind, payload.
 type Packet = (u8, Len, &'static [u8]);
 
 /// One-shot "extra data" requests a game sends after login, and the replies
-/// that let it past "Loading extra data". Each is an empty client packet;
+/// that let it past "Loading extra data". Most are empty client packets;
 /// the client sets a flag after sending it and waits for a reply to set
 /// another. Every reply is the empty state of a player with no saved data.
+/// Paths in comments are `rs-lazarus/out/funorb/<game>/src`.
 const EXTRAS: &[(u16, u8, &[Packet])] = &[
     // Arcanists: `class_285` sends 65 once; `class_1` case 165-178 reads
     // server 74 (length 11 in `class_59.field_457`) as u16, u64, u8 and
@@ -91,7 +96,63 @@ const EXTRAS: &[(u16, u8, &[Packet])] = &[
         75,
         &[(80, Len::Short, &[0, 0]), (81, Len::Byte, &[0])],
     ),
+    // Kickabout league "find my name" (`class_376.ts:51-66`, sent from
+    // `class_40.ts:700`): `00 name 00 u8`. Server 83 (two-byte length) is
+    // u24, a row count and the league (`class_293.ts:100-103`). Zero rows;
+    // league 0 is our choice.
+    (games::KICKABOUT, 54, &[(83, Len::Short, &[0, 0, 0, 0, 0])]),
 ];
+
+/// Game packets with no reply, or whose request is not empty: their
+/// lengths, so the stream stays framed.
+const C2S_LENS: &[(u16, u8, Len)] = &[
+    (games::KICKABOUT, 54, Len::Byte),
+    // Steel Sentinels: 65, 68 and 70 are sent once each, together, when the
+    // profile request completes (`class_11.ts:76-78`); the loading gate
+    // (`class_49.method_985`) needs none of their replies. 64 is
+    // u8 u8 i32 x4 (`class_200.ts:6332`), 66 two bytes (`class_147.ts:788`),
+    // 69 the profile save (`class_147.ts:22844-22891`), 71 the loadout
+    // save (`class_71.ts:325-335`).
+    (games::STEEL_SENTINELS, 64, Len::Fixed(18)),
+    (games::STEEL_SENTINELS, 65, Len::Fixed(0)),
+    (games::STEEL_SENTINELS, 66, Len::Fixed(2)),
+    (games::STEEL_SENTINELS, 68, Len::Fixed(0)),
+    (games::STEEL_SENTINELS, 69, Len::Fixed(36)),
+    (games::STEEL_SENTINELS, 70, Len::Fixed(0)),
+    (games::STEEL_SENTINELS, 71, Len::Fixed(19)),
+    // Bachelor Fridge: 64 asks for the saved game (`class_463.ts:40-43`,
+    // sent from `class_1.ts:4074-4088`); with no reply the save stays empty
+    // and the play button sends 78, "new game" (`class_397.ts:30`).
+    (games::BACHELOR_FRIDGE, 64, Len::Fixed(0)),
+    (games::BACHELOR_FRIDGE, 78, Len::Fixed(0)),
+];
+
+/// Server packets a game waits for without asking: sent right after the
+/// login reply.
+const LOGIN_PUSHES: &[(u16, &[Packet])] = &[
+    // Kickabout's loading gate (`class_105.ts:265-351`) waits for server 70
+    // (two-byte length, 148 bytes; parsed at `class_1.ts:4117-4157` and
+    // `class_162.ts:4338-4770`). All zeros is our choice.
+    (games::KICKABOUT, &[(70, Len::Short, &[0; 148])]),
+    // Dungeon Assault's gate (`class_122.ts:46-80`) waits for server 54
+    // (one-byte length, `class_1.ts:1917-1932`: a count of unlock masks,
+    // 0 here) and server 55 (704 bytes, `class_1.ts:1918-1921`, parsed by
+    // `class_188.ts:722-1955`: zeros are an empty dungeon). No client
+    // request for either was found, so they are pushed.
+    (
+        games::DUNGEON_ASSAULT,
+        &[(54, Len::Byte, &[0]), (55, Len::Fixed(704), &[0; 704])],
+    ),
+];
+
+/// What to send after the login reply, for this game.
+pub fn login_pushes(game: Option<u16>) -> Vec<(u8, Len, Vec<u8>)> {
+    LOGIN_PUSHES
+        .iter()
+        .filter(|e| Some(e.0) == game)
+        .flat_map(|e| e.1.iter().map(|&(op, len, body)| (op, len, body.to_vec())))
+        .collect()
+}
 
 fn extra(game: Option<u16>, opcode: u8) -> Option<&'static [Packet]> {
     EXTRAS
@@ -108,7 +169,12 @@ pub fn c2s_len(game: Option<u16>, opcode: u8) -> Option<Len> {
         0x02 => Len::Fixed(3),
         0x07 => Len::Fixed(2),
         0x03..=0x06 | 0x08 | 0x0b..=0x10 | 0x12 => Len::Byte,
-        _ => return extra(game, opcode).map(|_| Len::Fixed(0)),
+        _ => {
+            if let Some(e) = C2S_LENS.iter().find(|e| Some(e.0) == game && e.1 == opcode) {
+                return Some(e.2);
+            }
+            return extra(game, opcode).map(|_| Len::Fixed(0));
+        }
     })
 }
 
@@ -263,6 +329,35 @@ mod tests {
             p,
             vec![(80, Len::Short, vec![0, 0]), (81, Len::Byte, vec![0])]
         );
+    }
+
+    #[test]
+    fn per_game_lengths_and_pushes() {
+        let kick = Some(games::KICKABOUT);
+        assert_eq!(c2s_len(kick, 54), Some(Len::Byte));
+        assert_eq!(
+            handle(kick, 0, 54, &[0, b'a', 0, 16]),
+            Reply::Send(vec![(83, Len::Short, vec![0; 5])])
+        );
+        let steel = Some(games::STEEL_SENTINELS);
+        assert_eq!(c2s_len(steel, 65), Some(Len::Fixed(0)));
+        assert_eq!(c2s_len(steel, 69), Some(Len::Fixed(36)));
+        assert_eq!(handle(steel, 0, 65, &[]), Reply::None);
+        assert_eq!(
+            c2s_len(Some(games::BACHELOR_FRIDGE), 78),
+            Some(Len::Fixed(0))
+        );
+        assert_eq!(c2s_len(Some(games::ARCANISTS), 54), None);
+
+        let p = login_pushes(kick);
+        assert_eq!(p.len(), 1);
+        assert_eq!((p[0].0, p[0].2.len()), (70, 148));
+        let ops: Vec<_> = login_pushes(Some(games::DUNGEON_ASSAULT))
+            .iter()
+            .map(|p| (p.0, p.1, p.2.len()))
+            .collect();
+        assert_eq!(ops, [(54, Len::Byte, 1), (55, Len::Fixed(704), 704)]);
+        assert!(login_pushes(Some(games::ARCANISTS)).is_empty());
     }
 
     #[test]

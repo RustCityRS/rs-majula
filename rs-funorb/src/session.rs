@@ -101,10 +101,15 @@ impl Session {
         match result {
             Ok(account) => {
                 tracing::info!(name = %account.display_name, game = ?self.game, "funorb: login");
-                self.isaac = Some(request.isaac());
+                let mut isaac = request.isaac();
                 self.player = account.name_hash;
                 self.state = State::Game;
-                vec![Event::Send(login::ok_reply(&account, request.flags))]
+                let mut out = login::ok_reply(&account, request.flags);
+                for (op, len, body) in game::login_pushes(self.game) {
+                    out.extend(game::frame(op, len, &body, isaac.encode.take_next_value()));
+                }
+                self.isaac = Some(isaac);
+                vec![Event::Send(out)]
             }
             Err(why) => {
                 tracing::info!(?why, game = ?self.game, "funorb: login refused");
