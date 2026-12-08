@@ -260,6 +260,7 @@ fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
 #[cfg(since_647)]
 fn open_gift(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     cheat(client, "~macro_event_gift 7");
+    #[cfg_attr(not(rev = "647"), allow(unused_variables))]
     let said = ticks(engine, client, 2);
     #[cfg(rev = "647")]
     assert!(
@@ -355,6 +356,7 @@ fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
         let choices = inv(engine, client.pid, "macro_certer");
         assert!(choices[26].is_some(), "the emote is offered");
         button1(&mut client, gift_choices(), 26 * 7, -1);
+        #[cfg_attr(not(rev = "647"), allow(unused_variables))]
         let said = ticks(engine, &mut client, 2);
         // Dec 2010 recording vt02eG04yIM: a game message, no "Enjoy your gift.".
         #[cfg(rev = "647")]
