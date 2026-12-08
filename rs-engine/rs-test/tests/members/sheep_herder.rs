@@ -675,6 +675,12 @@ fn a_sheep_is_herded_fed_and_burned() {
             .expect("a sheep with a way to the gate");
         let bones = ["sheepbonesa", "sheepbonesb", "sheepbonesc", "sheepbonesd"][n - 1];
         let nth = ["first", "second", "third", "fourth"][n - 1];
+        // To the flock first: a prod in the tick of a jump across the map, from the login
+        // spot, is lost (the sheep not yet in the player's view), and the sheep, never held,
+        // wanders off its route.
+        let (x, z) = npc_at(engine, nid).expect("the sheep");
+        engine.harness_telejump(client.pid, x, 0, z.wrapping_sub(1));
+        settle(engine, &mut client, 2);
         let mut prods = 0;
         let mut jumped = false;
         let mut farthest = 0;
