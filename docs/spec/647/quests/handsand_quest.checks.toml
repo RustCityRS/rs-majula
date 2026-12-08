@@ -1,0 +1,119 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "507deba83c"
+result = "ok"
+detail = "cache-quest: all.quest:920-921 [handsand_quest] questpoints=1. wiki-quest: revid 557315 (2011-05-22) line 100 '*1 quest point' under ==Reward==. Both sources agree; revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "revid 557315 (2011-05-22) line 7 '| members = Yes' and line 35 '|members=Yes'. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "c00d9b03d9"
+result = "wrong"
+detail = "revid 557315 (2011-05-22) lines 36-38: '|requirements=' followed by '{{Skillreq|Thieving|17}}', '{{Skillreq|Crafting|49}} (Can NOT be boosted)'. The source lists skill requirements Thieving 17 and Crafting 49, with the boost note attached to Crafting 49. The claim gives only the boost note and omits both skill requirements."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "d79210c07e"
+result = "ok"
+detail = "revid 557315 (2011-05-22) lines 40-48 list, in order: regular beer (or two coins at Dragon Inn), about 32 coins (Ring of charos), bucket of sand (sand pit note), one white berries, lantern lens (Emerald lantern note), five earth runes, gloves (Metal gloves work, Karamja Gloves will NOT), empty vial (bring two for Port Sarim/Truth serum), one redberry. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "4b0d75565c"
+result = "ok"
+detail = "revid 557315 (2011-05-22) line 31 '|start=Talk to Bert in Yanille near the sandpit.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-lend-a-hand"
+claim_hash = "ef6489f0cd"
+result = "ok"
+detail = "revid 557315 (2011-05-22) lines 53-61 match every step in order: travel to Yanille/talk to Bert; ask why authorities not told; agree and receive sand-covered hand; sandpit northwest of house; Dragon Inn south of Bert, Guard Captain; give beer; hand over hand, beer-soaked hand, go to wizards; Wizards' Guild east of inn, bell, Zavistic Rarve; identification as Clarence and request to investigate Bert's long hours."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-tracking-down-sandy"
+claim_hash = "3447427793"
+result = "ok"
+detail = "revid 557315 (2011-05-22) lines 64-68 match: return to Bert and receive schedule (hasn't changed, or so he thinks); Sandy in Brimhaven, teleport to Ardougne, Captain Barnaby 30 coins, office NW of Dead Man's Chest and SE of ScarFace Pete's mansion; brusque if talked to, search desk for Sandy's and Bert's rota; compare schedules; pickpocket Sandy with gloves for sand."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-to-tell-the-truth"
+claim_hash = "98594e304c"
+result = "ok"
+detail = "revid 557315 (2011-05-22) lines 71-84 match each step in order: Bert and the scroll; Zavistic Rarve, scrying orb, Truth Serum from Betty; vial, redberries, whiteberries, bullseye lantern lens; Betty's shop by own route or Rarve teleport; bottled water and rose-tinted lens recipe; redberry juice and pink dye; Betty's desk and truth serum; sand in serum, dilute in tea/coffee; Captain Tobias to Karamja for 30 coins, then Brimhaven; astonishing option; serum on Sandy's coffee mug; magical orb and Sandy's confession."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-handing-off-clarence"
+claim_hash = "f6417a9c03"
+result = "ok"
+detail = "revid 557315 (2011-05-22) lines 89-95 match: return to Yanille, orb played back; five earth runes and bucket of sand, cutscene, Entrana sandpit; Entrana access via Port Sarim monks, Mazion by the sand pit west of the dock, wizard's head; decapitated head to Rarve, burial, guards arresting Sandy, 'Congratulations! Quest complete.' (line 95)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "ef3e19f7f2"
+result = "ok"
+detail = "wiki revid 557315 (2011-05-22, before build 2011-05-23), full text line 103: \"*Able to buy pink dye from Betty\". Exact match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "b11177738b"
+result = "ok"
+detail = "wiki revid 557315 (2011-05-22, before build 2011-05-23), full text line 104 matches the claim: secret reward from Bert, loves sand, 84 buckets of sand shipped to bank after quest, once per 24 hours, time left shown by clicking quest name, increased to 120 after elite Ardougne Tasks, sellable for around 26k depending on Grand Exchange price."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "bea6504c1a"
+result = "ok"
+detail = "wiki revid 557315 (2011-05-22, before build 2011-05-23), full text line 80: \"...such as \\\"bits might drop off.\\\"\" Quoted line is present verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-2"
+claim_hash = "a02f9ac8cb"
+result = "ok"
+detail = "wiki revid 557315 (2011-05-22, before build 2011-05-23), full text line 79: image caption \"Sandy's coffee mug, filled with the \\\"finest Karamja Coffee.\\\"\" Quoted phrase is present verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "f14ffe8675"
+result = "ok"
+detail = "wiki The Hand in the Sand, revid 557315 (2011-05-22, before build 2011-05-23): wikitext line 36 '|requirements=' is followed by line 37 '{{Skillreq|Thieving|17}}' and line 38 '{{Skillreq|Crafting|49}} (Can NOT be boosted)'. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "81dcab7c97"
+result = "ok"
+detail = "wiki The Hand in the Sand, revid 557315 (2011-05-22, before build 2011-05-23): wikitext lines 40-49 under |items= contain every claimed item with matching wording: beer or two coins at Dragon Inn (l.40), about 32 coins and Ring of charos (l.41), bucket of sand near sand pit (l.42), one white berries (l.43), lantern lens and Emerald lantern exclusion (l.44), five earth runes (l.45), gloves with Metal gloves OK and Karamja Gloves NOT (l.46), empty vial with two for Port Sarim Truth serum (l.47), one redberry (l.48), transport paragraph with house, Teleport to House and Love Story chisel (l.49)."
+checked = "2026-12-04"
+by = "haiku-5.5"
