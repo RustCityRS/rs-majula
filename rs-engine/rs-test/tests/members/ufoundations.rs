@@ -472,7 +472,7 @@ fn character_creation_grids_pick_by_the_slot_clicked() {
 #[test]
 #[cfg(before_742)]
 fn character_creation_shows_continue_alone_on_select_style() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_pages").expect("login");
         cycles(engine, &mut client, 3);
@@ -516,7 +516,7 @@ fn character_creation_shows_continue_alone_on_select_style() {
 #[test]
 #[cfg(before_742)]
 fn confirm_opens_the_character_name_page() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_namer").expect("login");
         cycles(engine, &mut client, 3);
