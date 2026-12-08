@@ -16,7 +16,7 @@
 //! the one who leaves; the scoreboard (632) lists the fight.
 //! An IF_BUTTON{n} is `p4(com) p2_alt3(obj) p2_alt1(slot)`.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
