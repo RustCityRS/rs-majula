@@ -6,8 +6,7 @@
 
 #![cfg(all(since_647, before_742))]
 
-#[path = "../../../rs-protocol/tests/support/client_packet.rs"]
-mod client_packet;
+use crate::client_packet;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
