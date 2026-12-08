@@ -11008,10 +11008,10 @@ non-GET with `400` and dispatching GETs through `route`.
 
 | Path                                                                                                              | Response                                         | Notes                       |
 |-------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|-----------------------------|
-| `/`                                                                                                               | `302 → /rs2.cgi?lowmem=0&plugin=0`               | Canonicalizes the entry URL |
-| `/rs2.cgi`                                                                                                        | rendered client HTML (or `302` to fill defaults) | embedded per-rev HTML       |
+| `/`                                                                                                               | the web client's page                            | embedded per-rev HTML       |
+| `/jav_config.ws`                                                                                                  | this world's applet parameters                   | per-rev template            |
 | `/crc`, `/title`, `/config`, `/interface`, `/media`, `/models`, `/textures`, `/wordenc`, `/sounds` (+ CRC suffix) | cache archive bytes                              | `application/octet-stream`  |
-| `*.js`, `*.mjs`, `*.wasm`, `*.sf2`, `*.ico`, `*.mid`                                                              | static asset / MIDI                              | content-typed               |
+| `*.js`, `*.mjs`, `*.mid`                                                                                          | static asset / MIDI                              | content-typed               |
 | else                                                                                                              | `400 Bad Request`                                |                             |
 
 The `Body` enum (`http.rs:16–38`) has three variants — `Empty`, `Owned(Vec<u8>)`, `Shared(Arc<[u8]>)` — and the
@@ -11030,10 +11030,11 @@ wildcard `12345678`). Other static assets resolve through `cache.static_assets`.
 
 #### Client templating (`http.rs:43–66`, `427–455`)
 
-The revision's web client page (`public/<rev>/client.html`) is embedded with `include_str!`, selected by
-`cfg(rev = ...)`. `render_client` fills its single dynamic line, `new Client({{nodeid}}, {{lowmem}}, {{members}});`.
-`lowmem` and `plugin` are parsed to numbers before use (non-numeric reads as 0), so request text never reaches the
-page's JavaScript or the redirect header.
+The revision's web client (`public/<rev>/client.html` and `client.js`, built by rs-lazarus) is embedded with
+`include_str!` by `env!("REV")`. `render_client` loads `device.js` before it and points it at the versioned
+`/<rev>/client.js?v=<crc>`. The client takes its parameters from the world's `/jav_config.ws`: the revision's
+`public/<rev>/jav_config.ws` with the world's node id, world id and membership filled in by `client_config`. The page's
+query overrides any of them in the client; no request text reaches the page.
 
 ---
 
