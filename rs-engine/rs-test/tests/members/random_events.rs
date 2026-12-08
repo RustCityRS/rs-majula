@@ -196,7 +196,7 @@ const MIME_BUTTONS: [i32; 8] = [3, 2, 4, 5, 6, 7, 9, 8];
 #[cfg(rev = "647")]
 #[test]
 fn the_mime_says_watch_the_mime_and_correct_as_2011_did() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "watcher");
         cheat(&mut client, "~macro_event 7");
         let npc_int = engine.cache.varns.get_by_debugname("npc_int").unwrap().id;
