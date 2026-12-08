@@ -58,6 +58,7 @@ pub mod games {
     pub const BACHELOR_FRIDGE: u16 = 70;
     pub const STEEL_SENTINELS: u16 = 71;
     pub const ZOMBIE_DAWN_MULTI: u16 = 72;
+    pub const VOID_HUNTERS: u16 = 92;
 }
 
 /// A game's saved profile for a player who has none. Most games accept no
@@ -145,6 +146,9 @@ const C2S_LENS: &[(u16, u8, Len)] = &[
     // and the play button sends 78, "new game" (`class_397.ts:30`).
     (games::BACHELOR_FRIDGE, 64, Len::Fixed(0)),
     (games::BACHELOR_FRIDGE, 78, Len::Fixed(0)),
+    // Void Hunters: the bare opcode, written when a game starts
+    // (`class_1522.ts:65`).
+    (games::VOID_HUNTERS, 71, Len::Fixed(0)),
 ];
 
 /// Server packets a game waits for without asking: sent right after the
