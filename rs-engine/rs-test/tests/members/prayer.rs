@@ -478,6 +478,8 @@ fn scattering_2011s_ashes_gives_prayer_xp() {
             );
             assert_eq!(player.stats.xp[PRAYER] - before, xp, "{ashes}");
         }
+    });
+}
 
 /// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
 /// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
