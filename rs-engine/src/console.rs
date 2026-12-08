@@ -6,6 +6,8 @@ use rs_grid::CoordGrid;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::inv::{InvScope, InvType};
+use rs_pack::cache::varp::{VarPlayerScope, VarPlayerType};
+use rs_pack::cache::{ScriptVarType, VarValue};
 use rs_pack::types::PlayerStat;
 use rs_stat::{get_exp_by_level, get_level_by_exp};
 use rs_ver::TypeId;
@@ -46,8 +48,10 @@ pub struct SheetItem {
     pub count: u32,
 }
 
+/// `SetVarp` names the player variable by config name or by id.
 pub enum Change {
     SetStat { stat: u8, level: u8 },
+    SetVarp { varp: String, value: i32 },
     Give { inv: String, obj: u16, count: u32 },
     Take { inv: String, obj: u16, count: u32 },
     Move { x: u16, z: u16, level: u8 },
@@ -127,6 +131,19 @@ fn saved_inv<'a>(cache: &'a CacheStore, name: &str) -> Result<&'a InvType, Strin
         .get_by_debugname(name)
         .filter(|inv| inv.scope == InvScope::Perm)
         .ok_or_else(|| format!("There's no saved inventory called {name}."))
+}
+
+/// A varp by its config name, or by id when `varp` is a number.
+fn named_varp<'a>(cache: &'a CacheStore, varp: &str) -> Result<&'a VarPlayerType, String> {
+    let found = match varp.parse::<u16>() {
+        Ok(id) => cache.varps.get_by_id(TypeId::new(id)),
+        Err(_) => cache.varps.get_by_debugname(varp),
+    };
+    let found = found.ok_or_else(|| format!("There's no varp {varp}."))?;
+    if found.var_type == ScriptVarType::String {
+        return Err(format!("{} holds text, not a number.", found.debugname));
+    }
+    Ok(found)
 }
 
 fn empty_inv(inv: &InvType) -> Inventory {
@@ -369,6 +386,23 @@ impl Engine {
                 profile.stats[stat as usize] = get_exp_by_level(level);
                 profile.levels[stat as usize] = level;
                 Ok(format!("Set {name} to {level}."))
+            }
+            Change::SetVarp { ref varp, value } => {
+                let varp = named_varp(cache, varp)?;
+                if varp.scope != VarPlayerScope::Perm {
+                    return Err(format!(
+                        "{} isn't saved, so it can only be set while they're logged in.",
+                        varp.debugname
+                    ));
+                }
+                let id = varp.id.g2();
+                profile.varps.retain(|&(saved, _)| saved != id);
+                // Saves leave out varps holding 0.
+                if value != 0 {
+                    profile.varps.push((id, value));
+                    profile.varps.sort_unstable_by_key(|&(saved, _)| saved);
+                }
+                Ok(format!("Set varp {} to {value}.", varp.debugname))
             }
             Change::Give {
                 ref inv,
@@ -635,6 +669,26 @@ fn edit_online(
             active.recalc_combat_and_appearance();
             Ok(format!("Set {name} to {level}."))
         }
+        Change::SetVarp { ref varp, value } => {
+            let varp = named_varp(cache, varp)?;
+            if varp.protect {
+                // As a scripted write to a protected varp needs.
+                if let Err(e) = ActivePlayer::close_modal(active, true) {
+                    error!("error closing modal for a console varp: {e}");
+                }
+                if !active.can_access() {
+                    return Err(
+                        "They're busy (in a cutscene or dialogue); try again, or kick them and do it while they're logged out."
+                            .to_owned(),
+                    );
+                }
+                active.player.clear_interaction();
+                active.unset_map_flag();
+            }
+            let stored = VarValue::from_int(varp.var_type, value);
+            active.set_varp(varp.id.g2(), stored, varp.transmit);
+            Ok(format!("Set varp {} to {value}.", varp.debugname))
+        }
         Change::Give {
             ref inv,
             obj,
@@ -705,7 +759,7 @@ fn edit_online(
 }
 
 fn teleport(active: &mut ActivePlayer, x: u16, z: u16, level: u8) -> Result<(), String> {
-    if let Err(e) = active.close_modal(true) {
+    if let Err(e) = ActivePlayer::close_modal(active, true) {
         error!("error closing modal for a console move: {e}");
     }
     if !active.can_access() {
