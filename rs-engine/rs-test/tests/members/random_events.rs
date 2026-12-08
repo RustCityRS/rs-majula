@@ -579,7 +579,7 @@ fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Convers
 #[cfg(rev = "647")]
 #[test]
 fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "peckish");
         let arrival = to_the_cafe(engine, &mut client);
         assert!(
@@ -645,7 +645,7 @@ fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_
 #[cfg(rev = "647")]
 #[test]
 fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "picky");
         to_the_cafe(engine, &mut client);
         let (_, wrong) = sandwich_slots(engine, client.pid);
@@ -666,7 +666,7 @@ fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing
 #[cfg(rev = "647")]
 #[test]
 fn a_converted_frog_token_opens_as_a_gift_too() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "frogkeeper");
         let token = obj(engine, "macro_frog_token");
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -707,7 +707,7 @@ fn a_converted_frog_token_opens_as_a_gift_too() {
 #[cfg(rev = "647")]
 #[test]
 fn the_drill_demon_orders_five_exercises_and_then_gives_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "private");
         cheat(&mut client, DRILL_DEMON);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -788,7 +788,7 @@ fn the_drill_demon_orders_five_exercises_and_then_gives_a_gift() {
 #[cfg(rev = "647")]
 #[test]
 fn the_drill_demon_s_wrong_mat_earns_a_worm_and_does_not_count() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "worm");
         cheat(&mut client, DRILL_DEMON);
         talk::converse(engine, &mut client, &[], 20);
@@ -826,7 +826,7 @@ fn drill_to_the_end(engine: &mut Engine, client: &mut HarnessClient) -> Vec<Stri
 #[cfg(rev = "647")]
 #[test]
 fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // A relog, or a world restart, in the yard: the saved tile is there,
         // and %macro_event, which is not saved, is 0.
         engine.harness_reset();
@@ -872,7 +872,7 @@ fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
 #[cfg(rev = "647")]
 #[test]
 fn the_freaky_forester_wants_the_pheasant_he_names_and_gives_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "hunter");
         cheat(&mut client, FREAKY_FORESTER);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -957,7 +957,7 @@ fn the_freaky_forester_wants_the_pheasant_he_names_and_gives_a_gift() {
 #[cfg(rev = "647")]
 #[test]
 fn the_freaky_forester_sends_away_a_player_with_the_wrong_pheasant() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "poacher");
         cheat(&mut client, FREAKY_FORESTER);
         talk::converse(engine, &mut client, &[], 20);
@@ -1181,7 +1181,7 @@ fn feed_bob(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversati
 #[cfg(rev = "647")]
 #[test]
 fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "slave");
         let (arrival, told) = evil_bob_arrive(engine, &mut client);
         assert_eq!(
@@ -1277,7 +1277,7 @@ fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
 #[cfg(rev = "647")]
 #[test]
 fn evil_bob_wants_one_more_fish_for_each_wrong_one() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "fisher");
         evil_bob_arrive(engine, &mut client);
         let (statue, _) = evil_bob_state(engine, client.pid);
@@ -1358,7 +1358,7 @@ fn tag(engine: &mut Engine, client: &mut HarnessClient, post: usize) -> Vec<Stri
 #[cfg(rev = "647")]
 #[test]
 fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "wizard");
         cheat(&mut client, PINBALL);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -1442,7 +1442,7 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
 #[cfg(rev = "647")]
 #[test]
 fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "tilter");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
@@ -1468,7 +1468,7 @@ fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
 #[cfg(rev = "647")]
 #[test]
 fn pinball_keeps_the_game_over_a_log_out() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // Varp 727 is saved, as 2011 kept the game (jbvD7_HZBbQ @ 2:55-2:58).
         let id = engine
             .cache
@@ -1507,7 +1507,7 @@ fn pinball_keeps_the_game_over_a_log_out() {
 #[cfg(rev = "647")]
 #[test]
 fn a_saved_pinball_game_ends_if_the_player_is_not_in_the_arena() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "wanderer");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
