@@ -6,7 +6,8 @@
 [oplocu,_tree]
 switch_obj(last_useitem) {
     // 2011 has the dragon hatchet (2011 wiki, Hatchet).
-    case bronze_axe, iron_axe, steel_axe, black_axe, mithril_axe, adamant_axe, rune_axe, dragon_axe :
+    // The Inferno adze cuts as one too (2011 wiki, Inferno adze).
+    case bronze_axe, iron_axe, steel_axe, black_axe, mithril_axe, adamant_axe, rune_axe, dragon_axe, firedup_adze :
         p_oploc(1); // gets delayed by a tick >:(
     // case raw_herring, herring :
     //     mes("This is not the mightiest tree in the forest.");
@@ -203,6 +204,8 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
         // void-634's (Woodcutting.kt).
         mes("You successfully chop away some ivy.");
         ~givexp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
+    } else if (~woodcutting_adze_burns($axe) = true) {
+        ~woodcutting_burn_log($product, db_getfield($data, woodcutting_trees:productexp, 0));
     } else {
         mes("You get some <lowercase(oc_name($product))>.");
         ~givexp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
@@ -211,11 +214,33 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
     if (random($deplete_chance) = 0) {
         $respawnrate = ~scale_by_playercount($respawnrate);
         loc_change(loc_param(next_loc_stage), $respawnrate);
+        if ($data = normal_tree_table) {
+            sound_synth(tree_fall, 1, 0);
+        }
         anim(null, 0);
         return;
     }
 }
 p_oploc(3);
+
+// The Inferno adze burns 3 logs in 10 as they are cut, from Firemaking 92; below it, the adze only
+// chops (2011 wiki, Inferno adze, rev 537911, Special effect and Trivia).
+[proc,woodcutting_adze_burns](obj $axe)(boolean)
+if ($axe = firedup_adze) {
+    if (stat(firemaking) >= 92) {
+        if (random(100) < 30) {
+            return(true);
+        }
+    }
+}
+return(false);
+
+// A burnt log: no log, no fire and no ashes, and the player gets the log's Woodcutting and
+// Firemaking xp (same page). The wiki gives no message for it, and its ring of fire and flame
+// gloves bonuses wait for those items: neither is in the scripts.
+[proc,woodcutting_burn_log](namedobj $product, int $woodcutting_xp)
+~givexp(woodcutting, $woodcutting_xp);
+~givexp(firemaking, oc_param($product, productexp));
 
 // check if player has axe and level, ifso return best axe
 [proc,woodcutting_axe_checker](boolean $print_mes)(namedobj)
@@ -249,6 +274,13 @@ if (($obj1 = iron_axe | inv_total(inv, iron_axe) > 0) & $level > 0) {
 }
 if (($obj1 = bronze_axe | inv_total(inv, bronze_axe) > 0) & $level > 0) {
     return (bronze_axe);
+}
+// The Inferno adze needs 61 Woodcutting to cut as a dragon hatchet, and no Firemaking: with less
+// than 92 it only cannot be wielded or burn a log (2011 wiki, Inferno adze, rev 537911, Trivia).
+// A player who also has a hatchet cuts with the best hatchet instead (same Trivia), so it comes
+// last.
+if (($obj1 = firedup_adze | inv_total(inv, firedup_adze) > 0) & $level > 60) {
+    return (firedup_adze);
 }
 // 289's live checks, with no levels:
 // if (($obj1 = rune_axe | inv_total(inv, rune_axe) > 0)) {
@@ -333,6 +365,63 @@ inv_add(inv, rune_axe, 1)
 inv_add(inv, dragon_axe, 1)
 def_obj $found = ~woodcutting_axe_checker(false)
 assert_eq($found, dragon_axe)
+
+[label,test_wc_axe_checker_adze_requires_61_and_no_firemaking]
+setup_player("test_player")
+inv_add(inv, firedup_adze, 1)
+stat_add(woodcutting, 59, 0)
+def_obj $found = ~woodcutting_axe_checker(false)
+assert_eq($found, null)
+stat_add(woodcutting, 1, 0)
+$found = ~woodcutting_axe_checker(false)
+assert_eq($found, firedup_adze)
+
+// 2011 wiki, Inferno adze, Trivia: with a hatchet in the backpack, the best hatchet is used.
+[label,test_wc_axe_checker_adze_after_every_hatchet]
+setup_player("test_player")
+stat_add(woodcutting, 70, 0)
+inv_add(inv, firedup_adze, 1)
+inv_add(inv, bronze_axe, 1)
+def_obj $found = ~woodcutting_axe_checker(false)
+assert_eq($found, bronze_axe)
+inv_add(inv, dragon_axe, 1)
+$found = ~woodcutting_axe_checker(false)
+assert_eq($found, dragon_axe)
+
+// The adze burns from Firemaking 92 and never below, about 3 logs in 10 of a thousand.
+[label,test_wc_adze_burns_from_firemaking_92]
+setup_player("test_player")
+stat_add(firemaking, 90, 0)
+def_int $i = 0
+def_int $burnt = 0
+while ($i < 1000) {
+    if (~woodcutting_adze_burns(firedup_adze) = true) {
+        $burnt = calc($burnt + 1);
+    }
+    $i = calc($i + 1);
+}
+assert_eq($burnt, 0)
+stat_add(firemaking, 1, 0)
+$i = 0
+while ($i < 1000) {
+    if (~woodcutting_adze_burns(firedup_adze) = true) {
+        $burnt = calc($burnt + 1);
+    }
+    if (~woodcutting_adze_burns(dragon_axe) = true) {
+        test_fail("a dragon hatchet burned a log");
+    }
+    $i = calc($i + 1);
+}
+assert_gt($burnt, 200)
+assert_lt($burnt, 400)
+
+// A burnt log pays the log's Woodcutting xp and its Firemaking xp, 40 for logs, and gives none.
+[label,test_wc_a_burnt_log_pays_woodcutting_and_firemaking_xp]
+setup_player("test_player")
+def_int $before = %xp_counter
+~woodcutting_burn_log(logs, 250)
+assert_eq(calc(%xp_counter - $before), 650)
+assert_eq(inv_total(inv, logs), 0)
 
 [label,test_wc_axe_checker_no_hatchet]
 setup_player("test_player")
