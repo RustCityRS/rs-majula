@@ -2,7 +2,7 @@
 [proc,subchanged]
 def_int $int0 = 0;
 def_int $int1 = 0;
-if (getwindowmode >= 2) {
+if (getwindowmode >= ^windowmode_resizable) {
     if (if_gethide(chattop:mes_layer_hide) = true & (if_gethide(chattop:mes_layer) = false | if_gethide(chattop:mes_layer_large) = false)) {
         if_sethide(toplevel_fullscreen:chattop, false);
         if_setgraphic(chattop:chat_graphic, chat_background);
@@ -107,7 +107,7 @@ if (getwindowmode >= 2) {
             }
             if_settextshadow(chatdefault:input, true);
             if_setcolour(chatdefault:input, ^white);
-            ~script1558(false);
+            ~chatdefault_init_inputline(false);
             ~rebuildchatbox;
         }
     }
@@ -252,7 +252,7 @@ if (getwindowmode >= 2) {
         }
         if_settextshadow(chatdefault:input, false);
         if_setcolour(chatdefault:input, ^black);
-        ~script1558(false);
+        ~chatdefault_init_inputline(false);
         ~rebuildchatbox;
     }
     if (if_hassub(toplevel:sidemodal) = true) {

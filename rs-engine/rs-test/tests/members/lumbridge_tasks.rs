@@ -1,0 +1,409 @@
+//! 2011's Lumbridge and Draynor Tasks (`tasks/scripts/task_lumbridge.rs2`): each task is completed
+//! by the action its text names, once, with 2011's messages ("You have completed the Task 'Take
+//! Your Pick'!"; the 2011-05-23 recording A-JAsglDtjE's chat). The texts and the vars are cache
+//! 786's (enum_3483's structs, task_get_progress).
+
+// 2009 has no task system, and 742 has its own task set.
+#![cfg(all(since_647, before_742))]
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::runner;
+use rs_test::talk::{converse, talk_to};
+use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
+use std::sync::Mutex;
+
+const MINING: usize = 14;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+fn varp(engine: &Engine, client: &HarnessClient, id: u16) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id)
+        .as_int()
+}
+
+/// Whether the task whose var is bit `bit` of varp `id` is done.
+fn done(engine: &Engine, client: &HarnessClient, id: u16, bit: u32) -> bool {
+    (varp(engine, client, id) as u32 >> bit) & 1 == 1
+}
+
+/// task_progress_overall (varpbit 8601: varp 1958 bits 0-11).
+fn overall(engine: &Engine, client: &HarnessClient) -> i32 {
+    varp(engine, client, 1958) & 0xFFF
+}
+
+fn login(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine
+        .harness_login_returning_at(name, x, z)
+        .expect("login");
+    for _ in 0..10 {
+        engine.cycle();
+    }
+    client.packets();
+    client
+}
+
+fn completed(messages: &[String], task: &str) -> bool {
+    let line = format!("You have completed the Task '{task}'!");
+    messages.contains(&line)
+}
+
+/// The spawned npc `name` nearest the origin of the list: its nid, level and a walkable tile beside
+/// it.
+fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+    let id = engine
+        .cache
+        .npcs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("npc.pack names {name}"))
+        .id;
+    let (nid, x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    // A walkable tile can still be across a wall from the npc (Father Urhney's at 3210,3149 has
+    // one east of him), so the step from the npc to the tile must be open too.
+    let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)]
+        .into_iter()
+        .filter(|&(dx, dz)| rsmod::can_travel(y, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a walkable tile beside {name}"));
+    (nid, sx, y, sz)
+}
+
+/// Stands a new player beside npc `name`, talks to it, answers the dialogue with `choices`, and
+/// gives the game messages said.
+fn talk(
+    engine: &mut Engine,
+    name: &str,
+    player: &str,
+    setup: impl Fn(&mut Engine, &HarnessClient),
+    choices: &[&str],
+) -> (HarnessClient, Vec<String>) {
+    let mut client = login(engine, player, 3222, 3218);
+    let (nid, x, y, z) = beside(engine, name);
+    engine.harness_telejump(client.pid, x, y, z);
+    setup(engine, &client);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    talk_to(&mut client, nid);
+    let talk = converse(engine, &mut client, choices, 400);
+    let mut messages = talk.messages;
+    for _ in 0..4 {
+        engine.cycle();
+        messages.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    (client, messages)
+}
+
+fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id.g2(), VarValue::Int(value));
+}
+
+/// "Hail to the Duke, Baby" (task 66, bit 5 of varp 1256): "Speak to Horacio, the Duke of
+/// Lumbridge."
+#[test]
+fn speaking_to_the_duke_completes_hail_to_the_duke() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, messages) = talk(engine, "duke_of_lumbridge", "task_duke", |_, _| {}, &[]);
+        assert!(
+            completed(&messages, "Hail to the Duke, Baby"),
+            "{messages:?}"
+        );
+        assert!(done(engine, &client, 1256, 5));
+        assert_eq!(overall(engine, &client), 1, "one task in total");
+
+        // Once: the second talk repeats nothing.
+        let mut client = client;
+        let (nid, _, _, _) = beside(engine, "duke_of_lumbridge");
+        client.packets();
+        talk_to(&mut client, nid);
+        let again = converse(engine, &mut client, &[], 400);
+        assert!(
+            !completed(&again.messages, "Hail to the Duke, Baby"),
+            "{:?}",
+            again.messages
+        );
+        assert_eq!(overall(engine, &client), 1, "still one task");
+    });
+}
+
+/// "Passing Out" (task 71, bit 10 of varp 1256): "Ask about the toll at the Al Kharid gate."
+#[test]
+fn asking_the_gate_guard_about_the_toll_completes_passing_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, messages) = talk(
+            engine,
+            "borderguard1",
+            "task_toll",
+            |_, _| {},
+            &["No thank you, I'll walk around."],
+        );
+        assert!(completed(&messages, "Passing Out"), "{messages:?}");
+        assert!(done(engine, &client, 1256, 10));
+    });
+}
+
+/// "I Can't Hear Dead People" (task 91, bit 7 of varp 1257): "Get a replacement amulet of
+/// ghostspeak from Father Urhney." Only the replacement does: asking him to repossess his house
+/// does not.
+#[test]
+fn father_urhneys_replacement_amulet_completes_i_cant_hear_dead_people() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, messages) = talk(
+            engine,
+            "father_urhney",
+            "task_amulet",
+            |engine, client| set_varp(engine, client, "prieststart", 2),
+            &["I've lost the Amulet of Ghostspeak."],
+        );
+        assert!(
+            completed(&messages, "I Can't Hear Dead People"),
+            "{messages:?}"
+        );
+        assert!(done(engine, &client, 1257, 7));
+
+        let (client, messages) = talk(
+            engine,
+            "father_urhney",
+            "task_urhney_no",
+            |engine, client| set_varp(engine, client, "prieststart", 2),
+            &["Well, that's friendly."],
+        );
+        assert!(
+            !completed(&messages, "I Can't Hear Dead People"),
+            "{messages:?}"
+        );
+        assert!(!done(engine, &client, 1257, 7));
+    });
+}
+
+/// "What Is This Place?" (task 97, bit 13 of varp 1257): "Have Sedridor teleport you to the Rune
+/// Essence Mine." Aubury's teleport is not Sedridor's.
+#[test]
+fn sedridors_teleport_completes_what_is_this_place() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "task_sedridor", 3222, 3218);
+        let (nid, x, y, z) = beside(engine, "sedridor");
+        engine.harness_telejump(client.pid, x, y, z);
+        set_varp(engine, &client, "runemysteries", 6);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_npc(3, nid);
+        let mut messages = Vec::new();
+        for _ in 0..16 {
+            engine.cycle();
+            messages.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        assert!(completed(&messages, "What Is This Place?"), "{messages:?}");
+        assert!(done(engine, &client, 1257, 13));
+
+        // Aubury's Teleport (op 5) is another teleporter's.
+        let mut client = login(engine, "task_aubury", 3222, 3218);
+        let (nid, x, y, z) = beside(engine, "varrock_rune_seller");
+        engine.harness_telejump(client.pid, x, y, z);
+        set_varp(engine, &client, "runemysteries", 6);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_npc(5, nid);
+        let mut messages = Vec::new();
+        for _ in 0..16 {
+            engine.cycle();
+            messages.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        assert!(!completed(&messages, "What Is This Place?"), "{messages:?}");
+        assert!(!done(engine, &client, 1257, 13));
+    });
+}
+
+/// Mines `rock` (loc id, x, z) at `level` with a bronze pickaxe until it gives one `ore`, and
+/// gives the game messages said and the player's task vars `(varp, bit)`'s state.
+fn mine(
+    engine: &mut Engine,
+    rock: (u16, u16, u16),
+    ore: &str,
+    level: u16,
+    task: (u16, u32),
+) -> (HarnessClient, Vec<String>) {
+    let pickaxe = engine
+        .cache
+        .objs
+        .get_by_debugname("bronze_pickaxe")
+        .unwrap()
+        .id;
+    let ore = engine.cache.objs.get_by_debugname(ore).unwrap().id;
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let mut client = login(engine, &format!("task_miner{}", rock.0), 3222, 3218);
+    // Beside the rock, on a tile with no loc or blocked floor.
+    let (sx, sz) = [(0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1)]
+        .into_iter()
+        .map(|(dx, dz)| {
+            (
+                rock.1.wrapping_add_signed(dx),
+                rock.2.wrapping_add_signed(dz),
+            )
+        })
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+        .expect("a walkable tile beside the rock");
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().set(0, pickaxe, 1);
+    player.stats.levels[MINING] = level;
+    player.stats.base_levels[MINING] = level;
+    engine.cycle();
+    client.packets();
+    client.op_loc(1, rock.1, rock.2, TypeId::from_int(rock.0 as i32));
+    let mut said = Vec::new();
+    for tick in 0..600 {
+        // The client's keep-alive: a rock that takes over 100 ticks to give would log a silent
+        // miner out (TIMEOUT_NO_RESPONSE, phases/logout.rs).
+        if tick % 20 == 19 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+        let player = engine
+            .harness_player(client.pid)
+            .unwrap_or_else(|| panic!("the miner at {} is gone; said {said:?}", rock.0));
+        if player.invs.get(&inv).unwrap().total(ore) > 0 {
+            break;
+        }
+    }
+    // The task's lines come in the ticks after the ore.
+    for _ in 0..4 {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    let _ = task;
+    (client, said)
+}
+
+/// The rocks each mining task's text names, from cache 786's map (maps/l*_*.jm2): the loc, its
+/// tile, the ore and the Mining level it takes.
+#[test]
+fn mining_the_named_rocks_completes_their_tasks() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (rock, ore, level, name, task) in [
+            // "Mine some copper in the mining spot to the south-east of Lumbridge Swamp."
+            (
+                (3027, 3230, 3147),
+                "copper_ore",
+                1,
+                "Take Your Pick",
+                (1256, 12),
+            ),
+            // "Mine some clay in the mining spot north of the Champions' Guild."
+            (
+                (15503, 3180, 3372),
+                "clay",
+                1,
+                "Clay of Champions",
+                (1256, 19),
+            ),
+            // "Mine some iron ore from the Al Kharid mining spot."
+            ((37307, 3302, 3302), "iron_ore", 15, "Iron On", (1257, 19)),
+            // "Mine some silver from the mining spot north of Al Kharid."
+            (
+                (37304, 3294, 3301),
+                "silver_ore",
+                20,
+                "Hi Ho, Silver",
+                (1258, 9),
+            ),
+            // "Mine some coal in the mining spot south-west of Lumbridge Swamp."
+            (
+                (3233, 3144, 3148),
+                "coal",
+                30,
+                "Everybody Loves Coal!",
+                (1258, 0),
+            ),
+        ] {
+            let (client, said) = mine(engine, rock, ore, level, task);
+            assert!(
+                completed(&said, name),
+                "{name} from the rock at {rock:?}: {said:?}"
+            );
+            assert!(done(engine, &client, task.0, task.1), "{name}'s var");
+            assert_eq!(overall(engine, &client), 1, "{name}: one task in total");
+            let line = said
+                .iter()
+                .position(|m| m.starts_with("You manage to mine some"))
+                .expect("the ore's message");
+            let task_line = said
+                .iter()
+                .position(|m| m.starts_with("You have completed the Task"))
+                .unwrap();
+            assert!(line < task_line, "the ore, then the Task: {said:?}");
+        }
+    });
+}
+
+/// Rimmington's copper rock (cache 786's loc 9708, 2977,3247) is not the swamp's.
+#[test]
+fn copper_from_another_mine_does_not_complete_take_your_pick() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, said) = mine(engine, (9708, 2977, 3247), "copper_ore", 1, (1256, 12));
+        assert!(!completed(&said, "Take Your Pick"), "{said:?}");
+        assert!(!done(engine, &client, 1256, 12));
+        assert_eq!(overall(engine, &client), 0);
+    });
+}
