@@ -54,6 +54,9 @@ pub struct LobbyConfig {
     pub auto_register: bool,
     pub block_multilog: bool,
     pub passwords: Arc<Passwords>,
+    /// Where lobby links open (rs-engine's `link_origin` of
+    /// `--site-origin`); `None` and they open nothing.
+    pub site_origin: Option<String>,
 }
 
 struct Pending {
@@ -274,7 +277,14 @@ impl LobbyEngine {
             let mut left = Vec::new();
             for (&name, player) in &mut self.players {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    player.tick(now, &self.assets, &self.vm, &self.worlds, &self.ether)
+                    player.tick(
+                        now,
+                        &self.assets,
+                        &self.vm,
+                        &self.worlds,
+                        &self.ether,
+                        self.config.site_origin.as_deref(),
+                    )
                 }));
                 self.logs.chat.append(&mut player.chat_logs);
                 match result {
