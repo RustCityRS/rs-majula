@@ -175,7 +175,9 @@ sound_synth($sound, 1, 0);
 
 if ($maxhit = null) {
     ~.pvp_damage(calc($duration / 30 + 1), null); // delayed an extra tick: https://youtu.be/eEdE0mvglM4?t=62
-    .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+    if (db_getfield($spell_data, magic_spell_table:spotanim_target, 0) ! null) {
+        .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+    }
     return;
 }
 
@@ -189,7 +191,9 @@ $damage = min($damage, .%life_points);
 ~give_combat_experience_pvp($damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
 both_heropoints($damage);
 
-.spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+if (db_getfield($spell_data, magic_spell_table:spotanim_target, 0) ! null) {
+    .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+}
 .queue*(pvp_retaliate, calc($duration / 30 + 1))(uid);
 
 [proc,pvp_spell_fail](dbrow $spell_data, int $duration)
@@ -224,7 +228,9 @@ if($weapon ! null & oc_category($weapon) = weapon_staff & db_getfieldcount($spel
 }
 // player spell visual effect
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    if (db_getfield($spell_data, magic_spell_table:spotanim_origin, 0) ! null) {
+        spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    }
 }
 // shoot spell projectile
 %action_delay = add(map_clock, 5);
