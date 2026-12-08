@@ -1,592 +1,8 @@
 [[checks]]
-fact = "staff_spells-wind_strike-level"
-claim_hash = "190a7a0696"
-result = "ok"
-detail = "cache if3 staff_spells.if3 [ssb0] onload magic_init level field = 1 (Wind Strike, magicon,0). wiki Wind Strike revid 561563 (2011-04-17): line 10 'Wind Strike requires a Magic level of 1'; infobox '|level = 1'. Both agree with the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_strike-runes"
-claim_hash = "7cc00d1617"
-result = "ok"
-detail = "cache if3 [ssb0] magic_init rune pairs: airrune 1, mindrune 1. wiki Wind Strike revid 561563 (2011-04-17) infobox '|cost = 1 Air, 1 Mind' agrees. Line 10 (Aubury's free 30 air / 30 mind runes) is stock, not cost, and does not contradict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_strike-level"
-claim_hash = "9dd6220c72"
-result = "ok"
-detail = "cache if3 [ssb1] level field = 5 (Water Strike, magicon,2). wiki Water Strike revid 560865 (2011-04-13): line 13 'requires a magic level of 5'; infobox '|level = 5'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_strike-runes"
-claim_hash = "38b86993fc"
-result = "ok"
-detail = "cache if3 [ssb1] rune pairs: waterrune 1, airrune 1, mindrune 1. wiki Water Strike revid 560865 (2011-04-13) infobox '|cost = 1 Air, 1 Water, 1 Mind' agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_strike-level"
-claim_hash = "ab08b439bc"
-result = "ok"
-detail = "cache if3 [ssb2] level field = 9 (Earth Strike, magicon,4). wiki Earth Strike revid 530153 (2011-04-13): line 12 'requires a magic level of 9'; infobox '|level = 9'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_strike-level"
-claim_hash = "910a5ac3ed"
-result = "ok"
-detail = "cache if3 [ssb3] level field = 13 (Fire Strike, magicon,6). wiki Fire Strike revid 532242 (2011-04-13): line 11 'requires a Magic level of 13'; infobox '|level = 13'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_strike-runes"
-claim_hash = "0c173fd825"
-result = "ok"
-detail = "cache if3 [ssb3] rune pairs: firerune 3, airrune 2, mindrune 1. wiki Fire Strike revid 532242 (2011-04-13) infobox '|cost = 3 Fire, 2 Air, 1 Mind' agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_bolt-level"
-claim_hash = "b1fa6a9d36"
-result = "ok"
-detail = "cache if3 [ssb4] level field = 17 (Wind Bolt, magicon,8). wiki Wind Bolt revid 561561 (2011-04-13): line 12 'requires a magic level of 17'; infobox '|level = 17'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_bolt-runes"
-claim_hash = "926b6536fb"
-result = "ok"
-detail = "cache if3 [ssb4] rune pairs: airrune 2, chaosrune 1. wiki Wind Bolt revid 561561 (2011-04-13) infobox '|cost = 2 Air, 1 Chaos' agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_bolt-level"
-claim_hash = "cd85b5e9d9"
-result = "ok"
-detail = "cache if3 [ssb5] level field = 23 (Water Bolt, magicon,11). wiki Water Bolt revid 560855 (2011-04-13): line 12 'requires a Magic level of 23'; infobox '|level = 23'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_bolt-runes"
-claim_hash = "7a2fa139a1"
-result = "ok"
-detail = "cache if3:staff_spells:ssb5 (content/647/interfaces/staff_spells.if3, line 77) magic_init args: waterrune 2, airrune 2, chaosrune 1. Wiki Water Bolt revid 560855 (2011-04-13) infobox cost line: 2 Air, 2 Water, 1 Chaos (line 6 of the full dump; the shown lines omit it). No conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_bolt-level"
-claim_hash = "ed38786666"
-result = "ok"
-detail = "cache if3:staff_spells:ssb6 (staff_spells.if3 line 90) magic_init level arg 29. Wiki Earth Bolt revid 530144 (2011-05-12): |level = 29 (line 5); requires a magic level of 29 to cast (line 12)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_bolt-runes"
-claim_hash = "a28aeb1cc1"
-result = "ok"
-detail = "cache if3:staff_spells:ssb6 (staff_spells.if3 line 90) magic_init args: earthrune 3, airrune 2, chaosrune 1. Wiki Earth Bolt revid 530144 (2011-05-12) infobox cost: 3 Earth, 2 Air, 1 Chaos (line 6 of full dump, not in shown lines). No conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_bolt-level"
-claim_hash = "7a84e1ddac"
-result = "ok"
-detail = "cache if3:staff_spells:ssb7 (staff_spells.if3 line 103) magic_init level arg 35. Wiki Fire Bolt revid 532231 (2011-05-01): |level = 35 (line 5); requires a Magic level of 35 (line 12)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_bolt-runes"
-claim_hash = "541a19134a"
-result = "ok"
-detail = "cache if3:staff_spells:ssb7 (staff_spells.if3 line 103) magic_init args: firerune 4, airrune 3, chaosrune 1. Wiki Fire Bolt revid 532231 (2011-05-01): line 12 requires 4 fire runes, 3 air runes, and 1 chaos rune; infobox cost 4 Fire, 3 Air, 1 Chaos."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_blast-level"
-claim_hash = "9e908ffdea"
-result = "ok"
-detail = "cache if3:staff_spells:ssb8 (staff_spells.if3 line 116) magic_init level arg 41. Wiki Wind Blast revid 561560 (2011-04-15): |level = 41 (line 5); requires a Magic level of 41 to be cast (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_blast-runes"
-claim_hash = "d07aa73ba3"
-result = "ok"
-detail = "cache if3:staff_spells:ssb8 (staff_spells.if3 line 116) magic_init args: airrune 3, deathrune 1. Wiki Wind Blast revid 561560 (2011-04-15) infobox cost: 3 Air, 1 Death (line 6 of full dump). No conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_blast-level"
-claim_hash = "dbe5b0bbc4"
-result = "ok"
-detail = "cache if3:staff_spells:ssb9 (staff_spells.if3 line 129) magic_init level arg 47. Wiki Water Blast revid 560854 (2011-04-13): |level = 47 (line 5); requires a Magic level of 47 to be cast (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_blast-runes"
-claim_hash = "844a806526"
-result = "ok"
-detail = "cache if3:staff_spells:ssb9 (staff_spells.if3 line 129) magic_init args: waterrune 3, airrune 3, deathrune 1. Wiki Water Blast revid 560854 (2011-04-13) infobox cost: 3 Water, 3 Air, 1 Death (line 6 of full dump). No conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_blast-level"
-claim_hash = "b41270d57a"
-result = "ok"
-detail = "cache if3:staff_spells:ssb10 (staff_spells.if3 line 142) magic_init level arg 53. Wiki Earth Blast revid 530143 (2011-04-13): |level = 53 (line 5); requires a Magic level of 53 to be cast (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_blast-runes"
-claim_hash = "c2beb67d4a"
-result = "ok"
-detail = "cache if3:staff_spells:ssb10 (staff_spells.if3 line 142) magic_init args: earthrune, 4, airrune, 3, deathrune, 1. Matches 4 earth, 3 air, 1 death. Wiki revid 530143 (2011-04-13 per staff.toml sources; dump has no timestamp) does not list rune counts, so the cache alone settles it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_blast-level"
-claim_hash = "c384867cab"
-result = "ok"
-detail = "cache if3:staff_spells:ssb11 (line 155) magic_init level arg 59. Wiki Fire Blast revid 532230 (2011-04-17 per staff.toml) infobox |level = 59 (line 5) and text 'requires a Magic level of 59 to cast' (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_blast-runes"
-claim_hash = "5f2512ee79"
-result = "ok"
-detail = "cache if3:staff_spells:ssb11 (line 155) magic_init args: firerune, 5, airrune, 4, deathrune, 1. Matches 5 fire, 4 air, 1 death. Wiki revid 532230 (2011-04-17) does not list rune counts."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_wave-level"
-claim_hash = "bf4a7ab671"
-result = "ok"
-detail = "cache if3:staff_spells:ssb12 (line 168) magic_init level arg 62. Wiki Wind Wave revid 561565 (2011-05-01 per staff.toml) infobox |level = 62 (line 5) and text 'requires 62 Magic' (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-wind_wave-runes"
-claim_hash = "f1f787d711"
-result = "ok"
-detail = "cache if3:staff_spells:ssb12 (line 168) magic_init args: airrune, 5, bloodrune, 1. Matches 5 air, 1 blood. Wiki revid 561565 (2011-05-01) does not list rune counts."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_wave-level"
-claim_hash = "8ff0e735d1"
-result = "ok"
-detail = "cache if3:staff_spells:ssb13 (line 181) magic_init level arg 65. Wiki Water Wave revid 560871 (2011-05-01 per staff.toml) infobox |level = 65 (line 5) and text 'requires 65 Magic' (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-water_wave-runes"
-claim_hash = "5b6b37b4e7"
-result = "ok"
-detail = "cache if3:staff_spells:ssb13 (line 181) magic_init args: waterrune, 7, airrune, 5, bloodrune, 1. Wiki revid 560871 (2011-05-01) line 11: 'requires 7 water, 5 air and one blood rune'. Both agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_wave-level"
-claim_hash = "2386758058"
-result = "ok"
-detail = "cache if3:staff_spells:ssb14 (line 194) magic_init level arg 70. Wiki Earth Wave revid 530163 (2011-05-17 per staff.toml; full text has no timestamp) infobox |level = 70 (line 5) and text 'requires 70 Magic' (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-earth_wave-runes"
-claim_hash = "58101106ce"
-result = "ok"
-detail = "cache if3:staff_spells:ssb14 (line 194) magic_init args: earthrune, 7, airrune, 5, bloodrune, 1. Matches 7 earth, 5 air, 1 blood. Wiki revid 530163 (2011-05-17) does not list rune counts; its infobox cost line shows 7 Earth, 5 Air, 1 Blood, which agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_wave-level"
-claim_hash = "34f0e27a2b"
-result = "ok"
-detail = "cache if3:staff_spells:ssb15 (line 207 area, ssb15 block) magic_init level arg 75. Wiki Fire Wave revid 532249 (2011-05-11 per staff.toml) infobox |level= 75 (line 5) and text 'requires 75 Magic' (line 12)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "staff_spells-fire_wave-runes"
-claim_hash = "3b842999f8"
-result = "ok"
-detail = "cache if3:staff_spells:ssb15 onload: firerune 7, airrune 5, bloodrune 1. wiki revid 532249 (2011-05-11) cost line: 7 Fire, 5 Air, 1 Blood. Agrees; wiki date before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_rush-level"
-claim_hash = "ac7dd9fbf4"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_rush onload: level 50. wiki revid 554167 (2011-04-17) '|level = 50' and 'requires a Magic level of 50'. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_rush-runes"
-claim_hash = "959a2af8a0"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_rush onload: chaosrune 2, deathrune 2, firerune 1, airrune 1. wiki revid 554167 (2011-04-17) cost: 1 Air, 1 Fire, 2 Chaos, 2 Death. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_rush-level"
-claim_hash = "938dee94a0"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_rush onload: level 52. wiki revid 553048 (2011-04-17) '|level = 52' and 'requires a Magic level of 52'. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_rush-runes"
-claim_hash = "864d9ebc90"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_rush onload: chaosrune 2, deathrune 2, airrune 1, soulrune 1. wiki revid 553048 (2011-04-17) cost: 1 Air, 1 Soul, 2 Chaos, 2 Death. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_rush-level"
-claim_hash = "179744abf2"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_rush onload: level 56. wiki revid 522339 (2011-04-17) '|level = 56' and 'requires a Magic level of 56'. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_rush-runes"
-claim_hash = "c0f587d3a4"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_rush onload: chaosrune 2, deathrune 2, bloodrune 1. wiki revid 522339 (2011-04-17) cost: 1 Blood, 2 Chaos, 2 Death. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_rush-level"
-claim_hash = "ee7e04e233"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_rush onload: level 58. wiki revid 537597 (2011-04-17) '|level = 58' and 'requires a Magic level of 58'. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_rush-runes"
-claim_hash = "a43a2fec97"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_rush onload: chaosrune 2, deathrune 2, waterrune 2. wiki revid 537597 (2011-04-17) cost: 2 Water, 2 Chaos, 2 Death. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_burst-level"
-claim_hash = "bf4a7ab671"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_burst onload: level 62. wiki revid 554163 (2011-04-17) '|level = 62' and 'Magic level of 62 or higher'. Agrees."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_burst-runes"
-claim_hash = "ed7ea56f44"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_burst (content/647/interfaces/zaros_staff_spells.if3, magic_init): chaosrune 4, deathrune 2, firerune 2, airrune 2. wiki Smoke Burst revid 554163 2011-04-17: infobox 2 Air, 2 Fire, 4 Chaos, 2 Death; GEPrice formula matches the same counts. Claim matches both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_burst-level"
-claim_hash = "9d55c107e2"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_burst (content/647/interfaces/zaros_staff_spells.if3, magic_init level arg): 64. wiki Shadow Burst revid 553038 2011-04-17: infobox level = 64; text Shadow Burst requires a Magic level of 64."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zaros_staff_spells-shadow_burst-runes"
 claim_hash = "aa7eaee33f"
 result = "unresolved"
 detail = "cache if3:zaros_staff_spells:zshadow_burst: chaosrune 4, deathrune 2, airrune 1, soulrune 2 (matches claim). wiki Shadow Burst revid 553038 2011-04-17 infobox: 1 Air, 2 Souls, 4 Chaos, 2 Deaths (matches claim), but its GEPrice formula line in the same revision is Air x2 + Death x1 + Soul x2 + Chaos x4, which disagrees on air (2 vs 1) and death (1 vs 2). The wiki page contradicts itself; no source beyond it settles which count is right."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_burst-level"
-claim_hash = "789d300273"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_burst (content/647/interfaces/zaros_staff_spells.if3): 68. wiki Blood Burst revid 522330 2011-04-17: infobox level = 68; text requires a Magic level of 68."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_burst-runes"
-claim_hash = "c6e5cbdae9"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_burst: chaosrune 4, deathrune 2, bloodrune 2. wiki Blood Burst revid 522330 2011-04-17: infobox 2 Death, 2 Blood, 4 Chaos; GEPrice formula matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_burst-level"
-claim_hash = "2386758058"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_burst (content/647/interfaces/zaros_staff_spells.if3): 70. wiki Ice Burst revid 537571 2011-05-10 (before build 2011-05-23): infobox level = 70; text requires a Magic level of 70."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_burst-runes"
-claim_hash = "bb547b1b4b"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_burst: chaosrune 4, deathrune 2, waterrune 4. wiki Ice Burst revid 537571 2011-05-10: infobox 4 Water, 4 Chaos, 2 Death; GEPrice formula matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_blitz-level"
-claim_hash = "f99e307d8a"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_blitz (content/647/interfaces/zaros_staff_spells.if3): 74. wiki Smoke Blitz revid 554162 2011-04-17: infobox level = 74; text requires a Magic level of 74."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_blitz-runes"
-claim_hash = "905cf57645"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_blitz: deathrune 2, bloodrune 2, firerune 2, airrune 2. wiki Smoke Blitz revid 554162 2011-04-17: infobox 2 Air, 2 Fire, 2 Blood, 2 Death; GEPrice formula matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_blitz-level"
-claim_hash = "d5556a2e0c"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_blitz (content/647/interfaces/zaros_staff_spells.if3): 76. wiki Shadow Blitz revid 553037 2011-05-05 (before build 2011-05-23): infobox level = 76; text requires a Magic level of 76 to cast."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_blitz-runes"
-claim_hash = "c2ccffa8be"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_blitz (content/647/interfaces/zaros_staff_spells.if3 line 129): deathrune 2, bloodrune 2, airrune 2, soulrune 2. wiki Shadow Blitz revid 553037 (2011-05-05) infobox cost: 2 Air, 2 Soul, 2 Blood, 2 Death. Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_blitz-level"
-claim_hash = "174982bdcf"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_blitz (if3 line 142): magic_init level 80. wiki Blood Blitz revid 522329 (2011-04-17): '|level = 80' and 'requires a Magic level of 80'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_blitz-level"
-claim_hash = "fcb2153d4c"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_blitz (if3 line 155): magic_init level 82. wiki Ice Blitz revid 537569 (2011-04-17): '|level = 82' and 'requires a Magic level of 82'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_blitz-runes"
-claim_hash = "fb5aa770ea"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_blitz (if3 line 155): deathrune 2, bloodrune 2, waterrune 3. wiki Ice Blitz revid 537569 (2011-04-17) infobox: 3 Water, 2 Blood, 2 Death. Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_barrage-level"
-claim_hash = "f0bc948605"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_barrage (if3 line 168): magic_init level 86. wiki Smoke Barrage revid 554161 (2011-05-21): '|level = 86' and 'requires a magic level of 86'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-smoke_barrage-runes"
-claim_hash = "7489fe648c"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zsmoke_barrage (if3 line 168): deathrune 4, bloodrune 2, firerune 4, airrune 4. wiki Smoke Barrage revid 554161 (2011-05-21) infobox: 4 Air, 4 Fire, 2 Blood, 4 Death. Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_barrage-level"
-claim_hash = "2c8d56fb24"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_barrage (if3 line 181): magic_init level 88. wiki Shadow Barrage revid 553036 (2011-04-17): '|level = 88' and 'requires a magic level of 88'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-shadow_barrage-runes"
-claim_hash = "ceafbac466"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zshadow_barrage (if3 line 181): deathrune 4, bloodrune 2, airrune 4, soulrune 3. wiki Shadow Barrage revid 553036 (2011-04-17) infobox: 4 Air, 3 Soul, 2 Blood, 4 Death. Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_barrage-level"
-claim_hash = "312574afdc"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_barrage (if3 line 194): magic_init level 92. wiki Blood Barrage revid 522326 (2011-05-10): '|level = 92'. The page text does not state the level in prose, but the infobox matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_blitz-runes"
-claim_hash = "e37e454cec"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_blitz (content/647/interfaces/zaros_staff_spells.if3 line 142): magic_init deathrune 2, bloodrune 4. wiki Blood Blitz revid 522329 (2011-04-17 per spec source list; dump has no timestamp) infobox line 6: 2 Death, 4 Blood. Both agree with the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-blood_barrage-runes"
-claim_hash = "47cbdeaf06"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zblood_barrage (zaros_staff_spells.if3 line 194): magic_init deathrune 4, bloodrune 4, soulrune 1. wiki Blood Barrage revid 522326 (2011-05-10 per spec source list) infobox line 6: 4 Death, 4 Blood, 1 Soul. Both agree with the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_barrage-level"
-claim_hash = "172147bee4"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_barrage (zaros_staff_spells.if3 line 207): magic_init level 94. wiki Ice Barrage revid 537567 (2011-04-29 per spec source list): infobox line 5 '|level = 94'; line 10 'It requires a magic level of 94'. All agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zaros_staff_spells-ice_barrage-runes"
-claim_hash = "7c5f5999d4"
-result = "ok"
-detail = "cache if3:zaros_staff_spells:zice_barrage (zaros_staff_spells.if3 line 207): magic_init deathrune 4, bloodrune 2, waterrune 6. wiki Ice Barrage revid 537567 (2011-04-29 per spec source list) infobox line 6: 6 Water, 2 Blood, 4 Death. Both agree with the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-crumble_undead-level"
-claim_hash = "9158d7f76f"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:slayer_ssb19 (slayer_staff_spells.if3 line 12): magic_init level 39. wiki Crumble Undead revid 527079 (2011-04-17 per spec source list): infobox line 5 '|level = 39'; line 13 'requires a Magic level of 39'. All agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-crumble_undead-runes"
-claim_hash = "4190623ec7"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:slayer_ssb19 (slayer_staff_spells.if3 line 12): magic_init earthrune 2, airrune 2, chaosrune 1. wiki Crumble Undead revid 527079 (2011-04-17 per spec source list) infobox line 6: 2 Air, 2 Earth, 1 Chaos. Both agree with the claim. The GE-price line (line 21) gives no counts that conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-magic_dart-level"
-claim_hash = "ac7dd9fbf4"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:com_1 (slayer_staff_spells.if3 line 25): magic_init level 50. wiki Magic Dart revid 541654 (2011-05-17 per spec source list): infobox line 6 '|level = 50 Magic and 55 slayer'; line 12 'requires 50 Magic and 55 Slayer to cast'. The Magic level matches the claim. The 55 Slayer requirement is in the source but not in the claim, so it is not a conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-wind_wave-level"
-claim_hash = "bf4a7ab671"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:slayer_ssb12 (slayer_staff_spells.if3 line 38): magic_init level 62. wiki Wind Wave revid 561565 (2011-05-01 per spec source list): infobox line 5 '|level = 62'; line 11 'requires 62 Magic'. All agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-wind_wave-runes"
-claim_hash = "f1f787d711"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:slayer_ssb12 (slayer_staff_spells.if3 line 38): magic_init airrune 5, bloodrune 1. wiki Wind Wave revid 561565 (2011-05-01 per spec source list) infobox line 6: 5 Air, 1 Blood. Both agree with the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-water_wave-level"
-claim_hash = "8ff0e735d1"
-result = "ok"
-detail = "cache content/647/interfaces/slayer_staff_spells.if3 [slayer_ssb13] magic_init level 65 'Water Wave'; wiki-water_wave revid 560871 (2011-05-01 per claim; dump has no timestamp) infobox |level = 65 and line 11 'requires 65 Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-water_wave-runes"
-claim_hash = "5b6b37b4e7"
-result = "ok"
-detail = "cache if3 [slayer_ssb13]: waterrune 7, airrune 5, bloodrune 1; wiki revid 560871 infobox cost '7 Water, 5 Air, 1 Blood' and line 11 'requires 7 water, 5 air and one blood rune'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-earth_wave-level"
-claim_hash = "2386758058"
-result = "ok"
-detail = "cache if3 [slayer_ssb14] magic_init level 70 'Earth Wave'; wiki revid 530163 (2011-05-17 per claim) infobox |level = 70 and line 11 'requires 70 Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-earth_wave-runes"
-claim_hash = "58101106ce"
-result = "ok"
-detail = "cache if3 [slayer_ssb14]: earthrune 7, airrune 5, bloodrune 1; wiki revid 530163 infobox cost '7 Earth, 5 Air, 1 Blood'. Wiki also says dust runes may be used, which does not contradict the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-fire_wave-level"
-claim_hash = "34f0e27a2b"
-result = "ok"
-detail = "cache if3 [slayer_ssb15] magic_init level 75 'Fire Wave'; wiki revid 532249 (2011-05-11 per claim) infobox |level= 75 and line 12 'requires 75 Magic'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slayer_staff_spells-fire_wave-runes"
-claim_hash = "3b842999f8"
-result = "ok"
-detail = "cache if3 [slayer_ssb15]: firerune 7, airrune 5, bloodrune 1; wiki revid 532249 infobox cost '7 Fire, 5 Air, 1 Blood'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1198,307 +614,516 @@ detail = "wiki Fire Wave revid 532249 (2011-05-11), line 7: |spellbook = Normal 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
-fact = "staff_spells-wind_strike-xp"
-claim_hash = "95a854c2bf"
+fact = "staff_spells-wind_strike-level"
+claim_hash = "190a7a0696"
 result = "ok"
-detail = "wiki-wind_strike-561563, revid 561563, 2011-04-17 (before build 2011-05-23). Line 8: |exp = 5.5"
+detail = "wiki Wind Strike revid 561563 (2011-04-17): line 5 'level = 1' and line 10 'requires a Magic level of 1'. cache content/647/interfaces/staff_spells.if3 [ssb0] line 12: magic_init level arg 1. Numbers: 1 = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-water_strike-xp"
-claim_hash = "fae95c9bde"
+fact = "staff_spells-wind_strike-runes"
+claim_hash = "7cc00d1617"
 result = "ok"
-detail = "wiki-water_strike-560865, revid 560865, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 7.5"
+detail = "wiki Wind Strike revid 561563 (2011-04-17): infobox line 6 cost '1 Air, 1 Mind'; spell cost table lines 15-18 Rune1 Air x1, Rune2 Mind x1. cache staff_spells.if3 [ssb0] line 12: airrune 1, mindrune 1. Numbers: 1 = 1, 1 = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-earth_strike-xp"
-claim_hash = "3ac498419d"
+fact = "staff_spells-water_strike-level"
+claim_hash = "9dd6220c72"
 result = "ok"
-detail = "wiki-earth_strike-530153, revid 530153, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 9.5"
+detail = "wiki Water Strike revid 560865 (2011-04-13): line 5 'level = 5' and line 13 'requires a magic level of 5'. cache staff_spells.if3 [ssb1] line 25: magic_init level arg 5. Numbers: 5 = 5."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-fire_strike-xp"
-claim_hash = "7ac6bf2fba"
+fact = "staff_spells-water_strike-runes"
+claim_hash = "38b86993fc"
 result = "ok"
-detail = "wiki-fire_strike-532242, revid 532242, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 11.5"
+detail = "wiki Water Strike revid 560865 (2011-04-13): infobox line 6 cost '1 Air, 1 Water, 1 Mind'; cost table lines 21-26 Air x1, Water x1, Mind x1. cache staff_spells.if3 [ssb1] line 25: waterrune 1, airrune 1, mindrune 1. Numbers: 1 = 1, 1 = 1, 1 = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-wind_bolt-xp"
-claim_hash = "1eb7f16aa8"
+fact = "staff_spells-earth_strike-level"
+claim_hash = "ab08b439bc"
 result = "ok"
-detail = "wiki-wind_bolt-561561, revid 561561, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 15-43"
+detail = "wiki Earth Strike revid 530153 (2011-04-13): line 5 'level = 9' and line 12 'requires a magic level of 9'. cache staff_spells.if3 [ssb2] line 38: magic_init level arg 9. Numbers: 9 = 9."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-water_bolt-xp"
-claim_hash = "33454f4eac"
+fact = "staff_spells-fire_strike-level"
+claim_hash = "910a5ac3ed"
 result = "ok"
-detail = "wiki-water_bolt-560855, revid 560855, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 16.5"
+detail = "wiki Fire Strike revid 532242 (2011-04-13): line 5 'level = 13' and line 11 'requires a Magic level of 13'. cache staff_spells.if3 [ssb3] line 51: magic_init level arg 13. Numbers: 13 = 13."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-earth_bolt-xp"
-claim_hash = "43e59c6e54"
+fact = "staff_spells-fire_strike-runes"
+claim_hash = "0c173fd825"
 result = "ok"
-detail = "wiki-earth_bolt-530144, revid 530144, 2011-05-12 (before build 2011-05-23). Line 8: |exp = 19.5"
+detail = "wiki Fire Strike revid 532242 (2011-04-13): infobox line 6 cost '3 Fire, 2 Air, 1 Mind'. cache staff_spells.if3 [ssb3] line 51: firerune 3, airrune 2, mindrune 1. Numbers: 3 = 3, 2 = 2, 1 = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-fire_bolt-xp"
-claim_hash = "209edddbac"
+fact = "staff_spells-wind_bolt-level"
+claim_hash = "b1fa6a9d36"
 result = "ok"
-detail = "wiki-fire_bolt-532231, revid 532231, 2011-05-01 (before build 2011-05-23). Line 8: |exp = 22.5"
+detail = "wiki Wind Bolt revid 561561 (2011-04-13): line 5 'level = 17' and line 12 'requires a magic level of 17'. cache staff_spells.if3 [ssb4] line 64: magic_init level arg 17. Numbers: 17 = 17."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-wind_blast-xp"
-claim_hash = "edb7b3f690"
+fact = "staff_spells-wind_bolt-runes"
+claim_hash = "926b6536fb"
 result = "ok"
-detail = "wiki-wind_blast-561560, revid 561560, 2011-04-15 (before build 2011-05-23). Line 8: |exp = 25.5}}"
+detail = "wiki Wind Bolt revid 561561 (2011-04-13): infobox line 6 cost '2 Air, 1 Chaos'. cache staff_spells.if3 [ssb4] line 64: airrune 2, chaosrune 1. Numbers: 2 = 2, 1 = 1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-water_blast-xp"
-claim_hash = "d4b5a352e6"
+fact = "staff_spells-water_bolt-level"
+claim_hash = "cd85b5e9d9"
 result = "ok"
-detail = "wiki-water_blast-560854, revid 560854, 2011-04-13 (before build 2011-05-23). Line 8: |exp = 28.5"
+detail = "wiki Water Bolt revid 560855 (2011-04-13): line 5 'level = 23' and line 12 'requires a Magic level of 23'. cache staff_spells.if3 [ssb5] line 77: magic_init level arg 23. Numbers: 23 = 23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-earth_blast-xp"
-claim_hash = "27ddf13078"
+fact = "staff_spells-water_bolt-runes"
+claim_hash = "7a2fa139a1"
 result = "ok"
-detail = "wiki Earth Blast revid 530143 (2011-04-13), wikitext line 8: |exp = 31.5. Matches the claimed 31.5. Revid date is before build date 2011-05-23."
+detail = "Cache content/647/interfaces/staff_spells.if3 [ssb5] (magic_init, Water Bolt, level 23): waterrune 2, airrune 2, chaosrune 1. Wiki Water Bolt revid 560855 (2011-04-13) infobox cost: 2 Air, 2 Water, 1 Chaos. Claim numbers 2, 2, 1 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-fire_blast-xp"
-claim_hash = "eb2ac36bac"
+fact = "staff_spells-earth_bolt-level"
+claim_hash = "ed38786666"
 result = "ok"
-detail = "wiki Fire Blast revid 532230 (2011-04-17), wikitext line 8: |exp = 34.5 + (0.2xp per damage done). Matches the claim exactly. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb6] (Earth Bolt): level 29. Wiki Earth Bolt revid 530144 (2011-05-12): 'requires a magic level of 29 to cast'; infobox |level = 29. Claim number 29 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-wind_wave-xp"
-claim_hash = "e8ee894241"
+fact = "staff_spells-earth_bolt-runes"
+claim_hash = "a28aeb1cc1"
 result = "ok"
-detail = "wiki Wind Wave revid 561565 (2011-05-01), wikitext line 8: |exp = 36. Matches the claimed 36. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb6] (Earth Bolt): earthrune 3, airrune 2, chaosrune 1. Wiki Earth Bolt revid 530144 (2011-05-12) infobox cost: 3 Earth, 2 Air, 1 Chaos. Claim numbers 3, 2, 1 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-water_wave-xp"
-claim_hash = "80e8de8a3f"
+fact = "staff_spells-fire_bolt-level"
+claim_hash = "7a84e1ddac"
 result = "ok"
-detail = "wiki Water Wave revid 560871 (2011-05-01), wikitext line 8: |exp = 37.5. Matches the claimed 37.5. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb7] (Fire Bolt): level 35. Wiki Fire Bolt revid 532231 (2011-05-01): 'requires a Magic level of 35'; infobox |level = 35. Claim number 35 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-earth_wave-xp"
-claim_hash = "007ea429a0"
+fact = "staff_spells-fire_bolt-runes"
+claim_hash = "541a19134a"
 result = "ok"
-detail = "wiki Earth Wave revid 530163 (2011-05-17), wikitext line 8: |exp = 40. Matches the claimed 40. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb7] (Fire Bolt): firerune 4, airrune 3, chaosrune 1. Wiki Fire Bolt revid 532231 (2011-05-01): 'requires 4 fire runes, 3 air runes, and 1 chaos rune'. Claim numbers 4, 3, 1 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "staff_spells-fire_wave-xp"
-claim_hash = "88b3f3e24b"
+fact = "staff_spells-wind_blast-level"
+claim_hash = "9e908ffdea"
 result = "ok"
-detail = "wiki Fire Wave revid 532249 (2011-05-11), wikitext line 8: |exp = 42.5. Matches the claimed 42.5. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb8] (Wind Blast): level 41. Wiki Wind Blast revid 561560 (2011-04-15): 'requires a Magic level of 41 to be cast'; infobox |level = 41. Claim number 41 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-smoke_rush-xp"
-claim_hash = "8a49146a09"
+fact = "staff_spells-wind_blast-runes"
+claim_hash = "d07aa73ba3"
 result = "ok"
-detail = "wiki Smoke Rush revid 554167 (2011-04-17), wikitext line 8: |exp = 30+. Matches the claimed 30+. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb8] (Wind Blast): airrune 3, deathrune 1. Wiki Wind Blast revid 561560 (2011-04-15) infobox cost: 3 Air, 1 Death. Claim numbers 3, 1 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-shadow_rush-xp"
-claim_hash = "8fb009d36b"
+fact = "staff_spells-water_blast-level"
+claim_hash = "dbe5b0bbc4"
 result = "ok"
-detail = "wiki Shadow Rush revid 553048 (2011-04-17), wikitext line 8: |exp = 31+. Matches the claimed 31+. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb9] (Water Blast): level 47. Wiki Water Blast revid 560854 (2011-04-13): 'requires a Magic level of 47 to be cast'; infobox |level = 47. Claim number 47 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-blood_rush-xp"
-claim_hash = "0616709e29"
+fact = "staff_spells-water_blast-runes"
+claim_hash = "844a806526"
 result = "ok"
-detail = "wiki Blood Rush revid 522339 (2011-04-17), wikitext line 8: |exp = 33+. Matches the claimed 33+. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb9] (Water Blast): waterrune 3, airrune 3, deathrune 1. Wiki Water Blast revid 560854 (2011-04-13) infobox cost: 3 Water, 3 Air, 1 Death. Claim numbers 3, 3, 1 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-ice_rush-xp"
-claim_hash = "b75a2565bc"
+fact = "staff_spells-earth_blast-level"
+claim_hash = "b41270d57a"
 result = "ok"
-detail = "wiki Ice Rush revid 537597 (2011-04-17), wikitext line 8: |exp = 34+. Matches the claimed 34+. Revid date is before build date 2011-05-23."
+detail = "Cache staff_spells.if3 [ssb10] (Earth Blast): level 53. Wiki Earth Blast revid 530143 (2011-04-13): 'requires a Magic level of 53 to be cast'; infobox |level = 53. Claim number 53 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-smoke_burst-xp"
-claim_hash = "a751395a6e"
+fact = "staff_spells-earth_blast-runes"
+claim_hash = "c2beb67d4a"
 result = "ok"
-detail = "wiki-554163 (revid 554163, 2011-04-17): infobox line 9 '|exp = 36+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 4, 3, 1. Cache if3:staff_spells:ssb10 (content/647/interfaces/staff_spells.if3 line 142) gives earthrune 4, airrune 3, deathrune 1. Wiki Earth Blast revid 530143 (2011-04-13) infobox cost line gives 4 Earth, 3 Air, 1 Death. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-shadow_burst-xp"
-claim_hash = "4f551d17bf"
+fact = "staff_spells-fire_blast-level"
+claim_hash = "c384867cab"
 result = "ok"
-detail = "wiki-553038 (revid 553038, 2011-04-17): infobox line 9 '|exp = 37+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 59. Cache if3:staff_spells:ssb11 (staff_spells.if3 line 155) gives level 59. Wiki Fire Blast revid 532230 (2011-04-17) infobox '|level = 59' and text 'requires a Magic level of 59'. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-blood_burst-xp"
-claim_hash = "2e155da38e"
+fact = "staff_spells-fire_blast-runes"
+claim_hash = "5f2512ee79"
 result = "ok"
-detail = "wiki-522330 (revid 522330, 2011-04-17): infobox line 8 '|exp = 39+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 5, 4, 1. Cache if3:staff_spells:ssb11 (staff_spells.if3 line 155) gives firerune 5, airrune 4, deathrune 1. Wiki Fire Blast revid 532230 (2011-04-17) infobox cost line gives 5 Fire, 4 Air, 1 Death. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-ice_burst-xp"
-claim_hash = "2c3a7ec70a"
+fact = "staff_spells-wind_wave-level"
+claim_hash = "bf4a7ab671"
 result = "ok"
-detail = "wiki-537571 (revid 537571, 2011-05-10): infobox line 8 '|exp = 40 + 0.2 per LP of damage done.' Before build date 2011-05-23."
+detail = "Numbers in claim: 62. Cache if3:staff_spells:ssb12 (staff_spells.if3 line 168) gives level 62. Wiki Wind Wave revid 561565 (2011-05-01) infobox '|level = 62' and text 'requires 62 Magic'. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-smoke_blitz-xp"
-claim_hash = "07172bb648"
+fact = "staff_spells-wind_wave-runes"
+claim_hash = "f1f787d711"
 result = "ok"
-detail = "wiki-554162 (revid 554162, 2011-04-17): infobox line 8 '|exp = 42+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 5, 1. Cache if3:staff_spells:ssb12 (staff_spells.if3 line 168) gives airrune 5, bloodrune 1. Wiki Wind Wave revid 561565 (2011-05-01) infobox cost line gives 5 Air, 1 Blood. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-shadow_blitz-xp"
-claim_hash = "e29720edc3"
+fact = "staff_spells-water_wave-level"
+claim_hash = "8ff0e735d1"
 result = "ok"
-detail = "wiki-553037 (revid 553037, 2011-05-05): infobox line 8 '|exp = 43+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 65. Cache if3:staff_spells:ssb13 (staff_spells.if3 line 181) gives level 65. Wiki Water Wave revid 560871 (2011-05-01) infobox '|level = 65' and text 'requires 65 Magic'. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-blood_blitz-xp"
-claim_hash = "b56811ac1b"
+fact = "staff_spells-water_wave-runes"
+claim_hash = "5b6b37b4e7"
 result = "ok"
-detail = "wiki-522329 (revid 522329, 2011-04-17): infobox line 8 '|exp = 45+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 7, 5, 1. Cache if3:staff_spells:ssb13 (staff_spells.if3 line 181) gives waterrune 7, airrune 5, bloodrune 1. Wiki Water Wave revid 560871 (2011-05-01) infobox cost line gives 7 Water, 5 Air, 1 Blood. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-ice_blitz-xp"
-claim_hash = "dc691db4a5"
+fact = "staff_spells-earth_wave-level"
+claim_hash = "2386758058"
 result = "ok"
-detail = "wiki-537569 (revid 537569, 2011-04-17): infobox line 8 '|exp = 46+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 70. Cache if3:staff_spells:ssb14 (staff_spells.if3 line 194) gives level 70. Wiki Earth Wave revid 530163 (2011-05-17) infobox '|level = 70' and text 'requires 70 Magic'. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-smoke_barrage-xp"
-claim_hash = "9c62bdcca6"
+fact = "staff_spells-earth_wave-runes"
+claim_hash = "58101106ce"
 result = "ok"
-detail = "wiki-554161 (revid 554161, 2011-05-21): infobox line 9 '|exp = 48+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 7, 5, 1. Cache if3:staff_spells:ssb14 (staff_spells.if3 line 194) gives earthrune 7, airrune 5, bloodrune 1. Wiki Earth Wave revid 530163 (2011-05-17) infobox cost line gives 7 Earth, 5 Air, 1 Blood. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-shadow_barrage-xp"
-claim_hash = "c23c4d4d13"
+fact = "staff_spells-fire_wave-level"
+claim_hash = "34f0e27a2b"
 result = "ok"
-detail = "wiki-553036 (revid 553036, 2011-04-17): infobox line 9 '|exp = 49+'. Before build date 2011-05-23."
+detail = "Numbers in claim: 75. Cache if3:staff_spells:ssb15 (staff_spells.if3 line 207) gives level 75. Wiki Fire Wave revid 532249 (2011-05-11) infobox '|level= 75' and text 'requires 75 Magic'. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-blood_barrage-xp"
-claim_hash = "967e285d6c"
+fact = "staff_spells-fire_wave-runes"
+claim_hash = "3b842999f8"
 result = "ok"
-detail = "wiki Blood Barrage revid 522326 (2011-05-10), infobox line 8: '|exp = 51+'. Revid is before the 2011-05-23 build date."
+detail = "cache if3:staff_spells:ssb15 (content/647/interfaces/staff_spells.if3:197-207, magic_init 75 \"Fire Wave\": firerune 7, airrune 5, bloodrune 1). wiki Fire Wave revid 532249 (2011-05-11) infobox cost: 7 Fire, 5 Air, 1 Blood. Numbers 7, 5, 1 all match. Dates before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zaros_staff_spells-ice_barrage-xp"
-claim_hash = "f1ac6942e3"
+fact = "zaros_staff_spells-smoke_rush-level"
+claim_hash = "ac7dd9fbf4"
 result = "ok"
-detail = "wiki Ice Barrage revid 537567 (2011-04-29), infobox line 8: '|exp = 52 + 0.2 for every life point of damage done.' Matches the claim exactly. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zsmoke_rush (content/647/interfaces/zaros_staff_spells.if3:2-12, magic_init 50 \"Smoke Rush\"). wiki Smoke Rush revid 554167 (2011-04-17) infobox level = 50 and text 'requires a Magic level of 50'. Number 50 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-crumble_undead-xp"
-claim_hash = "de77fc3711"
+fact = "zaros_staff_spells-smoke_rush-runes"
+claim_hash = "959a2af8a0"
 result = "ok"
-detail = "wiki Crumble Undead revid 527079 (2011-04-17), infobox line 8: '|exp = 24.5'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zsmoke_rush (chaosrune 2, deathrune 2, firerune 1, airrune 1). wiki Smoke Rush revid 554167 (2011-04-17) infobox cost: 1 Air, 1 Fire, 2 Chaos, 2 Death. Numbers 2, 2, 1, 1 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-magic_dart-xp"
-claim_hash = "2a6195aeb6"
+fact = "zaros_staff_spells-shadow_rush-level"
+claim_hash = "938dee94a0"
 result = "ok"
-detail = "wiki Magic Dart revid 541654 (2011-05-17), infobox line 9: '|exp = 30'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zshadow_rush (content/647/interfaces/zaros_staff_spells.if3:14-25, magic_init 52 \"Shadow Rush\"). wiki Shadow Rush revid 553048 (2011-04-17) infobox level = 52 and text 'requires a Magic level of 52'. Number 52 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-wind_wave-xp"
-claim_hash = "e8ee894241"
+fact = "zaros_staff_spells-shadow_rush-runes"
+claim_hash = "864d9ebc90"
 result = "ok"
-detail = "wiki Wind Wave revid 561565 (2011-05-01), infobox line 8: '|exp = 36'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zshadow_rush (chaosrune 2, deathrune 2, airrune 1, soulrune 1). wiki Shadow Rush revid 553048 (2011-04-17) infobox cost: 1 Air, 1 Soul, 2 Chaos, 2 Death. Numbers 2, 2, 1, 1 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-water_wave-xp"
-claim_hash = "80e8de8a3f"
+fact = "zaros_staff_spells-blood_rush-level"
+claim_hash = "179744abf2"
 result = "ok"
-detail = "wiki Water Wave revid 560871 (2011-05-01), infobox line 8: '|exp = 37.5'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zblood_rush (content/647/interfaces/zaros_staff_spells.if3:28-38, magic_init 56 \"Blood Rush\"). wiki Blood Rush revid 522339 (2011-04-17) infobox level = 56 and text 'requires a Magic level of 56'. Number 56 matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-earth_wave-xp"
-claim_hash = "007ea429a0"
+fact = "zaros_staff_spells-blood_rush-runes"
+claim_hash = "c0f587d3a4"
 result = "ok"
-detail = "wiki Earth Wave revid 530163 (2011-05-17), infobox line 8: '|exp = 40'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zblood_rush (chaosrune 2, deathrune 2, bloodrune 1). wiki Blood Rush revid 522339 (2011-04-17) infobox cost: 1 Blood, 2 Chaos, 2 Death. Numbers 2, 2, 1 all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-fire_wave-xp"
-claim_hash = "88b3f3e24b"
+fact = "zaros_staff_spells-ice_rush-level"
+claim_hash = "ee7e04e233"
 result = "ok"
-detail = "wiki Fire Wave revid 532249 (2011-05-11), infobox line 8: '|exp = 42.5'. Revid is before the build date."
+detail = "cache if3:zaros_staff_spells:zice_rush (content/647/interfaces/zaros_staff_spells.if3:41-51, magic_init 58 \"Ice Rush\"). wiki Ice Rush revid 537597 (2011-04-17) infobox level = 58 and text 'requires a Magic level of 58'. Number 58 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_rush-runes"
+claim_hash = "a43a2fec97"
+result = "ok"
+detail = "cache if3:zaros_staff_spells:zice_rush (chaosrune 2, deathrune 2, waterrune 2). wiki Ice Rush revid 537597 (2011-04-17) infobox cost: 2 Water, 2 Chaos, 2 Death. Numbers 2, 2, 2 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_burst-level"
+claim_hash = "bf4a7ab671"
+result = "ok"
+detail = "cache if3:zaros_staff_spells:zsmoke_burst (content/647/interfaces/zaros_staff_spells.if3:54-64, magic_init 62 \"Smoke Burst\"). wiki Smoke Burst revid 554163 (2011-04-17) infobox level = 62 and text 'Magic level of 62 or higher'. Number 62 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_burst-runes"
+claim_hash = "ed7ea56f44"
+result = "ok"
+detail = "Numbers in claim: 4, 2, 2, 2. cache if3 zaros_staff_spells.if3 line 64 [zsmoke_burst]: chaosrune 4, deathrune 2, firerune 2, airrune 2. wiki Smoke Burst revid 554163 (2011-04-17) infobox line 7: 2 Airs, 2 Fires, 4 Chaos, 2 Deaths. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_burst-level"
+claim_hash = "9d55c107e2"
+result = "ok"
+detail = "Numbers in claim: 64. cache if3 zaros_staff_spells.if3 line 77 [zshadow_burst]: magic_init level 64, 'Shadow Burst'. wiki Shadow Burst revid 553038 (2011-04-17) infobox line 6 level = 64 and text line 14 'requires a Magic level of 64'. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_burst-level"
+claim_hash = "789d300273"
+result = "ok"
+detail = "Numbers in claim: 68. cache if3 zaros_staff_spells.if3 line 90 [zblood_burst]: magic_init level 68, 'Blood Burst'. wiki Blood Burst revid 522330 (2011-04-17) infobox line 5 level = 68 and text line 13 'requires a Magic level of 68'. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_burst-runes"
+claim_hash = "c6e5cbdae9"
+result = "ok"
+detail = "Numbers in claim: 4, 2, 2. cache if3 zaros_staff_spells.if3 line 90 [zblood_burst]: chaosrune 4, deathrune 2, bloodrune 2. wiki Blood Burst revid 522330 (2011-04-17) infobox line 6: 2 Deaths, 2 Bloods, 4 Chaos. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_burst-level"
+claim_hash = "2386758058"
+result = "ok"
+detail = "Numbers in claim: 70. cache if3 zaros_staff_spells.if3 line 103 [zice_burst]: magic_init level 70, 'Ice Burst'. wiki Ice Burst revid 537571 (2011-05-10) infobox line 5 level = 70 and text line 13 'requires a Magic level of 70'. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_burst-runes"
+claim_hash = "bb547b1b4b"
+result = "ok"
+detail = "Numbers in claim: 4, 2, 4. cache if3 zaros_staff_spells.if3 line 103 [zice_burst]: chaosrune 4, deathrune 2, waterrune 4. wiki Ice Burst revid 537571 (2011-05-10) infobox line 6: 4 Water, 4 Chaos, 2 Death. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_blitz-level"
+claim_hash = "f99e307d8a"
+result = "ok"
+detail = "Numbers in claim: 74. cache if3 zaros_staff_spells.if3 line 116 [zsmoke_blitz]: magic_init level 74, 'Smoke Blitz'. wiki Smoke Blitz revid 554162 (2011-04-17) infobox line 5 level = 74 and text line 11 'requires a Magic level of 74'. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_blitz-runes"
+claim_hash = "905cf57645"
+result = "ok"
+detail = "Numbers in claim: 2, 2, 2, 2. cache if3 zaros_staff_spells.if3 line 116 [zsmoke_blitz]: deathrune 2, bloodrune 2, firerune 2, airrune 2. wiki Smoke Blitz revid 554162 (2011-04-17) infobox line 6: 2 Air, 2 Fire, 2 Blood, 2 Death. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_blitz-level"
+claim_hash = "d5556a2e0c"
+result = "ok"
+detail = "Numbers in claim: 76. cache if3 zaros_staff_spells.if3 line 129 [zshadow_blitz]: magic_init level 76, 'Shadow Blitz'. wiki Shadow Blitz revid 553037 (2011-05-05) infobox line 5 level = 76 and text line 12 'requires a Magic level of 76'. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_blitz-runes"
+claim_hash = "c2ccffa8be"
+result = "ok"
+detail = "Numbers in claim: 2, 2, 2, 2. cache if3 zaros_staff_spells.if3 line 129 [zshadow_blitz]: deathrune 2, bloodrune 2, airrune 2, soulrune 2. wiki Shadow Blitz revid 553037 (2011-05-05) infobox line 6: 2 Air, 2 Soul, 2 Blood, 2 Death. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_blitz-level"
+claim_hash = "174982bdcf"
+result = "ok"
+detail = "wiki Blood Blitz revid 522329 (2011-04-17): line 12 'Blood Blitz requires a Magic level of 80', line 5 '|level = 80'. cache if3 zaros_staff_spells.if3 [zblood_blitz]: magic_init(..., 80, \"Blood Blitz\", ...). Numbers: 80 (claim) = 80 (wiki x2) = 80 (cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_blitz-runes"
+claim_hash = "e37e454cec"
+result = "ok"
+detail = "wiki Blood Blitz revid 522329 (2011-04-17): infobox line 6 '2 Death, 4 Blood'. cache if3 zaros_staff_spells.if3 [zblood_blitz]: deathrune, 2, bloodrune, 4. Numbers: 2 deathrune (claim) = 2 (wiki, cache); 4 bloodrune (claim) = 4 (wiki, cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_blitz-level"
+claim_hash = "fcb2153d4c"
+result = "ok"
+detail = "wiki Ice Blitz revid 537569 (2011-04-17): line 11 'It requires a Magic level of 82', line 5 '|level = 82'. cache if3 zaros_staff_spells.if3 [zice_blitz]: magic_init(..., 82, \"Ice Blitz\", ...). Numbers: 82 (claim) = 82 (wiki x2) = 82 (cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_blitz-runes"
+claim_hash = "fb5aa770ea"
+result = "ok"
+detail = "wiki Ice Blitz revid 537569 (2011-04-17): infobox line 6 '3 Water, 2 Blood, 2 Death'. cache if3 zaros_staff_spells.if3 [zice_blitz]: deathrune, 2, bloodrune, 2, waterrune, 3. Numbers: 2 death (claim) = 2 (wiki, cache); 2 blood = 2 (wiki, cache); 3 water = 3 (wiki, cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_barrage-level"
+claim_hash = "f0bc948605"
+result = "ok"
+detail = "wiki Smoke Barrage revid 554161 (2011-05-21, before build 2011-05-23): line 12 'Smoke Barrage requires a magic level of 86', line 6 '|level = 86'. cache if3 zaros_staff_spells.if3 [zsmoke_barrage]: magic_init(..., 86, \"Smoke Barrage\", ...). Numbers: 86 (claim) = 86 (wiki x2) = 86 (cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_barrage-runes"
+claim_hash = "7489fe648c"
+result = "ok"
+detail = "wiki Smoke Barrage revid 554161 (2011-05-21): infobox line 7 '4 Airs, 4 Fires, 2 Bloods, 4 Deaths'. cache if3 zaros_staff_spells.if3 [zsmoke_barrage]: deathrune, 4, bloodrune, 2, firerune, 4, airrune, 4. Numbers: 4 death = 4; 2 blood = 2; 4 fire = 4; 4 air = 4 (wiki and cache for each)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_barrage-level"
+claim_hash = "2c8d56fb24"
+result = "ok"
+detail = "wiki Shadow Barrage revid 553036 (2011-04-17): line 12 'Shadow Barrage requires a magic level of 88', line 6 '|level = 88'. cache if3 zaros_staff_spells.if3 [zshadow_barrage]: magic_init(..., 88, \"Shadow Barrage\", ...). Numbers: 88 (claim) = 88 (wiki x2) = 88 (cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_barrage-runes"
+claim_hash = "ceafbac466"
+result = "ok"
+detail = "wiki Shadow Barrage revid 553036 (2011-04-17): infobox line 7 '4 Airs, 3 Souls, 2 Bloods, 4 Deaths'. cache if3 zaros_staff_spells.if3 [zshadow_barrage]: deathrune, 4, bloodrune, 2, airrune, 4, soulrune, 3. Numbers: 4 death = 4; 2 blood = 2; 4 air = 4; 3 soul = 3 (wiki and cache for each)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_barrage-level"
+claim_hash = "312574afdc"
+result = "ok"
+detail = "wiki Blood Barrage revid 522326 (2011-05-10): line 5 '|level = 92'. cache if3 zaros_staff_spells.if3 [zblood_barrage]: magic_init(..., 92, \"Blood Barrage\", ...). Numbers: 92 (claim) = 92 (wiki) = 92 (cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_barrage-runes"
+claim_hash = "47cbdeaf06"
+result = "ok"
+detail = "wiki Blood Barrage revid 522326 (2011-05-10): infobox line 6 '4 Death, 4 Blood, 1 Soul'. cache if3 zaros_staff_spells.if3 [zblood_barrage]: deathrune, 4, bloodrune, 4, soulrune, 1. Numbers: 4 death = 4; 4 blood = 4; 1 soul = 1 (wiki and cache for each)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_barrage-level"
+claim_hash = "172147bee4"
+result = "ok"
+detail = "cache content/647/interfaces/zaros_staff_spells.if3 line 207 [zice_barrage] onload magic_init level arg = 94 ('Ice Barrage'). wiki revid 537567 (2011-04-29) infobox '|level = 94' (wiki-537567.txt line 5); prose line 10 'It requires a magic level of 94'. Numbers: 94 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_barrage-runes"
+claim_hash = "7c5f5999d4"
+result = "ok"
+detail = "cache zaros_staff_spells.if3 line 207: deathrune 4, bloodrune 2, waterrune 6, remaining slots null. wiki revid 537567 (2011-04-29) infobox cost line 6: '6 Water, 2 Blood, 4 Death'. Numbers: 4, 2, 6 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-crumble_undead-level"
+claim_hash = "9158d7f76f"
+result = "ok"
+detail = "cache content/647/interfaces/slayer_staff_spells.if3 line 12 [slayer_ssb19] onload magic_init level arg = 39 ('Crumble Undead'). wiki revid 527079 (2011-04-17) infobox '|level = 39' (wiki-527079.txt line 5); prose line 13 'requires a Magic level of 39'. Numbers: 39 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-crumble_undead-runes"
+claim_hash = "4190623ec7"
+result = "ok"
+detail = "cache slayer_staff_spells.if3 line 12: earthrune 2, airrune 2, chaosrune 1. wiki revid 527079 (2011-04-17) infobox cost line 6: '2 Air, 2 Earth, 1 Chaos'. Numbers: 2, 2, 1 found in both, matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1506,6 +1131,420 @@ by = "haiku-5.5"
 fact = "slayer_staff_spells-magic_dart-runes"
 claim_hash = "3c8ef6d747"
 result = "ok"
-detail = "Cache if3:slayer_staff_spells:com_1 (content/647/interfaces/slayer_staff_spells.if3, [com_1], onload line 25; the _unpack all.* files do not contain this interface, so the .if3 was read directly): magic_init(... 50, 'Magic Dart', ..., slayer_staff, 1, deathrune, 1, mindrune, 4, null, 0). Rune slots: deathrune x1, mindrune x4, plus slayer_staff x1 in the rune-slot position. Wiki Magic Dart revid 541654 (2011-05-17): infobox cost '4 Minds 1 Death and Slayer staff or Staff of Light'; Spell cost table lists only Mind x4 and Death x1; text says a slayer staff or staff of light must be equipped, so the slayer staff is equipment rather than a rune. Numbers checked: 1 (deathrune) = 1, 4 (mindrune) = 4, 1 (slayer_staff) = 1; all match."
+detail = "cache slayer_staff_spells.if3 line 25: slayer_staff 1, deathrune 1, mindrune 4. wiki revid 541654 (2011-05-17) infobox line 7: '4 Minds, 1 Death and Slayer staff or Staff of Light'; spell cost table Mind 4, Death 1. Numbers: 1, 4, 1 found in both, matches. slayer_staff is listed as a non-rune item in both."
 checked = "2026-12-07"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-wind_wave-level"
+claim_hash = "bf4a7ab671"
+result = "ok"
+detail = "cache slayer_staff_spells.if3 line 38 [slayer_ssb12] onload magic_init level arg = 62 ('Wind Wave'). wiki revid 561565 (2011-05-01) infobox '|level = 62' (wiki-561565.txt line 5); prose line 11 'requires 62 Magic'. Numbers: 62 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-wind_wave-runes"
+claim_hash = "f1f787d711"
+result = "ok"
+detail = "cache slayer_staff_spells.if3 line 38: airrune 5, bloodrune 1, remaining slots null. wiki revid 561565 (2011-05-01) infobox cost line 6: '5 Air, 1 Blood'. Numbers: 5, 1 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-water_wave-level"
+claim_hash = "8ff0e735d1"
+result = "ok"
+detail = "cache slayer_staff_spells.if3 line 51 [slayer_ssb13] onload magic_init level arg = 65 ('Water Wave'). wiki revid 560871 (2011-05-01) infobox '|level = 65' (wiki-560871.txt line 5); prose line 11 'requires 65 Magic'. Numbers: 65 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-water_wave-runes"
+claim_hash = "5b6b37b4e7"
+result = "ok"
+detail = "cache slayer_staff_spells.if3 line 51: waterrune 7, airrune 5, bloodrune 1. wiki revid 560871 (2011-05-01) infobox cost line 6: '7 Water, 5 Air, 1 Blood'; prose line 11 'Casting Water Wave requires 7 water, 5 air and one blood rune'. Numbers: 7, 5, 1 found in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-earth_wave-level"
+claim_hash = "2386758058"
+result = "ok"
+detail = "Numbers checked: 70 (claim) = level 70 in cache if3 slayer_staff_spells.if3:64 (onload magic_init arg 70) = wiki Earth Wave revid 530163 (2011-05-17) infobox |level = 70 (line 5). Wiki line 11 also says 'requires 70 Magic'. Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-earth_wave-runes"
+claim_hash = "58101106ce"
+result = "ok"
+detail = "Numbers checked: 7, 5, 1. Cache if3 slayer_staff_spells.if3:64 has earthrune 7, airrune 5, bloodrune 1. Wiki Earth Wave revid 530163 (2011-05-17) infobox cost line 6 lists 7 Earth, 5 Air, 1 Blood. Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-fire_wave-level"
+claim_hash = "34f0e27a2b"
+result = "ok"
+detail = "Numbers checked: 75. Cache if3 slayer_staff_spells.if3:77 (onload magic_init arg 75) = wiki Fire Wave revid 532249 (2011-05-11) infobox |level= 75 (line 5). Wiki line 12 also says 'requires 75 Magic'. Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-fire_wave-runes"
+claim_hash = "3b842999f8"
+result = "ok"
+detail = "Numbers checked: 7, 5, 1. Cache if3 slayer_staff_spells.if3:77 has firerune 7, airrune 5, bloodrune 1. Wiki Fire Wave revid 532249 (2011-05-11) infobox cost line 6 lists 7 Fire, 5 Air, 1 Blood. Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "staff_spells-wind_strike-xp"
+claim_hash = "95a854c2bf"
+result = "ok"
+detail = "wiki Wind Strike revid 561563 (2011-04-17) infobox |exp = 5.5; article describes experience gained from casting. Number 5.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:wind_strike-xp"
+
+[[checks]]
+fact = "staff_spells-water_strike-xp"
+claim_hash = "fae95c9bde"
+result = "ok"
+detail = "wiki Water Strike revid 560865 (2011-04-13) infobox |exp = 7.5. Number 7.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:water_strike-xp"
+
+[[checks]]
+fact = "staff_spells-earth_strike-xp"
+claim_hash = "3ac498419d"
+result = "ok"
+detail = "wiki Earth Strike revid 530153 (2011-04-13) infobox |exp = 9.5. Number 9.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:earth_strike-xp"
+
+[[checks]]
+fact = "staff_spells-fire_strike-xp"
+claim_hash = "7ac6bf2fba"
+result = "ok"
+detail = "wiki Fire Strike revid 532242 (2011-04-13) infobox |exp = 11.5. Number 11.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:fire_strike-xp"
+
+[[checks]]
+fact = "staff_spells-wind_bolt-xp"
+claim_hash = "1eb7f16aa8"
+result = "ok"
+detail = "wiki-wind_bolt-561561 (revid 561561, 2011-04-13), line 8: |exp = 15-43. Claim range 15-43 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:wind_bolt-xp"
+
+[[checks]]
+fact = "staff_spells-water_bolt-xp"
+claim_hash = "33454f4eac"
+result = "ok"
+detail = "wiki-water_bolt-560855 (revid 560855, 2011-04-13), line 8: |exp = 16.5. Claim number 16.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:water_bolt-xp"
+
+[[checks]]
+fact = "staff_spells-earth_bolt-xp"
+claim_hash = "43e59c6e54"
+result = "ok"
+detail = "wiki-earth_bolt-530144 (revid 530144, 2011-05-12), line 8: |exp = 19.5. Claim number 19.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:earth_bolt-xp"
+
+[[checks]]
+fact = "staff_spells-fire_bolt-xp"
+claim_hash = "209edddbac"
+result = "ok"
+detail = "wiki Fire Bolt revid 532231, 2011-05-01 (before build): wikitext line 8 '|exp = 22.5'. Claim number 22.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:fire_bolt-xp"
+
+[[checks]]
+fact = "staff_spells-wind_blast-xp"
+claim_hash = "edb7b3f690"
+result = "ok"
+detail = "wiki Wind Blast revid 561560, 2011-04-15 (before build): wikitext line 8 '|exp = 25.5}}'. Claim number 25.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:wind_blast-xp"
+
+[[checks]]
+fact = "staff_spells-water_blast-xp"
+claim_hash = "d4b5a352e6"
+result = "ok"
+detail = "wiki Water Blast revid 560854, 2011-04-13 (before build): wikitext line 8 '|exp = 28.5'. Claim number 28.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:water_blast-xp"
+
+[[checks]]
+fact = "staff_spells-earth_blast-xp"
+claim_hash = "27ddf13078"
+result = "ok"
+detail = "wiki-earth_blast-530143: wiki Earth Blast, revid 530143, 2011-04-13 (before build 2011-05-23). Infobox line 8: |exp = 31.5. Numbers: 31.5 (line 8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:earth_blast-xp"
+
+[[checks]]
+fact = "staff_spells-fire_blast-xp"
+claim_hash = "eb2ac36bac"
+result = "ok"
+detail = "wiki-fire_blast-532230: wiki Fire Blast, revid 532230, 2011-04-17 (before build 2011-05-23). Infobox line 8: |exp = 34.5 + (0.2xp per damage done). Numbers: 34.5 (line 8), 0.2 (line 8)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:fire_blast-xp"
+
+[[checks]]
+fact = "staff_spells-wind_wave-xp"
+claim_hash = "e8ee894241"
+result = "ok"
+detail = "wiki Wind Wave revid 561565 (2011-05-01), line 8: |exp = 36. Numbers: 36 found; claim 36 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:wind_wave-xp"
+
+[[checks]]
+fact = "staff_spells-water_wave-xp"
+claim_hash = "80e8de8a3f"
+result = "ok"
+detail = "wiki Water Wave revid 560871 (2011-05-01), line 8: |exp = 37.5. Numbers: 37.5 found; claim 37.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:water_wave-xp"
+
+[[checks]]
+fact = "staff_spells-earth_wave-xp"
+claim_hash = "007ea429a0"
+result = "ok"
+detail = "wiki-earth_wave-530163 (revid 530163, 2011-05-17): infobox line 8 reads '|exp = 40'. Claim number 40 matches. The text does not say 'casting pays xp' in words; the check rests on the infobox exp field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:earth_wave-xp"
+
+[[checks]]
+fact = "staff_spells-fire_wave-xp"
+claim_hash = "88b3f3e24b"
+result = "ok"
+detail = "wiki-fire_wave-532249 (revid 532249, 2011-05-11): infobox line 8 reads '|exp = 42.5'. Claim number 42.5 matches. The text does not say 'casting pays xp' in words; the check rests on the infobox exp field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:fire_wave-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_rush-xp"
+claim_hash = "b75a2565bc"
+result = "ok"
+detail = "Claim numbers: 34. Wiki revid 537597 (2011-04-17) infobox |exp = 34+ (line 8). The claim quotes the infobox exp field; the source does not separately state the xp mechanic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:ice_rush-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_blitz-xp"
+claim_hash = "dc691db4a5"
+result = "ok"
+detail = "Claim numbers: 46. Wiki revid 537569 (2011-04-17) infobox |exp = 46+ (line 8). The claim quotes the infobox exp field; the source does not separately state the xp mechanic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:ice_blitz-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-crumble_undead-xp"
+claim_hash = "de77fc3711"
+result = "ok"
+detail = "wiki Crumble Undead revid 527079, 2011-04-17 (before build): wikitext line 8 '|exp = 24.5'. Claim number 24.5 matches. Outside this claim: the implementation note (dbrow pays 49 xp at magic_combat_spells.dbrow:461) is a code mismatch with this source, not a verdict on the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:crumble_undead-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-magic_dart-xp"
+claim_hash = "2a6195aeb6"
+result = "ok"
+detail = "wiki-magic_dart-541654: wiki Magic Dart, revid 541654, 2011-05-17 (before build 2011-05-23). Infobox line 9: |exp = 30. Numbers: 30 (line 9)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:magic_dart-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-wind_wave-xp"
+claim_hash = "e8ee894241"
+result = "ok"
+detail = "wiki Wind Wave revid 561565 (2011-05-01), line 8: |exp = 36. Numbers: 36 found; claim 36 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:wind_wave-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-water_wave-xp"
+claim_hash = "80e8de8a3f"
+result = "ok"
+detail = "wiki Water Wave revid 560871 (2011-05-01), line 8: |exp = 37.5. Numbers: 37.5 found; claim 37.5 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:water_wave-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-earth_wave-xp"
+claim_hash = "007ea429a0"
+result = "ok"
+detail = "wiki-earth_wave-530163 (revid 530163, 2011-05-17): infobox line 8 reads '|exp = 40'. Claim number 40 matches. The text does not say 'casting pays xp' in words; the check rests on the infobox exp field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:earth_wave-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-fire_wave-xp"
+claim_hash = "88b3f3e24b"
+result = "ok"
+detail = "wiki-fire_wave-532249 (revid 532249, 2011-05-11): infobox line 8 reads '|exp = 42.5'. Claim number 42.5 matches. The text does not say 'casting pays xp' in words; the check rests on the infobox exp field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "modern:fire_wave-xp"
+
+[[checks]]
+fact = "slayer_staff_spells-magic_dart-level"
+claim_hash = "8d68d72e45"
+result = "ok"
+detail = "Wiki Magic Dart revid 541654 (2011-05-17, before build 2011-05-23): line 12 'requires 50 Magic and 55 Slayer to cast'; line 6 infobox '|level = 50 Magic and 55 slayer', matching the claimed infobox text. Cache if3 slayer_staff_spells [com_1] (content/647/interfaces/slayer_staff_spells.if3, line 25): magic_init(..., 50, \"Magic Dart\", ...), so the magic level 50 is confirmed. Numbers checked: 50 (wiki text, wiki infobox, cache), 55 (wiki text, wiki infobox). The cache block does not show the 55 Slayer requirement; that figure comes from the wiki only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_rush-xp"
+claim_hash = "8a49146a09"
+result = "ok"
+detail = "wiki-smoke_rush-554167 (revid 554167, 2011-04-17), infobox line 8: |exp = 30+. Number in claim: 30; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:smoke_rush-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_rush-xp"
+claim_hash = "8fb009d36b"
+result = "ok"
+detail = "wiki Shadow Rush revid 553048 (2011-04-17), line 8: |exp = 31+. Claim number 31 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:shadow_rush-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_rush-xp"
+claim_hash = "0616709e29"
+result = "ok"
+detail = "wiki-blood_rush-522339 (revid 522339, 2011-04-17), infobox line 8: |exp = 33+. Number in claim: 33; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:blood_rush-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_burst-xp"
+claim_hash = "a751395a6e"
+result = "ok"
+detail = "wiki-smoke_burst-554163 (revid 554163, 2011-04-17), infobox line 9: |exp = 36+. Number in claim: 36; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:smoke_burst-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_burst-xp"
+claim_hash = "4f551d17bf"
+result = "ok"
+detail = "wiki Shadow Burst revid 553038 (2011-04-17), line 9: |exp = 37+. Claim number 37 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:shadow_burst-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_burst-xp"
+claim_hash = "2e155da38e"
+result = "ok"
+detail = "wiki-blood_burst-522330 (revid 522330, 2011-04-17), infobox line 8: |exp = 39+. Number in claim: 39; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:blood_burst-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_burst-xp"
+claim_hash = "2c3a7ec70a"
+result = "ok"
+detail = "wiki-ice_burst-537571 (revid 537571, 2011-05-10), infobox line 8: |exp = 40 + 0.2 per LP of damage done. Numbers in claim: 40, 0.2; both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:ice_burst-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_blitz-xp"
+claim_hash = "07172bb648"
+result = "ok"
+detail = "wiki-smoke_blitz-554162 (revid 554162, 2011-04-17), infobox line 8: |exp = 42+. Number in claim: 42; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:smoke_blitz-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_blitz-xp"
+claim_hash = "e29720edc3"
+result = "ok"
+detail = "wiki Shadow Blitz revid 553037 (2011-05-05), line 8: |exp = 43+. Claim number 43 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:shadow_blitz-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_blitz-xp"
+claim_hash = "b56811ac1b"
+result = "ok"
+detail = "wiki-blood_blitz-522329 (revid 522329, 2011-04-17), infobox line 8: |exp = 45+. Number in claim: 45; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:blood_blitz-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-smoke_barrage-xp"
+claim_hash = "9c62bdcca6"
+result = "ok"
+detail = "wiki-smoke_barrage-554161 (revid 554161, 2011-05-21, before build date 2011-05-23), infobox line 9: |exp = 48+. Number in claim: 48; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:smoke_barrage-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-shadow_barrage-xp"
+claim_hash = "c23c4d4d13"
+result = "ok"
+detail = "wiki Shadow Barrage revid 553036 (2011-04-17), line 9: |exp = 49+. Claim number 49 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:shadow_barrage-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-blood_barrage-xp"
+claim_hash = "967e285d6c"
+result = "ok"
+detail = "wiki-blood_barrage-522326 (revid 522326, 2011-05-10), infobox line 8: |exp = 51+. Number in claim: 51; matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:blood_barrage-xp"
+
+[[checks]]
+fact = "zaros_staff_spells-ice_barrage-xp"
+claim_hash = "f1ac6942e3"
+result = "ok"
+detail = "wiki-ice_barrage-537567 (revid 537567, 2011-04-29), infobox line 8: |exp = 52 + 0.2 for every life point of damage done. Numbers in claim: 52, 0.2; both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ancient:ice_barrage-xp"

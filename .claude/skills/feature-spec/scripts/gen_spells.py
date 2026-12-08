@@ -305,7 +305,11 @@ def gen_book(key):
                                  dict(claim=f"Level {info['level']} (wiki infobox)", sources=[ws])],
                    needs="a dated recording of the level requirement message")
         else:
-            w.fact(f"{base}-level", "levels", f"Magic level {c['level']} to cast.", [cs] + ([ws] if ws and info.get("level") else []),
+            # the wiki level field can carry more than the Magic level ("50 Magic and 55 slayer",
+            # "65 + Relevant Cooking level"): the claim quotes it so nothing in the source is dropped
+            raw = re.sub(r"\[\[(?:[^]|]*\|)?([^]]*)\]\]", r"\1", info.get("level", "")).strip() if ws else ""
+            extra = f' The wiki infobox level field reads "{raw}".' if raw and raw != str(c["level"]) else ""
+            w.fact(f"{base}-level", "levels", f"Magic level {c['level']} to cast.{extra}", [cs] + ([ws] if ws and info.get("level") else []),
                    "settled", impl=(db or {}).get("_at"))
         # magic_init's list also holds items that are not runes (Iban Blast's ibanstaff): those are a
         # requirement, never a rune, so they are named apart
