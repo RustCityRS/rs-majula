@@ -360,8 +360,10 @@ fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
                         talk.messages
                     );
                 } else {
+                    // The player may follow a wandering sailor along the dock while the
+                    // dialogue runs, so the check is the side of the sea, not the tile.
                     assert!(
-                        c.x().abs_diff(x) <= 2 && c.z().abs_diff(z) <= 2,
+                        c.x() >= 3000 && c.x().abs_diff(x) <= 8 && c.z().abs_diff(z) <= 8,
                         "{label}: stays on the dock, at {},{}",
                         c.x(),
                         c.z()
