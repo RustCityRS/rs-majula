@@ -41,6 +41,10 @@ if (coordx(coord) < coordx(loc_coord)) { // in lumby
 // https://youtu.be/gfWdQJH2Pmc?si=BKF8uqy1wLouzGCE&t=35
 // osrs using Pay-fare option on the gate gives different messages.
 ~chatplayer("<p,quiz>Can I come through this gate?");
+// 2011's Task System: asking the guard about the toll completes "Passing Out" (task 71, "Ask about
+// the toll at the Al Kharid gate.", cache 786's struct_1217; the 2011 wiki's Lumbridge and Draynor
+// Tasks page, 2011-05-21: "Talk to the Toll Gate Guard"), whether or not the toll is owed.
+~task_lumbridge_complete(71);
 
 if (%princequest >= ^prince_saved) {
     ~chatnpc("<p,quiz>You may pass for free, you are a friend of Al-Kharid.");
