@@ -1,12 +1,10 @@
-//! Priest in Peril at 647 (`quests/quest_priestperil`, `areas/area_mausoleum`, King Roald in
-//! `areas/area_varrock`): 289's quest in 2011's rebuilt temple (cache 786's map: other doors,
-//! another coffin, the cell door moved). The rewards are the 2011 wiki's and Sal's Realm's as
-//! 289's; the monuments' holy power hurts in 2011's life points.
+//! Nature Spirit at 647 (`quests/quest_druidspirit`): 289's quest. Cache 786's map has every
+//! loc it operates on 289's tiles; the swamp's decay hurts in 2011's life points. The rewards
+//! are the 2011 wiki's and Sal's Realm's as 289's.
 
 #![cfg(all(since_647, before_742))]
 
-#[path = "../../../rs-protocol/tests/support/client_packet.rs"]
-mod client_packet;
+use crate::client_packet;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -21,35 +19,36 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const BACKPACK: i32 = 149 << 16;
-const PRAYER: usize = 5;
+const DEFENCE: usize = 1;
+const HITPOINTS: usize = 3;
+const CRAFTING: usize = 12;
+/// The worn slot of an amulet.
+const NECK: u16 = 2;
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
 
-/// `^priestperil_started` .. `^priestperil_end_bring_essence`.
-const STARTED: i32 = 1;
-const AGREE_TO_KILL_DOG: i32 = 2;
-const KILLED_DOG: i32 = 3;
-const RETURN_TO_DREZEL: i32 = 4;
-const FIND_DREZEL_KEY: i32 = 5;
-const UNLOCKED_DREZEL: i32 = 6;
-const POURED_BLESSED_WATER: i32 = 7;
-const MEET_IN_MAUSOLEUM: i32 = 8;
-const END_BRING_ESSENCE: i32 = 60;
+/// `^druidspirit_started` .. `^druidspirit_complete`.
+const STARTED: i32 = 5;
+const ENTERED_SWAMP: i32 = 10;
+const BLESSED: i32 = 40;
+const CASTED_SPELL: i32 = 45;
+const PICKED_FUNGI: i32 = 50;
+const SPOKEN_FILLIMAN2: i32 = 55;
+const PERFORMED_RITUAL: i32 = 60;
+const ENTERED_GROTTO: i32 = 65;
+const KILLED_GHAST3: i32 = 105;
+const COMPLETE: i32 = 110;
 
-/// Cache 786's map: the temple's left door, and on its top floor (level 2) the cell door and
-/// the coffin; the seven monuments under the mausoleum.
-const TEMPLE_DOOR: (u16, u16) = (3406, 3489);
-const CELL_DOOR: (u16, u16) = (3413, 3487);
-const COFFIN: (u16, u16) = (3410, 3488);
-const MONUMENTS: [(&str, (u16, u16)); 7] = [
-    ("priestperil_grave_base1", (3416, 9890)),
-    ("priestperil_grave_base2", (3423, 9895)),
-    ("priestperil_grave_base3", (3428, 9890)),
-    ("priestperil_grave_base4", (3422, 9884)),
-    ("priestperil_grave_base5", (3427, 9894)),
-    ("priestperil_grave_base6", (3427, 9885)),
-    ("priestperil_grave_base7", (3418, 9894)),
-];
+/// Cache 786's map (289's tiles).
+const GATE: (u16, u16) = (3444, 3458);
+const GROTTO_TREE: (u16, u16) = (3439, 3338);
+const GROTTO_DOOR: (u16, u16) = (3440, 3337);
+const IN_THE_GROTTO: (u16, u16) = (3442, 9734);
+const WAY_OUT: (u16, u16) = (3442, 9733);
+const ALTAR: (u16, u16) = (3441, 9740);
+const LOG: (u16, u16) = (3406, 3373);
+const NATURE_STONE: (u16, u16) = (3439, 3336);
+const SPIRIT_STONE: (u16, u16) = (3441, 3336);
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -75,7 +74,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    set_var(engine, &client, "priestperil", stage);
+    set_var(engine, &client, "druidspirit", stage);
     client
 }
 
@@ -394,7 +393,39 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    var(engine, client, "priestperil")
+    var(engine, client, "druidspirit")
+}
+
+fn wear(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let worn = *engine.cache.invs.debugnames.get("worn").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+/// A plain `OPLOC1` from each tile about a loc in turn, until `done` holds.
+fn plain_until(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    tile: (u16, u16),
+    ticks: usize,
+    done: impl Fn(&Engine, &HarnessClient, &Conversation) -> bool,
+) -> Conversation {
+    let mut last = Conversation::default();
+    for at in about(tile, 0) {
+        tele(engine, client, at, 0);
+        last = search(engine, client, loc, tile, ticks);
+        if done(engine, client, &last) {
+            return last;
+        }
+    }
+    panic!("{loc} at {tile:?}: {:?}", last.messages);
 }
 
 /// The walkable tiles within two of a tile on `level`, nearest first.
@@ -450,261 +481,276 @@ fn use_from(
     panic!("{loc} at {tile:?} on level {level} was never reached with {obj}");
 }
 
-/// King Roald sends the player to the temple, where a voice behind the locked doors asks for a
-/// dog to be killed.
+/// The gate into Mort Myre lets the player in once Drezel has asked, and the strange rock's
+/// knot has Filliman's journal.
 #[test]
-fn the_king_sends_the_player_to_the_temple() {
+fn the_gate_into_mort_myre_and_the_journal() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "pip_start", 0);
+        let mut client = login(engine, "ns_gate", 0);
         seasoned(engine, &client);
-        let t = talk_near(engine, &mut client, "king_roald", &["Sure."]);
-        says(
-            &t,
-            &[
-                "I'm looking for a quest!",
-                "Sure. I don't have anything better to do right now.",
-            ],
-        );
-        assert_eq!(stage(engine, &client), STARTED);
-
-        // 2011's doors (large_door_30707 and 30708): locked, and knocked at.
-        let t = reach(engine, &mut client, 1, "large_door_30707", TEMPLE_DOOR, 0);
-        tells(&t, "This door is securely locked from inside.");
-        let before = coord(engine, &client);
-        let t = op_loc(
+        let t = reach(
             engine,
             &mut client,
-            2,
-            "large_door_30707",
-            TEMPLE_DOOR,
-            &["Roald sent me to check on Drezel.", "Sure."],
+            1,
+            "mortmyre_metalgateclosed_l",
+            GATE,
+            0,
         );
-        says(
-            &t,
-            &[
-                "Roald sent me to check on Drezel.",
-                "Okey-dokey, one dead dog coming up.",
-            ],
-        );
-        assert_eq!(stage(engine, &client), AGREE_TO_KILL_DOG);
-        assert_eq!(coord(engine, &client), before, "still outside");
-        no_errors(engine);
-    });
-}
+        says(&t, &["There's a message attached to this gate, it reads:-"]);
+        assert_eq!(stage(engine, &client), 0);
 
-/// The temple guardian under the mausoleum is killed for the voice at the door.
-#[test]
-fn the_temple_guardian_is_killed() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "pip_dog", AGREE_TO_KILL_DOG);
-        seasoned(engine, &client);
-        let (nid, ..) = npcs(engine, "priestperilguarddog")
-            .into_iter()
-            .next()
-            .expect("the temple guardian is spawned");
-        for tick in 0..200 {
-            let Some(n) = engine.get_npc_mut(nid) else {
-                break;
-            };
-            let c = n.npc.pathing.coord;
-            let stats = &mut n.npc.stats.levels;
-            stats[rs_pack::types::NpcStat::Hitpoints as usize] =
-                stats[rs_pack::types::NpcStat::Hitpoints as usize].min(1);
-            stats[rs_pack::types::NpcStat::Defence as usize] = 1;
-            if tick % 6 == 0 {
-                let (px, pz) = coord(engine, &client);
-                if px.abs_diff(c.x()) > 1 || pz.abs_diff(c.z()) > 1 {
-                    if let Some(at) = about((c.x(), c.z()), 0).into_iter().next() {
-                        engine.harness_telejump(client.pid, at.0, 0, at.1);
-                    }
-                }
-                let mut p = ClientPacket::new();
-                p.p1_alt2(0).p2_alt3(nid as i32);
-                client.send(ClientProt::OpNpc2, &p.finish());
-            }
-            engine.cycle();
-            client.packets();
-            if stage(engine, &client) == KILLED_DOG {
-                break;
-            }
-        }
-        settle(engine, &mut client, 4);
-        assert_eq!(
-            stage(engine, &client),
-            KILLED_DOG,
-            "the dog's death moves the quest on"
+        set_var(engine, &client, "druidspirit", STARTED);
+        let t = plain_until(
+            engine,
+            &mut client,
+            "mortmyre_metalgateclosed_l",
+            GATE,
+            8,
+            |_, _, t| {
+                t.messages
+                    .iter()
+                    .any(|m| m == "You walk into the gloomy atmosphere of Mort Myre.")
+            },
         );
-        no_errors(engine);
-    });
-}
+        tells(&t, "You walk into the gloomy atmosphere of Mort Myre.");
+        assert_eq!(stage(engine, &client), ENTERED_SWAMP);
+        assert!(
+            coord(engine, &client).1 < GATE.1,
+            "through the gate: {:?}",
+            coord(engine, &client)
+        );
 
-/// Drezel, locked in on the top floor, tells of the river Salve; the iron key unlocks his cell,
-/// blessed water quiets the vampire's coffin (2011's morytania_coffin), and he goes below.
-#[test]
-fn drezel_is_freed_and_the_coffin_blessed() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "pip_cell", RETURN_TO_DREZEL);
-        seasoned(engine, &client);
-        // Talk-through is the cell door's second op.
-        let mut told = Conversation::default();
-        for at in about(CELL_DOOR, 2) {
-            tele(engine, &mut client, at, 2);
-            told = op_loc(
+        // Search is the rock's second op.
+        let mut found = false;
+        for at in about(GROTTO_TREE, 0) {
+            tele(engine, &mut client, at, 0);
+            let t = op_loc(
                 engine,
                 &mut client,
                 2,
-                "pip_prisondoor",
-                CELL_DOOR,
-                &["Tell me anyway.", "Yes."],
+                "grotto_druidicspirit",
+                GROTTO_TREE,
+                &[],
             );
-            if !told.texts.is_empty() {
+            if t.said("You search the strange rock.") {
+                found = true;
                 break;
             }
         }
-        says(
-            &told,
-            &["Oh! You do not appear to be one of those Zamorakians who imprisoned me here!"],
-        );
-        assert_eq!(stage(engine, &client), FIND_DREZEL_KEY);
+        assert!(found, "the knot is searched");
+        assert_eq!(held(engine, &client, "filliman_journal"), 1);
+        no_errors(engine);
+    });
+}
 
-        give(engine, &client, 0, "pipkey_gold");
-        let t = use_from(
+/// Blessed, the bloom spell grows fungi on the swamp's rotting logs; a fungus goes on the
+/// nature stone and the used spell on the spirit stone.
+#[test]
+fn the_bloom_spell_and_the_stones() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ns_bloom", BLESSED);
+        seasoned(engine, &client);
+        give(engine, &client, 0, "bloom_spell");
+        let cast = |engine: &mut Engine, client: &mut HarnessClient| {
+            let slot = slot_of(engine, client, "bloom_spell");
+            let spell = id(engine, "obj", "bloom_spell");
+            let mut p = ClientPacket::new();
+            p.p4(BACKPACK).p2_alt3(spell.int()).p2_alt1(slot);
+            client.send(ClientProt::IfButton1, &p.finish());
+            watch(engine, client, 6)
+        };
+        // Beside a log (the spell blooms the eight tiles about the caster).
+        let at = about(LOG, 0).into_iter().next().expect("a tile by the log");
+        tele(engine, &mut client, at, 0);
+        let t = cast(engine, &mut client);
+        tells(&t, "You cast the spell in the swamp.");
+        assert_eq!(stage(engine, &client), CASTED_SPELL);
+
+        let log2 = id(engine, "loc", "log_druidicspirit2");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(log2.int())
+            .p1_alt2(0)
+            .p2_alt2(LOG.1 as i32)
+            .p2_alt3(LOG.0 as i32);
+        client.send(ClientProt::OpLoc2, &p.finish());
+        let t = watch(engine, &mut client, 6);
+        tells(&t, "You pick a mushroom from the log.");
+        assert_eq!(held(engine, &client, "mortmyremushroom"), 1);
+        assert_eq!(stage(engine, &client), PICKED_FUNGI);
+
+        set_var(engine, &client, "druidspirit", SPOKEN_FILLIMAN2);
+        use_from(
             engine,
             &mut client,
-            "pipkey_gold",
-            "pip_prisondoor",
-            CELL_DOOR,
-            2,
+            "mortmyremushroom",
+            "stonedisc_ds_nature",
+            NATURE_STONE,
+            0,
         );
+        assert_eq!(
+            held(engine, &client, "mortmyremushroom"),
+            0,
+            "the fungus is laid on the nature stone"
+        );
+        assert_eq!(var(engine, &client, "druidspirit_bits") & 1, 1);
+        let spell = if held(engine, &client, "bloom_spell") > 0 {
+            "bloom_spell"
+        } else {
+            "used_bloom_spell"
+        };
+        use_from(
+            engine,
+            &mut client,
+            spell,
+            "stonedisc_ds_spirit",
+            SPIRIT_STONE,
+            0,
+        );
+        assert_eq!(
+            var(engine, &client, "druidspirit_bits") & 3,
+            3,
+            "the spell is laid on the spirit stone"
+        );
+        no_errors(engine);
+    });
+}
+
+/// After the ritual the grotto's door leads inside, and the roots lead out again.
+#[test]
+fn the_grotto_is_entered_after_the_ritual() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ns_grotto", PERFORMED_RITUAL);
+        seasoned(engine, &client);
+        plain_until(
+            engine,
+            &mut client,
+            "grotto_door_druidicspirit",
+            GROTTO_DOOR,
+            6,
+            |e, c, _| coord(e, c) == IN_THE_GROTTO,
+        );
+        assert_eq!(stage(engine, &client), ENTERED_GROTTO);
+        let t = search(engine, &mut client, "underground_rootwall_door", WAY_OUT, 6);
+        tells(&t, "You crawl back out of the grotto.");
+        assert_eq!(coord(engine, &client), (GROTTO_DOOR.0, GROTTO_DOOR.1));
+        no_errors(engine);
+    });
+}
+
+/// With three ghasts released, the Nature Spirit at his altar completes the quest: 2 quest
+/// points, 3,000 Crafting, 2,000 Defence and 2,000 Constitution experience (2011 wiki and
+/// Sal's Realm, as 289).
+#[test]
+fn the_nature_spirit_completes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ns_done", KILLED_GHAST3);
+        seasoned(engine, &client);
+        wear(engine, &client, NECK, "amulet_of_ghostspeak");
+        tele(engine, &mut client, IN_THE_GROTTO, 0);
+        // The altar calls him.
+        for at in about(ALTAR, 0) {
+            tele(engine, &mut client, at, 0);
+            search(engine, &mut client, "druidic_spirit_grotto", ALTAR, 4);
+            if !npcs(engine, "filliman_tarlock_ns").is_empty() {
+                break;
+            }
+        }
+        let (crafting, defence, hitpoints) = (
+            xp(engine, &client, CRAFTING),
+            xp(engine, &client, DEFENCE),
+            xp(engine, &client, HITPOINTS),
+        );
+        let t = talk_near(engine, &mut client, "filliman_tarlock_ns", &[]);
         says(
             &t,
-            &["The key is a similar size to the lock, but does not fit."],
+            &["Yes, I've killed all three and their spirits have been released!"],
         );
-        give(engine, &client, 0, "pipkey_iron");
-        let t = use_from(
-            engine,
-            &mut client,
-            "pipkey_iron",
-            "pip_prisondoor",
-            CELL_DOOR,
-            2,
+        settle(engine, &mut client, 12);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(
+            xp(engine, &client, CRAFTING) - crafting,
+            30_000,
+            "3,000 Crafting xp"
         );
-        says(&t, &["Oh! Thank you! You have found the key!"]);
-        assert_eq!(stage(engine, &client), UNLOCKED_DREZEL);
-        assert_eq!(held(engine, &client, "pipkey_iron"), 0);
-
-        give(engine, &client, 1, "bucket_blessedwater");
-        for at in about(COFFIN, 2) {
-            tele(engine, &mut client, at, 2);
-            let t = use_on(
-                engine,
-                &mut client,
-                "bucket_blessedwater",
-                "morytania_coffin",
-                COFFIN,
-                6,
-            );
-            if t.messages
-                .iter()
-                .any(|m| m == "You pour the blessed water over the coffin...")
-            {
-                break;
-            }
-        }
-        assert_eq!(stage(engine, &client), POURED_BLESSED_WATER);
-        assert_eq!(held(engine, &client, "bucket_empty"), 1);
-
-        let t = talk_near(engine, &mut client, "priestperiltrappedmonk", &[]);
-        assert!(!t.texts.is_empty(), "Drezel talks");
-        assert_eq!(stage(engine, &client), MEET_IN_MAUSOLEUM);
+        assert_eq!(
+            xp(engine, &client, DEFENCE) - defence,
+            20_000,
+            "2,000 Defence xp"
+        );
+        assert_eq!(
+            xp(engine, &client, HITPOINTS) - hitpoints,
+            20_000,
+            "2,000 Constitution xp"
+        );
         no_errors(engine);
     });
 }
 
-/// The seven monuments: a holy power hurts whoever tries to take from one (10 to 50 life
-/// points, 289's 1 to 5 hitpoints), and the golden key is swapped for the iron one at the
-/// monument that holds it.
+/// `watch` over a long stretch. A harness client sends nothing on its own: the engine drops it
+/// after 100 silent ticks, and logs it out after 500 without an action, so it is kept active.
+fn wait(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut t = Conversation::default();
+    for _ in 0..ticks.div_ceil(20) {
+        client.send(ClientProt::NoTimeout, &[]);
+        let clock = engine.clock;
+        engine.harness_player_mut(client.pid).unwrap().last_active = clock;
+        let more = watch(engine, client, 20);
+        t.texts.extend(more.texts);
+        t.messages.extend(more.messages);
+    }
+    t
+}
+
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(LIFE)
+        .as_int()
+        >> 1
+}
+
+/// The swamp decays a player who walks into it without a blessed sickle: entering Mort Myre's
+/// mapsquares starts the decay's timer, which hurts every 200 ticks; the blessed sickle wards
+/// it off, and leaving the swamp ends it.
 #[test]
-fn the_monuments_guard_the_iron_key() {
+fn the_swamp_decays_the_unprotected() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "pip_monuments", FIND_DREZEL_KEY);
+        let mut client = login(engine, "ns_decay", ENTERED_SWAMP);
         seasoned(engine, &client);
-        let life = |engine: &Engine, client: &HarnessClient| {
-            engine
-                .harness_player(client.pid)
-                .unwrap()
-                .vars
-                .get(LIFE)
-                .as_int()
-                >> 1
-        };
+        // Out in the swamp by a rotting log, away from Filliman's camp.
+        let at = about(LOG, 0)[0];
+        tele(engine, &mut client, at, 0);
         let before = life(engine, &client);
-        let (first, tile) = MONUMENTS[0];
-        let t = reach(engine, &mut client, 2, first, tile, 0);
-        tells(&t, "A holy power prevents you stealing from the monument!");
-        let lost = before - life(engine, &client);
-        assert!((1..=50).contains(&lost), "the holy power: {lost}");
+        let t = wait(engine, &mut client, 205);
+        tells(&t, "The swamp decays you!");
+        // The swamp's ghasts may hurt too, so only the fall is asserted.
+        let after = life(engine, &client);
+        assert!(after < before, "the decay hurts: {before} -> {after}");
 
-        // Study one (it lays the monuments out), then offer the golden key to each in turn.
-        // (a plain op: the monument's screen would be taken for a box)
-        search(engine, &mut client, first, tile, 6);
-        engine.harness_close_modal(client.pid);
-        settle(engine, &mut client, 2);
-        give(engine, &client, 0, "pipkey_gold");
-        for (monument, tile) in MONUMENTS {
-            use_from(engine, &mut client, "pipkey_gold", monument, tile, 0);
-            engine.harness_close_modal(client.pid);
-            settle(engine, &mut client, 1);
-            if held(engine, &client, "pipkey_iron") == 1 {
-                break;
-            }
-        }
-        assert_eq!(
-            held(engine, &client, "pipkey_iron"),
-            1,
-            "one monument holds the iron key"
-        );
-        assert_eq!(
-            held(engine, &client, "pipkey_gold"),
-            0,
-            "the golden key is left in its place"
-        );
-        no_errors(engine);
-    });
-}
-
-/// The last rune essence brought to Drezel under the mausoleum completes the quest: 1 quest
-/// point, 1,406 Prayer experience and the Wolfbane dagger (2011 wiki and Sal's Realm, as 289).
-#[test]
-fn the_last_essence_completes_the_quest() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "pip_done", END_BRING_ESSENCE - 1);
-        seasoned(engine, &client);
-        give(engine, &client, 0, "blankrune");
-        let prayer = xp(engine, &client, PRAYER);
-        let t = talk_near(engine, &mut client, "drezel", &[]);
-        assert!(!t.texts.is_empty(), "Drezel talks");
-        settle(engine, &mut client, 3);
-        assert_eq!(held(engine, &client, "blankrune"), 0);
-        assert_eq!(
-            held(engine, &client, "dagger_wolfbane"),
-            1,
-            "the Wolfbane dagger"
-        );
-        assert_eq!(
-            xp(engine, &client, PRAYER) - prayer,
-            14_060,
-            "1,406 Prayer xp"
+        give(engine, &client, 0, "silver_sickle_blessed");
+        let t = wait(engine, &mut client, 200);
+        tells(
+            &t,
+            "The blessed sickle prevents the swamp from decaying you.",
         );
         assert!(
-            stage(engine, &client) >= END_BRING_ESSENCE,
-            "the quest is complete"
+            !t.messages.iter().any(|m| m == "The swamp decays you!"),
+            "the sickle wards the decay off: {:?}",
+            t.messages
         );
+
+        // Out of the swamp, east of the gate: the next tick of the timer ends it.
+        tele(engine, &mut client, (GATE.0, GATE.1 + 3), 0);
+        let t = wait(engine, &mut client, 200);
+        tells(&t, "The swamp decay effect is now over.");
+        assert_eq!(var(engine, &client, "mortmyre"), 0);
         no_errors(engine);
     });
 }
